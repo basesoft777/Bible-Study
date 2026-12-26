@@ -12,6 +12,8 @@ Az olvasó-szervert (`eszkozok/olvaso_szerver/`) és az `adat/` tábláit a kís
 | `angol.py` | az angol szöveg jelölése a blokkokban, és a jelöletlen angol felismerése |
 | `folytatas.py` | a BDB folytatás-szakaszainak összefűzése: üres magyar cella helyén soha nem az angol áll. A közös `folytatas`-összefűzőre (F241) csak itt kell átállni |
 | `angol_kivetel.tsv` | a magyar szócikkekben jogosan álló angol részek név szerint (idézett angol fordítás, cím, magyarázott angol szó); ami nincs rajta, a kapun bukik |
+| `ismert_hibak.tsv` | a lapon álló ismert hibák: mi látszik, mi a helyes, mi igazolja; a kivonat innen veszi, `--csak-hibak` a teljes újraszámolás nélkül frissíti |
+| `minta_h0595.json` | a H0595 BDB-sorainak rögzített másolata a tesztnek |
 | `kapu.py` | a gépi kapu az `adat.json`-on és (ha van) a `kiserlet.html`-en; kilépés 0 / 1 |
 | `epit.py` + `sablon.html` | `naplok/f268_kiserlet/kiserlet.html` (egy fájl, szerver nélkül nyílik) |
 | `../teszt_olvaso_kiserlet.py` | a kapu tesztje, a `push_elott.py` listájában |
@@ -47,12 +49,12 @@ versek[]    ig, v, szoveg,
 strongok    {H…/G…: lemma, kiejtes, hu, gyak, ritka, nev}
 blokk       {kartya_id: {hatokor, adat: {<ig> | <strong> | <strong>@<ig> | fejezet: html | null}}}
 valasz      {lekerdezes_id: ugyanez a szerkezet}
-kwic        {strong: ossz, reszek[] (csak görögnél: Septuaginta, Újszövetség: ossz, db), sorok[] (legfeljebb 60, görögnél részenként 60): ig, alak, mf, karoli, lxx}; a vers szövege a `celvers`-ben
+kwic        {strong: ossz, reszek[] (csak görögnél: Septuaginta, Újszövetség: ossz, db), sorok[] (legfeljebb 60, görögnél részenként 60): ig, alak, mf, karoli, lxx, h (a Károli-pár szavainak helye a versben: [[kezdet, vég]…]; csak ha van pár)}; a vers szövege a `celvers`-ben
 celvers     {ig: Károli-szöveg}: a hivatkozás-előnézethez
 parhuzamos  {ig: karoli, modern, heber, lxx, kjv, bsb}
 kalauz      kulcsszavak, nevek, ritka_szavak, sajat_hivatkozas, versszam_elteres, kh_ossz, tsk_ossz
 konyvek[]   kk, nev, fejezetek, mufaj
-ismert_hibak[]  strong | kartya, ig, leiras, forras
+ismert_hibak[]  strong, ig (null: mindenhol), mezo (rovid | pont | szocikk | nincs), latszik (a hibás szöveg), helyes, leiras, forras, megszunt; kartya: a kártya egészére szóló hiba
 ```
 
 `null` = lefutott, nincs találat: a felület a szóra, a versre vagy, ha a blokk sehol nem ad adatot, a fejezetre szóló „nincs adat” feliratot ír. Hiányzó kulcs = hiba, a kapu elbuktatja.
@@ -67,13 +69,14 @@ ismert_hibak[]  strong | kartya, ig, leiras, forras
 6. **BDB-kártya:** `<strong>` kulcson kiemelés nélkül; `<strong>@<ig>` kulcson csak ott, ahol a BDB a verset idézi.
 7. **Lexikon-szakaszok, motívumkártyák:** Jónás 1-ben nincs motívumhely, ezért `null`; ezt a kivonat az `elofordulasok`-ból és a `kapcsolatok`-ból számolja, nem beírja.
 8. **Kártya táblából:** Targum, Vulgata, Glossa, atyák, rabbinikus: a `konkordancia/` TSV-iből; `split('\t')`. A `vers.verslancok`-hoz nincs tábla: `null`.
-9. **Ismert hiba:** H0591 „flotta”, H2088 szócikk nélkül, az ALVIL-001 üres kivonata (`naplok/F268_JAVITAS_2026-12-08.md` 5.); a kivonat ellenőrzi, hogy a hiba a mai adatban fennáll-e, és ha nem, `megszunt: true`.
+9. **Ismert hiba:** az `ismert_hibak.tsv` sorai és az ALVIL-001 üres kivonata (`naplok/F268_JAVITAS_2026-12-08.md` 5.); a kivonat ellenőrzi, hogy a hibás szöveg a mai adatban áll-e, és ha nem, `megszunt: true`. Az adattáblát a kísérlet nem javítja.
 
 10. **Görög szó előfordulása:** az Újszövetség (`token_strong`) és a Septuaginta (`lxx_token`, a Károliban is meglévő versek) együtt; a felirat a kettőt külön
     is kiírja. A `token_par`-ból számolt lekérdezések (P3, P19) csak az Újszövetségből számolnak, a P3 felirata ezt kimondja.
 11. **Kiejtés:** az egész írott szóé, a szó fölött egyszer áll; elemhez csak akkor kötődik, ha a szó egyetlen elem.
 12. **Rövid jelentés a táblázatokban:** mindig a `Kivonat.jelentes`-en át, `data-jel="<szó>@<vers>"` jellel; a felület (`sablon.js` `jelolHiba`, `jelentes`)
-    ebből teszi mellé az „ismert hiba” címkét. A kapu a jel nélkül álló hibás jelentést buktatja.
+    ebből teszi mellé az „ismert hiba” címkét, de csak akkor, ha a kiírt szöveg maga a hibás szöveg (`latszik`): a szó jó rövid jelentése nem
+    kap címkét, ha a szótári pontja a hibás. A kapu mindkét irányt méri: a jel nélküli hibás és a jó szövegre eső címke is bukik.
 
 ## A felület
 
@@ -91,7 +94,7 @@ ismert_hibak[]  strong | kartya, ig, leiras, forras
 
 **Formák (FM, F).** Minden kapcsoló látható változást okoz: működő próba a valós adattal, vagy a panel „Formák” fülén „nincs adat ehhez a fejezethez” sor a hiány okával. Az F-sor, amelynek `megfelel` mezője van, ugyanazt a funkciót kapcsolja.
 
-**Hiba és nyelv.** Az `ismert_hibak` élő tétele „ismert hiba” címkét kap a szókártyán és az érintett blokkon; a megszűnt tétel „azóta javítva” felirattal a hibalistában áll. Az `en` nyelvű kártya fejlécében „angol eredeti”, a `vegyes`-ében „részben angol eredeti”.
+**Hiba és nyelv.** Az `ismert_hibak` élő tétele „ismert hiba” címkét kap, pontosan a hibás szöveg mellett (a hiányzó szócikké a „Nincs adat” listában áll); a megszűnt tétel „azóta javítva” felirattal a hibalistában áll. Az `en` nyelvű kártya fejlécében „angol eredeti”, a `vegyes`-ében „részben angol eredeti”.
 
 **Arculat.** `arculat.css_blokk` tokenjei; világos és sötét téma.
 

@@ -73,7 +73,6 @@ def massal(a):
 
 
 def versek_html(d):
-    hibak = {(h['strong'], h['ig']): h['leiras'] for h in d['ismert_hibak'] if h.get('strong') and not h.get('megszunt')}
     ki = []
     for i, v in enumerate(d['versek'], 1):
         ig, szam = v['ig'], v['ig'].split(':')[1]
@@ -108,10 +107,11 @@ def versek_html(d):
                         '<span class="alak" lang="he" dir="rtl">%s</span>' % e(massal(t['a']))]
                 if t['k']:
                     resz.append('<span class="kiej">%s</span>' % e(t['k']))
-                resz += ['<span class="str">%s</span>' % e(t['s']), '<span class="gl">%s</span>' % e(kapu.itt(t)),
-                         '<span class="mf">%s</span>' % e(t['mf'])]
-                if (t['s'], ig) in hibak:
-                    resz.append('<span class="hibajel" title="%s">ismert hiba</span>' % e(hibak[(t['s'], ig)]))
+                resz += ['<span class="str">%s</span>' % e(t['s']), '<span class="gl">%s</span>' % e(kapu.itt(t))]
+                hibak = kapu.szoveg_hibai(d['ismert_hibak'], t['s'], ig, kapu.itt(t))
+                if hibak:
+                    resz.append('<span class="hibajel" title="%s">ismert hiba</span>' % e(' · '.join('helyesen: %s; %s' % (h['helyes'], h['leiras']) for h in hibak)))   # a jelentés alatt, nem a nyelvtani soré
+                resz.append('<span class="mf">%s</span>' % e(t['mf']))
                 resz.append('<span class="hu%s">%s</span>' % (' szab' if szab else '', e(par)))
                 if t['lxx']:
                     resz.append('<span class="lx"><span lang="grc">%s</span> %s</span>' % (e(t['lxx']), e(t['lxx_s'] or '')))

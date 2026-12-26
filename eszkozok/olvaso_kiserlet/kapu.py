@@ -36,6 +36,7 @@ ANGOL_MF = re.compile(r'\b(?:noun|verb|adjective|adverb|preposition|conjunction|
 NYERS_KOD = re.compile(r'\[[^\]]*\?\]|\b[A-Z][a-z]{0,2}[a-z0-9]*\d[a-z]{1,3}\b|\b(?:Nc|Vq|Vh|Vp|Vn|Sp|Rd|Td|To)[a-z0-9]*\b')
 SZOFTVERNEV = re.compile(r'\b(?:Logos|Accordance|BLB|Blue Letter|BibleHub|e-Sword|STEP|Olive Tree|Bible Gateway|YouVersion)\b')
 SZAB_FELIRAT = 'szokás szerint nincs bekötve'
+NYERS_JEL = re.compile(r'</?(?:i|p|b)>|<SDBG|\{[A-Z]:')
 
 
 def massal(t):
@@ -108,23 +109,41 @@ def ablakok(szoveg):
     return {tuple(w[i:i + 5]) for i in range(len(w) - 4) if sum(x in angol.EN_SZO for x in w[i:i + 5]) >= 2}
 
 
-def cimketlen(fa, hibas):
-    """[(szó, jelentés)]: a táblázatsor vagy szócsempe egy hibás jelentésű szóra szól, és a jelentése a `data-jel` jel nélkül áll. Táblázatban csak
-    a jelentés és a név oszlopa számít: a Károli-szó („ez”) vagy a nyelv („héber”) lehet ugyanaz a szó."""
+def hiba_szovege(x):
+    return re.sub(r'\s+', ' ', x or '').strip().rstrip('.')
+
+
+def szoveg_hibai(hibak, s, ig, szoveg):
+    """A kiírt szöveg élő hibái; ugyanaz a szabály, mint a `sablon.js` `szovegHibai`-é (a teszt a kettőt összeveti): a címke csak a hibás szövegre
+    kerül, vers nélküli helyen csak a mindenhol hibás jelentés számít."""
+    return [h for h in hibak if not h.get('megszunt') and not h.get('kartya') and h['strong'] == s and (not h['ig'] or h['ig'] == ig)
+            and hiba_szovege(h['latszik']) == hiba_szovege(szoveg)]
+
+
+def magyar_resz(cs):
+    return ''.join(g if isinstance(g, str) else '' if g.attr.get('lang') == 'en' else magyar_resz(g) for g in cs.gy)
+
+
+def cimketlen(fa, hibak, ig, itt_allo):
+    """[(szó, jelentés)]: a táblázatsor, szócsempe vagy glosszasor egy hibás jelentésű szóra szól, és a jelentése a `data-jel` jel nélkül áll.
+    A sor szavai: a benne hivatkozottak és `itt_allo` (a kártya szava, versnél a vers szavai), mert a görög kulcsú sor a héber szót nem nevezi
+    meg. Táblázatban csak a jelentés és a név oszlopa számít: a Károli-szó („ez”) vagy a nyelv („héber”) lehet ugyanaz a szó."""
     ki, mas = [], set()
     for tabla in fa.bejar():
         if tabla.tag == 'table':
             fejek = [x.szoveg() for x in tabla.bejar() if x.tag == 'th']
             for tr in tabla.bejar():
                 cellak = [x for x in tr.gy if isinstance(x, angol.Csomo) and x.tag == 'td'] if tr.tag == 'tr' else []
-                mas |= {id(y) for f, td in zip(fejek, cellak) if 'elent' not in f and f != 'Név' for y in td.bejar()}
+                mas |= {id(y) for f, td in zip(fejek, cellak) if 'elent' not in f and f not in ('Név', 'Gloss') for y in td.bejar()}
     for sor in fa.bejar():
-        if sor.tag not in ('tr', 'li') and 'he-szo' not in sor.osztaly():
+        if sor.tag not in ('tr', 'li') and not {'he-szo', 'glossza-sor'} & set(sor.osztaly()):
             continue
         jelolt = {id(y) for x in sor.bejar() if x.attr.get('data-jel') for y in x.bejar()}
-        for s in {x.attr.get('data-strong') for x in sor.bejar()} & set(hibas):
-            ki += [(s, x.szoveg().strip()) for x in sor.bejar() if id(x) not in jelolt | mas and x.szoveg().strip() == hibas[s]
-                   and not any(id(y) in jelolt for y in x.bejar())]
+        for x in sor.bejar():
+            if id(x) in jelolt | mas or any(id(y) in jelolt for y in x.bejar()):
+                continue
+            szoveg = magyar_resz(x).replace('Glossza: ', '')
+            ki += [(s, szoveg.strip()) for s in {y.attr.get('data-strong') for y in sor.bejar()} | itt_allo if szoveg_hibai(hibak, s, ig, szoveg)]
     return ki
 
 
@@ -218,8 +237,25 @@ def adat_kapu(d, fo):
         elif s[0] == 'H' and hu.lower() in fo['en'][s] | fo['en'][alap] and s not in nevek:
             bukas('ANGOL', '%s %s: angol jelentés: „%s”' % (hol, s, hu))
     minden_szo = set(d.get('strongok', {}))
-    hibas = {h['strong']: d['strongok'][h['strong']]['hu'] for h in d.get('ismert_hibak', ())
-             if h.get('strong') in minden_szo and not h.get('kartya') and not h.get('megszunt')}
+    hibak = [h for h in d.get('ismert_hibak', ()) if not h.get('megszunt')]
+    vers_el = {(t['s'], ig): t for ig, v in versek.items() for t in reversed(v['el'])}
+    mezok = {(h['strong'], h['ig'], h['mezo']) for h in hibak if not h.get('kartya')}
+    for h in hibak:
+        if h.get('mezo') and not (h['helyes'] or h['mezo'] == 'nincs') or not h['leiras'] or not h['forras']:
+            bukas('HIBAJEGYZEK', '%s: a hibának nincs helyes alakja, indoka vagy forrása' % (h.get('strong') or h['kartya']))
+    for (s, ig), t in vers_el.items():   # a címke a hibás szövegre kerül, a szó jó szövegére nem
+        for mezo, szoveg in (('rovid', t['gl']), ('pont', (t['jp'] or {}).get('szoveg') if (t['jp'] or {}).get('o') == 'bdb_idezi' else None)):
+            if szoveg is not None and bool(szoveg_hibai(hibak, s, ig, szoveg)) != bool({(s, ig, mezo), (s, None, mezo)} & mezok):
+                bukas('HIBACIMKE', '%s %s: a(z) „%s” (%s) címkéje nem egyezik az ismert hibákkal' % (ig, s, szoveg[:60], mezo))
+    allo = defaultdict(set)   # a szó mely szövegei állhatnak jelentésként
+    for s, x in d.get('strongok', {}).items():
+        allo[s].add(hiba_szovege(x.get('hu')))
+    for (s, ig), t in vers_el.items():
+        allo[s] |= {hiba_szovege(t['gl']), hiba_szovege((t['jp'] or {}).get('szoveg'))}
+    for h in hibak:
+        if h.get('mezo') == 'szocikk':
+            allo[h['strong']].add(hiba_szovege(h['latszik']))
+    cimkezve = Counter()
     lattuk = set()
     for tar, elemek in (('blokk', d['elemek']['kartyak']), ('valasz', d['elemek']['lekerdezesek'])):
         for e in elemek:
@@ -259,12 +295,32 @@ def adat_kapu(d, fo):
                     sz['k3'] += 1
                     if kozos:
                         bukas('ANGOL', '%s %s: a magyar helyén az angol szótár szövege: „%s”' % (kid, x, ' '.join(sorted(kozos)[0])))
-                for s2, gl in cimketlen(fa, hibas):
+                ig = x.split('@')[1] if '@' in x else x if x in versek else None
+                itt_allo = ({s} if s in minden_szo else set()) | ({t['s'] for t in versek[ig]['el']} if ig in versek else set())
+                for s2, gl in cimketlen(fa, hibak, ig, itt_allo):
                     bukas('HIBACIMKE', '%s %s: %s „%s” hibás jelentés, címkézhető jel nélkül' % (kid, x, s2, gl))
+                for y in fa.bejar():
+                    if y.attr.get('data-jel'):
+                        s2, _, ig2 = y.attr['data-jel'].partition('@')
+                        if s2 in minden_szo and hiba_szovege(y.szoveg()) not in allo[s2]:
+                            bukas('HIBACIMKE', '%s %s: a(z) %s jele más szövegen áll: „%s”' % (kid, x, s2, y.szoveg()[:60]))
+                        for h2 in szoveg_hibai(hibak, s2, ig2, y.szoveg()):
+                            cimkezve[id(h2)] += 1
+                if kid == 'PD3' and ig in versek:
+                    vart = [t['s'] + '@' + ig for t in versek[ig]['el'] if s in (t['s'], t['lxx_s'])]
+                    if [y.attr['data-jel'] for y in fa.bejar() if y.attr.get('data-jel')] != vart:
+                        bukas('HIBACIMKE', 'PD3 %s: a jelentések jele nem a vers héber szavaié' % x)
+                m = None if kid == 't.bdb_forras_javitas' else NYERS_JEL.search(fa.szoveg())   # az a kártya a forrás jeleit idézi
+                if m:
+                    bukas('NYERSJEL', '%s %s: nyers forrásjel az olvasói szövegben: „%s”' % (kid, x, m.group(0)))
                 for g in angol.gyanus(h):
                     bukas('ANGOL', '%s %s: jelöletlen angol szöveg: „%s”' % (kid, x, g[:80]))
             if e.get('nyelv') == 'en' and not any('lang="en"' in h for h in bl['adat'].values() if h) and any(bl['adat'].values()):
                 bukas('ANGOL', '%s: angol forrású kártya nyelvjelölés nélkül' % kid)
+    for h in hibak:
+        if not h.get('kartya') and not cimkezve[id(h)]:
+            bukas('HIBAJEGYZEK', '%s %s: a hibás szöveg sehol nem áll a lapon: „%s”' % (h['strong'], h['ig'] or '', h['latszik'][:60]))
+    sz['hibacimke'] = sum(cimkezve.values())
     for s, r in sorted(set(fo['kivetel']) - lattuk):
         bukas('KIVETEL', '%s: az angol kivétel nincs a kivonatban, törlendő: „%s”' % (s, r[:80]))
     for g, h in d['valasz'].get('P1', {'adat': {}})['adat'].items():
@@ -277,10 +333,9 @@ def adat_kapu(d, fo):
         k = d['kwic'][g]
         if k['ossz'] != sum(x['ossz'] for x in k['reszek']) or bool(k['sorok']) != bool(n):
             bukas('GOROG', '%s: a konkordancia és az összes vers listája eltér' % g)
-    elemek = {(t['s'], ig): t for ig, v in versek.items() for t in reversed(v['el'])}
     for x, h in d['blokk'].get('szo.ebben', {'adat': {}})['adat'].items():
         s, ig = x.split('@')
-        t = elemek.get((s, ig))
+        t = vers_el.get((s, ig))
         if t is None:
             bukas('EBBEN', '%s: a kártya szava nem áll a vers szóadatában' % x)
             continue
@@ -292,6 +347,11 @@ def adat_kapu(d, fo):
     for r in (r for k in d['kwic'].values() for r in k['sorok']):
         if r['ig'] not in d['celvers']:
             bukas('CELVERS', '%s: nincs meg a hivatkozott vers szövege' % r['ig'])
+    for s, k in d['kwic'].items():   # a kiemelés a pár egész szavain áll
+        for r in k['sorok']:
+            v, h = d['celvers'].get(r['ig'], ''), r.get('h') or []
+            if ', '.join(v[i:e] for i, e in h) != (r.get('karoli') or '') or any(re.search(r'\w\w', v[max(0, x - 1):x + 1]) for y in h for x in y if x):
+                bukas('KIEMELES', '%s %s: a kiemelés nem a Károli-pár („%s”) egész szavain áll' % (s, r['ig'], r.get('karoli')))
     for t in szovegek(d):
         if '{{' in t or '}}' in t:
             bukas('SABLONJEL', 'kitöltetlen sablonjel: „%s”' % t[:80])
@@ -362,6 +422,8 @@ def html_kapu(nyers, d):
             for t, c in zip(el, kart):
                 sz['kartya'] += 1
                 par = ', '.join(hu[h] for h, e in v['parok'] if e == t['n']) or (SZAB_FELIRAT if t['szab'] else '—')
+                if bool(mind(c, 'hibajel')) != bool(szoveg_hibai(d.get('ismert_hibak', ()), t['s'], ig, itt(t))):
+                    bukas('HIBACIMKE', '%s %s: az elemkártya címkéje nem egyezik az ismert hibákkal' % (ig, t['s']))
                 for oszt, vart in (('alak', t['a'].rstrip('/')), ('str', t['s']), ('gl', itt(t) or ''), ('mf', t['mf']), ('hu', par)):
                     x = mind(c, oszt)
                     if len(x) != 1 or x[0].szoveg().strip() != vart.strip():
@@ -392,9 +454,9 @@ def main(argv=None):
         print('BUKÁS %s: %d' % (kod, n))
         for mi in [m for k, m in b if k == kod][:8]:
             print('   ', mi)
-    print('%d bukás | %d vers, %d héber elem, %d írott szó, ebből többelemű %d%s | %d kitöltött blokk, %d „nincs adat”, %d jelölt angol idézet vagy cím a szótárakban, K3: %d BDB-kártya' % (
+    print('%d bukás | %d vers, %d héber elem, %d írott szó, ebből többelemű %d%s | %d kitöltött blokk, %d „nincs adat”, %d jelölt angol idézet vagy cím a szótárakban, K3: %d BDB-kártya, %d „ismert hiba” címke' % (
         len(b), sz['vers'], sz['elem'], sz['irott_szo'], sz['tobbelemu'], '' if a.csak_adat else ', bontva megjelenik %d' % sz['bontva'],
-        sz['blokk'], sz['nincs_adat'], sz['angol_maradek'], sz['k3']))
+        sz['blokk'], sz['nincs_adat'], sz['angol_maradek'], sz['k3'], sz['hibacimke']))
     return 1 if b else 0
 
 

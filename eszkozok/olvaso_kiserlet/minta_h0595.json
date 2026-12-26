@@ -1,0 +1,59 @@
+{
+ "megjegyzes": "F281: a H0595 BDB-sorainak másolata a tesztnek (adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, 2026-12-26); az élő tábla átfogalmazása így nem buktatja a tesztet",
+ "sorok": [
+  {
+   "sorszam": "1",
+   "bdb_id": "BDB593",
+   "resz": "",
+   "utvonal": "cim",
+   "jel": "",
+   "jelolo": "cim",
+   "szoveg": "H595. anoki"
+  },
+  {
+   "sorszam": "2",
+   "bdb_id": "BDB593",
+   "resz": "",
+   "utvonal": "fej",
+   "jel": "",
+   "jelolo": "fej",
+   "szoveg": "אָנֹ֑כִי אָֽנֹכִ֫י (once Job 33:9 אָֽנֹכִ֑י"
+  },
+  {
+   "sorszam": "3",
+   "bdb_id": "BDB593",
+   "resz": "",
+   "utvonal": "fej",
+   "jel": "",
+   "jelolo": "alcimszo",
+   "szoveg": "pronoun 1 singular common I; Gen 3:10; 7:4; 15:1-2, 16:5 +?הֶאָנֹכִי הֲ Num 11:12; Job 21:4. (Assyrian anâku, Phoenician & Moabite אנך: not in Arabic, Aramaic, Ethiopic; but ku appears as the affix of the 1 singular in the Ethiopic verb (e.g. waladku = Hebrew יָלַדְתִּי). אָנֹכִי and אֲנִי appear to be two parallel formations (both containing the element ani [compare the suffix , נִי-] or ana, & one strengthened by the addition of the demonstrative basis Ku [probably akin to כֹּה כָּא, here]: compare Sta^§ 179 W^SG 95 f. 98-101), of which, in most of the Semitic languages, one prevailed to the exclusion of the other, but which in Hebrew maintained their place side by side.) In some cases אני and אנכי appear capable of being used indiffer-ently; in others the choice seems to have been determined, partly by rhythmical considera-tions, partly by a growing preference for אֲנִי among later writers. Thus when appended to the verb for emphasis (whether with or without גַּם) the lighter form אֲנִי is nearly always used ( Lev 20:5; 26:24, 32; Deut 12:30; Judg 1:3; 8:23; 2Sam 12:28; 17:15; 18:2, 22; Jer 17:18; 21:5; Ezek 17:22; Job 13:2 +; compare the cases Gen 27:34; 1Sam 25:24; 2Sam 19:1; 1Kin 1:26; Prov 23:15); on the contrary, in the emphatic rhetorical style of Deuteronomy, אָנֹכִי is preferred (in the discourses, uniformly, except Deut 12:30, in accusative with usage just noted, & 29:5 in a standing expression; on 32:48, 51 (P) compare below) In particular phrases, also, usage prefers sometimes אֶני sometimes אָנכי thus there occurs חַיאָֿנִי Num 14:21 & always, except Deut 32:40; (אָ֑נִי) אֲנִי אִתְּךָ (Jer 1:9, 19; 30:11; 46:18; Isa 43:2, 5); יהוה אֲנִי Exod 6:2, 6, 8 & elsewhere in P, & especially frequently in H (Lev 18:2, 4, 6 etc.) & Ezekiel, also Gen 15:7; 28:13; Deut 29:5; Judg 6:10 +; (יהוה אנכי much less frequently; only J E & prophetic writers, Exod 20:2 = Deut 5:6; Hosea 12:10; 13:4; Psa 81:11; Exod 20:5 = Deut 5:9; Isa 43:11; 44:24; 51:15 (Exod 4:11 is different); compare Dr^JPh xi. 224 f.); אמרתי אני Isa 38:10 (Hez.) 49:4; Jer 5:4; 10:19 (3:19 אנכי) Ruth 4:4; Psa 30:7; 31:23; 41:5; 82:6 +; אָ֫נִי ויאמר (in response to a question) Gen 27:24; Judg 13:11; 2Sam 20:17; 1Kin 13:14; 18:8 (׳וי אנכי only 2Sam 2:20; on the contrary, with a predicate, אָנֹבִי is regularly employed, Gen 24:34; 1Sam 30:13; 2Sam 1:8 אָנֹ֑בִי עֲמָלֵקִי 11:5; 20:17; Isa 6:5; Jer 1:6; Jonah 1:9); (הִנְנִי) הִנֵּה וַאֲנִי Gen 6:17; 9:9; Exod 31:6; Num 3:12 + (but אָנֹכִי הִנֵּה Gen 24:14, 43; 25:32; Exod 3:13; 19:9 +; אֲנִי הִנֵּה is very uncommon; see ib.^226). So far as the usage of particular books is concerned, in the Pentateuch (except Deuteronomy) אֲנִי is used in P (including H) always (about 130 t.) except Gen 23:4 (compare Ezekiel below); in J E אנכי is preferred, though not exclusively (Gen 81:48). In Samuel there are 50 instances of each form. Jeremiah has some 54 instances of אֶני37of אנכי. In later books the preponderance of אֲנִי is evident. Thus in Ezekiel אני occurs 138 t., אנכי once 36:28 (perhaps a reminiscence of Jer 11:4; b 24:7; 30:22); in Lamentations, Haggai, Ezra, Esther, Ecclesiastes אני45t., אנכי never; in Chronicles אני30t., אנכי once 1Chr 17:1 (from 2Sam 7:2); in Daniel אני23t., אנכי once 10:11. See more fully Gies^ZAW 1881, 251-8 Dr^l.c. 222-7."
+  },
+  {
+   "sorszam": "4",
+   "bdb_id": "BDB597",
+   "resz": "",
+   "utvonal": "fej",
+   "jel": "",
+   "jelolo": "fej",
+   "szoveg": "אָֽנֹכִי pronoun 1 singular see above below אֲנִי."
+  }
+ ],
+ "hu": {
+  "1": {
+   "szoveg_hu": "",
+   "kategoria": "jelolo_nelkul"
+  },
+  "2": {
+   "szoveg_hu": "H595. anoki אָנֹ֑כִי אָֽנֹכִ֫י (egyszer Jób 33:9 אָֽנֹכִ֑י névmás, 1. személy egyes szám, közös nem: én; 1Móz 3:10; 7:4; 15:1-2, 16:5 és máshol ?הֶאָנֹכִי הֲ 4Móz 11:12; Jób 21:4. (asszír anâku, föníciai és moábi אנך: az arabban, arámiban, etiópban nincs meg; az etióp igében azonban a ku az 1. személy egyes szám ragjaként jelenik meg (pl. waladku = héber יָלַדְתִּי). Úgy látszik, a אָנֹכִי és a אֲנִי két párhuzamos képzés (mindkettő az ani [vö. a suffixummal képzett , נִי- alakot] vagy ana elemet tartalmazza, és az egyiket a Ku mutató tő hozzáadása erősíti [valószínűleg rokon a כֹּה כָּא szóval: itt]: vö. Sta^§ 179 W^SG 95 k. 98-101), amelyek közül a legtöbb sémi nyelvben az egyik kiszorította a másikat, a héberben viszont egymás mellett megtartották helyüket.) Egyes esetekben a אני és a אנכי láthatóan különbség nélkül használható; másokban a választást, úgy tűnik, részben ritmikai megfontolások, részben a אֲנִי iránti, a későbbi íróknál egyre erősödő előszeretet határozta meg. Így, ha nyomatékul az ige után áll (akár גַּם szóval, akár anélkül), szinte mindig a könnyebb אֲנִי alakot használják ( 3Móz 20:5; 26:24, 32; 5Móz 12:30; Bír 1:3; 8:23; 2Sám 12:28; 17:15; 18:2, 22; Jer 17:18; 21:5; Ez 17:22; Jób 13:2 és máshol; vö. az 1Móz 27:34; 1Sám 25:24; 2Sám 19:1; 1Kir 1:26; Péld 23:15 eseteit); ezzel szemben Mózes ötödik könyvének emphaticus retorikus stílusában a אָנֹכִי az előnyben részesített (a beszédekben egységesen, kivéve az 5Móz 12:30-at, az imént említett szóhasználatnak megfelelően, és a 29:5-öt egy állandósult kifejezésben; a 32:48, 51 (P) helyhez vö. lent) Egyes kifejezésekben is hol a אֶני, hol a אָנכי alakot részesíti előnyben a szóhasználat: így חַיאָֿנִי áll 4Móz 14:21 és mindig, kivéve 5Móz 32:40; (אָ֑נִי) אֲנִי אִתְּךָ (Jer 1:9, 19; 30:11; 46:18; Ézs 43:2, 5); יהוה אֲנִי 2Móz 6:2, 6, 8 és máshol P-ben, és különösen gyakran H-ban (3Móz 18:2, 4, 6 stb.) és Ezékielnél, továbbá 1Móz 15:7; 28:13; 5Móz 29:5; Bír 6:10 és máshol; (יהוה אנכי sokkal ritkábban; csak J E és a prófétai írók, 2Móz 20:2 = 5Móz 5:6; Hós 12:10; 13:4; Zsolt 81:11; 2Móz 20:5 = 5Móz 5:9; Ézs 43:11; 44:24; 51:15 (a 2Móz 4:11 más); vö. Dr^JPh xi. 224 k.); אמרתי אני Ézs 38:10 (Ezékiás) 49:4; Jer 5:4; 10:19 (3:19 אנכי) Ruth 4:4; Zsolt 30:7; 31:23; 41:5; 82:6 és máshol; אָ֫נִי ויאמר (kérdésre adott válaszként) 1Móz 27:24; Bír 13:11; 2Sám 20:17; 1Kir 13:14; 18:8 (׳וי אנכי csak 2Sám 2:20; ezzel szemben állítmánnyal rendszeresen a אָנֹבִי áll, 1Móz 24:34; 1Sám 30:13; 2Sám 1:8 אָנֹ֑בִי עֲמָלֵקִי 11:5; 20:17; Ézs 6:5; Jer 1:6; Jón 1:9); (הִנְנִי) הִנֵּה וַאֲנִי 1Móz 6:17; 9:9; 2Móz 31:6; 4Móz 3:12 és máshol (de אָנֹכִי הִנֵּה 1Móz 24:14, 43; 25:32; 2Móz 3:13; 19:9 és máshol; a אֲנִי הִנֵּה nagyon ritka; l. ugyanott^226). Ami az egyes könyvek szóhasználatát illeti, a Pentateuchusban (Mózes ötödik könyvét kivéve) P (H-t is beleértve) mindig a אֲנִי alakot használja (kb. 130-szor), kivéve 1Móz 23:4 (vö. lent Ezékielnél); J E-ben a אנכי az előnyben részesített, bár nem kizárólagos (1Móz 81:48). Sámuel könyveiben mindkét alakra 50-50 példa van. Jeremiásnál mintegy 54 példa van a אֶני és 37 a אנכי alakra. A későbbi könyvekben a אֲנִי túlsúlya nyilvánvaló. Így Ezékielnél a אני 138-szor fordul elő, a אנכי egyszer, 36:28 (talán a Jer 11:4; b 24:7; 30:22 visszhangja); a Jeremiás siralmaiban, Haggeusnál, Ezsdrásnál, Eszter könyvében és a Prédikátor könyvében אני 45-ször, אנכי soha; a Krónikákban אני 30-szor, אנכי egyszer, 1Krón 17:1 (a 2Sám 7:2-ből); Dánielnél אני 23-szor, אנכי egyszer, 10:11. Bővebben l. Gies^ZAW 1881, 251-8 Dr^l.c. 222-7.",
+   "kategoria": "jelolo_nelkul"
+  },
+  "3": {
+   "szoveg_hu": "",
+   "kategoria": "jelolo_nelkul"
+  },
+  "4": {
+   "szoveg_hu": "אָֽנֹכִי névmás, 1. személy egyes szám, l. fent, lent אֲנִי.",
+   "kategoria": "jelolo_nelkul"
+  }
+ }
+}

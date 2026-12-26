@@ -50,8 +50,10 @@ KONK = os.path.join(GYOKER, 'konkordancia')
 KI_ALAP = os.path.join(GYOKER, 'naplok', 'f268_kiserlet', 'adat.json')
 NAGY = ('blokk', 'valasz', 'kwic', 'celvers')   # külön, tömörített fájlba (adat_nagy.json.gz)
 LIMIT = 60
-MINTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mintaolvasas.tsv')
-MINTA_FORRAS = 'mintaolvasás, 2026-12-24 (mintaolvasas.tsv)'
+HIBAK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ismert_hibak.tsv')
+# a szerver-kártyák, amelyekben a szó rövid jelentése saját cellában vagy sorban áll, és az oszlopok fejléce
+JEL_KARTYA = {'szo.ebben', 'szo.szotar', 'szo.tbesh', 'szo.tbesg'}
+JEL_OSZLOP = {'Rövid jelentés', 'Gloss'}
 SZAB_STRONG = {'H9009', 'H0853', 'H9012', 'H9013'}
 NYELVTAN_SZAKSZO = re.compile(r'\bqal\b|perfectum|participium|consecutivum|\b(?:niph|pi|pu|hiph|hoph|hithp|hitp)[aeiēî]*[`ʿʽ\'’]?[aeiēî]+l\b', re.IGNORECASE)
 NINCS_KULON_SOR = ('Ennek a Strong-számnak a szövegtáblákban nincs külön előfordulása: ragozott alak száma, a szó a szótári alakjának számánál '
@@ -208,6 +210,7 @@ class Kivonat:
         self._jp = {}
         self._glossza = {}
         self._szoveg = {}
+        self._hu_tok = {}
         self._funkcio = {}
         self._hu_strong = None
         self.elemzett = {ig: self.vers_elemek(ig) for ig in self.versek}
@@ -232,6 +235,17 @@ class Kivonat:
         if ig not in self._szoveg:
             self._szoveg[ig] = q.karoli_szoveg(self.con, ig) or ''
         return self._szoveg[ig]
+
+    def hu_tokenek(self, ig):
+        """A vers Károli-szavai a szövegbeli helyükkel; csak egész szó számít találatnak („e” nem az „Egymásnak” része)."""
+        if ig not in self._hu_tok:
+            szoveg, hu, poz = self.vers_szoveg(ig), [], 0
+            for n, szo in self.q1("SELECT sorszam, szo FROM token_karoli WHERE igehely=? AND oldal='hu' ORDER BY CAST(sorszam AS INTEGER)", ig):
+                m = re.compile(r'(?<!\w)%s(?!\w)' % re.escape(szo)).search(szoveg, poz)
+                hu.append({'n': int(n), 's': szo, 'i': m.start() if m else None, 'e': m.end() if m else None})
+                poz = m.end() if m else poz
+            self._hu_tok[ig] = hu
+        return self._hu_tok[ig]
 
     def glossza(self, s):
         """(magyar glossza, forrásjelölés) a `glosszak_heber_hu` fő sorából; betűutótagnál az alapszám is."""
@@ -295,17 +309,10 @@ class Kivonat:
         csoport = szocsoport.heber_csoport(
             [{'s': w['strong'] or '', 'w': szocsoport.macula_szo(m['xml_id']) if m else None} for w, m in zip(csempek, par)],
             [w['atiras'] or '' for w in csempek])
-        hu_sz = self.q1("SELECT sorszam, szo FROM token_karoli WHERE igehely=? AND oldal='hu' ORDER BY CAST(sorszam AS INTEGER)", ig)
-        szoveg = self.vers_szoveg(ig)
-        hu, poz = [], 0
-        for n, szo in hu_sz:
-            i = szoveg.find(szo, poz)
-            if i < 0:
-                self.hianyok.append('%s: a(z) „%s” Károli-token nem található a vers szövegében (i/e = null)' % (ig, szo))
-                hu.append({'n': int(n), 's': szo, 'i': None, 'e': None})
-                continue
-            hu.append({'n': int(n), 's': szo, 'i': i, 'e': i + len(szo)})
-            poz = i + len(szo)
+        szoveg, hu = self.vers_szoveg(ig), self.hu_tokenek(ig)
+        for w in hu:
+            if w['i'] is None:
+                self.hianyok.append('%s: a(z) „%s” Károli-token nem található a vers szövegében (i/e = null)' % (ig, w['s']))
         er_n = {r[0] for r in sorok}
         parok = sorted({(int(h), int(e)) for h, e in self.q1('SELECT hu_sorszam, er_sorszam FROM token_par WHERE igehely=?', ig) if int(e) in er_n})
         paros = {e for _, e in parok}
@@ -455,6 +462,7 @@ class Kivonat:
         if bid == 'szo.nyelvtani' and torzs:
             # a szerver a kategória belső kulcsát írja ki („eloljaro”)
             torzs = re.sub(r'(Nyelvtani Strong-szám \()(\w+)(\))', lambda m: m.group(1) + KATEGORIA_HU.get(m.group(2), m.group(2)) + m.group(3), str(torzs))
+            torzs = blokkok.Markup(torzs)
         if not torzs:
             return None
         # a blokk_html a már kiszámolt adatot és törzset kapja (nem számol újra)
@@ -799,8 +807,11 @@ class Kivonat:
                     if m:
                         mf = (morf.heber(m['morf'], morf.arami_vers(ig)) or '') if m['morf'] else ''
                         lxx = m.get('lxx_rahlfs') or m.get('lxx') or None
-                karoli = ', '.join(r[0] for r in self.q1('SELECT hu_szo FROM token_par WHERE igehely=? AND er_sorszam=? ORDER BY CAST(hu_sorszam AS INTEGER)', ig, n))
-                sorok.append({'ig': ig, 'alak': alak, 'mf': mf, 'karoli': karoli or None, 'lxx': lxx})
+                par = self.q1('SELECT hu_szo, hu_sorszam FROM token_par WHERE igehely=? AND er_sorszam=? ORDER BY CAST(hu_sorszam AS INTEGER)', ig, n)
+                sorok.append({'ig': ig, 'alak': alak, 'mf': mf, 'karoli': ', '.join(r[0] for r in par) or None, 'lxx': lxx})
+                if par:   # a pár helye a vers szövegében: a kiemelés ezt jelöli, nem hasonló szót keres
+                    hely = {w['n']: [w['i'], w['e']] for w in self.hu_tokenek(ig) if w['i'] is not None}
+                    sorok[-1]['h'] = [hely[int(r[1])] for r in par if int(r[1]) in hely]
             if s.startswith('G'):
                 usz, lxx = ossz - self.gyak_lxx(s), self.kwic_lxx(s)
                 ki[s] = {'ossz': ossz, 'reszek': [{'nev': 'Septuaginta', 'ossz': ossz - usz, 'db': len(lxx)}, {'nev': 'Újszövetség', 'ossz': usz, 'db': len(sorok)}],
@@ -913,12 +924,40 @@ class Kivonat:
                                     adat['%s@%s' % (g, ig)] = self.szerver_blokk(alap, ig=ig, strong=g)
             else:
                 raise RuntimeError('nincs kivonó a kártyához: %s' % kid)
-            ki[kid] = {'hatokor': hat, 'adat': {x: angol.jelol(kid, h) for x, h in adat.items()}}
+            ki[kid] = {'hatokor': hat, 'adat': {x: self.jelentes_jel(alap, x, angol.jelol(kid, h if kid == 't.bdb_forras_javitas' else angol.tiszta(h))) for x, h in adat.items()}}   # az a kártya a forrás jeleit idézi
             if kid == 'szo.bdb_angol':
                 k['nyelv'] = 'vegyes'   # a magyar fordítás áll elöl, alatta az angol eredeti
             if t0:
                 halad(kid, t0)
         return ki
+
+    def jelentes_jel(self, kid, kulcs, html):
+        """A szerver kártyáin is a `jelentes` jelét kapja a szó rövid jelentése, és a szócikk hibás pontja (`ismert_hibak.tsv`, `szocikk`):
+        a felület így pontosan arra a szövegre teszi az „ismert hiba” címkét, amelyik hibás."""
+        s = kulcs.split('@')[0]
+        pont = {r['latszik'] for r in hiba_sorok() if r['mezo'] == 'szocikk' and r['strong'] == s} if kid == 'szo.bdb_apparatus' else set()
+        if not html or not (pont or kid in JEL_KARTYA):
+            return html
+        gl = (self.gor_hu(s) if s.startswith('G') else self.glossza(s)[0]) if kid in JEL_KARTYA else None
+        fa = angol.Fa(html).gyoker
+        celok = [x for x in fa.bejar() if x.tag == 'p' and 'glossza-sor' in x.osztaly()]
+        for t in (x for x in fa.bejar() if x.tag == 'table'):
+            fejek = [x.szoveg() for x in t.bejar() if x.tag == 'th']
+            for tr in (x for x in t.bejar() if x.tag == 'tr'):
+                celok += [td for f, td in zip(fejek, [x for x in tr.gy if isinstance(x, angol.Csomo) and x.tag == 'td']) if f in JEL_OSZLOP]
+
+        def burkol(cs, i, szoveg, jel):
+            sp = angol.Csomo('span', {'class': 'jelentes', 'data-jel': jel})
+            sp.gy.append(szoveg)
+            e, u = cs.gy[i].split(szoveg, 1)
+            cs.gy[i:i + 1] = [x for x in (e, sp, u) if x]
+        for cs in celok if gl else ():
+            if cs.gy and isinstance(cs.gy[0], str) and cs.gy[0].replace('Glossza: ', '').strip() == gl:
+                burkol(cs, 0, gl, kulcs)
+        for cs in list(fa.bejar()) if pont else ():
+            if len(cs.gy) == 1 and isinstance(cs.gy[0], str) and cs.gy[0].strip().rstrip('.') in pont:
+                burkol(cs, 0, cs.gy[0].strip(), kulcs)
+        return angol.html_ir(fa)
 
     def kiserlet(self, kid, ig):
         """A két kapcsolható elemkártya-kiegészítés adata versenként."""
@@ -1266,7 +1305,7 @@ class Kivonat:
                 continue
             par = ', '.join(w['s'] for w in self.elemzett[ig]['hu'] if [w['n'], t['n']] in self.elemzett[ig]['parok'])
             lx = self.gr(t['lxx']) if t['lxx'] else '—'
-            sorok.append([self.he(t['a']), self.e(par or '—'), self.jelentes(t['jp']['szoveg'], t['s'], ig) if s == t['s'] else self.e(t['jp']['szoveg'] or '—'), self.e(t['mf']), lx])
+            sorok.append([self.he(t['a']), self.e(par or '—'), self.jelentes(t['jp']['szoveg'], t['s'], ig), self.e(t['mf']), lx])
         if not sorok:
             return None
         return self.doboz('Ebben a versben', '<p class="megj">%s</p>%s' % (self.e(ig), self.tabla(['Alak', 'Károli', 'Jelentés', 'Nyelvtan', 'LXX'], sorok)),
@@ -1347,53 +1386,61 @@ class Kivonat:
             raise RuntimeError('a könyvek száma nem egyezik a műfaji csoportokkal')
         return [{'kk': k, 'nev': n, 'fejezetek': len(self.kz.fejezet_szam[k]), 'mufaj': m} for (k, _s, n, _r), m in zip(kk, cs)]
 
-    def ismert_hibak(self, blokk):
-        forras = 'naplok/F268_JAVITAS_2026-12-08.md 5.'
-        helyek = lambda s: [ig for ig in self.versek if s in self.vers_strongok(ig)]
-        ki = []
-        gl = self.glossza('H0591')[0]
-        for ig in helyek('H0591'):
-            ki.append({'strong': 'H0591', 'ig': ig, 'leiras': 'a rövid jelentés „flotta”, a versben hajó', 'forras': forras, 'megszunt': gl != 'flotta'})
-        nincs = not q.bdb_angol(self.con, self.bdb_strong('H2088'))
-        for ig in helyek('H2088'):
-            ki.append({'strong': 'H2088', 'ig': ig, 'leiras': 'a szóhoz nincs BDB-szócikk kötve', 'forras': forras, 'megszunt': not nincs})
-        with open(os.path.join(GYOKER, 'motivumok', 'ALVIL-001.md'), encoding='utf-8') as f:
-            m = re.search(r'RÉS-KEZDET: kivonat -->(.*?)<!-- RÉS-VÉGE', f.read(), re.S)
-        ki.append({'kartya': 'lex.kivonat', 'ig': None, 'leiras': 'az ALVIL-001 lexikonlap kivonata üres volt', 'forras': forras,
-                   'megszunt': bool(m and m.group(1).strip())})
-        jogos = angol.kivetelek()   # az idézett angol fordítás és a cím nem hiba
-        for kid in sorted(angol.SZOCIKK):
-            for s in sorted({x.split('@')[0] for x, h in blokk[kid]['adat'].items() if any((x.split('@')[0], r) not in jogos for r in angol.toredekek(h))}):
-                ki.append({'kartya': kid, 'strong': s, 'ig': None, 'leiras': 'a magyar szócikkben fordítatlan angol részlet maradt', 'forras': 'gépi keresés (angol.py)',
-                           'megszunt': False})
-        return ki + mintaolvasas_hibak(ki, {ig: self.vers_strongok(ig) for ig in self.versek})
+
+def hiba_sorok():
+    """Az `ismert_hibak.tsv` sorai (megjegyzés és fejléc nélkül)."""
+    with open(HIBAK, encoding='utf-8') as f:
+        c = [x.rstrip('\r\n').split('\t') for x in f if not x.startswith('#')]
+    return [dict(zip(c[0], x)) for x in c[1:]]
 
 
-def mintaolvasas_hibak(eddigi, strongok):
-    """A mintaolvasás (brief 5. lépés) leletei (`*`: a szó minden helyén); ami az ismert hibák közt már áll, nem ismétlődik."""
-    van = {(h.get('strong'), h['ig']) for h in eddigi}
+def ismert_hibak(versek, strongok, blokk):
+    """Az ismert hibák a mai adattal összevetve. `latszik`: a hibás szöveg, ahogy a lapon áll (a címke csak erre kerül); `ig` null: mindenhol.
+    Ha a szöveg már nem áll az adatban, `megszunt`."""
     ki = []
-    with open(MINTA, encoding='utf-8') as f:
-        for sor in f:
-            c = sor.rstrip('\r\n').split('\t')
-            if sor.startswith('#') or c[0] == 'strong':
-                continue
-            for ig in [x for x in strongok if c[0] in strongok[x]] if c[1] == '*' else [c[1]]:
-                if (c[0], ig) not in van:
-                    ki.append({'strong': c[0], 'ig': ig, 'leiras': '%s: %s' % (c[2], c[3]), 'forras': MINTA_FORRAS, 'megszunt': False})
+    el = {(t['s'], v['ig']): t for v in versek for t in reversed(v['el'])}
+    for r in hiba_sorok():
+        s, ig = r['strong'], None if r['igehely'] == '*' else r['igehely']
+        alap = {'strong': s, 'ig': ig, 'mezo': r['mezo'], 'helyes': r['helyes'], 'leiras': r['indok'], 'forras': '%s (%s)' % (r['forras'], r['talalta'])}
+        if r['mezo'] == 'nincs':
+            for kid in ('szo.bdb_apparatus', 'szo.bdb_angol'):
+                ki.append(dict(alap, kartya=kid, latszik=None, megszunt=blokk[kid]['adat'].get(s) is not None))
+            continue
+        latszik, van = r['latszik'], False
+        if r['mezo'] == 'rovid':
+            van = (strongok[s]['hu'] if ig is None else el[s, ig]['gl']) == latszik
+        elif r['mezo'] == 'pont':
+            jp = el[s, ig]['jp']['szoveg'] or ''
+            van = jp.startswith(latszik)
+            latszik = jp if van else latszik
+        elif r['mezo'] == 'szocikk':
+            van = 'data-jel="%s">%s' % (s, latszik) in (blokk['szo.bdb_apparatus']['adat'].get(s) or '')
+        else:
+            raise RuntimeError('ismeretlen mező az ismert_hibak.tsv-ben: %s' % r['mezo'])
+        ki.append(dict(alap, latszik=latszik, megszunt=not van))
+    with open(os.path.join(GYOKER, 'motivumok', 'ALVIL-001.md'), encoding='utf-8') as f:
+        m = re.search(r'RÉS-KEZDET: kivonat -->(.*?)<!-- RÉS-VÉGE', f.read(), re.S)
+    ki.append({'kartya': 'lex.kivonat', 'ig': None, 'leiras': 'az ALVIL-001 lexikonlap kivonata üres volt', 'forras': 'naplok/F268_JAVITAS_2026-12-08.md 5.',
+               'megszunt': bool(m and m.group(1).strip())})
+    jogos = angol.kivetelek()   # az idézett angol fordítás és a cím nem hiba
+    for kid in sorted(angol.SZOCIKK):
+        for s in sorted({x.split('@')[0] for x, h in blokk[kid]['adat'].items() if any((x.split('@')[0], r) not in jogos for r in angol.toredekek(h))}):
+            ki.append({'kartya': kid, 'strong': s, 'ig': None, 'leiras': 'a magyar szócikkben fordítatlan angol részlet maradt', 'forras': 'gépi keresés (angol.py)',
+                       'megszunt': False})
     return ki
 
 
-def csak_mintaolvasas(ut):
-    """A kész adat.json-ban csak az elemjegyzéket és a mintaolvasás tételeit frissíti (a teljes kivonat 7–14 perc)."""
+def csak_hibak(ut):
+    """A kész adat.json-ban csak az elemjegyzéket és az ismert hibákat frissíti (a teljes kivonat 7–14 perc)."""
     with open(ut, encoding='utf-8') as f:
         d = json.load(f)
+    with open(nagy_ut(ut), 'rb') as f:
+        blokk = json.loads(gzip.decompress(f.read()).decode('utf-8'))['blokk']
     regi = {x['id']: x for x in d['elemek']['kartyak']}
     d['elemek'] = jegyzek.jegyzek()
     for x in d['elemek']['kartyak']:   # ezt a kettőt a kivonat számolja
         x['nyelv'], x['megjegyzes'] = regi[x['id']]['nyelv'], regi[x['id']]['megjegyzes']
-    alap = [h for h in d['ismert_hibak'] if h['forras'] != MINTA_FORRAS]
-    d['ismert_hibak'] = alap + mintaolvasas_hibak(alap, {v['ig']: {t['s'] for t in v['el']} for v in d['versek']})
+    d['ismert_hibak'] = ismert_hibak(d['versek'], d['strongok'], blokk)
     kis_ir(ut, d)
     print('kész: %d ismert hiba' % len(d['ismert_hibak']))
 
@@ -1443,7 +1490,8 @@ def epit(db_ut):
             'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'adat_commit': commit, 'db_epites_ts': db_ts,
             'kivonat_parancs': 'python eszkozok/olvaso_kiserlet/kivonat.py --db <pardes.db>', 'jp_visszaeses': k.jp_visszaeses},
         'elemek': jz, 'versek': k.versek_adat(), 'strongok': k.strongok(), 'blokk': blokk, 'valasz': valasz, 'kwic': kwic,
-        'celvers': celvers, 'parhuzamos': k.parhuzamos(), 'kalauz': k.kalauz(), 'konyvek': k.konyvek(), 'ismert_hibak': k.ismert_hibak(blokk)}
+        'celvers': celvers, 'parhuzamos': k.parhuzamos(), 'kalauz': k.kalauz(), 'konyvek': k.konyvek(), 'ismert_hibak': None}
+    adat['ismert_hibak'] = ismert_hibak(adat['versek'], adat['strongok'], blokk)
     return adat, k
 
 
@@ -1454,11 +1502,11 @@ def nagy_ut(ut):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--db')
-    ap.add_argument('--csak-mintaolvasas', action='store_true', help='csak az elemjegyzék és a mintaolvasás tételeinek frissítése a kész adat.json-ban')
+    ap.add_argument('--csak-hibak', action='store_true', help='csak az elemjegyzék és az ismert hibák frissítése a kész adat.json-ban')
     ap.add_argument('--ki', default=KI_ALAP)
     a = ap.parse_args()
-    if a.csak_mintaolvasas:
-        return csak_mintaolvasas(a.ki)
+    if a.csak_hibak:
+        return csak_hibak(a.ki)
     if not a.db:
         ap.error('a --db kötelező')
     t0 = time.time()

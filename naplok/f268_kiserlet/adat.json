@@ -4377,46 +4377,236 @@
  },
  "ismert_hibak": [
   {
-   "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
-   "ig": "Jón 1:3",
-   "leiras": "a rövid jelentés „flotta”, a versben hajó",
+   "forras": "BDB582: „of individual meaning a ship”; TBESH: „ship”; Károli: „hajó” (F268, 2026-12-08)",
+   "helyes": "hajó",
+   "ig": null,
+   "latszik": "flotta",
+   "leiras": "a „flotta” a H0590 szó jelentése",
    "megszunt": false,
+   "mezo": "rovid",
    "strong": "H0591"
   },
   {
-   "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
-   "ig": "Jón 1:4",
-   "leiras": "a rövid jelentés „flotta”, a versben hajó",
+   "forras": "adat/bdb_szakaszok.tsv: nincs H2088 sor (F268, 2026-12-08)",
+   "helyes": "",
+   "ig": null,
+   "kartya": "szo.bdb_apparatus",
+   "latszik": null,
+   "leiras": "a szóhoz nincs BDB-szócikk kötve",
    "megszunt": false,
-   "strong": "H0591"
+   "mezo": "nincs",
+   "strong": "H2088"
   },
   {
-   "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
-   "ig": "Jón 1:5",
-   "leiras": "a rövid jelentés „flotta”, a versben hajó",
+   "forras": "adat/bdb_szakaszok.tsv: nincs H2088 sor (F268, 2026-12-08)",
+   "helyes": "",
+   "ig": null,
+   "kartya": "szo.bdb_angol",
+   "latszik": null,
+   "leiras": "a szóhoz nincs BDB-szócikk kötve",
    "megszunt": false,
-   "strong": "H0591"
+   "mezo": "nincs",
+   "strong": "H2088"
   },
   {
-   "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
+   "forras": "BDB360: „where?”; a verset idéző BDB-pont: „honnan?” (mintaolvasás, 2026-12-24)",
+   "helyes": "hol; melyik; a Jón 1:8-ban: honnan",
+   "ig": null,
+   "latszik": "hová (kérdő)",
+   "leiras": "a szó nem irányt kérdez",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H0335"
+  },
+  {
+   "forras": "BDB366: „only in the compound … whence?”; Károli: „honnan” (mintaolvasás, 2026-12-24)",
+   "helyes": "honnan",
+   "ig": null,
+   "latszik": "hová (kérdő)",
+   "leiras": "a szó csak az eredetet kérdő összetételben áll",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H0370"
+  },
+  {
+   "forras": "BDB1744: „lot”; TBESH: „lot … portion”; Károli: „sorsot”, „sors” (mintaolvasás, 2026-12-24)",
+   "helyes": "sors, sorsvetés; osztályrész",
+   "ig": null,
+   "latszik": "kiosztott",
+   "leiras": "az angol „allotted” félrefordítása",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H1486"
+  },
+  {
+   "forras": "BDB6470: „think … Jonah 1:6”; adat/glosszak_heber_hu.tsv H6245B: „gondolkodni”; Károli: „gondol” (mintaolvasás, 2026-12-24)",
+   "helyes": "gondolni (valakire)",
+   "ig": null,
+   "latszik": "csillogni",
+   "leiras": "a hasonló alakú másik szó jelentése",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H6245"
+  },
+  {
+   "forras": "a magyar BDB 2. pontja: „ország”; Károli: „hazád” (mintaolvasás, 2026-12-24)",
+   "helyes": "ország, haza",
    "ig": "Jón 1:8",
-   "leiras": "a szóhoz nincs BDB-szócikk kötve",
+   "latszik": "föld: talaj",
+   "leiras": "itt nem a talajról van szó",
    "megszunt": false,
-   "strong": "H2088"
+   "mezo": "rovid",
+   "strong": "H0776"
   },
   {
-   "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
-   "ig": "Jón 1:12",
-   "leiras": "a szóhoz nincs BDB-szócikk kötve",
+   "forras": "a verset idéző BDB-pont: „a hajó éppen szét akart (szándékozott) törni”; Károli: „már-már” (mintaolvasás, 2026-12-24)",
+   "helyes": "már-már, kis híján",
+   "ig": "Jón 1:4",
+   "latszik": "kigondolni: számolni",
+   "leiras": "a hajóról szól: majdnem összetört",
    "megszunt": false,
-   "strong": "H2088"
+   "mezo": "rovid",
+   "strong": "H2803"
   },
   {
-   "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
+   "forras": "Károli: „akartad” (mintaolvasás, 2026-12-24)",
+   "helyes": "akarni, tetszeni",
    "ig": "Jón 1:14",
-   "leiras": "a szóhoz nincs BDB-szócikk kötve",
+   "latszik": "gyönyörködni",
+   "leiras": "a vers mondata: „a mint akartad”",
    "megszunt": false,
-   "strong": "H2088"
+   "mezo": "rovid",
+   "strong": "H2654"
+  },
+  {
+   "forras": "Károli: „akartad” (mintaolvasás, 2026-12-24)",
+   "helyes": "akarni, tetszeni",
+   "ig": "Jón 1:14",
+   "latszik": "a. gyönyörködik, kedvét leli, בְּ szóval, személyekben 4Móz 14:8 (J), 2Sám 15:26; 22:20 = Zsolt 18:20, 1Kir 10:9 2Krón 9:8; Zsolt 22:9; 41:12; Ézs 62:4; nem a ló erejében Zsolt 147:10; a gonosz cselekvésében Mal 2:17; a bűnös halálában Ez 18:32; 33:11; de az irgalomban, igazságosságban és igazságban Jer 9:23; חפצתי (לא) באשׁר בחר Ézs 56:4; 65:12; 66:4; nem (tárgyesettel) a bikák vérében 1:11; ׅ (ים זבח; Zsolt 40:7; 51:18, 21, vagy a bűnös halálában Ez 18:23 (a versben kétszer); de חסד szóval Hós 6:6; Mik 7:18, אמת Zsolt 51:8; az ember útjában 37:23; חפץ אשׁר כל 115:3; 135:6; Péld 21:1; חפץ אשׁר Ézs 55:11; Jón 1:14.",
+   "leiras": "a versben szereplő értelem kimaradt a pontból",
+   "megszunt": false,
+   "mezo": "pont",
+   "strong": "H2654"
+  },
+  {
+   "forras": "Károli: „Egymásnak” (mintaolvasás, 2026-12-24)",
+   "helyes": "ki-ki, egymásnak",
+   "ig": "Jón 1:7",
+   "latszik": "férfi",
+   "leiras": "a szó itt osztó értelmű",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H0376"
+  },
+  {
+   "forras": "Károli: „kiki” (3. javítókör, 2026-12-26)",
+   "helyes": "ki-ki",
+   "ig": "Jón 1:5",
+   "latszik": "férfi",
+   "leiras": "a szó itt osztó értelmű",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H0376"
+  },
+  {
+   "forras": "adat/glosszak_heber_hu.tsv H5088: „fogadalom”; Károli: „fogadásokat” (mintaolvasás, 2026-12-24)",
+   "helyes": "fogadalom, az áldozat mellett említve",
+   "ig": "Jón 1:16",
+   "latszik": "5 || עוֺלָה Zsolt 66:13; תּוֺדָה 50:14; 56:13; שְׁלָמִים 4Móz 15:8; szemben a נדבה szóval 3Móz 7:16; 4Móz 15:3; 29:39 (P), 3Móz 22:18, 21, 23; 23:38 (H), 5Móz 12:6, 17; 1Sám 1:21; Jón 1:16.",
+   "leiras": "a pont csak igehelyeket sorol, magyar jelentés nélkül",
+   "megszunt": false,
+   "mezo": "pont",
+   "strong": "H5088"
+  },
+  {
+   "forras": "adat/glosszak_heber_hu.tsv H5680: „héber”; Károli: „Héber” (mintaolvasás, 2026-12-24)",
+   "helyes": "héber (a nép neve)",
+   "ig": "Jón 1:9",
+   "latszik": "b. 1Móz 40:15; 2Móz 1:15 (nőnemű; mindkettő E), 1Sám 13:3; 14:21; 1Móz 43:32 (J); különösen a הָעִבְרִים אֱלֹהֵי 2Móz 3:18; 5:3; 7:16; 9:1, 13; 10:3 (mind J); egyes szám csak הָע ׳אַבְרָם 1Móz 14:13 ׳ע אָנֹ֑כִי Jón 1:9. — ᵐ5 Ἐβραῖος, Ἐβραία, 1Móz 14:13 τῷ περάτῃ. — 1Sám 13:7 olvasd valószínűleg a הַיַּרְדֵּן מַעְבְּרוֺת וְעָֽבְרוּ וגו helyett, ׳וְעִבְרִים (We), vagy jobban, וַיַּעַבְרוּ Dr Kit Löhr; > רַב וְעַם Klo Bu HPS.",
+   "leiras": "a pont csak igehelyeket és egy másik vers szövegkritikáját adja",
+   "megszunt": false,
+   "mezo": "pont",
+   "strong": "H5680"
+  },
+  {
+   "forras": "a magyar BDB a verset idézi: „a matrózok főnöke, azaz kapitány”; adat/glosszak_heber_hu.tsv H7227B: „főnök”; Károli: „mester” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "főnök, mester",
+   "ig": "Jón 1:6",
+   "latszik": "sok",
+   "leiras": "itt a hajósok elöljárója",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H7227"
+  },
+  {
+   "forras": "BDB 2. pont: „szél”; Károli: „szelet” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "szél",
+   "ig": "Jón 1:4",
+   "latszik": "szellem",
+   "leiras": "itt a tengeri szélről van szó",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H7307"
+  },
+  {
+   "forras": "TBESH H7451C: „evil (ethical)”; Károli: „gonoszságuk” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "gonoszság",
+   "ig": "Jón 1:2",
+   "latszik": "nyomorúság: kár",
+   "leiras": "itt erkölcsi rossz; az 1:7-ben és az 1:8-ban a mostani jelentés jó",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H7451"
+  },
+  {
+   "forras": "BDB: „hajít, vet”; TBESH: „to hurl, cast” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "hajítani, vetni",
+   "ig": null,
+   "latszik": "elvetni",
+   "leiras": "az „elvetni” elutasítást vagy magvetést is jelent",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "H2904"
+  },
+  {
+   "forras": "Thayer: „Jonah, the O. T. prophet”; a magyar Thayer: „Jónás, az Ószövetség prófétája” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "Jónás",
+   "ig": null,
+   "latszik": "János",
+   "leiras": "az angol rövid jelentés („John”) másik névé",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "G2495"
+  },
+  {
+   "forras": "TBESG: „a lot … that which is cast or drawn”; a magyar Thayer: „sors” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "sors, sorsvetés; osztályrész",
+   "ig": null,
+   "latszik": "lót",
+   "leiras": "az angol „lot” átírva, magyarul értelmetlen",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "G2819"
+  },
+  {
+   "forras": "TBESG: „to fall”; a magyar Thayer: „esni”; Károli: „esék” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "esni",
+   "ig": null,
+   "latszik": "összeomlani",
+   "leiras": "a sorsról áll: „Jónásra esék”",
+   "megszunt": false,
+   "mezo": "rovid",
+   "strong": "G4098"
+  },
+  {
+   "forras": "BDB3870, 2. pont: „repeated … to signify the completeness of the correspondency between two objects” (3. ellenőrzés, 2026-12-24)",
+   "helyes": "ismételve (כְּ … כְּ): két dolog teljes megfelelését fejezi ki",
+   "ig": null,
+   "latszik": "R. n",
+   "leiras": "a 2. pont helyén egy másik mondat utolsó szavai állnak",
+   "megszunt": false,
+   "mezo": "szocikk",
+   "strong": "H9004"
   },
   {
    "forras": "naplok/F268_JAVITAS_2026-12-08.md 5.",
@@ -4424,76 +4614,6 @@
    "kartya": "lex.kivonat",
    "leiras": "az ALVIL-001 lexikonlap kivonata üres volt",
    "megszunt": true
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:8",
-   "leiras": "félrevezető: a rövid jelentés „hová”, a szó jelentése hol, Jón 1:8-ban: honnan",
-   "megszunt": false,
-   "strong": "H0335"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:8",
-   "leiras": "félrevezető: a rövid jelentés „föld: talaj”, a versben ország, haza",
-   "megszunt": false,
-   "strong": "H0776"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:7",
-   "leiras": "félrevezető: a rövid jelentés „kiosztott”, a szó jelentése sors, sorsvetés",
-   "megszunt": false,
-   "strong": "H1486"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:8",
-   "leiras": "félrevezető: a rövid jelentés „hová”, Jón 1:8-ban: honnan",
-   "megszunt": false,
-   "strong": "H0370"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:6",
-   "leiras": "félrevezető: a rövid jelentés „csillogni” a hasonló alakú másik szóé; itt: gondolni valakire",
-   "megszunt": false,
-   "strong": "H6245"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:4",
-   "leiras": "pontatlan: a rövid jelentés „kigondolni: számolni” homályos; itt: már-már, kis híján",
-   "megszunt": false,
-   "strong": "H2803"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:16",
-   "leiras": "pontatlan: a jelentéspont csak igehelyek listája, magyar jelentés nélkül",
-   "megszunt": false,
-   "strong": "H5088"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:14",
-   "leiras": "pontatlan: a vers „a mint akartad” értelme (akarni, tetszeni) hiányzik",
-   "megszunt": false,
-   "strong": "H2654"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:7",
-   "leiras": "pontatlan: a „férfi” itt osztó értelmű: ki-ki, egymásnak",
-   "megszunt": false,
-   "strong": "H0376"
-  },
-  {
-   "forras": "mintaolvasás, 2026-12-24 (mintaolvasas.tsv)",
-   "ig": "Jón 1:9",
-   "leiras": "pontatlan: a jelentéspont csak igehelylista és egy másik vers szövegkritikája",
-   "megszunt": false,
-   "strong": "H5680"
   }
  ],
  "kalauz": {
@@ -5144,7 +5264,7 @@
   "jp_visszaeses": 18,
   "kivonat_parancs": "python eszkozok/olvaso_kiserlet/kivonat.py --db <pardes.db>",
   "proveniencia": "scope=Jón 1, 16 vers | forras=pardes.db (sqlite_epit.py --mod teljes), konkordancia/*.tsv, naplok/ jegyzékek | ts=2026-12-24T14:12:36Z (adatbázis-építés)",
-  "ts": "2026-12-24T22:08:08Z"
+  "ts": "2026-12-26T14:23:51Z"
  },
  "parhuzamos": {
   "Jón 1:1": {

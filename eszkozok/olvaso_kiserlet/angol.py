@@ -31,7 +31,7 @@ OSZLOP = {
 SZOVEG = {('div', 'szoveg')}
 ELEM = {
     'szo.lsj': SZOVEG, 'szo.sece_g': SZOVEG, 'szo.sece_h': SZOVEG, 'szo.thayer': SZOVEG, 'szo.tbesg': SZOVEG, 'szo.tw_g': SZOVEG | {('h4', '')}, 'szo.tw_h': SZOVEG | {('h4', '')},
-    'szo.ubs_dntg': {('p', '')}, 'szo.ebben': {('span', 'dom')},
+    'szo.ebben': {('span', 'dom')},
 }
 # a magyar fordításban benn maradt angol töredék: csak ezekben a szótárakban jelölhető szövegcsomónként (máshol a kapu buktat)
 SZOCIKK = {'szo.bdb_apparatus', 'szo.bdb_angol', 'szo.magyar_gorog'}
@@ -52,10 +52,13 @@ HU_BETU = re.compile('[őűáéíóöúü]', re.IGNORECASE)
 @functools.lru_cache(maxsize=None)
 def magyar_szavak():
     """Az ékezet nélküli magyar szavak („mi”, „amelyet”, „legyenek”): a Károli-szöveg szókészlete a King James szókészlete nélkül."""
-    def szavak(nev):
-        with open(os.path.join(GYOKER, 'konkordancia', nev), encoding='utf-8-sig') as f:
-            return set(re.findall(r'[^\W\d_]{2,}', f.read().lower()))
-    return szavak('Karoli_1908.tsv') - szavak('KJV_teljes_szoveg.tsv') - EN_SZO
+    return _szavak('Karoli_1908.tsv') - _szavak('KJV_teljes_szoveg.tsv') - EN_SZO
+
+
+@functools.lru_cache(maxsize=None)
+def _szavak(nev):
+    with open(os.path.join(GYOKER, 'konkordancia', nev), encoding='utf-8-sig') as f:
+        return set(re.findall(r'[^\W\d_]{2,}', f.read().lower()))
 
 
 class Csomo:
@@ -127,6 +130,53 @@ def toredekek(html):
     return [x.szoveg() for x in Fa(html).gyoker.bejar() if 'en-maradek' in x.osztaly()] if html and 'en-maradek' in html else []
 
 
+UBS_JEL = re.compile(r'\{L:([^<>{}]*)(?:<[^<>]*>)?\}(?:\[[a-z]\])?')
+UBS_KOD = re.compile(r'\s*\{(?:N|D):[^{}]*\}')
+UBS_VERS = re.compile(r'\{S:(\d{3})(\d{3})(\d{3})\d*\}')
+
+
+@functools.lru_cache(maxsize=None)
+def _konyvek():
+    """A 66 könyv magyar rövidítése a Biblia sorrendjében (az UBS háromjegyű könyvszáma szerint)."""
+    with open(os.path.join(GYOKER, 'konkordancia', 'Konyv_normalizalo_tabla.tsv'), encoding='utf-8-sig') as f:
+        ki = [x.split('\t')[1] for x in f if x.strip() and not x.startswith('#')][1:67]
+    if ki[0] != '1Móz' or ki[39] != 'Mt' or ki[65] != 'Jel':
+        raise RuntimeError('a könyvtábla sorrendje nem a várt')
+    return ki
+
+
+def tiszta(html):
+    """A nyers forrásjelek nélkül: a TBESH dőlt betűs jele elem lesz, az UBS belső kódja (lábjegyzet- és doménszám) eltűnik, a szó megmarad."""
+    if not html:
+        return html
+    html = re.sub(r'&lt;(/?i)&gt;', r'<\1>', html)
+    if not re.search(r'\{[A-Z]:', html):
+        return html
+    fa = Fa(html).gyoker
+    for cs in fa.bejar():
+        for i, g in enumerate(cs.gy):
+            if isinstance(g, str):
+                g = UBS_KOD.sub('', UBS_JEL.sub(r'\1', g))
+                cs.gy[i] = UBS_VERS.sub(lambda m: '%s %d:%d' % (_konyvek()[int(m.group(1)) - 1], int(m.group(2)), int(m.group(3))), g)
+    return html_ir(fa)
+
+
+def _ubs_nyelv(div):
+    """Az UBS DNTG egy jelentése: ahol van magyar fordítás, csak a domén angol; ahol nincs, az egész bekezdés. Az ékezet nélküli magyar
+    glosszát („Szellem; Isten Szelleme”) a mellette álló magyar meghatározás és az angol szókészlet hiánya igazolja."""
+    bek = [(p, ''.join(x if isinstance(x, str) else x.szoveg() if x.tag == 'b' else '' for x in p.gy))
+           for p in div.gy if isinstance(p, Csomo) and p.tag == 'p' and 'megj' not in p.osztaly()]
+    van = any(HU_BETU.search(t) for _, t in bek)
+    for p, t in bek:
+        if not HU_BETU.search(t) and not (van and not set(re.findall(r'[^\W\d_]{2,}', t.lower())) & _szavak('KJV_teljes_szoveg.tsv')):
+            _angolra(p)
+            continue
+        p.attr['class'] = ' '.join(p.osztaly() + ['hu-ford'])
+        for x in p.gy:
+            if isinstance(x, Csomo) and x.tag == 'span' and 'azonosító' not in x.szoveg():
+                _angolra(x)
+
+
 def _angolra(cs):
     """Jelöli az elemet, ha van benne latin betűs szó, és nincs benne már jelölt angol rész (ott a külső szöveg magyar)."""
     if not re.search(r'[A-Za-z]{2}', cs.szoveg()) or any(x.attr.get('lang') == 'en' for x in cs.bejar()):
@@ -158,6 +208,8 @@ def jelol(kid, html):
         for tag, oszt in ELEM.get(alap, ()):
             if cs.tag == tag and (not oszt or oszt in cs.osztaly()) and not {'forras', 'megj'} & set(cs.osztaly()):
                 _angolra(cs)
+        if alap == 'szo.ubs_dntg' and 'ubs-jelentes' in cs.osztaly():
+            _ubs_nyelv(cs)
         if alap == 'szo.ebben' and 'ubs' in cs.osztaly() and 'még nincs' in cs.szoveg():
             for x in cs.gy:
                 if isinstance(x, Csomo) and 'gl' in x.osztaly():

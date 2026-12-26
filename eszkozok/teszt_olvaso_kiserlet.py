@@ -4,7 +4,7 @@
 
 Egy kis, kézzel írt egyversnyi adaton: a jó eset átmegy, és minden hibaosztály (angol glossza, nyelvtani fejrész, szakszó, nyers kód,
 rossz írottszó-határ, sablonjel, jelöletlen angol, hiányzó blokk, rossz „Ebben a versben” kártya, hibás kártyasor, elemhez kötött kiejtés, címkézetlen
-hibás jelentés, csak az Újszövetségből számolt görög szó) bukik. A BDB-összefűzést (`folytatas.py`) kézi mintán és a H0595 valódi sorain méri.
+hibás jelentés, csak az Újszövetségből számolt görög szó) bukik. A BDB-összefűzést (`folytatas.py`) kézi mintán és a H0595 sorainak rögzített másolatán méri.
 Futtatás: python eszkozok/teszt_olvaso_kiserlet.py
 """
 import base64
@@ -13,6 +13,8 @@ import gzip
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -76,6 +78,15 @@ def html(d, kartyak=None):
                 IG, folyo, kartyak, hk, kis, nagy)
 
 
+def hiba(**m):
+    return dict({'strong': 'H1961', 'ig': IG, 'mezo': 'rovid', 'latszik': 'lenni', 'helyes': 'lőn', 'leiras': 'x', 'forras': 'y', 'megszunt': False}, **m)
+
+
+def felulet_js():
+    with open(os.path.join(os.path.dirname(os.path.abspath(kapu.__file__)), 'sablon.js'), encoding='utf-8') as f:
+        return f.read()
+
+
 class KapuTeszt(unittest.TestCase):
     def setUp(self):
         self._e = kapu.ELEMSZAM
@@ -130,7 +141,7 @@ class KapuTeszt(unittest.TestCase):
         """A hibás jelentés minden táblázatban a közös `data-jel` jelet viseli; a jel nélküli sor bukik."""
         def valt(cella):
             def f(d):
-                d['ismert_hibak'] = [{'strong': 'H1961', 'ig': IG, 'leiras': 'x', 'forras': 'y', 'megszunt': False}]
+                d['ismert_hibak'] = [hiba()]
                 d['strongok'] = {'H1961': {'hu': 'lenni'}}
                 d['blokk']['vers.x']['adat'][IG] = '<table><tr><td><a data-strong="H1961">H1961</a></td><td>%s</td></tr></table>' % cella
             return f
@@ -147,7 +158,73 @@ class KapuTeszt(unittest.TestCase):
                 a[IG] = a[IG].replace('<table>', '<table><tr><th>Strong</th><th>%s</th></tr>' % fej)
             return g
         self.assertIn('HIBACIMKE', self.kodok(fejjel('Rövid jelentés')))
-        self.assertEqual(self.kodok(fejjel('Károli-szó')), set())   # a Károli szava azonos lehet a jelentéssel
+        self.assertEqual(self.kodok(fejjel('Károli-szó')), {'HIBAJEGYZEK'})   # a Károli szava azonos lehet a jelentéssel; címkét így semmi nem kap
+
+    def test_cimke_csak_a_hibas_szovegen(self):
+        """A címke a hibás szövegre kerül: a görög kulcsú sor héber jelentésére is, a szó jó rövid jelentésére és más versére nem."""
+        jel = '<table><tr><td><span class="jelentes" data-jel="H1961@%s">%s</span></td></tr></table>'
+
+        def valt(h, html_, kid='vers.x', kulcs=IG):
+            def f(d):
+                d['ismert_hibak'] = [h]
+                d['strongok'] = {'H1961': {'hu': 'lenni'}, 'G1096': {'hu': 'lenni valamivé'}}
+                d['versek'][0]['el'][1].update(lxx_s='G1096', jp={'o': 'bdb_idezi', 'szoveg': 'lőn Jón 1:1.', 'utvonal': 'x'})
+                d['blokk'][kid]['adat'][kulcs] = html_
+            return f
+
+        def pd3(html_):
+            def f(d):
+                valt(hiba(mezo='pont', latszik='lőn Jón 1:1.'), None)(d)
+                kapu.ELEMSZAM['lekerdezesek'] = 1
+                d['elemek']['lekerdezesek'] = [{'id': 'PD3'}]
+                d['valasz']['PD3'] = {'hatokor': 'szo', 'adat': {'G1096@' + IG: html_}}
+            return f
+        self.assertEqual(self.kodok(valt(hiba(), jel % (IG, 'lenni'))), set())
+        # PD3: a görög szó válaszában a héber pár hibás szövege jel nélkül (a 3. ellenőrzés 1. eltérése), illetve jellel
+        self.assertIn('HIBACIMKE', self.kodok(pd3('<table><tr><th>Jelentés</th></tr><tr><td>lőn Jón 1:1.</td></tr></table>')))
+        self.assertNotIn('HIBACIMKE', self.kodok(pd3(jel % (IG, 'lőn Jón 1:1.'))))
+        # a jelentéspont hibája a jó rövid jelentésre írva (2. eltérés): bukik
+        self.assertIn('HIBACIMKE', self.kodok(valt(hiba(mezo='pont'), jel % (IG, 'lenni'))))
+        # a jel idegen szövegen áll
+        self.assertIn('HIBACIMKE', self.kodok(valt(hiba(), jel % (IG, 'menni'))))
+        self.assertIn('HIBAJEGYZEK', self.kodok(valt(hiba(helyes=''), jel % (IG, 'lenni'))))
+        hibak = [hiba(), hiba(strong='H2904', ig=None, latszik='elvetni'), hiba(strong='H5088', mezo='pont', latszik='5 lista Jón 1:16.')]
+        esetek = [('H1961', IG, 'lenni', 1), ('H1961', 'Jón 1:7', 'lenni', 0), ('H1961', None, 'lenni', 0), ('H1961', IG, 'támadni', 0),
+                  ('H2904', None, 'elvetni', 1), ('H2904', 'Jón 1:4', ' elvetni ', 1), ('H5088', IG, 'fogadalom', 0), ('H5088', IG, '5 lista  Jón 1:16', 1)]
+        self.assertEqual([len(kapu.szoveg_hibai(hibak, *e[:3])) for e in esetek], [e[3] for e in esetek])
+        node = shutil.which('node')
+        if not node:
+            self.skipTest('nincs node: a felület saját függvénye nem futtatható')
+        js = felulet_js()
+        kod = ''.join(re.search(r'^function %s\(.*?^}\n|^function %s\(.*}\n' % (n, n), js, re.M | (re.S if n == 'szovegHibai' else 0)).group(0) for n in ('hibaSzovege', 'szovegHibai'))
+        kod += 'var b = JSON.parse(require("fs").readFileSync(0, "utf8"));\nconsole.log(JSON.stringify(b.esetek.map(function (e) { return szovegHibai(b.hibak, e[0], e[1], e[2]).length; })));'
+        ki = subprocess.run([node, '-e', kod], input=json.dumps({'hibak': hibak, 'esetek': esetek}), capture_output=True, text=True, encoding='utf-8', check=True).stdout
+        self.assertEqual(json.loads(ki), [e[3] for e in esetek])
+
+    def test_kiemeles_egesz_szon(self):
+        """A konkordancia kiemelése a pár egész szaván áll: „e” nem az „Egymásnak” része."""
+        def valt(karoli, h):
+            def f(d):
+                d['celvers'][IG] = 'Egymásnak: mi miatt van e veszedelem'
+                d['kwic']['H1961'] = {'ossz': 1, 'sorok': [{'ig': IG, 'karoli': karoli, 'h': h}]}
+            return f
+        self.assertEqual(self.kodok(valt('e', [[24, 25]])), set())
+        self.assertEqual(self.kodok(valt(None, [])), set())
+        self.assertIn('KIEMELES', self.kodok(valt('E', [[0, 1]])))
+        self.assertIn('KIEMELES', self.kodok(valt('e', [])))
+
+    def test_nyers_jel(self):
+        """A forrás belső jele nem kerül az olvasó elé; a magyar UBS-fordítás nem „angol eredeti”."""
+        self.assertEqual(angol.tiszta('<p>&lt;i&gt;a.vad&lt;/i&gt; {L:αἷμα&lt;SDBG:αἷμα:000000&gt;}[a] {D:8.64} x{N:001} ({S:04001203900042})</p>'),
+                         '<p><i>a.vad</i> αἷμα x (Mt 12:39)</p>')
+
+        def valt(d):
+            d['blokk']['vers.x']['adat'][IG] = '<p>&lt;i&gt;a.vad&lt;/i&gt;</p>'
+        self.assertIn('NYERSJEL', self.kodok(valt))
+        ubs = '<div class="ubs-jelentes"><p><b>1. %s</b> · <span class="megj">Name</span></p><p>%s</p></div>'
+        hu = angol.jelol('szo.ubs_dntg', ubs % ('Szellem', 'a Szentháromság harmadik személye'))
+        self.assertEqual((hu.count('hu-ford'), hu.count('lang="en"')), (2, 1))
+        self.assertEqual(angol.jelol('szo.ubs_dntg', ubs % ('blood', 'red liquid')).count('lang="en"'), 2)
 
     def test_gorog_osszes_vers(self):
         def valt(h, reszek=((35, 35), (1, 1)), sorok=1):
@@ -237,9 +314,10 @@ class KapuTeszt(unittest.TestCase):
         self.assertEqual(sorok[2]['szoveg'], 'and Gen 3:10; 7:4)')   # a bemenet (az angol eredeti) nem változik
 
     def test_h0595(self):
-        """A szerkesztő példája (H0595): a valódi táblákból a magyar kártya egyetlen sora sem az angol szöveg."""
-        sorok = [r for r in kapu.tsv('adat/bdb_szakaszok.tsv') if r['strong'] == 'H0595']
-        hu = {r['sorszam']: r for r in kapu.tsv('adat/bdb_szakasz_hu.tsv') if r['strong'] == 'H0595'}
+        """A szerkesztő példája (H0595): a magyar kártya egyetlen sora sem az angol szöveg (rögzített másolaton, nem az élő táblán)."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(kapu.__file__)), 'minta_h0595.json'), encoding='utf-8') as f:
+            minta = json.load(f)
+        sorok, hu = minta['sorok'], minta['hu']
         uj, uj_hu = folytatas.osszefuz(sorok, hu)
         test = ' '.join(uj_hu[r['sorszam']]['szoveg_hu'] if r['sorszam'] in uj_hu else r['szoveg'] for r in uj if r['utvonal'] != 'cim')
         self.assertIn('két párhuzamos képzés', test)
@@ -252,7 +330,7 @@ class KapuTeszt(unittest.TestCase):
             sorok = f.read().split('\n')
         for sor in sorok:
             if re.search(r'\b(?:itt|szoHu)\(\w|\b(?:st|x|D\.strongok\[\w+\])\.hu\b', sor) and not re.match(r'function (?:itt|szoHu)\(', sor):
-                self.assertTrue('jelentes(' in sor or 'toLowerCase()' in sor, sor)
+                self.assertTrue('jelentes(' in sor or 'szovegHibai(' in sor or 'toLowerCase()' in sor, sor)
         self.assertEqual(sum('jelolHiba(' in s for s in sorok), 3)
 
     def test_felulet_nevutkozes(self):
