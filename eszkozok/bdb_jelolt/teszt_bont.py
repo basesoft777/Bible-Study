@@ -5,12 +5,16 @@ Futtatás: python eszkozok/bdb_jelolt/teszt_bont.py   (a táblás és a determin
 adat/bdb_szakaszok.tsv-t olvassa; a determinizmus-teszt kb. fél perc, a --ellenoriz módot hívja).
 """
 import collections
+import glob
+import hashlib
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -188,6 +192,76 @@ class Tabla(unittest.TestCase):
             self.assertIn('| ts=', s['proveniencia'])
 
 
+def beolvaszto_naplo():
+    """{(strong, sorszám): a `naplok/BEOLVASZTAS/*/naplo.tsv` sorai az adat/bdb_szakaszok.tsv-re}, időrendben (a láncok a
+    legkésőbbi `ts=`-ük szerint). A visszavont csere és a `visszavonas` sora is benne van: a visszafejtés mindkettőt lépi."""
+    lancok = []
+    for ut in glob.glob(os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', '*', 'naplo.tsv')):
+        with open(ut, encoding='utf-8', newline='') as f:
+            s = [x.split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
+        sorok = [dict(zip(s[0], x)) for x in s[1:]]
+        sorok = [r for r in sorok if r['tabla'] in ('adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv')]
+        if sorok:
+            lancok.append((max(re.findall(r'ts=(\S+)', ' '.join(r['proveniencia'] for r in sorok)), default=''), ut, sorok))
+    ki, cel = collections.defaultdict(list), {}
+    for _ts, _ut, sorok in sorted(lancok, key=lambda x: x[:2]):
+        for r in sorok:
+            if r['tabla'] == 'adat/bdb_szakaszok.tsv':
+                k = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
+                cel[r['azon']] = (k['strong'], k['sorszam'])
+                ki[cel[r['azon']]].append(r)
+            elif r['mezo'] == 'forras_hash' and r['vonatkozik'] in cel:     # a szakasz hash-e a csere előtt / után
+                ki[cel[r['vonatkozik']]].append(r)
+    return ki
+
+
+def visszafejt(cellak, sorok):
+    """A szakasz mai celláiból ({mező: szöveg}) a naplósorokat fordított sorrendben visszavéve az alap cellái; None, ha egy
+    `uj` nem a napló `pozicio`-ján áll, vagy a visszafejtett szakasz hash-e nem a napló kiinduló `forras_hash`-e."""
+    ki, elso, hashek = dict(cellak), None, {}
+    for r in reversed(sorok):
+        if r['mezo'] == 'forras_hash':
+            hashek.setdefault(r['vonatkozik'], set()).add(r['regi'])
+            continue
+        p, szoveg = int(r['pozicio']), ki[r['mezo']]
+        if szoveg[p:p + len(r['uj'])] != r['uj']:
+            return None
+        ki[r['mezo']] = szoveg[:p] + r['regi'] + szoveg[p + len(r['uj']):]
+        if r['fajta'] == 'csere':
+            elso = r['azon']
+    if elso in hashek:                                      # a napló a legelső csere előtti hash-t is adja
+        x = ' '.join(y for y in (ki.get('jel'), ki.get('szoveg')) if y)
+        if hashlib.sha1(x.encode('utf-8')).hexdigest() not in hashek[elso]:
+            return None
+    return ki
+
+
+class Visszafejtes(unittest.TestCase):
+    """A `Nezet` naplós kivételének ellenpéldái, kis mintán."""
+
+    ALAP = {'jel': '', 'szoveg': 'Ezra 5:28 és Dan 1:1'}
+    SOROK = [{'azon': 'a-1', 'fajta': 'csere', 'mezo': 'szoveg', 'pozicio': '0', 'regi': 'Ezra', 'uj': 'Dan'},
+             {'azon': 'a-2', 'fajta': 'csere', 'mezo': 'szoveg', 'pozicio': '16', 'regi': '1:1', 'uj': '12:12'}]
+    MAI = {'jel': '', 'szoveg': 'Dan 5:28 és Dan 12:12'}
+
+    def test_egyezo_naplo_atenged(self):
+        self.assertEqual(visszafejt(self.MAI, self.SOROK), self.ALAP)
+
+    def test_naplosor_nelkuli_elteres_bukik(self):
+        self.assertNotEqual(visszafejt(self.MAI, []), self.ALAP)
+        kezi = dict(self.MAI, szoveg=self.MAI['szoveg'].replace('5:28', '5:29'))     # naplózott szakaszban, napló mellett
+        self.assertNotEqual(visszafejt(kezi, self.SOROK), self.ALAP)
+
+    def test_naplosor_de_mas_a_cella(self):
+        self.assertIsNone(visszafejt(dict(self.MAI, szoveg='Dan 5:28 és Dan 12:13'), self.SOROK))
+
+    def test_a_hash_ter_el(self):
+        h = hashlib.sha1(self.ALAP['szoveg'].encode('utf-8')).hexdigest()
+        sor = {'mezo': 'forras_hash', 'vonatkozik': 'a-1', 'regi': h}
+        self.assertEqual(visszafejt(self.MAI, self.SOROK + [sor]), self.ALAP)
+        self.assertIsNone(visszafejt(self.MAI, self.SOROK + [dict(sor, regi='0' * 40)]))
+
+
 class Nezet(unittest.TestCase):
     """nezet_general.py a gondozott táblán (DT-F107c (d))."""
 
@@ -209,6 +283,25 @@ class Nezet(unittest.TestCase):
         nyers = {st: v for st, v in nezet.items() if all(x.get('eredet', 'nyers') == 'nyers' for x in tab[st])}
         self.assertGreater(len(nyers), 0)
         strong, szakasz, szoveg, (mai, tsv), gazda = self.NYITOTT
+        # F241-KI23.5: a beolvasztó nem írja az `eredet`-et (pótlása a beolvasztó javításával, kiadás után): az eltérő
+        # szócikk akkor nem számít nyersnek, ha a naplóból visszafejtett alapja a nyers TSV-vel egyezik
+        naplo, igazolt = beolvaszto_naplo(), set()
+        jelolt = {st for st in set(nyers) - {strong} if any((st, x['sorszam']) in naplo for x in tab[st])}
+        with open(self.ng.TSV, encoding='utf-8', newline='') as f:
+            sorai = f.read().split('\n')
+        # az `osszevet` hívásonként a teljes TSV-t olvassa: a jelöltekre szűkített másolattal gyors
+        with tempfile.TemporaryDirectory() as d:
+            mini = os.path.join(d, 'mini.tsv')
+            with open(mini, 'w', encoding='utf-8', newline='') as f:
+                f.write('\n'.join(sorai[:1] + [x for x in sorai[1:] if x.split('\t')[0] in jelolt]))
+            with mock.patch.object(self.ng, 'TSV', mini):
+                for st in jelolt:
+                    if 'egyeb' not in self.ng.osszevet({st: nyers[st]}, tab)[0]:
+                        continue
+                    alap = [visszafejt(x, naplo.get((st, x['sorszam']), [])) for x in tab[st]]
+                    if None not in alap and 'egyeb' not in self.ng.osszevet({st: self.ng.strong_nezet(alap)[0]}, tab)[0]:
+                        igazolt.add(st)
+        nyers = {st: v for st, v in nyers.items() if st not in igazolt}
         self.assertIn(strong, nyers, 'elavult nyitott tétel (%s): %s már nem nyers szócikk' % (gazda, strong))
         sorok = [x['szoveg'] for x in tab[strong] if str(x['sorszam']) == szakasz]
         self.assertEqual(sorok, [szoveg], 'a nyitott tétel (%s) szövege megváltozott: %s sz%s' % (gazda, strong, szakasz))
@@ -251,6 +344,8 @@ class NaplozottJavitasok(unittest.TestCase):
                 ('H7843', '2', 'Ethiopic', 'Ethiopic […]'), ('H7843', '2', 'Arabic', 'Arabic […]'),
                 ('H6310', '25', 'מֻּמֵּהּ', 'פֻּמֵּהּ'),
                 ('H6588', '11', 'יִמַּמְּאוּ', 'יִפַּמְּאוּ')}       # ma יִטַּמְּאוּ, két tanúval (listak/ellenori_kor_tiltott.tsv)
+    # F241-KI23.5: a naplózott alakot a csere-lista tovább javította: {sor: a mai alak, amelynek állnia kell}
+    KI235_FELULIRT = {('H4803', '7', '9:33,', '9:3,'): 'Ezek 21:33, + Ezek 21:20'}     # ki23_5.tsv: Ezra 9:3 → Ezek 21:33
 
     @classmethod
     def setUpClass(cls):
@@ -281,7 +376,22 @@ class NaplozottJavitasok(unittest.TestCase):
             lista = self.nyitott.get((s['strong'], s['sorszam']), [])
             if not any(alak in vaz(t) for t in NY.javitott_valtozatok(szoveg, lista)):
                 hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
-        self.assertEqual(hianyzik, self.FELULIRT)
+        self.assertEqual(hianyzik, self.FELULIRT | set(self.KI235_FELULIRT))
+        for (strong, szakasz, _f, _j), mai in self.KI235_FELULIRT.items():
+            self.assertIn(mai, self.tab[(strong, szakasz)]['szoveg'], '%s sz%s' % (strong, szakasz))
+
+    def test_a_ki235_altal_atirt_nyitott_helyek(self):
+        hu = self._magyar()
+        for nyelv, strong, szakasz, _mai, uj, eltunt, _nyitott, sor in NY.KI235:
+            if nyelv == 'angol':
+                r = self.tab[(strong, szakasz)]
+                szoveg = ' '.join(y for y in (r['jel'], r['szoveg']) if y)
+            else:
+                szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
+            hol = '%s %s %s (ki23_5.tsv %s)' % (nyelv, strong, szakasz, sor)
+            self.assertIn(uj, szoveg, hol)
+            # számra végződő eltűnt alak hosszabb számban nem számít
+            self.assertNotRegex(szoveg, re.escape(eltunt) + (r'(?!\d)' if eltunt[-1].isdigit() else ''), hol)
 
     def test_a_nyitott_cserek_a_mai_alakkal_allnak(self):
         for (strong, szakasz), lista in self.nyitott.items():
@@ -289,10 +399,15 @@ class NaplozottJavitasok(unittest.TestCase):
             for d in lista:
                 self.assertIn(d['mai_alak'], ' '.join(y for y in (sor['jel'], sor['szoveg']) if y), '%s sz%s' % (strong, szakasz))
 
-    def test_a_nyitott_magyar_cserek_a_mai_alakkal_allnak(self):
+    @staticmethod
+    def _magyar():
         with open(os.path.join(GYOKER, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
             s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
-        hu = {(d['strong'], d['jelentes_szam']): d['forditas_hu'] for d in (dict(zip(s[0], x)) for x in s[1:]) if d['szotar'] == 'BDB'}
+        return {(d['strong'], d['jelentes_szam']): d['forditas_hu']
+                for d in (dict(zip(s[0], x)) for x in s[1:]) if d['szotar'] == 'BDB'}
+
+    def test_a_nyitott_magyar_cserek_a_mai_alakkal_allnak(self):
+        hu = self._magyar()
         for (strong, szakasz), lista in NY.cserek('magyar').items():
             szoveg = hu.get((strong, szakasz), hu.get((strong, 'sz' + szakasz)))
             self.assertIsNotNone(szoveg, '%s %s' % (strong, szakasz))

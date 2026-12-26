@@ -192,7 +192,8 @@ def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
 # Név szerint nyitott tétel (nem hiba és nem nulla; DT1166): a hely nem eldönthető, ezért nincs javítás, de a számláló sem
 # viseli. Kulcs: ahogy a számláló a találatot írja („<Strong> <forrás-alak>”). A kulcs elavul, ha a hivatkozás kikerül a
 # magyar szövegből: akkor a nyitott sorban sem szerepel.
-KONYVFELOLDAS_NYITOTT = {'H5462 Eccl 12:14': 'DT1166 (egyetlen H5462-token a Prédikátorban; a szócikk a 12:4-et máshol nem idézi)'}
+# A H5462 (Préd 12:14) két tanúval 12:4-re javítva, ezért a lista üres (DT-F241kibdcd, a DT1202 (2) pontja helyett).
+KONYVFELOLDAS_NYITOTT = {}
 
 
 def konyvfeloldas_jeloltek(gy):
