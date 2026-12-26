@@ -16,15 +16,15 @@ b	forras_javit	eszkozok/thayer_jelolt/forras_javit.py --ellenoriz	igen	-
 b	kivett_javitosorok	naplok/BEOLVASZTAS/thayer/kivett_javitosorok.py --alap {alap}	igen	hiányzik:? 0\b
 c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	NÉGY SZÁM bdb_igehely:
 c	olvaso	naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap {alap} --ki {ki}	igen	romlott hely: 0\b
-c	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b
+c	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py c --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 jel	negy.ki23_7	naplok/BEOLVASZTAS/foproba/negy.py ki23_7	igen	NÉGY SZÁM ki23_7: OK;.*2/2
 jel	negy.ki23_7h	naplok/BEOLVASZTAS/foproba/negy.py ki23_7h	nem	1/1.*1/1.*0/0.*0/1
 jel	negy.ki23_7j	naplok/BEOLVASZTAS/foproba/negy.py ki23_7j	nem	8149/8190.*9178/9234.*0/0.*12668/13345
 jel	negy.ki23_7k	naplok/BEOLVASZTAS/foproba/negy.py ki23_7k	nem	174/174.*119/119.*0/0.*131/133
-jel	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b
+jel	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jel --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 adatok	negy.ki16_7	naplok/BEOLVASZTAS/foproba/negy.py ki16_7	nem	NÉGY SZÁM ki16_7:
-adatok	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b
-jeloles	olvaso_bdb	eszkozok/zarolista.py --bdb-olvaso --elotte {elotte} --utana .	igen	romlott hely: 0\b
+adatok	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py adatok --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
+jeloles	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jeloles --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 jeloles	sornaplo_vissza	naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py	igen	-
 jeloles	folytatas_teszt	eszkozok/teszt_bdb_folytatas.py	igen	-
 jeloles	vers_jelentes_teszt	-m unittest discover -s eszkozok/olvaso_szerver -p teszt_bdb_vers_jelentes.py -k test_regi_oszlopok_bajtra_azonosak	igen	OK
