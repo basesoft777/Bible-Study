@@ -275,7 +275,9 @@ class Folyamat(Alap):
         self.assertEqual(len(T.jsonl_olvas(T.ut('valaszok.jsonl'))), 1)
 
 
-B_STRONGOK = ['G0540', 'G1944', 'G0086']      # kész sonnet szakaszos fordítások: kicsi, kicsi, közepes
+# kész sonnet szakaszos fordítások: kicsi, kicsi, közepes. A G5408 a G1944 helyén áll (F241-KI23.4): a G1944 beírt szövegében a
+# könyvnév kétszer nem íródik ki újra, ezért abból nem épül a 11_konyvek kapun átmenő válasz; a G5408-ban nincs „…” idézőjel sem
+B_STRONGOK = ['G0540', 'G5408', 'G0086']
 
 
 def b_hamis_valasz(strongok, hianyzo=()):
@@ -300,7 +302,7 @@ class BUt(Alap):
         self.assertEqual(egyedi, ['G2532', 'G4151'])
         cs, _ = T.b_csoportok_epit(B_STRONGOK, ix, b_db=2)      # a Strong-szám korlát
         self.assertEqual(cs, {'B001': B_STRONGOK[:2], 'B002': B_STRONGOK[2:]})
-        cs, _ = T.b_csoportok_epit(B_STRONGOK, ix, b_kar=1000)      # a forráskarakter-korlát (222 + 345 + 1786)
+        cs, _ = T.b_csoportok_epit(B_STRONGOK, ix, b_kar=1000)      # a forráskarakter-korlát (222 + 325 + 1786)
         self.assertEqual(cs, {'B001': B_STRONGOK[:2], 'B002': B_STRONGOK[2:]})
 
     def test_b_prompt_strongonkenti_resze_bajtra_azonos_az_egy_strongossal(self):
@@ -391,7 +393,7 @@ class BUt(Alap):
 
     def test_hianyzo_strong_javitando_es_csoportosan_javul(self):
         """F07 M0 (b): a B-válaszból hiányzó kicsi/közepes Strong friss kérésként, B-javító (J001-p2) kérésben megy újra."""
-        valasz, _ = b_hamis_valasz(B_STRONGOK, hianyzo=('G1944',))
+        valasz, _ = b_hamis_valasz(B_STRONGOK, hianyzo=('G5408',))
         eredm = self._b_kapu(valasz)
         self.assertEqual([eredm[s]['allapot'] for s in B_STRONGOK], ['kesz', 'javitando', 'kesz'])
         hivott = []
@@ -407,7 +409,7 @@ class BUt(Alap):
         szoveg = msgs[0]['content'][0]['text']
         self.assertIn('nem érkezett használható válasz', szoveg)
         self.assertNotIn('Az előző kísérlet kimenete', szoveg)      # nincs mit megjavítani
-        self.assertEqual(json.load(open(T.ut('bj_csoportok.json'), encoding='utf-8')), {'J001': ['G1944']})
+        self.assertEqual(json.load(open(T.ut('bj_csoportok.json'), encoding='utf-8')), {'J001': ['G5408']})
         # a már beküldött javító kérés nem megy újra
         self.assertEqual(T.javit(B_STRONGOK, 'teszt', 50.0, hivo=hivo), 0)
         self.assertEqual(len(hivott), 1)
@@ -429,25 +431,25 @@ class BUt(Alap):
         self.assertNotIn(' Add vissza', T.javito_resz(r['hibak']))
 
     def test_b_javito_visszabontas_es_kapuzas_strongonkent(self):
-        valasz, fin_ok = b_hamis_valasz(B_STRONGOK, hianyzo=('G1944',))
+        valasz, fin_ok = b_hamis_valasz(B_STRONGOK, hianyzo=('G5408',))
         self._b_kapu(valasz)
 
         def hivo(m, ut, torzs=None, nyers=False):
             return {'id': 'msgbatch_j'}
         T.javit(B_STRONGOK, 'teszt', 50.0, hivo=hivo)
-        javitott, _ = b_hamis_valasz(['G1944'])
+        javitott, _ = b_hamis_valasz(['G5408'])
         rek = {'custom_id': 'J001-p2', 'tipus': 'succeeded', 'modell': 'claude-sonnet-5-5', 'stop': 'end_turn', 'usage': {},
                'szoveg': javitott, 'hiba': '', 'batch_id': 'j'}
         bontott = T.b_szetbont(rek)
-        self.assertEqual([r['custom_id'] for r in bontott], ['G1944-c1-p2'])
+        self.assertEqual([r['custom_id'] for r in bontott], ['G5408-c1-p2'])
         T.jsonl_hozzaad(T.ut('valaszok.jsonl'), bontott)
         T.kapuz(B_STRONGOK)
         eredm = {r['strong']: r for r in T.jsonl_olvas(T.ut('kapu_eredmeny.jsonl'))}
-        self.assertEqual((eredm['G1944']['allapot'], eredm['G1944']['proba']), ('kesz', 2))
-        self.assertEqual(eredm['G1944']['vegleges'], fin_ok['G1944'])
+        self.assertEqual((eredm['G5408']['allapot'], eredm['G5408']['proba']), ('kesz', 2))
+        self.assertEqual(eredm['G5408']['vegleges'], fin_ok['G5408'])
 
     def test_b_javito_plafon_mert_futo_osszeggel(self):
-        valasz, _ = b_hamis_valasz(B_STRONGOK, hianyzo=('G1944',))
+        valasz, _ = b_hamis_valasz(B_STRONGOK, hianyzo=('G5408',))
         self._b_kapu(valasz)
         T.AK.tsv_hozzaad(T.ut('futasnaplo.tsv'), T.NAPLO_FEJLEC, {'ts': 'x', 'custom_id': 'B000-p1', 'modell': 'm', 'effort': 'high',
                                                                  'bemenet_token': 1, 'cache_olvasas': 0, 'cache_iras': 0,
@@ -606,7 +608,7 @@ class BUt(Alap):
             return {'processing_status': 'ended', 'results_url': 'http://x/r'}
         self.assertEqual(T.begyujt('teszt', hivo=hivo), 0)
         cidek = [r['custom_id'] for r in T.jsonl_olvas(T.ut('valaszok.jsonl'))]
-        self.assertEqual(cidek, ['B001-p1', 'G0540-c1-p1', 'G1944-c1-p1'])
+        self.assertEqual(cidek, ['B001-p1', 'G0540-c1-p1', 'G5408-c1-p1'])
         self.assertAlmostEqual(T.futo_osszeg(), 1.0)      # a költség a B-kérésen, egyszer számít
         self.assertTrue(os.path.exists(T.ut('begyujtve_msgbatch_b.txt')))
         self.assertEqual(T.begyujt('teszt', hivo=hivo), 0)
