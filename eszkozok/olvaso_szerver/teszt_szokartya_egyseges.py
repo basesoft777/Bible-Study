@@ -125,6 +125,21 @@ class SzovegAtalakitas(unittest.TestCase):
         self.assertFalse(S.paradigma('status constructus אֱלֹהֵי (a) személyekkel'))      # névszói jelentéspont, nem ragozási sor
         self.assertFalse(S.paradigma('uralkodók, bírák'))
 
+    def test_infinitivus_elott_jelentespont(self):
+        """F241-KI23.26: a H9004 3. pontja a szó használata, nem ragozási sor; a törzs tagolása megmarad."""
+        self.assertFalse(S.paradigma('infinitivus előtt:'))
+        self.assertFalse(S.paradigma('before an infinitive:'))
+        for s in ('infinitivus constructus לֵאמֹר 1Móz 1:22', 'infinitivus', 'infinitivus absolutus אָמוֺר 2Móz 21:5', 'infinitivus לֵאמֹר előtt',
+                  'infinitivus előttem', 'Infinitive construct לֵאמֹר Gen 1:22'):
+            with self.subTest(s):
+                self.assertTrue(S.paradigma(s))
+
+    def test_infinitivus_elott_nem_torli_a_tagolast(self):
+        import blokkok
+        torzs = lambda s: {'jelentesek': [{'jel': '3', 'szoveg': s, 'al': []}]}  # noqa: E731
+        self.assertFalse(blokkok._rossz_tagolas(torzs('infinitivus előtt:')))
+        self.assertTrue(blokkok._rossz_tagolas(torzs('infinitivus constructus לֵאמֹר 1Móz 1:22')))
+
 
 class Forditotabla(unittest.TestCase):
     """DT897: az F231 által írt vagy átírt megjelenítő függvényekben nincs magyar betűs szövegliterál a fordítótáblán kívül (a
