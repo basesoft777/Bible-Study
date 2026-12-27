@@ -674,6 +674,13 @@ class Levalasztas(Alap):
         for _ in range(2):
             self.assertIsNone(self.pre(1000, 'Read', {'file_path': 'a'}))
 
+    def test_nem_kapitany_hivo(self):
+        for cimek in ((GAZDA,), ('Remote',), ()):
+            self.indit(cimek=cimek)
+            self.assertIsNone(self.pre(1000, 'Bash', self.LS, cimek=cimek), cimek)
+        self.indit(transcript_path=os.path.join(self.d, 'nincs.jsonl'))
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS))
+
     def test_nem_kotelez(self):
         self.post(kc.INDITAS, self.inditas(cim=GAZDA, prompt='alap: gazda'), valasz(GAZDA))
         self.assertIsNone(self.pre(1000, 'Bash', self.LS))
@@ -705,6 +712,10 @@ class LevalasztasKapcsoloNelkul(Levalasztas):
     def test_harom_elutasitas_utan_enged(self):
         self.kapcsolo('figyelmeztet')
         super().test_harom_elutasitas_utan_enged()
+
+    def test_nem_kapitany_hivo(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_nem_kapitany_hivo()
 
     def test_nem_kotelez(self):
         self.kapcsolo('figyelmeztet')

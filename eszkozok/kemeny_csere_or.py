@@ -49,10 +49,10 @@ PreToolUse:
   vagy a szerkesztőtől begépelve; alágens-jelentés, task-notification, eszközkimenet nem. A Bash-ból írt fájlt ez nem ismeri fel: csak a szerkesztőeszközöket és a git/gh írást tiltja.
 PostToolUse: a sikeres `start_session` válaszából feljegyzi az utódot (kártyánál a javaslatot), az elküldött jelet; archiváláskor/törléskor
 kiveszi az utódot, a kapitány-utóddal együtt a jelet is. A hook csak a saját session hívásait látja: kézzel archivált utódnál `--utod-torles`.
-LEVÁLASZTÁS (F241; `CSAPDAK.md` „Az előd leválik”): ha egy sikeres `start_session` kapitány című sessiont indított (utódot vagy külön
-kapitányt, gazdát nem), a hívó következő eszközhívása `detach_session` arra az azonosítóra; addig bármely kontextusnál minden más
+LEVÁLASZTÁS (F241; `CSAPDAK.md` „Az előd leválik”): ha egy KAPITÁNY című hívó (a fenti szerepfelismeréssel) sikeres `start_session`-je
+kapitány című sessiont indított (utódot vagy külön kapitányt, gazdát nem), a hívó következő eszközhívása `detach_session` arra az azonosítóra; addig bármely kontextusnál minden más
 elutasítva, kivéve: LEVALASZTAS_SZABAD. A kötelezettség a detach PostToolUse / PostToolUseFailure eseményén, ill. 3 elutasítás után
-szűnik meg. Alágensre nem hat. A fenti KAPCSOLÓ erre nem érvényes: `figyelmeztet` vagy hiányzó sor mellett is áll (ekkor csak a
+szűnik meg. Gazda, szerep nélküli (pl. „Remote”), meg nem állapítható című hívóra és alágensre nem hat. A fenti KAPCSOLÓ erre nem érvényes: `figyelmeztet` vagy hiányzó sor mellett is áll (ekkor csak a
 leválasztandót jegyzi fel, utódot, jelet nem).
 UserPromptSubmit: 300 ezer fölött, amíg a kapitánynak nincs feljegyzett utódja, minden üzenetnél kéri; 500 ezertől a beilleszthető szöveget adja.
 
@@ -669,9 +669,13 @@ def _pre_allapottal(eszkoz, be, sid, cwd, sz_, tokenek, modell, jegyzes, hatar):
 
 # ---- PostToolUse, UserPromptSubmit ------------------------------------------------------------------------------------------------
 
-def levalasztando(sid, a, uid, cim):
-    """A frissen indított kapitány felvétele a leválasztandók közé (a kapcsolótól független)."""
-    if isinstance(cim, str) and sz.kapitany_e(cim):
+def levalasztando(b, sid, a, uid, cim):
+    """A frissen indított kapitány felvétele a leválasztandók közé (a kapcsolótól független), ha a hívó maga is kapitány."""
+    try:
+        hivo = szerep(b['transcript_path'])
+    except Exception:   # a hívó címe nem állapítható meg: nincs kényszer
+        return
+    if hivo == 'kapitany' and isinstance(cim, str) and sz.kapitany_e(cim):
         a['levalaszt'] = {'id': uid, 'tiltas': 0}
         ment(sid, a)
 
@@ -691,7 +695,7 @@ def post(b, el=True):
             return
         m, c = INDULT.search(v), VALASZ_CIM.search(v)
         if m:
-            levalasztando(sid, allapot(sid), m.group(1), be.get('title') or (c.group(1) if c else None))
+            levalasztando(b, sid, allapot(sid), m.group(1), be.get('title') or (c.group(1) if c else None))
 
 
 def _post_allapottal(b, eszkoz, be, sid, v):
@@ -710,7 +714,7 @@ def _post_allapottal(b, eszkoz, be, sid, v):
         cim = be.get('title') or (c.group(1) if c else None) or (kartya or {}).get('cim')
         prompt = be.get('prompt') or (a.get('prompt') if cim and cim == a.get('prompt_cim') else None)
         kulcs = kartya['kulcs'] if kartya else utod_kulcs(cim, prompt)
-        levalasztando(sid, a, m.group(1), cim)
+        levalasztando(b, sid, a, m.group(1), cim)
         if not kulcs:
             return
         if kulcs == 'terv':

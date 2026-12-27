@@ -19,8 +19,12 @@ session (`local_…`), név, hiányzó átirat, bármely hiba: átenged. Szánd�
 `folytatás szándékos: <ok>`. Befejezett: az alágens átiratának utolsó `user`/`assistant` sora (a) `assistant`,
 `end_turn` vagy `stop_sequence`, eszközhívás nélkül, (b) a `SubagentHandback` sikeres válasza, vagy (c) megszakítás
 (`[Request interrupted by user`). Minden más (függő eszközhívás, bármely más eszközválasz, új üzenet, `thinking`)
-futónak vagy eldönthetetlennek számít: átenged. A korlát: a saját háttérfutására körlezárással váró alágens
-befejezettnek látszik; a befejezés után, lezáró sor nélkül elhalt alágens futónak (átengedve).
+futónak vagy eldönthetetlennek számít: átenged. Akkor sem befejezett, ha a TELJES átiratban van olyan háttérfutás
+(háttérbe indított vagy tett parancs, `Monitor`, háttér-alágens, újraindított alágens), amelynek a lezáró jele nem
+szerepel utána: `<task-notification>` `<status>`-szal vagy `[Monitor expired` eseménnyel, ill. sikeres `TaskStop`.
+A korlát: a befejezés után, lezáró sor nélkül elhalt alágens, és az örökre futó háttérfolyamatot (pl. helyi
+szerver) hagyó alágens futónak látszik (átengedve); a háttérfutás szövegét a harness adja, ha megváltozik, a
+hook nem ismeri fel.
 
 Elutasít (JSON `permissionDecision: deny`, 0 kilépési kód), ha a várakozó parancs előtt (a) az alágens összes
 várakozása elérte a 600 mp-et, vagy (b) egy cikluson kívüli sleep hosszabb 240 mp-nél.
@@ -58,6 +62,14 @@ IDOTARTAM = re.compile(r'^(\d+(?:\.\d*)?|\.\d+)([smhd]?)$')
 SZORZO = {'': 1, 's': 1, 'm': 60, 'h': 3600, 'd': 86400}
 FOLYTATAS_KOR_MP, FOLYTATAS_TOKEN = 300, 150000
 ALAGENS_ID = re.compile(r'(?!local_)[A-Za-z0-9_-]+\Z')
+HATTER_ELOSZURO = re.compile(r'background|Monitor started|task-notification|stopped task|Async agent|resumedAgentId')
+HATTER_INDUL = (re.compile(r'\ACommand (?:running in background with ID: |was manually backgrounded by user with ID: |'
+                           r'(?:was moved|did not complete)[^\n]*?\(ID: )(\w+)'),
+                re.compile(r'\AMonitor started \(task (\w+)'),
+                re.compile(r'\AAsync agent launched successfully.*?agentId: (\w+)', re.DOTALL),
+                re.compile(r'"resumedAgentId":\s*"(\w+)"'))
+HATTER_LEALLITVA = re.compile(r'Successfully stopped task: (\w+)')
+ERTESITES = re.compile(r'<task-notification>.*?</task-notification>', re.DOTALL)
 SZANDEKOS = re.compile(r'\s*folytatás szándékos:[ \t]*\S', re.IGNORECASE)
 
 
@@ -298,8 +310,54 @@ def _blokkok(sor):
     return [b for b in c if isinstance(b, dict)] if isinstance(c, list) else []
 
 
+def _szoveg(c):
+    """Szöveg vagy tartalomblokk-lista `text` blokkjai összefűzve."""
+    if isinstance(c, str):
+        return c
+    return '\n'.join(str(b.get('text', '')) for b in c if isinstance(b, dict)) if isinstance(c, list) else ''
+
+
+def fuggo_hatterfutas(atirat):
+    """A teljes átiratban elindult, lezáró jel nélkül maradt háttérfutások azonosítói."""
+    fuggo = set()
+    with open(atirat, encoding='utf-8', errors='replace') as f:
+        for sor in f:
+            if not HATTER_ELOSZURO.search(sor):
+                continue
+            try:
+                adat = json.loads(sor)
+                tipus = adat['type']
+                if tipus == 'user':
+                    tartalom = adat['message']['content']
+                elif tipus == 'attachment' and adat['attachment'].get('type') == 'queued_command':
+                    tartalom = adat['attachment'].get('prompt')
+                else:
+                    continue
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue
+            for e in ERTESITES.findall(_szoveg(tartalom)):
+                if '<status>' in e or '<event>[Monitor expired' in e:
+                    fuggo -= set(re.findall(r'<task-id>(\w+)</task-id>', e))
+            for b in tartalom if tipus == 'user' and isinstance(tartalom, list) else ():
+                if not isinstance(b, dict) or b.get('type') != 'tool_result':
+                    continue
+                valasz = _szoveg(b.get('content')).lstrip()
+                for minta in HATTER_INDUL:
+                    m = minta.search(valasz[:600])
+                    if m:
+                        fuggo.add(m.group(1))
+                if valasz.startswith('{'):
+                    fuggo -= set(HATTER_LEALLITVA.findall(valasz[:300]))
+    return fuggo
+
+
 def befejezett(atirat, farok):
-    """True csak akkor, ha az átirat vége bizonyítja, hogy az alágens futása lezárult (l. a docstring „Befejezett” szakasza)."""
+    """True csak akkor, ha az átirat bizonyítja, hogy az alágens futása lezárult (l. a docstring „Befejezett” szakasza)."""
+    return lezarult(atirat, farok) and not fuggo_hatterfutas(atirat)
+
+
+def lezarult(atirat, farok):
+    """True, ha az átirat utolsó `user`/`assistant` sora körzárás, sikeres átadás vagy megszakítás."""
     with open(atirat, 'rb') as f:
         f.seek(max(0, os.path.getsize(atirat) - farok))
         sorok = f.read().decode('utf-8', errors='replace').split('\n')

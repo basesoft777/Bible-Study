@@ -207,6 +207,53 @@ class FolytatasTeszt(unittest.TestCase):
             self.alagens(stop=stop, utana=utana)
             self.assertIsNone(self.kuld(), (stop, utana))
 
+    def hatter(self, valasz):
+        return (self.hivas('Bash'), self.valasz(content=valasz), self.zaro())
+
+    @staticmethod
+    def zaro():
+        return {'type': 'assistant', 'message': {'role': 'assistant', 'stop_reason': 'end_turn',
+                                                 'content': [{'type': 'text', 'text': 'várok'}]}}
+
+    @staticmethod
+    def ertesites(azon, veg='<status>completed</status>', csatolmany=True):
+        szoveg = '<task-notification>\n<task-id>%s</task-id>\n%s\n</task-notification>' % (azon, veg)
+        if csatolmany:
+            return {'type': 'attachment', 'attachment': {'type': 'queued_command', 'prompt': szoveg}}
+        return {'type': 'user', 'message': {'role': 'user', 'content': szoveg}}
+
+    INDITASOK = ('Command running in background with ID: b1x. Output is being written to: x',
+                 'Command was moved to the background (ID: b1x) after running for 180s.',
+                 'Command did not complete within its 120s timeout and was moved to the background (ID: b1x).',
+                 'Command was manually backgrounded by user with ID: b1x.',
+                 'Monitor started (task b1x, expires in 30m unless the source ends first)',
+                 'Async agent launched successfully. (internal)\nagentId: b1x (internal ID)',
+                 '{"success":true,"message":"Resuming agent b1x","resumedAgentId":"b1x"}')
+
+    def test_fuggo_hatterfutas_atengedve(self):
+        for indul in self.INDITASOK:
+            self.alagens(utana=self.hatter(indul))
+            self.assertIsNone(self.kuld(), indul)
+        # egy Monitor köztes eseménye és egy másik feladat lezárása nem zár le
+        for koztes in (self.ertesites('b1x', '<event>ready</event>'), self.ertesites('mas')):
+            self.alagens(utana=self.hatter(self.INDITASOK[4]) + (koztes, self.zaro()))
+            self.assertIsNone(self.kuld(), koztes)
+
+    def test_fuggo_hatterfutas_a_farok_elott(self):
+        toltelek = {'type': 'attachment', 'attachment': {'type': 'x', 'adat': 'x' * 700000}}
+        self.alagens(utana=self.hatter(self.INDITASOK[0]) + (toltelek, self.zaro()))
+        self.assertIsNone(self.kuld())
+
+    def test_lezart_hatterfutas_utan_elutasitva(self):
+        for lezaro in (self.ertesites('b1x'), self.ertesites('b1x', csatolmany=False),
+                       self.ertesites('b1x', '<status>killed</status>'),
+                       self.ertesites('b1x', '<event>[Monitor expired after 10m with no events.]</event>')):
+            self.alagens(utana=self.hatter(self.INDITASOK[0]) + (lezaro, self.zaro()))
+            self.assertIsNotNone(self.kuld(), lezaro)
+        self.alagens(utana=self.hatter(self.INDITASOK[0]) + (
+            self.hivas('TaskStop'), self.valasz(content='{"message":"Successfully stopped task: b1x (x)"}'), self.zaro()))
+        self.assertIsNotNone(self.kuld())
+
     def test_befejezett_alagens_elutasitva(self):
         for utana in ((self.hivas('SubagentHandback'), self.valasz()),
                       (self.sor('user', {'type': 'text', 'text': '[Request interrupted by user]'}),),
