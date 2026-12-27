@@ -12,7 +12,7 @@ Egyetlen író, a VPS-en, a `claude/f241-foproba` ágon. A menetet a `foproba.py
 | az `elo` kilenc örökölt minőségőr-párja jóváhagyva | kész (kapitány, 2026-12-27): `elfogadas.tsv`, `jovahagyta` |
 | az `a`, `b`, `c`, `jel` lépés hat saját párja jóváhagyva | nyitva: a kapitány a teljes száraz menet után; a nyolcadik beírás előttiek, ezért az értéküket az nem írja át, de a menetnek újra ezt kell mérnie |
 | az `adatok`, az `ismert`, a `jeloles` és a `proza` párja | **ma nincs soruk, mert e négy lépésen a minőségőr még nem futott** (nem azért, mert nincs mit elfogadni). Ha a `rogzit` a száraz menetben meg nem nevezett bukást ír ki, a kiírt pár új sor, indokkal, a kapitány elé |
-| a 4.9 szakasz héber sorairól a szerkesztő döntött | `beallitas.tsv`, `heber_49` (6. pont 1.); „-” mellett a menet végigmegy, a folt nélkül |
+| a 4.9 szakasz héber sorairól a szerkesztő döntött | kész (2026-12-27): `beallitas.tsv`, `heber_49` |
 | a dátum rögzítve: **2026-12-27** | `beallitas.tsv`, `ts`; ez az egyetlen hely, a menet közben nem írható át |
 | a zárt sorok hash-számolója (`olvasott_frissit.py`) és a H7235 foltja a foltsor-ágról átvéve | `beallitas.tsv`: `zart_hash` (a hívási pont), `h7235` (jóváhagyva) |
 | szabad hely legalább 7 GB; Sefaria-archívum a helyén | a `bemenet` fázis méri |
@@ -116,7 +116,7 @@ IDO_TABLA
 | `jegyzek/`, `eredmeny/` | a menet írja |
 
 ## 6. Nyitott
-1. **A 4.9 szakasz héber sorai: a szerkesztő döntésére vár.** A HAMART-001 lapján 16 helyről hamis, hogy a szótár nem rendel jelentést (`lapgatak/JELENTES.md` 5.). A folt be van kötve a `proza` lépésbe, de ki van kapcsolva. Elfogadás: a `beallitas.tsv` `heber_49` sorában a „-” helyére a szerkesztő és a nap kerül; más teendő nincs. „-” mellett a menet a foltot kihagyja és kiírja.
+1. **A 4.9 szakasz héber sorai: elfogadva** (a szerkesztő, 2026-12-27: „Igen, kerüljön be”). A folt a `proza` lépésben, a nyolcadik lista foltjai után jön; kapcsolója a `beallitas.tsv` `heber_49` sora. Várt eredmény: a HAMART-001 lapján pontosan nyolc mondat változik (`lapgatak/hamis_helyek_49.tsv`), a másik három lapon semmi.
 2. **A push előtti kapu és a mentés.** Köztes push nincs: a félig beírt adaton a kapu szükségszerűen piros, és megkerülni tilos. Minden lépés zárása a teljes láncot egy git bundle-ba menti (`$M/mentes.bundle`, az előzőt váltja; mellette az `allapot.tsv`). Folytatás elveszett munkafánál: `git fetch $M/mentes.bundle HEAD`, új munkafa a `FETCH_HEAD`-ről a `claude/f241-foproba` ágon, ugyanaz a `lepes` hívás. Push egyszer, a teljes lánc és a zárómérés után: `foproba.py kitol --munka $M --pr-cim "<a PR címe>"`; ez a teljes kaput futtatja, és piros kapunál nem tol ki.
 3. **Amit a száraz menet ad:** a JEL_OLV, ADAT_NEGY, ADAT_OLV, IDO_TABLA jel itt, a VEG_PAROK a `MINOSEGOR.md`-ben. A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő.
 4. **A végleges alak egyben még nem futott végig.** Ami az összeillesztett bemenettel futott: `OSSZEILLESZTES.md`.

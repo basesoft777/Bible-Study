@@ -6,4 +6,4 @@ tanu_bdb	~/tanu_archivum/pardes_tanu/bdb/api	a Sefaria-archívum (PARDES_TANU_BD
 zart_hash	naplok/BEOLVASZTAS/foproba/olvasott_frissit.py	HÍVÁSI PONT: a 11 zárt sor hash-számolója; a foltsor-ág gazdája írja, az átvétele a kodcommitok.tsv-ben (elo)
 zart_hash_arg	--alap 99f624faf --ir	a hash-számoló kapcsolói
 h7235	kapitány (local_5a45295e), 2026-12-26	a H7235 javítósorának foltja (kulcs 23 -> 21, szöveg nem változik; FOLTSOR.md 9. pont): a jóváhagyó neve és napja (forrás: a kapitány átadója, „H7235 foltja jóváhagyva”); „-” mellett az éles menet megáll
-heber_49	-	szerkesztői döntés: a 4.9 szakasz héber sorainak foltja (lapgatak/folt/05…; a HAMART-001 16 hamis helye). „-”: a folt kimarad. Elfogadva: „-” helyére a szerkesztő és a nap (a szó szerinti mondata a döntéssorba); más teendő nincs
+heber_49	a szerkesztő, 2026-12-27 („Igen, kerüljön be”)	szerkesztői döntés (dontesek/uj/f241-foproba-futolap.md): a 4.9 szakasz héber sorainak foltja (lapgatak/folt/05…; a HAMART-001 16 hamis helye). „-” mellett a folt kimarad
