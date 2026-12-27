@@ -19,7 +19,9 @@ egy json; `PARDES_VARAKOZAS_MAPPA` felülírja). Olvashatatlan állapot vagy bá
 
 A mérés korlátja: a sleep nélküli hosszú futást (pl. előtérben futó tesztsor) nem fogja; a szkriptfájlba vagy
 változóba rejtett várakozást sem látja; a még futó hívás nincs benne az összegben; egy várakozó parancsnak a
-teljes futásideje számít; párhuzamos hívásnál egy-egy frissítés elveszhet.
+teljes futásideje számít; párhuzamos hívásnál egy-egy frissítés elveszhet. Ismert téves tiltás: a `&`-tel háttérbe tett
+csoport vagy `bash -c "sleep 300 …" &`, és az ssh-val fájlba írt (`cat > x.sh <<E`) törzs `sleep`-je várakozásnak számít
+(48 óra kb. 4030 valódi hívásán egyszer sem fordult elő); ilyenkor `run_in_background` vagy a Write eszköz kell.
 
 Kézi próba:
     python eszkozok/varakozas_or.py --proba "sleep 300"
@@ -250,7 +252,8 @@ def ir(ut, allapot):
 
 def elutasitas(ok):
     teendo = ('Teendő: a hosszú futás a háttérben menjen (`run_in_background`), ne várj rá sleep-pel; ha már elindult, '
-              'zárj jelentéssel (mi fut, hol a napló, miből látszik a vége), és a hívó folytatja. (F241, '
+              'zárj jelentéssel (mi fut, hol a napló, miből látszik a vége), és a hívó folytatja. A várakozási keret '
+              'végleges, újrapróbálni felesleges; a sleep nélküli lekérdezés és a többi munka szabad. (F241, '
               'eszkozok/varakozas_or.py: 5 perc után a prompt-gyorsítótár lejár.)')
     return {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
                                    'permissionDecisionReason': '%s %s' % (ok, teendo)}}
