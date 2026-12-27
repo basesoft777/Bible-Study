@@ -79,7 +79,8 @@ jel2)
   git rev-parse HEAD > "$M/jellista_elott";;
 jel3)
   beir $B/bdb_jel/csere/rovidites_jel.tsv ki23_7j; hu jelek
-  adat jel3_h0558 $B/bdb_jel/folt/h0558_javitosor.patch
+  # a jel_kivetelek.tsv (ellenoriz.py 50.) a megváltozott szövegrészt követi: előbb is, később is sértést adna
+  adat jel3_foltok $B/bdb_jel/folt/h0558_javitosor.patch "$ITT/folt/jel_kivetelek.patch"
   vj jelek; ment "rovidites_jel"
   # a jellista után elavult várt értékek: a rafe-lista (adat) és a tesztfolt (kód)
   python "$ITT/vart_levezet.py" --elott "$(cat "$M/jellista_elott")" --rafe-ir > "$M/naplo/vart.log"; ment "nyitott_rafe"
