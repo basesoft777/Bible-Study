@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""teszt_varakozas_or.py -- a varakozas_or.py egységtesztje (F241). Futtatás: python eszkozok/teszt_varakozas_or.py"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
+MAPPA = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, MAPPA)
+import varakozas_or as kapu  # noqa: E402
+
+
+def bemenet(parancs, agent='a1', esemeny='PreToolUse', eszkoz='Bash', azon='t1', **egyeb):
+    adat = {'session_id': 's', 'tool_name': eszkoz, 'hook_event_name': esemeny, 'tool_use_id': azon,
+            'tool_input': dict({'command': parancs}, **egyeb)}
+    if agent:
+        adat['agent_id'] = agent
+    return json.dumps(adat).encode('utf-8')
+
+
+class KapuTeszt(unittest.TestCase):
+    def setUp(self):
+        self.ideiglenes = tempfile.TemporaryDirectory()
+        self.mappa = self.ideiglenes.name
+        self.ido = 1000.0
+        self.n = 0
+
+    def tearDown(self):
+        self.ideiglenes.cleanup()
+
+    def pre(self, parancs, **kw):
+        return kapu.feldolgoz(bemenet(parancs, **kw), most=self.ido, mappa=self.mappa)
+
+    def futtat(self, parancs, mp, post='PostToolUse', **kw):
+        """Egy teljes hívás `mp` eltelt idővel; a PreToolUse kimenete."""
+        self.n += 1
+        kw['azon'] = 't%d' % self.n
+        ki = self.pre(parancs, **kw)
+        self.ido += mp
+        kapu.feldolgoz(bemenet(parancs, esemeny=post, **kw), most=self.ido, mappa=self.mappa)
+        return ki
+
+    def bukik(self, parancs, **kw):
+        ki = self.pre(parancs, **kw)
+        self.assertIsNotNone(ki, parancs)
+        self.assertEqual(ki['hookSpecificOutput']['permissionDecision'], 'deny')
+        self.assertIn('run_in_background', ki['hookSpecificOutput']['permissionDecisionReason'])
+
+    def atmegy(self, parancs, **kw):
+        self.assertIsNone(self.pre(parancs, **kw), parancs)
+
+    def test_fo_session_atengedve(self):
+        self.atmegy('sleep 9000', agent=None)
+
+    def test_ket_rovid_varakozas_atmegy(self):
+        self.assertIsNone(self.futtat('sleep 120', 120))
+        self.assertIsNone(self.futtat('sleep 170; tail -5 x.log', 170))
+
+    def test_tiz_perc_utan_elutasit(self):
+        for _ in range(4):
+            self.assertIsNone(self.futtat('sleep 150', 150))
+        self.bukik('sleep 30')
+        self.bukik('tail -f x.log')
+        self.atmegy('ls -la')
+        self.atmegy('sleep 2')
+
+    def test_sikertelen_hivas_is_szamit(self):
+        self.futtat('wait 123', 700, post='PostToolUseFailure')
+        self.bukik('sleep 30')
+
+    def test_ket_alagens_kulon(self):
+        self.futtat('wait 123', 700, agent='a1')
+        self.bukik('sleep 30', agent='a1')
+        self.atmegy('sleep 30', agent='a2')
+
+    def test_egyetlen_hosszu_sleep(self):
+        for p in ('sleep 241', 'sleep 5m', 'sleep 1h', 'sleep 200 100', 'ssh gep "sleep 300; cat x"',
+                  "ssh -i k.pem u@gep 'sleep 600'", 'ssh gep sleep 600', 'bash -lc "sleep 300"',
+                  'cd /x && sleep 300', "ssh gep bash -s <<'EOF'\nsleep 300\nEOF", 'timeout 900 sleep 600',
+                  'x=$(sleep 300)'):
+            self.bukik(p)
+        for p in ('Start-Sleep -Seconds 300', 'Start-Sleep 300', 'sleep 300', 'Start-Sleep -s 250; Get-Date'):
+            self.bukik(p, eszkoz='PowerShell')
+        self.atmegy('sleep 240')
+        self.atmegy('Start-Sleep -Milliseconds 3000', eszkoz='PowerShell')
+
+    def test_hatterhivas_atmegy(self):
+        self.atmegy('sleep 9000', run_in_background=True)
+        self.atmegy('nohup sleep 9000 > x.log 2>&1 &')
+
+    def test_heredoc_es_uzenet_nem_szamit(self):
+        self.atmegy("cat > j.md <<'EOF'\nsleep 300\ntail -f x\nEOF\nls")
+        self.atmegy('git commit -m "F241: sleep 300 és wait tiltása"')
+        self.atmegy('echo "sleep 300" && grep -n \'tail -f\' x.py')
+        self.atmegy('ls # sleep 300')
+        self.atmegy("git commit -m @'\nsleep 300\n'@", eszkoz='PowerShell')
+
+    def test_nem_varakozas(self):
+        self.atmegy('tail -n 20 x.log')
+        self.atmegy('sleep 4')
+
+    def test_ciklusban_rovid_sleep_varakozas(self):
+        for p, eszkoz in (('while kill -0 5; do sleep 2; done', 'Bash'),
+                          ('for i in 1 2 3; do echo; sleep 1; done', 'Bash'),
+                          ('until [ -f x ]\ndo\n  sleep 3\ndone', 'Bash'),
+                          ('while (-not (Test-Path x)) { Start-Sleep 2 }', 'PowerShell')):
+            talalt = kapu.szamit(kapu.varakozasok(p, eszkoz == 'PowerShell'))
+            self.assertEqual([t[2] for t in talalt], [True], p)
+        self.assertEqual(kapu.szamit(kapu.varakozasok('for i in 1; do ls; done; sleep 2')), [])
+        self.assertEqual(kapu.szamit(kapu.varakozasok('foreach ($i in 1) { ls }; Start-Sleep 2', True)), [])
+        self.futtat('while kill -0 5; do sleep 2; done', 700)
+        self.bukik('while kill -0 5; do sleep 2; done')
+
+    def test_kuszob_kornyezetbol(self):
+        os.environ['PARDES_VARAKOZAS_EGY_MP'] = '10'
+        try:
+            self.bukik('sleep 11')
+        finally:
+            del os.environ['PARDES_VARAKOZAS_EGY_MP']
+
+    def test_serult_allapot_atenged(self):
+        self.futtat('wait 1', 700)
+        for nev in os.listdir(self.mappa):
+            with open(os.path.join(self.mappa, nev), 'w', encoding='utf-8') as f:
+                f.write('{nem json')
+        self.atmegy('sleep 30')
+
+    def test_rossz_bemenet_atmegy(self):
+        for nyers in (b'', b'nem json', b'[]', b'{"agent_id":"a","tool_name":"Bash","tool_input":5}'):
+            self.assertIsNone(kapu.feldolgoz(nyers, mappa=self.mappa))
+
+    def test_folyamat_vegig(self):
+        szkript = os.path.join(MAPPA, 'varakozas_or.py')
+        kornyezet = dict(os.environ, PARDES_VARAKOZAS_MAPPA=self.mappa)
+        e = subprocess.run([sys.executable, szkript], input=bemenet('sleep 300'), capture_output=True,
+                           timeout=20, env=kornyezet)
+        self.assertEqual(e.returncode, 0)
+        self.assertEqual(json.loads(e.stdout.decode('utf-8'))['hookSpecificOutput']['permissionDecision'], 'deny')
+        e = subprocess.run([sys.executable, szkript], input=b'\x00\x01', capture_output=True, timeout=20, env=kornyezet)
+        self.assertEqual((e.returncode, e.stdout), (0, b''))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

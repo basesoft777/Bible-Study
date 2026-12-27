@@ -38,6 +38,11 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/codex_or.py\" || true",
             "timeout": 40
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/varakozas_or.py\" || true",
+            "timeout": 10
           }
         ]
       },
@@ -120,6 +125,16 @@
     ],
     "PostToolUse": [
       {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/varakozas_or.py\" || true",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "mcp__ccd_session__start_session|SendMessage|mcp__ccd_session_mgmt__send_message|mcp__ccd_session_mgmt__archive_session|mcp__ccd_session_mgmt__delete_session",
         "hooks": [
           {
@@ -140,6 +155,18 @@
           {
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/kapitany_olvasas_figyelo.py\" || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/varakozas_or.py\" || true",
             "timeout": 10
           }
         ]
