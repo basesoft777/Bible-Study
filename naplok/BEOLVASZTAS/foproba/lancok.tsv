@@ -1,4 +1,4 @@
-# Lépésenként: az utómérendő és visszajátszandó naplók (naplónként külön folyamat), és a láncok, amelyekből a minőségőr vak mintát kér. ISMERT_…: a nyolcadik lista láncneve (`ismert`), ha van szótári sora; különben a jel törlendő
+# Lépésenként: az utómérendő és visszajátszandó naplók (naplónként külön folyamat), és a láncok, amelyekből a minőségőr vak mintát kér. ISMERT_…: a nyolcadik lista láncneve (`ismert_szotar`, ill. `ismert_lap`), ha van szótári sora; különben a jel törlendő
 lepes	utomeres	minta
 elo	-	-
 a	lsj lsj_uritett lxx lxx_hid karoli_kh	lsj lsj_uritett lxx lxx_hid karoli_kh versmegf_javitas

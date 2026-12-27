@@ -484,12 +484,12 @@ class Futas:
         self.commit_ha_van('F241-KI23.26: a lapgen-térkép az ismert javítások kódja után')
         lista = ISMERT + '/csere/ismert_szotar.tsv'
         if os.path.exists(os.path.join(GY, lista)):
-            # a jelölés 28 olvasott sorának szövege zárt: az olvasott_frissit.py az `ismert` láncot nem ismeri, ott a `jeloles` állna meg
+            # a jelölés 28 olvasott sorának szövege zárt: az olvasott_frissit.py az `ismert_szotar` láncot nem ismeri, ott a `jeloles` állna meg
             zart = {'strong=%(strong)s|sorszam=%(sorszam)s' % r for r in tsv(os.path.join(GY, 'naplok/F241_KI23_21_JELOLES/olvasott_folytatas.tsv'))}
             baj = [r['kulcs'] for r in tsv(os.path.join(GY, lista)) if r['tabla'] == 'adat/bdb_szakaszok.tsv' and r['kulcs'] in zart]
             if baj:
                 raise Allj('a lista a jelölés zárt, olvasott sorát írja; előbb új olvasás és az olvasott_frissit.py listái: %s' % ', '.join(baj))
-            self.beolvaszt(lista, 'ismert', self.szam('szotari_csere'), self.szam('szotari_cella'))
+            self.beolvaszt(lista, 'ismert_szotar', self.szam('szotari_csere'), self.szam('szotari_cella'))
             self.commit('F241-KI23.26: az ismert javítások szótári cseréi, 0 elutasított')
         elif self.szam('szotari_csere') not in (None, '0'):
             raise Allj('nincs szótári cserelista, a vart.tsv szerint %s csere kell' % self.szam('szotari_csere'))
@@ -498,7 +498,7 @@ class Futas:
         self.bdb_tablak('ismert')
         if self.py('thayer_vers_ellenoriz', 'eszkozok/thayer_jelolt/vers_jelentes.py', '--ellenoriz', ki=True)[0]:
             self.py('thayer_vers', 'eszkozok/thayer_jelolt/vers_jelentes.py', '--ts', self.ts)
-        self.ismert_kieg('ismert', 'ismert_szotar', kezdet)
+        self.ismert_kieg('ismert_szotar', kezdet)
         self.commit_ha_van('F241-KI23.26: az ismert javítások szótári táblasorai, a generált szótári táblák, a kiegészítő napló')
         self.kod('utana', ures=True)
 
@@ -512,18 +512,18 @@ class Futas:
         self.zarosor(self.py(resz, *argv, '--ir'), nev, 'az ismert javítások')
         return sorted({r['fajl'] for r in tsv(os.path.join(GY, ISMERT, 'lap_csere.tsv')) if r['lepes'] == resz})
 
-    def ismert_kieg(self, lanc, resz, kezdet):
+    def ismert_kieg(self, resz, kezdet):
         """Kiegészítő napló a lista és a foltok mért, de a beolvasztó naplójában nem álló táblasorairól; csak a megnevezett táblákra."""
         sys.path.insert(0, os.path.join(GY, 'eszkozok', 'minoseg'))
         import minoseg
-        mikor = 'utana' if lanc == 'ismert' else 'ismert_lap'
+        mikor = 'utana' if resz == 'ismert_szotar' else 'ismert_lap'
         utak = [r['fajl'] for r in tsv(os.path.join(GY, ISMERT, 'lap_csere.tsv')) if r['lepes'] == resz]
         utak += [x for r in tsv(itt('adatfoltok.tsv')) if (r['lepes'], r['mikor']) == (self.lepes, mikor)
                  for x in r['fajlok'].split(' ')]
         mert = {x for x in utak if minoseg.mert_fajl(x)}
         if mert:
             tablak = sorted(mert | {'adat/bdb_vers_jelentes.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/thayer_vers_jelentes.tsv'})
-            self.kieg_ir(lanc, kezdet, *[y for x in tablak for y in ('--tabla', x)],
+            self.kieg_ir(resz, kezdet, *[y for x in tablak for y in ('--tabla', x)],
                          '--indok', 'KI23.26: a szerkesztő által jóváhagyott ismert javítás (naplok/BEOLVASZTAS/ismert/lap_csere.tsv)')
 
     def iras_jeloles(self):
@@ -567,7 +567,7 @@ class Futas:
         kezdet = self.fej()
         fajlok = self.ismert_beir('ismert_lap', 'ismert_lap_zarosor')
         self.adatfolt('ismert_lap', ures=True)
-        self.ismert_kieg('ismert_lap', 'ismert_lap', kezdet)
+        self.ismert_kieg('ismert_lap', kezdet)
         self.commit('F241-KI23.26: az ismert javítások táblasorai és kézi prózája, a szerkesztő jóváhagyásával',
                     fajlok + [N + '/ismert_lap/kieg.tsv', 'f22/valaszok/sonnet/Ezs_javito.jsonl']
                     + [x for r in tsv(itt('adatfoltok.tsv')) if r['mikor'] == 'ismert_lap' for x in r['fajlok'].split(' ')])
@@ -666,7 +666,7 @@ class Futas:
         ki = []
         for x in [y for r in tsv(itt('lancok.tsv')) if r['lepes'] == self.lepes and r[mezo] != '-' for y in r[mezo].split(' ')]:
             if HELYORZO.fullmatch(x):
-                lanc = 'ismert_lap' if 'LAP' in x else 'ismert'
+                lanc = 'ismert_lap' if 'LAP' in x else 'ismert_szotar'
                 van = [n for n in ('naplo.tsv', 'kieg.tsv')[:1 if mezo == 'utomeres' else 2] if os.path.exists(os.path.join(GY, N, lanc, n))]
                 print('  KITÖLTENDŐ (lancok.tsv, %s): %s; ma: %s' % (self.lepes, x, lanc if van else 'a jel törlendő'))
                 x = lanc if van else ''
