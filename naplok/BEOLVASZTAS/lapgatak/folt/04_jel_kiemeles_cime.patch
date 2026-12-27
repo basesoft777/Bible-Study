@@ -1,0 +1,141 @@
+diff --git a/eszkozok/lapgen/bemenet/jelolt.py b/eszkozok/lapgen/bemenet/jelolt.py
+index c313e058e..f19011bf3 100644
+--- a/eszkozok/lapgen/bemenet/jelolt.py
++++ b/eszkozok/lapgen/bemenet/jelolt.py
+@@ -102,6 +102,15 @@ class Jelolt:
+             kezd += len(sz)
+         return ki
+ 
++    def jeloles_tartomanyok(self):
++        """[(kezdet, vég)]: a jelölés-darabok belső alakjának helye a `szoveg()` pozícióival; ami itt áll, nem a forrás betűje."""
++        ki, kezd = [], 0
++        for jel, sz in self._d:
++            if jel is not None:
++                ki.append((kezd, kezd + len(sz)))
++            kezd += len(sz)
++        return ki
++
+     # --- a pozíciók -----------------------------------------------------------------------------------------
+     def _hol(self, poz, beszuras=True):
+         """(darab indexe, eltolás a darabon belül) a szöveg pozíciójához. Beszúrásnál a darabhatár megengedett
+diff --git a/eszkozok/lapgen/bemenet/kartya.py b/eszkozok/lapgen/bemenet/kartya.py
+index 597ff8ca5..b33a34e74 100644
+--- a/eszkozok/lapgen/bemenet/kartya.py
++++ b/eszkozok/lapgen/bemenet/kartya.py
+@@ -315,6 +315,15 @@ class Bekezdes:
+     def jeloltek(self):
+         return [d for d in self.darabok if isinstance(d, Jelolt)]
+ 
++    def jeloles_tartomanyok(self):
++        """[(kezdet, vég)] a `szoveg()` pozícióival: a sorok jelölés-darabjai (`Jelolt.jeloles_tartomanyok`)."""
++        ki, kezd = [], 0
++        for d in self.darabok:
++            if isinstance(d, Jelolt):
++                ki += [(kezd + a, kezd + z) for a, z in d.jeloles_tartomanyok()]
++            kezd += len(self._t(d))
++        return ki
++
+     def _hol(self, poz, vege=False):
+         """(a darab indexe, helyi pozíció). Határon a `Jelolt` darab az elsőbb (a keret nem változhat); `vege`:
+         a tartomány vége (a határon az előző darabhoz tartozik)."""
+@@ -521,14 +530,17 @@ def szakszavak(bek):
+ def karoli_szamozas(bek, terkep, karoli, b, strong):
+     """A hivatkozások Károli-számozással, az eredeti (héber) szám jelölésével; a Károliban nem létező versre mutató
+     hivatkozás mellé a hiány jele. `terkep`: {(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban};
+-    `karoli`: (versek, könyvek)."""
++    `karoli`: (versek, könyvek). A jelölés belső alakjában álló vers (a kiemelés címe: a motívum Károli-verse) nem a szótár
++    hivatkozása: nem váltódik át (F241-KI23.26)."""
+     versek, konyvek = karoli
+     if not terkep and not versek:
+         return
+     muveletek = []
+-    szoveg = bek.szoveg()
++    szoveg, jelolesek = bek.szoveg(), bek.jeloles_tartomanyok()
+     tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
+     for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
++        if any(a <= m.start() < z for a, z in jelolesek):
++            continue
+         tiltott = nem_tartalek(szoveg, m, tiltott)
+         if not m.group('v3'):
+             kiirt = fej
+diff --git a/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_kiemeles.py b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_kiemeles.py
+new file mode 100644
+index 000000000..902c6fc9b
+--- /dev/null
++++ b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_kiemeles.py
+@@ -0,0 +1,59 @@
++"""F241-KI23.26 (ALVIL-001, H7585): a kiemelés címében a motívum Károli-verse áll, nem a szótár hivatkozása.
++
++A héber számozás átváltása (D80, a teljes verstáblával) a címet is hivatkozásnak olvasta, ha a szám a héber számozásban is létező,
++eltolt vers (Jón 2:3 → 2:2): a lapgen megállt, a régi generátor a címet írta át. A szótár szövegében álló szám átváltódik.
++
++Futtatás: python eszkozok/lapgen/tesztek/futtat.py f241_ki23_26_kiemeles
++"""
++import re
++import sys
++import unittest
++
++import kozos  # noqa: F401  (az útvonalat állítja be)
++from lapgen.bemenet import kartya as K
++from lapgen.bemenet.jelolt import JelFajta, Jelolt, KaroliSzam
++from lapgen.szoveg import Igehely
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++TERKEP = {('Jón', '2', str(v)): ('2', str(v - 1)) for v in range(2, 12)}
++VERSEK = frozenset('Jón 2:%d' % v for v in range(1, 11))
++
++
++class _B:
++    def forrasszoveg(self, b_id, mezo, ertek, hely):
++        return ertek
++
++
++def _kiemelt(szoveg, extra):
++    j = Jelolt(szoveg, 'B18', 'szoveg_hu', 'H7585')
++    K.kiemel(j, [], extra, Igehely)
++    return K.Bekezdes(['keret ', j])
++
++
++class KiemelesCime(unittest.TestCase):
++    def test_a_cim_marad_a_szotar_szama_atvaltodik(self):
++        bek = _kiemelt('a halál Jón 2:4 és máshol; 2:6', {'Jón 2:4': 'Jón 2:3'})
++        K.karoli_szamozas(bek, TERKEP, (VERSEK, {'Jón'}), _B(), 'H7585')
++        jelek = bek.jeloltek()[0].jelolesek()
++        self.assertEqual([x.fajta for x in jelek], [JelFajta.MARK_NYIT, JelFajta.KAROLI, JelFajta.MARK_ZAR, JelFajta.KAROLI])
++        self.assertEqual(jelek[0].adat, Igehely('Jón 2:3'))
++        self.assertEqual([jelek[1].adat, jelek[3].adat], [KaroliSzam('Jón', 2, 3, 2, 4), KaroliSzam(None, 2, 5, 2, 6)])
++
++    def test_a_jeloles_helye_a_bekezdes_poziciojaval(self):
++        bek = _kiemelt('a Jón 2:4', {'Jón 2:4': 'Jón 2:3'})
++        self.assertEqual([bek.szoveg()[a:z] for a, z in bek.jeloles_tartomanyok()], ['<mark title="Jón 2:3">', '</mark>'])
++
++    def test_a_regi_generator_cime_is_marad(self):
++        import lexikon_general as LG
++        szoveg = 'a halál <mark title="a motívum helye: Jón 2:3">Jón 2:4</mark>; 2:6'
++        ki = LG.karoli_szamozas(szoveg, TERKEP, {'versek': VERSEK, 'konyvek': {'Jón'}})
++        self.assertEqual(re.sub(r'<(?!/?mark)[^>]+>', '', ki),
++                         'a halál <mark title="a motívum helye: Jón 2:3">Jón 2:3 (héber számozás: 2:4)</mark>; 2:5 (héber számozás: 2:6)')
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/eszkozok/lexikon_general.py b/eszkozok/lexikon_general.py
+index 04a8a2189..c965fafb0 100644
+--- a/eszkozok/lexikon_general.py
++++ b/eszkozok/lexikon_general.py
+@@ -4605,7 +4605,11 @@ def karoli_szamozas(szoveg, terkep, versek=None):
+         return szoveg
+     ki, poz = [], 0
+     tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
++    # a jelölésben álló vers (a kiemelés címe: a motívum Károli-verse) nem a szótár hivatkozása (F241-KI23.26)
++    jelolesek = [j.span() for j in re.finditer(r'<[^<>]*>', szoveg)]
+     for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
++        if any(a <= m.start() < z for a, z in jelolesek):
++            continue
+         tiltott = nem_tartalek(szoveg, m, tiltott)
+         if not m.group('v3'):
+             kiirt = fej
