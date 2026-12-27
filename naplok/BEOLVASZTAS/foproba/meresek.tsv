@@ -29,7 +29,7 @@ jel	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes jel4	igen	eltérő 0
 adatok	negy.ki16_7	naplok/BEOLVASZTAS/foproba/negy.py ki16_7	nem	NÉGY SZÁM ki16_7:
 adatok	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py adatok --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 adatok	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes okok	igen	eltérő 0
-ismert	negy.ismert_szotar	naplok/BEOLVASZTAS/foproba/negy.py ismert_szotar	nem	ISMERT_NEGY
+ismert	negy.ismert_szotar	naplok/BEOLVASZTAS/foproba/negy.py ismert_szotar	igen	NÉGY SZÁM ismert_szotar: OK;.*angol 16/16.*magyar 16/16.*4/4.*25/25.*TBESG.*1/1
 ismert	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py ismert --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 ismert	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes ismert	igen	eltérő 0
 jeloles	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jeloles --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
