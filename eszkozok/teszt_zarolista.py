@@ -601,6 +601,13 @@ class Egyseg(unittest.TestCase):
         # az egyik bekezdésben vagy nyelvben elveszett hivatkozást a másikban megjelenő nem fedi el
         self.assertTrue(f('a 1:1\nb', 'a\nb 9:9'))
         self.assertTrue(Z.romlas(o, 'H0001', {'hu': 'a 1:1', 'en': 'b'}, {'hu': 'a', 'en': 'b 9:9'}, Hiv(), tanu))
+        # a jelzés a saját bekezdéspárjával; a `romlas` alakja a régi
+        regi, uj = {'hu': 'c\na 1:1 2:2', 'en': 'b'}, {'hu': 'c\na 1:1', 'en': 'b'}
+        self.assertEqual(Z.romlas_parok(o, 'H0001', regi, uj, Hiv(), tanu), [('hu', 'elveszett hivatkozás: 1', 'a 1:1 2:2', 'a 1:1')])
+        self.assertEqual(Z.romlas(o, 'H0001', regi, uj, Hiv(), tanu), ['hu: elveszett hivatkozás: 1'])
+        self.assertEqual(Z.romlas(o, 'H0001', regi, None, Hiv(), tanu), ['a blokk eltűnt'])
+        self.assertEqual(Z.romlas_parok(o, 'H0001', regi, None, Hiv(), tanu), [('-', 'a blokk eltűnt', 'b\nc\na 1:1 2:2', '')])
+        self.assertNotEqual(Z.jelzes_ujjlenyomat('H1', 'hu', 'j', 'a', 'b'), Z.jelzes_ujjlenyomat('H1', 'hu', 'j', 'a', 'c'))
 
     def test_bdb_kivetel_nem_atmenet(self):
         jo = lambda s, a, b: []  # noqa: E731

@@ -897,13 +897,14 @@ def _resz_romlas(o, strong, regi, uj, hiv, tanu):
     return ki
 
 
-def romlas(o, strong, regi, uj, hiv, tanu):
+def romlas_parok(o, strong, regi, uj, hiv, tanu):
     """Egy szócikk romlásai nyelvenként és bekezdésenként: az egyik helyen elveszett hivatkozást másik hely nem fedi el.
-    `regi`, `uj`: {nyelv: szöveg}, vagy None, ha az olvasó nem ad blokkot."""
+    `regi`, `uj`: {nyelv: szöveg}, vagy None, ha az olvasó nem ad blokkot. -> [(nyelv, jelzés, régi bekezdés, új bekezdés)];
+    az eltűnt blokknál a nyelv „-”, a régi bekezdés a teljes régi szöveg."""
     if regi == uj or regi is None:
         return []
     if uj is None:
-        return ['a blokk eltűnt']
+        return [('-', 'a blokk eltűnt', '\n'.join(regi[n] for n in sorted(regi)), '')]
     ki = []
     for nyelv in sorted(set(regi) | set(uj)):
         a = [s for s in regi.get(nyelv, '').split('\n') if s.strip()]
@@ -913,8 +914,23 @@ def romlas(o, strong, regi, uj, hiv, tanu):
                 continue
             parok = list(zip(a[i:j], b[m:n])) if j - i == n - m else [('\n'.join(a[i:j]), '\n'.join(b[m:n]))]
             for x, y in parok:
-                ki += ['%s: %s' % (nyelv, r) for r in _resz_romlas(o, strong, x, y, hiv, tanu)]
+                ki += [(nyelv, r, x, y) for r in _resz_romlas(o, strong, x, y, hiv, tanu)]
     return ki
+
+
+def romlas_szoveg(parok):
+    """A `romlas_parok` jelzései a kiírt alakjukban."""
+    return [j if nyelv == '-' else '%s: %s' % (nyelv, j) for nyelv, j, _x, _y in parok]
+
+
+def romlas(o, strong, regi, uj, hiv, tanu):
+    """A `romlas_parok` jelzései, szövegpár nélkül."""
+    return romlas_szoveg(romlas_parok(o, strong, regi, uj, hiv, tanu))
+
+
+def jelzes_ujjlenyomat(strong, nyelv, jelzes, regi, uj):
+    """Egy jelzés lenyomata a két bekezdéssel együtt: ha a szövegpárban bármi más vész el, a jelzés új."""
+    return hashlib.sha1('\0'.join((strong, nyelv, jelzes, regi, uj)).encode('utf-8')).hexdigest()[:16]
 
 
 NINCS_BLOKK = 'az olvasó erre a szóra nem ad blokkot'       # `azonossag/meres.py`: csak ez a „nincs adat”, minden más hiba
@@ -956,7 +972,8 @@ def bdb_itelet(regi, uj, romlott):
                     'romlott hely: %d' % n], n, hiba
 
 
-def bdb_olvaso(elotte, utana):
+def bdb_olvaso(elotte, utana, jelzesek=None):
+    """`jelzesek`: ide írja JSON-ban a jelzéseket tételesen (strong, nyelv, jelzes, ujjlenyomat, regi, uj)."""
     fak = []
     with tempfile.TemporaryDirectory() as d:
         for i, g in enumerate((elotte, utana)):
@@ -981,7 +998,16 @@ def bdb_olvaso(elotte, utana):
         if x not in memo:
             memo[x] = x in se or x in tb
         return memo[x]
-    sorok, n, hiba = bdb_itelet(fak[0], fak[1], lambda s, a, b: romlas(o, s, a, b, hiv, tanu))
+    tetelek = []
+
+    def romlott(s, a, b):
+        parok = romlas_parok(o, s, a, b, hiv, tanu)
+        tetelek.extend(dict(strong=s, nyelv=ny, jelzes=j, ujjlenyomat=jelzes_ujjlenyomat(s, ny, j, x, y), regi=x, uj=y) for ny, j, x, y in parok)
+        return romlas_szoveg(parok)
+    sorok, n, hiba = bdb_itelet(fak[0], fak[1], romlott)
+    if jelzesek:
+        with open(jelzesek, 'w', encoding='utf-8') as f:
+            json.dump(tetelek, f, ensure_ascii=False)
     print('\n'.join(sorok))
     return 1 if n or hiba else 0
 
@@ -1764,7 +1790,7 @@ def main(argv=None):
     ap.add_argument('--lista', action='store_true')
     for x in ('--bdb-olvaso', '--lapszavak'):
         ap.add_argument(x, action='store_true', help=argparse.SUPPRESS)
-    for x in ('--elotte', '--utana', '--kinyer', '--ki', '--negy-belso'):
+    for x in ('--elotte', '--utana', '--jelzesek', '--kinyer', '--ki', '--negy-belso'):
         ap.add_argument(x, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.kinyer:
@@ -1775,7 +1801,7 @@ def main(argv=None):
             json.dump(ki, f, ensure_ascii=False)
         return 0
     if a.bdb_olvaso:
-        return bdb_olvaso(a.elotte, a.utana)
+        return bdb_olvaso(a.elotte, a.utana, a.jelzesek)
     if a.negy_belso:
         return negy_belso(os.path.abspath(a.gyoker), a.negy_belso)
     if a.lapszavak:
