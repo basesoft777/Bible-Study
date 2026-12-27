@@ -45,7 +45,7 @@ Szerepek (`MUNKAMENET.md` „Lépéshatári átadás”; F241-D53, a szerkesztő
 működjön!”): a kapitány/orkesztrátor 300 ezernél átadót ír a repóba, és a szerkesztő szavára cserél; a csere oka a költség (minden
 forduló a teljes kontextust olvassa); kemény határa nincs, a 850 ezres jelzés nem neki szól. Az 1 milliós ablakú gazda 300 ezer után
 befejezi a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána átadót ír (`/csere` alapmód) és szól a kapitánynak, aki
-az utódot indítja; lépés közepén nem cserél; ha nincs készenléti utód, és a kapitány sem tud indítani, a lépése végéig
+az utódot indítja; lépés közepén nem cserél; ha a kapitány nem tud utódot indítani, a lépése végéig
 folytathatja, legfeljebb 850 ezerig; ott második, kemény jelzés jön (`KONTEXTUS-850`: állj meg a lépés végén). Kisebb (400 ezres,
 Sonnet) ablakon a gazda a küszöbnél azonnal handoffot ír, új lépést nem kezd (a tömörítés kb. 368 ezernél jön); 850-es ág itt nincs.
 A szerepet a session címe adja (a szerkesztő, 2026-12-13: „az orkesztrátor nevében benne van”; a cím kapuja:
@@ -388,7 +388,7 @@ TOMORITES_UTAN = (
 
 GAZDA_RESZ = ('Gazda: fejezd be a folyamatban lévő tervlépést (PR kész, KÉSZ elküldve), utána írd meg az átadót a repóba (`/csere`), '
              'és szólj a kapitánynak; lépés közepén nem cserélsz.')
-GAZDA_HALASZTAS = (' Ha nincs készenléti utód, és a kapitány sem tud indítani, a lépés végéig folytathatod, legfeljebb %d ezerig.'
+GAZDA_HALASZTAS = (' Ha a kapitány nem tud utódot indítani, a lépés végéig folytathatod, legfeljebb %d ezerig.'
                    % (KEMENY_KUSZOB // 1000))
 GAZDA_AZONNAL = ('Gazda (kis ablak, a tömörítés kb. %d ezernél): azonnal írd meg a handoffot a repóba (`/csere`), új lépést nem '
                  'kezdesz, és szólj a kapitánynak.')
@@ -397,11 +397,11 @@ ORK_RESZ = ('Kapitány/orkesztrátor: írj átadót a repóba (csak a tervtábl�
 GAZDA_KEMENY = 'Gazda: állj meg a lépés végén; a handoff legyen kész, szólj a kapitánynak.'
 
 
-GAZDA_KENYSZER = (' Ha a hátralévő munkád várhatóan nem fér bele %d ezerig, jelezd a kapitánynak: „UTÓD KELL (<lépés>)”; utódot te nem '
-                  'indítasz. %d ezernél a hook csak a mentést, az átadót és a jelzést engedi (`eszkozok/kemeny_csere_or.py`).'
+GAZDA_KENYSZER = (' Ha a hátralévő munkád várhatóan nem fér bele %d ezerig, a lépéshatáron ments, írj átadót, és jelezd a kapitánynak: „CSERE KELL '
+                  '(<lépés>)”; utódot te nem indítasz. %d ezernél a hook csak a mentést, az átadót és a jelzést engedi (`eszkozok/kemeny_csere_or.py`).'
                   % (KENYSZER_KUSZOB // 1000, KENYSZER_KUSZOB // 1000))
-ORK_KENYSZER = ('Kapitány/orkesztrátor: írj átadót (csak a tervtáblában nem álló élő ügyek), és indíts EGY készenléti utódot '
-                '(`.claude/commands/csere.md` „Készenléti utód”); ha az app elutasítja, egy sorban mondd meg a szerkesztőnek, és kérd, hogy az '
+ORK_KENYSZER = ('Kapitány/orkesztrátor: írj átadót (csak a tervtáblában nem álló élő ügyek), és indíts EGY utódot, aki jel nélkül '
+                'átveszi a munkát (`.claude/commands/csere.md` „Csere-utód”); onnantól te nem indítasz és nem írsz; ha az app elutasítja, egy sorban mondd meg a szerkesztőnek, és kérd, hogy az '
                 'asztali alkalmazásból írjon; automatikus körben kártyát adj (`own_initiative`). %d ezernél a hook az átadáson kívül mindent '
                 'elutasít (`eszkozok/kemeny_csere_or.py`).' % (KENYSZER_KUSZOB // 1000))
 

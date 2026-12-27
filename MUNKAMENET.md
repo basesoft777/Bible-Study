@@ -310,11 +310,11 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
 | szerep | átadás | kemény határ |
 |---|---|---|
 | kapitány/orkesztrátor (Opus, 1M) | 300 ezernél átadó a repóba (csak a tervtáblában nem álló élő ügyek), csere a szerkesztő szavára, az utód a tervtáblából indul; a csere oka a költség: minden forduló a teljes kontextust olvassa | nincs; a 850 nem rá szól |
-| gazda (Opus, 1M) | 300 ezer után az első lépéshatáron (PR kész, KÉSZ elküldve) handoff (`/csere` alapmód), szól a kapitánynak, aki utódot indít; lépés közepén nem cserél | 850 ezer (állj meg a lépés végén; a tömörítés kb. 970 ezernél); odáig csak akkor megy, ha nincs készenléti utód, és a kapitány sem tud indítani, a handoffot ekkor is a küszöbnél írja |
+| gazda (Opus, 1M) | 300 ezer után az első lépéshatáron (PR kész, KÉSZ elküldve) handoff (`/csere` alapmód), szól a kapitánynak, aki utódot indít; lépés közepén nem cserél | 850 ezer (állj meg a lépés végén; a tömörítés kb. 970 ezernél); odáig csak akkor megy, ha a kapitány nem tud utódot indítani, a handoffot ekkor is a küszöbnél írja |
 | mérő/kódoló gazda (Sonnet, 400k) | 300 ezernél azonnal handoff, új lépést nem kezd | a tömörítés kb. 368 ezernél (kb. 68 ezer tartalék) |
 | alágens | nincs; a jelentés rövid, a részlet fájlba (lent, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”) | — |
 
-Átmenetileg, amíg a `kemeny_csere` kapcsoló (`adat/kapu_modok.tsv`) `bukik`, a kapitánynak és a gazdának 500 ezer a kötelező határ (`eszkozok/kemeny_csere_or.py`).
+Átmenetileg, amíg a `kemeny_csere` kapcsoló (`adat/kapu_modok.tsv`) `bukik`, a kapitánynak és a gazdának 500 ezer a kötelező határ (`eszkozok/kemeny_csere_or.py`), a kapitány pedig 300 ezernél az átadó után elindítja az utódját, aki jel nélkül átveszi a munkát (a szerkesztő, 2026-12-27: „az utódnak nem kell várnia átvétel üzenetre , eztc töröld”); az előd onnantól nem indít és nem ír, csak továbbít (`.claude/commands/csere.md` „Csere-utód”).
 
 Gép: `kontextus_figyelo.py` (jelzés `KONTEXTUS-<küszöb>`; a szerep a session címéből: „Kapitány”, „Orkesztrátor” vagy „Integrátor” kezdetű cím orkesztrátor, más cím gazda, cím nélkül mindkettőnek szól (a régi címszabály: `CSAPDAK.md`); PreCompact-utasítás és SessionStart-emlékeztető; ablaktábla: `eszkozok/kontextus_ablak.json`; DT1168). Az „egy kéz” (K1) egy modell, amely az egész prózát olvassa, nem egy session. Cserénél az előd a végén leválik. **A csere alapmódja** (2026-12-13): repóbeli átadó + `handoff:handoff`-mutató (`CSAPDAK.md` „Az átadó önálló”; `F241-K56`).
 
