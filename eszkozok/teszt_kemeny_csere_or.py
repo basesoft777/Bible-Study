@@ -21,9 +21,9 @@ import terv_futtat as T  # noqa: E402
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAP = 'Kapitány (próba) · indult 2026-12-23 10:00'
 UKAP = 'Kapitány (próba) · indult 2026-12-23 14:00 (57acad8d után)'
-KESZ = 'alap: x\n' + T.KESZENLET_SOR   # a készenléti gazda (terv_futtat.py --keszenlet) promptja
-REGI_MONDAT = 'Várj a kapitány jelére; az átvételig csak olvasol: a jel az „ÁTVÉTEL” kezdetű üzenet.'   # a 2026-12-27 előtti mintabrief
 GAZDA = 'Gazda (241 KI1) · indult 2026-12-23 10:00'
+UGAZDA = GAZDA + ' (4f5f579f után)'
+GAZDA_PROMPT = 'alap: x\nSzerep: gazda\n' + kc.KESZENLETI_MONDAT   # a gazda-utódé (csere.md „Csere-utód”)
 UTOD = 'local_11111111-2222-3333-4444-555555555555'
 SM = 'mcp__ccd_session_mgmt__'
 HOST = 'CLAUDE_CODE_HOST_SESSION_ID'
@@ -91,7 +91,8 @@ class Alap(unittest.TestCase):
     def post(self, eszkoz, be, v, tokenek=310000, **k):
         self.assertIsNone(self.hook('PostToolUse', tokenek, eszkoz, be, tool_response=v, **k))
 
-    def inditas(self, cim=UKAP, prompt=kc.MINTA_PROMPT, **k):
+    def inditas(self, cim=UKAP, prompt=None, **k):
+        prompt = prompt or (kc.MINTA_PROMPT if kc.sz.kapitany_e(cim) else GAZDA_PROMPT)
         return dict({'title': cim, 'prompt': prompt, 'initiation': 'user_asked'}, **k)
 
     def van_utod(self, **k):
@@ -114,7 +115,7 @@ class Hatar(Alap):
             self.assertIsNone(self.pre(900000, 'Bash', {'command': 'ls'}))
             self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas()))
             self.assertIsNone(self.hook('UserPromptSubmit', 900000, prompt='x'))
-            self.assertIsNone(self.pre(1000, 'Write', {'file_path': 'a'}, uzenetek=(KESZ,)))
+            self.assertIsNone(self.pre(1000, 'Write', {'file_path': 'a'}, cimek=(UGAZDA,), uzenetek=(GAZDA_PROMPT,)))
         kf.KAPU_MODOK = os.path.join(self.d, 'nincs.tsv')
         self.assertIsNone(self.pre(900000, 'Bash', {'command': 'ls'}))
 
@@ -184,7 +185,7 @@ class Kapitany(Alap):
     def test_egy_utod_es_lezaras(self):
         self.assertIn('nem előbb', self.pre(299000, kc.INDITAS, self.inditas()))
         self.assertIsNone(self.pre(300000, kc.INDITAS, self.inditas()))
-        self.assertIn('jelre nem vár', self.pre(300000, kc.INDITAS, self.inditas(prompt='Várj a kapitány jelére.')))
+        self.assertIn('önálló sorként', self.pre(300000, kc.INDITAS, self.inditas(cim=UGAZDA, prompt='Várj a kapitány jelére.')))
         self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=KAP, prompt='alap: önálló kapitány, nem utód')))
         self.van_utod()
         for tokenek in (310000, 500000):
@@ -210,10 +211,15 @@ class Kapitany(Alap):
         for p in ('python "%s" --utod %s; ls' % (s, UTOD), 'python mas.py --utod ' + UTOD, 'python "%s" --utod %s\nls' % (s, UTOD)):
             self.assertIsNotNone(self.pre(500000, 'Bash', {'command': p}), p)
 
-    def test_utod_indulasa_utan_csak_tovabbitas(self):
+    def test_jel_utan_csak_tovabbitas(self):
+        self.van_utod()
         j = {'file_path': os.path.join(self.d, 'side-session-notes', 'a.md')}
+        siker = {'success': True, 'message': 'Message delivered'}
+        self.post('SendMessage', {'to': UTOD, 'message': 'még várj'}, siker)
+        self.post('SendMessage', {'to': UTOD, 'message': 'ÁTVÉTEL: x'}, {'success': False, 'message': 'nem ment el'})
+        self.post('SendMessage', {'to': 'local_mas', 'message': 'ÁTVÉTEL: x'}, siker)
         self.assertIsNone(self.pre(500000, 'Write', j))
-        self.van_utod()   # az indulás az átadás, külön jel nincs
+        self.post('SendMessage', {'to': 'utod-1', 'message': 'ÁTVÉTEL: az átadó: x.md'}, siker)
         for e, be in (('Write', j), ('CronDelete', {}), (kc.INDITAS, self.inditas()), ('SendMessage', {'to': 'local_g', 'message': 'dolgozz'})):
             self.assertIsNotNone(self.pre(500000, e, be), e)
         self.assertIsNone(self.pre(500000, 'SendMessage', {'to': UTOD, 'message': 'továbbítom: …'}))
@@ -224,11 +230,11 @@ class Kapitany(Alap):
         self.assertLess(len(kc.MINTA_PROMPT), ifo.PROMPT_MAX)
         self.assertEqual(kc.KESZENLET, ifo.KESZENLET)
         self.assertNotIn(kc.KESZENLET, kc.MINTA_PROMPT)
-        self.assertNotIn('ÁTVÉTEL', kc.MINTA_PROMPT)
+        self.assertTrue(kc.KESZENLETI_SOR.search(GAZDA_PROMPT))
         with open(os.path.join(GYOKER, '.claude', 'commands', 'csere.md'), encoding='utf-8') as f:
             szoveg = f.read()
         self.assertIn(kc.MINTA_PROMPT, szoveg)
-        self.assertNotIn(kc.KESZENLET, szoveg)
+        self.assertIn(kc.KESZENLETI_MONDAT, szoveg)   # a gazda-utód sora
 
 
 class Gazda(Alap):
@@ -252,7 +258,7 @@ class Gazda(Alap):
         self.assertIsNotNone(self.g('Write', {'file_path': 'eszkozok/x.py'}))
         self.assertIn('CSERE KELL', self.g('Edit', {'file_path': 'eszkozok/x.py'}))
         self.assertIsNotNone(self.g(kc.INDITAS, self.inditas()))
-        self.assertIn('CSERE KELL', self.g(kc.INDITAS, self.inditas(cim=GAZDA + ' (4f5f579f után)'), 310000))
+        self.assertIn('UTÓD KELL', self.g(kc.INDITAS, self.inditas(cim=GAZDA + ' (4f5f579f után)'), 310000))
         self.post('SendMessage', {'to': 'local_k', 'message': 'CSERE KELL (KI1): átadó x.md'}, {'success': True}, cimek=(GAZDA,), sid='g')
         self.assertIsNotNone(self.g('Bash', {'command': 'git status'}))
         self.assertIsNone(self.g('SendMessage', {'to': 'local_k', 'message': 'x'}))
@@ -263,7 +269,6 @@ class Gazda(Alap):
         self.post(kc.INDITAS, self.inditas(cim=cim), valasz(cim))
         self.assertIn('--gazda 4f5f579f', self.pre(100000, kc.INDITAS, self.inditas(cim=cim)))
         self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=GAZDA + ' (aaaaaaaa után)')))
-        self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=GAZDA + ' (kiadas után)')))   # nem session-azonosító: nem utód
         self.assertIsNone(self.pre(310000, kc.INDITAS, self.inditas()))   # a kapitány saját utódja külön hely
         # a tervlépések készenléti gazdája (terv_futtat.py --keszenlet) nem utód
         lepes = 'alap: x\nVárj a kapitány jelére; addig csak olvasol.'
@@ -273,14 +278,14 @@ class Gazda(Alap):
 
 class Keszenlet(Alap):
     def k(self, eszkoz, be, uzenetek, sid='u', **t):
-        return self.pre(50000, eszkoz, be, cimek=(GAZDA,), uzenetek=uzenetek, sid=sid, **t)
+        return self.pre(50000, eszkoz, be, cimek=(UGAZDA,), uzenetek=uzenetek, sid=sid, **t)
 
     def test_atvetelig_csak_olvas(self):
-        elso = ('Background:\nx\n\n' + KESZ,)
+        elso = ('Background:\nx\n\n' + GAZDA_PROMPT,)
         for e, be in (('Write', {'file_path': 'a'}), ('Edit', {'file_path': 'a'}), (kc.INDITAS, self.inditas(cim=GAZDA)),
                       ('Bash', {'command': 'cd x && git commit -F u'}), ('PowerShell', {'command': 'git -C "a b" push'}),
                       ('Bash', {'command': 'gh pr merge 1'})):
-            self.assertIn('Készenléti gazda vagy', self.k(e, be, elso) or '', e)
+            self.assertIn('Készenléti utód vagy', self.k(e, be, elso) or '', e)
         for e, be in (('Read', {'file_path': 'a'}), ('Bash', {'command': 'git log --oneline'}), ('Bash', {'command': 'git status'}),
                       ('SendMessage', {'to': 'x', 'message': 'kész vagyok'})):
             self.assertIsNone(self.k(e, be, elso), e)
@@ -296,55 +301,52 @@ class Keszenlet(Alap):
         self.assertIsNone(self.k('Write', {'file_path': 'a'}, elso, sid='u0'))   # az átvétel az állapotban marad
 
     def test_mas_session_nem_erintett(self):
-        for u in ('Szia', 'Várj a kapitány jelére.', 'A hook ezt keresi: „%s”' % T.KESZENLET_SOR):
+        for u in ('Szia', 'Várj a kapitány jelére.', 'A hook ezt keresi: „%s”' % kc.KESZENLETI_MONDAT):
             self.assertIsNone(self.k('Write', {'file_path': 'a'}, (u,)), u)
 
 
-class CsereUtod(Alap):
+class KapitanyUtod(Alap):
     # a szerkesztő, 2026-12-27: „az utódnak nem kell várnia átvétel üzenetre , eztc töröld”
-    IRASOK = (('Write', {'file_path': 'a'}), ('Edit', {'file_path': 'a'}), ('Bash', {'command': 'git commit -F u'}), ('Agent', {}),
-              ('PowerShell', {'command': 'git push'}), ('Bash', {'command': 'gh pr merge 1'}))
+    IRASOK = (('Write', {'file_path': 'a'}), ('Edit', {'file_path': 'a'}), ('Bash', {'command': 'git commit -F u'}),
+              ('PowerShell', {'command': 'git push'}), ('Bash', {'command': 'gh pr merge 1'}), (kc.INDITAS, {'title': 'Mérő', 'prompt': 'mérj'}))
 
-    def test_az_utod_az_elso_lepesetol_irhat(self):
-        for cim in (UKAP, GAZDA + ' (4f5f579f után)', GAZDA + ' (local_4f5f579f-1111-2222 után)'):
-            for prompt in (kc.MINTA_PROMPT, 'alap: x\n' + REGI_MONDAT):   # a régi mintával indult utódot sem tartja a hook
-                for e, be in self.IRASOK + ((kc.INDITAS, {'title': 'Mérő', 'prompt': 'mérj'}),):
-                    self.assertIsNone(self.pre(50000, e, be, cimek=(cim,), sid='u', uzenetek=(prompt,)), (cim, e))
+    def test_az_elso_lepesetol_irhat(self):
+        for prompt in (kc.MINTA_PROMPT, GAZDA_PROMPT):   # a régi, várakozó mintával indult kapitányt sem tartja a hook
+            for e, be in self.IRASOK + (('Agent', {}),):
+                self.assertIsNone(self.pre(50000, e, be, cimek=(UKAP,), sid='u', uzenetek=(prompt,)), e)
 
-    def test_a_keszenleti_gazda_a_jelig_nem(self):
+    def test_a_gazda_utod_jel_nelkul_nem(self):
         jel = '<cross-session-message from="local_abc" from-name="%s">\nÁTVÉTEL: a.md\n</cross-session-message>' % KAP
-        for i, (cim, prompt) in enumerate(((GAZDA, KESZ), (GAZDA, 'alap: x\n' + REGI_MONDAT), (GAZDA + ' (4f5f579f után)', KESZ))):
+        for i, (cim, prompt) in enumerate(((UGAZDA, GAZDA_PROMPT), (GAZDA, 'alap: x\n' + T.KESZENLET_SOR), (GAZDA, GAZDA_PROMPT))):
             for e, be in self.IRASOK:
-                if e != 'Agent':   # az alágens-indítást a készenléti zár eddig sem tiltotta
-                    self.assertIsNotNone(self.pre(50000, e, be, cimek=(cim,), sid='k%d' % i, uzenetek=(prompt,)), (cim, e))
-            self.assertIsNone(self.pre(50000, 'Write', {'file_path': 'a'}, cimek=(cim,), sid='k%d' % i, uzenetek=(prompt, jel)))
+                self.assertIn('Készenléti utód vagy', self.pre(50000, e, be, cimek=(cim,), sid='g%d' % i, uzenetek=(prompt,)) or '', (cim, e))
+            self.assertIsNone(self.pre(50000, 'Write', {'file_path': 'a'}, cimek=(cim,), sid='g%d' % i, uzenetek=(prompt, jel)))
 
-    def test_varakozo_sor_a_csere_utod_promptjaban_elutasitva(self):
-        for cim in (UKAP, KAP, GAZDA + ' (4f5f579f után)'):
-            for sor in (REGI_MONDAT, T.KESZENLET_SOR):
-                self.assertIn('jelre nem vár', self.pre(310000, kc.INDITAS, self.inditas(cim=cim, prompt='alap: x\n' + sor)) or '', cim)
-
-    def test_az_elod_az_utod_indulasatol_nem_ir_nem_indit(self):
-        mind = self.IRASOK + (('Workflow', {}), (kc.INDITAS, self.inditas(cim=GAZDA, prompt=KESZ)), (kc.INDITAS, {'proposal_id': 'p'}))
-        for e, be in mind:
-            self.assertIsNone(self.pre(310000, e, be), e)
+    def test_az_elodot_az_utod_indulasa_nem_zarja(self):
         self.van_utod()
-        for e, be in mind:
-            self.assertIn(UTOD, self.pre(310000, e, be) or '', e)
-            self.assertIsNone(self.pre(310000, e, be, agent_id='a'), e)   # a már futó alágens befejezi
-        for e, be in (('SendMessage', {'to': 'local_g', 'message': 'x'}), ('Read', {'file_path': 'a'}), ('Bash', {'command': 'git status'}),
-                      ('Write', {'file_path': 'naplok/f241_atado_2026-12-27.md'}), ('TaskStop', {}), ('CronDelete', {})):
-            self.assertIsNone(self.pre(310000, e, be), e)
-        s = os.path.abspath(kc.__file__).replace('\\', '/')
-        self.assertIsNone(self.pre(310000, 'Bash', {'command': 'python "%s" --utod-torles' % s}))   # az utód nem él: feloldás
-        for e, be in mind:
-            self.assertIsNone(self.pre(310000, e, be), e)
+        self.assertEqual(kc.allapot('s1')['utodok']['kapitany']['id'], UTOD)
+        for tokenek in (310000, 499999):
+            for e, be in self.IRASOK + (('Agent', {}), ('Workflow', {}), (kc.INDITAS, self.inditas(cim=UGAZDA))):
+                self.assertIsNone(self.pre(tokenek, e, be), e)
+        self.assertIsNotNone(self.pre(500000, 'Agent', {}))
 
-    def test_inditas_modja_a_sajat_azonositoval(self):
-        os.environ[HOST] = 'local_57acad8d-0c1f'
-        ki = self.hook('UserPromptSubmit', 310000, prompt='x')['additionalContext']
-        self.assertIn('(57acad8d után)', ki)
-        self.assertNotIn('készenléti', ki)
+    def test_500_ezernel_jel_nelkul_lezarhat(self):
+        self.van_utod()
+        for ki in (self.pre(500000, 'Agent', {}), self.hook('UserPromptSubmit', 500000, prompt='x')['additionalContext']):
+            self.assertIn(UTOD, ki)
+            self.assertIn('jelre nem vár', ki)
+            self.assertNotIn('ÁTVÉTEL', ki)
+        for e, be in (('SendMessage', {'to': UTOD, 'message': 'továbbítom: x'}), ('TaskStop', {}), ('mcp__ccd_turn__wrap_up', {}),
+                      (SM + 'detach_session', {}), ('Write', {'file_path': 'naplok/f241_atado_2026-12-27.md'})):
+            self.assertIsNone(self.pre(500000, e, be), e)
+
+    def test_varakozo_sor_a_promptban_elutasitva(self):
+        for cim in (UKAP, KAP):
+            self.assertIn('jelre nem vár', self.pre(310000, kc.INDITAS, self.inditas(cim=cim, prompt=GAZDA_PROMPT)) or '')
+        self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=KAP + ' (kiadas után)', prompt='alap: x')))   # nem session-azonosító
+
+    def test_gazda_kapitany_utodot_nem_indit(self):
+        self.assertIn('UTÓD KELL', self.pre(310000, kc.INDITAS, self.inditas(), cimek=(GAZDA,), sid='g') or '')
 
 
 def uzenet_sor(szoveg, origin=None):
@@ -370,14 +372,18 @@ class Javitokor(Alap):
     def jel_gazda(self, tokenek=310000):
         self.post('SendMessage', {'to': 'local_k', 'message': 'CSERE KELL (KI1): x.md'}, self.SIKER, tokenek, cimek=(GAZDA,), sid='g')
 
-    def test_e1_levalasztas_atadas_elott_es_utan(self):
+    def jel_kapitany(self, cel=UTOD):
+        self.post('SendMessage', {'to': cel, 'message': 'ÁTVÉTEL: x.md'}, self.SIKER)
+
+    def test_e1_levalasztas_jel_elott_es_utan(self):
+        self.van_utod()
         for _ in range(2):
             for e in ('list_sessions', 'detach_session'):
                 self.assertIsNone(self.pre(500000, SM + e, {}), e)
                 self.assertIsNone(self.g(SM + e, {}), e)
             for e in ('archive_session', 'delete_session'):
                 self.assertIsNotNone(self.pre(500000, SM + e, {}), e)
-            self.van_utod()
+            self.jel_kapitany()
 
     def test_e2_korai_jel_nem_zarja_a_mentest(self):
         self.jel_gazda(310000)
@@ -409,13 +415,18 @@ class Javitokor(Alap):
     def test_e3_archivalt_utod_utan_ujra_indithato(self):
         for muvelet in ('archive_session', 'delete_session'):
             self.van_utod()
+            self.jel_kapitany()
             self.assertIsNotNone(self.pre(500000, kc.INDITAS, self.inditas()))
             self.post(SM + muvelet, {'session_id': UTOD}, 'Done.')
+            self.assertNotIn('jel', kc.allapot('s1'))
             self.assertIsNone(self.pre(500000, kc.INDITAS, self.inditas()))
 
     def test_e4_cim_szerinti_cimzes(self):
         self.van_utod()
-        self.assertIsNotNone(self.pre(500000, 'SendMessage', {'to': UKAP + ' más', 'message': 'továbbítom'}))
+        self.jel_kapitany(UKAP + ' más')
+        self.assertNotIn('jel', kc.allapot('s1'))
+        self.jel_kapitany(UKAP)
+        self.assertIn('jel', kc.allapot('s1'))
         self.assertIsNone(self.pre(500000, 'SendMessage', {'to': UKAP, 'message': 'továbbítom'}))
         a = {'utodok': {'a': {'id': '1', 'cim': KAP}, 'b': {'id': '2', 'cim': KAP}}}
         self.assertFalse(kc.cimzett_e({'to': KAP}, a['utodok']['a'], a))
@@ -425,12 +436,11 @@ class Javitokor(Alap):
         mas = 'Proposed "y" (task_id: task_0d5d6112).'
         self.post(kc.INDITAS, self.inditas(initiation='own_initiative'), kartya)
         self.post(kc.INDITAS, {'title': 'Mérő', 'prompt': 'mérj', 'initiation': 'own_initiative'}, mas)
-        for k in ('task_c1a51632', 'task_0d5d6112', 'task_ismeretlen'):
-            self.assertIsNone(self.pre(310000, kc.INDITAS, {'proposal_id': k}), k)
+        self.assertIsNone(self.pre(310000, kc.INDITAS, {'proposal_id': 'task_c1a51632'}))
         self.van_utod()
         self.assertIn('Már van', self.pre(310000, kc.INDITAS, {'proposal_id': 'task_c1a51632'}))
-        for k in ('task_0d5d6112', 'task_ismeretlen'):   # az utód indulása után az előd mást sem indít
-            self.assertIn('Az utódod elindult', self.pre(310000, kc.INDITAS, {'proposal_id': k}), k)
+        self.assertIsNone(self.pre(310000, kc.INDITAS, {'proposal_id': 'task_0d5d6112'}))
+        self.assertIsNone(self.pre(310000, kc.INDITAS, {'proposal_id': 'task_ismeretlen'}))
 
     def test_e5_gazda_kartya_feljegyzese(self):
         cim = GAZDA + ' (4f5f579f után)'
@@ -439,32 +449,31 @@ class Javitokor(Alap):
         self.assertEqual(kc.allapot('s1')['utodok']['gazda:4f5f579f']['id'], UTOD)
 
     def utod(self, cim, sid, *uzenetek):
-        return self.pre(50000, 'Write', {'file_path': 'a'}, cimek=(cim,), sid=sid, uzenetek=(KESZ,) + uzenetek)
+        return self.pre(50000, 'Write', {'file_path': 'a'}, cimek=(cim,), sid=sid, uzenetek=(GAZDA_PROMPT,) + uzenetek)
 
-    def test_e6_csak_az_elod_oldja_fel(self):
-        cim = 'Kapitány (x) · indult 2026-12-23 14:00 (b7ad8861 után)'
+    def test_e6_csak_az_elod_es_a_kapitany_oldja_fel(self):
+        cim = 'Gazda (x) · indult 2026-12-23 14:00 (b7ad8861 után)'
         elod = 'local_b7ad8861-0a6b'
         jelentes = '<agent-message from="ae6d">\n[Subagent hand-back]\n- ÁTVÉTEL: a jel, amelyre vársz\n</agent-message>'
         rossz = (uzenet_sor(jelentes, {'kind': 'peer', 'from': 'ae6d'}), uzenet_sor(jelentes),
                  uzenet_sor('<task-notification>\nÁTVÉTEL\n</task-notification>', {'kind': 'task-notification'}),
                  uzenet_sor('ÁTVÉTEL: x', {'kind': 'task-notification'}),
                  peer('ÁTVÉTEL: x', 'local_99999999-0000', 'Gazda (z)'),
-                 peer('ÁTVÉTEL: x', 'local_99999999-0000', 'Kapitány (másik szál)'),
-                 peer('A jelentésben:\n- ÁTVÉTEL: nem jel', elod, 'Kapitány (x)'),
+                 peer('A jelentésben:\n- ÁTVÉTEL: nem jel', elod, 'Gazda (x)'),
                  uzenet_sor('Az alágens ezt írta:\nÁTVÉTEL', {'kind': 'human'}))
         for i, u in enumerate(rossz):
             self.assertIsNotNone(self.utod(cim, 'r%d' % i, u), i)
-        self.assertIsNone(self.utod(cim, 'j1', peer('ÁTVÉTEL: a.md', elod, 'Kapitány (x)')))
+        self.assertIsNone(self.utod(cim, 'j1', peer('ÁTVÉTEL: a.md', elod, 'Gazda (x)')))
         self.assertIsNone(self.utod(cim, 'j2', uzenet_sor('vedd át', {'kind': 'human'})))
-        gazda = GAZDA + ' (4f5f579f után)'   # a gazda utódjának a kapitány küldi a jelet
-        self.assertIsNone(self.utod(gazda, 'j3', peer('ÁTVÉTEL: a.md', 'local_b7ad8861', 'Kapitány (x)')))
+        # a gazda utódjának a kapitány küldi a jelet
+        self.assertIsNone(self.utod(UGAZDA, 'j3', peer('ÁTVÉTEL: a.md', 'local_b7ad8861', 'Kapitány (x)')))
 
     def test_e6_listas_queued_command(self):
         # az app a munka közben beírt üzenetet `prompt` listaként menti
         def sor(szoveg, origin):
             return {'type': 'attachment', 'attachment': {'type': 'queued_command', 'origin': origin,
                                                          'prompt': [{'type': 'text', 'text': szoveg}]}}
-        cim = 'Kapitány (x) · indult 2026-12-23 14:00 (b7ad8861 után)'
+        cim = 'Gazda (x) · indult 2026-12-23 14:00 (b7ad8861 után)'
         ember, idegen = {'kind': 'human'}, {'kind': 'peer', 'from': 'local_99999999-0000', 'name': 'Gazda (z)'}
         fej = '<cross-session-message from="local_99999999-0000" from-name="Gazda (z)">\nÁTVÉTEL: x\n</cross-session-message>'
         rossz = (sor(fej, idegen), sor('ÁTVÉTEL: x', idegen), sor('ÁTVÉTEL', {'kind': 'task-notification'}),
@@ -482,7 +491,7 @@ class Javitokor(Alap):
 
     def test_e7_iras_keszenletben(self):
         def k(p):
-            return self.pre(50000, 'Bash', {'command': p}, sid='u', uzenetek=(KESZ,))
+            return self.pre(50000, 'Bash', {'command': p}, cimek=(UGAZDA,), sid='u', uzenetek=(GAZDA_PROMPT,))
         for p in ('git stash', 'git stash push -m x', 'git pull', 'git merge main', 'git rebase main', 'git reset --hard',
                   'git checkout x', 'git switch -c y', 'git -C d worktree remove w', 'gh api -X PUT repos/o/r/pulls/1/merge',
                   'gh api --method=DELETE repos/o/r', 'gh api repos/o/r/issues -f title=x', 'gh api graphql -F q=@f',
@@ -532,13 +541,14 @@ class Javitokor(Alap):
 
     def test_e10_jel_utan_lezaras(self):
         self.van_utod()
+        self.jel_kapitany()
         self.jel_gazda()
         for e in ('mcp__ccd_turn__wrap_up', 'TaskStop'):
             self.assertIsNone(self.pre(500000, e, {}), e)
             self.assertIsNone(self.g(e, {}), e)
 
     def test_e11_terv_futtat_keszenlet(self):
-        prompt = KESZ
+        prompt = 'alap: x\n' + T.KESZENLET_SOR
         self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=GAZDA, prompt=prompt)))
         self.post(kc.INDITAS, self.inditas(cim=GAZDA, prompt=prompt), valasz(GAZDA))
         self.assertEqual(kc.allapot('s1')['utodok']['terv:' + UTOD]['id'], UTOD)
@@ -566,14 +576,14 @@ class Javitokor(Alap):
         with open(os.path.join(GYOKER, '.claude', 'commands', 'terv-futtat.md'), encoding='utf-8') as f:
             self.assertIn('ÁTVÉTEL', f.read())
 
-    def test_u2_atado_tiszta_fan_es_utod_indulasa_utan_nincs_commit(self):
+    def test_u2_atado_tiszta_fan_es_atvetel_utan_nincs_commit(self):
         os.environ[HOST] = 'local_4f5f579f-1111'
         self.jel_gazda(310000)
         for e, be in (('Write', self.J), ('Bash', {'command': 'git add -A && git commit -F u'}), ('Bash', {'command': 'git push'})):
-            self.assertIsNone(self.g(e, be), e)   # tiszta fán is, az utód indulásáig
-        os.environ[HOST] = 'local_99999999-2222'   # a kapitány: az utód indítása az átadás
+            self.assertIsNone(self.g(e, be), e)   # tiszta fán is, az utód átvételéig
+        os.environ[HOST] = 'local_99999999-2222'
         utodja = GAZDA + ' (4f5f579f után)'
-        self.post(kc.INDITAS, self.inditas(cim=utodja), valasz(utodja))
+        self.assertIsNone(self.utod(utodja, 'uj', peer('ÁTVÉTEL: a.md', 'local_k', KAP)))
         os.environ[HOST] = 'local_4f5f579f-1111'
         kc.van_mentendo = lambda wd: True
         for tokenek in (100000, 500000):

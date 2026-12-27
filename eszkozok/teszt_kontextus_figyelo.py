@@ -7,7 +7,7 @@ Minden sessionben, a kapitányban is: 250 ezernél nincs jelzés, 300 ezer az eg
 2026-12-20, D45: „Igen, 300 ezer lépéshatáron”). Egy küszöbnél egyszer szól.
 A küszöb a PARDES_CSERE_KUSZOB környezeti változóval felülírható; hibás vagy nem pozitív értéknél az alap marad.
 A jelzés mindkét szerepnek szól (D42, D45, F241-D53): az 1 milliós ablakú gazda a tervlépés végén átadót ír (halasztás 850 ezerig,
-ha a kapitány nem tud utódot indítani), a 400 ezres ablakú gazda azonnal; a kapitány/orkesztrátor („Kapitány …”
+ha nincs készenléti utód és a kapitány sem tud indítani), a 400 ezres ablakú gazda azonnal; a kapitány/orkesztrátor („Kapitány …”
 cím is) átadót ír és a szerkesztő szavára cserél, 850-es jelzést nem kap. Kisebb tömörítési ablak (DT-F296k; a szerkesztő, 2026-12-13: „Kezelnünk kell az eltérő kontextus ablakot is. A gazdák handoffja
 jól működött egy auto compactal nem kellene tudást vesziteni”): 1 milliós és 400 ezres ablakon is 290/310 ezer a
 KONTEXTUS-300 határa (a 400 ezres ablak 80%-a 320 ezer, tömörítés 368 ezernél); 200 ezres ablakon 160 ezer = 80%; ismeretlen modell → a tábla
@@ -227,7 +227,7 @@ class KuszobTeszt(unittest.TestCase):
             self.assertEqual(kf.kuszob_szint(860000, 1000000, 'claude-opus-5-6'), 300000 if el else 850000)
             gazda = kf.uzenet(310000, 300000, 1000000, 'gazda', 'claude-opus-5-6')
             ork = kf.uzenet(310000, 300000, 1000000, 'orkesztrator', 'claude-opus-5-6')
-            self.assertEqual('CSERE KELL' in gazda, el)
+            self.assertEqual('UTÓD KELL' in gazda, el)
             self.assertEqual('850' in gazda, not el)
             self.assertEqual('EGY utódot, aki jel nélkül' in ork, el)
             self.assertEqual('kemény határ nincs' in ork, not el)
@@ -242,7 +242,7 @@ class KuszobTeszt(unittest.TestCase):
             self.assertEqual(kf.kuszob_szint(850000, 1000000, 'claude-opus-5-5'), 850000)
             self.assertEqual(kf.kuszob_szint(900000, 400000, 'claude-sonnet-5'), 300000)
             elso = kf.uzenet(310000, 300000, 1000000, 'gazda', 'claude-opus-5-5')
-            self.assertIn('Ha a kapitány nem tud utódot indítani', elso)
+            self.assertIn('Ha nincs készenléti utód, és a kapitány sem tud indítani', elso)
             self.assertIn('legfeljebb 850 ezerig', elso)
             self.assertNotIn('nincs jelen', elso)
             kicsi = kf.uzenet(310000, 300000, 400000, 'gazda', 'claude-sonnet-5')
