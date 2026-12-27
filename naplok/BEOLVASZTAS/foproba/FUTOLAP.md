@@ -100,6 +100,7 @@ IDO_TABLA
 | `elfogadas.tsv`, `elteres_elfogadva.tsv` | a kapitány jóváhagyásai |
 | `beir_karoli_halo.py`, `beir_proza.py` | két kézi lista beírója; mindkettő próba módban is fut. A nyolcadiké a saját mappájában áll |
 | `teszt_beirok.py` | a védelmek bukó próbái eldobható kis repón |
+| `karoli_halo_regi.tsv` | a Károli-háló 94 régi sorának teljes sor szerinti lenyomata a `99f624faf` tábláján; ha a lista régi sorai változnak, `beir_karoli_halo.py --regi 99f624faf` írja újra |
 | `lista_meret.py`, `sorfolt.py`, `kieg_ir.py`, `negy.py`, `atvaltas_ellenoriz.py`, `jeloles_ellenoriz.py`, `nevsor.py` | segédek |
 | `jegyzek/`, `eredmeny/` | a menet írja |
 
@@ -125,6 +126,6 @@ A `kodkonyv_javaslat.tsv` (két angol címke) külön jóváhagyásra vár; a fu
 3. **Amit a száraz menet ad:** a JEL_OLV, ADAT_NEGY, ADAT_OLV, JELOLES_OLV, IDO_TABLA jel itt, a VEG_PAROK a `MINOSEGOR.md`-ben, és az előző pont `ISMERT_…` mérései. A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő (név szerint az adat-okok 47 / 22 cseréje, a Károli-háló 89 + 54 − 5 és 504 + 23 sora, a #1355 28 + 3 sora, a jelölés 710 jele).
 4. **A végleges alak egyben nem futott végig.** Minden lépés írási fázisa lefutott eldobható klónon, de menet közben a szkript több ponton javult; a végleges adat-okok-lista (`b282db156`) és a jelölés H7235-foltja csak külön próbálva. Az `ismert` lépés és a `javit` csak a gyűjtőág adatán, próbalistával futott (PROBA_ISMERT).
 
-**Lezárva, 2026-12-27:** a `teszt_resek.py` foltja kész (`utofolt/proza_teszt_resek.patch`): az `f8d33a9df` és a `99f624faf` adatán a próza beírása után nélküle 1 bukás, vele 16 / 16 zöld; a `jegyzekbeli` állítás nem gyengült, a két nem jegyzékbeli naplófájlt név szerint várja. A beírók független ellenőre 8 leletet adott, négy javítva, bukó próbával (`teszt_beirok.py`).
+**Lezárva, 2026-12-27:** a `teszt_resek.py` foltja kész (`utofolt/proza_teszt_resek.patch`): az `f8d33a9df` és a `99f624faf` adatán a próza beírása után nélküle 1 bukás, vele 16 / 16 zöld; a `jegyzekbeli` állítás nem gyengült, a két nem jegyzékbeli naplófájlt név szerint várja. A beírók független ellenőre 8 leletet adott, hat javítva (az 1., 2., 5., 6., 7. tétel és a proza-lépés idegen fájlja), bukó próbával (`teszt_beirok.py`); a 3. és a 4. tétel és a 6.-ból a lenyomat bővítése elvetve, a 8. tisztázva (kapitányi döntés).
 
 *Proveniencia: scope=a nyolc beírás | forras=a szálak rögzített fejeinek futtatási leírásai; az eldobható klón naplói | ts=2026-12-27*

@@ -42,6 +42,13 @@ def bajok(gy, utak):
     return ki
 
 
+def zarosor_baj(lepes, nev, sor):
+    """A beíró próbájának záró sora a vart.tsv-ével, írás előtt; None, ha egyezik."""
+    s = [x.split('\t') for x in adatsorok(os.path.join(ITT, 'vart.tsv'))]
+    e = [x[s[0].index('ertek')] for x in s[1:] if (x[s[0].index('lepes')], x[s[0].index('nev')]) == (lepes, nev)]
+    return None if e == [sor] else 'nem a várt darabszám; várt (vart.tsv, %s / %s): %s' % (lepes, nev, ' ; '.join(e) or 'nincs sora')
+
+
 def main():
     utak = [u for u in vart() if os.path.exists(os.path.join(GY, *u.split('/')))]
     b = bajok(GY, utak)

@@ -169,8 +169,10 @@ def main():
         db['nev'] += 1
     for h in hiba:
         print('HIBA: ' + h)
-    print('mondat: %(mondat)d, forrássor: %(forrassor)d, új bekezdés: %(bekezdes)d, névtábla: %(nev)d' % db + ', hiba: %d' % len(hiba))
-    if hiba:
+    zaro = ('mondat: %(mondat)d, forrássor: %(forrassor)d, új bekezdés: %(bekezdes)d, névtábla: %(nev)d' % db + ', hiba: %d' % len(hiba))
+    baj = LM.zarosor_baj('proza', 'zarosor', zaro)
+    print(zaro + ('\nHIBA: ' + baj if baj and not hiba else ''))
+    if hiba or baj:
         return 1
     if a.ir:
         for ut, x in T.items():

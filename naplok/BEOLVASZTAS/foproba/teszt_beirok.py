@@ -134,6 +134,41 @@ class Vedelem(unittest.TestCase):
         with self.assertRaisesRegex(m.Allj, 'n218'), contextlib.redirect_stdout(io.StringIO()):
             self.futas(m).lista_blobok('proza')
 
+    def test_1_vart_darabszam(self):
+        """Hiánytalan sorszámú, de más megoszlású lista: a záró sor írás előtt nem a várt."""
+        s = self.olvas(OKOK + 'csere.tsv')
+        self.ir(OKOK + 'csere.tsv', re.sub(r'(?m)^uj\t', 'megmarad\t', s, count=1))
+        elotte = {x: self.olvas(x) for x in ADAT}
+        kod, ki = self.fut('beir_karoli_halo.py', '--ir')
+        self.assertNotEqual(kod, 0, ki)
+        self.assertIn('nem a várt darabszám', ki)
+        self.assertEqual({x: self.olvas(x) for x in ADAT}, elotte)
+
+    # ------------------------------------------------------------------ 7. tétel: a teljes régi sor
+    def test_7_teljes_regi_sor(self):
+        """A kulcson kívüli mező (`dontes`, `karoli_szo`, `datum`) változása is megállít, írás nélkül."""
+        fej, sorok = None, self.olvas('adat/jeloltek.tsv').split('\n')
+        r = [x.split('\t') for x in self.olvas(OKOK + 'csere.tsv').split('\n') if x and not x.startswith('#')]
+        r = dict(zip(r[0], r[1]))
+        for i, x in enumerate(sorok):
+            m = x.split('\t')
+            if fej is None and x and not x.startswith('#'):
+                fej = m
+            elif fej and len(m) == len(fej) and (m[fej.index('id')], m[fej.index('igehely')]) == (r['id'], r['regi_igehely']):
+                hol = i
+        for mezo in ('dontes', 'karoli_szo', 'datum'):
+            m = sorok[hol].split('\t')
+            m[fej.index(mezo)] += 'X'
+            self.ir('adat/jeloltek.tsv', '\n'.join(sorok[:hol] + ['\t'.join(m)] + sorok[hol + 1:]))
+            elotte = {x: self.olvas(x) for x in ADAT}
+            kod, ki = self.fut('beir_karoli_halo.py', '--ir')
+            with self.subTest(mezo=mezo):
+                self.assertNotEqual(kod, 0, ki)
+                self.assertIn('a teljes régi sor nem', ki)
+                self.assertEqual({x: self.olvas(x) for x in ADAT}, elotte)
+            for x, s in elotte.items():
+                self.ir(x, s)
+
     # ------------------------------------------------------------------ 2. tétel: nem egyedi horgony
     def test_2_ketertelmu_horgony(self):
         self.ir('t.tsv', 'k\te\nA\t1\n# ---\nB\t1\n# ---\nC\t1\n')

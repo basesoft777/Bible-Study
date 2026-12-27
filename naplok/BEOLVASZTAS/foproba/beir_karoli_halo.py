@@ -4,16 +4,19 @@
 
     python …/foproba/beir_karoli_halo.py          próba, nem ír
     python …/foproba/beir_karoli_halo.py --ir     beírás; bármely eltérésnél semmi nem íródik
+    python …/foproba/beir_karoli_halo.py --regi 99f624faf     a teljes régi sorok lenyomata (karoli_halo_regi.tsv); a lista új sorainál
 
 Bemenet: naplok/KI16_7_ELOKESZITES/{csere,okok_csere,arva_olvasoi_indoklasok,blokk_csere}.tsv; szabály: ugyanott ATADO.md, „Amit a
-beírónak egy commitban kell megtennie”. A régi sort nem a sorszám, hanem a tartalom azonosítja: a kulcs (id, igehely, jelölttípus, cél)
-és az indoklás, a keresés sha1-e, ill. a teljes régi sor sha1-e; mindnek pontosan egyszer kell állnia. Üres vagy csonka lista
+beírónak egy commitban kell megtennie”. A régi sort nem a sorszám, hanem a tartalom azonosítja: a kulcs (id, igehely, jelölttípus, cél,
+és az indoklás, a keresés sha1-e), és a teljes régi sornak is a lista készítésekori sornak kell lennie (`karoli_halo_regi.tsv`: a
+`dontes`, a `karoli_szo` és minden más mező), a többi listánál a teljes régi sor sha1-e; mindnek pontosan egyszer kell állnia. Üres vagy csonka lista
 (listak.tsv, `sorok`) megállít; beírás után a táblákat visszaolvassa, és a listákkal veti össze. Az új kulcsú sor a régi sor
 helye után áll, a lista sorrendjében. A `dontes_ref` végére a D77, a D102 és a sorra vonatkozó DT-F241 jel kerül."""
 import argparse
 import collections
 import hashlib
 import os
+import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -25,6 +28,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lista_meret as LM  # noqa: E402
 
 K = 'naplok/KI16_7_ELOKESZITES/'
+REGI = 'naplok/BEOLVASZTAS/foproba/karoli_halo_regi.tsv'
+KULCS = ('id', 'igehely', 'jelolt_tipus', 'cel_id', 'indoklas_sha1', 'forras_kereses_sha1')
 LISTAK = ('csere.tsv', 'okok_csere.tsv', 'arva_olvasoi_indoklasok.tsv', 'blokk_csere.tsv')
 JEL, OKOK, OLV = 'adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv'
 # a döntéssorok hatóköre (dontesek/uj/f241-ki16-7-elokeszites.md); minden más sor: D77, D102
@@ -46,6 +51,34 @@ def olvas(rel):
 def lista(nev):
     s = [x.split('\t') for x in olvas(K + nev) if x and not x.startswith('#')]
     return [dict(zip(s[0], x)) for x in s[1:]]
+
+
+def sorindex(t):
+    """{a régi sor kulcsa: [sorindex]} a jeloltek.tsv soraira."""
+    fi = next(i for i, x in enumerate(t) if x and not x.startswith('#'))
+    fej, index = t[fi].split('\t'), collections.defaultdict(list)
+    for i, x in enumerate(t[fi + 1:], fi + 1):
+        if x:
+            m = dict(zip(fej, x.split('\t')))
+            index[m['id'], m['igehely'], m['jelolt_tipus'], m['cel_id'], sha1(m['indoklas']), sha1(m['forras_kereses'])].append(i)
+    return index
+
+
+def regi_ir(alap):
+    """A lista régi sorainak teljes sor szerinti lenyomata a megadott commit táblájából."""
+    t = subprocess.run(['git', '-C', GY, 'show', '%s:%s' % (alap, JEL)], capture_output=True, check=True).stdout.decode('utf-8').split('\n')
+    index, ki = sorindex(t), {}
+    for r in lista('csere.tsv'):
+        k = (r['id'], r['regi_igehely'], r['jelolt_tipus'], r['cel_id'], r['regi_indoklas_sha1'], r['regi_forras_kereses_sha1'])
+        if len(index[k]) != 1:
+            sys.exit('HIBA: a régi sor %d-szer áll: %s' % (len(index[k]), k[:2]))
+        ki[k] = sha1(t[index[k][0]])
+    with open(os.path.join(GY, *REGI.split('/')), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# A Károli-háló listájának régi sorai: a kulcs és a TELJES régi sor sha1-e | GENERÁLT: beir_karoli_halo.py --regi %s\n'
+                '# proveniencia: scope=%scsere.tsv régi sorai | forras=%s:%s | ts=2026-12-27\n' % (alap, K, alap, JEL))
+        f.write('\t'.join(KULCS + ('sor_sha1',)) + '\n' + ''.join('\t'.join(k + (h,)) + '\n' for k, h in ki.items()))
+    print('%s: %d régi sor' % (REGI, len(ki)))
+    return 0
 
 
 def ref(regi, motivum, versek):
@@ -98,7 +131,10 @@ def visszaolvas(elotte):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ir', action='store_true')
+    ap.add_argument('--regi', metavar='COMMIT', help='a teljes régi sorok lenyomatának újraírása ebből a commitból')
     a = ap.parse_args()
+    if a.regi:
+        return regi_ir(a.regi)
     meret = LM.bajok(GY, [K + x for x in LISTAK])
     if meret:
         print('\n'.join('HIBA: ' + x for x in meret) + '\nírás előtt megállt; hiba: %d' % len(meret))
@@ -109,16 +145,16 @@ def main():
     t = T[JEL]
     fi = next(i for i, x in enumerate(t) if x and not x.startswith('#'))
     fej = t[fi].split('\t')
-    index = collections.defaultdict(list)
-    for i, x in enumerate(t[fi + 1:], fi + 1):
-        if x:
-            m = dict(zip(fej, x.split('\t')))
-            index[m['id'], m['igehely'], m['jelolt_tipus'], m['cel_id'], sha1(m['indoklas']), sha1(m['forras_kereses'])].append(i)
+    index = sorindex(t)
+    teljes = {tuple(x[:-1]): x[-1] for x in (y.split('\t') for y in LM.adatsorok(os.path.join(GY, *REGI.split('/')))[1:])}
     helyre = collections.OrderedDict()          # régi sorindex -> az új sorok (a megszűnőnél üres)
     for r in lista('csere.tsv'):
         k = (r['id'], r['regi_igehely'], r['jelolt_tipus'], r['cel_id'], r['regi_indoklas_sha1'], r['regi_forras_kereses_sha1'])
         if len(index[k]) != 1:
             hiba.append('jeloltek: a régi sor %d-szer áll: %s %s' % (len(index[k]), r['id'], r['regi_igehely']))
+            continue
+        if teljes.get(k) != sha1(t[index[k][0]]):
+            hiba.append('jeloltek: a teljes régi sor nem a lista készítésekori: %s %s' % (r['id'], r['regi_igehely']))
             continue
         uj = helyre.setdefault(index[k][0], [])
         db[r['sorsa']] += 1
@@ -173,10 +209,13 @@ def main():
                 t[i] = '\t'.join(m[o] for o in fej_b)
                 db['blokk_csere'] += 1
         T[ut] = [x for i, x in enumerate(t) if i not in torol]
+    zaro = 'jeloltek: csere %d, új %d, törölt %d; okok: %d; árva: %d; blokk: csere %d, törölt %d; hiba: %d' % (
+        db['megmarad'], db['uj'], db['megszunik'], db['okok'], db['arva'], db['blokk_csere'], db['blokk_torles'], len(hiba))
+    baj = LM.zarosor_baj('adatok', 'karoli_halo_zarosor', zaro)
+    hiba += [baj] if baj and not hiba else []
     for h in hiba[:40]:
         print('HIBA: ' + h)
-    print('jeloltek: csere %d, új %d, törölt %d; okok: %d; árva: %d; blokk: csere %d, törölt %d; hiba: %d' % (
-        db['megmarad'], db['uj'], db['megszunik'], db['okok'], db['arva'], db['blokk_csere'], db['blokk_torles'], len(hiba)))
+    print(zaro)
     if hiba:
         return 1
     if a.ir:
