@@ -25,6 +25,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
 import workflow_jovahagyas_or as W  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 SZKRIPT = os.path.join(GYOKER, 'eszkozok', 'workflow', 'task_szetosztas.js')
 JOVA = 'workflow lepes=3 alagens=6 perc=90 keret=8M „Igen, ez a task mehet Workflow-val” (2026-12-22)'
@@ -93,10 +94,10 @@ class HookTeszt(unittest.TestCase):
                     ('241', 'X1.6', 'nyitott', 'workflow lepes=3')])
         self.szkript = os.path.join(self.mappa, *W.SZKRIPT.split('/'))
         self.jelmappa = tempfile.mkdtemp() + os.sep   # a jelentések helye: a repón (self.mappa) kívül
-        self.addCleanup(shutil.rmtree, self.jelmappa, True)
+        self.addCleanup(IH.torol_fa, self.jelmappa)
 
     def tearDown(self):
-        shutil.rmtree(self.mappa, ignore_errors=True)
+        IH.torol_fa(self.mappa)
 
     def tabla(self, sorok, fej=FEJ):
         with open(os.path.join(self.mappa, 'adat', 'terv_taskok.tsv'), 'w', encoding='utf-8', newline='') as f:
@@ -136,7 +137,7 @@ class HookTeszt(unittest.TestCase):
         # E2 (az 1. ellenőrzés): azonos végű másolat máshol nem megy át
         self.elutasit('vetett szkript', scriptPath='D:/x/eszkozok/workflow/task_szetosztas.js')
         masik = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, masik, True)
+        self.addCleanup(IH.torol_fa, masik)
         self.elutasit('vetett szkript', scriptPath=os.path.join(masik, *W.SZKRIPT.split('/')))
         b = {'scriptPath': W.SZKRIPT, 'args': {'szal': '241', 'task': 'X1.1', 'mod': 'workflow',
                                                'korlat': {'lepes': 3, 'alagens': 6, 'perc': 90, 'keret': 8}}}
@@ -289,7 +290,7 @@ class SzkriptTeszt(unittest.TestCase):
             f.write(HARNESS)
 
     def tearDown(self):
-        shutil.rmtree(self.mappa, ignore_errors=True)
+        IH.torol_fa(self.mappa)
 
     def args(self, **kw):
         a = {'szal': '241', 'task': 'X1.1', 'mod': 'workflow', 'mappa': 'C:/jel/X1.1/', 'alap': 'abc123',

@@ -16,6 +16,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import szamlalo_pontossag as SP  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 OK_FEJ = ('ok_id', 'leiras', 'lanc_pont', 'szamlalo', 'elotte', 'utana', 'allapot', 'proveniencia')
 MERESEK_FEJ = SP.MERESEK_OSZLOPOK
@@ -118,7 +119,7 @@ class FixtureAlap(unittest.TestCase):
         self._git('config', 'core.autocrlf', 'false')
 
     def tearDown(self):
-        shutil.rmtree(self.root, ignore_errors=True)
+        IH.torol_fa(self.root)
 
     def _git(self, *args):
         subprocess.run(['git', '-C', self.root] + list(args), check=True, capture_output=True)

@@ -24,6 +24,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generalt_nezetek as G
+import ideiglenes_hely as IH  # noqa: E402
 
 HIBAK = []
 OSZLOP = G.OSZLOPOK
@@ -156,7 +157,7 @@ def teszt_negativ():
                 _jegyzek(gy, sor_)
             ellenoriz(bool(G.jegyzek_ellenoriz(gy)), 'a kapu jelzi: %s' % nev)
         finally:
-            shutil.rmtree(gy, ignore_errors=True)
+            IH.torol_fa(gy)
     gy = tempfile.mkdtemp(prefix='teszt_gnn_')
     try:
         _ir(gy, 'eszkozok/hamis_gen.py', HAMIS_GEN)
@@ -170,7 +171,7 @@ def teszt_negativ():
         _ir(gy, G.REGI_LISTA, 'id\tfajl\tcel\tmelyseg\tfeladat\tdatum\nA-001\tlexikon/A-001_TUDOMANYOS.md\tlexikon\tapparatus\t1\t-\n')
         ellenoriz(any('kivezetve' in h for h in G.jegyzek_ellenoriz(gy)), 'a kapu tiltja a régi lista adatsorát')
     finally:
-        shutil.rmtree(gy, ignore_errors=True)
+        IH.torol_fa(gy)
 
 
 def teszt_ir_es_orzes():
@@ -234,9 +235,9 @@ def teszt_ir_es_orzes():
         ellenoriz(kod == 0 and 'tartalom-4' in _olvas(cel, 'lexikon/A-001_TUDOMANYOS.md')
                   and 'tartalom-3' in _olvas(gy, 'lexikon/A-001_TUDOMANYOS.md'),
                   '--gyoker: a repón kívül generál, a repóba nem ír')
-        shutil.rmtree(cel, ignore_errors=True)
+        IH.torol_fa(cel)
     finally:
-        shutil.rmtree(gy, ignore_errors=True)
+        IH.torol_fa(gy)
 
 
 def teszt_nincs_regi_fogyaszto():

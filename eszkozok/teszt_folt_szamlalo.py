@@ -26,6 +26,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ESZKOZOK)
 import folt_szamlalo as FS  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 GYOKER = os.path.dirname(ESZKOZOK)
 
@@ -558,4 +559,5 @@ class KaroliParadigmaSzukitesTeszt(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    with IH.teszt_hely():
+        unittest.main(verbosity=2)

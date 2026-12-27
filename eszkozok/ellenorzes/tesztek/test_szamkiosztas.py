@@ -30,6 +30,7 @@ import szamkiosztas as SK
 import dontes_nezet as DN
 import kozos as K
 import szabalyok as SZ
+import ideiglenes_hely as IH  # noqa: E402
 
 DONTESEK = (
     '# DONTESEK\n\n'
@@ -69,7 +70,7 @@ class _Gyoker(object):
         return self.ut
 
     def __exit__(self, *a):
-        shutil.rmtree(self.ut, ignore_errors=True)
+        IH.torol_fa(self.ut)
 
 
 def _olvas(gy, nev):
@@ -197,7 +198,7 @@ class HasznalatKeresesTeszt(unittest.TestCase):
 
     def setUp(self):
         self.gy = tempfile.mkdtemp(prefix='e26_kereses_')
-        self.addCleanup(shutil.rmtree, self.gy, True)
+        self.addCleanup(IH.torol_fa, self.gy)
         self.addCleanup(setattr, SZ, 'ROOT', SZ.ROOT)
         SZ.ROOT = self.gy
         SZ._E26_HASZNALAT_GYORSTAR.clear()
@@ -311,7 +312,7 @@ class HasznalatKeresesTeszt(unittest.TestCase):
 class E26Teszt(unittest.TestCase):
     def _repo(self):
         gy = tempfile.mkdtemp(prefix='e26_teszt_')
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         _git(gy, 'init', '-q')
         for nev, tartalom in (('DONTESEK.md', DONTESEK), ('NYITOTT_FELADATOK.md', NYITOTT),
                               ('FELADATOK.md', FELADATOK)):

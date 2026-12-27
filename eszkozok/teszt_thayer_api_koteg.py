@@ -19,6 +19,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import thayer_api_koteg as T  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 E, TB, F = T.E, T.TB, T.F
 STRONG = 'G1941'     # kész sonnet szakaszos fordítás (7 szakasz, 37 helyőrző)
@@ -620,4 +621,5 @@ def futtat():
 
 
 if __name__ == '__main__':
-    sys.exit(futtat())
+    with IH.teszt_hely():
+        sys.exit(futtat())

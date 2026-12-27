@@ -19,10 +19,11 @@ import session_szerep_kozos as sz  # noqa: E402
 import uzenet_hossz_or as uh  # noqa: E402
 
 GYOKER = os.path.dirname(os.path.abspath(__file__))
+_ATIRATOK = tempfile.TemporaryDirectory(prefix='negy_kapu_')   # kilépéskor ürül
 
 
 def atirat(cim):
-    mappa = tempfile.mkdtemp()
+    mappa = tempfile.mkdtemp(dir=_ATIRATOK.name)
     p = os.path.join(mappa, 'atirat.jsonl')
     with open(p, 'w', encoding='utf-8') as f:
         f.write(json.dumps({'type': 'custom-title', 'customTitle': 'régi', 'sessionId': 'x'}) + '\n')

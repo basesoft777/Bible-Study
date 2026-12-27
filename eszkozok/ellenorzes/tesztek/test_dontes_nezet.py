@@ -27,6 +27,7 @@ sys.path.insert(0, _ESZKOZOK)
 
 import dontes_nezet as DN
 import szamkiosztas as SK
+import ideiglenes_hely as IH  # noqa: E402
 
 DONTESEK = ('# DONTESEK\r\n\r\n| # | Feladat |\r\n|---|---|\r\n'
             '| DT1 | #1 egy |\r\n| DT5 | #5 ot |\r\n')
@@ -65,7 +66,7 @@ class _Repo(object):
         return self.ut
 
     def __exit__(self, *a):
-        shutil.rmtree(self.ut, ignore_errors=True)
+        IH.torol_fa(self.ut)
 
 
 def _kiosztas(gyoker):

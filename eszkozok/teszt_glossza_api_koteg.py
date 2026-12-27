@@ -23,6 +23,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glossza_api_koteg as L  # noqa: E402
 import glossza_lexikon_forditas as GLF  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 LISTA_FEJ = ['szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forras_hossz', 'allapot', 'forrasszoveg']
 # két valódi egység (a konkordancia mai adataiból oldódik fel) és egy, amely nem tartozik a lánchoz
@@ -348,4 +349,5 @@ class Tulajdonnev(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main(verbosity=1)
+    with IH.teszt_hely():
+        unittest.main(verbosity=1)

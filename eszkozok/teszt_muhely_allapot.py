@@ -12,6 +12,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import muhely_allapot as M  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 
 def minta_belso():
@@ -362,4 +363,5 @@ class TesztHatarFrissesseg(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    with IH.teszt_hely():
+        unittest.main()

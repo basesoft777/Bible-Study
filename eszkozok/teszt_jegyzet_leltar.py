@@ -18,6 +18,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jegyzet_leltar as J  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 
 class OsztalyozTest(unittest.TestCase):
@@ -101,4 +102,5 @@ class LeltarTest(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    with IH.teszt_hely():
+        unittest.main()

@@ -35,6 +35,8 @@ sys.path.insert(0, _ELLENORZES)
 
 import kozos as K
 import szabalyok as SZ
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import ideiglenes_hely as IH  # noqa: E402
 
 
 class _IdeiglenesGyoker(object):
@@ -62,7 +64,7 @@ class _IdeiglenesGyoker(object):
     def __exit__(self, *exc):
         for (mod, nev), ertek in self._eredeti.items():
             setattr(mod, nev, ertek)
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        IH.torol_fa(self.tmp)
         return False
 
 
@@ -569,7 +571,7 @@ class D8DiffHatokorTeszt(unittest.TestCase):
                 K.ROOT = eredeti_root
             self.assertEqual(sorok, {2})
         finally:
-            shutil.rmtree(gy, ignore_errors=True)
+            IH.torol_fa(gy)
 
 
 class E16EsemenyTest(unittest.TestCase):
@@ -2538,7 +2540,7 @@ class E43Teszt(unittest.TestCase):
     def _repo(self, az, forras_utan, megfelelo_sor='', tanu_sor='', alap_forras=None):
         """(gyoker, alap, fej): az alap a próza előtti állapot, a fej a próza + a megadott visszhang-sorok."""
         gyoker = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gyoker, True)
+        self.addCleanup(IH.torol_fa, gyoker)
         self._git(gyoker, 'init', '-q')
         self._iras(gyoker, 'adat/kiadasok.tsv', self.KIADASOK)
         self._iras(gyoker, 'adat/visszhang_megfelelok.tsv', self.FEJ_MF)
@@ -2793,7 +2795,7 @@ class KimenetiCsereTilalomTeszt(unittest.TestCase):
         try:
             self.assertEqual(self.csere_hivasok(ut), {'<modul>': [2], 'kesz': [4]})
         finally:
-            shutil.rmtree(os.path.dirname(ut), ignore_errors=True)
+            IH.torol_fa(os.path.dirname(ut))
 
 
 class VisszaesesKapuTeszt(unittest.TestCase):
@@ -2833,7 +2835,7 @@ class VisszaesesKapuTeszt(unittest.TestCase):
 
     def _tabla(self, *sorok):
         d = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, d, True)
+        self.addCleanup(IH.torol_fa, d)
         ut = os.path.join(d, 'visszaeses_elfogadas.tsv')
         with open(ut, 'w', encoding='utf-8', newline='\n') as f:
             f.write(self.FEJ + ''.join(sorok))
@@ -2877,7 +2879,7 @@ class E44Teszt(unittest.TestCase):
 
     def _gyoker(self, tabla, irany):
         gyoker = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gyoker, True)
+        self.addCleanup(IH.torol_fa, gyoker)
         os.makedirs(os.path.join(gyoker, 'adat'))
         if tabla is not None:
             with open(os.path.join(gyoker, 'adat', 'kapu_modok.tsv'), 'w', encoding='utf-8', newline='\n') as f:
@@ -2955,7 +2957,7 @@ class E45Teszt(unittest.TestCase):
 
     def _gyoker(self, tabla, brief_allapot='fut'):
         gyoker = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gyoker, True)
+        self.addCleanup(IH.torol_fa, gyoker)
         self._iras(gyoker, 'IRANY.md', 'x\n')
         if tabla is not None:
             self._iras(gyoker, 'adat/terv_lepesek.tsv', '# teszt\n' + self.FEJ + tabla)
@@ -2993,7 +2995,8 @@ class E45Teszt(unittest.TestCase):
         gy = self._gyoker(None)
         self._iras(gy, 'adat/terv_lepesek.tsv', 'szal\tlepes\n7\tP1\n')
         self.assertTrue(any('fejléc eltér' in x.reszlet for x in SZ.e45_terv_lepesek(root=gy)))
-        self.assertEqual(SZ.e45_terv_lepesek(root=tempfile.mkdtemp()), [])
+        with tempfile.TemporaryDirectory() as ures:
+            self.assertEqual(SZ.e45_terv_lepesek(root=ures), [])
 
     def test_sorrend_mezo(self):
         self.assertEqual(self._fut('7\tP1\tx\tnyitott\t\tutana\n'), [])
@@ -3196,7 +3199,7 @@ class E46Teszt(unittest.TestCase):
 
     def _gyoker(self):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         os.makedirs(os.path.join(gy, 'adat'))
         os.makedirs(os.path.join(gy, 'eszkozok', 'lapgen', 'megjelenites', 'md'))
         with open(os.path.join(gy, 'adat', 'lapgen_sablonok.tsv'), 'w', encoding='utf-8', newline='\n') as f:
@@ -3332,7 +3335,7 @@ class E48Teszt(unittest.TestCase):
 
     def _gyoker(self, nev, tartalom):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         os.makedirs(os.path.join(gy, 'naplok'))
         with open(os.path.join(gy, 'naplok', nev), 'w', encoding='utf-8', newline='\n') as f:
             f.write(tartalom)
@@ -3403,7 +3406,7 @@ class E47Teszt(unittest.TestCase):
 
     def _gyoker(self, tabla=None):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         os.makedirs(os.path.join(gy, 'adat'))
         os.makedirs(os.path.join(gy, 'lexikon'))
         for nev, tart in (('motivumok.tsv', self.MOTIVUMOK), ('elofordulasok.tsv', self.ELOFORDULASOK)):
@@ -3446,7 +3449,7 @@ class E47Teszt(unittest.TestCase):
 
     def test_nem_ez_a_repo_szerkezete_nincs_mit_merni(self):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         self.assertEqual(SZ.e47_lap_kuszob(root=gy), [])
 
     def test_ir_es_ellenoriz_koruljar(self):
@@ -3486,7 +3489,7 @@ class E50Teszt(unittest.TestCase):
 
     def _repo(self, fajlok):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         self._git(gy, 'init', '-q', '-b', 'main')
         self._ir(gy, fajlok)
         self._git(gy, 'add', '-A')
@@ -3577,7 +3580,7 @@ class E50Teszt(unittest.TestCase):
     def test_memoria_fokonyv(self):
         M = SZ._szerkesztoi_idezet_modul()
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         self._ir(gy, {'MEMORY.md': 'A szerkesztő: „%s” — l. archivum/a.md\n' % self.IDEZET})
         self.assertEqual(M.memoria_hibak(gy), [])          # főkönyv nélkül nincs mihez mérni
         self.assertEqual(M.memoria_rogzit(gy), 1)
@@ -3626,7 +3629,7 @@ class E50Teszt(unittest.TestCase):
     def test_memoria_meglevo_hivatkozas_nem_szamit_ujnak(self):
         M = SZ._szerkesztoi_idezet_modul()
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         self._ir(gy, {'MEMORY.md': 'A szerkesztő: „%s” — l. archivum/a.md\n' % self.IDEZET, 'archivum/a.md': 'Régi.\n'})
         M.memoria_rogzit(gy)
         self._ir(gy, {'MEMORY.md': 'Karcsú; l. archivum/a.md\n',
@@ -3648,7 +3651,7 @@ class E52Teszt(unittest.TestCase):
 
     def _repo(self, engedely=None, okok=('OK-A', 'OK-B')):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         fajlok = {}
         if engedely is not None:
             fajlok[SZ.E52_ENGEDELY] = engedely
@@ -3739,7 +3742,7 @@ class _GitRepoTeszt(unittest.TestCase):
 
     def _repo(self, fajlok):
         gy = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         self._git(gy, 'init', '-q', '-b', 'main')
         self._ir(gy, fajlok)
         self._git(gy, 'add', '-A')

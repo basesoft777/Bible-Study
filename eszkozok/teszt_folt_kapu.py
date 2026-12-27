@@ -26,6 +26,7 @@ ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ESZKOZOK)
 sys.path.insert(0, os.path.join(ESZKOZOK, 'ellenorzes'))
 import folt_kapu as FK  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 THAYER = 'adat/thayer_forras_javitas.tsv'
 THAYER_FEJ = 'strong\tsorszam\thiba\ttsv_poz\tsor_poz\telotte\tjavitott_alak\tutana\thossz\tallapot\tindok\tproveniencia'
@@ -54,7 +55,7 @@ class FoltKapuTeszt(unittest.TestCase):
         self.alap = self.commit('alap')
 
     def tearDown(self):
-        shutil.rmtree(self.root, ignore_errors=True)
+        IH.torol_fa(self.root)
 
     # --- segédek
     def git(self, *args):

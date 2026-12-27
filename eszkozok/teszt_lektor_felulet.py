@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(HELY, 'lektor_felulet'))
 sys.path.insert(0, HELY)
 import lapnezet as N  # noqa: E402
 import lap_javitas_naplo as J  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 FEJ = '\t'.join(J.FEJLEC)
 
@@ -151,7 +152,7 @@ class Valtozas(unittest.TestCase):
             md, _ = N.betolt('X-001', None, tmp)
             self.assertEqual([v['jel'] for v in N.valtozasok(regi, md)], ['Kivonat·2'])
         finally:
-            shutil.rmtree(tmp, ignore_errors=True)  # Windowson a csak olvasható git-objektumok miatt
+            IH.torol_fa(tmp)  # Windowson a csak olvasható git-objektumok miatt
 
 
 def sor(**k):

@@ -28,6 +28,7 @@ import szamkiosztas as SK  # noqa: E402
 import helyorzo_atiras as HA  # noqa: E402
 import kozos as K  # noqa: E402
 import szabalyok as SZ  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 DONTESEK = ('# DONTESEK\n\n| # | Feladat |\n|---|---|\n| DT1 | regi |\n| DT5 | #5 |\n')
 NYITOTT = '# Nyitott\n\n- **N7 -- regi tetel.**\n'
@@ -60,7 +61,7 @@ class _Repo(unittest.TestCase):
     def _repo(self, tabla=TABLA):
         """`main` (alap + tabla) es egy `ag` belole."""
         gy = tempfile.mkdtemp(prefix='ha_teszt_')
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         _git(gy, 'init', '-q', '-b', 'main')
         for nev, t in (('DONTESEK.md', DONTESEK), ('NYITOTT_FELADATOK.md', NYITOTT), ('FELADATOK.md', FELADATOK)):
             _ir(gy, nev, t, 'wb')
@@ -80,7 +81,7 @@ class _Repo(unittest.TestCase):
 class NaploTeszt(unittest.TestCase):
     def test_hozzaad_idempotens_es_fejlec(self):
         gy = tempfile.mkdtemp(prefix='ha_naplo_')
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         os.makedirs(os.path.join(gy, 'adat'))
         self.assertEqual(SK.naplo_hozzaad(gy, {'DT-F1a': 'DT10', 'N-F1a': 'N20'}, '2026-12-01'), 2)
         self.assertEqual(SK.naplo_hozzaad(gy, {'DT-F1a': 'DT10'}, '2026-12-02'), 0)
@@ -93,7 +94,7 @@ class NaploTeszt(unittest.TestCase):
 
     def test_kiosztas_ir_a_tablaba_es_a_tabla_nem_csereldik(self):
         gy = tempfile.mkdtemp(prefix='ha_kiosztas_')
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         _git(gy, 'init', '-q', '-b', 'main')
         _ir(gy, 'DONTESEK.md', '# D\n\n| # | F |\n|---|---|\n| DT5 | x |\n| DT-F9a | uj |\n', 'wb')
         _ir(gy, 'NYITOTT_FELADATOK.md', NYITOTT, 'wb')
@@ -121,7 +122,7 @@ class NaploTeszt(unittest.TestCase):
 class KihagyDefinicioTeszt(unittest.TestCase):
     def test_kihagy_jelolesu_definicios_sor_nem_kap_szamot(self):
         gy = tempfile.mkdtemp(prefix='ha_kihagy_')
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         _ir(gy, 'DONTESEK.md', ('# D\n\n| # | F |\n|---|---|\n| DT5 | x |\n'
                                 '| DT-F9a | peldat idez, szamkiosztas-kihagy |\n| DT-F9b | valodi |\n'), 'wb')
         hozz, _figy, _arvak = SK.terv(gy)
@@ -239,7 +240,7 @@ class AtiroKorTeszt(_Repo):
 class NaploPotlasTeszt(unittest.TestCase):
     def _gy(self):
         gy = tempfile.mkdtemp(prefix='ha_potol_')
-        self.addCleanup(shutil.rmtree, gy, True)
+        self.addCleanup(IH.torol_fa, gy)
         _git(gy, 'init', '-q', '-b', 'main')
         _ir(gy, 'DONTESEK.md', '# D\n\n| # | F |\n|---|---|\n| DT5 | x |\n', 'wb')
         _ir(gy, 'NYITOTT_FELADATOK.md', NYITOTT, 'wb')

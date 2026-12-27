@@ -20,6 +20,8 @@ _REPO = os.path.dirname(os.path.dirname(_ELLENORZES))
 sys.path.insert(0, _ELLENORZES)
 
 import kis_kapuk as KK  # noqa: E402
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import ideiglenes_hely as IH  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -124,7 +126,7 @@ class Repo(unittest.TestCase):
         self.alap = self.git('rev-parse', 'HEAD').strip()
 
     def tearDown(self):
-        shutil.rmtree(self.d, ignore_errors=True)
+        IH.torol_fa(self.d)
 
     def git(self, *args):
         return subprocess.run(('git',) + args, cwd=self.d, check=True, stdout=subprocess.PIPE).stdout.decode('utf-8')

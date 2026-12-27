@@ -1064,10 +1064,11 @@ def _pilot_json(szakasz, azon):
     if kdir and os.path.exists(os.path.join(kdir, azon, 'olvaso_pilot.json')):
         with open(os.path.join(kdir, azon, 'olvaso_pilot.json'), encoding='utf-8') as f:
             return json.load(f)
-    tmp = tempfile.mkdtemp(prefix='pilot_d2_')
-    subprocess.run([sys.executable, GY + 'eszkozok/olvaso_pilot/adat.py', '--szakasz', szakasz, '--kimenet', tmp], check=True, capture_output=True)
-    with open(os.path.join(tmp, 'olvaso_pilot.json'), encoding='utf-8') as f:
-        return json.load(f)
+    with tempfile.TemporaryDirectory(prefix='pilot_d2_') as tmp:
+        subprocess.run([sys.executable, GY + 'eszkozok/olvaso_pilot/adat.py', '--szakasz', szakasz, '--kimenet', tmp], check=True,
+                       capture_output=True)
+        with open(os.path.join(tmp, 'olvaso_pilot.json'), encoding='utf-8') as f:
+            return json.load(f)
 
 
 def _forditasok_elavult(con):
