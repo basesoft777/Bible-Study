@@ -58,7 +58,8 @@ VAR = 10
 # a két sorművelet-naplót a közös beolvasztó nem játssza vissza; az oda-vissza próbájuk a `tobbi/teszt_sornaplo.py` (meresek.tsv)
 KIVEVE = ('visszajatszas.lxx_hid', 'visszajatszas.karoli_kh')
 ISMERT = N + '/ismert'          # a nyolcadik beírás listái (claude/f241-foproba-ismert)
-ISMERT_DONTES = 'dontesek/uj/f241-foproba-ismert.md'
+DONTES = 'dontesek/uj/%s.md'      # a szálak döntéssorai; a számkiosztás a merge után törli őket
+ISMERT_DONTES = DONTES % 'f241-foproba-ismert'
 HELYORZO = re.compile(r'ISMERT_[A-Z_]+')        # kitöltetlen érték: a kész lista vagy a száraz menet adja
 ALAP = 'naplok/MINOSEG_meres/alap.tsv'
 ITELO = 'fuggetlen-ellenor (vak ítélő; claude-opus-5-6)'
@@ -463,7 +464,7 @@ class Futas:
                                  (K + '/beir_1355.py', 'pr1355_zarosor', 'a #1355 sorai')):
             self.zarosor(self.py(nev[:-8] + '_proba', szkript), nev, mi + ' (próba, írás előtt)')
             self.zarosor(self.py(nev[:-8], szkript, '--ir'), nev, mi)
-        self.atvesz('8efb1a9b5', 'dontesek/uj/f241-ki16-7-adat.md')            # DT-F241ksa–ksj (#1355)
+        self.atvesz('8efb1a9b5', DONTES % 'f241-ki16-7-adat')            # DT-F241ksa–ksj (#1355)
         self.commit('F241-KI16.7: a kizárási indokok: a Károli-háló sorai és a #1355 átvitele')
         self.kod('elotte')          # egyetlen tesztfolt: az új mondat várt szövege
         self.bdb_tablak('adatok')
@@ -564,11 +565,11 @@ class Futas:
         for ir in ((), ('--ir',)):
             ki = self.py('beir_proza' + ('' if ir else '_proba'), REL + '/beir_proza.py', *ir, '--ts', self.ts)
             self.zarosor(ki, 'zarosor', 'a próza cseréi' + ('' if ir else ' (próba, írás előtt)'))
-        self.atvesz('6df296884', 'dontesek/uj/f241-ki16-8-proza.md')           # DT-F241kpa (#1349)
+        self.atvesz('6df296884', DONTES % 'f241-ki16-8-proza')           # DT-F241kpa (#1349)
         self.adatfolt('utana')      # a teszt_resek.py várt forrássorai
         self.commit('F241-KI16.8: a jóváhagyott mondatok, a forrássorok és a két napló-bekezdés a két cikkben; a forrássor-teszt várt értékei',
                     ('motivumok/HAMART-001.md', 'motivumok/ISTENTISZT-001.md', 'adat/elofordulasok.tsv', 'adat/olvasoi_nevtabla.tsv',
-                     'dontesek/uj/f241-ki16-8-proza.md', 'eszkozok/lapgen/tesztek/teszt_resek.py'))
+                     DONTES % 'f241-ki16-8-proza', 'eszkozok/lapgen/tesztek/teszt_resek.py'))
         # a nyolcadik beírás lap-fele: a régi oldala a próza beírása utáni állapot, és a zárás (hash) előtt kell állnia
         kezdet = self.fej()
         fajlok = self.ismert_beir('ismert_lap', 'ismert_lap_zarosor')

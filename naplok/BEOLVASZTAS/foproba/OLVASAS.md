@@ -55,9 +55,9 @@ A külső olvasó indításának útja és korlátai: `.claude/commands/codex-bi
 >
 > **Kimenet:** jelentés; első sora: „IGAZOLT: <n> (hamis: a, félrevezető: b, alaki: c); új: d, visszaesés: e; cáfolt: f”; külön sorban, hány ismert, a lapon látszó hamis vagy félrevezető helyet talált meg legalább az egyik olvasó. Mellé `eredmeny.tsv`: `lap, sor, idezet, suly, ki_talalta, igazolas, ok_helye, latszik, uj_e, javasolt_kimenet, dontes`. Javítást nem írsz, új keresést nem indítasz.
 
-## 4. Név szerinti helyek: **csak az igazoló kapja, az olvasók nem** (kapitányi döntés, D116: „egymás leletei nélkül”)
+## 4. Név szerinti helyek: **csak az igazoló kapja** (kapitányi döntés, 2026-12-26)
 
-Az Opus-olvasó és a külső olvasó sem ezt a listát, sem a teljes ismert listát, sem a nyolcadik beírás listáját nem kapja meg, a leletei leadása után sem. Ok: a megnevezett hely odavezeti az olvasót, és nem derül ki, hogy olvasóként is feltűnik-e. A tervsor (KI23.26, 6. pont) az olvasónak szánta; az itteni sorok az igazoló ellenőrző listája. Helyenként: „pótlás”, „[…]”, „marad, indokkal” vagy „rendben”; ha a lapon nem látszik, azt kell odaírni. A teljes ismert lista (203 sor): a kapitány jegyzetmappájában, `OLVASAS_ISMERT_HELYEK_2026-12-26.tsv`.
+**Az olvasók nem kapják meg** (D116: „egymás leletei nélkül”): az Opus-olvasó és a külső olvasó sem ezt a listát, sem a teljes ismert listát, sem a nyolcadik beírás listáját nem kapja meg, a leletei leadása után sem. Ok: a megnevezett hely odavezeti az olvasót, és nem derül ki, hogy olvasóként is feltűnik-e. A tervsor (KI23.26, 6. pont) az olvasónak szánta; az itteni sorok az igazoló ellenőrző listája. Helyenként: „pótlás”, „[…]”, „marad, indokkal” vagy „rendben”; ha a lapon nem látszik, azt kell odaírni. A teljes ismert lista (203 sor): a kapitány jegyzetmappájában, `OLVASAS_ISMERT_HELYEK_2026-12-26.tsv`.
 
 ### HAMART-001
 | Hely | Mit kell nézni | Alap |

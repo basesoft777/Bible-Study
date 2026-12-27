@@ -32,7 +32,7 @@ REGI = 'naplok/BEOLVASZTAS/foproba/karoli_halo_regi.tsv'
 KULCS = ('id', 'igehely', 'jelolt_tipus', 'cel_id', 'indoklas_sha1', 'forras_kereses_sha1')
 LISTAK = ('csere.tsv', 'okok_csere.tsv', 'arva_olvasoi_indoklasok.tsv', 'blokk_csere.tsv')
 JEL, OKOK, OLV = 'adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv'
-# a döntéssorok hatóköre (dontesek/uj/f241-ki16-7-elokeszites.md); minden más sor: D77, D102
+# a döntéssorok hatóköre (az adat-okok ágának döntésfájlja); minden más sor: D77, D102
 DONTES = {'DT-F241keloa': {('HAMART-001', 'Mt 7:16')},
           'DT-F241kelob': {('TEREMT-001', 'Jób 41:31'), ('TEREMT-001', 'Ézs 44:27')},
           'DT-F241keloc': {('HAMART-001', v) for v in ('Ján 7:49', 'Ján 19:5', 'Mk 15:17')} | {('TEREMT-001', 'Ez 26:20')}
