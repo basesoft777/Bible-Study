@@ -300,6 +300,26 @@ class Vedelem(unittest.TestCase):
         self.git('fetch', '-q', os.path.join(f.m, 'mentes.bundle'), 'HEAD')
         self.assertEqual(f.git('rev-parse', 'FETCH_HEAD').strip(), f.fej())
 
+    def test_probaitelet(self):
+        """A száraz menet ítélet-helyettese: a mintába kimondott próbaérték kerül, a mért párok a munkamappába; éles menetben nem adható."""
+        minta = 'naplok/MINOSEG_meres/vak_ki16_7.tsv'
+        self.ir(minta, 'fajl\tkulcs\titelet\titelo\tmegjegyzes\tiro\nt\tk1\t\t\t\tx\nt\tk2\tjo\tember\t\tx\n')
+        self.ir('eszkozok/minoseg/minoseg.py', 'import sys\nif "u:M5=7-ab" in sys.argv:\n    open("naplok/MINOSEG_meres/alap.tsv", "w").write(" ".join(sys.argv[2:]))\n'
+                'else:\n    print("  rogzit --elfogad \\"u:M5=7-ab\\" --indok \\"…\\"")\n    sys.exit(1)\n')
+        self.repo()
+        m = self.modul('foproba')
+        with contextlib.redirect_stdout(io.StringIO()):
+            f = self.futas(m, probaitelet=True)
+            f.lepes = 'adatok'
+            self.assertEqual(f.minoseg(), 0)
+        sorok = [x.split('\t') for x in self.olvas(minta).split('\n')]
+        self.assertEqual([sorok[1][2:4], sorok[2][2:4]], [['jo', m.PROBAITELO], ['jo', 'ember']])
+        with open(os.path.join(f.m, 'parok_uj.tsv'), encoding='utf-8') as g:
+            self.assertEqual(g.read(), 'lepes\tpar\tmert\tjegyzekben\nadatok\tu:M5\t7-ab\t-\n')
+        self.assertIn('nem jóváhagyás', self.olvas('naplok/MINOSEG_meres/alap.tsv'))
+        r = subprocess.run([sys.executable, '-B', self.ut(REL + 'foproba.py'), 'allapot', '--munka', f.m, '--probaitelet'], capture_output=True)
+        self.assertEqual(r.returncode, 2)
+
     def test_kitol(self):
         """Push csak a teljes lánc után, és csak zöld kapunál."""
         self.ir('eszkozok/push_elott.py', 'import sys\nsys.exit(1)\n')

@@ -49,7 +49,23 @@ cd ~/wt-f241-foproba-futolap && nohup bash naplok/BEOLVASZTAS/foproba/szaraz_men
 Eldobható klón, tiltott push, lépésenként egy hely a gép sorában; napló: `~/.pardes/f241_szaraz/menet.log`. Az ítéletek helyén kimondott próbaérték áll (`--probaitelet`), a mért minőségőr-párok a `munka/parok_uj.tsv`-be kerülnek. **9 GB szabad hely kell hozzá**, ma ennél kevesebb van.
 
 ## 7. Próbák
-PROBAK
+| Próba | Eredmény |
+|---|---|
+| `foproba.py fejek` a commitolt fejen | 0-s kód; foltsor 38/38, olvasói kapu 3/3, besorolatlan 0; 26 adatfolt mind megvan |
+| minden kódcommit és folt a lépések sorrendjében, adatbeírás nélkül | hiba 0 |
+| `elo` végig, a valós minőségőrrel, a jóváhagyott kilenc párral | KÉSZ; új pár nincs; 12 perc |
+| `ismert` írása | 27 csere, 10 cella, 0 elutasított; 2 soros csere |
+| `ismert` mérése: utómérés két módban, visszajátszás (`ismert_szotar`, `thayer`, `bdb_igehely`, `bdb_pr`, `ki23_7j`, `ki23_7k`, `ki16_7`) | 7 × 2 RENDBEN, 7 EGYEZIK; 37 perc |
+| `ismert`: olvasói összevetés, lenyomat | új jelzés 0; 27 tábla, eltérő 0 |
+| `jeloles` írása, olvasói összevetés | 710 jel; 354 ismert, új 0; `teszt_bdb_folytatas.py` és a régi oszlopok tesztje zöld |
+| `proza` írása próbaítélettel | mindkét fél a várt záró sorral; 63 állítás vár valódi újraolvasásra; `egyesit.py --konyv Ézs` rendben |
+| `teszt_beirok.py` | 18/18 zöld (öt új: a szál foltja, a várt állapot, köztes push nincs, `kitol`, próbaítélet) |
+| `teszt_olvaso_bdb.py`, `teszt_beir_ismert.py` | 8/8 és 5/5 zöld |
+| `teszt_f241_ki23_26_ismert.py`, `teszt_resek.py` a próza után | 23/23 zöld |
+
+A saját klónom törölve; más munkamappájához nem nyúltam.
+
+**Részleges kapu:** az eredménye a következő commitban.
 
 ## 8. Nem ellenőrzött
 - A teljes száraz menet, az `a`, `b`, `c`, `jel` és `adatok` lépés írása az új kódsorral. A próba a foltsor klónjának adat-okok utáni állapotából indult (27/27 lenyomat), ahová a DT749-et kézzel írtam be.
