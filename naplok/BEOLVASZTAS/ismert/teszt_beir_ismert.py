@@ -48,12 +48,12 @@ class Lista(unittest.TestCase):
         for x in s:
             db[x['lepes'], x['muvelet']] = db.get((x['lepes'], x['muvelet']), 0) + 1
             self.assertTrue(x['dontes'].startswith('DT-F241ism') and x['ki_dontott'], x['azonosito'])
-        self.assertEqual(db, {('ismert_szotar', 'csere'): 3, ('ismert_lap', 'csere'): 29, ('ismert_lap', 'uj_sor'): 13, ('ismert_lap', 'mondat'): 1})
+        self.assertEqual(db, {('ismert_szotar', 'csere'): 2, ('ismert_lap', 'csere'): 29, ('ismert_lap', 'uj_sor'): 13, ('ismert_lap', 'mondat'): 1})
 
     def test_minden_elfogadott_pont_benne_van(self):
         s = {x['pont'] for x in B.lista(os.path.join(B.ITT, 'lap_csere.tsv'))}
         self.assertEqual({p for p in s if p.endswith('. pont')}, {'%d. pont' % n for n in range(1, 16)})
-        self.assertEqual({p for p in s if p.endswith('technikai sor')}, {'%d. technikai sor' % n for n in (25, 27, 128, 138)})
+        self.assertEqual({p for p in s if p.endswith('technikai sor')}, {'%d. technikai sor' % n for n in (27, 128, 138)})
 
 
 if __name__ == '__main__':

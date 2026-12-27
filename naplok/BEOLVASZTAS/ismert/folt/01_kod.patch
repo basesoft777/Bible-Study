@@ -193,8 +193,26 @@ index 23ea795f3..a44b3fa51 100644
          szavak=tuple(lancszo(strong) for strong in lanc),
          maradt=tuple(maradt),
          hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok
+diff --git a/eszkozok/lapgen/szamitas/elofordulas.py b/eszkozok/lapgen/szamitas/elofordulas.py
+index 3decf4676..c379fd00b 100644
+--- a/eszkozok/lapgen/szamitas/elofordulas.py
++++ b/eszkozok/lapgen/szamitas/elofordulas.py
+@@ -286,6 +286,13 @@ def ubs_cellak(b, sorok):
+     return tuple((sor, _ubs_cella(sor, f.karoli.versek(sor.igehely), f)) for sor in sorok)
+ 
+ 
++def ubs_gorog_tokenek(b, sor, strong):
++    """Egy görög szó UBS-jelentései a sor versein, akkor is, ha a sor kulcsszava más (F241-KI23.26: a κατάρα a Gal 3:13-ban)."""
++    f = _UbsForrasok(b)
++    versek = ubs.usz_versek(sor.igehely, f.konyvek)
++    return _ubs_dntg(sor.igehely, (strong,), versek, f).tokenek if versek is not None else ()
++
++
+ def _sor(sor, f):
+     versek = f.karoli.versek(sor.igehely)
+     mutatott = (sor.sajat_szo,) if sor.sajat_szo is not None else sor.strongok
 diff --git a/eszkozok/lapgen/szamitas/szocikkek.py b/eszkozok/lapgen/szamitas/szocikkek.py
-index a3470c5d8..dbeb2dff3 100644
+index a3470c5d8..f44bae4d4 100644
 --- a/eszkozok/lapgen/szamitas/szocikkek.py
 +++ b/eszkozok/lapgen/szamitas/szocikkek.py
 @@ -226,8 +226,8 @@ class _Forrasok:
@@ -246,6 +264,17 @@ index a3470c5d8..dbeb2dff3 100644
  
      def lxx_osszevetes(self):
          """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
+@@ -457,7 +455,9 @@ def _versenkenti(f, nyelv, sajat):
+             if not f.szo_soron(sor, strong):
+                 continue
+             helyek += 1
+-            jelentesek = [g for t in cella.tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
++            # a más szó sorában álló görög szó a saját jelentését kapja: a „nem rendel jelentést” különben hamis volna
++            tokenek = cella.tokenek if heber or strong in sor.strongok else elofordulas_sz.ubs_gorog_tokenek(f.b, sor, strong)
++            jelentesek = [g for t in tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
+             if not jelentesek:
+                 continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
+             if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
 diff --git a/eszkozok/lapgen/szamitas/szotari_nave.py b/eszkozok/lapgen/szamitas/szotari_nave.py
 index 42e6c21a3..105aad188 100644
 --- a/eszkozok/lapgen/szamitas/szotari_nave.py

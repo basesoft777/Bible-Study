@@ -113,7 +113,7 @@ index 000000000..dbcaf8445
 +if __name__ == '__main__':
 +    unittest.main()
 diff --git a/eszkozok/lapgen/tesztek/teszt_f270_f.py b/eszkozok/lapgen/tesztek/teszt_f270_f.py
-index a81b062e9..a8565d6c7 100644
+index a81b062e9..1f83a1dba 100644
 --- a/eszkozok/lapgen/tesztek/teszt_f270_f.py
 +++ b/eszkozok/lapgen/tesztek/teszt_f270_f.py
 @@ -52,9 +52,11 @@ class A_Szabaly(unittest.TestCase):
@@ -131,7 +131,7 @@ index a81b062e9..a8565d6c7 100644
  
  
  class B_ValodiAdat(unittest.TestCase):
-@@ -70,6 +72,13 @@ class B_ValodiAdat(unittest.TestCase):
+@@ -70,6 +72,16 @@ class B_ValodiAdat(unittest.TestCase):
          self.assertNotIn('1Móz 4:10', kodok)
          self.assertEqual(len(kodok), 6)
  
@@ -141,6 +141,9 @@ index a81b062e9..a8565d6c7 100644
 +        self.assertEqual({st.kod: f.szo_helyei(st) for st in SZ.motivum_szavai(f.sorok) if not st.heber},
 +                         {'G1311': 1, 'G1944': 1, 'G2671': 2, 'G5351': 1, 'G5356': 1})
 +        self.assertIn('Gal 3:13', _kodok(f, 'G2671'))
++        v = SZ._versenkenti(f, SZ.Nyelv.GOROG, tuple(s for s in SZ.motivum_szavai(f.sorok) if not s.heber))
++        s = next(s for s in v.szavak if s.szo.strong.kod == 'G2671')
++        self.assertEqual((s.helyek, s.egy + s.tobb), (2, 2))     # mindkét helyhez van jelentés (UBS_DNTG): egy sem „nem rendel”
 +
      def test_teremt_szo_valtozatlan(self):
          f = SZ.forrasok(self.b, MotivumId('TEREMT-001'))

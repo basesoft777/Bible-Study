@@ -90,13 +90,6 @@ def main():
 
     A, B, C, D = 'DT-F241isma', 'DT-F241ismb', 'DT-F241ismc', 'DT-F241ismd'
     # ---- szótári tábla, amelyet a közös beolvasztó nem ír: a jelölés előtt
-    csere('I25', '25. technikai sor', 'adat/forditasok.tsv',
-          dict(szotar='TBESG', strong='G1093', entry_id='G1093', jelentes_szam='rovid', mezo='glosszak_hu'),
-          {'forditas_hu': 'föld', 'megjegyzes': fa.sor('adat/forditasok.tsv', szotar='TBESG', strong='G1093', entry_id='G1093',
-                                                       jelentes_szam='rovid', mezo='glosszak_hu')['megjegyzes']
-           + ' · F241-KI23.26: „föld: bolygó” helyett „föld”: a TBESG.txt három sora (earth: planet / country / soil) közül az első '
-             'szűkítése az 1Móz 3:19, 3:23 talajára nem áll | scope=manual | forras=konkordancia/TBESG.txt G1093 | ts=2026-12-27'},
-          C, KAP, 'ismert_szotar')
     CIM = 'adat/szotar_szakasz_cimke.tsv'
     for n, st, bdb, sz, uj in (('a', 'H0423', 'BDB472', '-/3/-', 'átok (Istentől vagy emberektől)'),
                                ('b', 'H6975', 'BDB7382', '-/1/-', 'tövisbokor')):
@@ -213,7 +206,7 @@ def main():
            ['s4.p3.sor.cikkek', s['mondat'].replace('{reszek', 'kapcsolódó szócikkek: {reszek'), s['parameterek'], s['szakasz'], 'uj',
             SABLON_DONTES % ('15. pont', A)], A, SZERK)
 
-    # ---- a technikai sorok (a szótári hat a csere/ismert_szotar.tsv-ben, a 16. és a 135. csak kód)
+    # ---- a technikai sorok (a szótári hét a csere/ismert_szotar.tsv-ben, a 16. és a 135. csak kód)
     for n, v in (('a', 'Ef 2:1'), ('b', 'Ef 2:3')):
         k = dict(id='HAMART-001', igehely=v)
         csere('I27' + n, '27. technikai sor', JEL, k,
