@@ -1,0 +1,272 @@
+diff --git a/adat/SEMA.md b/adat/SEMA.md
+index 2e10f9faf..6249b1e19 100644
+--- a/adat/SEMA.md
++++ b/adat/SEMA.md
+@@ -1130,6 +1130,8 @@ Olvasás/írás: `split('	')` / `'	'.join()` (a `csv` modul tilos, l. CLAUDE.md)
+ | `strong` | `er`: a token TAHOT-Strongja; `hu`: a partnerek TAHOT-Strongjai `+`-szal fűzve (üres, ha nincs partner) |
+ | `bizonyossag`, `forras` | mint a `parok` táblában; token-szinten `magas`, ha a két modell ugyanazt a partnerhalmazt (vagy ugyanazt a betoldás/fordítatlan döntést) adta |
+ 
++**Kézi javítás (F241-KI23.26).** Egy vers téves vagy hiányzó párja a `f22/valaszok/sonnet/<könyv>_javito.jsonl` javító fájlban javul (a `modell` mezője kimondja, hogy kézi), és az újraépítés veszi át; a kész táblába közvetlenül írni tilos.
++
+ **Gépi ellenőrzés** (`egyesit.py --ellenoriz`): minden token pontosan egyszer szerepel a `szavak` táblában; a
+ `strong` minden értéke a TAHOT-ból levezethető; a `parok` és `szavak` szó-alakjai a forrásból. **Átnézési sor:**
+ `naplok/F22_<könyv>_atnezes.tsv` (a `kezi` versek, linkek nélkül). A tábla `egyesit.py`-val újraépíthető, a két
+@@ -1814,6 +1816,8 @@ Olvasás `split('\t')`.
+ Kulcs: `id` + `forras` + `tema_id`. A `kivalasztott` és a `kizart` sor a mai jelöltek közé tartozik (különben a döntés elavult;
+ teszt: `eszkozok/teszt_szerep_nave.py`). Állapot (2026-11-04): 71 sor — ISTENTISZT-001 22 (4 tiltott, 8 kivalasztott, 10 kizart); ALVIL-001 37 (3 tiltott, 4 kivalasztott, 30 kizart); ANTROP-001 12 (0 tiltott, 4 kivalasztott, 8 kizart) (DT677).
+ 
++**Altétel kizárása (F241-KI23.26).** A `tema_id` `NAVE-<szám>|<angol altétel>` alakban egy altétel sorára is szólhat, `kizart` döntéssel: az altétel sora a lapon kimarad, a téma, a versszáma és a többi altétel nem változik. Olvassa: `eszkozok/lapgen/szamitas/szotari_nave.py`.
++
+ ### 2.42 `nave_tema_hu.tsv` — a Nave-témák és -altételek magyar neve (ISTENTISZT-001 arany lap, 2026-10-29)
+ 
+ **Kézi** (jóváhagyás: DT424; a végrehajtó tervezete a `glossza_lexikon_forditas.py nave` kapuival és mankóival, jóváhagyva). A 12. szerep a
+@@ -2585,6 +2589,8 @@ nem névtábla-elem: kézi próza, a cellakezdő alakja az adatban a végleges a
+ 
+ **A Kolofon nevei (S8d, DT911).** A `kiadasi_adat` a lap idézési adatainak egyetlen helye (T8; DT911 1.): `szerzo`, `lexikon_cim`, `kanonikus_alap` (a webcím alapja: a szócikk állandó címe `<alap>/<ID>`, a kiadásé `<alap>/<ID>/<kiadás>`), `nyilt_mag_doi`, `karoli_strong_doi`; a „Hogyan idézd” bekezdés és a forrássorok DOI-ja innen jön, sablonszövegben nem áll. A névcsere (N220) ezeknek a soroknak a cseréje. Az `azonossag_tipus` a `motivumok.tsv` `azonossag_tipusa` értékének neve a Kolofon táblacellájában (a lap eleji olvasói mondat az `azonossag` típus).
+ 
++**A `kereses_tematikus` típus (F241-KI23.26).** Azok a keresett szavak, amelyek nem a motívum lánc-szavai, egy mondatrészben, ahogy az 1.1 pont mondatában állnak („három tematikus szóra: …”); a `kulcs` a motívum. Csak annak a motívumnak kell sor, amelynek a szókeresése ilyen szót is nézett (a mérés forrássora a `motivumok/[ID].md`-ben); sor híján az 1.1 mondata változatlan (`d11.targy`, ill. `d11.targy.tematikus`).
++
+ **A kézi rések forrásnevei (S8b).** A rés kézi forrássorában („*Proveniencia: … | forras=… | …*”) nevezett adatfájl a jegyzéken (2.66) át a `forras` típus nevét kapja (kulcs: a B-azonosító). A `kezi_forrasfajl` a generátor által nem olvasott, de a szerző lekérdezésében nevezett fájl neve (kulcs: a fájl útvonala, ahogy a forrássorban áll). Sor híján a generálás megáll.
+ 
+ **A 3. szakasz nevei (S9a, F218.12).** `vizsgalt_csoport` (`tsk`, `karoli`, `kereses`, `szerkesztoi`): a vizsgált hely jelölésének forráscsoportja a tábla címében és a jelölés forrása sorban („A szavak keresése”, „Szerkesztői felvetés” — a régi lap cseréi szerint, betűre). `halo_kereses` (`strong`, `karoli`, `szotar`, `szopar`, `lxx_tobblet`, `lxx_hid`): a teljesség-mérés hálójának olvasói neve a „Miért került a vizsgálatba” cellában. `korpusz` (`TAHOT`, `TAGNT`): a keresés szövegkorpusza a jegyzetben. Az `ok_cella` a 3. szakaszban is él (az ok a cella elején; 45 sor). **Az `ok_leiras_cella` típus:** az elutasítási ok megjegyzésének (`elutasitasi_okok.tsv` `megjegyzes`) táblacella eleji alakja a 3. szakasz okainak táblájában, a névelővel kezdődő megjegyzésnél; a kulcs az ok címkéje. Az alak a megjegyzéstől csak a kezdőbetűben térhet el, és a kulcsnak megjegyzéssel bíró okra kell mutatnia (a betöltő kapuja: `bemenet/nyelv.py` `ok_leiras_cellaalakok`; eltérésnél BemenetHiba). A melléklet és a Döntési út a megjegyzést változatlanul közli. **A `kereses_megszoritas` típus (S9c, DT926):** a 3. szakasz szókeresés-jegyzetében a keresés megszorítása (pl. „Hif'íl-alakok”); a kulcs a döntésnapló (`jeloltek.tsv`) `forras_kereses` mezőjének `scan:` része a Strong-számok és a zárójeles átírás nélkül, az olvasói név a jegyzetben álló alak. Ismeretlen megszorításnál a bemeneti réteg BemenetHiba-val megáll (`bemenet/vizsgalt.py`).
+diff --git a/eszkozok/lapgen/bemenet/kartya.py b/eszkozok/lapgen/bemenet/kartya.py
+index 8a467e052..c8aaece0d 100644
+--- a/eszkozok/lapgen/bemenet/kartya.py
++++ b/eszkozok/lapgen/bemenet/kartya.py
+@@ -135,7 +135,8 @@ def elso_tagmondat(szoveg, hatar=90, csonkit_jel=False):
+         if csonkit_jel and folytatodik:
+             s, csonk = s.rstrip(' ,;:'), CSONK_SZOKOZZEL
+     elif len(s) > hatar:
+-        s = s[:hatar].rstrip()
++        # szó közben nem vág: az utolsó szóközig megy vissza (F241-KI23.26: a csonka „נִקְרֵאת” átírása „nikrét” lett)
++        s = (s[:hatar] if s[hatar].isspace() or ' ' not in s[:hatar] else s[:s.rindex(' ', 0, hatar)]).rstrip(' ,;')
+         if s.count('(') > s.count(')'):
+             s = s[:s.rfind('(')].rstrip(' ,;')
+         csonk = CSONK_TAPADT
+@@ -948,6 +949,13 @@ def ketes_pont(r, vers_sorai=None):
+ BIZONYTALAN_PONT = 'ketes_pont'
+ 
+ 
++def mas_igetorzs(sor_k, kut_k):
++    """Igaz, ha a két szakasz ugyanannak a szócikknek két különböző igetörzse alatt áll."""
++    # az útvonal eleje az igetörzs neve („Qal”, „Hiph'il.A”), vagy nem törzs („-”, „fej”, „tagolatlan”, szám)
++    a, b = (k[1].split('/')[0].split('.')[0] for k in (sor_k, kut_k))
++    return sor_k[0] == kut_k[0] and a != b and a[:1].isupper() and b[:1].isupper()
++
++
+ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
+     """A BDB-kártya pontjai a versekre (a motívum versei a szó soraiból, a sorok rendjében) és a szerkesztői
+     jelentésszámokra (`kut_kulcsok`). `fa`: a `kartya_fa` eredménye.
+@@ -955,7 +963,9 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
+     `kut_versek` ({vers kódja: kutatói kulcs}; F270, HF12): a kétszer (vagy többször) álló szónál a kártya ugyanazt
+     mondja, mint a 2. tábla (`szotari_gerinc._cimke_token`, `TOBB_TOKEN`): ha a versben a szó legalább kétszer áll,
+     a példahely-sor pontja csak akkor kerül a pontokhoz, ha a vers kutatói kulcsa megvan, leképezhető a BDB
+-    szakaszára, és a sor szakasza ez alá esik (a fej-sornál a fej-kulcs); különben a vers pont nélkül áll."""
++    szakaszára, és a sor szakasza ez alá esik (a fej-sornál a fej-kulcs); különben a vers pont nélkül áll.
++    Kivétel (a szerkesztő, 2026-12-27, F241-KI23.26): ha a sor pontja a kutatói kulcsétól eltérő igetörzsben áll, a
++    szótár a vers másik szavára hivatkozik, ezért ez a pont is kiíródik (1Móz 6:12: Niph'al és Hiph'il 2)."""
+     from lapgen.bemenet import gerinc as gerinc_be   # a gerinc a kartya-modult importálja: késői import
+     kut_versek = kut_versek or {}
+     szocikkek, elnyelt = fa
+@@ -999,7 +1009,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
+                 continue
+             if tobb_token:
+                 sor_k = (b_id, 'fej') if r['utvonal'] == 'fej' else teljes_ut.get((b_id, utvonal_vag(r['utvonal'])))
+-                if kut_k is None or sor_k is None or not gerinc_be.kulcs_ala_esik(sor_k, kut_k):
++                if kut_k is None or sor_k is None or not (gerinc_be.kulcs_ala_esik(sor_k, kut_k) or mas_igetorzs(sor_k, kut_k)):
+                     p.pont_nelkul.append(vers)
+                     continue
+             if r['utvonal'] == 'fej':
+diff --git a/eszkozok/lapgen/bemenet/kartya_lap.py b/eszkozok/lapgen/bemenet/kartya_lap.py
+index 6789e5694..2c79b8a17 100644
+--- a/eszkozok/lapgen/bemenet/kartya_lap.py
++++ b/eszkozok/lapgen/bemenet/kartya_lap.py
+@@ -782,6 +782,8 @@ def _fejcim_keretek(szam, arami, strong_kod, i, n, van_cimszo):
+     vege_regi = '** *(a %s %d. BDB-szócikke a %d-ből)*' % (strong_kod, i, n)
+     vege = '** *(%s: %d. szócikk a %d közül)*' % (strong_kod, i, n)
+     if van_cimszo:
++        if arami:       # az arámi szócikk Strong-száma más lehet (F241-KI23.26): a mondat nem nevezi meg
++            vege = '** *(a szótár %d. szócikke a %d közül)*' % (i, n)
+         return [K.Keret('**BDB%d · ' % szam, '**A BDB-szótár %d. szócikke · ' % szam),
+                 K.Keret(utana + vege_regi, utana + vege)]
+     return [K.Keret('**BDB%d%s%s' % (szam, utana, vege_regi),
+diff --git a/eszkozok/lapgen/bemenet/szavak.py b/eszkozok/lapgen/bemenet/szavak.py
+index 908ead385..80853162b 100644
+--- a/eszkozok/lapgen/bemenet/szavak.py
++++ b/eszkozok/lapgen/bemenet/szavak.py
+@@ -270,8 +270,9 @@ class Kiejtes:
+         self._parok = b54_karoli_parok(b)
+ 
+     def token_szam(self, vers, strong):
+-        """Hányszor áll a héber Strong-szám a versben."""
+-        return self._tahot.token_szam(vers.kod, strong.kod)
++        """Hányszor áll a Strong-szám a versben: héber szónál a TAHOT, görögnél a TAGNT szerint."""
++        szoveg = self._tahot if strong.kod.startswith(_HEBER_ELOTAG) else self._tagnt
++        return szoveg.token_szam(vers.kod, strong.kod)
+ 
+     def _kotott_hely(self, sorok, vers, strong, karoli_szo):
+         """A Károli-szóhoz a párosításban kötött előfordulás helye a vers sorai között; None, ha nincs ilyen.
+diff --git a/eszkozok/lapgen/megjelenites/md/dontesi_ut.py b/eszkozok/lapgen/megjelenites/md/dontesi_ut.py
+index f66a69b47..8b5c559af 100644
+--- a/eszkozok/lapgen/megjelenites/md/dontesi_ut.py
++++ b/eszkozok/lapgen/megjelenites/md/dontesi_ut.py
+@@ -11,6 +11,7 @@ from lapgen.szoveg import cim_horgony
+ 
+ AZONOSITO = 'dontesi_ut'
+ ERTELMEZES, MODSZERTAN = 'ertelmezes', 'modszertan'
++TEMATIKUS_TIPUS = 'kereses_tematikus'
+ ALPONT_TARGY, ALPONT_FORRASOK, ALPONT_KIESETT, ALPONT_MARADT, ALPONT_HATAR = 1, 2, 3, 4, 5
+ FEJLEC_FORRASOK = ('d12.fejlec.kereses', 'd12.fejlec.vers', 'd12.fejlec.mit')
+ FEJLEC_KIESETT = ('d13.fejlec.lepes', 'd13.fejlec.vers', 'd13.fejlec.miert')
+@@ -51,6 +52,12 @@ def _targy(iro, ny, szakasz, targy):
+         elemek.append(ny.s('d11.elem.gorog', n=targy.gorog))
+     if targy.szoparok:
+         elemek.append(ny.s('d11.elem.szopar', n=targy.szoparok))
++    # a keresett, de nem lánc-szavak (B65, `kereses_tematikus`; kulcs: a motívum): csak annak a lapján, amelynek van sora
++    kod = targy.motivum.kod if targy.motivum is not None else None
++    if kod is not None and ny.nevtabla.van(TEMATIKUS_TIPUS, kod):
++        _bekezdes(iro, ny.s('d11.targy.tematikus', elemek=tuple(elemek), tematikus=ny.nev(TEMATIKUS_TIPUS, kod),
++                            forrasok=ALPONT_FORRASOK, **hatar))
++        return
+     _bekezdes(iro, ny.s('d11.targy', elemek=tuple(elemek), forrasok=ALPONT_FORRASOK, **hatar))
+ 
+ 
+diff --git a/eszkozok/lapgen/megjelenites/md/kartya.py b/eszkozok/lapgen/megjelenites/md/kartya.py
+index efc7305f1..c2739eec9 100644
+--- a/eszkozok/lapgen/megjelenites/md/kartya.py
++++ b/eszkozok/lapgen/megjelenites/md/kartya.py
+@@ -212,8 +212,10 @@ def _app_elem(iro, ny, elem, kartya, szo_fn):
+         if elem.arami:
+             kulcs = ny.kulcs(kulcs, 'arami')
+         if elem.van_cimszo:
++            # az arámi szócikk Strong-száma más (שֻׁם: H8036, nem H8034): a mondata nem nevezi meg (F241-KI23.26)
++            strong = {} if elem.arami else {'strong': kartya.strong}
+             iro.sor(ny.s(ny.kulcs(kulcs, 'eleje'), szam=elem.szam), *darabok(ny, elem.darabok, szo_fn),
+-                    ny.s(ny.kulcs(kulcs, 'vege'), strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
++                    ny.s(ny.kulcs(kulcs, 'vege'), i=elem.sorszam, n=elem.osszes, **strong))
+         else:
+             iro.sor(ny.s(kulcs, szam=elem.szam, strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
+     elif elem.fajta is AppFajta.FEJ:
+diff --git a/eszkozok/lapgen/megjelenites/md/szocikkek.py b/eszkozok/lapgen/megjelenites/md/szocikkek.py
+index edcabf758..43c61a2df 100644
+--- a/eszkozok/lapgen/megjelenites/md/szocikkek.py
++++ b/eszkozok/lapgen/megjelenites/md/szocikkek.py
+@@ -145,7 +145,9 @@ def _teologiai(iro, ny, szakasz, resz, keret):
+             reszek = [ny.s('s4.p3.nincs')]
+         if sor.twot is not None and sor.cimek:
+             reszek.append(ny.s('s4.p3.twot', szamok=sor.twot) if sor.twot else ny.s('s4.p3.twot.nincs'))
+-        _bekezdes(iro, ny.s('s4.p3.sor', szo=szo_iras(ny, sor.szo), reszek=tuple(reszek), strong=sor.szo.strong))
++        # a „kapcsolódó szócikkek:” csak ott áll, ahol van szócikkcím (a „nem szerepel” és a „csak szám” mondat elé nem kerül)
++        _bekezdes(iro, ny.s('s4.p3.sor.cikkek' if sor.cimek else 's4.p3.sor', szo=szo_iras(ny, sor.szo),
++                            reszek=tuple(reszek), strong=sor.szo.strong))
+ 
+ 
+ def _domen(iro, ny, szakasz, resz, keret):
+diff --git a/eszkozok/lapgen/szamitas/dontesi_ut.py b/eszkozok/lapgen/szamitas/dontesi_ut.py
+index 23ea795f3..a44b3fa51 100644
+--- a/eszkozok/lapgen/szamitas/dontesi_ut.py
++++ b/eszkozok/lapgen/szamitas/dontesi_ut.py
+@@ -14,7 +14,7 @@ from lapgen.bemenet import szavak
+ from lapgen.ertekek import HordozoFajta, KerdesRes, MaradtFajta, Megbizhatosag
+ from lapgen.szamitas import vizsgalat
+ from lapgen.szamitas.vizsgalat import Vizsgalat, html_ben
+-from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, Strong, idezet, proza
++from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, MotivumId, Strong, idezet, proza
+ 
+ 
+ @dataclasses.dataclass(frozen=True)
+@@ -24,6 +24,7 @@ class Targy:
+     heber: int
+     gorog: int
+     szoparok: int
++    motivum: Optional[MotivumId] = None   # a tematikus keresőszavak névtábla-kulcsa (`kereses_tematikus`)
+ 
+ 
+ @dataclasses.dataclass(frozen=True)
+@@ -146,7 +147,8 @@ def szamit(korny):
+         vizsgalat=v,
+         targy=Targy(heber=sum(1 for strong in lanc if strong.heber),
+                     gorog=sum(1 for strong in lanc if not strong.heber),
+-                    szoparok=sum(1 for c in maradt if c.fajta is MaradtFajta.NEVES_SZOPAR or len(c.szavak) > 1)),
++                    szoparok=sum(1 for c in maradt if c.fajta is MaradtFajta.NEVES_SZOPAR or len(c.szavak) > 1),
++                    motivum=motivum),
+         szavak=tuple(lancszo(strong) for strong in lanc),
+         maradt=tuple(maradt),
+         hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok
+diff --git a/eszkozok/lapgen/szamitas/szocikkek.py b/eszkozok/lapgen/szamitas/szocikkek.py
+index a3470c5d8..dbeb2dff3 100644
+--- a/eszkozok/lapgen/szamitas/szocikkek.py
++++ b/eszkozok/lapgen/szamitas/szocikkek.py
+@@ -226,8 +226,8 @@ class _Forrasok:
+         tényleg áll; ha a sor egyik versében sem áll [adathiány], a sor minden verse marad; egyverses sor és görög
+         szó minden verse marad), vagy (b) a szó a vers forrásszövegében áll (`token_szam` > 0), akkor is, ha a
+         motívumsor másik kulcsszó sora (a sor soronként egy kulcsszót tart: az 1Móz 3:17 a H0127, az 5:29 a H6093
+-        soráé, de mindkettőben áll a H0779). A (b) ág csak héber szónál van: a görög szónál a `token_szam` a TAHOT-ot
+-        számolja, a TAGNT-ot nem, így ott a mai szabály marad. A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
++        soráé, de mindkettőben áll a H0779). A (b) ág görög szónál is él, a TAGNT szerint (F241-KI23.26: a κατάρα a
++        Gal 3:13-ban is áll, az ἐπικατάρατος sorában). A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
+         használja (a 4.9 és az áttekintő tábla számai a motívum soraiból; l. a megjelenítő megjegyzését)."""
+         karoli = bemenet.b07_karoli(self.b)
+         ki, lattuk = [], set()
+@@ -238,10 +238,8 @@ class _Forrasok:
+                     allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+                     if allo:
+                         vs = allo
+-            elif strong.heber:
+-                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+             else:
+-                continue
++                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
+             for v in vs:
+                 if v.kod not in lattuk:
+                     lattuk.add(v.kod)
+@@ -250,20 +248,20 @@ class _Forrasok:
+ 
+     def szo_helyei(self, strong):
+         """A motívum azon helyeinek (sorainak) száma, amelyeken a szó áll, a `szo_versei` szabályával (F241 D19, F286
+-        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál a sor valamelyik versében a TAHOT
+-        szerint áll (a fő-szó mező soronként egy kulcsszót tart). A görög szónál a TAGNT nem számol: a mai szabály marad."""
++        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy a sor valamelyik versében a TAHOT, görög szónál
++        a TAGNT szerint áll (a fő-szó mező soronként egy kulcsszót tart; a görög ág: F241-KI23.26)."""
+         return sum(1 for s in self.sorok if self.szo_soron(s, strong))
+ 
+     def szo_soron(self, sor, strong):
+-        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy héber szónál a sor valamelyik versében a TAHOT
+-        szerint."""
++        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy a sor valamelyik versében a TAHOT, ill. a
++        TAGNT szerint."""
+         if strong in sor.strongok:
+             return True
+         # a B07 egyszer épül (a `b07_karoli` minden hívásra újraépít; a soronkénti hívás a lapot 60 s fölé vitte: GK-31)
+         karoli = getattr(self, '_karoli', None)
+         if karoli is None:
+             karoli = self._karoli = bemenet.b07_karoli(self.b)
+-        return strong.heber and any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
++        return any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
+ 
+     def lxx_osszevetes(self):
+         """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
+diff --git a/eszkozok/lapgen/szamitas/szotari_nave.py b/eszkozok/lapgen/szamitas/szotari_nave.py
+index 42e6c21a3..105aad188 100644
+--- a/eszkozok/lapgen/szamitas/szotari_nave.py
++++ b/eszkozok/lapgen/szamitas/szotari_nave.py
+@@ -2,7 +2,8 @@
+ 
+ A tematikus index (Nave, 1897) témái közül szóba jön az, amely a motívum legalább `NAVE_MIN_VERS` versét érinti,
+ a motívumversek aránya a téma összes verséhez legalább `NAVE_MIN_ARANY`, és a motívum döntése nem tiltja (a
+-tiltott téma a tágabb kör felé mutat). Ha a motívumnak van kiválasztott témája, csak a kiválasztottak állnak a
++tiltott téma a tágabb kör felé mutat). Az altétel sora kimarad, ha a döntéstáblában `téma-azonosító|angol altétel`
++kulccsal `kizart` (a téma versszámát ez nem érinti). Ha a motívumnak van kiválasztott témája, csak a kiválasztottak állnak a
+ lapon; különben a szóba jöhetők a kizártak nélkül. A pont csak akkor épül, ha a motívumnak van döntése.
+ 
+ A motívum verse itt a motívumsor igehelye, ahogy a táblában áll (a verstartomány nem bomlik versekre: a régi
+@@ -100,7 +101,8 @@ def szamit(f, motivum):
+             temavers=len(tema_vers[tema_id]),
+             szazalek=100 * arany,
+             altetelek=tuple(Altetel(_nev(index.nev(tema_id, cimke, cimke)), tuple(nave_be.vers(v) for v in versek))
+-                            for cimke, versek in cimkek if cimke))
++                            for cimke, versek in cimkek if cimke
++                            and index.dontesek.get('%s|%s' % (tema_id, cimke)) != nave_be.DONTES_KIZART))
+             for tema_id, motivumversek, arany, cimkek in temak),
+         szoba_johet=len(jeloltek),
+         tiltott=len(tiltott),
