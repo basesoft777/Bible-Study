@@ -480,8 +480,9 @@ class Futas:
             self.atvesz(fej, ISMERT_DONTES)
             self.commit_ha_van('F241-KI23.26: a nyolcadik beírás döntéssorai', (ISMERT_DONTES,))
         self.kod('elotte', ures=True)
+        self.adatfolt('elotte', ures=True)      # a beolvasztó a TBESG rövid jelentését is írja: nyersen írva minden lánc visszajátszása bukna
         self.terkep()
-        self.commit_ha_van('F241-KI23.26: a lapgen-térkép az ismert javítások kódja után')
+        self.commit_ha_van('F241-KI23.26: az ismert javítások kódja a szótári lista előtt')
         lista = ISMERT + '/csere/ismert_szotar.tsv'
         if os.path.exists(os.path.join(GY, lista)):
             # a jelölés 28 olvasott sorának szövege zárt: az olvasott_frissit.py az `ismert_szotar` láncot nem ismeri, ott a `jeloles` állna meg
@@ -489,6 +490,10 @@ class Futas:
             baj = [r['kulcs'] for r in tsv(os.path.join(GY, lista)) if r['tabla'] == 'adat/bdb_szakaszok.tsv' and r['kulcs'] in zart]
             if baj:
                 raise Allj('a lista a jelölés zárt, olvasott sorát írja; előbb új olvasás és az olvasott_frissit.py listái: %s' % ', '.join(baj))
+            # a lista a mai táblákból bájtra újraszámolható-e (az adat-okok után készült)
+            self.py('ismert_keszit', ISMERT + '/szotar_keszit.py', '--gyoker', '.')
+            if self.git('status', '--porcelain', '--', ISMERT).strip():
+                raise Allj('a nyolcadik szótári lista a mai táblákon más; a lista készül újra, a hash nem íródik át')
             self.beolvaszt(lista, 'ismert_szotar', self.szam('szotari_csere'), self.szam('szotari_cella'))
             self.commit('F241-KI23.26: az ismert javítások szótári cseréi, 0 elutasított')
         elif self.szam('szotari_csere') not in (None, '0'):
@@ -498,6 +503,7 @@ class Futas:
         self.bdb_tablak('ismert')
         if self.py('thayer_vers_ellenoriz', 'eszkozok/thayer_jelolt/vers_jelentes.py', '--ellenoriz', ki=True)[0]:
             self.py('thayer_vers', 'eszkozok/thayer_jelolt/vers_jelentes.py', '--ts', self.ts)
+        self.py('regi_hash', N + '/bdb_jel/regi_hash.py', '--gyoker', '.')
         self.ismert_kieg('ismert_szotar', kezdet)
         self.commit_ha_van('F241-KI23.26: az ismert javítások szótári táblasorai, a generált szótári táblák, a kiegészítő napló')
         self.kod('utana', ures=True)

@@ -38,4 +38,5 @@ jeloles	folytatas_teszt	eszkozok/teszt_bdb_folytatas.py	igen	-
 jeloles	vers_jelentes_teszt	-m unittest discover -s eszkozok/olvaso_szerver -p teszt_bdb_vers_jelentes.py -k test_regi_oszlopok_bajtra_azonosak	igen	OK
 jeloles	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes jeloles	igen	eltérő 0
 proza	resek_teszt	eszkozok/lapgen/tesztek/teszt_resek.py	igen	-
+proza	parok_ezs	eszkozok/karoli_strong/egyesit.py --konyv Ézs --ellenoriz	igen	-
 proza	adatmero	eszkozok/adatmero/adatmero.py --ok PROZA-TENY	nem	-

@@ -16,9 +16,9 @@ adatok	ki16_7_cella	22	b282db156
 adatok	kizaras_zarosor	hiba: 0, jelzés: 3	b282db156
 adatok	karoli_halo_zarosor	jeloltek: csere 89, új 54, törölt 5; okok: 2; árva: 74; blokk: csere 504, törölt 23; hiba: 0	b282db156
 adatok	pr1355_zarosor	csere: 28, új sor: 3, hiba: 0	b282db156
-ismert	zarosor	ISMERT_ZAROSOR	ISMERT_FEJ
-ismert	szotari_csere	ISMERT_SZOTARI_CSERE	ISMERT_FEJ
-ismert	szotari_cella	ISMERT_SZOTARI_CELLA	ISMERT_FEJ
+ismert	zarosor	ismert_szotar: csere: 2, új sor: 0, mondat: 0, új fájl: 0, fájl: 1, hiba: 0	d409a4a52
+ismert	szotari_csere	16	d409a4a52
+ismert	szotari_cella	8	d409a4a52
 jeloles	jelolt_sor	710	7b2d6000a
 proza	zarosor	mondat: 18, forrássor: 15, új bekezdés: 3, névtábla: 3, hiba: 0	f8d33a9df
-proza	ismert_lap_zarosor	ISMERT_LAP_ZAROSOR	ISMERT_FEJ
+proza	ismert_lap_zarosor	ismert_lap: csere: 29, új sor: 13, mondat: 1, új fájl: 1, fájl: 14, hiba: 0	d409a4a52

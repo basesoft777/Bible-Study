@@ -1,4 +1,4 @@
-# Lépésenként: az utómérendő és visszajátszandó naplók (naplónként külön folyamat), és a láncok, amelyekből a minőségőr vak mintát kér. ISMERT_…: a nyolcadik lista láncneve (`ismert_szotar`, ill. `ismert_lap`), ha van szótári sora; különben a jel törlendő
+# Lépésenként: az utómérendő és visszajátszandó naplók (naplónként külön folyamat), és a láncok, amelyekből a minőségőr vak mintát kér
 lepes	utomeres	minta
 elo	-	-
 a	lsj lsj_uritett lxx lxx_hid karoli_kh	lsj lsj_uritett lxx lxx_hid karoli_kh versmegf_javitas
@@ -6,6 +6,6 @@ b	thayer	thayer
 c	bdb_igehely bdb_pr	bdb_igehely
 jel	bdb_igehely bdb_pr ki23_7 ki23_7h ki23_7j ki23_7k	atvaltas bdb_pr ki23_7 ki23_7h ki23_7j ki23_7k
 adatok	ki16_7 thayer bdb_igehely bdb_pr ki23_7j ki23_7k	ki16_7
-ismert	ISMERT_UTOMERES thayer bdb_igehely bdb_pr ki23_7j ki23_7k ki16_7	ISMERT_MINTA
-jeloles	lsj lsj_uritett lxx lxx_hid karoli_kh thayer bdb_pr bdb_igehely ki23_7 ki23_7h ki23_7j ki23_7k ki16_7 ISMERT_UTOMERES	jeloles
-proza	-	ISMERT_LAP_MINTA
+ismert	ismert_szotar thayer bdb_igehely bdb_pr ki23_7j ki23_7k ki16_7	ismert_szotar
+jeloles	lsj lsj_uritett lxx lxx_hid karoli_kh thayer bdb_pr bdb_igehely ki23_7 ki23_7h ki23_7j ki23_7k ki16_7 ismert_szotar	jeloles
+proza	-	ismert_lap
