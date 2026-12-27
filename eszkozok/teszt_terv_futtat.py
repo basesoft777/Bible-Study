@@ -485,11 +485,11 @@ class SzerzodesTeszt(Alap):
 
     def test_effort_also_hatar(self):
         (szerzodesek, _), szerepek = self.valodi()
-        # a json effort_min-jét magasra állítjuk (a D42 előtti állapot): a szerződés medium alatta van
-        magas = [dict(x, effort_min='high') if 'orkesztrátor' in x['kulcsszavak'] else x for x in szerepek]
-        self.assertTrue(any('orkesztrátor szerződés effortja (medium)' in x for x in T.szerzodes_elteresek(szerzodesek, magas)))
+        # a json effort_min-jét a szerződés (high) fölé állítjuk: a szerződés alatta van
+        magas = [dict(x, effort_min='xhigh') if 'orkesztrátor' in x['kulcsszavak'] else x for x in szerepek]
+        self.assertTrue(any('orkesztrátor szerződés effortja (high)' in x for x in T.szerzodes_elteresek(szerzodesek, magas)))
         s = {'kesz_merce': 'x'}
-        self.assertEqual(T.effort_szamol(s, T.szerep_sor('orkesztrátor', magas), szerzodesek['orkesztrátor']), 'high')
+        self.assertEqual(T.effort_szamol(s, T.szerep_sor('orkesztrátor', magas), szerzodesek['orkesztrátor']), 'xhigh')
         self.assertEqual(T.effort_szamol(s, T.szerep_sor('gazda', szerepek), szerzodesek['gazda']), 'medium')
         self.assertEqual(T.effort_szamol(s, None, szerzodesek['tervező']), 'xhigh')
 
