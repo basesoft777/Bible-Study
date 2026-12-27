@@ -63,6 +63,7 @@ KIVEVE = ('visszajatszas.lxx_hid', 'visszajatszas.karoli_kh')
 ISMERT = N + '/ismert'          # a nyolcadik beírás listái (claude/f241-foproba-ismert)
 DONTES = 'dontesek/uj/%s.md'      # a szálak döntéssorai; a számkiosztás a merge után törli őket
 ISMERT_DONTES = DONTES % 'f241-foproba-ismert'
+LAPGATAK_01 = N + '/lapgatak/folt/01_adatok_teremt_masolat.patch'
 HELYORZO = re.compile(r'(?:ISMERT|VART)_[A-Z_]+')     # kitöltetlen érték: a kész lista vagy a száraz menet adja; VART_…: még készülő ág feje
 PROBAITELO = 'PRÓBA, nem ítélet (száraz menet)'
 ALAP = 'naplok/MINOSEG_meres/alap.tsv'
@@ -393,13 +394,21 @@ class Futas:
             f.write('\n'.join(ki) + '\n')
         print('  várt állapot: %d sor a futólap ágáról, ebből új: %d' % (n, len(uj)))
 
-    def lapgatak(self):
-        """A lapgenerálást megállító helyek javítása (`lapgatak` szál), ha e lépéshez van sora: folt (adatfoltok.tsv), kódcommit (kodcommitok.tsv)."""
-        self.adatfolt('lapgatak', ures=True)
-        if self.valtozott():
-            self.terkep()
-            self.commit('F241-KI23.26: a(z) %s lépés lapgátjainak javítása' % self.lepes)
-        self.kod('lapgatak', ures=True)
+    def lapgatak(self, mikor='lapgatak'):
+        """A lapgenerálást megállító helyek javítása (claude/f241-foproba-lapgatak) e lépésben: foltok (adatfoltok.tsv) és a lapgen-térkép, egy commitban."""
+        self.adatfolt(mikor)
+        self.terkep()
+        self.commit('F241-KI23.26: a(z) %s lépés lapgátjainak javítása' % self.lepes)
+
+    def teremt_masolat(self):
+        """A TEREMT-001 blokklistájának másolata (B06) a meglévő szkripttel újra; a kimenete bájtra a lapgatak-ág 01. foltjáé."""
+        self.py('teremt_masolat', 'naplok/F239_U3_teljesseg_masolat.py')
+        with open(os.path.join(GY, *LAPGATAK_01.split('/')), encoding='utf-8') as f:
+            cel, var = re.search(r'(?m)^diff --git a/(\S+) .*\nindex [0-9a-f]+\.\.([0-9a-f]+)', f.read()).groups()
+        valtozott, van = self.valtozott(), self.git('hash-object', cel).strip()
+        if valtozott != [cel] or not van.startswith(var):
+            raise Allj('a TEREMT-másolat nem a várt (%s): %s; változott: %s' % (var, van[:9], ', '.join(valtozott) or '-'))
+        self.commit('F241-KI23.26: a TEREMT-001 blokklistájának másolata a javított forrásból', (cel,))
 
     def iras_a(self):
         self.kod('elotte')
@@ -458,6 +467,7 @@ class Futas:
         elotte = {x: sha256(os.path.join(GY, x)) for x in rogzitett}
         # 1. az átváltás: az első írás, külön commit (D80, D114)
         self.kod('atvaltas')
+        self.lapgatak()             # a kiemelés címe az átváltással együtt; a generált versenkénti táblát nem érinti
         self.py('vers_jelentes_atvaltas', 'eszkozok/olvaso_szerver/bdb_vers_jelentes.py', '--ts', self.ts)
         if {x: sha256(os.path.join(GY, x)) for x in rogzitett} != elotte:
             raise Allj('az átváltás szöveg- vagy verstáblát írt')
@@ -499,7 +509,6 @@ class Futas:
                      '--tabla', 'adat/bdb_jp_kezi.tsv', '--tabla', 'adat/szotar_hu_javitas.tsv', '--elveszett', J + '/atvaltas_tabla.tsv',
                      '--indok', 'KI23.7: a héber versszám átváltása (D80; atvaltas_tabla.tsv), a kézi szakaszcím (cimke.patch) vagy a H0558 javítósora')
         self.commit('F241-KI23.7: a régi oszlopok új ellenőrző összege és a minőségőr kiegészítő naplója')
-        self.lapgatak()
 
     def iras_adatok(self):
         K = 'naplok/KI16_7_ELOKESZITES'
@@ -516,11 +525,12 @@ class Futas:
             self.zarosor(self.py(nev[:-8], szkript, '--ir'), nev, mi)
         self.atvesz('8efb1a9b5', DONTES % 'f241-ki16-7-adat')            # DT-F241ksa–ksj (#1355)
         self.commit('F241-KI16.7: a kizárási indokok: a Károli-háló sorai és a #1355 átvitele')
+        self.teremt_masolat()
+        self.lapgatak()
         self.kod('elotte')          # egyetlen tesztfolt: az új mondat várt szövege
         self.bdb_tablak('adatok')
         self.commit_ha_van('F241-KI16.7: a generált szótári táblák az adat-okok után')
         self.kod('utana')           # két várt érték, amelyet a szótári lista avultat el
-        self.lapgatak()
 
     def iras_ismert(self):
         """A nyolcadik beírás szótári fele (FUTOLAP 4., `ismert`): a lista `ismert_szotar` sorai. A többi (`ismert_lap`) a próza után."""
@@ -632,7 +642,11 @@ class Futas:
         self.kod('ismert_lap', ures=True)
         self.terkep()
         self.commit_ha_van('F241-KI23.26: a lapgen-térkép az ismert javítások után', ('eszkozok/lapgen/TERKEP.md',))
-        self.lapgatak()
+        # a 4.9 szakasz héber sorai: szerkesztői döntés; „-” mellett a folt kimarad (beallitas.tsv, `heber_49`)
+        if self.b['heber_49'] in ('', '-'):
+            print('  KIMARAD, nincs elfogadva: a 4.9 héber sorainak foltja (beallitas.tsv, `heber_49`)')
+        else:
+            self.lapgatak('heber_49')
         self.jel('proza_beirva', self.fej())
         # az újraolvasott állítások: az ítélő (Opus, a próza gazdája) az azonosítókat a foproba/proza_elfogad.txt-be írja
         kod, ki, _ = self.py('zaras_allapot', P + '/zaras.py', *(['--elfogad', itt('proza_elfogad.txt')] if os.path.exists(itt('proza_elfogad.txt')) else []), ki=True)

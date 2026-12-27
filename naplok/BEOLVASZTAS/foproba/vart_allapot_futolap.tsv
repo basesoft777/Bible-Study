@@ -1,5 +1,5 @@
-# A táblák lenyomata a nyolcadik beírás után, az összeillesztett bemenettel (H8104 is): az `ismert` új lépés, a `jeloles` csak a megváltozó sorokkal | mérő: allapot.py `meres`
-# proveniencia: scope=eldobható VPS-klón: a foltsor klónjának adat-okok utáni állapota (VART_ALLAPOT.tsv `okok`: 27/27), majd foproba.py ismert, jeloles | forras=naplok/BEOLVASZTAS/foproba/allapot.py | ts=2026-12-27
+# A táblák lenyomata az összeillesztett bemenettel (H8104, lapgátak), ahol a VART_ALLAPOT.tsv-től eltér: az `ismert` új lépés; a TEREMT-másolat minden lépésben új mért tábla | mérő: allapot.py `meres`
+# proveniencia: scope=eldobható VPS-klón: a foltsor klónjának adat-okok utáni állapota (VART_ALLAPOT.tsv `okok`: 27/27), majd foproba.py ismert, jeloles és a lapgátak foltjai | forras=naplok/BEOLVASZTAS/foproba/allapot.py | ts=2026-12-27
 lepes	tabla	sor	sha1
 ismert	konkordancia/LSJ_teljes.tsv	5522	f523db433be7a31059ec9742e88a83b9276d0525
 ismert	adat/lsj_forras_javitas.tsv	1024	129581e04f34b492eeb62dc3e4f0c4d3ebc83781
@@ -21,8 +21,8 @@ ismert	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d
 ismert	naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv	49	3c05cba69627f9ab8da7264d1ae900cb1ddd98d9
 ismert	adat/jeloltek.tsv	1010	5891d8e201878f8f1029106bb0a261f753e40971
 ismert	adat/elutasitasi_okok.tsv	70	f3aa4f6dbb6d66d787b113a825e7de8c433312ae
-ismert	adat/olvasoi_indoklasok.tsv	25	c81a6b83ddb3c3b39037725b6da915aeb7d56833
-ismert	adat/olvasoi_nevtabla.tsv	338	5c5a5d6325d7bfbb252aa079e5bee31679636ca0
+ismert	adat/olvasoi_indoklasok.tsv	27	9b320c7f17c88b9a6b2f0fd10be8be680333cab6
+ismert	adat/olvasoi_nevtabla.tsv	339	0eb15b15a8e0c46210133e2b65fdea9519985cbd
 ismert	adat/nyilt_kodkonyv.tsv	452	03fd1c879c5071bda00684105f085a573c51a1d0
 ismert	naplok/F123_teljesseg_HAMART-001_blokkok.tsv	1549	1aaaff31c986532f8f589f416651192c0c53988f
 ismert	naplok/F123_teljesseg_ALVIL-001_blokkok.tsv	295	8257c86afee23839e5395e5564dfd7461940f3e3
@@ -33,3 +33,17 @@ jeloles	adat/bdb_szakaszok.tsv	36621	e09d0550a923c057fefeaaff1f0a0e345f5f8500
 jeloles	adat/bdb_szakasz_hu.tsv	36621	79cf08202a0cc227ff1fcac9c90e57f5605b1d4c
 jeloles	adat/bdb_vers_jelentes.tsv	162054	38b957fd3df5faf4bac24792bb7d76537b99b2f1
 jeloles	adat/szotar_szakasz_cimke.tsv	63	3c0c87c1139478923c92a86d3fb520ef78b50966
+a	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+b	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+c	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+jel1	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+jel2	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+jel3	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+jel4	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	107	2a94d411e2f170d5e8b544650c220063e8fe62fd
+okok	adat/olvasoi_indoklasok.tsv	27	9b320c7f17c88b9a6b2f0fd10be8be680333cab6
+okok	adat/olvasoi_nevtabla.tsv	339	0eb15b15a8e0c46210133e2b65fdea9519985cbd
+okok	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	98	3ad476ecbe8aa83e6640c63f603d8add03f55179
+ismert	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	98	3ad476ecbe8aa83e6640c63f603d8add03f55179
+jeloles	adat/olvasoi_indoklasok.tsv	27	9b320c7f17c88b9a6b2f0fd10be8be680333cab6
+jeloles	adat/olvasoi_nevtabla.tsv	339	0eb15b15a8e0c46210133e2b65fdea9519985cbd
+jeloles	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	98	3ad476ecbe8aa83e6640c63f603d8add03f55179

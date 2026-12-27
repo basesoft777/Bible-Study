@@ -7,8 +7,8 @@ C	claude/f241-ki23-5-szal	381f9bd0e	-	BDB-igehely, szórend, betű
 jel	claude/f241-ki23-7-szal	142d2655b	-	versszámok és jelek
 jeloles	claude/f241-ki23-21-jeloles	7b2d6000a	-	a hamis szakaszhatárok jele
 adatok	claude/f241-foproba-elokeszites	6485141de	-	adat-okok: a `claude/f241-ki16-7-elokeszites` b282db156 listája a DT564 végleges számával
-ismert	claude/f241-foproba-ismert	31fa0105a	utofolt/ismert_osszeillesztes.patch	nyolcadik beírás: a jóváhagyott ismert javítások; a folt a kapitány 2026-12-27-i döntései (DT-F241isme)
+ismert	claude/f241-foproba-ismert	31fa0105a	utofolt/ismert_osszeillesztes.patch	nyolcadik beírás: a jóváhagyott ismert javítások; a folt a kapitány 2026-12-27-i döntései
 proza	claude/f241-ki16-8-elokeszites	f8d33a9df	-	próza
 foltsor	claude/f241-foproba-elokeszites	73149d5a8	-	a hét beírás kódja egymásra illesztve, adat nélkül
 olvaso	claude/f241-foproba-olvasojelek	f5036b9fc	-	az olvasói BDB-kapu jelzésenként, a H9004 tagolása, a H8104 javaslata
-lapgatak	claude/f241-foproba-lapgatak	VART_LAPGATAK	-	a TEREMT-001 és az ALVIL-001 generálhatósága; a felvétele: FUTOLAP.md 6. pont
+lapgatak	claude/f241-foproba-lapgatak	320d429d8	-	a lapgenerálást megállító helyek (TEREMT-001, ALVIL-001) foltjai

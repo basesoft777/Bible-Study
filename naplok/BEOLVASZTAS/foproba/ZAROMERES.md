@@ -83,7 +83,7 @@ A TEREMT-001 és az ANTROP-001 `_elteres_indulo.md` listáját egy friss Opus v�
 cd $FA && $PY eszkozok/lap_hibaszam.py --meres --elonezet-gyoker $KI/lap_veg --fej HEAD
 $PY eszkozok/lap_hibaszam.py --kapu --alap origin/claude/f241-egyadat-gyujto --elonezet-gyoker $KI/lap_veg; echo kod=$?
 ```
-Ha a kapu F3-at jelez („a mérő az alap óta változott”), előbb `--alap-ujramer --alap-elonezet-gyoker $KI/lap_indulo`: ez csak akkor fut, ha az induló lapok sha256-ja az alap tábláéval egyezik; ha nem, a két állapot számát kézzel, ugyanazzal a mérővel kell egymás mellé tenni (`--meres` az induló fán, a tábla commitja nélkül). Ami a két lapon marad, névvel a kivételjavaslatba megy (D115 4.); az F6 („egy diffben a mérő és a lapbemenet”) a mainhez mérve értendő, és ott nem teljesül; a fenti, gyűjtőághoz mért futásban várt, nem hiba (DT-F241fpf).
+Ha a kapu F3-at jelez („a mérő az alap óta változott”), előbb `--alap-ujramer --alap-elonezet-gyoker $KI/lap_indulo`: ez csak akkor fut, ha az induló lapok sha256-ja az alap tábláéval egyezik; ha nem, a két állapot számát kézzel, ugyanazzal a mérővel kell egymás mellé tenni (`--meres` az induló fán, a tábla commitja nélkül). Ami a két lapon marad, névvel a kivételjavaslatba megy (D115 4.); az F6 („egy diffben a mérő és a lapbemenet”) a mainhez mérve értendő, és ott nem teljesül; a fenti, gyűjtőághoz mért futásban várt, nem hiba (kapitányi döntés, 2026-12-27).
 
 **E51, a számlálók:**
 ```

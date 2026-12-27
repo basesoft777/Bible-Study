@@ -29,15 +29,18 @@ elo	naplok	foltsor	87adcb3b0	F241-KI23.26: az átvételi sorrend próbája a fol
 elo	naplok	foltsor	c268bbaf7	F241-KI23.26: az adat-okok (KI16.7) naplómappája a végleges b282db156 fejre (a 4af5f7465 helyett)
 elo	naplok	foltsor	4df0aad64	F241-KI23.26: az adat-mérő (ki16_szamlalo/adat.py és tesztje) vissza a main változatára (E56 F6)
 elo	naplok	foltsor	cdf8fd7c4	F241-KI23.26: a lapmérő kapu nulla-mércéje vissza két lapra (D112): kód, teszt, séma, az E56 leírása
-elo	naplok	foltsor	e55469b24	F241-KI23.26: a foltsor kiegészítésének öt döntése helyőrzővel (DT-F241fpa–fpe)
+elo	naplok	foltsor	e55469b24	F241-KI23.26: a foltsor kiegészítésének öt döntése helyőrzővel
 elo	naplok	foltsor	f0c8c0786	F241-KI23.26: a foltsor kiegészítése: az adat-okok, a Károli-háló és a jelölés újramérve a jelek utáni állapotról
 elo	naplok	foltsor	56e1f6dfe	F241-KI23.26: a D112 döntéssora a szerkesztő szó szerinti mondatával (K6 kapu)
 elo	naplok	foltsor	b06dc7f35	F241-KI23.26: a köztes kapu két új, döntést kérő lelete a foltsorban (E56 F6 a gyűjtőág felé, kiosztott helyőrző)
 elo	naplok	foltsor	6485141de	F241-KI23.26: a Károli-háló listájában a kiosztott helyőrző helyén a végleges szám (DT564), 34 sor
-elo	naplok	foltsor	d70873699	F241-KI16.8: a DT-F241kpa döntésfájlja az ágon (a #1349 ágáról, változatlanul)
-elo	naplok	foltsor	d5c4dc465	F241-KI23.26: három kapitányi döntés helyőrzővel: E56 F6, helyőrzők, az 50. szabály kivételtáblája (DT-F241fpf–fph)
+elo	naplok	foltsor	d70873699	F241-KI16.8: a próza-előkészítés döntésfájlja az ágon (a #1349 ágáról, változatlanul)
+elo	naplok	foltsor	d5c4dc465	F241-KI23.26: három kapitányi döntés helyőrzővel: E56 F6, helyőrzők, az 50. szabály kivételtáblája
 elo	naplok	foltsor	51571f1af	F241-KI23.26: a foltsor zárása: a jel-kivételtábla foltja, a kódsor és a lenyomatok az új listával újramérve
 elo	naplok	foltsor	73149d5a8	F241-KI23.26: a foltsor jelentésében a push előtti kapu 13 lelete okkal; az ág nincs pusholva
 elo	naplok	olvaso	63ed8f5e1	F241-KI23.26: az olvasói BDB-kapu jelzésenként mér, szövegpár-ujjlenyomattal; 709 megítélt sor, teszttel
 elo	naplok	olvaso	f5036b9fc	F241-KI23.26: javaslat a H8104 Qal 1.b csonka magyarjára, nincs beírva; a menet jelentése
+elo	naplok	lapgatak	41374795d	F241-KI23.26: a lapgenerálást megállító helyek okai és foltjai (TEREMT-001 taglista, ALVIL-001 olvasói alak és kiemelés)
+elo	naplok	lapgatak	95f70f640	F241-KI23.26: javaslat a 4.9 héber soraira: a más kulcsszó sorában álló szó UBS-jelentése (szerkesztői jóváhagyásra vár)
+elo	naplok	lapgatak	320d429d8	F241-KI23.26: a jelentésben a más ágon álló döntés-helyőrző helyett a döntés szövege (E26)
 jeloles	elotte	olvaso	529ff7994	F241-KI23.26: az „infinitivus előtt” jelentéspont, nem ragozási sor (H9004), teszttel
