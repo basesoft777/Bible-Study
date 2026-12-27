@@ -25,7 +25,7 @@ TABLAK = ('konkordancia/LSJ_teljes.tsv', 'adat/lsj_forras_javitas.tsv', 'adat/ku
           'konkordancia/Karoli_versmegfeleltetes.tsv', 'konkordancia/Karoli_versmegfeleltetes_javitas.tsv', 'adat/forditasok.tsv',
           'adat/thayer_szakaszok.tsv', 'adat/thayer_vers_jelentes.tsv', 'adat/bdb_szakaszok.tsv', 'adat/bdb_szakasz_hu.tsv',
           'adat/bdb_vers_jelentes.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/javitosor_ok.tsv', 'adat/szotar_szakasz_cimke.tsv',
-          'adat/lapgen_sablonok.tsv', 'naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv',
+          'adat/lapgen_sablonok.tsv', 'naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv', 'naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv',
           'adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv', 'adat/olvasoi_nevtabla.tsv',
           'adat/nyilt_kodkonyv.tsv', 'naplok/F123_teljesseg_HAMART-001_blokkok.tsv', 'naplok/F123_teljesseg_ALVIL-001_blokkok.tsv',
           'naplok/F239_U1_TEREMT-001_teljesseg_blokkok.tsv', 'naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv')
@@ -58,7 +58,7 @@ def main():
         sorok = [x for x in regi if x[0] != a.lepes] + [list(x) for x in uj]
         with open(LISTA, 'w', encoding='utf-8', newline='\n') as f:
             f.write('# A táblák lenyomata a száraz futás lépései után (`#` sorok és ts= dátumok nélkül) | GENERÁLT: naplok/BEOLVASZTAS/foproba/allapot.py\n'
-                    '# proveniencia: scope=eldobható klón, 99f624faf + szaraz_futas.sh | forras=KODSOR.tsv commitjai | ts=2026-12-26\n'
+                    '# proveniencia: scope=eldobható klón, 99f624faf + szaraz_futas.sh | forras=KODSOR.tsv commitjai | ts=2026-12-27\n'
                     'lepes\ttabla\tsor\tsha1\n' + ''.join('\t'.join(x) + '\n' for x in sorok))
         return 0
     vart = {x[1]: tuple(x[2:4]) for x in regi if x[0] == a.lepes}

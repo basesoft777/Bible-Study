@@ -1,6 +1,6 @@
 # A főpróba foltsora — száraz előkészítés, (a) rész (F241-KI23.26, claude-opus-5-6, 2026-12-26)
 
-**Mért lelet: a kiegészített foltsorral az adat-okok, a Károli-háló és a jelölés a jelek utáni állapotról hiba nélkül végigfut: 47 szótári csere; a Károli-hálóból 89 csere, 54 új és 5 törölt sor; az ISTENTISZT-001 és a #1355 soraiból 28 csere és 3 új sor; elutasított sor 0. A korábban mért 17 tábla mind azonos maradt. A teljes lánc az elejétől a mostani kódsorral egyben még nem futott.** Részletek: 10. pont.
+**Mért lelet: a kiegészített foltsorral az adat-okok, a Károli-háló és a jelölés a jelek utáni állapotról hiba nélkül végigfut: 47 szótári csere; a Károli-hálóból 89 csere, 54 új és 5 törölt sor; az ISTENTISZT-001 és a #1355 soraiból 28 csere és 3 új sor; elutasított sor 0. A korábban mért 17 tábla mind azonos maradt. A teljes lánc az elejétől a mostani kódsorral egyben még nem futott.** Részletek: 10. pont. **A 2026-12-27-i zárás után az 50. szabály a jelek beírása után is 0 SÉRTÉS:** 11. pont.
 
 Az első futás (2026-12-26, a kiegészítés előtt): a hét beírás kódja és adata eldobható klónon végigment, 31 579 csere, 0 elutasított sor; nyolc ütközést kellett feloldani, ebből öt eddig ismeretlen volt.
 
@@ -17,13 +17,13 @@ Az ág commitjai a beírás sorrendjében. A főpróba lépésenként veszi át 
 | C | `b35af43ee`, `68d88491b` | naplómappa; `mert_tanuk`, `beolvaszt_egyenkent`, `tesztek_varthato` |
 | versszám | `8796b2d26`, `d0066aeed` | naplómappa; `atvaltas` (D80: saját commit) |
 | jelek | `ddb269c6d` | `cimke`, `olvaso_elrejt`, `alaki_tablak`, `egyes_jel`, `kieses_kapu` |
-| adat-okok | `2b8a8cf02`, `c268bbaf7`, `66a094634` | naplómappa a `4af5f7465` fejről; ugyanaz a végleges `b282db156` fejre; a `teszt_f280_g1.py` várt mondata |
+| adat-okok | `2b8a8cf02`, `c268bbaf7`, `6485141de`, `66a094634` | naplómappa a `4af5f7465` fejről; ugyanaz a `b282db156` fejre; a kiosztott helyőrző cseréje (11. pont), ez a végleges fej; a `teszt_f280_g1.py` várt mondata |
 | kódsorok | `72a520e5a` | a 3. pont két kódsora |
 | jelölés | `40e89413b`, `3858e1fce` | naplómappa; a jelölés kódja |
-| próza | `0d4f8e3b0` | naplómappa |
+| próza | `0d4f8e3b0`, `d70873699` | naplómappa; a DT-F241kpa döntésfájlja |
 | várt értékek | `a721d3c9c`, `009593331` | a 4. pont tesztfoltja; a jellista beírása után zöld, ezért a jellista lépése után veendő át |
 | várt értékek (adat-okok) | `68ff11189` | két várt érték, a `ki16_7.tsv` beírása után |
-| kapuk | `4df0aad64`, `cdf8fd7c4`, `e55469b24`, `56e1f6dfe` | az adat-mérő a main változata (E56 F6); a nulla-mérce két lapra (D112); az ág öt döntése |
+| kapuk | `4df0aad64`, `cdf8fd7c4`, `e55469b24`, `56e1f6dfe`, `d5c4dc465` | az adat-mérő a main változata (E56 F6); a nulla-mérce két lapra (D112); az ág nyolc döntése |
 
 A `KODSOR.tsv` sorai a tényleges átvétel sorrendjében állnak. Az első 25 commit tiszta klónon, ebben a sorrendben átvéve: ütközés 0, a végeredmény a `foproba/` mappán kívül az ág fejével azonos.
 
@@ -84,7 +84,7 @@ A teljes, lefuttatott parancssor: `szaraz_futas.sh` (`a b c jel1 jel2 jel3 jel4 
 2. A: `proba_beiras.py --foltok-fent --ir` (a foltok már a kódsorban állnak; a két kötelező tanúsort így is megköveteli).
 3. B: a jegyzéksor és a beírás a „B előtt” kódon; a „B után” kód és az adatrész csak utána.
 4. C: a tiltólista adatrésze a beírás előtt, a javítósoré és a `nyitott_rafe.tsv`-é a `hu_illeszt.py` után.
-5. Jelek: a `h0423_mert_szorend_sorok.tsv` két sora fejléc nélkül a `bdb_igehely/mert_szorend.tsv` végére; a jellista után `vart_levezet.py --elott <a jellista előtti commit> --rafe-ir`, majd a várt értékek commitja.
+5. Jelek: a jellista után a `folt/jel_kivetelek.patch` a H0558 foltjával együtt (11. pont); a `h0423_mert_szorend_sorok.tsv` két sora fejléc nélkül a `bdb_igehely/mert_szorend.tsv` végére; a jellista után `vart_levezet.py --elott <a jellista előtti commit> --rafe-ir`, majd a várt értékek commitja.
 6. Adat-okok, sorrendben: `beolvaszt.py` (`ki16_7.tsv`) → `ellenoriz.py` (0 hiba) → `beir_karoli_halo.py`, előbb próba a pontos darabszámmal, aztán `--ir` → `beir_1355.py --ir`. A Károli-háló beírója a `claude/f241-foproba-futolap` ágon áll; amíg az az ág nincs befésülve, a `szaraz_futas.sh` `okok` lépése itt megáll.
 7. **Jelölés:** `olvasott_frissit.py --ir` → `folytatas_jelolt.py ujraszamol --ts <nap> --ir` → **`naplok/BEOLVASZTAS/bdb_jel/regi_hash.py --gyoker .`** (különben a `test_regi_oszlopok_bajtra_azonosak` piros) → `lapgen_terkep.py --ir`. A `teszt_bdb_folytatas.py` `test_zart_lista` a kódátvétel és az újrabélyegzés között szükségszerűen piros.
 
@@ -120,9 +120,9 @@ A teljes, lefuttatott parancssor: `szaraz_futas.sh` (`a b c jel1 jel2 jel3 jel4 
 5. **Nem futott** (a kiegészítés után sem; a lánc az elejétől minden kiegészítés után egyszer fut): az utómérés és a visszajátszás a végállapoton, a négy szám, a minőségőr, a lapgen-tesztsor, a teljes kapu, lapgenerálás. A `szaraz_futas.sh` végleges alakja egyben nem futott végig: a C és a jellista utáni adatfoltnál megállt, a javított szabállyal onnan folytattam; a várt értékek és a H7235 lépése utólag került a szkriptbe, a parancsokat ugyanebben az alakban, kézzel futtattam.
 6. **Független ellenőr** a 2. pont nyolc feloldását, a 3. pont kódját, a tesztfoltokat és a 10. pontot még nem nézte.
 7. **Külön mérő-PR a KI26.3 előtt:** a `folt/ki16_szamlalo_l11_vedelem.patch` (az `--epit-l11` forráskényszere és tesztje) a mainre; addig az L11-lista nem építhető újra.
-8. **Új lelet, döntést kér: az `ellenoriz.py` 50. szabálya a jelek beírása után SÉRTÉS (3), a kilépési kód 1;** a `99f624faf`-on RENDBEN. Már a `jel4` állapoton áll, tehát nem a kiegészítés okozza. (a) H1558 sz2: a rövidítőjel a helyére került („׳י” → „י׳”), ezért a szabály kivételsora elavult, és a hely kivétel nélkül maradt (2 tétel). (b) H6307 sz3: a hamis „[…]” jel visszavonása (DT-F241kibdbe) után a szabály a jel hiányát hibának látja. A főpróba PR-ja előtt a szabály kivétellistája (`naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv`) igazítandó; nem nyúltam hozzá.
-9. **E56 F6, döntést kér:** az `adat.py` visszaállítása a main felé rendezi az F6-ot, de a gyűjtőághoz (`99f624faf`) mérve maga lesz mérőváltozás a lapbemenettel egy diffben, ezért a főpróba-ág gyűjtőágra menő PR-ja F6 HIBA-t kap.
-10. **Kiosztott helyőrző a Károli-hálóban, döntést kér:** a `csere.tsv` 34 új sorának forrás-mezője „DT-F123o minta”, ez a DT564 régi neve. A kapu (F244, E26) a hozzáadott sorban bukik rajta, a beírás után a `jeloltek.tsv`-ben is. A `b282db156` listájában így áll, ezért nem írtam át; a gyűjtőág `jeloltek.tsv`-jében is 27 ilyen sor van. Ugyanez az E26 a próza-előkészítés három sorában a DT-F241kpa hivatkozásra.
+8. **Az `ellenoriz.py` 50. szabálya, lezárva** (DT-F241fph): a jelek beírása után 3 SÉRTÉS volt (H1558 sz2 kettő, H6307 sz3 egy), a kivételtábla foltjával 0. Részletek: 11. pont.
+9. **E56 F6, lezárva** (DT-F241fpf): külön PR nem kell, mert a főpróba ága a mainre menő egyetlen PR-ral zárul. Az `eszkozok/ki16_szamlalo` a mainhez (`7d39524d4`) mérve bájtra változatlan; a mainhez mért diff 1032 fájljából mérő 0, tehát az F6 nem teljesül. A gyűjtőághoz (`99f624faf`) mért diffben egy mérőfájl áll (`adat.py`): ez az F6 várt, nem hiba.
+10. **Helyőrzők, lezárva** (DT-F241fpg): a `csere.tsv` 34 új sorában a DT564 áll; a DT-F241kpa döntésfájlja az ágon van. Részletek: 11. pont.
 11. **ALVIL-001:** a Ján 11:31 és az Mk 7:26 egyverses sora a mai, többes számú szöveggel íródik be; az ALVIL-lap generálása ezen megállna (F283-kapu). A főpróba négy lapját nem érinti.
 
 ## 10. A kiegészítés (2026-12-26, este)
@@ -149,3 +149,31 @@ Javítandó a futólap ágán: (1) a jelölt-sor illesztése a teljes régi sorr
 **D112.** `LAPOK_MERCE` = a két kiadandó lap; a `teszt_lap_hibaszam.py` 139/139 zöld. Megmaradt: a mérce lapjának mértnek kell lennie, a TEREMT-001 és az ANTROP-001 mérése, a növekedés tilalma (F3). A `zarolista.py` négylapos listája (D113) nem változott.
 
 **Tesztek a végállapoton** (17 érintett tesztfájl): mind zöld; a `99f624faf` alapján ugyanezek közül az a 14, amely ott megvan, szintén zöld. Az első futás három pirosát (`teszt_bdb_zaras.py`, `teszt_thayer_api_koteg.py`, `teszt_bdb_vers_jelentes.py`) és a beolvasztó tesztjeit nem futtattam újra, mert a kiegészítés a bemenetüket nem érinti.
+
+## 11. A zárás (2026-12-27)
+`scope=a jelek utáni állapottól az okok és a jeloles lépés, az új listával és a kivételtábla foltjával | forras=szaraz_futas.sh, allapot.py, bdb_rokon_kieses.maradek a megmaradt klónon | ts=2026-12-27`
+
+**A Károli-háló listája.** A `keszit.py` az új keresési mezőben a DT564 régi helyőrzője helyére a végleges számot írja (`adat/szamkiosztas_naplo.tsv`, 2026-11-03). Módosítás nélkül futtatva a mai listákat bájtra visszaadta; a módosítással 34 sor változik (25 megmaradó kulcsú, 9 új kulcsú), soronként csak ez a mező és csak ez a szó. A másik három lista, a régi sorok sha1-e és minden darabszám változatlan; az `ellenoriz.py` 0 hiba, 3 ismert jelzés, a bukó próbája mind bukik. **Új rögzített fej: `6485141de`** (a `b282db156` helyett; ezen az ágon). A beírás után a `jeloltek.tsv`-ben 34 sor tér el az előző futásétól, mind csak ebben a szóban; a régi alak egy meglévő, nem érintett sorban marad.
+
+**A DT-F241kpa** nincs kiosztva: sem a `DONTESEK.md`, sem a kiosztás naplója nem ismeri. A döntésfájlja (`dontesek/uj/f241-ki16-8-proza.md`) a `6df296884` commitból változatlanul az ágra került. A KI16.8 listái nem változtak, a rögzített fejük marad (`f8d33a9df`). A `pr1349.tsv` 8. sora („új fájl”) ezzel teljesült.
+
+**A kivételtábla** (`folt/jel_kivetelek.patch`; a `jel` lépésben, a jellista után). A szabály az elavult sort is sértésnek veszi, ezért a tábla nem módosulhat előre. Mérve:
+
+| Állapot | Folt nélkül | Folttal |
+|---|---|---|
+| a beírás előtt (az ág) | 0 | – |
+| a jelek után (`jel4`) | 3 | 0 |
+| a jelölés után (végállapot) | – | 0 |
+
+- **H1558 sz2:** a sor szövegrésze „׳י b” → „י׳ b”. A Sefaria-tanú (BDB01826) igazolja: a szír szó a nyelvnév előtt áll („ܓܠܰܠ in Jerus. Syriac PS”), utána semmi nem esett ki, és a rövidítés ott is „י׳”.
+- **H6307 sz3:** új sor. **A Sefaria-tanú ezt nem igazolhatja: az archívumban nincs BDB-szócikk erre a szóra** (a 8292 fájlban csak Jastrow, Klein és Ben Jehuda). A kivétel alapja a DT-F241kibdbe 3. pontja (a jel hamis, a mondat nélküle ép); a sor ezt írja ki, a H9004 meglévő sorának mintájára.
+- A `jel` lépésen belül, a H6307 visszavonása és a jellista között a szabály átmenetileg sértést ad; a lépés végén nem.
+
+**A lenyomatok.** A `VART_ALLAPOT.tsv` új táblája a `jel_kivetelek.tsv` (48 sor, a `jel3`-tól 49); az `okok` és a `jeloles` lépésben a `jeloltek.tsv` lenyomata új. A többi 25 tábla mindkét lépésben azonos az előző futáséval.
+
+**A futólap ágán átvezetendő** (ott nem írtam):
+1. `bemenetek.tsv`: az `adatok` szál feje `6485141de`; a `foltsor` szálé ennek az ágnak a feje.
+2. `kodcommitok.tsv`: új sor `6485141de` és `d70873699` (`elo`, `naplok`), `d5c4dc465` (`elo`, `naplok`); az `8477a4d84` helyett az ágon álló `e55469b24` és `56e1f6dfe`.
+3. `adatfoltok.tsv`: `jel`, `jel_utan`, `naplok/BEOLVASZTAS/foproba/folt/jel_kivetelek.patch`, `naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv`.
+
+**Tesztek a végállapoton** (a klónon): az `ellenoriz.py` 35 RENDBEN, 0 SÉRTÉS, 2 KÉZI, 18 JELENTÉS, kilépési kód 0 (előtte 1); 20 érintett tesztfájl mind zöld. A beolvasztó tesztjei, a `teszt_bdb_zaras.py`, a `teszt_thayer_api_koteg.py` és a `teszt_bdb_vers_jelentes.py` most sem futott.
