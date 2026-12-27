@@ -28,7 +28,7 @@ GY = os.path.abspath(os.path.join(ITT, '..', '..', '..'))
 KOD = os.path.abspath(os.environ.get('FOPROBA_KOD') or ITT)
 REL = 'naplok/BEOLVASZTAS/foproba/'
 OKOK, PROZA = 'naplok/KI16_7_ELOKESZITES/', 'naplok/KI16_8_ELOKESZITES/'
-LISTAK = {('b282db156', OKOK): ('csere.tsv', 'okok_csere.tsv', 'arva_olvasoi_indoklasok.tsv', 'blokk_csere.tsv'),
+LISTAK = {('6485141de', OKOK): ('csere.tsv', 'okok_csere.tsv', 'arva_olvasoi_indoklasok.tsv', 'blokk_csere.tsv'),
           ('f8d33a9df', PROZA): ('javasolt_mondatok.tsv', 'pr1349.tsv', 'n218.tsv')}
 BLOKK = 'naplok/F123_teljesseg_HAMART-001_blokkok.tsv'
 ADAT = ('adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv', 'adat/elofordulasok.tsv', 'adat/olvasoi_nevtabla.tsv',
@@ -91,11 +91,12 @@ class Vedelem(unittest.TestCase):
         self.git('add', '-A')
         self.git('commit', '-q', '-m', 'alap')
 
-    def futas(self, m, *allapot):
+    def futas(self, m, *allapot, proba=True, **mas):
         """Egy Futas a kis repón; `allapot`: a kész fázisok (lépés, fázis) a mai fejjel."""
         munka = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, munka, ignore_errors=True)
-        f = m.Futas(argparse.Namespace(munka=munka, proba=True, modell='próba', iro='próba', csak_iras=False, sor_nelkul=True))
+        f = m.Futas(argparse.Namespace(**dict(dict(munka=munka, proba=proba, modell='próba', iro='próba', csak_iras=False, sor_nelkul=True,
+                                                      probaitelet=False, pr_cim=None), **mas)))
         for l, fz in allapot:
             f.rogzit(l, fz, 0)
         return f
@@ -119,7 +120,7 @@ class Vedelem(unittest.TestCase):
             self.ir(mappa + nev, eredeti)
 
     def test_1_karoli_halo_csonka_lista(self):
-        self.csonkan('beir_karoli_halo.py', [], OKOK, LISTAK['b282db156', OKOK])
+        self.csonkan('beir_karoli_halo.py', [], OKOK, LISTAK['6485141de', OKOK])
 
     def test_1_proza_csonka_lista(self):
         self.csonkan('beir_proza.py', ['--ts', '2026-12-27'], PROZA, LISTAK['f8d33a9df', PROZA])
@@ -224,7 +225,7 @@ class Vedelem(unittest.TestCase):
         m = self.modul('foproba')
         with contextlib.redirect_stdout(io.StringIO()):
             f = self.futas(m, ('adatok', 'bemenet'))
-            f.lepes = 'adatok'
+            f.lepes, m.ALAPLAP = 'adatok', f.fej()
             self.ir(BLOKK, self.olvas(BLOKK) + '# proba\n')
             f.commit('próba')
             f.zaras()
@@ -258,6 +259,72 @@ class Vedelem(unittest.TestCase):
             with self.assertRaisesRegex(m.Allj, 'idegen'):
                 f.commit('próba')
             self.assertEqual(f.fej(), elotte)
+
+    # ------------------------------------------------------------------ az összeillesztés: folt a rögzített fejen, mentés, egyetlen push
+    def test_szal_foltja(self):
+        self.repo()
+        t = self.olvas(REL + 'bemenetek.tsv')
+        self.ir(REL + 'bemenetek.tsv', re.sub(r'(?m)^(ismert\t[^\t]*\t)[^\t]*\t[^\t]*', r'\1HEAD\tp.patch', t))
+        nev = PROZA + 'n218.tsv'
+        elso, masodik = self.olvas(nev).split('\n')[:2]
+        self.ir(REL + 'p.patch', '--- a/%s\n+++ b/%s\n@@ -1,2 +1,2 @@\n-%s\n+UJ\n %s\n' % (nev, nev, elso, masodik))
+        m = self.modul('foproba')
+        f = self.futas(m)
+        self.assertEqual(f.git('show', '%s:%s' % (f.fa('ismert'), nev)).split('\n')[0], 'UJ')
+        self.assertEqual((self.olvas(nev).split('\n')[0], f.fa('proza')), (elso, f.szal('proza')['fej']))      # a munkafa nem változik; folt nélkül maga a fej
+        self.ir(REL + 'p.patch', self.olvas(REL + 'p.patch').replace('-' + elso, '-MAS'))
+        with self.assertRaisesRegex(m.Allj, 'nem megy fel'):
+            self.futas(m).fa('ismert')
+
+    def test_vart_allapot(self):
+        self.ir(REL + 'VART_ALLAPOT.tsv', '# x\nlepes\ttabla\tsor\tsha1\na\tt1\t1\taa\na\tt2\t1\tbb\n')
+        self.ir(REL + 'vart_allapot_futolap.tsv', 'lepes\ttabla\tsor\tsha1\na\tt2\t2\tcc\nb\tt1\t3\tdd\n')
+        self.repo()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.futas(self.modul('foproba')).vart_allapot()
+        self.assertEqual(self.olvas(REL + 'VART_ALLAPOT.tsv'), '# x\nlepes\ttabla\tsor\tsha1\na\tt1\t1\taa\na\tt2\t2\tcc\nb\tt1\t3\tdd\n')
+
+    def test_koztes_push_nincs(self):
+        """A lépés zárása az éles menetben sem tol ki: git bundle-ba ment, és abból a lánc visszaállítható."""
+        self.repo()
+        m = self.modul('foproba')
+        with contextlib.redirect_stdout(io.StringIO()):
+            f = self.futas(m, proba=False)
+            m.ALAPLAP = f.fej()
+            f.rogzit('a', 'bemenet', 0)
+            f.lepes = 'a'
+            self.ir(BLOKK, self.olvas(BLOKK) + '# proba\n')
+            f.commit('próba')
+            f.fut = lambda nev, *_a, **_k: self.fail('külső parancs a zárásban: ' + nev)
+            f.zaras()
+        self.git('fetch', '-q', os.path.join(f.m, 'mentes.bundle'), 'HEAD')
+        self.assertEqual(f.git('rev-parse', 'FETCH_HEAD').strip(), f.fej())
+
+    def test_kitol(self):
+        """Push csak a teljes lánc után, és csak zöld kapunál."""
+        self.ir('eszkozok/push_elott.py', 'import sys\nsys.exit(1)\n')
+        self.repo()
+        tav = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tav, ignore_errors=True)
+        subprocess.run(['git', 'init', '-q', '--bare', tav], check=True, capture_output=True)
+        self.git('remote', 'add', 'origin', tav)
+        m = self.modul('foproba')
+
+        def tavoli():
+            return subprocess.run(['git', '-C', tav, 'for-each-ref'], capture_output=True).stdout
+        with contextlib.redirect_stdout(io.StringIO()):
+            f = self.futas(m, *[(l, 'zaras') for l in m.LEPESEK[:-1]], proba=False)
+            self.git('checkout', '-q', '-b', f.b['ag'])
+            with self.assertRaisesRegex(m.Allj, 'nincs lezárva: proza'):
+                f.kitol()
+            f.rogzit('proza', 'zaras', 0)
+            with self.assertRaisesRegex(m.Allj, 'kapu: kód 1'):
+                f.kitol()
+            self.assertEqual(tavoli(), b'')
+            self.ir('eszkozok/push_elott.py', 'pass\n')
+            self.git('commit', '-q', '-a', '-m', 'zöld kapu')
+            f.kitol()
+        self.assertIn(f.fej().encode(), tavoli())
 
 
 if __name__ == '__main__':

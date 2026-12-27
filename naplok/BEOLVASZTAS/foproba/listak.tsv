@@ -21,10 +21,10 @@ adatok	adatok	naplok/KI16_7_ELOKESZITES/okok_csere.tsv	2
 adatok	adatok	naplok/KI16_7_ELOKESZITES/arva_olvasoi_indoklasok.tsv	74
 adatok	adatok	naplok/KI16_7_ELOKESZITES/blokk_csere.tsv	527
 adatok	adatok	naplok/KI16_7_ELOKESZITES/pr1355_atvitel.tsv	31
-ismert	ismert	naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv	16
-ismert	ismert	naplok/BEOLVASZTAS/ismert/lap_csere.tsv	45
+ismert	ismert	naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv	27
+ismert	ismert	naplok/BEOLVASZTAS/ismert/lap_csere.tsv	47
 jeloles	jeloles	naplok/F241_KI23_21_JELOLES/jeloltek.tsv	1517
 proza	proza	naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv	18
 proza	proza	naplok/KI16_8_ELOKESZITES/pr1349.tsv	9
 proza	proza	naplok/KI16_8_ELOKESZITES/n218.tsv	12
-proza	ismert	naplok/BEOLVASZTAS/ismert/lap_csere.tsv	45
+proza	ismert	naplok/BEOLVASZTAS/ismert/lap_csere.tsv	47

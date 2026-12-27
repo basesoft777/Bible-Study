@@ -83,7 +83,7 @@ A TEREMT-001 és az ANTROP-001 `_elteres_indulo.md` listáját egy friss Opus v�
 cd $FA && $PY eszkozok/lap_hibaszam.py --meres --elonezet-gyoker $KI/lap_veg --fej HEAD
 $PY eszkozok/lap_hibaszam.py --kapu --alap origin/claude/f241-egyadat-gyujto --elonezet-gyoker $KI/lap_veg; echo kod=$?
 ```
-Ha a kapu F3-at jelez („a mérő az alap óta változott”), előbb `--alap-ujramer --alap-elonezet-gyoker $KI/lap_indulo`: ez csak akkor fut, ha az induló lapok sha256-ja az alap tábláéval egyezik; ha nem, a két állapot számát kézzel, ugyanazzal a mérővel kell egymás mellé tenni (`--meres` az induló fán, a tábla commitja nélkül). Ami a két lapon marad, névvel a kivételjavaslatba megy (D115 4.); az F6-ot („egy diffben a mérő és a lapbemenet”) a gyűjtőág hozza, ismert.
+Ha a kapu F3-at jelez („a mérő az alap óta változott”), előbb `--alap-ujramer --alap-elonezet-gyoker $KI/lap_indulo`: ez csak akkor fut, ha az induló lapok sha256-ja az alap tábláéval egyezik; ha nem, a két állapot számát kézzel, ugyanazzal a mérővel kell egymás mellé tenni (`--meres` az induló fán, a tábla commitja nélkül). Ami a két lapon marad, névvel a kivételjavaslatba megy (D115 4.); az F6 („egy diffben a mérő és a lapbemenet”) a mainhez mérve értendő, és ott nem teljesül; a fenti, gyűjtőághoz mért futásban várt, nem hiba (DT-F241fpf).
 
 **E51, a számlálók:**
 ```
@@ -134,7 +134,8 @@ cd $FA && for f in naplok/MINOSEG_meres/vak_*.tsv; do awk -F'\t' -v f=$(basename
 1. A mérési fájlok (`adat/lap_hibaszam.tsv`, `adat/szamlalo_meresek.tsv`, `adat/hibaokok.tsv`, a mérőtáblák, `naplok/KI16_meres/lapmeres/`) egy commitban.
 2. `$PY eszkozok/push_elott.py --lepes E2-E39 --alap origin/claude/f241-egyadat-gyujto`: csak ez fut újra; a teljes kapu nem.
 3. `foproba.py olvaso --munka <MUNKA> --lapok $KI/lap_veg`: ha 0-s kódú, az olvasás indítható (`OLVASAS.md`).
-4. `git -C $FA worktree remove --force $KI/indulo`; a `$KI/lap_*` a leletlista lezárásáig marad.
+4. `foproba.py kitol --munka <MUNKA> --pr-cim "<a PR címe>"`: a lánc egyetlen pushja, a mainhez mért teljes kapu után; piros kapunál nem tol ki.
+5. `git -C $FA worktree remove --force $KI/indulo`; a `$KI/lap_*` a leletlista lezárásáig marad.
 
 **Becsült gépidő, csak mért alapból:** a teljes kapu 64 perc; a névsorból a 128 fájlos rész két állapoton 194 perc (a teljes kör ennél hosszabb, nincs mérve); a két kiadandó lap 2 × 106 mp. A többi tételre nincs mért alap, ezért összeget nem adok.
 

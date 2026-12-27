@@ -2,13 +2,13 @@
 
 Egyetlen író, a VPS-en, a `claude/f241-foproba` ágon. A menetet a `foproba.py` viszi; ez a lap azt mondja meg, mit kell kiadni, mit kell látni, és mikor kell megállni.
 
-PROBA_ALLAPOT
+**Állapot, 2026-12-27:** minden kész bemenet ezen az ágon áll össze (`OSSZEILLESZTES.md`); a lapgátak ága még készül; a teljes száraz menet még nem futott.
 
 ## 1. Mielőtt elindul
 | Feltétel | Hol |
 |---|---|
-| a foltsor-ág (`claude/f241-foproba-elokeszites`) kész, egy ellenőr átnézte; a fejét a `bemenetek.tsv`, minden commitját a `kodcommitok.tsv` sorolja | `foproba.py fejek`: „besorolatlan 0” |
-| egyetlen `ISMERT_…` helyőrző sem maradt | a 6. pont listája szerint; az éles menet az első fázisban név szerint megáll |
+| a foltsor-ág (`claude/f241-foproba-elokeszites`) kész, egy ellenőr átnézte; a fejét a `bemenetek.tsv`, minden commitját a `kodcommitok.tsv` sorolja; ugyanígy az olvasói kapu és a lapgátak ága | `foproba.py fejek`: szálanként „besorolatlan 0” |
+| egyetlen `ISMERT_…` vagy `VART_…` helyőrző sem maradt | a 6. pont szerint; az éles menet az első fázisban név szerint megáll |
 | az `elo` kilenc örökölt minőségőr-párja jóváhagyva | kész (kapitány, 2026-12-27): `elfogadas.tsv`, `jovahagyta` |
 | az `a`, `b`, `c`, `jel` lépés hat saját párja jóváhagyva | nyitva: a kapitány a teljes száraz menet után; a nyolcadik beírás előttiek, ezért az értéküket az nem írja át, de a menetnek újra ezt kell mérnie |
 | az `adatok`, az `ismert`, a `jeloles` és a `proza` párja | **ma nincs soruk, mert e négy lépésen a minőségőr még nem futott** (nem azért, mert nincs mit elfogadni). Ha a `rogzit` a száraz menetben meg nem nevezett bukást ír ki, a kiírt pár új sor, indokkal, a kapitány elé |
@@ -27,6 +27,12 @@ python naplok/BEOLVASZTAS/foproba/foproba.py fejek --munka $M
 ```
 Az ág a futólap-ág fejéről nyílik (`99f624faf` + ez a mappa), nem a foltsor-ágról: a kódot lépésenként, cherry-pickkel veszi át. Így minden lépésnek saját kód-, adat- és tábla-commitja van, és hibánál csak az adott lépés vész el.
 
+**A teljes száraz menet** egyetlen hívás, eldobható klónon, a futólap-ág tiszta munkafájából (9 GB szabad hely kell hozzá):
+```
+nohup bash naplok/BEOLVASZTAS/foproba/szaraz_menet.sh ~/.pardes/f241_szaraz > /dev/null 2>&1 &
+```
+Az ítéletek helyén kimondott próbaérték áll, ezért nem kell hozzá ítélő; a mért minőségőr-párokat a `munka/parok_uj.tsv` gyűjti a kapitány elé. Egyik sem ítélet, és nem jóváhagyás. Napló: `menet.log`; a nem várt mérés megállítja.
+
 ## 3. Egy lépés, mindig ugyanígy
 ```
 python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>" -- \
@@ -41,7 +47,7 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | `meres` | naplónként külön folyamat, legfeljebb négy egyszerre: utómérés két módban, visszajátszás; láncanként a négy szám; olvasói összevetés; a szál saját ellenőrzői | bármi, ami nem a várt (`meresek.tsv`) |
 | `minta` | vak minta láncanként, commit | meglévő, régi minta (a `javit` utáni kör az elavultat maga cseréli) |
 | `minoseg` | ítélet nélkül **10-es kóddal kilép**; ítélet után `rogzit` a jóváhagyott párokkal, új alap | „hiba” ítélet; meg nem nevezett bukás |
-| `zaras` | `jegyzek/<L>.tsv` (sha256), commit, push | – |
+| `zaras` | `jegyzek/<L>.tsv` (sha256), commit, a lánc mentése (`mentes.bundle`); **push nincs**, az a teljes lánc után a `kitol` (6. pont 2.) | – |
 
 - **Ítélet:** a 10-es kilépés után egy friss Opus tölti ki a `naplok/MINOSEG_meres/vak_<lánc>.tsv` fájlokat. `itelet`: `jo` vagy `hiba`; `itelo`: szó szerint **`fuggetlen-ellenor (vak ítélő; claude-opus-5-6)`**; `megjegyzes`. Az ítélő más session, mint az író. A puszta `claude-opus-5-6` nem jó: a minta `iro` mezője ugyanez, és a minőségőr az azonos nevet az író saját ítéletének veszi (M4); a szkript ezt a `minoseg` fázis elején jelzi. A gépsor addig szabad.
 - **Jogos mérési eltérés:** egy sor az `elteres_elfogadva.tsv`-be, a kiírt eredménnyel szó szerint, a kapitány nevével és napjával; commit; ugyanaz a hívás újra. Két fázis közt a szkript csak e mappa kézi fájljainak commitját és a megítélt mintákat fogadja el; minden mást a `javit` visz.
@@ -56,15 +62,15 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 ## 4. A lépések
 | Lépés | Bemenet (rögzített fej) | Beírás | Várt csereszám (elutasított: 0) | Utómérés, visszajátszás | Négy szám, a várt eredmény | Olvasói összevetés |
 |---|---|---|---|---|---|---|
-| `elo` | gyűjtőág `99f624faf`; foltsor-ág | adat nincs; két minőségőr-alap | – | – | – | – |
+| `elo` | gyűjtőág `99f624faf`; foltsor-ág; az olvasói kapu ága | adat nincs; két minőségőr-alap | – | – | – | – |
 | `a` | `cb1f5a418`, hat lista | `tobbi/proba_beiras.py --foltok-fent --ir` | LSJ 249, kiürítés 641, LXX 89, híd 2, kereszthivatkozás 13 732, versmegfeleltetés 436 törölt sor | 5 napló; a két sorműveleté `teszt_sornaplo.py` | 249/249; 641/641; 89/89; 2/2; 13 732/13 732 | romlott hely 0 |
 | `b` | `b72d64789`, 3414 sor | jegyzéksor; `beolvaszt.py --lanc thayer`; 11 adatfolt | 3414 csere, 2532 cella | `thayer` | 517/656; 3316/3316; 3238/3285; 3275/3414 | romlott hely 0 |
 | `c` | `381f9bd0e`, 10 057 sor | tiltólista; `--lanc bdb_igehely`; `hu_illeszt.py`; javítósorok; `bdb_vers_jelentes.py` | 10 057 csere, 7810 cella | `bdb_igehely`, `bdb_pr` | 6052/6067; 6053/6067; 1050/1057; 8674/8854 | saját: 0; beépített: 50 ismert jelzés, új 0 |
 | `jel` | `142d2655b`, négy lista | átváltás; címketábla; H6307; `ki23_7`, `ki23_7h`, `ki23_7j`, `ki23_7k`; `regi_hash.py` | 233 táblasor; 4 + 2 + 17 424 + 293 csere | 6 napló | 2/2 mind; 1/1 és 0/1; 8149/8190, 9178/9234, 12 668/13 345; 174/174, 119/119, 131/133 | JEL_OLV |
-| `adatok` | `b282db156` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
-| `ismert` | `d409a4a52` | `--lanc ismert_szotar`; `ismert/beir_ismert.py --lepes ismert_szotar` | 16 csere, 8 cella; 2 soros csere | `ismert_szotar` és a közös cellát író naplók | ISMERT_NEGY | új 0 |
+| `adatok` | `6485141de` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
+| `ismert` | `31fa0105a` és az összeillesztés foltja | `--lanc ismert_szotar`; `ismert/beir_ismert.py --lepes ismert_szotar` | 27 csere, 10 cella; 2 soros csere | `ismert_szotar` és a közös cellát író naplók | ISMERT_NEGY | új 0 |
 | `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; H7235-folt; a séma mondata; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **minden napló** (13 és az `ismert_szotar`) | – | JELOLES_OLV |
-| `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap` és két foltja (kód, teszt); újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; a lap-fél: 29 csere, 13 új sor, 1 mondat, 1 új fájl | – | – | `teszt_resek.py` |
+| `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap` és két foltja (kód, teszt); újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; a lap-fél: 29 csere, 15 új sor, 1 mondat, 1 új fájl | – | – | `teszt_resek.py` |
 
 **Mért idők** (VPS, eldobható klón, más futások mellett; másodperc):
 
@@ -73,29 +79,32 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 IDO_TABLA
 
 ### Ami az egyes lépésekben más
-- **`elo`:** a minőségőr örökölt alapja, majd a szálak naplómappái és egy második alap, elfogadás nélkül (`MINOSEGOR.md` 3.). Adatot nem ír.
+- **`elo`:** itt jön át a jelzésenként mérő olvasói kapu is (`63ed8f5e1`, a `c` lépés már ezt használja), a H8104 egy várt jelzésével, és a várt lenyomatok futólapon mért sorai (`vart_allapot_futolap.tsv`). A minőségőr örökölt alapja, majd a szálak naplómappái és egy második alap, elfogadás nélkül (`MINOSEGOR.md` 3.). Adatot nem ír.
 - **`a`:** a beírás az A-szál saját vezérszkriptje, `--foltok-fent` kapcsolóval.
 - **`b`:** a 01–18. folt adatrésze a beírás után. A `hu_illeszt.py` itt nem fut: a `forditasok.tsv`-t a C is írja, ott fut először.
 - **`c`:** a tiltólista levétele a beírás előtt. A magyar javítósorok foltja a B után `git apply`-jal nem megy fel (a B kivette a környezetét); a szkript ilyenkor teljes sorok szerint illeszti (`sorfolt.py`), és kiírja.
-- **`jel`:** hat al-lépés, külön commitokkal: átváltás; címketábla; a H6307 visszavonása; majd a négy lista, mindegyik után újragenerált táblák; a jellista után a rafe-lista (`vart_levezet.py`) és a várt értékek tesztfoltja. Az átváltás nem írhat szöveget; a 233 sorát az `atvaltas_ellenoriz.py` a tételes listához méri. Lista nem készül.
+- **`jel`:** hat al-lépés, külön commitokkal: átváltás; címketábla; a H6307 visszavonása; majd a négy lista, mindegyik után újragenerált táblák; a jellista után a jel-kivételtábla foltja (H1558, H6307; nélküle az 50. szabály 3 SÉRTÉS), a rafe-lista (`vart_levezet.py`) és a várt értékek tesztfoltja. A címkefolt után egy kis folt a DT749 számát írja a régi helyőrző helyére. Az átváltás nem írhat szöveget; a 233 sorát az `atvaltas_ellenoriz.py` a tételes listához méri. Lista nem készül.
 - **`adatok`:** előbb a szótári lista (47), aztán a kizárások. Az `ellenoriz.py`-nak a beírás előtt kell futnia; utána szükségszerűen hibát ad.
 - **`ismert`:** a szerkesztő által jóváhagyott ismert javítások (a nyolcadik beírás), a saját águk listájából és beírójával (`ismert/beir_ismert.py`), **két félben**:
   - **szótári fél, itt, a jelölés előtt:** a `csere/ismert_szotar.tsv` a közös beolvasztóval, tanúkapuval (`ismert_szotar` lánc), és a `lap_csere.tsv` `ismert_szotar` sorai (címketábla), amelyek kiegészítő naplót kapnak. Előtte a `folt/00_beolvaszto_tbesg.patch`: a TBESG rövid jelentése (G1093) csak ezzel mehet a beolvasztón át. Nyersen írva a `forditasok.tsv`-t író láncok visszajátszása elbukik (mérve), ezért a szkript ilyen sornál az írás előtt megáll.
   - **lap-fél, a `proza` lépésben:** a `lap_csere.tsv` `ismert_lap` sorai (motívum-, előfordulás-, jelölt-, ok-, sablontábla, kézi próza).
   - **A kézi próza és a 18 mondat:** a két lista egy mondatban ér össze (HM103, a november 12-i számok), ezért kötött a sorrend: a lap-fél régi oldala a 18 mondat beírása utáni állapot. Előtte futtatva megállna; ha a `proza` listája változik, a `lap_csere.tsv` is újra készül. A `zaras.py` csak ítélettel rendelkező mondatot enged át: az Ézs 24:5-6 új mondatainak és a HM103 új alakjának a KI16.8 két táblájába is be kell kerülnie, még a zárás előtt; a lista ezt hozza. Mérve a listával, kis fán (a Károli-háló, a #1355 és a 18 mondat után): hiba 0, ítélet nélküli mondat 0.
-  - **A `jeloles` zárt sorai:** a hash csak az angol szakaszszövegre szól, a kézi próza, a motívum- és a címketábla nem érinti. A szótári csere akkor, ha a 28 olvasott sor egyikét írja: ott a lépés név szerint megáll, mert az `olvasott_frissit.py` az `ismert_szotar` láncot nem ismeri, és új olvasás kell. A lista három angol szakaszt ír (H2403/19, H7121/14, H8034/9), egyik sem zárt sor (a H2403 zárt sora a 13.); a gép minden futáskor méri.
+  - **A `jeloles` zárt sorai:** a hash csak az angol szakaszszövegre szól, a kézi próza, a motívum- és a címketábla nem érinti. A szótári csere akkor, ha a 28 olvasott sor egyikét írja: ott a lépés név szerint megáll, mert az `olvasott_frissit.py` az `ismert_szotar` láncot nem ismeri, és új olvasás kell. A lista négy angol szakaszt ír (H2403/19, H7121/14, H8034/9, H8104/6), egyik sem zárt sor (a H2403 zárt sora a 13.); a gép minden futáskor méri.
+  - **A H8104 pótlása** (DT-F241isme) a szótári listán áll, a beolvasztón át. A lista készítője a két cella végső szövegét bájtra a jóváhagyott `olvasojelek/h8104_javaslat.tsv`-hez méri.
   - A jelölés a szótári fél után is 710 jelet ad (a lista gazdájának mérése, `ismert/BEIRAS.md` 3.); a száraz menet ezt is újraméri.
-- **`jeloles`:** a 11 zárt sor hash-ének újraszámolása (**hívási pont**), a jelölés, a `regi_hash.py`, és annak mérése, hogy csak a megengedett oszlopok változtak. A séma mondata („az oszlop hiányzik”) is itt javul, hogy a lapgenerálás után ne kelljen fájlt írni. **Itt fut a teljes utómérés**, minden naplón, párhuzamosan.
+- **`jeloles`:** előtte a H9004 tagolásának javítása (`529ff7994`; a jelölés előtt egy kártyát sem változtat). A 11 zárt sor hash-ének újraszámolása (**hívási pont**), a jelölés, a `regi_hash.py`, és annak mérése, hogy csak a megengedett oszlopok változtak. A séma mondata („az oszlop hiányzik”) is itt javul, hogy a lapgenerálás után ne kelljen fájlt írni. **Itt fut a teljes utómérés**, minden naplón, párhuzamosan.
 - **`proza`:** az írás is tiszta fán indul, és csak a várt fájlok kerülnek a commitba. A 18 mondat beírása után a szkript megáll, és kiírja az újraolvasandó állításokat (a próbán 49; a 3. ellenőr a jelölés nélkül 43-at mért; a nyolcadik beírás után több lehet, mert a motívumtábla sorára is hivatkoznak). Az ítélő az adattal összeveti őket; az igazak azonosítója a `proza_elfogad.txt`-be kerül (commitolni nem kell); a nyolcadik lista gazdájának 11 elolvasott azonosítója az `ismert/proza_elfogad_ismert.txt`-ben áll, ezt az ítélő veszi át. A lap-fél egy mért táblát is ír (`kapcsolatok.tsv`), ezért itt is van vak minta (1 sor) és rögzítés. Hamis állításnál megállás. Ugyanaz a hívás ezután írja meg az `adat/proza_forras.tsv`-t.
 
 ## 5. Fájlok
 | Fájl | Mi |
 |---|---|
-| `foproba.py` | a vezérszkript; `allapot`, `fejek`, `lepes`, `javit`, `vissza`, `olvaso` |
-| `beallitas.tsv`, `bemenetek.tsv`, `listak.tsv` | a dátum és a hívási pont; a rögzített fejek; a listák, amelyeket bájtra összevet, a várt sorszámukkal |
+| `foproba.py` | a vezérszkript; `allapot`, `fejek`, `lepes`, `javit`, `vissza`, `kitol`, `olvaso` |
+| `szaraz_menet.sh` | a teljes száraz menet egy hívásban, eldobható klónon |
+| `beallitas.tsv`, `bemenetek.tsv`, `listak.tsv` | a dátum és a hívási pont; a rögzített fejek, és ahol a `folt` mező kitöltött, a fejre kerülő folt; a listák, amelyeket bájtra összevet, a várt sorszámukkal |
 | `vart.tsv` | a beírások várt számai és záró sorai, egy helyen, a fejjel, amelyből jönnek; a kódban nincs beégetett szám |
 | `javitasok.tsv` | a két fázis közti javítások, tételenként, jóváhagyva (`javit`) |
-| `kodcommitok.tsv`, `adatfoltok.tsv` | a foltsor-ág commitjai lépésre osztva; a foltok adatrésze; `utofolt/`: a két folt, amely a foltsor-ágon nincs (séma-mondat, `teszt_resek.py`) |
+| `kodcommitok.tsv`, `adatfoltok.tsv` | a szálak commitjai lépésre osztva; a foltok adatrésze; `utofolt/`: a foltok, amelyek a foltsor-ágon nincsenek (séma-mondat, `teszt_resek.py`, DT749, a H8104 várt jelzése, a nyolcadik lista bővítése) |
+| `vart_allapot_futolap.tsv` | az `ismert` és a `jeloles` lépés utáni táblalenyomat, az összeillesztett bemenettel mérve; az `elo` a `VART_ALLAPOT.tsv`-be fűzi |
 | `lancok.tsv`, `meresek.tsv` | az utómérendő naplók, a mintát kérő láncok; a négy szám és az összevetések, várt eredménnyel |
 | `elfogadas.tsv`, `elteres_elfogadva.tsv` | a kapitány jóváhagyásai |
 | `beir_karoli_halo.py`, `beir_proza.py` | két kézi lista beírója; mindkettő próba módban is fut. A nyolcadiké a saját mappájában áll |
@@ -105,19 +114,22 @@ IDO_TABLA
 | `jegyzek/`, `eredmeny/` | a menet írja |
 
 ## 6. Nyitott
-1. **A foltsor-ág még mozog.** A `bemenetek.tsv` a `8477a4d84`-et rögzíti (a VPS-munkafán áll; a távoli ágon ennél régebbi, `87adcb3b0` van). Minden új commitja után a `kodcommitok.tsv` és a `foltsor` sora igazítandó; a `fejek` mód név szerint kéri. A `lap_hibaszam.py` és a séma változása (F6, D112) az `elo` lépésbe van sorolva. A `8477a4d84` azóta az ágon nincs meg, a VPS-munkafán `f0c8c0786` áll: a két tábla `foltsor` sorai az összeillesztéskor igazítandók.
-2. **A nyolcadik lista** (`claude/f241-foproba-ismert`) a `d409a4a52` fejjel be van kötve: a fej, a sorszámok, a záró sorok, a láncnevek, a három folt. Ha a fej változik, a `bemenetek.tsv`, a `listak.tsv`, a `vart.tsv` és az `adatfoltok.tsv` sorai igazítandók. Hátra van:
+1. **A lapgátak ága** (`claude/f241-foproba-lapgatak`; a TEREMT-001 és az ALVIL-001 generálhatósága) még készül. A helye kész, a felvétele öt sor:
 
 | Hol | Mi |
 |---|---|
-| `meresek.tsv` | `ISMERT_NEGY`: a lánc négy száma, a száraz menet adja; addig az éles menet megáll |
-| `VART_ALLAPOT.tsv` (foltsor-ág) | az `ismert` lépés sorai, és a `jeloles` öt megváltozó sora: a lista mellett kész (`ismert/vart_allapot_ismert.tsv`), az összeillesztéskor veendő át; nélküle az `ismert` és a `jeloles` lenyomat-mérése megáll |
-| az ág | a `d409a4a52` ma csak helyben áll; a VPS-re és a távoli ágra is ki kell kerülnie, különben a `fejek` megáll |
+| `bemenetek.tsv`, `lapgatak` sora | `VART_LAPGATAK` helyére az ág feje; amíg nincs, az éles menet az első fázisban név szerint megáll, a száraz menet csak figyelmeztet |
+| `kodcommitok.tsv` | az ág minden commitja `lapgatak` szállal. A foltokat és a leírást hozó commit: `elo`, `naplok`. Kódcommit, amely adattáblát nem ír: a lépése, `lapgatak` |
+| `adatfoltok.tsv` | foltonként egy sor: lépés, `lapgatak`, a folt útja, minden általa írt fájl. Hely: `jel` (a hét al-lépés után), `adatok` (a kizárások és a generált táblák után), `proza` (a nyolcadik lista lap-fele után, az újraolvasás előtt) |
+| `vart_allapot_futolap.tsv` | ha a folt a lenyomat egyik tábláját írja (`allapot.py`, `TABLAK`; például az `olvasoi_indoklasok.tsv`), az érintett lépés és minden későbbi lépés sora újramérve |
+| `fejek` | „besorolatlan 0” a `lapgatak` szálra is |
 
-A `kodkonyv_javaslat.tsv` (két angol címke) külön jóváhagyásra vár; a futólap nem írja be. A lista leírása (`ismert/BEIRAS.md` 7.) szerint a TEREMT-001 és az ALVIL-001 a hét beírás után nem generálható; a záró mérés négy lapjából ez a TEREMT-001-et érinti.
+A lépés végén a szkript a foltokat felteszi, a lapgen-térképet frissíti, külön commitot ír. A minőségőr mérte tábla (például `adat/kapcsolatok.tsv`) naplósort is kérne; ilyen sornál a `kieg_ir.py` hívása is kell.
 
-3. **Amit a száraz menet ad:** a JEL_OLV, ADAT_NEGY, ADAT_OLV, JELOLES_OLV, IDO_TABLA jel itt, a VEG_PAROK a `MINOSEGOR.md`-ben, és az előző pont `ISMERT_…` mérései. A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő (név szerint az adat-okok 47 / 22 cseréje, a Károli-háló 89 + 54 − 5 és 504 + 23 sora, a #1355 28 + 3 sora, a jelölés 710 jele).
-4. **A végleges alak egyben nem futott végig.** Minden lépés írási fázisa lefutott eldobható klónon, de menet közben a szkript több ponton javult; a végleges adat-okok-lista (`b282db156`) és a jelölés H7235-foltja csak külön próbálva. Az `ismert` lépés minden fázisa és a `javit` (egy hiányos fájllistán megállt, `vissza`, majd egy csere visszavonása és egy kódcommit; új mérés, új minta, rögzítés) végigment, de csak a gyűjtőág adatán, négysoros próbalistával, a valós szótári lista nélkül. A `proza` lépés írási fázisa a kész lap-listával és a foltjaival lefutott az újraolvasásig (2026-12-27, VPS).
+2. **A push előtti kapu és a mentés.** Köztes push nincs: a félig beírt adaton a kapu szükségszerűen piros, és megkerülni tilos. Minden lépés zárása a teljes láncot egy git bundle-ba menti (`$M/mentes.bundle`, az előzőt váltja; mellette az `allapot.tsv`). Folytatás elveszett munkafánál: `git fetch $M/mentes.bundle HEAD`, új munkafa a `FETCH_HEAD`-ről a `claude/f241-foproba` ágon, ugyanaz a `lepes` hívás. Push egyszer, a teljes lánc és a zárómérés után: `foproba.py kitol --munka $M --pr-cim "<a PR címe>"`; ez a teljes kaput futtatja, és piros kapunál nem tol ki.
+3. **Amit a száraz menet ad:** a JEL_OLV, ADAT_NEGY, ADAT_OLV, JELOLES_OLV, IDO_TABLA jel itt, a VEG_PAROK a `MINOSEGOR.md`-ben. A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő.
+4. **A végleges alak egyben még nem futott végig.** Ami az összeillesztett bemenettel futott: `OSSZEILLESZTES.md`.
+5. **A foltsor és az olvasói kapu ága** (`73149d5a8`, `f5036b9fc`) csak a VPS repójában áll, mert a kapu a beírt adat nélkül piros. A főpróbának elég, hogy a commitok ugyanabban a repóban vannak; a VPS-en a két helyi ág nem törölhető a főpróba végéig.
 
 **Lezárva, 2026-12-27:** a `teszt_resek.py` foltja kész (`utofolt/proza_teszt_resek.patch`): az `f8d33a9df` és a `99f624faf` adatán a próza beírása után nélküle 1 bukás, vele 16 / 16 zöld; a `jegyzekbeli` állítás nem gyengült, a két nem jegyzékbeli naplófájlt név szerint várja. A beírók független ellenőre 8 leletet adott, hat javítva (az 1., 2., 5., 6., 7. tétel és a proza-lépés idegen fájlja), bukó próbával (`teszt_beirok.py`); a 3. és a 4. tétel és a 6.-ból a lenyomat bővítése elvetve, a 8. tisztázva (kapitányi döntés).
 
