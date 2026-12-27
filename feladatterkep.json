@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-27",
-   "commit": "ef3b8ed71"
+   "commit": "c950799f3"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6921,6 +6921,16 @@
      "🟢"
     ],
     "sor": 1194
+   },
+   {
+    "id": "DT1265",
+    "feladat": "F241: a kapitány effortja high (2026-12-27)",
+    "kerdes": "Milyen efforttal induljon a kapitány és a gazda?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1195
    }
   ],
   "javasolt": [],
