@@ -533,6 +533,75 @@ class E26HelyorzoUtkozesTeszt(E26Teszt):
         self.assertTrue(any('nincs definíciója' in x.reszlet for x in t), t)
 
 
+class E26MainBefesulesTeszt(unittest.TestCase):
+    """F241: gyujtoagra meno PR, amely a main-t fesuli be (a #1532 esete): a mainrol jovo vegleges szam nem uj, az agon
+    kezzel irt igen."""
+
+    FO_UJ = {'DONTESEK.md': '| DT6 | #60 |\n', 'NYITOTT_FELADATOK.md': '* **N20 -- uj tetel.**\n',
+             'naplo.md': 'l. DT6 es N20\n'}
+    _repo = E26Teszt._repo
+
+    def _gyujto(self, pr_valtozas=None, befesul=True, fo_uj=None, fo_ref='main'):
+        """`gyujto` az alapcommitbol; a main tovabblep (vegleges szamok); a `pr` a gyujtobol agazik, befesuli a main-t,
+        es `pr_valtozas`-t ir. Alap: a gyujto hegye."""
+        gy = self._repo()
+        _git(gy, 'branch', '-M', 'main')
+
+        def ir(valtozas, uzenet):
+            for nev, szoveg in valtozas.items():
+                os.makedirs(os.path.dirname(os.path.join(gy, nev)), exist_ok=True)
+                with open(os.path.join(gy, nev), 'ab') as f:
+                    f.write(szoveg.encode('utf-8'))
+            _git(gy, 'add', '-A')
+            _git(gy, 'commit', '-q', '-m', uzenet)
+        _git(gy, 'checkout', '-q', '-b', 'gyujto')
+        ir({'gyujto.md': 'sajat munka\n'}, 'gyujto')
+        _git(gy, 'checkout', '-q', 'main')
+        ir(self.FO_UJ if fo_uj is None else fo_uj, 'main: szamkiosztas')
+        _git(gy, 'checkout', '-q', '-b', 'pr', 'gyujto')
+        if befesul:
+            _git(gy, 'merge', '-q', '--no-edit', 'main')
+        if pr_valtozas:
+            ir(pr_valtozas, 'pr')
+        regi = K.ROOT, SZ.ROOT
+        K.ROOT = SZ.ROOT = gy
+        try:
+            return SZ.e26_vegleges_szam_agon('gyujto', 'pr', '', 'pull_request', fo_ref=fo_ref)
+        finally:
+            K.ROOT, SZ.ROOT = regi
+
+    def test_a_mainrol_jovo_szam_nem_talalat(self):
+        self.assertEqual(self._gyujto(), [])
+        # a befesult szamra a PR maga is hivatkozhat
+        self.assertEqual(self._gyujto({'sajat.md': 'l. DT6, N20\n'}), [])
+
+    def test_main_ref_nelkul_a_szigorubb_irany(self):
+        t = self._gyujto(fo_ref=None)
+        self.assertTrue(any('új végleges azonosító: DT6' in x.reszlet for x in t), t)
+
+    def test_befesules_mellett_kezzel_irt_szam_hiba(self):
+        t = self._gyujto({'DONTESEK.md': '| DT7 | kezzel |\n', 'NYITOTT_FELADATOK.md': '* **N21 -- kezzel.**\n'})
+        szovegek = ' '.join(x.reszlet for x in t)
+        for var in ('új végleges azonosító: DT7', 'új végleges azonosító: N21', 'a DT7 szám', 'a N21 szám'):
+            self.assertIn(var, szovegek)
+        self.assertNotIn('DT6', szovegek)
+        self.assertNotIn('N20', szovegek)
+        self.assertTrue(all(x.szint == 'HIBA' for x in t))
+
+    def test_befesult_szam_masodik_kezi_definicioja_hiba(self):
+        t = self._gyujto({'DONTESEK.md': '| DT6 | masik dontes, kezzel |\n'})
+        self.assertEqual([x.reszlet.split('.')[0] for x in t], ['új végleges azonosító: DT6'])
+
+    def test_be_nem_fesult_main_szam_kezzel_irva_hiba(self):
+        # a DT6 a main hegyen megvan, de az ag nem fesulte be: a sor az agon kezzel irt
+        t = self._gyujto({'DONTESEK.md': '| DT6 | kezzel |\n'}, befesul=False)
+        self.assertTrue(any('új végleges azonosító: DT6' in x.reszlet for x in t), t)
+
+    def test_a_mainen_archivalt_n_szam_nem_talalat(self):
+        t = self._gyujto(fo_uj={'archivum/NYITOTT_FELADATOK_lezart.md': '* N40 - lezart\n', 'naplo.md': 'l. N40\n'})
+        self.assertEqual(t, [])
+
+
 class KiosztasUtkozesTeszt(unittest.TestCase):
     def _kis_fajl(self, gy, nev, szoveg):
         os.makedirs(os.path.join(gy, 'dontesek', 'uj'), exist_ok=True)
