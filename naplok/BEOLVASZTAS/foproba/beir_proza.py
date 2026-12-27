@@ -8,7 +8,9 @@
 Bemenet: naplok/KI16_8_ELOKESZITES/{javasolt_mondatok,pr1349,n218}.tsv. A csere a megadott sorban áll, pontosan egyszer; a beszúrások
 (forrássor, két NAPLO-bekezdés) a cserék után, hátulról előre, hogy a sorszámok ne mozduljanak. A pr1349 1. és 4. sora ugyanaz a hely,
 mint a HM117 és az IM027: egyszer íródik, a végén ellenőrizve. A 7. (teszt) és a 8. (döntésfájl) sor nem próza: a futólap szerint megy.
-Az 575 forrássora az ATADO.md 2. pontjából. A NAPLO-sorok dátuma a listáé (a javítás szövegének napja)."""
+Az 575 forrássora az ATADO.md 2. pontjából. A NAPLO-sorok dátuma és modellje a listáé, mert a szöveg szerzőjét
+jelöli; a beírás napját és modelljét a commit mutatja. Üres vagy csonka lista (listak.tsv, `sorok`) megállít; beírás után a fájlokat
+visszaolvassa, és a listákkal veti össze."""
 import argparse
 import os
 import re
@@ -19,7 +21,11 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 GY = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lista_meret as LM  # noqa: E402
+
 K = 'naplok/KI16_8_ELOKESZITES/'
+LISTAK = ('javasolt_mondatok.tsv', 'pr1349.tsv', 'n218.tsv')
 ELOF, NEV = 'adat/elofordulasok.tsv', 'adat/olvasoi_nevtabla.tsv'
 HAM = 'motivumok/HAMART-001.md'
 MODSZERTAN_SOR = 147
@@ -49,11 +55,59 @@ def lista(nev):
     return [dict(zip(s[0], x)) for x in s[1:]]
 
 
+def visszaolvas(ts):
+    """A beírt fájlok a lemezről, a listák felől mérve: a lista sorában (a beszúrt bekezdésekkel eltolva) az új szöveg áll, a régi
+    nem. -> bajok."""
+    baj, t = [], {}
+    pr = {int(r['sorszam']): r for r in lista('pr1349.tsv')}
+
+    def szoveg(ut):
+        if ut not in t:
+            t[ut] = '\n'.join(olvas(ut))
+        return t[ut]
+
+    def sor(ut, n):
+        n = int(n)
+        n += 2 * sum(pr[k]['fajl'] == ut and int(re.search(r'\d+', pr[k]['sor_ma'])[0]) < n for k in (2, 3, 6))
+        s = szoveg(ut).split('\n')
+        return s[n - 1] if n <= len(s) else ''
+
+    def cserelve(ut, hol, regi, uj, mi):
+        if uj not in hol or (regi in hol and regi not in uj):
+            baj.append('%s: az új szöveg nem áll, vagy a régi megmaradt: %s' % (ut, mi))
+    for r in lista('javasolt_mondatok.tsv'):
+        ut = r['fajl'].split(' ')[0]
+        if ut != ELOF:
+            hol = sor(ut, r['sor_vagy_igehely'])
+        else:
+            s = [x.split('\t') for x in szoveg(ELOF).split('\n') if x and not x.startswith('#')]
+            hol = '\n'.join(m['kapcsolodas'] for m in (dict(zip(s[0], x)) for x in s[1:])
+                            if (m['id'], m['igehely']) == (r['motivum'], r['sor_vagy_igehely']))
+        cserelve(ut, hol, r['regi_mondat'], r['uj_mondat'], r['azonosito'])
+    for r in lista('n218.tsv'):
+        cserelve(r['fajl'], sor(r['fajl'], r['sor']), r['regi'], r['uj'], 'N218 ' + r['hely'])
+    for n in (1, 4, 5, 9):
+        cserelve(pr[n]['fajl'], sor(pr[n]['fajl'], pr[n]['sor_ma']), pr[n]['regi'], pr[n]['uj'], 'pr1349 %d' % n)
+    for n in (2, 3, 6):
+        if szoveg(pr[n]['fajl']).split('\n').count(pr[n]['uj']) != 1:
+            baj.append('%s: az új bekezdés nem áll pontosan egyszer: pr1349 %d' % (pr[n]['fajl'], n))
+    if szoveg(HAM).count(F575 % ts) != 1:
+        baj.append('%s: az 575 forrássora nem áll pontosan egyszer' % HAM)
+    for x in NEVEK:
+        if szoveg(NEV).split('\n').count('\t'.join(x + (EREDET,))) != 1:
+            baj.append('%s: a névsor nem áll pontosan egyszer: %s' % (NEV, x[1]))
+    return baj
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ts', required=True)
     ap.add_argument('--ir', action='store_true')
     a = ap.parse_args()
+    meret = LM.bajok(GY, [K + x for x in LISTAK])
+    if meret:
+        print('\n'.join('HIBA: ' + x for x in meret) + '\nírás előtt megállt; hiba: %d' % len(meret))
+        return 1
     T, hiba, db = {}, [], dict(mondat=0, forrassor=0, bekezdes=0, nev=0)
 
     def t(ut):
@@ -122,7 +176,9 @@ def main():
         for ut, x in T.items():
             with open(os.path.join(GY, *ut.split('/')), 'w', encoding='utf-8', newline='') as f:
                 f.write(('\r\n' if ut in CRLF else '\n').join(x))
-        print('beírva: ' + ', '.join(sorted(T)))
+        baj = visszaolvas(a.ts)
+        print('\n'.join(['HIBA, beírás után: ' + x for x in baj] + ['beírva: %s; visszaolvasva, eltérés: %d' % (', '.join(sorted(T)), len(baj))]))
+        return 1 if baj else 0
     return 0
 
 

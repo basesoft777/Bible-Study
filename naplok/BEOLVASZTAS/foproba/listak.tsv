@@ -1,25 +1,28 @@
-# A beírandó listák: a fában álló példány bájtra a rögzített fejé kell legyen (`fejek` mód és a lépés `bemenet` fázisa)
-lepes	szal	ut
-a	A	naplok/BEOLVASZTAS/tobbi/lsj_csere_irhato.tsv
-a	A	naplok/BEOLVASZTAS/tobbi/lsj_potszoveg_csere.tsv
-a	A	naplok/BEOLVASZTAS/tobbi/lxx_csere_irhato.tsv
-a	A	naplok/BEOLVASZTAS/tobbi/hid_sorlista.tsv
-a	A	naplok/BEOLVASZTAS/tobbi/kh_sorlista.tsv
-a	A	naplok/BEOLVASZTAS/tobbi/lsj_javitosor_valtozas.tsv
-b	B	naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv
-b	B	naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv
-c	C	naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv
-jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/ki23_7_kivetelek.tsv
-jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/h0423_szorend.tsv
-jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/h0423_mert_szorend_sorok.tsv
-jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/rovidites_jel.tsv
-jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/kieses_jel.tsv
-jel	jel	naplok/BEOLVASZTAS/bdb_jel/atvaltas_tabla.tsv
-adatok	adatok	naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv
-adatok	adatok	naplok/KI16_7_ELOKESZITES/csere.tsv
-adatok	adatok	naplok/KI16_7_ELOKESZITES/pr1355_atvitel.tsv
-ismert	ismert	naplok/BEOLVASZTAS/ismert/csere.tsv
-jeloles	jeloles	naplok/F241_KI23_21_JELOLES/jeloltek.tsv
-proza	proza	naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv
-proza	proza	naplok/KI16_8_ELOKESZITES/pr1349.tsv
-proza	proza	naplok/KI16_8_ELOKESZITES/n218.tsv
+# A beírandó listák: a fában álló példány bájtra a rögzített fejé kell legyen (`fejek` mód és a lépés `bemenet` fázisa). `sorok`: az adatsorok száma a fejléc és a `#` sorok nélkül; a vezérszkript és a beírók az írás előtt ehhez mérnek
+lepes	szal	ut	sorok
+a	A	naplok/BEOLVASZTAS/tobbi/lsj_csere_irhato.tsv	249
+a	A	naplok/BEOLVASZTAS/tobbi/lsj_potszoveg_csere.tsv	641
+a	A	naplok/BEOLVASZTAS/tobbi/lxx_csere_irhato.tsv	89
+a	A	naplok/BEOLVASZTAS/tobbi/hid_sorlista.tsv	2
+a	A	naplok/BEOLVASZTAS/tobbi/kh_sorlista.tsv	13732
+a	A	naplok/BEOLVASZTAS/tobbi/lsj_javitosor_valtozas.tsv	1
+b	B	naplok/BEOLVASZTAS/thayer/irhato_csereterv.tsv	3414
+b	B	naplok/BEOLVASZTAS/thayer/elutasitott_cserek.tsv	10
+c	C	naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv	10057
+jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/ki23_7_kivetelek.tsv	4
+jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/h0423_szorend.tsv	2
+jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/h0423_mert_szorend_sorok.tsv	2
+jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/rovidites_jel.tsv	17424
+jel	jel	naplok/BEOLVASZTAS/bdb_jel/csere/kieses_jel.tsv	293
+jel	jel	naplok/BEOLVASZTAS/bdb_jel/atvaltas_tabla.tsv	233
+adatok	adatok	naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv	47
+adatok	adatok	naplok/KI16_7_ELOKESZITES/csere.tsv	148
+adatok	adatok	naplok/KI16_7_ELOKESZITES/okok_csere.tsv	2
+adatok	adatok	naplok/KI16_7_ELOKESZITES/arva_olvasoi_indoklasok.tsv	74
+adatok	adatok	naplok/KI16_7_ELOKESZITES/blokk_csere.tsv	527
+adatok	adatok	naplok/KI16_7_ELOKESZITES/pr1355_atvitel.tsv	31
+ismert	ismert	naplok/BEOLVASZTAS/ismert/csere.tsv	ISMERT_SOROK
+jeloles	jeloles	naplok/F241_KI23_21_JELOLES/jeloltek.tsv	1517
+proza	proza	naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv	18
+proza	proza	naplok/KI16_8_ELOKESZITES/pr1349.tsv	9
+proza	proza	naplok/KI16_8_ELOKESZITES/n218.tsv	12

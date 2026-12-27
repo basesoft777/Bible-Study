@@ -46,6 +46,9 @@ class Beiro(unittest.TestCase):
             self.ir('naplok/KI16_8_ELOKESZITES/' + x, git_show('%s:naplok/KI16_8_ELOKESZITES/%s' % (PROZA, x)))
         self.ir(I.ZART, ZART)
         self.ir('adat/bdb_szakaszok.tsv', 'strong\tsorszam\tszoveg\n')
+        vart = I.LM.vart                # a próba listája nem az éles: a várt sorszáma itt kitöltetlen
+        I.LM.vart = lambda: {I.LISTA['elotte']: 'ISMERT_SOROK'}
+        self.addCleanup(setattr, I.LM, 'vart', vart)
 
     def ir(self, rel, szoveg):
         ut = os.path.join(self.d.name, *rel.split('/'))

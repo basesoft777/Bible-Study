@@ -8,7 +8,7 @@ Ok: a B lista 708 sort kivesz az adat/szotar_hu_javitas.tsv-ből, ezért a C és
 nem megy fel, pedig a sorai érintetlenek. Szabály: a folt minden törölt sora bájtra, pontosan egyszer álljon a táblában; az új sor
 a törölt sor helyére, tiszta hozzáadásnál a legközelebbi, a táblában pontosan egyszer álló környezeti sor után (vagy elé), a tábla végéhez fűzött sor a mai
 tábla végére kerül.
-Hiányzó vagy kettős törölt sor, már bent álló új sor, eltérő mezőszám vagy más fájltípus: megáll, és semmit nem ír. A folt
+Kétértelmű (a táblában többször álló) horgony, hiányzó vagy kettős törölt sor, már bent álló új sor, eltérő mezőszám vagy más fájltípus: megáll, és semmit nem ír. A folt
 környezetének hiányát soronként kiírja."""
 import argparse
 import os
@@ -70,8 +70,9 @@ def alkalmaz(tabla, tomblista, nev):
             if _j == '+' and not x.startswith('#') and len(x.split('\t')) != szel:
                 raise Allj('%s: eltérő mezőszám: %s' % (nev, x[:120]))
         biztos = [hely[x][0] if j != '+' and len(hely.get(x, ())) == 1 and x else None for j, x in tomb]
+        tobbszor = [j == ' ' and bool(x) and len(hely.get(x, ())) > 1 for j, x in tomb]
         megj += ['%s: a folt környezeti sora nincs a táblában: %s' % (nev, x[:80]) for (j, x), h in zip(tomb, biztos)
-                 if j == ' ' and x and h is None]
+                 if j == ' ' and x and h is None and not hely.get(x)]
         # a tábla végéhez fűzött sorok (a tömb végén állnak, előttük környezet): a MAI tábla végére, nem a régi utolsó sor után
         veg = len(tomb)
         while veg and tomb[veg - 1][0] == '+':
@@ -87,6 +88,11 @@ def alkalmaz(tabla, tomblista, nev):
             elif j == '+':
                 elotte = [h for h in biztos[:k] if h is not None]
                 utan = [h for h in biztos[k + 1:] if h is not None]
+                # a legközelebbi, a táblában meglévő környezeti sor nem lehet kétértelmű: távolabbi horgonyra nem lép tovább
+                kozel = [i for i in reversed(range(k)) if biztos[i] is not None or tobbszor[i]] or \
+                    [i for i in range(k + 1, len(tomb)) if biztos[i] is not None or tobbszor[i]]
+                if kozel and tobbszor[kozel[0]]:
+                    raise Allj('%s: az új sor horgonya a táblában %d-szer áll: %s' % (nev, len(hely[tomb[kozel[0]][1]]), tomb[kozel[0]][1][:80]))
                 if not elotte and not utan:
                     raise Allj('%s: az új sornak nincs horgonya: %s' % (nev, x[:120]))
                 utana.setdefault(elotte[-1] if elotte else utan[0] - 1, []).append(x)

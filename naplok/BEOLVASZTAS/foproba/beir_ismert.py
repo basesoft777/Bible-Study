@@ -30,6 +30,8 @@ GY = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 sys.path[:0] = [os.path.join(GY, 'eszkozok'), os.path.join(GY, 'eszkozok', 'beolvaszto'), os.path.join(GY, 'eszkozok', 'minoseg')]
 import beolvaszt as B  # noqa: E402
 import minoseg as M  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lista_meret as LM  # noqa: E402
 
 I = 'naplok/BEOLVASZTAS/ismert/'
 K = 'naplok/KI16_8_ELOKESZITES/'
@@ -218,6 +220,11 @@ def main(argv=None):
     if a.mikor == 'proza_utan' and not os.path.exists(fa.ut(LISTA[a.mikor])):
         print('nincs próza utáni lista\ncsere: 0, táblasor: 0, próza: 0, szótári: 0, pótlás: 0, hiba: 0')
         return 0
+    if a.mikor == 'elotte':
+        meret = LM.bajok(fa.gy, [LISTA[a.mikor]])
+        print('\n'.join(('' if 'kitöltetlen' in x else 'HIBA: ') + x for x in meret) or 'a lista sorszáma a várt')
+        if any('kitöltetlen' not in x for x in meret):
+            return 1
     fej, sorok = lista(fa, LISTA[a.mikor])
     zart = {tuple(x[:2]) for _i, x in tabla(fa(ZART))[1] if x[2] == 'folytatas'} if os.path.exists(fa.ut(ZART)) else set()
     hiba, szotari, db, mert = [], [], dict(tablasor=0, proza=0), set()

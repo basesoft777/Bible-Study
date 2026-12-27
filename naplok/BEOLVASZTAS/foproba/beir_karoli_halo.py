@@ -7,7 +7,8 @@
 
 Bemenet: naplok/KI16_7_ELOKESZITES/{csere,okok_csere,arva_olvasoi_indoklasok,blokk_csere}.tsv; szabály: ugyanott ATADO.md, „Amit a
 beírónak egy commitban kell megtennie”. A régi sort nem a sorszám, hanem a tartalom azonosítja: a kulcs (id, igehely, jelölttípus, cél)
-és az indoklás, a keresés sha1-e, ill. a teljes régi sor sha1-e; mindnek pontosan egyszer kell állnia. Az új kulcsú sor a régi sor
+és az indoklás, a keresés sha1-e, ill. a teljes régi sor sha1-e; mindnek pontosan egyszer kell állnia. Üres vagy csonka lista
+(listak.tsv, `sorok`) megállít; beírás után a táblákat visszaolvassa, és a listákkal veti össze. Az új kulcsú sor a régi sor
 helye után áll, a lista sorrendjében. A `dontes_ref` végére a D77, a D102 és a sorra vonatkozó DT-F241 jel kerül."""
 import argparse
 import collections
@@ -20,7 +21,11 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 GY = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lista_meret as LM  # noqa: E402
+
 K = 'naplok/KI16_7_ELOKESZITES/'
+LISTAK = ('csere.tsv', 'okok_csere.tsv', 'arva_olvasoi_indoklasok.tsv', 'blokk_csere.tsv')
 JEL, OKOK, OLV = 'adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv'
 # a döntéssorok hatóköre (dontesek/uj/f241-ki16-7-elokeszites.md); minden más sor: D77, D102
 DONTES = {'DT-F241keloa': {('HAMART-001', 'Mt 7:16')},
@@ -48,10 +53,56 @@ def ref(regi, motivum, versek):
     return ' · '.join([regi] * bool(regi) + [j for j in jelek if j not in regi.split(' · ')])
 
 
+def visszaolvas(elotte):
+    """A beírt táblák a lemezről, a listák felől mérve (nem a memóriabeli tervhez). `elotte`: {út: a sorok az írás előtt}. -> bajok."""
+    baj, t = [], olvas(JEL)
+    s = [x.split('\t') for x in t if x and not x.startswith('#')]
+    fej, van = s[0], collections.Counter()
+    for x in s[1:]:
+        m = dict(zip(fej, x))
+        van[m['id'], m['igehely'], m['jelolt_tipus'], m['cel_id'], m['forras_kereses'], m['indoklas'], m['karoli_szo']] += 1
+    cs = lista('csere.tsv')
+    for r in cs:
+        if r['sorsa'] != 'megszunik' and van[r['id'], r['uj_igehely'], r['jelolt_tipus'], r['cel_id'], r['uj_forras_kereses'],
+                                            r['uj_indoklas'], r['uj_karoli_szo']] != 1:
+            baj.append('%s: a lista új sora nem áll pontosan egyszer: %s %s' % (JEL, r['id'], r['uj_igehely']))
+    novekmeny = sum(r['sorsa'] == 'uj' for r in cs) - sum(r['sorsa'] == 'megszunik' for r in cs)
+    if len(t) - len(elotte[JEL]) != novekmeny:
+        baj.append('%s: %+d sor, a lista szerint %+d' % (JEL, len(t) - len(elotte[JEL]), novekmeny))
+    t = olvas(OKOK)
+    for r in lista('okok_csere.tsv'):
+        if t.count(r['uj_sor'].replace('⇥', '\t')) != 1 or t.count(r['regi_sor'].replace('⇥', '\t')):
+            baj.append('%s: a lista új sora nem áll, vagy a régi megmaradt: %s' % (OKOK, r['uj_sor'][:60]))
+    arva = {r['sor_sha1'] for r in lista('arva_olvasoi_indoklasok.tsv')}
+    t = olvas(OLV)
+    if any(x and sha1(x) in arva for x in t) or len(elotte[OLV]) - len(t) != len(arva):
+        baj.append('%s: nem pontosan a lista %d árva sora tűnt el' % (OLV, len(arva)))
+    blokk = collections.defaultdict(list)
+    for r in lista('blokk_csere.tsv'):
+        blokk[r['fajl']].append(r)
+    for ut, rs in blokk.items():
+        fej = next(x for x in elotte[ut] if x and not x.startswith('#')).split('\t')
+        kell = collections.Counter(elotte[ut])
+        for r in rs:
+            regi = elotte[ut][int(r['fajl_sora']) - 1]
+            kell[regi] -= 1
+            if r['muvelet'] != 'torles':
+                m = regi.split('\t')
+                m[fej.index('blokk')] = r['uj_blokk']
+                kell['\t'.join(m)] += 1
+        if +kell != collections.Counter(olvas(ut)):
+            baj.append('%s: a beírt blokklista nem a lista szerinti' % ut)
+    return baj
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ir', action='store_true')
     a = ap.parse_args()
+    meret = LM.bajok(GY, [K + x for x in LISTAK])
+    if meret:
+        print('\n'.join('HIBA: ' + x for x in meret) + '\nírás előtt megállt; hiba: %d' % len(meret))
+        return 1
     T, hiba, db = {JEL: olvas(JEL), OKOK: olvas(OKOK), OLV: olvas(OLV)}, [], collections.Counter()
 
     # 1. jeloltek.tsv
@@ -129,10 +180,13 @@ def main():
     if hiba:
         return 1
     if a.ir:
+        elotte = {ut: olvas(ut) for ut in T}
         for ut, t in T.items():
             with open(os.path.join(GY, *ut.split('/')), 'w', encoding='utf-8', newline='') as f:
                 f.write('\n'.join(t))
-        print('beírva: %d fájl' % len(T))
+        baj = visszaolvas(elotte)
+        print('\n'.join(['HIBA, beírás után: ' + x for x in baj] + ['beírva: %d fájl; visszaolvasva, eltérés: %d' % (len(T), len(baj))]))
+        return 1 if baj else 0
     return 0
 
 
