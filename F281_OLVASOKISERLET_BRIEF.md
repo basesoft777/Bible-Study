@@ -7,7 +7,7 @@ fazis: 2
 munka: folyamat
 modell: opus
 sav: SERVER
-allapot: nem_indult
+allapot: fut
 alap: PR #1114 merge-e után
 merce_vakfolt: a gépi kapu csak a formát méri (angol a magyar helyén, nyers kód, kitöltetlen sablonjel, üres blokk); azt, hogy egy magyar rövid jelentés vagy jelentéspont félrevezető-e (pl. H0591 „flotta”), csak a 30 szavas mintaolvasás veszi észre, a fejezet többi szavánál nem; azt pedig, hogy egy blokk valóban gazdagítja-e az oldalt, csak a szerkesztő kísérlete méri, olvasó nem
 szerkeszto_szava: „világos hogy abból amink van a modellel szeretném megterveztetni a felületet” / „igen csakhogy én inkább kisérletezek magam sem tudom mivel adat blokkal gazdagodnak az oldal” / „és az adat terve lekeérdezései és a biblia appook mockupjai?” / „írd meg a kísérleti felület briefjét” (2026-12-08, chat az integrátorral és az előd integrátorral; naplok/F268_JAVITAS_2026-12-08.md)
