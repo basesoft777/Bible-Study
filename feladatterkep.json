@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-26",
-   "commit": "c12beef07"
+   "datum": "2026-12-27",
+   "commit": "0a3472632"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6911,6 +6911,16 @@
      "🟢"
     ],
     "sor": 1193
+   },
+   {
+    "id": "DT1264",
+    "feladat": "F241: a kapitány-utód jel nélkül átveszi a munkát",
+    "kerdes": "A DT1252 szerint az utód 300 ezernél készenlétbe indult, és az „ÁTVÉTEL” üzenetig csak olvasott; a kapitánycserénél a várakozás a szerkesztőnek külön lépés volt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1194
    }
   ],
   "javasolt": [],
