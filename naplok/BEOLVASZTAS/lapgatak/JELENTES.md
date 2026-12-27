@@ -45,3 +45,27 @@ Nem futott: a teljes lapgen-tesztsor és a teljes kapu.
    - Mk 7:26: „Itt a »síro-fenicziai« népnév áll, nem a »sír« szó.”
 2. **ALVIL-001:** a Kivonat harmadik bekezdése a kritérium 28 részletét ismétli. Ez próza, a saját cikktervébe való; nem nyúltam hozzá.
 3. **A nyolcadik lista gazdájának:** a 3. pont négy bukó tesztje.
+
+## 5. JAVASLAT, nincs elfogadva: a 4.9 szakasz héber sorai (`folt/05_proza_49_heber_JAVASLAT.patch`)
+**Mért lelet: a HAMART-001 lapján 16 helyről hamis, hogy „a szótár nem rendel jelentést”, 8 mondatban; az ISTENTISZT-001 lapján 0. A javítás után a HAMART-001-en pontosan ez a 8 mondat változik, a többi elkészülő lapon semmi.**
+
+**Ok:** a lap egy sorban egy kulcsszót tart. Ha a versben a motívum másik szava is áll, a generátor annak a jelentését a sor cellájában keresi, ott nincs, és ezt a szótár hiányának mondja. Az UBS héber szótára mind a 16 helyen egy jelentést ad. **Javítás:** ilyenkor ugyanabból a szótárból kérdezi le a szót; a görög megoldás (a nyolcadik lista „16. sor” kódja) általánosítva, két teszttel. **Lépés:** `proza`, az `ismert_lap` foltjai után.
+
+| Szó | Hamis helyek (igehely) | Régi | Új |
+|---|---|---|---|
+| אָבַל (ával) | Jer 23:10 | 3 ószövetségi hely: 2 helyen egy jelentés, 1 helyhez a szótár nem rendel jelentést | 3 ószövetségi hely: 3 helyen egy jelentés |
+| אֲדָמָה (adámá) | 1Móz 4:10-11, 5:29, 12:3; 5Móz 28:18; Ez 12:19 | 15 ószövetségi hely: 10 helyen egy jelentés, 5 helyhez a szótár nem rendel jelentést | 15 ószövetségi hely: 15 helyen egy jelentés |
+| אָרַר (árar) | 1Móz 3:17, 5:29 | 6 ószövetségi hely: 4 helyen egy jelentés, 2 helyhez a szótár nem rendel jelentést | 6 ószövetségi hely: 6 helyen egy jelentés |
+| חַטָּאת (chattát) | Hós 10:8 | 2 ószövetségi hely: 1 helyen egy jelentés, 1 helyhez a szótár nem rendel jelentést | 2 ószövetségi hely: 2 helyen egy jelentés |
+| חָמָס (chámász) | 1Móz 6:11 | 13 ószövetségi hely: 12 helyen egy jelentés, 1 helyhez a szótár nem rendel jelentést | 13 ószövetségi hely: 13 helyen egy jelentés |
+| עִצָּבוֹן (iccávón) | 1Móz 3:17 | 3 ószövetségi hely: 2 helyen egy jelentés, 1 helyhez a szótár nem rendel jelentést | 3 ószövetségi hely: 3 helyen egy jelentés |
+| רַע (ra) | 1Móz 8:21; Jer 6:7, 12:4, 23:10 | 5 ószövetségi hely: 1 helyen több lehetséges jelentés, 4 helyhez a szótár nem rendel jelentést | 5 ószövetségi hely: 4 helyen egy jelentés, 1 helyen több lehetséges jelentés |
+| שָׁחַת (sáchat) | 1Móz 6:13 | 8 ószövetségi hely: 6 helyen egy jelentés, 1 helyen több lehetséges jelentés, 1 helyhez a szótár nem rendel jelentést | 8 ószövetségi hely: 7 helyen egy jelentés, 1 helyen több lehetséges jelentés |
+
+A teljes sorok szó szerint és helyenként az UBS jelentése: `hamis_helyek_49.tsv`. A 4.9 következtetés-mondata nem változik.
+
+**Más lapok:** ISTENTISZT-001, TEREMT-001, ANTROP-001: 0 változó sor. A ma nem generálható lapok közül a KIRALY-001 egy (1Móz 14:18-20), a MENNY-001 három helye (1Móz 6:4 kétszer, 4Móz 13:34) ilyen; az ALVIL-001, a TEREMT-002 és a HODIT-001 egy sem.
+
+**Amit tudni kell a döntéshez:** a 4.9 bevezetője azt írja, hogy a versenkénti jelentést a 2. táblázat mutatja. A táblázat soronként csak a kulcsszó jelentését adja, a 16 hely jelentése ott ezután sem olvasható; a görög κατάρα Gal 3:13-as helyénél már a nyolcadik lista után is így lesz.
+
+**Új lelet, a folt nem érinti:** a TEREMT-001 „2 helyhez a szótár nem rendel jelentést” mondata is hamis (Jób 38:16, 38:30: az UBS a tehómot mindkét versben hivatkozza), ugyanígy a MENNY-001-en a Jób 38:7. Az ok más: a verstábla ezeket a sorokat kézi azonosításként jelöli (`kezi_identitas_javitas`), a héber szám mezője üres, és a generátor ezt számozás-eltérésnek veszi. A mainen is megvan. `egyeb_ures_helyek_49.tsv`.
