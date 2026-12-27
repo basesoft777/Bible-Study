@@ -123,7 +123,9 @@ A teljes, lefuttatott parancssor: `szaraz_futas.sh` (`a b c jel1 jel2 jel3 jel4 
 8. **Az `ellenoriz.py` 50. szabálya, lezárva** (DT-F241fph): a jelek beírása után 3 SÉRTÉS volt (H1558 sz2 kettő, H6307 sz3 egy), a kivételtábla foltjával 0. Részletek: 11. pont.
 9. **E56 F6, lezárva** (DT-F241fpf): külön PR nem kell, mert a főpróba ága a mainre menő egyetlen PR-ral zárul. Az `eszkozok/ki16_szamlalo` a mainhez (`7d39524d4`) mérve bájtra változatlan; a mainhez mért diff 1032 fájljából mérő 0, tehát az F6 nem teljesül. A gyűjtőághoz (`99f624faf`) mért diffben egy mérőfájl áll (`adat.py`): ez az F6 várt, nem hiba.
 10. **Helyőrzők, lezárva** (DT-F241fpg): a `csere.tsv` 34 új sorában a DT564 áll; a DT-F241kpa döntésfájlja az ágon van. Részletek: 11. pont.
-11. **ALVIL-001:** a Ján 11:31 és az Mk 7:26 egyverses sora a mai, többes számú szöveggel íródik be; az ALVIL-lap generálása ezen megállna (F283-kapu). A főpróba négy lapját nem érinti.
+11. **A push előtti kapu nem zöld, döntést kér:** az ág nincs pusholva. A `--reszleges` futás 13 lépése HIBA; táblázat a 11. pontban.
+12. **Kiosztott helyőrző egy adatfoltban, döntést kér:** a `bdb_jel/folt/cimke.patch` a `bdb_jp_kezi.tsv` 2. sorába a DT749 régi helyőrzőjét írja; a kapu (F244) a beírt adaton bukik rajta. A folt a KI23.7 rögzített fejéé, ezért nem nyúltam hozzá.
+13. **ALVIL-001:** a Ján 11:31 és az Mk 7:26 egyverses sora a mai, többes számú szöveggel íródik be; az ALVIL-lap generálása ezen megállna (F283-kapu). A főpróba négy lapját nem érinti.
 
 ## 10. A kiegészítés (2026-12-26, este)
 `scope=a jelek utáni állapottól az okok és a jeloles lépés | forras=szaraz_futas.sh, allapot.py eldobható VPS-klónon | ts=2026-12-26`
@@ -177,3 +179,22 @@ Javítandó a futólap ágán: (1) a jelölt-sor illesztése a teljes régi sorr
 3. `adatfoltok.tsv`: `jel`, `jel_utan`, `naplok/BEOLVASZTAS/foproba/folt/jel_kivetelek.patch`, `naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv`.
 
 **Tesztek a végállapoton** (a klónon): az `ellenoriz.py` 35 RENDBEN, 0 SÉRTÉS, 2 KÉZI, 18 JELENTÉS, kilépési kód 0 (előtte 1); 20 érintett tesztfájl mind zöld. A beolvasztó tesztjei, a `teszt_bdb_zaras.py`, a `teszt_thayer_api_koteg.py` és a `teszt_bdb_vers_jelentes.py` most sem futott.
+
+**A push előtti kapu** (`push_elott.py --reszleges`, alap: a mainnel közös ős, `3cd180cb8`; mért fej `51571f1af`): 13 HIBA, ezért nem pusholtam. Az ág kódja a beírt adatot várja, adat pedig szándékosan nincs rajta: a tesztek nagy része emiatt piros. Megkerülés nem volt; a kapu által a munkafában átírt 11 fájlt visszaállítottam.
+
+| Lépés | Mit kér | Ok |
+|---|---|---|
+| F244 | a DT445 régi helyőrzőjének átírása a `naplok/F241_KI23_18_jelentes.md` 83. és 128. sorában | a gyűjtőágról jön; a két sor magáról a helyőrzőről szól, az átírás értelmetlenné tenné, `szamkiosztas-kihagy` jelölés kellene |
+| E2–E39: E16 | „[ELLENŐRZŐ]” előtagú PR-cím | még nincs PR |
+| E2–E39: E46 | `lapgen_terkep.py --ir` | a lánc végén újraírt; a végállapoton naprakész |
+| E2–E39: E56 F1, F3 | lapmérés a fejen és alap-újramérés | a főpróba zárómérése adja; F6 nincs a listán |
+| E1, 26. szabály (41) | `hu_illeszt.py` | adat; a végállapoton 0 SÉRTÉS |
+| `test_szabalyok.py` (2) | az E16 és az E46 párja | mint fent |
+| `teszt_folt_kapu.py` (1), `teszt_folt_szamlalo.py` (4), `teszt_szotari_gerinc.py` (1), `teszt_szerkezet.py` (1) | a beírt adat | a végállapoton mind zöld |
+| `adatvedelem_tesztek.py` | a beírt adat (`test_za1_rogzitett_naplo`) | az utómérés HIBA-sorai csak abból jöttek, hogy az archívum útja (`PARDES_TANU_BDB`) nem volt megadva; megadva egyedül a `test_za1` piros |
+| F282 | lapgenerálás | nem sikerült; valószínűleg a hiányzó adat miatt, külön nem mértem |
+| F232, olvasó-tesztek | a beírt adat (például a hiányzó `bdb_jp_kezi.tsv`) | a végállapoton nem futott |
+| bekötés-összevetés | `pardes.db` | a VPS-munkafában nincs adatbázis |
+| F251, lapgen-tesztsor (2) | `teszt_dontes.py` `test_a_melleklet_szerkezete`, `teszt_szotari_nave.py` `test_gk21_a_nave_blokk_nem_ures` | ismert bukások, de más okkal, mint a listán; az okukat nem mértem |
+
+Az E26 a teljes diffre 0 találatot adott: a két helyőrző-lelet megszűnt.
