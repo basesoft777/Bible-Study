@@ -147,7 +147,7 @@ def tudosjel_html(html):
 # --- 11. a tagolási jelző és a meghatározás nélküli pont címe ------------------------------------------------------------
 _HEBER_RE = re.compile('[%s%s%s%s]+' % (BETU, JEL, GERES, MAQQEF))
 _PARADIGMA_RE = re.compile(
-    r'^(?:perfectum|imperfectum|participium|infinitivus|imperativus|jussivus|cohortativus|consecutiv\w*|(?:\d\.?\s*)?(?:hímnemű\s+|nőnemű\s+|közös\s+)?(?:egyes|többes|kettes)\s+szám|'
+    r'^(?:perfectum|imperfectum|participium|infinitivus(?! előtt\b)|imperativus|jussivus|cohortativus|consecutiv\w*|(?:\d\.?\s*)?(?:hímnemű\s+|nőnemű\s+|közös\s+)?(?:egyes|többes|kettes)\s+szám|'
     r'\d\.?\s+(?:hímnemű|nőnemű|közös)|perfect|imperfect|participle|infinitive|imperative|jussive|cohortative|'
     r'\d\s+(?:masculine|feminine|common|singular|plural))\b', re.I)
 
@@ -155,7 +155,8 @@ _PARADIGMA_RE = re.compile(
 def paradigma(s):
     """A pont szövege alaktani felsorolással nyílik (a héber alakok nélkül: „perfectum כ׳ 1Kir 6:38”, „3. nőnemű egyes szám”):
     ilyenkor a pont nem jelentés, hanem a ragozás egy sora (a tagolási jelző rossz tagolást mutat). A „status constructus” és a
-    „suffixummal” nem jelző: a BDB névszóknál jelentéspontot nyit vele (H0430 4.b „status constructus … személyekkel”)."""
+    „suffixummal” nem jelző: a BDB névszóknál jelentéspontot nyit vele (H0430 4.b „status constructus … személyekkel”).
+    Az „infinitivus előtt” sem az: a szó használata (H9004 3. „infinitivus előtt:”, angolul „before an infinitive:”)."""
     t = _HEBER_RE.sub(' ', s or '')
     t = re.sub(r'^[\s,;:.‎‏()\-—–]+', '', t)
     return bool(_PARADIGMA_RE.match(t))
