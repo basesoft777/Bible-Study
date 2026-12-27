@@ -21,4 +21,4 @@ ismert	szotari_csere	ISMERT_SZOTARI_CSERE	ISMERT_FEJ
 ismert	szotari_cella	ISMERT_SZOTARI_CELLA	ISMERT_FEJ
 jeloles	jelolt_sor	710	7b2d6000a
 proza	zarosor	mondat: 18, forrássor: 15, új bekezdés: 3, névtábla: 3, hiba: 0	f8d33a9df
-proza	ismert_utan_zarosor	ISMERT_PROZA_UTAN	ISMERT_FEJ
+proza	ismert_lap_zarosor	ISMERT_LAP_ZAROSOR	ISMERT_FEJ

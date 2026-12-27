@@ -60,7 +60,6 @@ KIVEVE = ('visszajatszas.lxx_hid', 'visszajatszas.karoli_kh')
 ISMERT = N + '/ismert'          # a nyolcadik beírás listái (claude/f241-foproba-ismert)
 HELYORZO = re.compile(r'ISMERT_[A-Z_]+')        # kitöltetlen érték: a kész lista vagy a száraz menet adja
 ALAP = 'naplok/MINOSEG_meres/alap.tsv'
-PROZA_KESZ = 'F241-KI16.8: a jóváhagyott mondatok'
 ITELO = 'fuggetlen-ellenor (vak ítélő; claude-opus-5-6)'
 IRHATO = ('adat/', 'konkordancia/', 'naplok/', 'eszkozok/', 'motivumok/', 'dontesek/')      # egy lépés írása máshová nem nyúl
 MINTAK = 'naplok/MINOSEG_meres/vak_%s.tsv'
@@ -253,7 +252,7 @@ class Futas:
 
     # ---------------------------------------------------------------- az írás építőkövei
     def kod(self, mikor, ures=False):
-        """A foltsor-ág (`foproba-elokeszites`; az `ismert` lépésben a saját ága) e lépéshez sorolt commitjai, a jegyzék
+        """A foltsor-ág (`foproba-elokeszites`; az `ismert` lépésben és `ismert_lap` jellel a nyolcadik listáé) e lépéshez sorolt commitjai, a jegyzék
         sorrendjében; adattáblát nem írhatnak."""
         sorok = [r for r in tsv(itt('kodcommitok.tsv')) if r['lepes'] == self.lepes and r['mikor'] == mikor]
         if not sorok and not ures:
@@ -470,7 +469,7 @@ class Futas:
         self.kod('utana')           # két várt érték, amelyet a szótári lista avultat el
 
     def iras_ismert(self):
-        """A nyolcadik beírás (FUTOLAP 4., `ismert`): a szótári sorok tanúkapuval, a táblasorok és a kézi próza a beir_ismert.py-jal."""
+        """A nyolcadik beírás szótári fele (FUTOLAP 4., `ismert`): a lista `ismert_szotar` sorai. A többi (`ismert_lap`) a próza után."""
         kezdet = self.fej()
         fej = next(r['fej'] for r in tsv(itt('bemenetek.tsv')) if r['szal'] == 'ismert')
         if self.git('diff', '--name-only', fej, 'HEAD', '--', ISMERT).strip():
@@ -478,35 +477,46 @@ class Futas:
         self.kod('elotte', ures=True)
         self.terkep()
         self.commit_ha_van('F241-KI23.26: a lapgen-térkép az ismert javítások kódja után')
-        szotari = os.path.join(self.m, 'ismert_szotari.tsv')
-        if os.path.exists(szotari):
-            os.remove(szotari)
-        argv = [REL + '/beir_ismert.py', '--mikor', 'elotte']
-        ki = self.py('ismert_proba', *argv, '--szotari-ki', szotari)
-        self.zarosor(ki, 'zarosor', 'az ismert javítások listája')
-        kezi = [x for x in re.search(r'(?m)^naplón kívüli mért tábla: (.*)$', ki)[1].split(' ') if x != '-']
-        if os.path.exists(szotari):
-            self.beolvaszt(szotari, 'ismert', self.szam('szotari_csere'), self.szam('szotari_cella'))
-            self.commit('F241-KI23.26: az ismert javítások szótári sorai, 0 elutasított')
+        lista = ISMERT + '/csere/ismert_szotar.tsv'
+        if os.path.exists(os.path.join(GY, lista)):
+            # a jelölés 28 olvasott sorának szövege zárt: az olvasott_frissit.py az `ismert` láncot nem ismeri, ott a `jeloles` állna meg
+            zart = {'strong=%(strong)s|sorszam=%(sorszam)s' % r for r in tsv(os.path.join(GY, 'naplok/F241_KI23_21_JELOLES/olvasott_folytatas.tsv'))}
+            baj = [r['kulcs'] for r in tsv(os.path.join(GY, lista)) if r['tabla'] == 'adat/bdb_szakaszok.tsv' and r['kulcs'] in zart]
+            if baj:
+                raise Allj('a lista a jelölés zárt, olvasott sorát írja; előbb új olvasás és az olvasott_frissit.py listái: %s' % ', '.join(baj))
+            self.beolvaszt(lista, 'ismert', self.szam('szotari_csere'), self.szam('szotari_cella'))
+            self.commit('F241-KI23.26: az ismert javítások szótári cseréi, 0 elutasított')
         elif self.szam('szotari_csere') not in (None, '0'):
-            raise Allj('a listában nincs szótári sor, a vart.tsv szerint %s kell' % self.szam('szotari_csere'))
-        self.py('ismert_ir', *argv, '--ir')
-        self.commit_ha_van('F241-KI23.26: az ismert javítások táblasorai és kézi prózája, a szerkesztő jóváhagyásával')
+            raise Allj('nincs szótári cserelista, a vart.tsv szerint %s csere kell' % self.szam('szotari_csere'))
+        self.ismert_beir('ismert_szotar', 'zarosor')
         self.adatfolt('utana', ures=True)
-        kezi += [x for r in tsv(itt('adatfoltok.tsv')) if r['lepes'] == 'ismert' for x in r['fajlok'].split(' ')
-                 if x.startswith(('adat/', 'konkordancia/')) and x.endswith('.tsv')]
         self.bdb_tablak('ismert')
         if self.py('thayer_vers_ellenoriz', 'eszkozok/thayer_jelolt/vers_jelentes.py', '--ellenoriz', ki=True)[0]:
             self.py('thayer_vers', 'eszkozok/thayer_jelolt/vers_jelentes.py', '--ts', self.ts)
-        if kezi:                    # naplózatlan, szándékos változás mért táblában: kiegészítő napló, csak a megnevezett táblákra
-            tablak = sorted(set(kezi) | {'adat/bdb_vers_jelentes.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/thayer_vers_jelentes.tsv'})
-            self.kieg_ir('ismert', kezdet, *[y for x in tablak for y in ('--tabla', x)],
-                         '--indok', 'KI23.26: a szerkesztő által jóváhagyott ismert javítás (naplok/BEOLVASZTAS/ismert)')
-        self.commit_ha_van('F241-KI23.26: az ismert javítások foltjai, a generált szótári táblák, a kiegészítő napló')
+        self.ismert_kieg('ismert', 'ismert_szotar', kezdet)
+        self.commit_ha_van('F241-KI23.26: az ismert javítások szótári táblasorai, a generált szótári táblák, a kiegészítő napló')
         self.kod('utana', ures=True)
-        # a kézi próza ugyanazokat a fájlokat írja, mint a `proza` lépés: annak a listái ezután is hiánytalanul illenek-e
-        self.zarosor(self.py('proza_illik', REL + '/beir_proza.py', '--ts', self.ts), 'zarosor', 'a próza-lépés listái az ismert javítások után',
-                     lepes='proza')
+
+    def ismert_beir(self, resz, nev):
+        """A lista egyik fele a saját beírójával: próba, a várt záró sor, beírás, újra a záró sor. -> a lista írta fájlok."""
+        argv = [ISMERT + '/beir_ismert.py', '--lepes', resz]
+        self.zarosor(self.py(resz + '_proba', *argv), nev, 'az ismert javítások (próba, írás előtt)')
+        self.zarosor(self.py(resz, *argv, '--ir'), nev, 'az ismert javítások')
+        return sorted({r['fajl'] for r in tsv(os.path.join(GY, ISMERT, 'lap_csere.tsv')) if r['lepes'] == resz})
+
+    def ismert_kieg(self, lanc, resz, kezdet):
+        """Kiegészítő napló a lista és a foltok mért, de a beolvasztó naplójában nem álló táblasorairól; csak a megnevezett táblákra."""
+        sys.path.insert(0, os.path.join(GY, 'eszkozok', 'minoseg'))
+        import minoseg
+        mikor = 'utana' if lanc == 'ismert' else 'ismert_lap'
+        utak = [r['fajl'] for r in tsv(os.path.join(GY, ISMERT, 'lap_csere.tsv')) if r['lepes'] == resz]
+        utak += [x for r in tsv(itt('adatfoltok.tsv')) if (r['lepes'], r['mikor']) == (self.lepes, mikor)
+                 for x in r['fajlok'].split(' ')]
+        mert = {x for x in utak if minoseg.mert_fajl(x)}
+        if mert:
+            tablak = sorted(mert | {'adat/bdb_vers_jelentes.tsv', 'adat/bdb_szakasz_hu.tsv', 'adat/thayer_vers_jelentes.tsv'})
+            self.kieg_ir(lanc, kezdet, *[y for x in tablak for y in ('--tabla', x)],
+                         '--indok', 'KI23.26: a szerkesztő által jóváhagyott ismert javítás (naplok/BEOLVASZTAS/ismert/lap_csere.tsv)')
 
     def iras_jeloles(self):
         self.kod('elotte')
@@ -541,13 +551,22 @@ class Futas:
             ki = self.py('beir_proza' + ('' if ir else '_proba'), REL + '/beir_proza.py', *ir, '--ts', self.ts)
             self.zarosor(ki, 'zarosor', 'a próza cseréi' + ('' if ir else ' (próba, írás előtt)'))
         self.atvesz('6df296884', 'dontesek/uj/f241-ki16-8-proza.md')           # DT-F241kpa (#1349)
-        # az ismert javítások közül az, amelyik a most beírt mondatot módosítja tovább (nála a régi szöveg eddig nem állt)
-        self.zarosor(self.py('ismert_proza_utan', REL + '/beir_ismert.py', '--mikor', 'proza_utan', '--ir'), 'ismert_utan_zarosor',
-                     'az ismert javítások próza utáni sorai')
         self.adatfolt('utana')      # a teszt_resek.py várt forrássorai
-        self.commit(PROZA_KESZ + ', a forrássorok és a két napló-bekezdés a két cikkben; a forrássor-teszt várt értékei',
+        self.commit('F241-KI16.8: a jóváhagyott mondatok, a forrássorok és a két napló-bekezdés a két cikkben; a forrássor-teszt várt értékei',
                     ('motivumok/HAMART-001.md', 'motivumok/ISTENTISZT-001.md', 'adat/elofordulasok.tsv', 'adat/olvasoi_nevtabla.tsv',
                      'dontesek/uj/f241-ki16-8-proza.md', 'eszkozok/lapgen/tesztek/teszt_resek.py'))
+        # a nyolcadik beírás lap-fele: a régi oldala a próza beírása utáni állapot, és a zárás (hash) előtt kell állnia
+        kezdet = self.fej()
+        fajlok = self.ismert_beir('ismert_lap', 'ismert_lap_zarosor')
+        self.adatfolt('ismert_lap', ures=True)
+        self.ismert_kieg('ismert_lap', 'ismert_lap', kezdet)
+        self.commit('F241-KI23.26: az ismert javítások táblasorai és kézi prózája, a szerkesztő jóváhagyásával',
+                    fajlok + [N + '/ismert_lap/kieg.tsv', 'f22/valaszok/sonnet/Ezs_javito.jsonl']
+                    + [x for r in tsv(itt('adatfoltok.tsv')) if r['mikor'] == 'ismert_lap' for x in r['fajlok'].split(' ')])
+        self.kod('ismert_lap', ures=True)
+        self.terkep()
+        self.commit_ha_van('F241-KI23.26: a lapgen-térkép az ismert javítások után', ('eszkozok/lapgen/TERKEP.md',))
+        self.jel('proza_beirva', self.fej())
         # az újraolvasott állítások: az ítélő (Opus, a próza gazdája) az azonosítókat a foproba/proza_elfogad.txt-be írja
         kod, ki, _ = self.py('zaras_allapot', P + '/zaras.py', *(['--elfogad', itt('proza_elfogad.txt')] if os.path.exists(itt('proza_elfogad.txt')) else []), ki=True)
         print('\n'.join('  ' + x for x in ki.strip().split('\n')[-12:]))
@@ -582,6 +601,11 @@ class Futas:
         d[nev] = ertek
         with open(ut, 'w', encoding='utf-8') as f:
             json.dump(d, f, indent=1)
+
+    def jel_vagy(self, nev):
+        """A megjegyzett commit, vagy „-”, ha nincs."""
+        ut = os.path.join(self.m, 'jelek.json')
+        return (json.load(open(ut, encoding='utf-8')) if os.path.exists(ut) else {}).get(nev, '-')
 
     def lepes_kezdete(self):
         """A lépés `bemenet` fázisának feje: az utána írt adat és kód az összevetés tárgya."""
@@ -630,13 +654,14 @@ class Futas:
 
     # ---------------------------------------------------------------- mérés
     def lancnevek(self, mezo):
-        """A lépés láncai (lancok.tsv). Kitöltetlen helyőrző (csak próbán): az `ismert` lánc, ha van naplója."""
+        """A lépés láncai (lancok.tsv). Kitöltetlen helyőrző (csak próbán): a nyolcadik lista lánca, ha van naplója."""
         ki = []
         for x in [y for r in tsv(itt('lancok.tsv')) if r['lepes'] == self.lepes and r[mezo] != '-' for y in r[mezo].split(' ')]:
             if HELYORZO.fullmatch(x):
-                van = [n for n in ('naplo.tsv', 'kieg.tsv')[:1 if mezo == 'utomeres' else 2] if os.path.exists(os.path.join(GY, ISMERT, n))]
-                print('  KITÖLTENDŐ (lancok.tsv, %s): %s; ma: %s' % (self.lepes, x, 'ismert' if van else 'a jel törlendő'))
-                x = 'ismert' if van else ''
+                lanc = 'ismert_lap' if 'LAP' in x else 'ismert'
+                van = [n for n in ('naplo.tsv', 'kieg.tsv')[:1 if mezo == 'utomeres' else 2] if os.path.exists(os.path.join(GY, N, lanc, n))]
+                print('  KITÖLTENDŐ (lancok.tsv, %s): %s; ma: %s' % (self.lepes, x, lanc if van else 'a jel törlendő'))
+                x = lanc if van else ''
             ki += [x] if x else []
         return ki
 
@@ -744,8 +769,8 @@ class Futas:
             self.minoseg_rogzit(False)      # a naplómappák utáni alap: a beírandó listák így nem számítanak naplónak
             self.commit('F241-KI23.26: a minőségőr alapja a szálak naplómappái után, elfogadás nélkül')
             return 0
-        if self.lepes == 'proza':
-            return 0                         # mért (szótári) táblát nem ír
+        if self.lepes == 'proza' and not self.lancok():
+            return 0                         # mért táblát csak a nyolcadik lista lap-fele írhat (kapcsolatok.tsv)
         hiany, rossz = self.itelet_kesz()
         if rossz:
             raise Allj('„hiba” ítélet a mintában: a sor visszavonása a javitasok.tsv-be, név szerint, jóváhagyva; utána `javit %s`, és ugyanaz a '
@@ -817,7 +842,7 @@ def fejek(f):
         if not van:
             raise Allj('a rögzített fej nincs a repóban: ' + r['fej'])
     kc = tsv(itt('kodcommitok.tsv'))
-    s = [r for r in kc if r['lepes'] != 'ismert']
+    s = [r for r in kc if r['lepes'] != 'ismert' and r['mikor'] != 'ismert_lap']
     foltsor = next(r['fej'] for r in tsv(itt('bemenetek.tsv')) if r['szal'] == 'foltsor')
     ag = [x.split(' ', 1) for x in f.git('log', '--reverse', '--no-merges', '--format=%H %s', '%s..%s' % (ALAPLAP, foltsor)).split('\n') if x]
     ismert = {f.git('rev-parse', r['commit'] + '^{commit}').strip() for r in s}
@@ -829,7 +854,7 @@ def fejek(f):
         raise Allj('a kodcommitok.tsv nem fedi pontosan a foltsor-ágat')
     if 'ismert' not in ures:            # a nyolcadik lista a saját ágáról jön; ott a listamappán kívül csak besorolt kódcommit állhat
         fej = next(r['fej'] for r in tsv(itt('bemenetek.tsv')) if r['szal'] == 'ismert')
-        sorolt = {f.git('rev-parse', r['commit'] + '^{commit}').strip() for r in kc if r['lepes'] == 'ismert'}
+        sorolt = {f.git('rev-parse', r['commit'] + '^{commit}').strip() for r in kc if r not in s}
         for h in f.git('log', '--reverse', '--no-merges', '--format=%H', '%s..%s' % (ALAPLAP, fej)).split():
             kint = [x for x in f.git('diff-tree', '--no-commit-id', '--name-only', '-r', h).split('\n') if x and not x.startswith(ISMERT + '/')]
             if bool(kint) != (h in sorolt):
@@ -873,7 +898,7 @@ def javit(f, l):
     if 'iras' not in kesz or 'zaras' in kesz or a[-1]['lepes'] != l:
         raise Allj('javítani csak a futó lépést lehet, az `iras` fázisa után és a `zaras` előtt')
     f.lepes = l
-    lancok = f.lancok() if l not in ('elo', 'proza') else []
+    lancok = f.lancok() if l != 'elo' else []
     if f.fej() != a[-1]['fej'] and not f.csak_beallitas(a[-1]['fej'], lancok):
         raise Allj('a fa feje (%s) nem az utoljára rögzített (%s): `vissza` kell' % (f.fej()[:9], a[-1]['fej'][:9]))
     kezdet = f.lepes_kezdete()
@@ -920,7 +945,7 @@ def lepes(f, l, meddig):
     if any(LEPESEK.index(r['lepes']) > i for r in a):
         raise Allj('egy későbbi lépés már elindult')
     f.lepes = l
-    itelt = f.lancok() if 'minta' in kesz and 'minoseg' not in kesz and l not in ('elo', 'proza') else ()
+    itelt = f.lancok() if 'minta' in kesz and 'minoseg' not in kesz and l != 'elo' else ()
     if a and f.fej() != a[-1]['fej'] and not f.csak_beallitas(a[-1]['fej'], itelt) and not (l == 'proza' and 'bemenet' in kesz and 'iras' not in kesz):
         raise Allj('a fa feje (%s) nem az utoljára rögzített (%s): a megállt fázis nyoma, `vissza` kell' % (f.fej()[:9], a[-1]['fej'][:9]))
     for fz in FAZISOK:
@@ -938,12 +963,13 @@ def lepes(f, l, meddig):
         if fz not in ('bemenet', 'minoseg'):        # a próza írása előtt csak az ítélő fájlja lehet commitolatlan
             f.tiszta([REL + '/proza_elfogad.txt'] if (l, fz) == ('proza', 'iras') else ())
         if fz == 'iras' and l == 'proza':
-            if PROZA_KESZ not in f.git('log', '--format=%s', '%s..HEAD' % f.lepes_kezdete()):
+            # csak a hiánytalanul beírt próza után léphet tovább; a félbemaradtnál a beíró a már cserélt szövegen megáll (`vissza`)
+            if f.jel_vagy('proza_beirva') not in f.git('log', '--format=%H', '%s..HEAD' % f.lepes_kezdete()).split('\n'):
                 f.iras_proza()
             f.iras_proza_zar()
         elif fz == 'iras':
             getattr(f, 'iras_' + l)()
-        elif fz in ('meres', 'minta') and l in ('elo', 'proza') and not (l == 'proza' and fz == 'meres'):
+        elif fz in ('meres', 'minta') and l == 'elo':
             print('  nincs mérendő')
         else:
             kod = getattr(f, fz)()
