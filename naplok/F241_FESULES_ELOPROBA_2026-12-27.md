@@ -70,19 +70,24 @@ Az összefésült fán a CI-listán kívüli, nem lapgen tesztfájlok is lefutot
 
 ## 3. Ami a végén megállítaná: az F6
 
-A `ZAROMERES.md` 7. pontja szerint az F6 „a mainhez mérve értendő, és ott nem teljesül” (kapitányi döntés, 2026-12-27). **A mérés ennek ellentmond:** a mainhez mérve is teljesül. Az ok az `eszkozok/ki16_szamlalo/adat.py`, amelyet a `b08b0ca22` módosított. A `foproba.py kitol` a teljes kaput futtatja, és piros kapunál nem tol ki.
+A `ZAROMERES.md` 7. pontja szerint az F6 „a mainhez mérve értendő, és ott nem teljesül” (kapitányi döntés, 2026-12-27). **A mérés ennek ellentmond:** a mainhez mérve is teljesül. Két forrása van:
+
+- **ma:** az `eszkozok/ki16_szamlalo/adat.py`, amelyet a `b08b0ca22` módosított;
+- **a főpróba után még kettő:** az `elo` lépés felveszi a `2b8a8cf02` commitot, amely a `naplok/KI16_meres/` alá két új fájlt tesz (`KI16_7_1355_besorolas.tsv`, `KI16_7_1355_osszefoglalo.md`). Az E56 ezt a mappát is mérőnek veszi (mindkettőre lemérve).
+
+A `foproba.py kitol` a teljes kaput futtatja, és piros kapunál nem tol ki.
 
 | Út | Mérve | Ára |
 |---|---|---|
-| A) az `eszkozok/ki16_szamlalo/` a végleges PR-ban a main szerinti marad, a módosítása a kiadás után megy | az F6 megszűnik; a mérő tesztje zöld (58); az F1 és az F3 marad | egy visszaállító commit; az `--epit-l11` alapforrása a törölt táblára mutat, ezért addig csak `--forras` megadásával futtatható |
-| B) a mérő külön PR-ban, előbb a mainre (a kapu saját kijárata) | a mérő tesztje a mainen is zöld (59) | a mainen is friss lapmérés és alap-újramérés kell hozzá (F1, F3), a kiadás előtt |
+| A) az `eszkozok/ki16_szamlalo/` a végleges PR-ban a main szerinti marad, a módosítása a kiadás után megy; a két naplófájl a `naplok/KI16_meres/` mappán kívülre kerül | a mai fán az F6 megszűnik, a mérő tesztje zöld (58), az F1 és az F3 marad; a két fájl áthelyezése nincs kipróbálva | egy visszaállító és egy áthelyező commit, a hivatkozásokkal; az `--epit-l11` alapforrása a törölt táblára mutat, ezért addig csak `--forras` megadásával futtatható |
+| B) a mérő és a két naplófájl külön PR-ban, előbb a mainre (a kapu saját kijárata) | a mérő tesztje a mainen is zöld (59) | a mainen is friss lapmérés és alap-újramérés kell hozzá (F1, F3), a kiadás előtt |
 | C) egyszeri kivétel az F6 alól | – | kapulazítás; nem javaslom |
 
 **Javaslat: A.** A végén kevesebb mérést kér, és a mérő mai működését nem érinti: a módosítás a lista újraépítésének hibaüzeneteiről szól. A döntés a kapitányé vagy a szerkesztőé; én nem választottam.
 
 ## 4. A végleges PR előtt, sorrendben
 
-1. **Döntés az F6-ról** (3. pont). Az A út visszaállító commitja is csak a `proza` zárása után jöhet: előtte az `elo` lépés őre (2. sor) megállna rajta.
+1. **Döntés az F6-ról** (3. pont). Az A út commitjai is csak a `proza` zárása után jöhet: előtte az `elo` lépés őre (2. sor) megállna rajta.
 2. **A maint a főpróba előtt nem szabad befésülni.** Az `elo` lépés megáll, ha a `99f624faf` óta a `foproba/` mappán kívül bármi változott; a main 25 fájlja mind ilyen. Ezért ez az előpróba-ág sem lehet a főpróba alapja.
 3. A főpróba lánca (`elo` … `proza`) a VPS-en. A felhőből nem futtatható: öt rögzített commit nincs a GitHubon (`73149d5a8`, `f5036b9fc`, `6485141de`, `529ff7994`, `63ed8f5e1`).
 4. A `proza` zárása után, a `kitol` előtt: az `origin/main` befésülése. A `kitol` ezt a kód szerint megengedi; futtatva nincs.
@@ -108,7 +113,7 @@ A kérdezetteken túl: a #1525 és a #1510 a főpróba bemenete, önállóan ne 
 - A lapgen-tesztek, a lapgenerálás, a helylista-kapu (F282) és az olvasó-szerver tesztjei (nincs `pardes.db`).
 - A `push_elott.py --teljes` egyben; a lépései külön futottak. A `gitleaks` nem futott.
 - A `foproba.py kitol` a main befésülése után; csak a kódját olvastam.
-- Az öt, GitHubon nem lévő commit fájljainak ütközése a mainnel. A letölthető szálak közül mért öt (A, jelölés, nyolcadik lista, lapgátak, a foltsor távoli feje) nem érinti a main 25 fájlját.
+- Az öt, GitHubon nem lévő commit: ütköznek-e a mainnel, és írnak-e további mérőfájlt (F6). A letölthető szálak közül mért öt (A, jelölés, nyolcadik lista, lapgátak, a foltsor távoli feje) nem érinti a main 25 fájlját.
 - Független ellenőr ezt nem nézte.
 
 ## 7. Átadás
