@@ -771,7 +771,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
 ### D85 — átmeneti kötelező kapitány- és gazdacsere 500 ezer tokennél (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint): „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”; „ez csak átmeneti mivel csökkent a felügyeletem a gépnél”. Kapcsoló: `kemeny_csere` (`adat/kapu_modok.tsv`); a visszavétel a szerkesztő szavára. A #1478 beolvasztása: „Igen”.
-- **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után.
+- **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után. *(2026-12-27 óta a kapitány-utód jelre egyáltalán nem vár; a szerkesztő: „az utódnak nem kell várnia átvétel üzenetre , eztc töröld”; `.claude/commands/csere.md` „Csere-utód”. A gazda-utód rendje változatlan.)*
 - **A `CLAUDE.md` „Munkamód” 10. pontja** („Mehet”): a csere mondata bekerül, a 2026-12-13-i idézet kikerül; az idézet helye az `IRANY.md` „Így dolgozunk” szakasza.
 - **Érinti:** `MUNKAMENET.md` „Lépéshatári átadás”; a F241-D42 és D45 300 ezres átadóküszöbe változatlan.
 
@@ -782,7 +782,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
 ### D87 — sessionindítás, amíg a szerkesztő távolról dolgozik (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint): „Most a remote sessiont vesszük igénybe erre. Ez lesz az áthidaló”; a felhős szálakra: „Ha lehet párhuzamosan a felhőben”, „Én magam nyitnom”.
-- **Hatása:** új helyi sessiont a szerkesztő indít a távoli sessionjéből, a kapitány az indítószöveget készíti elő; felhős sessiont a szerkesztő maga nyit. Az automatikus átvétel (D85) munkája félretéve, csak a szerkesztő szavára folytatódik.
+- **Hatása:** új helyi sessiont a szerkesztő indít a távoli sessionjéből, a kapitány az indítószöveget készíti elő; felhős sessiont a szerkesztő maga nyit. Az automatikus átvétel (D85) munkája félretéve, csak a szerkesztő szavára folytatódik. *(A kapitány-utódra 2026-12-27 óta rendezve: l. D85.)*
 - **Érinti:** D85.
 
 ### D88 — a KI23.4 beolvasztójának bővítése a helyi gépen (a szerkesztő, 2026-12-23)

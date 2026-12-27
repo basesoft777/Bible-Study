@@ -400,8 +400,8 @@ GAZDA_KEMENY = 'Gazda: állj meg a lépés végén; a handoff legyen kész, szó
 GAZDA_KENYSZER = (' Ha a hátralévő munkád várhatóan nem fér bele %d ezerig, jelezd a kapitánynak: „UTÓD KELL (<lépés>)”; utódot te nem '
                   'indítasz. %d ezernél a hook csak a mentést, az átadót és a jelzést engedi (`eszkozok/kemeny_csere_or.py`).'
                   % (KENYSZER_KUSZOB // 1000, KENYSZER_KUSZOB // 1000))
-ORK_KENYSZER = ('Kapitány/orkesztrátor: írj átadót (csak a tervtáblában nem álló élő ügyek), és indíts EGY készenléti utódot '
-                '(`.claude/commands/csere.md` „Készenléti utód”); ha az app elutasítja, egy sorban mondd meg a szerkesztőnek, és kérd, hogy az '
+ORK_KENYSZER = ('Kapitány/orkesztrátor: írj átadót (csak a tervtáblában nem álló élő ügyek), és indíts EGY utódot, aki jel nélkül '
+                'átveszi a munkát (`.claude/commands/csere.md` „Csere-utód”); ha az app elutasítja, egy sorban mondd meg a szerkesztőnek, és kérd, hogy az '
                 'asztali alkalmazásból írjon; automatikus körben kártyát adj (`own_initiative`). %d ezernél a hook az átadáson kívül mindent '
                 'elutasít (`eszkozok/kemeny_csere_or.py`).' % (KENYSZER_KUSZOB // 1000))
 

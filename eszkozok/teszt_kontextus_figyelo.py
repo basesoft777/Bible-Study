@@ -229,7 +229,7 @@ class KuszobTeszt(unittest.TestCase):
             ork = kf.uzenet(310000, 300000, 1000000, 'orkesztrator', 'claude-opus-5-6')
             self.assertEqual('UTÓD KELL' in gazda, el)
             self.assertEqual('850' in gazda, not el)
-            self.assertEqual('EGY készenléti utódot' in ork, el)
+            self.assertEqual('EGY utódot, aki jel nélkül' in ork, el)
             self.assertEqual('kemény határ nincs' in ork, not el)
             self.assertIn('azonnal', kf.uzenet(310000, 300000, 400000, 'gazda', 'claude-sonnet-5'))
 
