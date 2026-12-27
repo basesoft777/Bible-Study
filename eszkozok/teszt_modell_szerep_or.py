@@ -113,21 +113,21 @@ class ModellSzerep(unittest.TestCase):
 
     def test_orkesztrator_effort(self):
         ork = 'Orkesztrátor · indult 2026-12-13 20:00 (előd után)'
-        for e in ('medium', 'high', 'xhigh', 'max'):
+        for e in ('high', 'xhigh', 'max'):
             self.assertEqual(ms.feldolgoz(be(ork, 'opus', effort=e)), (None, None), e)
-        for e in (None, 'low', 'ismeretlen'):
+        for e in (None, 'low', 'medium', 'ismeretlen'):
             u, f = ms.feldolgoz(be(ork, 'opus', effort=e))
             self.assertIsNotNone(u, e)
-            self.assertIn('effort: "medium"', u)
+            self.assertIn('effort: "high"', u)
             self.assertIn('eszkozok/modell_szerepek.json', u)
-            self.assertIn('set_session_effort self medium', u)
+            self.assertIn('set_session_effort self high', u)
 
     def test_kapitany_effort(self):
-        """F241-D53: a „Kapitány …” cím az orkesztrátor-sor: Opus, effort legalább medium."""
+        """F241-D53: a „Kapitány …” cím az orkesztrátor-sor: Opus, effort legalább high."""
         kap = 'Kapitány (F241) · indult 2026-12-21 20:10 (b7ad8861 után)'
-        self.assertIsNotNone(ms.feldolgoz(be(kap, 'sonnet', effort='medium'))[0])
-        self.assertEqual(ms.feldolgoz(be(kap, 'opus', effort='medium')), (None, None))
-        self.assertIn('effort: "medium"', ms.feldolgoz(be(kap, 'opus', effort='low'))[0])
+        self.assertIsNotNone(ms.feldolgoz(be(kap, 'sonnet', effort='high'))[0])
+        self.assertEqual(ms.feldolgoz(be(kap, 'opus', effort='high')), (None, None))
+        self.assertIn('effort: "high"', ms.feldolgoz(be(kap, 'opus', effort='medium'))[0])
 
     def test_modell_az_effort_elott(self):
         ork = 'Orkesztrátor · indult 2026-12-13 20:00'
@@ -136,9 +136,9 @@ class ModellSzerep(unittest.TestCase):
         self.assertIn('modellje', u)
         u, f = ms.feldolgoz(be(ork, 'sonnet'))
         self.assertIn('modellje', u)
-        self.assertNotIn('effort: "medium"', u)
+        self.assertNotIn('effort: "high"', u)
         u, f = ms.feldolgoz(be(ork, 'opus'))
-        self.assertIn('effort: "medium"', u)
+        self.assertIn('effort: "high"', u)
         self.assertIn('context: "fresh"', u)
 
     def test_ervenytelen_effort_min(self):
@@ -164,12 +164,12 @@ class ModellSzerep(unittest.TestCase):
                 x['effort_min'] = x['effort_min'].upper()
         ork = 'Orkesztrátor · indult x'
         self.assertIsNone(ms.vizsgal(ork, 'opus', sz, None, 'high')[0])
-        self.assertIn('effort: "medium"', ms.vizsgal(ork, 'opus', sz, None, 'low')[0])
+        self.assertIn('effort: "high"', ms.vizsgal(ork, 'opus', sz, None, 'low')[0])
 
     def test_effort_deny_nincs_idezet(self):
         """F241: az általános effort-deny a táblából hivatkozik az effort_min-re, szerkesztői idézet nélkül."""
         u, _ = ms.feldolgoz(be('Orkesztrátor · indult x', 'opus', effort='low'))
-        self.assertIn('`effort_min`-je: medium', u)
+        self.assertIn('`effort_min`-je: high', u)
         self.assertNotIn('Oreksztrátor mindig', u)
 
     def test_fork_effort_min_deny(self):
