@@ -159,12 +159,12 @@ class FolytatasTeszt(unittest.TestCase):
     def tearDown(self):
         self.t.cleanup()
 
-    def alagens(self, tokenek=200000, kor=600, nev='a1b2'):
+    def alagens(self, tokenek=200000, kor=600, nev='a1b2', stop='end_turn', utana=()):
         ido = datetime.datetime.fromtimestamp(self.MOST - kor, datetime.timezone.utc).isoformat().replace('+00:00', 'Z')
-        sor = {'type': 'assistant', 'timestamp': ido, 'message': {'role': 'assistant', 'model': 'claude-opus-5-6', 'usage': {
+        sor = {'type': 'assistant', 'timestamp': ido, 'message': {'role': 'assistant', 'model': 'claude-opus-5-6', 'stop_reason': stop, 'usage': {
             'input_tokens': 1000, 'cache_read_input_tokens': tokenek - 3000, 'cache_creation_input_tokens': 2000}}}
         with open(os.path.join(self.t.name, 'sid', 'subagents', 'agent-%s.jsonl' % nev), 'w', encoding='utf-8') as f:
-            f.write(json.dumps(sor) + '\n')
+            f.write(''.join(json.dumps(s) + '\n' for s in (sor,) + tuple(utana)))
 
     def kuld(self, cel='a1b2', uzenet='folytasd', agent=None):
         b = {'hook_event_name': 'PreToolUse', 'tool_name': 'SendMessage', 'transcript_path': self.atirat,
@@ -188,6 +188,31 @@ class FolytatasTeszt(unittest.TestCase):
             self.assertIsNone(self.kuld(), (tokenek, kor))
         self.alagens()
         self.assertIsNone(self.kuld(uzenet='folytatás szándékos: fél kész javítás\n…'))
+
+    @staticmethod
+    def sor(tipus, *blokkok):
+        return {'type': tipus, 'message': {'role': tipus, 'content': list(blokkok)}}
+
+    def hivas(self, nev):
+        return self.sor('assistant', {'type': 'tool_use', 'id': 't1', 'name': nev, 'input': {}})
+
+    def valasz(self, **k):
+        return self.sor('user', dict({'type': 'tool_result', 'tool_use_id': 't1', 'content': 'ok'}, **k))
+
+    def test_futo_alagens_atengedve(self):
+        for stop, utana in (('tool_use', (self.hivas('Bash'),)), ('tool_use', (self.hivas('Bash'), self.valasz())),
+                            (None, ()), ('end_turn', (self.sor('user', {'type': 'text', 'text': 'folytasd'}),)),
+                            ('tool_use', (self.hivas('SubagentHandback'),)),
+                            ('tool_use', (self.hivas('SubagentHandback'), self.valasz(is_error=True)))):
+            self.alagens(stop=stop, utana=utana)
+            self.assertIsNone(self.kuld(), (stop, utana))
+
+    def test_befejezett_alagens_elutasitva(self):
+        for utana in ((self.hivas('SubagentHandback'), self.valasz()),
+                      (self.sor('user', {'type': 'text', 'text': '[Request interrupted by user]'}),),
+                      ({'type': 'attachment'},)):
+            self.alagens(utana=utana)
+            self.assertIsNotNone(self.kuld(), utana)
 
     def test_mas_session_nev_hianyzo_es_serult_atirat(self):
         self.alagens(nev='local_abc')

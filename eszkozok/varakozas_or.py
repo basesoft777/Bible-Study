@@ -13,10 +13,14 @@ alatti, ciklus nélküli sleep nem várakozás. Heredoc-törzs, here-string és 
 `run_in_background` hívás nem számít és nem tiltott.
 
 Folytatás (PreToolUse, `SendMessage`, bármely hívótól): elutasít, ha a `to` ennek a sessionnek az alágense (van
-`<átirat>/subagents/agent-<to>.jsonl`), az utolsó üzenete 5 percnél régebbi ÉS a kontextusa (bemenet + gyorsítótár-olvasás
+`<átirat>/subagents/agent-<to>.jsonl`), BEFEJEZTE a futását, az utolsó üzenete 5 percnél régebbi ÉS a kontextusa (bemenet + gyorsítótár-olvasás
 és -írás) 150 ezer token fölött van: a folytatás az egészet újratöltené, friss alágens a jegyzetfájllal olcsóbb. Másik
 session (`local_…`), név, hiányzó átirat, bármely hiba: átenged. Szándékos kivétel: az üzenet első sora
-`folytatás szándékos: <ok>`.
+`folytatás szándékos: <ok>`. Befejezett: az alágens átiratának utolsó `user`/`assistant` sora (a) `assistant`,
+`end_turn` vagy `stop_sequence`, eszközhívás nélkül, (b) a `SubagentHandback` sikeres válasza, vagy (c) megszakítás
+(`[Request interrupted by user`). Minden más (függő eszközhívás, bármely más eszközválasz, új üzenet, `thinking`)
+futónak vagy eldönthetetlennek számít: átenged. A korlát: a saját háttérfutására körlezárással váró alágens
+befejezettnek látszik; a befejezés után, lezáró sor nélkül elhalt alágens futónak (átengedve).
 
 Elutasít (JSON `permissionDecision: deny`, 0 kilépési kód), ha a várakozó parancs előtt (a) az alágens összes
 várakozása elérte a 600 mp-et, vagy (b) egy cikluson kívüli sleep hosszabb 240 mp-nél.
@@ -287,8 +291,45 @@ def utolso_valasz_ideje(atirat, farok):
     return None
 
 
+def _blokkok(sor):
+    c = (sor.get('message') or {}).get('content')
+    if isinstance(c, str):
+        return [{'type': 'text', 'text': c}]
+    return [b for b in c if isinstance(b, dict)] if isinstance(c, list) else []
+
+
+def befejezett(atirat, farok):
+    """True csak akkor, ha az átirat vége bizonyítja, hogy az alágens futása lezárult (l. a docstring „Befejezett” szakasza)."""
+    with open(atirat, 'rb') as f:
+        f.seek(max(0, os.path.getsize(atirat) - farok))
+        sorok = f.read().decode('utf-8', errors='replace').split('\n')
+    utolso, atadasok = None, None
+    for sor in reversed(sorok):
+        try:
+            adat = json.loads(sor)
+            if adat['type'] not in ('user', 'assistant'):
+                continue
+        except (ValueError, KeyError, TypeError):
+            continue
+        if utolso is None:
+            utolso = adat
+            blokkok = _blokkok(adat)
+            if adat['type'] == 'assistant':
+                return ((adat.get('message') or {}).get('stop_reason') in ('end_turn', 'stop_sequence')
+                        and not any(b.get('type') == 'tool_use' for b in blokkok))
+            if any(str(b.get('text', '')).startswith('[Request interrupted by user') for b in blokkok):
+                return True
+            atadasok = {b.get('tool_use_id') for b in blokkok if b.get('type') == 'tool_result' and not b.get('is_error')}
+            if not atadasok:
+                return False
+        elif any(b.get('type') == 'tool_use' and b.get('name') == 'SubagentHandback' and b.get('id') in atadasok
+                 for b in _blokkok(adat)):
+            return True
+    return False
+
+
 def folytatas(bemenet, most):
-    """`SendMessage` egy régóta hallgató, nagy kontextusú alágensnek: elutasítás, különben None."""
+    """`SendMessage` egy befejezett, 5 percnél régebben hallgató, nagy kontextusú alágensnek: elutasítás, különben None."""
     be, atirat = bemenet.get('tool_input'), bemenet.get('transcript_path')
     if not isinstance(be, dict) or not atirat:
         return None
@@ -303,7 +344,9 @@ def folytatas(bemenet, most):
     ido = utolso_valasz_ideje(ut, kf.OLVASOTT_FAROK)
     if not tokenek or ido is None or tokenek <= FOLYTATAS_TOKEN or most - ido <= FOLYTATAS_KOR_MP:
         return None
-    return tilt('Ez az alágens %d perce hallgat, %d ezer tokennel: a folytatás a teljes kontextusát újratölti. Indíts friss '
+    if not befejezett(ut, kf.OLVASOTT_FAROK):
+        return None
+    return tilt('Ez az alágens befejezte a futását, %d perce hallgat, %d ezer tokennel: a folytatás a teljes kontextusát újratölti. Indíts friss '
                 'alágenst a jegyzetfájllal. Szándékos kivételnél az üzenet első sora: `folytatás szándékos: <ok>`. (F241, '
                 'eszkozok/varakozas_or.py)' % ((most - ido) // 60, tokenek // 1000))
 

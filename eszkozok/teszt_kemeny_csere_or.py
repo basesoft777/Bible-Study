@@ -115,7 +115,7 @@ class Hatar(Alap):
         for mod in ('figyelmeztet', None):
             self.kapcsolo(mod)
             self.van_utod()
-            self.assertFalse(os.path.exists(kc.allapot_fajl('s1')))
+            self.assertEqual(kc.allapot('s1'), {'utodok': {}})
             self.assertIsNone(self.pre(900000, 'Bash', {'command': 'ls'}))
             self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas()))
             self.assertIsNone(self.hook('UserPromptSubmit', 900000, prompt='x'))
@@ -686,6 +686,37 @@ class Levalasztas(Alap):
     def test_500_ezernel_a_detach_szabad(self):
         self.indit()
         self.assertIsNone(self.pre(500000, kc.DETACH, {'session_id': UTOD}))
+
+
+class LevalasztasKapcsoloNelkul(Levalasztas):
+    """A leválasztási kényszer `figyelmeztet`, hiányzó sor és hiányzó tábla mellett is áll; minden más marad kikapcsolva."""
+
+    def test_csak_a_detach_es_a_kivetelek(self):
+        for mod in ('figyelmeztet', None):
+            self.kapcsolo(mod)
+            super().test_csak_a_detach_es_a_kivetelek()
+        kf.KAPU_MODOK = os.path.join(self.d, 'nincs.tsv')
+        super().test_csak_a_detach_es_a_kivetelek()
+
+    def test_hibas_detach_is_felold(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_hibas_detach_is_felold()
+
+    def test_harom_elutasitas_utan_enged(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_harom_elutasitas_utan_enged()
+
+    def test_nem_kotelez(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_nem_kotelez()
+
+    def test_500_ezernel_a_detach_szabad(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_500_ezernel_a_detach_szabad()
+        self.assertIsNone(self.pre(900000, kc.DETACH, {'session_id': UTOD}))
+        self.levalaszt()
+        self.assertIsNone(self.pre(900000, 'Bash', self.LS))
+        self.assertEqual(kc.allapot('s1')['utodok'], {})
 
 
 class Bekotes(Alap):
