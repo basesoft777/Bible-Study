@@ -312,7 +312,7 @@ A csomagba sorolást a `python eszkozok/feladatok.py csomag <id> …` ellenőrzi
 | kapitány/orkesztrátor (Opus, 1M) | 300 ezernél átadó a repóba (csak a tervtáblában nem álló élő ügyek), csere a szerkesztő szavára, az utód a tervtáblából indul; a csere oka a költség: minden forduló a teljes kontextust olvassa | nincs; a 850 nem rá szól |
 | gazda (Opus, 1M) | 300 ezer után az első lépéshatáron (PR kész, KÉSZ elküldve) handoff (`/csere` alapmód), szól a kapitánynak, aki utódot indít; lépés közepén nem cserél | 850 ezer (állj meg a lépés végén; a tömörítés kb. 970 ezernél); odáig csak akkor megy, ha nincs készenléti utód, és a kapitány sem tud indítani, a handoffot ekkor is a küszöbnél írja |
 | mérő/kódoló gazda (Sonnet, 400k) | 300 ezernél azonnal handoff, új lépést nem kezd | a tömörítés kb. 368 ezernél (kb. 68 ezer tartalék) |
-| alágens | nincs; a jelentés rövid, a részlet fájlba (lent, „Alágens-brief, visszajelzés és üzenet az orkesztrátornak”) | — |
+| alágens | hosszú futásnál jegyzet és vége; 5 perc után 150 ezer fölött friss indul (`varakozas_or.py`) | — |
 
 Átmenetileg (amíg az `adat/kapu_modok.tsv` `kemeny_csere` sora `bukik`) kapitánynak, gazdának 500 ezer a kemény határ (`.claude/commands/csere.md` „Csere-utód”).
 

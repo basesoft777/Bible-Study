@@ -12,6 +12,12 @@ PostToolUseFailure (az eltelt idő hozzáadása). Csak alágensnél hat (`agent_
 alatti, ciklus nélküli sleep nem várakozás. Heredoc-törzs, here-string és idézett szöveg (commit-üzenet) nem számít.
 `run_in_background` hívás nem számít és nem tiltott.
 
+Folytatás (PreToolUse, `SendMessage`, bármely hívótól): elutasít, ha a `to` ennek a sessionnek az alágense (van
+`<átirat>/subagents/agent-<to>.jsonl`), az utolsó üzenete 5 percnél régebbi ÉS a kontextusa (bemenet + gyorsítótár-olvasás
+és -írás) 150 ezer token fölött van: a folytatás az egészet újratöltené, friss alágens a jegyzetfájllal olcsóbb. Másik
+session (`local_…`), név, hiányzó átirat, bármely hiba: átenged. Szándékos kivétel: az üzenet első sora
+`folytatás szándékos: <ok>`.
+
 Elutasít (JSON `permissionDecision: deny`, 0 kilépési kód), ha a várakozó parancs előtt (a) az alágens összes
 várakozása elérte a 600 mp-et, vagy (b) egy cikluson kívüli sleep hosszabb 240 mp-nél.
 Küszöbök: `PARDES_VARAKOZAS_OSSZES_MP`, `PARDES_VARAKOZAS_EGY_MP`. Állapot: `<temp>/pardes_varakozas/` (alágensenként
@@ -26,6 +32,7 @@ csoport vagy `bash -c "sleep 300 …" &`, és az ssh-val fájlba írt (`cat > x.
 Kézi próba:
     python eszkozok/varakozas_or.py --proba "sleep 300"
 """
+import datetime
 import json
 import os
 import re
@@ -45,6 +52,9 @@ ELOTAGOK = {'then', 'else', 'elif', 'if', '!', 'time', 'nohup', 'sudo', 'env', '
 SSH_ARGUMENTUMOS = set('BbcDEeFIiJLlmOopQRSWw')
 IDOTARTAM = re.compile(r'^(\d+(?:\.\d*)?|\.\d+)([smhd]?)$')
 SZORZO = {'': 1, 's': 1, 'm': 60, 'h': 3600, 'd': 86400}
+FOLYTATAS_KOR_MP, FOLYTATAS_TOKEN = 300, 150000
+ALAGENS_ID = re.compile(r'(?!local_)[A-Za-z0-9_-]+\Z')
+SZANDEKOS = re.compile(r'\s*folytatás szándékos:[ \t]*\S', re.IGNORECASE)
 
 
 def kuszob(nev, alap):
@@ -251,21 +261,64 @@ def ir(ut, allapot):
 
 
 def elutasitas(ok):
-    teendo = ('Teendő: a hosszú futás a háttérben menjen (`run_in_background`), ne várj rá sleep-pel; ha már elindult, '
-              'zárj jelentéssel (mi fut, hol a napló, miből látszik a vége), és a hívó folytatja. A várakozási keret '
-              'végleges, újrapróbálni felesleges; a sleep nélküli lekérdezés és a többi munka szabad. (F241, '
-              'eszkozok/varakozas_or.py: 5 perc után a prompt-gyorsítótár lejár.)')
+    teendo = ('Teendő: a futás a háttérben menjen (`run_in_background`); írd fájlba, mit kell a végén megnézni, a naplót '
+              'és a vége jelét, és fejezd be a munkádat. A várakozás a hívó háttérparancsa (`eszkozok/gepsor_var.py`), az '
+              'eredményt friss alágens értékeli. (F241, eszkozok/varakozas_or.py)')
+    return tilt('%s %s' % (ok, teendo))
+
+
+def tilt(ok):
     return {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
-                                   'permissionDecisionReason': '%s %s' % (ok, teendo)}}
+                                   'permissionDecisionReason': ok}}
+
+
+def utolso_valasz_ideje(atirat, farok):
+    """Az átirat végén az utolsó `assistant` sor ideje (epoch mp) vagy None."""
+    with open(atirat, 'rb') as f:
+        f.seek(max(0, os.path.getsize(atirat) - farok))
+        sorok = f.read().decode('utf-8', errors='replace').split('\n')
+    for sor in reversed(sorok):
+        try:
+            adat = json.loads(sor)
+            if adat['type'] == 'assistant':
+                return datetime.datetime.fromisoformat(adat['timestamp'].replace('Z', '+00:00')).timestamp()
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return None
+
+
+def folytatas(bemenet, most):
+    """`SendMessage` egy régóta hallgató, nagy kontextusú alágensnek: elutasítás, különben None."""
+    be, atirat = bemenet.get('tool_input'), bemenet.get('transcript_path')
+    if not isinstance(be, dict) or not atirat:
+        return None
+    cel = be.get('to')
+    if not isinstance(cel, str) or not ALAGENS_ID.match(cel) or SZANDEKOS.match(str(be.get('message') or '')):
+        return None
+    ut = os.path.join(os.path.splitext(atirat)[0], 'subagents', 'agent-%s.jsonl' % cel)
+    if not os.path.isfile(ut):
+        return None
+    import kontextus_figyelo as kf
+    tokenek = kf.utolso_adatok(ut, True)[0]
+    ido = utolso_valasz_ideje(ut, kf.OLVASOTT_FAROK)
+    if not tokenek or ido is None or tokenek <= FOLYTATAS_TOKEN or most - ido <= FOLYTATAS_KOR_MP:
+        return None
+    return tilt('Ez az alágens %d perce hallgat, %d ezer tokennel: a folytatás a teljes kontextusát újratölti. Indíts friss '
+                'alágenst a jegyzetfájllal. Szándékos kivételnél az üzenet első sora: `folytatás szándékos: <ok>`. (F241, '
+                'eszkozok/varakozas_or.py)' % ((most - ido) // 60, tokenek // 1000))
 
 
 def feldolgoz(nyers, most=None, mappa=None):
     """A hook-bemenet (bájtok) feldolgozása; a kimenet szótár (elutasítás) vagy None (átenged)."""
     try:
         bemenet = json.loads(nyers or b'{}')
-        if not isinstance(bemenet, dict) or not bemenet.get('agent_id'):
+        if not isinstance(bemenet, dict):
             return None
         eszkoz_nev = bemenet.get('tool_name')
+        if eszkoz_nev == 'SendMessage' and bemenet.get('hook_event_name', 'PreToolUse') == 'PreToolUse':
+            return folytatas(bemenet, time.time() if most is None else most)
+        if not bemenet.get('agent_id'):
+            return None
         if eszkoz_nev not in ('Bash', 'PowerShell'):
             return None
         eszkoz = bemenet.get('tool_input')

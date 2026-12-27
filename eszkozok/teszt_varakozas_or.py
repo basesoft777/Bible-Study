@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """teszt_varakozas_or.py -- a varakozas_or.py egységtesztje (F241). Futtatás: python eszkozok/teszt_varakozas_or.py"""
+import datetime
 import json
 import os
 import subprocess
@@ -50,6 +51,7 @@ class KapuTeszt(unittest.TestCase):
         ki = self.pre(parancs, **kw)
         self.assertIsNotNone(ki, parancs)
         self.assertEqual(ki['hookSpecificOutput']['permissionDecision'], 'deny')
+        self.assertIn('gepsor_var.py', ki['hookSpecificOutput']['permissionDecisionReason'])
         self.assertIn('run_in_background', ki['hookSpecificOutput']['permissionDecisionReason'])
 
     def atmegy(self, parancs, **kw):
@@ -144,6 +146,57 @@ class KapuTeszt(unittest.TestCase):
         self.assertEqual(json.loads(e.stdout.decode('utf-8'))['hookSpecificOutput']['permissionDecision'], 'deny')
         e = subprocess.run([sys.executable, szkript], input=b'\x00\x01', capture_output=True, timeout=20, env=kornyezet)
         self.assertEqual((e.returncode, e.stdout), (0, b''))
+
+
+class FolytatasTeszt(unittest.TestCase):
+    MOST = 1_800_000_000.0
+
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        self.atirat = os.path.join(self.t.name, 'sid.jsonl')
+        os.makedirs(os.path.join(self.t.name, 'sid', 'subagents'))
+
+    def tearDown(self):
+        self.t.cleanup()
+
+    def alagens(self, tokenek=200000, kor=600, nev='a1b2'):
+        ido = datetime.datetime.fromtimestamp(self.MOST - kor, datetime.timezone.utc).isoformat().replace('+00:00', 'Z')
+        sor = {'type': 'assistant', 'timestamp': ido, 'message': {'role': 'assistant', 'model': 'claude-opus-5-6', 'usage': {
+            'input_tokens': 1000, 'cache_read_input_tokens': tokenek - 3000, 'cache_creation_input_tokens': 2000}}}
+        with open(os.path.join(self.t.name, 'sid', 'subagents', 'agent-%s.jsonl' % nev), 'w', encoding='utf-8') as f:
+            f.write(json.dumps(sor) + '\n')
+
+    def kuld(self, cel='a1b2', uzenet='folytasd', agent=None):
+        b = {'hook_event_name': 'PreToolUse', 'tool_name': 'SendMessage', 'transcript_path': self.atirat,
+             'tool_input': {'to': cel, 'message': uzenet}}
+        if agent:
+            b['agent_id'] = agent
+        return kapu.feldolgoz(json.dumps(b).encode('utf-8'), most=self.MOST)
+
+    def test_regi_nagy_alagens_elutasitva(self):
+        self.alagens()
+        for agent in (None, 'masik'):
+            ok = self.kuld(agent=agent)['hookSpecificOutput']
+            self.assertEqual(ok['permissionDecision'], 'deny')
+            self.assertIn('friss', ok['permissionDecisionReason'])
+        self.assertIsNotNone(self.kuld(uzenet='folytasd\nfolytatás szándékos: x'))
+        self.assertIsNotNone(self.kuld(uzenet='folytatás szándékos:'))
+
+    def test_atenged(self):
+        for tokenek, kor in ((150000, 600), (200000, 300), (50000, 9000), (400000, 10)):
+            self.alagens(tokenek, kor)
+            self.assertIsNone(self.kuld(), (tokenek, kor))
+        self.alagens()
+        self.assertIsNone(self.kuld(uzenet='folytatás szándékos: fél kész javítás\n…'))
+
+    def test_mas_session_nev_hianyzo_es_serult_atirat(self):
+        self.alagens(nev='local_abc')
+        self.alagens()
+        for cel in ('local_abc', 'worker', 'worker [3fa9c1]', '../a1b2', 'nincs', '', None):
+            self.assertIsNone(self.kuld(cel), cel)
+        with open(os.path.join(self.t.name, 'sid', 'subagents', 'agent-a1b2.jsonl'), 'w', encoding='utf-8') as f:
+            f.write('{nem json\n')
+        self.assertIsNone(self.kuld())
 
 
 if __name__ == '__main__':
