@@ -345,6 +345,41 @@ class KapitanyUtod(Alap):
             self.assertIn('jelre nem vár', self.pre(310000, kc.INDITAS, self.inditas(cim=cim, prompt=GAZDA_PROMPT)) or '')
         self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=KAP + ' (kiadas után)', prompt='alap: x')))   # nem session-azonosító
 
+    def test_mintabriefrol_cimbeli_azonosito_nelkul_is_felismeri(self):
+        for host in (None, 'local_57acad8d-0c1f'):
+            if host:
+                os.environ[HOST] = host
+            for i, prompt in enumerate((kc.MINTA_PROMPT, 'alap: x\nCsere-utód vagy, jelre nem vársz.')):
+                sid, be = 's%s%d' % (bool(host), i), self.inditas(cim=KAP, prompt=prompt)
+                self.assertIn('nem előbb', self.pre(100000, kc.INDITAS, be, sid=sid) or '')
+                self.assertIsNone(self.pre(310000, kc.INDITAS, be, sid=sid))
+                self.post(kc.INDITAS, be, valasz(KAP), sid=sid)
+                self.assertEqual(kc.allapot(sid)['utodok']['kapitany']['id'], UTOD)
+                self.assertIn('Már van', self.pre(310000, kc.INDITAS, be, sid=sid) or '')
+
+    def test_masik_kapitany_utodja_nem_a_hivoe(self):
+        os.environ[HOST] = 'local_57acad8d-0c1f'
+        idegen = 'Kapitány (másik) · indult 2026-12-27 14:00 (cccccccc után)'
+        for prompt in ('alap: x', kc.MINTA_PROMPT):
+            be = self.inditas(cim=idegen, prompt=prompt)
+            for tokenek in (100000, 310000):
+                self.assertIsNone(self.pre(tokenek, kc.INDITAS, be))
+            self.post(kc.INDITAS, be, valasz(idegen))
+            self.assertEqual(kc.allapot('s1')['utodok'], {})
+        sajat = self.inditas(prompt='alap: x')   # a saját azonosító a címben: a prompttól függetlenül az övé
+        self.assertIn('nem előbb', self.pre(100000, kc.INDITAS, sajat) or '')
+        self.post(kc.INDITAS, sajat, valasz(UKAP))
+        self.assertEqual(kc.allapot('s1')['utodok']['kapitany']['id'], UTOD)
+        os.environ.pop(HOST)   # ismeretlen saját azonosító: a cím nem dönt, mint a mainben
+        self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas(cim=idegen, prompt='alap: x'), sid='s2'))
+
+    def test_atnevezett_es_cim_nelkuli_session(self):
+        w = {'file_path': 'a'}
+        self.assertIsNone(self.pre(50000, 'Write', w, cimek=(UKAP, 'Beszélgetés'), sid='a1', uzenetek=(GAZDA_PROMPT,)))
+        self.assertIsNotNone(self.pre(50000, 'Write', w, cimek=(UGAZDA, 'Beszélgetés'), sid='a2', uzenetek=(GAZDA_PROMPT,)))
+        self.assertIsNotNone(self.pre(50000, 'Write', w, cimek=(), sid='a3', uzenetek=(GAZDA_PROMPT,)))
+        self.assertIsNone(self.pre(50000, 'Write', w, cimek=(), sid='a4', uzenetek=(kc.MINTA_PROMPT,)))
+
     def test_gazda_kapitany_utodot_nem_indit(self):
         self.assertIn('UTÓD KELL', self.pre(310000, kc.INDITAS, self.inditas(), cimek=(GAZDA,), sid='g') or '')
 
