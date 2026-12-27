@@ -23,9 +23,9 @@ Az ág commitjai a beírás sorrendjében. A főpróba lépésenként veszi át 
 | próza | `0d4f8e3b0` | naplómappa |
 | várt értékek | `a721d3c9c`, `009593331` | a 4. pont tesztfoltja; a jellista beírása után zöld, ezért a jellista lépése után veendő át |
 | várt értékek (adat-okok) | `68ff11189` | két várt érték, a `ki16_7.tsv` beírása után |
-| kapuk | `4df0aad64`, `cdf8fd7c4`, `e55469b24` | az adat-mérő a main változata (E56 F6); a nulla-mérce két lapra (D112); az ág öt döntése |
+| kapuk | `4df0aad64`, `cdf8fd7c4`, `e55469b24`, `56e1f6dfe` | az adat-mérő a main változata (E56 F6); a nulla-mérce két lapra (D112); az ág öt döntése |
 
-A `KODSOR.tsv` sorai a tényleges átvétel sorrendjében állnak. A 25 commit tiszta klónon, ebben a sorrendben átvéve: ütközés 0, a végeredmény a `foproba/` mappán kívül az ág fejével azonos.
+A `KODSOR.tsv` sorai a tényleges átvétel sorrendjében állnak. Az első 25 commit tiszta klónon, ebben a sorrendben átvéve: ütközés 0, a végeredmény a `foproba/` mappán kívül az ág fejével azonos.
 
 **Az adatrészek** (`adat/*.tsv`, a naplótáblák, a beolvasztó `atemelt_naplok.tsv` jegyzéke) nincsenek az ágon. A `felrak.py . adat …` az eredeti foltokból illeszti őket az aktuális fára; kész adatfolt azért nincs eltéve, mert a B jegyzéksora a futás alap-commitjának hash-ét hordozza.
 
@@ -121,7 +121,9 @@ A teljes, lefuttatott parancssor: `szaraz_futas.sh` (`a b c jel1 jel2 jel3 jel4 
 6. **Független ellenőr** a 2. pont nyolc feloldását, a 3. pont kódját, a tesztfoltokat és a 10. pontot még nem nézte.
 7. **Külön mérő-PR a KI26.3 előtt:** a `folt/ki16_szamlalo_l11_vedelem.patch` (az `--epit-l11` forráskényszere és tesztje) a mainre; addig az L11-lista nem építhető újra.
 8. **Új lelet, döntést kér: az `ellenoriz.py` 50. szabálya a jelek beírása után SÉRTÉS (3), a kilépési kód 1;** a `99f624faf`-on RENDBEN. Már a `jel4` állapoton áll, tehát nem a kiegészítés okozza. (a) H1558 sz2: a rövidítőjel a helyére került („׳י” → „י׳”), ezért a szabály kivételsora elavult, és a hely kivétel nélkül maradt (2 tétel). (b) H6307 sz3: a hamis „[…]” jel visszavonása (DT-F241kibdbe) után a szabály a jel hiányát hibának látja. A főpróba PR-ja előtt a szabály kivétellistája (`naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv`) igazítandó; nem nyúltam hozzá.
-9. **ALVIL-001:** a Ján 11:31 és az Mk 7:26 egyverses sora a mai, többes számú szöveggel íródik be; az ALVIL-lap generálása ezen megállna (F283-kapu). A főpróba négy lapját nem érinti.
+9. **E56 F6, döntést kér:** az `adat.py` visszaállítása a main felé rendezi az F6-ot, de a gyűjtőághoz (`99f624faf`) mérve maga lesz mérőváltozás a lapbemenettel egy diffben, ezért a főpróba-ág gyűjtőágra menő PR-ja F6 HIBA-t kap.
+10. **Kiosztott helyőrző a Károli-hálóban, döntést kér:** a `csere.tsv` 34 új sorának forrás-mezője „DT-F123o minta”, ez a DT564 régi neve. A kapu (F244, E26) a hozzáadott sorban bukik rajta, a beírás után a `jeloltek.tsv`-ben is. A `b282db156` listájában így áll, ezért nem írtam át; a gyűjtőág `jeloltek.tsv`-jében is 27 ilyen sor van. Ugyanez az E26 a próza-előkészítés három sorában a DT-F241kpa hivatkozásra.
+11. **ALVIL-001:** a Ján 11:31 és az Mk 7:26 egyverses sora a mai, többes számú szöveggel íródik be; az ALVIL-lap generálása ezen megállna (F283-kapu). A főpróba négy lapját nem érinti.
 
 ## 10. A kiegészítés (2026-12-26, este)
 `scope=a jelek utáni állapottól az okok és a jeloles lépés | forras=szaraz_futas.sh, allapot.py eldobható VPS-klónon | ts=2026-12-26`
