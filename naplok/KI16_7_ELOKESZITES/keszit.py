@@ -26,6 +26,8 @@ sys.path.insert(0, os.path.join(GY, 'naplok', 'INDOK_ITELET'))
 import karoli_halo as K  # noqa: E402
 
 TS = '2026-12-24'
+# a kiosztott helyőrző az új keresési mezőben a végleges számával áll (szamkiosztas_naplo.tsv); a régi mező sha1-e változatlan
+KIOSZTOTT = {'DT-F123o': 'DT564'}
 FEJ = ['sorsa', 'id', 'regi_igehely', 'jelolt_tipus', 'cel_id', 'regi_sor', 'regi_indoklas_sha1', 'regi_versszam',
        'uj_igehely', 'uj_versszam', 'versek', 'fajta', 'bizonyossag', 'strong', 'magyar_szo', 'regi_indoklas',
        'uj_indoklas', 'regi_forras_kereses_sha1', 'uj_forras_kereses', 'uj_karoli_szo', 'nyitott', 'proveniencia']
@@ -309,6 +311,8 @@ def csere(ad):
                 mm = K.to_minta(m, r['blokk'])
                 ksz = '; '.join(collections.OrderedDict.fromkeys(
                     x for v in vs for x, _ in K.elofordulasok(ad.karoli[v], mm)))
+            for helyorzo, szam in KIOSZTOTT.items():
+                ujfk = ujfk.replace(helyorzo, szam)
             ki.append(['megmarad' if k == gazda else 'uj'] + kozos + [
                 hely, str(n), '; '.join(vs), 'egyverses' if n == 1 else 'többverses', b, strongok, '; '.join(sz), regi,
                 uj, sha1(fk), ujfk, ksz, ny, pr])
