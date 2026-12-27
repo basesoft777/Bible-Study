@@ -462,6 +462,8 @@ jobs:
           K25=$?
           # F241-NEGY-KAPU: uzenet_hossz_or, kapitany_olvasas_figyelo, minimax_iras_or, session_szerep_kozos
           python eszkozok/teszt_negy_kapu.py
+          # F241: az alagens-varakozas kapuja (varakozas_or.py)
+          python eszkozok/teszt_varakozas_or.py
           K26=$?
           # F241: az 500 ezres kotelezo session-csere hookja (kemeny_csere_or.py), a kapcsolo mindket allasaban
           python eszkozok/teszt_kemeny_csere_or.py
