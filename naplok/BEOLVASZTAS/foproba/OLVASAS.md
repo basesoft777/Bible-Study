@@ -11,7 +11,7 @@ python naplok/BEOLVASZTAS/foproba/foproba.py olvaso --munka <MUNKA> --lapok <LAP
 Olvasó csak akkor indul, ha a parancs **0-s kóddal** ezt írja ki: „OLVASÁS INDÍTHATÓ: lapfej=…, főpróba-fej=…”. A kimenet szó szerint az olvasók briefjébe kerül. A parancs azt méri, hogy
 
 - a `bemenetek.tsv` minden rögzített feje megvan, és a listák bájtra ezeké a fejeké;
-- mind a nyolc lépés (az előkészítő és a hét beírás) le van zárva, és a táblák az utolsó sha256-jegyzék szerint állnak;
+- mind a kilenc lépés (az előkészítő és a nyolc beírás) le van zárva, és a táblák az utolsó sha256-jegyzék szerint állnak;
 - a lapok `FEJ` fájlja a főpróba-ág commitja, az utolsó lezárt lépés után készült, és azóta csak mérési fájl változott;
 - a lapok sha256-ja az, amelynek a hibaszáma az `adat/lap_hibaszam.tsv`-ben áll.
 
@@ -37,7 +37,7 @@ Bármely más kimenetnél olvasó nem indul; a hiányzó lépést kell előbb p�
 >
 > **Kimenet:** `<KI>`; első sora: „LELET: <n> (hamis vagy félrevezető: a, alaki: b)”. Utána táblázat, súly szerint: ssz. | sorszám(ok) | szakaszcím | szó szerinti idézet | mi a baj, egy-két mondatban | fajta (hamis / félrevezető / alaki) | biztos vagy igazolandó | mi igazolja. A végén a ténylegesen olvasott sortartomány, és amit nem néztél meg. Egyszer olvasol.
 
-**Eltéréslista:** az Opus-olvasó a leletei leadása **után** megkapja a `<LAP>_elteres_indulo.md`-t (a hét beírás hatása), és ami abból jön, az külön, „eltéréslista” jellel áll, hogy a két olvasó eredménye összevethető maradjon. *A kapitány megerősítésére vár.*
+**Eltéréslista:** az Opus-olvasó a leletei leadása **után** megkapja a `<LAP>_elteres_indulo.md`-t (a nyolc beírás hatása), és ami abból jön, az külön, „eltéréslista” jellel áll, hogy a két olvasó eredménye összevethető maradjon. *A kapitány megerősítésére vár.*
 
 A külső olvasó indításának útja és korlátai: `.claude/commands/codex-biralat.md`, `sablonok/KULSO_FELADAT_SABLON.md`.
 
@@ -55,9 +55,9 @@ A külső olvasó indításának útja és korlátai: `.claude/commands/codex-bi
 >
 > **Kimenet:** jelentés; első sora: „IGAZOLT: <n> (hamis: a, félrevezető: b, alaki: c); új: d, visszaesés: e; cáfolt: f”; külön sorban, hány ismert, a lapon látszó hamis vagy félrevezető helyet talált meg legalább az egyik olvasó. Mellé `eredmeny.tsv`: `lap, sor, idezet, suly, ki_talalta, igazolas, ok_helye, latszik, uj_e, javasolt_kimenet, dontes`. Javítást nem írsz, új keresést nem indítasz.
 
-## 4. Név szerinti helyek: **csak az igazoló kapja** (kapitányi döntés, 2026-12-26)
+## 4. Név szerinti helyek: **csak az igazoló kapja, az olvasók nem** (kapitányi döntés, D116: „egymás leletei nélkül”)
 
-Ok: a megnevezett hely odavezeti az olvasót, és nem derül ki, hogy olvasóként is feltűnik-e. A tervsor (KI23.26, 6. pont) az olvasónak szánta; az itteni sorok az igazoló ellenőrző listája. Helyenként: „pótlás”, „[…]”, „marad, indokkal” vagy „rendben”; ha a lapon nem látszik, azt kell odaírni. A teljes ismert lista (203 sor): a kapitány jegyzetmappájában, `OLVASAS_ISMERT_HELYEK_2026-12-26.tsv`.
+Az Opus-olvasó és a külső olvasó sem ezt a listát, sem a teljes ismert listát, sem a nyolcadik beírás listáját nem kapja meg, a leletei leadása után sem. Ok: a megnevezett hely odavezeti az olvasót, és nem derül ki, hogy olvasóként is feltűnik-e. A tervsor (KI23.26, 6. pont) az olvasónak szánta; az itteni sorok az igazoló ellenőrző listája. Helyenként: „pótlás”, „[…]”, „marad, indokkal” vagy „rendben”; ha a lapon nem látszik, azt kell odaírni. A teljes ismert lista (203 sor): a kapitány jegyzetmappájában, `OLVASAS_ISMERT_HELYEK_2026-12-26.tsv`.
 
 ### HAMART-001
 | Hely | Mit kell nézni | Alap |

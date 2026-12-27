@@ -1,6 +1,6 @@
 # Zárómérés (F241-KI23.26, 4. lépés; D115, D116)
 
-Minden mérés **egyszer** fut, a főpróba-ág végső fején, miután mind a hét beírás lezárult. Itt csak a parancs és az összevetés áll; ebből semmi nem futott le. Ami bukik, arra egy javítás jut; a második megállásnál a szerkesztő dönt.
+Minden mérés **egyszer** fut, a főpróba-ág végső fején, miután mind a nyolc beírás lezárult. A `VEG` rögzítése után csak mérési fájl változhat: az 5. pont lapjai után minden más fájl a `foproba.py olvaso` módot megállítja. Itt csak a parancs és az összevetés áll; ebből semmi nem futott le. Ami bukik, arra egy javítás jut; a második megállásnál a szerkesztő dönt.
 
 ```
 FA=~/wt-f241-foproba                       # a főpróba munkafája a VPS-en, tiszta, a végső fejen
@@ -23,7 +23,7 @@ A gépsor három helyet ad; két **kizárólagos** futás egymás után megy, ak
 | 5 | lapgenerálás, induló és végállapot | **kizárólagos**, kettő | 6–8 | két lap 106 mp; a mind a kilenc motívum nincs mérve |
 | 6 | eltéréslisták | sor nélkül | bármi | másodpercek (próbalap) |
 | 7 | E51-számlálók, E56-hibaszám, PROZA-TENY kézzel | rendes; az 5. után | 3, 4 | nincs mérve |
-| 8 | visszavonási próba | rendes | 3–5 | a két visszavonás 25 mp (az A után); a 13 napló utómérése l. a futólap `jeloles` sorát |
+| 8 | visszavonási próba | rendes | 3–5 | a két visszavonás 25 mp (az A után); minden napló utómérése l. a futólap `jeloles` sorát |
 | 9 | a vak minták összesítése | sor nélkül | bármi | – |
 
 Javasolt rend: 2 → (3 → 4a → 4b → 5a → 5b egymás után, `--hatul` nélkül) és mellette 8, 9; az 5b után 6, 7; végül a 7. mérési commitja után csak a gyors E2–E39 (10. pont), nem újabb teljes kapu.
@@ -91,7 +91,7 @@ cd $FA && $SOR --leiras "F241 zaromeres: szamlalok" -- $PY eszkozok/szamlalo_pon
 $PY eszkozok/szamlalo_pontossag.py --allapot
 ```
 - Újra kell mérni, mert a beírás változtatja (B-szál 8/b, D114): `THAYER-FORRAS-OCR`, `THAYER-NEVALAK-ANGOL`, `THAYER-SZORA`, `THAYER-IDEZOJEL-ANGOL`, `THAYER-TSV-SZOVEGVESZTES`; továbbá minden ok, amelynél a `--futtat` a tárolttól eltérő számot ad. Okonként a `szamlalo-ellenor` ír mérőtáblát, utána `--meres … --sor <OK>`.
-- Új sor: `BDB-HAMIS-SZAKASZ`. A jelölés `hibaokok_sor.tsv`-je régi számot hordoz (708 / 582); a beírandó érték a mért: jel 710, név szerint nyitott 807 (a jelölés lépésének kimenete adja), és vele az `adat/SEMA.md` „a beírásig az oszlop hiányzik” mondata.
+- Új sor: `BDB-HAMIS-SZAKASZ`. A jelölés `hibaokok_sor.tsv`-je régi számot hordoz (708 / 582); a beírandó érték a mért: jel 710, név szerint nyitott 807 (a jelölés lépésének kimenete adja). Az `adat/SEMA.md` „a beírásig az oszlop hiányzik” mondata nem itt javul, hanem a `jeloles` lépésben (`utofolt/jeloles_sema_folytatas.patch`): a lapgenerálás után írva az `olvaso` mód a lapokat elavultnak venné.
 
 **A PROZA-TENY 0-ja nem bizonyíték.** A számláló mintája „`<N>, illetve <M> vers`” alakot keres; az elfogadott mondat „571, illetve 71 **olyan** vers”, erre vak (3. ellenőr, K2). Két út:
 
@@ -108,7 +108,7 @@ grep -c 'Úr nevét hívó 1Kir 18:24' $KI/lap_veg/lexikon/ISTENTISZT-001_TUDOMA
 A második keresés más 573-at is hozhat (pl. találatszámot); minden sorát el kell olvasni. A 571 és a 71 igazolása: `naplok/KI16_8_ELOKESZITES/meres.py`.
 
 ## 8. Visszavonási próba (eldobható klónon)
-Azt méri, hogy egy A-sor a rá következő hat beírás után is visszavonható, és semmi más nem mozdul.
+Azt méri, hogy egy A-sor a rá következő hét beírás után is visszavonható, és semmi más nem mozdul.
 ```
 git clone -q --shared $FA $KI/vissza && cd $KI/vissza && git remote set-url --push origin TILTVA
 for AZON in lxx-00001 lsj-00001; do L=${AZON%%-*}
@@ -121,7 +121,7 @@ rm -rf $KI/vissza
 ```
 **Kész, ha** mindkét visszavonás elutasítás nélkül fut, a `git diff` csak a két naplót és a két táblát (`konkordancia/Macula_heber_Birak.tsv`, `konkordancia/LSJ_teljes.tsv`) érinti, és minden napló utómérése RENDBEN. Az LSJ-sornál a `adat/lsj_forras_javitas.tsv` `modul_hash`-ét is vissza kellene állítani (A-szál, `A_SZAL_PROBA.md`): a `lsj_forras_javit.py --ellenoriz` ezért itt a G0111-re hibát ad; ez a próbában várt.
 
-**Kipróbálva** az A lépés után, eldobható klónon (2026-12-26): mindkét visszavonás 0 elutasított, 17 és 8 mp; pontosan a fenti négy fájl változott; a két napló utómérése RENDBEN. A többi hat beírás utáni állapoton ez még nem futott.
+**Kipróbálva** az A lépés után, eldobható klónon (2026-12-26): mindkét visszavonás 0 elutasított, 17 és 8 mp; pontosan a fenti négy fájl változott; a két napló utómérése RENDBEN. A többi hét beírás utáni állapoton ez még nem futott.
 
 ## 9. Vak minta láncanként
 A minták a beírás lépéseiben készülnek és kapnak ítéletet, mert a minőségőr ítélet nélkül nem rögzít új alapot (`MINOSEGOR.md` 3. pont). Itt csak az összesítés fut:

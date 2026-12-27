@@ -46,16 +46,16 @@ python eszkozok/minoseg/minoseg.py rogzit \
 
 **Nem fogadja el:** az értékhez kötött, tehát más adatra ugyanez a parancs megáll. **Amit a jóváhagyás jelent:** ezek a hibák innentől az alap részei, a minőségőr többé nem jelzi őket. Az alternatíva (friss minták: 2105 + 317 + 150 + 165 sor vak ítélete) a főpróba egyik kérdésére sem felel.
 
-**Jóváhagyás módja:** az `elfogadas.tsv` `jovahagyta` mezője (név, nap) a kilenc `elo` sorban, commitolva. „-” mellett az éles menet megáll.
+**Jóváhagyva:** kapitány (local_fbf4409b), 2026-12-27, a kilenc `elo` sor. **Módja:** az `elfogadas.tsv` `jovahagyta` mezője (név, nap) a kilenc `elo` sorban, commitolva. „-” mellett az éles menet megáll.
 
 ## 3. Lépésenként
 **A lépésenkénti hívás minta nélkül megáll** (mérve a 6. pontban). Hiányzó, üres vagy részben megítélt mintánál az `ellenoriz` és a `rogzit` is 1-es kódú. Ezért a futólap minden szótári lépés után mintát kér, és a következő lépés csak a rögzítés után indul:
 
 1. vak minta a lépés minden láncára (`lancok.tsv`, `minta` oszlop), commit; a `minta_mind.py` egy méréssel sorsolja mindet, bájtra ugyanazt adja, mint láncanként a `minoseg.py minta --lanc <lánc> --iro claude-opus-5-6`;
-2. független ítélet: friss Opus, nem az író; csak az `itelet` (`jo` vagy `hiba`), az `itelo` és a `megjegyzes` mezőt tölti;
+2. független ítélet: friss Opus, nem az író; csak az `itelet` (`jo` vagy `hiba`), az `itelo` és a `megjegyzes` mezőt tölti; az `itelo` alakja „fuggetlen-ellenor (vak ítélő; claude-opus-5-6)”, mert az író nevével azonos ítélőt az M4 elutasítja;
 3. `rogzit`, csak a lépés saját, jóváhagyott párjával. A `rogzit` minden mércét lemér, ezért külön `ellenoriz` nem kell.
 
-„hiba” ítéletnél a sor visszavonva, név szerint nyitva, a minta törölve és újra sorsolva; a lista nem készül újra (D115 3.).
+„hiba” ítéletnél a sor visszavonva, név szerint nyitva, az elavult minta újra sorsolva; a lista nem készül újra (D115 3.). Az útja: `javitasok.tsv` és `foproba.py javit` (`FUTOLAP.md` 3.).
 
 **Két buktató, a vezérszkriptben kezelve:**
 - A szálak naplómappáiban a beírandó listáknak is van `tabla` és `kulcs` oszlopa, ezért a minőségőr naplónak, külön láncnak (pl. `csere`) olvassa őket: új mintát kérne, és a be nem írt sort is naplózottnak venné (az A foltja csak a `tobbi` mappát veszi ki). Megoldás: a naplómappák átvétele **után**, a beírás előtt egy második `rogzit` fut, elfogadás nélkül; az alapban már álló sor nem számít.
@@ -73,6 +73,8 @@ Eldobható klónon, a beírt állapoton mérve; az érték a futás napjától f
 | `jel` | `ki23_7j:M5=18-04bc359e` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 424 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
 | `jel` | `ki23_7k:M5=2-e712ba57` | a jellista két helye (H5704/5, H6605/3) a „[…]” jel mellett; betűsort a 293 csere sem változtat |
 VEG_PAROK
+
+**Az `adatok`, az `ismert`, a `jeloles` és a `proza` lépésnek nincs sora, mert ott a minőségőrnek még nincs mérése:** a két régi lépés beírt állapotán a `rogzit` futásának a próbákból nincs nyoma (helye a fenti VEG_PAROK), a nyolcadik lista pedig nem kész (a lap-fele a `proza` lépésben ír egy mért táblát, a `kapcsolatok.tsv`-t). A hiány tehát nem azt jelenti, hogy nem lesz pár. A száraz menet `rogzit` hívása a meg nem nevezett bukást kész párként írja ki; az új sor indokkal, `-` jóváhagyással kerül az `elfogadas.tsv`-be. Az `a`–`jel` hat párját is a kapitány hagyja jóvá, a száraz menet után.
 
 Ami nem elfogadással, hanem naplósorral záródik: a B hat fej-címkéje, az átváltás 233 sorából a más lánc által nem fedettek, a kézi szakaszcím, a jelölés újragenerált sorai (`kieg_ir.py`). A szkript csak a megnevezett táblában ír naplósort, és más naplózatlan változásnál megáll.
 
