@@ -64,7 +64,7 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | `adatok` | `b282db156` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
 | `ismert` | `ISMERT_FEJ` | `--lanc ismert`; `ismert/beir_ismert.py --lepes ismert_szotar` | ISMERT_SZOTARI_CSERE; ISMERT_ZAROSOR | `ismert` (ha van szótári sora) és a közös cellát író naplók | ISMERT_NEGY | új 0 |
 | `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; H7235-folt; a séma mondata; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **minden napló** (13, és az `ismert`, ha van) | – | JELOLES_OLV |
-| `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap`; újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; ISMERT_LAP_ZAROSOR | – | – | `teszt_resek.py` |
+| `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap` és két foltja (kód, teszt); újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; ISMERT_LAP_ZAROSOR | – | – | `teszt_resek.py` |
 
 **Mért idők** (VPS, eldobható klón, más futások mellett; másodperc):
 
@@ -80,7 +80,7 @@ IDO_TABLA
 - **`jel`:** hat al-lépés, külön commitokkal: átváltás; címketábla; a H6307 visszavonása; majd a négy lista, mindegyik után újragenerált táblák; a jellista után a rafe-lista (`vart_levezet.py`) és a várt értékek tesztfoltja. Az átváltás nem írhat szöveget; a 233 sorát az `atvaltas_ellenoriz.py` a tételes listához méri. Lista nem készül.
 - **`adatok`:** előbb a szótári lista (47), aztán a kizárások. Az `ellenoriz.py`-nak a beírás előtt kell futnia; utána szükségszerűen hibát ad.
 - **`ismert`:** a szerkesztő által jóváhagyott ismert javítások (a nyolcadik beírás), a saját águk listájából és beírójával (`ismert/beir_ismert.py`), **két félben**:
-  - **szótári fél, itt, a jelölés előtt:** a `csere/ismert_szotar.tsv` a közös beolvasztóval, tanúkapuval (`ismert` lánc), és a `lap_csere.tsv` `ismert_szotar` sorai (TBESG-jelentés, címketábla). Az utóbbiakat a beolvasztó nem ismeri, ezért kiegészítő naplót kapnak.
+  - **szótári fél, itt, a jelölés előtt:** a `csere/ismert_szotar.tsv` a közös beolvasztóval, tanúkapuval (`ismert` lánc), és a `lap_csere.tsv` `ismert_szotar` sorai (címketábla), amelyek kiegészítő naplót kapnak. **A TBESG-sor (I25, G1093, `adat/forditasok.tsv`) így nem írható:** a láncok visszajátszása a táblát pontosan alap + naplónak várja, a nyers sorcsere után mindegyik elbukik (mérve); a szkript az írás előtt megáll. L. 6/2.
   - **lap-fél, a `proza` lépésben:** a `lap_csere.tsv` `ismert_lap` sorai (motívum-, előfordulás-, jelölt-, ok-, sablontábla, kézi próza).
   - **A kézi próza és a 18 mondat:** a két lista egy mondatban ér össze (HM103, a november 12-i számok), ezért kötött a sorrend: a lap-fél régi oldala a 18 mondat beírása utáni állapot. Előtte futtatva megállna; ha a `proza` listája változik, a `lap_csere.tsv` is újra készül. A `zaras.py` csak ítélettel rendelkező mondatot enged át: az Ézs 24:5-6 új mondatainak és a HM103 új alakjának a KI16.8 két táblájába is be kell kerülnie, még a zárás előtt; a lista ezt hozza. Mérve a készülő listával, kis fán (a Károli-háló, a #1355 és a 18 mondat után): hiba 0, ítélet nélküli mondat 0.
   - **A `jeloles` zárt sorai:** a hash csak az angol szakaszszövegre szól, a kézi próza, a motívum- és a címketábla nem érinti. A szótári csere akkor, ha a 28 olvasott sor egyikét írja: ott a lépés név szerint megáll, mert az `olvasott_frissit.py` az `ismert` láncot nem ismeri, és új olvasás kell. Az eddigi ítélettábla látható technikai sorai közt ilyen nincs (H2403/19, H7121/14, H8034/8, 9; a zárt sor a H2403/13); a kész listát a gép méri.
@@ -105,7 +105,7 @@ IDO_TABLA
 
 ## 6. Nyitott
 1. **A foltsor-ág még mozog.** A `bemenetek.tsv` a `8477a4d84`-et rögzíti (a VPS-munkafán áll; a távoli ágon ennél régebbi, `87adcb3b0` van). Minden új commitja után a `kodcommitok.tsv` és a `foltsor` sora igazítandó; a `fejek` mód név szerint kéri. A `lap_hibaszam.py` és a séma változása (F6, D112) az `elo` lépésbe van sorolva. A `8477a4d84` azóta az ágon nincs meg, a VPS-munkafán `f0c8c0786` áll: a két tábla `foltsor` sorai az összeillesztéskor igazítandók.
-2. **A nyolcadik lista készül** (`claude/f241-foproba-ismert`). A két lépésbe a 2026-12-27-én délelőtt látott, még nem commitolt alakja van bekötve. Ha kész, igazítandó:
+2. **A nyolcadik lista készül** (`claude/f241-foproba-ismert`). A két lépésbe a `46d05c75b` fejen álló alakja van bekötve (a lap-lista, a kód- és a tesztfolt, a döntéssorok); a szótári cserelistája még nem áll. Ha kész, igazítandó:
 
 | Hol | Mi |
 |---|---|
@@ -114,9 +114,11 @@ IDO_TABLA
 | `vart.tsv` | `ISMERT_ZAROSOR`, `ISMERT_LAP_ZAROSOR`: a beíró két próbájának záró sora, szó szerint; `ISMERT_SZOTARI_CSERE`, `ISMERT_SZOTARI_CELLA`: a beolvasztó próbájáé |
 | `lancok.tsv` | `ISMERT_UTOMERES` (két helyen): `ismert`; `ISMERT_MINTA`: `ismert`; `ISMERT_LAP_MINTA`: `ismert_lap`, amíg a lap-fél mért táblát ír, különben `-` |
 | `meresek.tsv` | `ISMERT_NEGY`, `ISMERT_LENYOMAT`: a száraz menet adja |
-| `kodcommitok.tsv` | az ág minden, a listamappán kívülre író commitja: `ismert` + `elotte` vagy `utana`, ill. `proza` + `ismert_lap`; a `fejek` mód a besorolatlant név szerint kéri. Egy commit vagy listát, vagy kódot írjon |
-| `adatfoltok.tsv` | ha a kód a `folt/` mappában, foltként jön: egy sor foltonként, ugyanezekkel a jelekkel, a fájlok nevével |
+| `adatfoltok.tsv` | a `folt/01_kod.patch` és `02_tesztek.patch` fájlnévsora, ha a két folt még változik (`proza`, `ismert_lap`) |
+| `kodcommitok.tsv` | ma nem kell sor: az ág a listamappán kívül csak a döntésfájlját írja, azt a szkript átveszi. Ha mégis kódcommit kerül rá, a `fejek` mód név szerint kéri (`ismert` + `elotte` / `utana`, ill. `proza` + `ismert_lap`) |
 | `VART_ALLAPOT.tsv` (foltsor-ág) | az `ismert` lépés sorai, és a `jeloles` sorai újramérve, mert a szótári fél ugyanazokat a táblákat írja |
+
+**Döntésre vár: az I25 (G1093, „föld: bolygó” helyett „föld”).** A közös beolvasztó csak a BDB és a Thayer sorait írja a `forditasok.tsv`-ben, a nyers csere pedig minden lánc visszajátszását elrontja. Javaslat: a sor kimarad, és a kiadás utáni listára kerül (a lapon csak rámutatáskor látszik; a cella minden lapot érint). A másik út a beolvasztó bővítése a TBESG családdal, teszttel, a főpróba előtt.
 
 A `kodkonyv_javaslat.tsv` (két angol címke) külön jóváhagyásra vár; a futólap nem írja be.
 

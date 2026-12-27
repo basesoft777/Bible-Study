@@ -58,10 +58,12 @@ VAR = 10
 # a két sorművelet-naplót a közös beolvasztó nem játssza vissza; az oda-vissza próbájuk a `tobbi/teszt_sornaplo.py` (meresek.tsv)
 KIVEVE = ('visszajatszas.lxx_hid', 'visszajatszas.karoli_kh')
 ISMERT = N + '/ismert'          # a nyolcadik beírás listái (claude/f241-foproba-ismert)
+ISMERT_DONTES = 'dontesek/uj/f241-foproba-ismert.md'
 HELYORZO = re.compile(r'ISMERT_[A-Z_]+')        # kitöltetlen érték: a kész lista vagy a száraz menet adja
 ALAP = 'naplok/MINOSEG_meres/alap.tsv'
 ITELO = 'fuggetlen-ellenor (vak ítélő; claude-opus-5-6)'
 IRHATO = ('adat/', 'konkordancia/', 'naplok/', 'eszkozok/', 'motivumok/', 'dontesek/')      # egy lépés írása máshová nem nyúl
+VISSZAJATSZOTT = re.compile(r'(adat/(forditasok|bdb_szakaszok|thayer_szakaszok)\.tsv|konkordancia/)')
 MINTAK = 'naplok/MINOSEG_meres/vak_%s.tsv'
 
 
@@ -474,6 +476,9 @@ class Futas:
         fej = next(r['fej'] for r in tsv(itt('bemenetek.tsv')) if r['szal'] == 'ismert')
         if self.git('diff', '--name-only', fej, 'HEAD', '--', ISMERT).strip():
             raise Allj('a nyolcadik lista mappája nem a rögzített fejé (%s)' % fej)
+        if self.git('cat-file', '-e', '%s:%s' % (fej, ISMERT_DONTES), hiba=False) is not None:
+            self.atvesz(fej, ISMERT_DONTES)
+            self.commit_ha_van('F241-KI23.26: a nyolcadik beírás döntéssorai', (ISMERT_DONTES,))
         self.kod('elotte', ures=True)
         self.terkep()
         self.commit_ha_van('F241-KI23.26: a lapgen-térkép az ismert javítások kódja után')
@@ -500,6 +505,9 @@ class Futas:
     def ismert_beir(self, resz, nev):
         """A lista egyik fele a saját beírójával: próba, a várt záró sor, beírás, újra a záró sor. -> a lista írta fájlok."""
         argv = [ISMERT + '/beir_ismert.py', '--lepes', resz]
+        baj = [r['azonosito'] for r in tsv(os.path.join(GY, ISMERT, 'lap_csere.tsv')) if r['lepes'] == resz and VISSZAJATSZOTT.match(r['fajl'])]
+        if baj:         # mérve (G1093, TBESG): a munkafa ott pontosan alap + napló, a nyers sorcsere minden lánc visszajátszását elrontja
+            raise Allj('a lista nyersen írna olyan táblát, amelyet a beolvasztó naplói visszajátszanak: %s' % ', '.join(baj))
         self.zarosor(self.py(resz + '_proba', *argv), nev, 'az ismert javítások (próba, írás előtt)')
         self.zarosor(self.py(resz, *argv, '--ir'), nev, 'az ismert javítások')
         return sorted({r['fajl'] for r in tsv(os.path.join(GY, ISMERT, 'lap_csere.tsv')) if r['lepes'] == resz})
@@ -856,7 +864,8 @@ def fejek(f):
         fej = next(r['fej'] for r in tsv(itt('bemenetek.tsv')) if r['szal'] == 'ismert')
         sorolt = {f.git('rev-parse', r['commit'] + '^{commit}').strip() for r in kc if r not in s}
         for h in f.git('log', '--reverse', '--no-merges', '--format=%H', '%s..%s' % (ALAPLAP, fej)).split():
-            kint = [x for x in f.git('diff-tree', '--no-commit-id', '--name-only', '-r', h).split('\n') if x and not x.startswith(ISMERT + '/')]
+            kint = [x for x in f.git('diff-tree', '--no-commit-id', '--name-only', '-r', h).split('\n') 
+                    if x and x != ISMERT_DONTES and not x.startswith(ISMERT + '/')]
             if bool(kint) != (h in sorolt):
                 raise Allj('az ismert-ág commitja %s: %s: %s' % ('nincs besorolva (kodcommitok.tsv)' if kint else 'nem kódcommit', h[:9], ', '.join(kint[:5])))
             sorolt.discard(h)
