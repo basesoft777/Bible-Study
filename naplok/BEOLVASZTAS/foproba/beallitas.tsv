@@ -3,8 +3,6 @@ nev	ertek	megjegyzes
 ts	2026-12-27	a rögzített dátum (KI23.3, 2. lépés)
 ag	claude/f241-foproba	a főpróba ága; a futólap-ág fejéről nyílik (99f624faf + ez a mappa)
 tanu_bdb	~/tanu_archivum/pardes_tanu/bdb/api	a Sefaria-archívum (PARDES_TANU_BDB); nélküle a minőségőr M5-száma is más (3768 a 3736 helyett)
-jelolt_sor	710	a jelölt sorok várt száma a végállapoton (ELLENOR_FOPROBA_2, 3. tétel)
-pr1355	csere: 28, új sor: 3, hiba: 0	a beir_1355.py várt záró sora, szó szerint (az adat-okok b282db156 fejé)
 zart_hash	naplok/BEOLVASZTAS/foproba/olvasott_frissit.py	HÍVÁSI PONT: a 11 zárt sor hash-számolója; a foltsor-ág gazdája írja, az átvétele a kodcommitok.tsv-ben (elo)
 zart_hash_arg	--alap 99f624faf --ir	a hash-számoló kapcsolói
 h7235	kapitány (local_5a45295e), 2026-12-26	a H7235 javítósorának foltja (kulcs 23 -> 21, szöveg nem változik; FOLTSOR.md 9. pont): a jóváhagyó neve és napja (forrás: a kapitány átadója, „H7235 foltja jóváhagyva”); „-” mellett az éles menet megáll

@@ -1,0 +1,24 @@
+# A beírások várt számai és záró sorai, egy helyen: a foproba.py innen olvassa. `fej`: a lista rögzített feje (bemenetek.tsv); a fej változásakor a sorai újramérendők. ISMERT_…: kitöltetlen helyőrző, mellette az éles menet megáll
+lepes	nev	ertek	fej
+a	lsj_csere	249	cb1f5a418
+a	lsj_kiurites	641	cb1f5a418
+a	lxx_csere	89	cb1f5a418
+a	versmegf_torolt	436	cb1f5a418
+b	csere	3414	b72d64789
+b	cella	2532	b72d64789
+c	csere	10057	381f9bd0e
+jel	ki23_7	4	142d2655b
+jel	ki23_7h	2	142d2655b
+jel	ki23_7j	17424	142d2655b
+jel	ki23_7k	293	142d2655b
+adatok	ki16_7_csere	47	b282db156
+adatok	ki16_7_cella	22	b282db156
+adatok	kizaras_zarosor	hiba: 0, jelzés: 3	b282db156
+adatok	karoli_halo_zarosor	jeloltek: csere 89, új 54, törölt 5; okok: 2; árva: 74; blokk: csere 504, törölt 23; hiba: 0	b282db156
+adatok	pr1355_zarosor	csere: 28, új sor: 3, hiba: 0	b282db156
+ismert	zarosor	ISMERT_ZAROSOR	ISMERT_FEJ
+ismert	szotari_csere	ISMERT_SZOTARI_CSERE	ISMERT_FEJ
+ismert	szotari_cella	ISMERT_SZOTARI_CELLA	ISMERT_FEJ
+jeloles	jelolt_sor	710	7b2d6000a
+proza	zarosor	mondat: 18, forrássor: 15, új bekezdés: 3, névtábla: 3, hiba: 0	f8d33a9df
+proza	ismert_utan_zarosor	ISMERT_PROZA_UTAN	ISMERT_FEJ

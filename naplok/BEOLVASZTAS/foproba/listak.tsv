@@ -18,6 +18,7 @@ jel	jel	naplok/BEOLVASZTAS/bdb_jel/atvaltas_tabla.tsv
 adatok	adatok	naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv
 adatok	adatok	naplok/KI16_7_ELOKESZITES/csere.tsv
 adatok	adatok	naplok/KI16_7_ELOKESZITES/pr1355_atvitel.tsv
+ismert	ismert	naplok/BEOLVASZTAS/ismert/csere.tsv
 jeloles	jeloles	naplok/F241_KI23_21_JELOLES/jeloltek.tsv
 proza	proza	naplok/KI16_8_ELOKESZITES/javasolt_mondatok.tsv
 proza	proza	naplok/KI16_8_ELOKESZITES/pr1349.tsv

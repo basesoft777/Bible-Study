@@ -1,4 +1,4 @@
-# A foltok adatrésze: ezt a foltsor-ág szándékosan nem tartalmazza. `mikor`: a lépésen belüli hely; a `folt` mellett az illesztett változat (adatfolt/<lépés>_<név>) az elsőbb.
+# A foltok adatrésze: ezt a foltsor-ág szándékosan nem tartalmazza. `mikor`: a lépésen belüli hely; a `folt` mellett az illesztett változat (adatfolt/<lépés>_<név>) az elsőbb. Az `utofolt/` két foltja nem adatrész: a séma mondata a jelölés, a várt forrássorok a próza után; a foltsor-ágon nincsenek.
 lepes	mikor	folt	fajlok
 elo	naplok	naplok/BEOLVASZTAS/bdb_igehely/folt/tilto_lekerult.patch	naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv
 b	utana	naplok/BEOLVASZTAS/thayer/folt/02_b78_thayer_sorok_ki.patch	adat/javitosor_ok.tsv adat/szotar_hu_javitas.tsv
@@ -18,3 +18,5 @@ c	utana	naplok/BEOLVASZTAS/bdb_igehely/folt/szotar_hu_javitas.patch	adat/szotar_
 jel	cimke	naplok/BEOLVASZTAS/bdb_jel/folt/cimke.patch	adat/bdb_jp_kezi.tsv adat/javitosor_ok.tsv adat/szotar_szakasz_cimke.tsv
 jel	jel_utan	naplok/BEOLVASZTAS/bdb_jel/folt/h0558_javitosor.patch	adat/szotar_hu_javitas.tsv
 jeloles	utana	naplok/BEOLVASZTAS/foproba/folt/h7235_javitosor.patch	adat/szotar_hu_javitas.tsv
+jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/jeloles_sema_folytatas.patch	adat/SEMA.md
+proza	utana	naplok/BEOLVASZTAS/foproba/utofolt/proza_teszt_resek.patch	eszkozok/lapgen/tesztek/teszt_resek.py
