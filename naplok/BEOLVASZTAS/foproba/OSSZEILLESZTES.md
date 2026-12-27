@@ -78,19 +78,21 @@ Eldobható klón, tiltott push, lépésenként egy hely a gép sorában; napló:
 | `jeloles` írása, olvasói összevetés | 710 jel; 354 ismert, új 0; `teszt_bdb_folytatas.py` és a régi oszlopok tesztje zöld |
 | `proza` írása próbaítélettel | mindkét fél a várt záró sorral; 63 állítás vár valódi újraolvasásra; `egyesit.py --konyv Ézs` rendben |
 | `teszt_beirok.py` | 18/18 zöld (öt új: a szál foltja, a várt állapot, köztes push nincs, `kitol`, próbaítélet) |
-| lapgen-tesztek a végállapoton, a javított foltokkal | LAPTESZT |
+| lapgen-tesztek a végállapoton, a javított foltokkal | 12 fájl: 250/250 zöld; a 4.9 foltjával újra három fájl: 72/72 zöld |
 | `teszt_olvaso_bdb.py`, `teszt_beir_ismert.py` | 8/8 és 5/5 zöld |
 | `teszt_f241_ki23_26_ismert.py`, `teszt_resek.py` a próza után | 23/23 zöld |
+| lapgenerálás a végállapoton (`lap_hibaszam.py --generalj`) | HAMART-001, ISTENTISZT-001, TEREMT-001, ANTROP-001 elkészült; a többi öt a régi okból nem (`lapgatak/JELENTES.md` 1.) |
 
 A saját klónom törölve; más munkamappájához nem nyúltam.
 
-**Részleges kapu:** KAPU
+**Részleges kapu:** az eredménye a következő commitban.
 
 ## 9. Nem ellenőrzött
 - A teljes száraz menet, az `a`, `b`, `c`, `jel` és `adatok` lépés írása az új kódsorral. A próba a foltsor klónjának adat-okok utáni állapotából indult (27/27 lenyomat), ahová a DT749-et kézzel írtam be.
 - A `jeloles` teljes utómérése; csak az írás, a lenyomat, az olvasói összevetés és két teszt futott.
 - A vak minta, a `rogzit` és a párok gyűjtése az `elo` lépésen túl; a `kitol` csak kis próbarepón.
-- Lapgenerálás. Az olvasói kártyákat böngészőben nem néztem.
+- Az elkészült négy lap tartalma: csak azt mértem, hogy a lap elkészül. Az olvasói kártyákat böngészőben nem néztem.
+- A lapgátak foltjai a végállapoton futottak, nem a saját lépésükben; a felmenetelüket lépésenként a sorrendpróba mérte.
 - A H8104 magyarját és a két angol címkét nem ítéltem meg, csak bájtra átvettem.
 - Független ellenőr ezt az összeillesztést nem nézte.
 
