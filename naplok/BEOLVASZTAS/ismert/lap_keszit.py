@@ -7,9 +7,10 @@
 A `--gyoker` fájljaiból csak olvas, kulcs szerint; a régi oldal a teljes mai sor (mondatnál a mondat). Kimenet: `lap_csere.tsv`
 (a két lépés, `ismert_szotar` és `ismert_lap`, a `lepes` oszlopban) és `kodkonyv_javaslat.tsv` (angol címkék, jóváhagyásra). A szövegek
 forrása: NYITOTT_HELYEK_SZERKESZTONEK_2026-12-26.md (a szerkesztő elfogadta, 2026-12-27) és NYITOTT_HELYEK_ITELET_2026-12-26.tsv.
-A tabulátor a listában ⇥. TSV: split('\\t'); csv modul nincs."""
+A tabulátor a listában ⇥; más ág döntés-helyőrzője `DT~F…` (a beíró visszaírja), hogy az E26 ne vegye hivatkozásnak. TSV: split('\\t'); csv modul nincs."""
 import argparse
 import os
+import re
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -234,10 +235,10 @@ def main():
             f.write('# GENERÁLT: naplok/BEOLVASZTAS/ismert/lap_keszit.py — kézzel nem szerkesztendő; ⇥ = tabulátor; %s\n' % megj)
             f.write('# proveniencia: scope=NYITOTT_HELYEK 2026-12-26, 1–15. pont és a 12 technikai sor; Ézs 24:5-6 | forras=manual, a régi '
                     'oldal a hét beírás utáni szimulált állapoté | ts=2026-12-27\n')
-            f.write('\n'.join('\t'.join(s) for s in [FEJ] + sorok) + '\n')
+            f.write(re.sub(r'DT-F(?!241ism)', 'DT~F', '\n'.join('\t'.join(s) for s in [FEJ] + sorok)) + '\n')
         print('%s: %d sor' % (nev, len(sorok)))
     kiir('lap_csere.tsv', ki, 'uj_sor: a `regi` a horgonysor, az új sor utána áll')
-    lap, ki = ki, []
+    ki = []
     KK = 'adat/nyilt_kodkonyv.tsv'
     for azon, utana, cimke, en in (
             ('K08', 'a föld gyásza vagy pusztulása a lánc szava nélkül', 'bálvány miatti gyász, nem a föld gyásza', 'mourning over an idol, not the mourning of the land'),

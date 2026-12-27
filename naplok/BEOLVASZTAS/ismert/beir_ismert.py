@@ -25,7 +25,8 @@ def beir(sorok, olvas):
     """(fájl → új sorlista, hibák, darabszámok). `olvas(ut)` → a fájl sorai; a bemenetet nem módosítja."""
     T, hiba, db = {}, [], dict(csere=0, uj_sor=0, mondat=0)
     for r in sorok:
-        ut, muv, regi, uj = r['fajl'], r['muvelet'], r['regi'].replace('⇥', '\t'), r['uj'].replace('⇥', '\t')
+        ut, muv = r['fajl'], r['muvelet']
+        regi, uj = (r[o].replace('⇥', '\t').replace('DT~F', 'DT-F') for o in ('regi', 'uj'))
         t = T.setdefault(ut, list(olvas(ut)))
         if muv not in db or regi == uj or not regi or not uj:
             hiba.append('%s: hibás listasor (%s)' % (r['azonosito'], muv))

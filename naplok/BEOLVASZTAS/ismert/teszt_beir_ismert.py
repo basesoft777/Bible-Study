@@ -32,6 +32,10 @@ class Szabaly(unittest.TestCase):
         self.assertEqual(t, ['a\tb', '1\tz', '9\tw', '2\ty', 'Egy mondat. Új mondat.', ''])
         self.assertEqual(self.T[1], '1\tx')         # a bemenet nem változik
 
+    def test_mas_ag_helyorzoje(self):
+        T, hiba, _db = B.beir([r('csere', '1⇥DT~F9a', '2⇥DT~F9a')], lambda ut: ['1\tDT-F9a'])
+        self.assertEqual((hiba, T['t.tsv']), ([], ['2\tDT-F9a']))
+
     def test_ami_megallit(self):
         for sor in (r('csere', '1⇥q', '1⇥z'),       # a régi sor nem áll
                     r('csere', '1⇥x', '2⇥y'),       # az új sor már áll
