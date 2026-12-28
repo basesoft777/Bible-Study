@@ -215,9 +215,10 @@ def tabla_csalad(tabla, kulcs):
         raise Hiba('ismeretlen tábla: %s' % tabla)
     if tabla == FORDITASOK:
         d = kulcs_bont(kulcs) if isinstance(kulcs, str) else kulcs
-        csalad = {'BDB': 'bdb', 'Thayer': 'thayer'}.get(d.get('szotar'))
+        # TBESG: a görög rövid jelentés cellái (F241-KI23.26); a STEPBible családja, ezért a TAHOT és a TAGNT nem független tanúja
+        csalad = {'BDB': 'bdb', 'Thayer': 'thayer', 'TBESG': 'stepbible'}.get(d.get('szotar'))
         if not csalad:
-            raise Hiba('a %s kulcsában `szotar=BDB` vagy `szotar=Thayer` kell: %r' % (tabla, kulcs))
+            raise Hiba('a %s kulcsában `szotar=BDB`, `szotar=Thayer` vagy `szotar=TBESG` kell: %r' % (tabla, kulcs))
         return csalad
     if tabla == 'adat/kulso/lxx_bridge.tsv':
         return 'lxx'
