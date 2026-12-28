@@ -167,6 +167,7 @@ _KIESES_SZO_RX = re.compile('(?:[^\\W_]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f
 # tanúja van; a kapu az idézetet visszakeresi, és a csere tartalmát hozzáméri (`engedely_itelet`, `engedely_hely_baj`).
 # Új lista: új sor ide, a kapitány vagy a szerkesztő döntésszámával a lista `indok` mezőiben. Eltérő tartalom megállítja a futást.
 ENGEDELY_LISTAK = (
+    ('eszkozok/beolvaszto/nev_engedely/ketlap.tsv', 'b51ae166d28548c3d79ec17dde69f68cc8dc4b47'),
     ('eszkozok/beolvaszto/nev_engedely/hu_hamis_jel.tsv', '50653bd42944a167b33acb83cb73467a01b41fb9'),
 )
 ENGEDELY_AZONOSSAG = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia')
