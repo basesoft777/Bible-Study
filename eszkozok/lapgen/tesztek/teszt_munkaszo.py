@@ -142,8 +142,25 @@ class TablaJegyzet(unittest.TestCase):
     def test_tagmondat_nagybetuvel_ponttal(self):
         tag = 'a motívumba csak az a hely tartozik, amelyben a szó a mélységet jelenti'
         uj = munkaszo.tabla_jegyzetek(_lap(*_tabla(['Más; ' + tag] * 3)))
-        self.assertEqual(uj[2].szoveg, '| 1Móz 1:1 | Más; (a) |')
+        self.assertEqual(uj[2].szoveg, '| 1Móz 1:1 | Más. (a) |')
         self.assertEqual(uj[-1].szoveg, '(a) A' + tag[1:] + '.')
+
+    def test_jegyzetjel_elott_pont_all(self):
+        """A három HAMART-001 hely (1Kir 13:34; 14:15–16; 2Kir 17:22–23; F241-KI23.26): „utal vissza; (b)” helyett pont."""
+        zaro = 'hogy a föld elvesztése a kiűzetés ismétlése-e, a következő kiadás nyitott kérdése.'
+        elejek = ('A hely nem az egyetemes ítéletre utal vissza', 'Más; a hely nem az egyetemes ítéletre utal vissza',
+                  'A hely a szövetségi rendben áll, és nem az egyetemes ítéletre utal vissza')
+        uj = munkaszo.tabla_jegyzetek(_lap(*_tabla([e + '; ' + zaro for e in elejek])))
+        for i, e in enumerate(elejek):
+            self.assertTrue(uj[2 + i].szoveg.endswith(' | ' + e + '. (a) |'), uj[2 + i].szoveg)
+        self.assertEqual(uj[-1].szoveg, '(a) H' + zaro[1:])
+        for jel in (',', ':'):
+            uj = munkaszo.tabla_jegyzetek(_lap(*_tabla(['Más' + jel + ' ; ' + KOZOS] * 3)))
+            self.assertNotIn(';', uj[2].szoveg)
+
+    def test_ponttal_vegzodo_eleje_valtozatlan(self):
+        uj = munkaszo.tabla_jegyzetek(_lap(*_tabla(['Más (lásd ott). ' + KOZOS] * 3)))
+        self.assertEqual(uj[2].szoveg, '| 1Móz 1:1 | Más (lásd ott). (a) |')
 
     def test_jelolest_nem_vag(self):
         cella = '*A motívumba csak az a hely tartozik, amelyben a szó a mélységet jelenti. Más.*'   # a dőlt kettévágva
