@@ -19,9 +19,29 @@
 | 10 | **2. ülés: döntési lap a próza előtt** | **te** | válasz a rád tartozó sorokra; a többi lelet összesítve |
 | 11 | A hatástörténet adata | modell és egy másik kéz | ellenőrzött sorok a próza elé |
 | 12 | Próza | író (Opus), egy kézből, egy menetben | a cikk kézi szövege |
-| 13 | Ellenőrzés a próza után: gépi rész, állítás-ellenőr, lektor, olvasói átolvasás, gépi kapuk a lapon | gép és friss kontextusú ellenőrök | leletlista, a hamis állítás javítva |
+| 13 | Ellenőrzés a próza után és a lektor: hét lépés, kibontva az 1/a. pontban | gép és friss kontextusú ellenőrök | leletlista a végső nézéshez; a hamis állítás javítva |
 | 14 | **3. ülés: végső nézés** | **te** | jóváhagyás, egy javítókör, a kiadás szava |
 | 15 | Kiadás | végrehajtó | a kiadás sora, a lap újragenerálva |
+
+## 1/a. A 13. sor kibontva: a próza utáni ellenőrzés és a lektor
+A sorrend a mai menet szerint áll (`MUNKAMENET.md` C), „A cikkírás menete” és „A lezárás menete motívumonként”; `.claude/commands/kiadas.md`). A lektor a `/kiadas` parancsban él, de a cikk útjának része: az 1. kiadás előtt fut, és csak listát ad.
+
+| # | Lépés | Ki végzi | Mi jön ki belőle |
+|---|---|---|---|
+| 13.1 | A próza versre hivatkozó állításainak gépi összevetése a vers szövegével és az adattal | gép; az eltérést az író javítja a forrásban | eltérés 0 |
+| 13.2 | Állítás-ellenőr: a próza kézi listájának minden tétele, állításonként | állítás-ellenőr (Opus), friss kontextusban | ítélet: igazolt, hamis, vitatott, nem eldönthető; a hamis az íróhoz megy |
+| 13.3 | A lap újragenerálása, gépi kapuk és olvasói kapu | gép | 0 bukás; bukásnál vissza az íróhoz |
+| 13.4 | Próza-lefedettség és egyenetlenség (`/kiadas` 1–2. lépés): mit nem nevez meg a próza az adatból, és melyik blokk túl rövid vagy kilóg | gép | a lektor jelölt helyei |
+| 13.5 | Lektor a jelölt helyeken (`/kiadas` 3. lépés) | lektor (Opus), friss kontextusban | kérdéslista; nem javít, nem ír át |
+| 13.6 | Olvasói átolvasás a kész lapon, a generált blokkokkal együtt (`/kiadas` 3/b. lépés); 1. kiadásnál a teljes lap, később a változott blokkok | minta-kapu és friss kontextusú olvasó | leletlista; hozzád csak a tartalmi döntést kérő tétel megy |
+| 13.7 | A kérdések a Kiadó felületére kerülnek | gép | motívumonként egy tábla (`naplok/LEKTOR_<ID>.tsv`); ezt látod a végső nézésen |
+
+- **A lektor bemenete** (a 11-15-i menet, F224 szerint): a jelölt helyek; az állítás-ellenőr „vitatott” és „nem eldönthető” tételei; a bíráló elutasított tételei; vak minta az állítás-ellenőr igazolt tételeiből (10%, legalább 5 tétel). A lektor nem tudja, melyik tétel melyik halmazból jön.
+- **A lektor kérdései:** ellentmond-e a mondat az adatnak; érthető-e; áll-e benne belső szakszó; van-e alátámasztatlan állítás; az érvnapló szerint íródott-e a próza. A szabályhely a szerepfájl (`.claude/agents/lektor.md`).
+- **Ha a vak mintában hiba van,** a lektor azon a lapon az állítás-ellenőr teljes igazolt halmazát megkapja.
+- **A végső nézés után** (14. sor): egy közös javítókör a prózát író sessionben, ugyanazzal a kézzel (`/kiadas` 4. lépés); a gépi kapuk újra zöldek; a változáslistát nézed, nem az egész lapot újra; a kiadás sora a te szavadra készül (`/kiadas` 5. lépés). Ami a javítókörben nem oldódik meg, a következő kiadás bemenete.
+- **Amit a terv ezen változtat:** a lektort nem neked kell külön indítanod, a menet része; a listája a harmadik ülésen jön eléd. A lépések, a bemenet és a kérdések nem változnak.
+- **Angolul** ugyanez a rend áll az E5 lépésben, a KJV szövegével és angol lektorral.
 
 ## 2. Ugyanaz a cikk angolul
 A magyar javítókör után indul, amikor a magyar szöveg már nem változik. A határ, az adat és az érvelés döntései közösek; újra nem nyílnak.
