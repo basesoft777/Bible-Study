@@ -79,7 +79,9 @@ class Szamok(unittest.TestCase):
         self.assertEqual((m.szerkezet, m.biztossag),
                          (KapcsolatSzerkezet.TULNYOMO_PARHUZAM, KapcsolatBiztossag.KOZEPES_TOBBSEG))
         a = m.alatamasztas
-        self.assertEqual((len(a.sorok), len(a.nelkul), len(a.megjegyzesek)), (44, 0, 1))
+        # két forrásmegjelölés: 54 pár a közös F182/F125-ös; az 1Móz 6:12 → 6:13 és a 6:17 → 9:11 funkciója a DT-F241dnd
+        # szerint javult (b822651e3: „minden test”), és ezt a két sor saját forrásmegjelölése mondja ki
+        self.assertEqual((len(a.sorok), len(a.nelkul), len(a.megjegyzesek)), (44, 0, 2))
         self.assertEqual(sum(len(s.parok) for s in a.sorok), 56)
         KS.kapu(m)
 
