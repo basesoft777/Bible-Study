@@ -80,12 +80,18 @@ class Lapgen(unittest.TestCase):
                 self.assertEqual(self._modell(azonosito).dontetlen, 0)
 
     def test_hianyzo_dontes_szamit(self):
-        regi = vizsgalat.dontes_be.b05_versek
-        vizsgalat.dontes_be.b05_versek = lambda b, m: regi(b, m) | {'Nincs 1:1'}
+        regi = vizsgalat.dontes_be.b05_teljesseg
+
+        def tobblettel(b, motivum, mai_strongok):
+            keresesek = regi(b, motivum, mai_strongok)
+            keresesek[0].versek = keresesek[0].versek | {'Nincs 1:1'}
+            return keresesek
+
+        vizsgalat.dontes_be.b05_teljesseg = tobblettel
         try:
             m = self._modell('ISTENTISZT-001')
         finally:
-            vizsgalat.dontes_be.b05_versek = regi
+            vizsgalat.dontes_be.b05_teljesseg = regi
         self.assertGreater(m.dontetlen, 0)
         vizsgalat.kapu(m)
         with self.assertRaises(vizsgalat.KapuHiba):

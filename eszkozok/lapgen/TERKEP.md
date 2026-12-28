@@ -86,7 +86,7 @@
 - **bemenet/bdb_jelek** — a BDB-szöveg jelmagyarázata (B84; F241-KI16, D7).
   ny: BdbJel, attr_escape(), b84_bdb_jelek() · imp: bemenet/jegyzek, szoveg
 - **bemenet/dontes** — a vizsgálat döntésnaplója és a teljesség-mérés.
-  ny: tartomany_versei(), Jelolt, jeloltnaplo_tabla(), b04_jeloltek(), Ok, Okok, b56_okok(), Kereses, b05_teljesseg(), b05_versek(), Csoportlista, b06_csoportlista(), vers_igehely() · imp: bemenet/jegyzek, bemenet/kereszthiv, ertekek, szokincs, szoveg
+  ny: tartomany_versei(), Jelolt, jeloltnaplo_tabla(), b04_jeloltek(), Ok, Okok, b56_okok(), Kereses, b05_teljesseg(), Csoportlista, b06_csoportlista(), vers_igehely() · imp: bemenet/jegyzek, bemenet/kereszthiv, ertekek, szokincs, szoveg
 - **bemenet/elofordulas** — a motívum előfordulás-sorai (B03) és a Károli-szöveg (B07).
   ny: ProvResz, ElofordulasBe, szopar_motivum(), b67_sajat_szavak(), b03_elofordulasok(), Karoli, b07_karoli() · imp: bemenet/jegyzek, bemenet/konyvek, ertekek, szoveg
 - **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.

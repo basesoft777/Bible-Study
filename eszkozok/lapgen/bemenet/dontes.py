@@ -177,16 +177,17 @@ def b56_okok(b, motivum):
 # --- B05: a teljesség-mérés pillanatképe ----------------------------------------------------------------------------
 
 class Kereses:
-    """A teljesség-mérés egy keresése (hálója): a kulcsa, a megvizsgált versek száma és a mérés forrássora."""
-    __slots__ = ('kulcs', 'versszam', 'forrassor')
+    """A teljesség-mérés egy keresése (hálója): a kulcsa, a megvizsgált versek, azok száma és a mérés forrássora."""
+    __slots__ = ('kulcs', 'versek', 'versszam', 'forrassor')
 
-    def __init__(self, kulcs, versszam, forrassor):
-        self.kulcs, self.versszam, self.forrassor = kulcs, versszam, forrassor
+    def __init__(self, kulcs, versek, forrassor):
+        self.kulcs, self.versek, self.versszam, self.forrassor = kulcs, versek, len(versek), forrassor
 
 
 def b05_teljesseg(b, motivum, mai_strongok):
     """B05 — a teljesség-mérés pillanatképe keresésenként, az első előfordulás rendjében. Opcionális: ha a
-    motívumnak nincs mérése, az eredmény None (kimondott hiány).
+    motívumnak nincs mérése, az eredmény None (kimondott hiány). A keresések verseinek uniója a mérés minden
+    verse; a B05-öt csak ez a függvény olvassa (GK-01).
 
     Frissességi kapu: a pillanatkép a mérés idején érvényes Strong-halmazra készült. Ha a Strong-keresés
     forrássora nem nevezi meg a mért halmazt, vagy az nem a motívum mai Strong-halmaza (`mai_strongok`), a
@@ -214,17 +215,8 @@ def b05_teljesseg(b, motivum, mai_strongok):
         if halo == _STRONG_HALO and _EGYUTT_RX.search(forrassor[halo]):
             return _STRONG_EGYUTT_HALO
         return halo
-    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), len(vv), b.belso('B05', 'proveniencia', forrassor[halo]))
+    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), frozenset(vv), b.belso('B05', 'proveniencia', forrassor[halo]))
                  for halo, vv in versek.items())
-
-
-def b05_versek(b, motivum):
-    """B05 — a teljesség-mérés minden verse; mérés híján None."""
-    if not b._van('B05', motivum):
-        return None
-    tabla = b._tabla('B05', motivum=motivum, oszlopok=('igehely',))
-    i = tabla.oszlop('igehely')
-    return frozenset(sor[i] for sor in tabla.sorok)
 
 
 # --- B06: a teljesség-mérés csoportlistája --------------------------------------------------------------------------

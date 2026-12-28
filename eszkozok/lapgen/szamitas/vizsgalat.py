@@ -202,7 +202,8 @@ def szamit(korny):
             egyen_versek.setdefault(ok.cimke.ertek, []).append(vers)
     n_egyen = sum(len(vv) for vv in egyen_versek.values())
     dontetlen = len(dontes_nelkul(
-        dontes_be.b05_versek(b, motivum), [s.igehely.kod for s in sorok] + [j.igehely.kod for j in jeloltek],
+        None if keresesek is None else frozenset().union(*(k.versek for k in keresesek)),
+        [s.igehely.kod for s in sorok] + [j.igehely.kod for j in jeloltek],
         hivatkozott_tagok(() if lista is None else lista.sorok(),
                           ((j.lista_oszlop, j.lista_blokk, j.lista_halo) for j in jeloltek)),
         dontes_be.tartomany_versei))
