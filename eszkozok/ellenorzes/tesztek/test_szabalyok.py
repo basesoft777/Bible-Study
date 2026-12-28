@@ -2135,7 +2135,16 @@ class E33Teszt(unittest.TestCase):
 _E34_FEJ = '# fejlec\nid\tigehely\tkapcsolodas\n'
 _E34_KAROLI = ('Igehely\tKároli-szöveg (teljes vers)\n'
                'Ézs 52:6\tAzért megismeri az én népem az én nevemet.\n'
-               'Ézs 52:7\tMely szépek a hegyeken az örömhírhozónak lábai!\n')
+               'Ézs 52:7\tMely szépek a hegyeken az örömhírhozónak lábai!\n'
+               '1Móz 7:11\tFelfakadának a nagy mélység minden forrásai.\n')
+# HAMART-001 Ézs 24:5-6 `kapcsolodas` mondata (megnevezett helyű idézettel)
+_E34_EZS_24 = ('Ézsaiás a földről mondja: „A föld megfertőztetett lakosai alatt”, és „Ezért átok emészti meg a földe'
+               't”. A föld, az átok és a lakók hármasa az 1Móz 3:17 szerkezete, de a héberben itt az átok más szava '
+               '(álá) áll; a hely ezért tematikus, nem lexikai kapcsolatként tartozik ide. A vers az örök szövetség '
+               'megszegéséről szól, mégis ide tartozik: az átok a földet és lakóit éri. Az „örök szövetség” kifejezé'
+               's (berít ólám) az özönvíz után is áll, ott minden élőlényre szól (1Móz 9:16), és a fejezet az özönví'
+               'z képével folytatódik: „az egek csatornái megnyílnak” (Ézs 24:18; vö. 1Móz 7:11). Hogy Ézsaiás melyi'
+               'k szövetségre gondol, azt a szöveg nem mondja meg.')
 
 
 class E34Teszt(unittest.TestCase):
@@ -2177,6 +2186,46 @@ class E34Teszt(unittest.TestCase):
     def test_pozitiv_rovid_idezet_es_glossza_zold(self):
         self.assertEqual(self._fut('a kifejezés „kihirdet”, és a „nevet” szó'), [])
         self.assertEqual(self._fut('héber szó („kihirdetem az én nevemet az én népemnek”) glosszája'), [])
+
+    def test_pozitiv_megnevezett_vers_idezete_zold(self):
+        self.assertEqual(self._fut('„mely szépek a hegyeken” (Ézs 52:7; vö. 1Móz 7:11)', kiadott=True), [])
+        # a sor saját verse hiányzik a Károliból: a megnevezett helyű idézet akkor is mérendő
+        t = self._fut('„kihirdetem az én nevemet” (Ézs 52:7)', igehely='Ézs 99:1')
+        self.assertEqual(len(t), 1)
+
+    def test_negativ_megnevezett_verssel_nem_egyezo_idezet(self):
+        t = self._fut('„kihirdetem az én nevemet” (Ézs 52:7)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:7 --', t[0].reszlet)
+
+    def test_negativ_sajat_verssel_egyezo_de_mas_helyre_hivatkozo_idezet(self):
+        t = self._fut('„megismeri az én népem” (Ézs 52:7)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+
+    def test_negativ_vo_hivatkozas_nem_ment_fel(self):
+        t = self._fut('„felfakadának a nagy mélység” (vö. 1Móz 7:11)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+
+    def test_negativ_nem_letezo_megnevezett_vers_a_sajattal_merodik(self):
+        self.assertEqual(self._fut('„megismeri az én népem” (Ézs 99:1)'), [])
+        t = self._fut('„kihirdetem az én nevemet” (Ézs 99:1)')
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+
+    def test_megnevezett_hely_az_eles_karolival(self):
+        with open(os.path.join(SZ.ROOT, *SZ.E34_KAROLI.split('/')), encoding='utf-8') as f:
+            karoli = f.read()
+
+        def fut(kapcsolodas):
+            with _IdeiglenesGyoker() as gy:
+                _ir(gy, 'konkordancia/Karoli_1908.tsv', karoli)
+                _ir(gy, 'adat/elofordulasok.tsv', _E34_FEJ + 'PROBA-001\tÉzs 24:5-6\t%s\n' % kapcsolodas)
+                return SZ.e34_karoli_idezet(['__TELJES__'])
+
+        self.assertEqual(fut(_E34_EZS_24), [])
+        t = fut(_E34_EZS_24.replace('megnyílnak', 'bezárultak mind'))
+        self.assertEqual(len(t), 1)
+        self.assertIn('PROBA-001 | Ézs 24:18 --', t[0].reszlet)
 
     def test_szint_fajlszintu_adatszabaly(self):
         self.assertIn('E34', SZ.FAJLSZINTU_SZABALYOK)
