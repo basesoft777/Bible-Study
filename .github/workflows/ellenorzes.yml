@@ -408,6 +408,9 @@ jobs:
           # F196: az allitas-adat kapu es a kovetelmenylista-kapu tesztjei (a kapuk maguk jelentes modban futnak, fent)
           python eszkozok/teszt_gyokerok_kapuk.py
           K7=$?
+          # F241 (DT-F241dmp, dmv): az allitas-adat kapu lappal kozos szabalyai es az uj lap mert szamai
+          python eszkozok/teszt_allitas_adat.py
+          K28=$?
           # F183: a 9. Hatastortenet szakasz szabalyai, a tanureteg es a vitatott pontok szakirodalma (ELLENOR_F183 5.)
           python eszkozok/teszt_hatastortenet.py
           K8=$?
@@ -466,7 +469,7 @@ jobs:
           # F241: az 500 ezres kotelezo session-csere hookja (kemeny_csere_or.py), a kapcsolo mindket allasaban
           python eszkozok/teszt_kemeny_csere_or.py
           K27=$?
-          if [ "$K27" != "0" ] || [ "$K26" != "0" ] || [ "$K25" != "0" ] || [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          if [ "$K28" != "0" ] || [ "$K27" != "0" ] || [ "$K26" != "0" ] || [ "$K25" != "0" ] || [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
