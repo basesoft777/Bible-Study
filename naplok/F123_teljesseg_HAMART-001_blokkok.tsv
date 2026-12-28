@@ -1468,13 +1468,9 @@ karoli	tövis|H8068	Ézs 27:4	nem
 karoli	erőszak|H6234	Ézs 38:14	nem
 karoli	tövis|H5636	Ézs 55:13	nem
 karoli	átok|H7621	Ézs 65:15	nem
-szotar	H7451	1Krón 2:8	nem
-szotar	H7451	2Móz 11:2	nem
 szotar	H7451	2Móz 21:8	nem
 szotar	H7451	Mik 3:4	nem
-szotar	H7451	Péld 15:8	nem
 szotar	H7451	Ézs 3:12	nem
-szotar	H2555	1Krón 12:16	nem
 szotar	H2555	Zsolt 18:3	nem
 szotar	H0127	1Móz 18:18	nem
 szotar	H0127	1Móz 22:18	nem
@@ -1502,14 +1498,15 @@ szotar	H2403	Ez 45:20	nem
 szotar	H2403	Ezsd 6:17	nem
 szotar	H2403	Zsolt 32:1	nem
 szotar	H2403	Ézs 1:18	nem
-szotar	H2403	Ézs 16:10	nem
-szotar	H7843	5Móz 4:28	nem
 szotar	H7843	Jer 5:26	nem
 szotar	H7843	Péld 18:9	nem
 szotar	H7843	Zsolt 75:1	nem
+szotar	H7843	Zsolt 57:1	nem
+szotar	H7843	Zsolt 58:1	nem
+szotar	H7843	Zsolt 59:1	nem
 szotar	G1944	Ján 7:49	nem
 szotar	G5356	Jón 2:7	nem
-szotar	G5356	Zsolt 102:4	nem
+szotar	G5356	Zsolt 103:4	nem
 f212	H0056	1Krón 7:22	igen
 f212	H0056	1Móz 37:34	igen
 f212	H0056	1Sám 6:19	igen
@@ -1535,6 +1532,7 @@ f212	H0056	Ézs 19:8	igen
 f212	H0056	Ézs 24:7	igen
 f212	H0056	Ézs 33:9	igen
 f212	H0056	Ézs 66:10	igen
+f212	H0056	1Sám 16:1	igen
 f212	H0423	1Kir 8:31	igen
 f212	H0423	1Móz 24:41	igen
 f212	H0423	1Móz 26:28	igen
@@ -1550,3 +1548,6 @@ f212	H0423	Ez 17:18	igen
 f212	H0423	Ez 17:19	igen
 f212	H0423	Jób 31:30	igen
 f212	H0423	Péld 29:24	igen
+karoli	romlás|G0862/romolhatatlanság	1Pét 3:4	nem
+karoli	erőszak|G0970	ApCsel 21:35	nem
+karoli	erőszak|H6233/erőszakosság	Zsolt 119:134	nem

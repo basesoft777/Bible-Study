@@ -263,26 +263,17 @@ mas_lexema	2Móz 18:4	karoli	segítségül [a versben: H8034]
 mas_lexema	2Sám 10:11	karoli	segítségül [a versben: —]
 mas_lexema	2Sám 15:12	szotar	BDB H7121 sorszam 220 (Qal/5/c)
 mas_lexema	2Sám 18:3	karoli	segítségül [a versben: —]
-mas_lexema	2Sám 18:16	szotar	BDB H7121 sorszam 319 (Qal/6/g)
-mas_lexema	4Móz 1:17	szotar	BDB H7121 sorszam 259 (Qal/5/d)
 mas_lexema	4Móz 26:9	szotar	BDB H7121 sorszam 25 (Qal/-); BDB H7121 sorszam 260 (Qal/5/d)
-mas_lexema	5Móz 3:18	szotar	BDB H7121 sorszam 357 (Niph'al/2/d)
 mas_lexema	ApCsel 11:29	karoli	segítségül [a versben: —]
 mas_lexema	ApCsel 15:22	szotar	Thayer G1941 sorszam 7 (-/1/-)
 mas_lexema	ApCsel 16:9	karoli	segítségül [a versben: —]
 mas_lexema	ApCsel 19:13	karoli	hívni; nevét [a versben: G3686]
 mas_lexema	ApCsel 21:28	karoli	segítségül [a versben: —]
-mas_lexema	Bír 14:16	szotar	BDB H7121 sorszam 193 (Qal/5/a)
 mas_lexema	Fil 4:3	karoli	segítségül [a versben: G3686]
-mas_lexema	Hós 3:5	szotar	BDB H7121 sorszam 67 (Qal/2/a)
-mas_lexema	Hós 4:4	szotar	BDB H7121 sorszam 68 (Qal/2/a)
 mas_lexema	Jak 5:14	karoli	Hívja; nevében [a versben: G3686]
 mas_lexema	Jel 12:16	karoli	segítségül [a versben: —]
-mas_lexema	Jer 4:6	szotar	BDB H7121 sorszam 29 (Qal/1/a)
 mas_lexema	Ján 12:13	karoli	kiált; nevében [a versben: G3686]
 mas_lexema	Jób 13:16	karoli	segítségül [a versben: —]
-mas_lexema	Jób 14:14	szotar	BDB H7121 sorszam 71 (Qal/2/a)
-mas_lexema	Jón 1:3	szotar	BDB H7121 sorszam 144 (Qal/3/d)
 mas_lexema	Luk 11:15	szotar	Thayer G1941 sorszam 22 (-/3/-)
 mas_lexema	Luk 19:2	karoli	hívtak; nevéről [a versben: G3686]
 mas_lexema	Luk 22:3	szotar	Thayer G1941 sorszam 3 (-/1/-)
@@ -303,7 +294,6 @@ mas_lexema	Zsolt 6:2	szotar	Thayer G1941 sorszam 35 (-/5/-)
 mas_lexema	Zsolt 7:2	szotar	Thayer G1941 sorszam 36 (-/5/-)
 mas_lexema	Zsolt 52:11	karoli	híveid; nevedben [a versben: H8034]
 mas_lexema	Zsolt 94:17	karoli	segítségül [a versben: —]
-mas_lexema	Ézs 52:2	szotar	BDB H7121 sorszam 254 (Qal/5/d)
 mas_lexema	Ézs 65:11	szotar	BDB H7121 sorszam 314 (Qal/6/f)
 qara_nev_nelkul	1Kir 1:9	szotar	BDB H7121 sorszam 225 (Qal/5/c)
 qara_nev_nelkul	1Kir 1:10	szotar	BDB H7121 sorszam 226 (Qal/5/c)
@@ -560,6 +550,13 @@ qara_nev_nelkul	Ézs 62:4	szotar	BDB H7121 sorszam 344 (Niph'al/2/d)
 qara_nev_nelkul	Ézs 62:12	szotar	BDB H7121 sorszam 345 (Niph'al/2/d)
 qara_nev_nelkul	Ézs 65:12	szotar	BDB H7121 sorszam 255 (Qal/5/d)
 qara_nev_nelkul	Ézs 66:4	szotar	BDB H7121 sorszam 256 (Qal/5/d)
+qara_nev_nelkul	5Móz 3:13	szotar	BDB H7121 sorszam 357 (Niph'al/2/d)
+qara_nev_nelkul	Jer 4:5	szotar	BDB H7121 sorszam 29 (Qal/1/a)
+qara_nev_nelkul	Jób 12:4	szotar	BDB H7121 sorszam 71 (Qal/2/a)
+qara_nev_nelkul	Jón 1:2	szotar	BDB H7121 sorszam 144 (Qal/3/d)
+qara_nev_nelkul	Zsolt 3:5	szotar	BDB H7121 sorszam 67 (Qal/2/a)
+qara_nev_nelkul	Zsolt 4:4	szotar	BDB H7121 sorszam 68 (Qal/2/a)
+qara_nev_nelkul	Ézs 50:2	szotar	BDB H7121 sorszam 254 (Qal/5/d)
 lxx_szenvedo_hely	5Móz 12:5	lxx	τὸ ὄνομα αὐτοῦ ἐκεῖ ἐπικληθῆναι καὶ ἐκζητήσετε καὶ εἰσελεύσεσθε [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
 lxx_szenvedo_hely	5Móz 12:11	lxx	ὑμῶν ἐπικληθῆναι τὸ ὄνομα αὐτοῦ ἐκεῖ ἐκεῖ οἴσετε [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
 lxx_szenvedo_hely	5Móz 12:21	lxx	σου ἐπικληθῆναι τὸ ὄνομα αὐτοῦ ἐκεῖ καὶ θύσεις [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
