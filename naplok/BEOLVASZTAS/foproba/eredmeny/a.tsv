@@ -1,0 +1,20 @@
+# F241 főpróba, a lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: 9d1214772c09f00f141ebdd721e573fe1e469918 | ts=2026-12-27
+meres	allapot	eredmeny	mp
+lenyomat	jó	kód 0; a: 28 tábla, eltérő 0	1
+negy.karoli_kh	jó	kód 0; NÉGY SZÁM karoli_kh: OK; nyers 13732/13732; adatbázis 2652/2652; `-` 11080: a törölt sor kulcsát a fogyasztó más sorból (MEK vagy megmaradt sor) is kapja (2), a törölt sor nem MEK-megerősített: a fogy	18
+negy.lsj	jó	kód 0; NÉGY SZÁM lsj: OK; angol 249/249; magyar 0/0; `-` 249: a LSJ-nak nincs magyar rétege (249); cikk (lap nélkül mérve) 0/0; `-` 249: az LSJ nincs a cikkben (249); olvasó 249/249	36
+negy.lxx	jó	kód 0; NÉGY SZÁM lxx: OK; nyers 89/89; adatbázis 89/89; cikk (lap nélkül mérve) 0/0; `-` 89: a cikk LXX-blokkjai nem a Macula-token görög Strongját olvassák (LXX_OS, lxx_dontesek, LXX_versszintu_parok); a Ma	34
+negy.lxx_hid	jó	kód 0; NÉGY SZÁM lxx_hid: OK; nyers 2/2; adatbázis 2/2; cikk (lap nélkül mérve) 1/1; `-` 1: a várt számítás szerint a pár nem áll (1); olvasó 1/1; `-` 1: a várt számítás szerint a pár nem áll (1)	27
+olvaso	jó	kód 0; romlott hely: 0	61
+orzo.sornaplok	jó	kód 0; OK	2
+sornaplo_vissza	jó	kód 0; OK	3
+utomeres.karoli_kh	jó	kód 0; RENDBEN	4
+utomeres.lsj	jó	kód 0; RENDBEN	77
+utomeres.lxx	jó	kód 0; RENDBEN	76
+utomeres.lxx_hid	jó	kód 0; RENDBEN	3
+utomeres_archivum_nelkul.karoli_kh	jó	kód 0; RENDBEN	4
+utomeres_archivum_nelkul.lsj	jó	kód 0; RENDBEN	74
+utomeres_archivum_nelkul.lxx	jó	kód 0; RENDBEN	78
+utomeres_archivum_nelkul.lxx_hid	jó	kód 0; RENDBEN	3
+visszajatszas.lsj	jó	kód 0; EGYEZIK: 1 napló, 249 sor, 249 változott cella	3
+visszajatszas.lxx	jó	kód 0; EGYEZIK: 1 napló, 89 sor, 89 változott cella	8
