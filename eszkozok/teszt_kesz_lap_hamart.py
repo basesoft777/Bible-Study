@@ -393,6 +393,10 @@ class Kapuk(unittest.TestCase):
         # F182 javítókör (DT760): a régi „1.2 Hol kerestünk” alcím már nem kivétel
         self.assertTrue(kapu(uj_lap('### 1.2. Hol kerestünk'), 'MI_HANG'))
         self.assertEqual(kapu(uj_lap('A helyek átnézésre kerültek. Alattuk és közöttük „vétkeztünk”.'), 'MI_HANG'), [])
+        # DT-F241dmm 1.: a „köztük” névmási határozó, nem ige; a mellette álló igealakot a kapu továbbra is jelzi
+        self.assertEqual(kapu(uj_lap('Tizenegy hely kikerült, köztük a Jer 51:25. Köztük áll a Hab 2:8 is.'), 'MI_HANG'), [])
+        self.assertEqual([t['uzenet'] for t in kapu(uj_lap('A helyeket, köztük a Jer 51:25-öt, kivettük.'), 'MI_HANG')],
+                         ['„mi”-hangú igealak: kivettük'])
 
     def test_nevelo(self):
         self.assertTrue(kapu(uj_lap('A arar önmagában nem a motívum, csak a adamá.'), 'NEVELO'))
