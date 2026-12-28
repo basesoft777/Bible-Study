@@ -6,7 +6,7 @@ változnak; a `folytatas` oszlop jelöli a folytatást, és minden megjelenítő
 
 - `folytatas_e(sor)`: a sor az előző folytatása-e (hiányzó oszlopnál nem);
 - `logikai_szakaszok(sorok)`: [[fő sor, folytatássor, …], …] a sorok rendjében, a teljes sorokkal;
-- `utvonal_oroklo(sorok)`: a sorok másolata, a folytatássor szakaszt adó mezői (`OROKOLT`) az előző soréi;
+- `utvonal_oroklo(sorok)`: a sorok másolata, a folytatássor szakaszt adó mezői (`OROKOLT`) az előző soréi (kivételek ott);
 - `osszefuz(szovegek)`: a logikai szakasz szövege (egy szóköz, az üres kimarad).
 
 A jel értéke `zarojel` (az előző szöveg nyitva hagyott zárójelét a sor zárja) vagy `utalas` (a sor egy hivatkozás jelével nyit).
@@ -57,6 +57,8 @@ _UTALT = re.compile(r"(?:%s|%s)" % (_SZAM, _TORZS))
 _VISSZA_VEG = re.compile(r"\b(?:above|below)\.?\s*$")
 _UJ_TORZSFEJ = re.compile(r"(?:Qal|Niph|Pi|Pu|Hiph|Hoph|Hithpa|Hithpe|Hithpo|Po|Pe|Pa|Aph|Haph|Ithpe|Ithpa)(?:[`'\u00b4][A-Za-z`'\u00b4]*)?"
                           r"(?![A-Za-z])\.?\s+(?!(?:above|below|near|end)\b)[a-z]{2,}")
+_ROMAI_FEJ = re.compile(r'([IVXL]+)\. ')          # jelölő nélküli, római számmal nyíló sor
+_NOTE_FEJ = re.compile(r'Note\s*\d')
 # mondatvég vagy tagoló gondolatjel után a szám, betű, törzsnév valódi fej
 _LEZART = re.compile(r"[.:;\u2014]\s*$")
 _ROVIDITES_VEG = re.compile(r"\b(?:cf|see)\.\s*$")
@@ -81,21 +83,55 @@ def logikai_szakaszok(sorok):
     return ki
 
 
+def _cafolt_resz(elozok, resz):
+    """Igaz, ha a szócikk eddigi soraiban a `resz` kezdete után jelöletlen római számmal nyíló sor áll, amelynek a száma nem a
+    saját `resz`-e: a forrástábla a `resz`-t nem léptette, ezért a folytatássor nem örökli (H5920: „II. As preposition …”)."""
+    if not resz:
+        return False
+    kezd = next((i for i, x in enumerate(elozok) if x.get('resz') == resz), None)
+    if kezd is None:
+        return False
+    for x in elozok[kezd:]:
+        m = None if x.get('jel') else _ROMAI_FEJ.match(x.get('szoveg') or '')
+        if m and m.group(1) != x.get('resz'):
+            return True
+    return False
+
+
 def utvonal_oroklo(sorok):
     """A sorok másolata sorszám szerint; a folytatássor `OROKOLT` mezői az előző soréi, a `jelolo`-je `bekezdes`: önálló szakaszt,
     alcímszót nem nyit. Kivétel: ha a sor útvonala az előző sor utolsó belső fejéé (`belso_fejek`), megmarad, mert azt a pontot
     folytatja (H7650/5–6: „1 subj man : a. … (compare | Hiph`il); …”). Az is megmarad, ha a sor saját igetörzset hordoz, az előző
-    sor pedig törzs nélküli `fej` (H2095/3, H2685/3, H4449/3: a törzs neve a fejben áll). Jel nélküli táblán minden sor változatlan."""
+    sor pedig törzs nélküli `fej` (H2095/3, H2685/3, H4449/3: a törzs neve a fejben áll), vagy ha a logikai szakasz fő sora
+    számozott „Note” (H0834/31: a fő sor útvonala a megelőző ponté maradt). Cáfolt `resz`-t sem örököl (`_cafolt_resz`).
+    Ha a jelölt sor eredetileg `alcimszo` volt, az utána álló, azonos (eredeti) alszócikkű, üres szakaszú sorok az örökölt
+    szakaszt kapják a következő `cim`/`fej`/`alcimszo` sorig vagy alszócikkváltásig (H1323/16–21). Jel nélküli táblán minden
+    sor változatlan."""
     ki = []
+    szocikk, bdb, fo, atad = [], None, {}, None     # a szócikk eredeti sorai; a fő sor; (alszócikk, szakasz) az alcímszó után
     for r in rendez(sorok):
+        if r.get('bdb_id') != bdb:
+            bdb, szocikk, atad = r.get('bdb_id'), [], None
+        eredeti = r
         if ki and folytatas_e(r):
             p = ki[-1]
             belso = [x.split('|', 2)[2] for x in (p.get('belso_fejek') or '').split(';') if x][-1:]
             sajat = r.get('utvonal')
             r = dict(r, jelolo='bekezdes', **{m: p[m] for m in OROKOLT if m in p})
             torzs = (sajat or '').split('/')[0] not in ('', '-', 'fej', 'cim', 'tagolatlan')
-            if sajat in belso or (p.get('utvonal') == 'fej' and torzs):
+            if sajat in belso or (p.get('utvonal') == 'fej' and torzs) or _NOTE_FEJ.match(fo.get('szoveg') or ''):
                 r['utvonal'] = sajat
+            if _cafolt_resz(szocikk, p.get('resz')):
+                r['resz'] = eredeti.get('resz', '')
+            if eredeti.get('jelolo') == 'alcimszo':
+                atad = (eredeti.get('alszocikk'), r['szakasz']) if r.get('szakasz') else None
+        else:
+            fo = r
+            if atad and (r.get('alszocikk') != atad[0] or r.get('jelolo') in ('cim', 'fej', 'alcimszo')):
+                atad = None
+            elif atad and not r.get('szakasz'):
+                r = dict(r, szakasz=atad[1])
+        szocikk.append(eredeti)
         ki.append(r)
     return ki
 

@@ -697,6 +697,7 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
         stat[('szigoru', szigoru)] += 1
         stat[('horgonyos', horgonyos)] += 1
         poziciok = sorted(set([0] + [e[2] for e in eredmeny if e[2] is not None]))
+        elozok = []
         for i, (x, e) in enumerate(zip(sorok, eredmeny)):
             kat, horgony, p = e
             if x['sorszam'] in ('1', '2') and kat == 'jelolo_nelkul' and x['utvonal'] in ('cim', 'fej'):
@@ -717,8 +718,8 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
                        'scope=%s | forras=bdb_jelolt/hu_illeszt.py (fejléc%s%s) | ts=%s'
                        % (st, jeloles, ('; szócikkfej a címszónál' if kat == 'jelolo_nelkul' and horgony else '')
                           + ('; határ az igehelyek és a héber szavak szerint' if i in javitott else '')
-                          + ('; folytatás (%s), a szövege az előző sorban' % x[FOLY.OSZLOP]
-                             if FOLY.folytatas_e(x) and not szoveg_hu else ''), ts)])
+                          + (folytatas_mondat(x, elozok) if FOLY.folytatas_e(x) and not szoveg_hu else ''), ts)])
+            elozok.append((x, szoveg_hu))
     return szocikkhatar_kezi(ki, ts), stat, sor_stat, nincs, len(ford)
 
 
@@ -732,6 +733,21 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
 # ugyanígy vágja (a `hu_kezdet` is azonos), ezért a tételek kivezetve; a mechanizmus marad annak a szócikkfejnek, amelynek a
 # forrássora nem héber címszóval nyit (`teszt_hu_illeszt.Szocikkhatar`).
 SZOCIKKHATAR_KEZI = {}
+
+
+def folytatas_mondat(sor, elozok):
+    """A magyar szöveg nélküli folytatássor `proveniencia`-mondata. `elozok`: a Strong megelőző sorai [(sor, szoveg_hu)]. Ha a
+    logikai szakaszban (a fő sorig visszafelé) nincs magyar szöveg, a mondat a legközelebbi kitöltött sor számát nevezi meg."""
+    hol = 'az előző sorban'
+    for x, t in reversed(elozok):
+        if t:
+            break
+        if not FOLY.folytatas_e(x):
+            n = next((y['sorszam'] for y, u in reversed(elozok) if u), None)
+            if n:
+                hol = 'a(z) %s. sorban' % n
+            break
+    return '; folytatás (%s), a szövege %s' % (sor[FOLY.OSZLOP], hol)
 
 
 class SzocikkhatarHiba(Exception):

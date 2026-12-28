@@ -92,6 +92,48 @@ class Osszefuzes(unittest.TestCase):
             self.assertEqual(F.utvonal_oroklo(F.utvonal_oroklo(s)), F.utvonal_oroklo(s))
 
 
+class Orokles(unittest.TestCase):
+    """F241: a folytatássor öröklésének három kivétele, a valós sorok (H1323, H5920, H0834) kis mása."""
+
+    def test_alcimszonak_vett_folytatas_utan_a_szakasz_tovabb_el(self):
+        s = [_sor(14, 'personification', '3', 'point', '-/3/-', szakasz='I'),
+             _sor(15, '1i); בְּנוֺת', jelolo='alcimszo', ut='fej', alszocikk='1', folytatas='zarojel'),
+             _sor(16, 'plural = villages', '4', 'point', '-/4/-', alszocikk='1'),
+             _sor(17, 'in phrases', '5', 'point', '-/5/-', alszocikk='1'),
+             _sor(18, 'אַחֵר héber alcímszó', jelolo='alcimszo', ut='fej', alszocikk='1'),
+             _sor(19, 'x', '6', 'point', '-/6/-', alszocikk='1')]
+        uj = F.utvonal_oroklo(s)
+        self.assertEqual([x['szakasz'] for x in uj], ['I', 'I', 'I', 'I', '', ''])
+        self.assertEqual([x['alszocikk'] for x in uj[2:4]], ['1', '1'])
+        self.assertEqual([x['utvonal'] for x in uj[2:4]], ['-/4/-', '-/5/-'])
+        self.assertEqual(F.utvonal_oroklo(uj), uj)
+
+    def test_heber_alcimszo_utani_sorok_nem_kapnak_szakaszt(self):
+        s = [_sor(1, 'a', '1', 'point', szakasz='I'), _sor(2, 'אַחֵר', jelolo='alcimszo', ut='fej', alszocikk='1'),
+             _sor(3, 'b', '2', 'point', alszocikk='1')]
+        self.assertEqual(F.utvonal_oroklo(s)[2]['szakasz'], '')
+
+    def test_cafolt_resz_nem_oroklodik(self):
+        s = [_sor(3, 'substantive height', 'I.', 'point', '-/-/-', resz='I'),
+             _sor(4, 'II. As preposition upon', jelolo='section', ut='-/-/-', resz='I'),
+             _sor(13, 'the basis (compare', jelolo='section', ut='-/1/f', resz='I'),
+             _sor(14, 'III). And so often', jelolo='alcimszo', ut='fej', folytatas='zarojel')]
+        uj = F.utvonal_oroklo(s)
+        self.assertEqual((uj[3]['resz'], uj[3]['utvonal']), ('', '-/1/f'))
+        self.assertEqual(F.utvonal_oroklo(uj), uj)
+        s[1]['szoveg'] = 'As preposition upon'                  # cáfolat nélkül a rész öröklődik
+        self.assertEqual(F.utvonal_oroklo(s)[3]['resz'], 'I')
+
+    def test_note_utan_a_sajat_utvonal_marad(self):
+        s = [_sor(29, 'conjunctions', 'f.', 'point', '-/8/f'), _sor(30, 'Note1אֲשֶׁר a link (compare', jelolo='section', ut='-/8/f'),
+             _sor(31, '8c), Isa 28:12', jelolo='alcimszo', ut='fej', folytatas='zarojel')]
+        uj = F.utvonal_oroklo(s)
+        self.assertEqual(uj[2]['utvonal'], 'fej')
+        self.assertEqual(F.utvonal_oroklo(uj), uj)
+        s[1]['szoveg'] = 'Noteworthy (compare'                   # nem számozott Note: az útvonal öröklődik
+        self.assertEqual(F.utvonal_oroklo(s)[2]['utvonal'], '-/8/f')
+
+
 class K1(unittest.TestCase):
     def test_pozitiv(self):
         self.assertEqual(F.tabla_hibak(jelolve(JO), []), [])

@@ -378,6 +378,20 @@ class TanusHatar(unittest.TestCase):
         self.assertEqual(hi.hatar_hibak(ures, hu('', 'אב 1:1; אבי 2:2; — apa', '', '2 ős 4:4'), {('H1', '3')}), [])
 
 
+class FolytatasMondat(unittest.TestCase):
+    """F241: a „szövege az előző sorban” csak akkor áll, ha a logikai szakaszban van magyar szöveg."""
+
+    def test_kitoltott_fo_sor(self):
+        e = [({'sorszam': '1'}, 'a'), ({'sorszam': '2'}, 'fő'), ({'sorszam': '3', 'folytatas': 'utalas'}, '')]
+        self.assertEqual(hi.folytatas_mondat({'sorszam': '4', 'folytatas': 'utalas'}, e),
+                         '; folytatás (utalas), a szövege az előző sorban')
+
+    def test_ures_fo_sor(self):
+        e = [({'sorszam': '1'}, 'a'), ({'sorszam': '2'}, 'b'), ({'sorszam': '3'}, '')]
+        self.assertEqual(hi.folytatas_mondat({'sorszam': '4', 'folytatas': 'zarojel'}, e),
+                         '; folytatás (zarojel), a szövege a(z) 2. sorban')
+
+
 class HatarkapuValos(unittest.TestCase):
     """A határkapu a mai bemenetből generált teljes táblán: csak a név szerinti kivétel marad (a commitolt tábla egyezését a
     generálással a 26. szabály őrzi)."""
