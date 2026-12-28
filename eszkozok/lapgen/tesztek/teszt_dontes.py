@@ -70,7 +70,9 @@ class Szamok(unittest.TestCase):
         # Zsolt 90:7, 90:9), az emberi élet rövidsége vagy keserűsége (Jób 14:1, Préd 5:17), a föld szava talajként (Jób 5:6).
         # 8 csoport-ok (DT-F241dnm): a szövetséges nép hűtlensége (11 vers), a szócsalád más használata (4 zsoltárfelirat) és a
         # tövis szava a bogáncs nélkül (7 vers) csoportos sort is kapott; a végösszeg és a két részösszeg változatlan.
-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (8, 33))
+        # A 34. egyenként-ok (DT-F241dnz): az 5Móz 9:26-27 a „jogi, bűnbánati vagy panasz-használat” helyett saját okot kapott
+        # (közbenjárás a vétkes népért), mert az előző ok leírása egyik versre sem igaz; a 244 vers nem változik.
+        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (8, 34))
         # a Jer 4:28 a megnevezett bűn nélküliek között áll („mert szólottam, határoztam”; DT-F241dnm, #10)
         gyasz = {'Jer 4:28', 'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
         self.assertEqual(sorted([x.kod for x in o.versek] for o in v.egyen_okok if gyasz & {x.kod for x in o.versek}),
