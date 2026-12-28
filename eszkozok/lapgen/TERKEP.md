@@ -156,7 +156,7 @@
 - **szamitas/eleje** — a lap kerete, első rész (S8a): a lap eleje (cím, meghatározás, kritérium, tágabb kör), a Kivonat, a Tartalomjegyzék és a Jelmagyarázat modellje.
   ny: Fej, szamit_fej(), Kivonat, szamit_kivonat(), Ures, szamit_ures() · imp: bemenet/jegyzek, bemenet/motivum, szoveg
 - **szamitas/elofordulas** — a „2. Előfordulások” szakasz és a „2.1 Az igehelyek szövege” pont lapmodellje.
-  ny: Osszegzes, VersSzoveg, IgehelyTetel, SzoAlak, UbsGlossza, UbsOk, UbsToken, UbsCella, SorJegyzet, ElofordulasSor, ElofordulasSzakasz, ubs_cellak(), ubs_gorog_tokenek(), szamit() · imp: bemenet, bemenet/elofordulas, bemenet/gerinc, bemenet/szavak, bemenet/ubs, ertekek, konfig, szamitas/szotari_gerinc, szoveg
+  ny: Osszegzes, VersSzoveg, IgehelyTetel, SzoAlak, UbsGlossza, UbsOk, UbsToken, UbsCella, SorJegyzet, ElofordulasSor, ElofordulasSzakasz, ubs_cellak(), ubs_szo_tokenek(), szamit() · imp: bemenet, bemenet/elofordulas, bemenet/gerinc, bemenet/szavak, bemenet/ubs, ertekek, konfig, szamitas/szotari_gerinc, szoveg
 - **szamitas/hatastortenet** — a „9. Hatástörténet: ókori fordítások és értelmezők” szakasz (S7).
   ny: Forditas, Hiany, CellaFajta, OkoriSzo, Elteres, OkoriCella, Sav, Alapvonal, LxxFajta, LxxMondat, EgyesitesFajta, Egyesites, Utalas, Mondat, OszSor, BetoldasFajta, BetoldasCella, BetoldasSor, OszTabla, UszVulgata, UszValtozat, UszMit, UszSor, UszTabla, Tanu, Tanuk, Hatastortenet, szam_rag(), szamit() · imp: bemenet, bemenet/hatastortenet, bemenet/lxx, bemenet/motivum, bemenet/szavak, bemenet/szotari, ertekek, konfig, szamitas/nyelvi_hatter, szamitas/szocikkek, szamitas/szotari_tipusok, szoveg
 - **szamitas/idezes** — „12. Irodalom és idézés” (S8c): a szakasz modellje.
