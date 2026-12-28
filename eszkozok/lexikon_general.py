@@ -7134,7 +7134,8 @@ UJ_CIMCSERE = [
 
 # az új generátor lapján más címen álló rés (DT-F241dmo 3., K4): {a mai cím (`lapgen_sablonok.tsv`): a `res_forras.tsv` fejléce};
 # csak a visszaolvasáshoz (`regi_szerkezetre`), a régi generátor kimenetét nem érinti
-UJ_RES_CIMEK = {'### Miért fontos ez a szótári adat': '### Miért fontos ez a lelet'}
+UJ_RES_CIMEK = {'### Miért fontos ez a szótári adat': '### Miért fontos ez a lelet',
+                '## 5. A Septuaginta görög megfelelői': '## 3. LXX-fordítói döntések'}
 
 # a generált szövegek szakaszhivatkozásai (a régi szám -> az új); csak ezek a fordulatok, a szótárak saját
 # „N. szakasz”-a (BDB, Thayer) érintetlen

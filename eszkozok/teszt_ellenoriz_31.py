@@ -85,6 +85,19 @@ class Szabaly31(unittest.TestCase):
         self.assertEqual(LG.lap_ures_szerkezeti_resek(lap, M), [])
 
 
+class LxxSzakaszMaiCime(unittest.TestCase):
+    """DT-F241dmy 1. (K4): az új generátor lapján az 5. szakasz címe „A Septuaginta görög megfelelői” (`cim.lxx`); ez a
+    `res_forras.tsv` rés-határának fejléce, ezért a visszaolvasás ismeri."""
+
+    def test_mai_cim_ismert(self):
+        with open(os.path.join(E.ROOT, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as fh:
+            (cim,) = [s.split('\t')[1] for s in fh if s.startswith('cim.lxx\t')]
+        lap = '## 1. Döntési út\n\nx\n\n## 5. %s\n\ny\n' % cim
+        regi = LG.regi_szerkezetre(lap).split('\n')
+        self.assertIn('## 3. LXX-fordítói döntések', regi)
+        self.assertNotIn('## 5. %s' % cim, regi)
+
+
 class MiertFontosMaiCime(unittest.TestCase):
     """DT-F241dmo 3. (K4): az új szerkezetű lapon a rés címe „Miért fontos ez a szótári adat” (2026-11-25 óta); a 11. és a
     31. szabály rés-határa ezt is ismeri, más címet nem."""
