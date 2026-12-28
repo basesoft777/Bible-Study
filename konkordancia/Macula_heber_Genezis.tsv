@@ -9820,7 +9820,7 @@ o010190270012	GEN 19:27!1	1Móz 19:27	identitas	rendben	יַּשְׁכֵּ֥ם	�
 o010190270021	GEN 19:27!2	1Móz 19:27	identitas	rendben	אַבְרָהָ֖ם	אַבְרָהָם	H0085	0085	igen	Np	noun	Abraham	αβρααμ	G0011	αβρααμ	
 o010190270031	GEN 19:27!3	1Móz 19:27	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010190270031ה	GEN 19:27!3	1Móz 19:27	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010190270032	GEN 19:27!3	1Móz 19:27	identitas	rendben	בֹּ֑קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010190270032	GEN 19:27!3	1Móz 19:27	identitas	rendben	בֹּ֑קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010190270041	GEN 19:27!4	1Móz 19:27	identitas	rendben	אֶל	אֶל	H0413	0413	igen	R	preposition	to	εἰς	G1519	εἰς	
 o010190270051	GEN 19:27!5	1Móz 19:27	identitas	rendben	הַ֨	הַ		1886a	javaslat:funkcio_kod	Td	particle	the	τὸν	G3588	τὸν	
 o010190270052	GEN 19:27!5	1Móz 19:27	identitas	rendben	מָּק֔וֹם	מָקוֹם	H4725	4725	igen	Ncmsa	noun	place	τόπον	G5117	τόπον	
@@ -10278,7 +10278,7 @@ o010200080012	GEN 20:8!1	1Móz 20:8	identitas	rendben	יַּשְׁכֵּ֨ם	ש�
 o010200080021	GEN 20:8!2	1Móz 20:8	identitas	rendben	אֲבִימֶ֜לֶךְ	אֲבִימֶלֶךְ	H0040	0040	igen	Np	noun	Abimelech	αβιμελεχ		αβιμελεξ	nem_igazolt:csak_kisbetu
 o010200080031	GEN 20:8!3	1Móz 20:8	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010200080031ה	GEN 20:8!3	1Móz 20:8	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010200080032	GEN 20:8!3	1Móz 20:8	identitas	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010200080032	GEN 20:8!3	1Móz 20:8	identitas	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010200080041	GEN 20:8!4	1Móz 20:8	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o010200080042	GEN 20:8!4	1Móz 20:8	identitas	rendben	יִּקְרָא֙	קָרָא	H7121	7121	igen	Vqw3ms	verb	he.summoned	ἐκάλεσεν	G2564	ἐκάλεσεν	
 o010200080051	GEN 20:8!5	1Móz 20:8	identitas	rendben	לְ	לְ		3807a	javaslat:funkcio_kod	R	preposition	(to)				
@@ -10758,7 +10758,7 @@ o010210140012	GEN 21:14!1	1Móz 21:14	identitas	rendben	יַּשְׁכֵּ֣ם	�
 o010210140021	GEN 21:14!2	1Móz 21:14	identitas	rendben	אַבְרָהָ֣ם	אַבְרָהָם	H0085	0085	igen	Np	noun	Abraham	αβρααμ	G0011	αβρααμ	
 o010210140031	GEN 21:14!3	1Móz 21:14	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010210140031ה	GEN 21:14!3	1Móz 21:14	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010210140032	GEN 21:14!3	1Móz 21:14	identitas	rendben	בֹּ֡קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010210140032	GEN 21:14!3	1Móz 21:14	identitas	rendben	בֹּ֡קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010210140041	GEN 21:14!4	1Móz 21:14	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o010210140042	GEN 21:14!4	1Móz 21:14	identitas	rendben	יִּֽקַּֽח	לָקַח	H3947	3947	igen	Vqw3ms	verb	he.took	ἔλαβεν	G2983	ἔλαβεν	
 o010210140051	GEN 21:14!5	1Móz 21:14	identitas	rendben	לֶחֶם֩	לֶחֶם	H3899	3899	igen	Ncbsa	noun	food	ἄρτους	G0740	ἄρτους	
@@ -11242,7 +11242,7 @@ o010220030012	GEN 22:3!1	1Móz 22:3	identitas	rendben	יַּשְׁכֵּ֨ם	ש�
 o010220030021	GEN 22:3!2	1Móz 22:3	identitas	rendben	אַבְרָהָ֜ם	אַבְרָהָם	H0085	0085	igen	Np	noun	Abraham	αβρααμ	G0011	αβρααμ	
 o010220030031	GEN 22:3!3	1Móz 22:3	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010220030031ה	GEN 22:3!3	1Móz 22:3	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010220030032	GEN 22:3!3	1Móz 22:3	identitas	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010220030032	GEN 22:3!3	1Móz 22:3	identitas	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010220030041	GEN 22:3!4	1Móz 22:3	identitas	rendben	וַֽ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o010220030042	GEN 22:3!4	1Móz 22:3	identitas	rendben	יַּחֲבֹשׁ֙	חָבַשׁ	H2280	2280	igen	Vqw3ms	verb	he.saddled	ἐπέσαξεν		ἐπέσαχεν	rahlfs_igazolt
 o010220030051	GEN 22:3!5	1Móz 22:3	identitas	rendben	אֶת	אֵת	H0853	0853	igen	To	particle	(et)				
@@ -13425,7 +13425,7 @@ o010240540081	GEN 24:54!8	1Móz 24:54	identitas	rendben	וַ	וְ		2050b	javasla
 o010240540082	GEN 24:54!8	1Móz 24:54	identitas	rendben	יָּק֣וּמוּ	קוּם	H6965	6965	igen	Vqw3mp	verb	they.arose	ἀναστὰς	G0450	ἀναστὰς	
 o010240540091	GEN 24:54!9	1Móz 24:54	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o010240540091ה	GEN 24:54!9	1Móz 24:54	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010240540092	GEN 24:54!9	1Móz 24:54	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010240540092	GEN 24:54!9	1Móz 24:54	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010240540101	GEN 24:54!10	1Móz 24:54	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o010240540102	GEN 24:54!10	1Móz 24:54	identitas	rendben	יֹּ֖אמֶר	אָמַר	H0559	0559	igen	Vqw3ms	verb	he.said	εἶπεν	G2036	εἶπεν	
 o010240540111	GEN 24:54!11	1Móz 24:54	identitas	rendben	שַׁלְּחֻ֥	שָׁלַח	H7971	7971	igen	Vpv2mp	verb	send	ἐκπέμψατέ		ἐκπέμψατέ	
@@ -14941,7 +14941,7 @@ o010260310011	GEN 26:31!1	1Móz 26:31	identitas	rendben	וַ	וְ		2050b	javasla
 o010260310012	GEN 26:31!1	1Móz 26:31	identitas	rendben	יַּשְׁכִּ֣ימוּ	שָׁכַם	H7925	7925	igen	Vhw3mp	verb	they.rose.early	ἀναστάντες	G0450	ἀναστάντες	
 o010260310021	GEN 26:31!2	1Móz 26:31	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010260310021ה	GEN 26:31!2	1Móz 26:31	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010260310022	GEN 26:31!2	1Móz 26:31	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010260310022	GEN 26:31!2	1Móz 26:31	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010260310031	GEN 26:31!3	1Móz 26:31	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o010260310032	GEN 26:31!3	1Móz 26:31	identitas	rendben	יִּשָּׁבְע֖וּ	שָׁבַע	H7650	7650	igen	VNw3mp	verb	they.swore.an.oath	ὤμοσαν		ὤμοσαν	
 o010260310041	GEN 26:31!4	1Móz 26:31	identitas	rendben	אִ֣ישׁ	אִישׁ	H0376	0376	igen	Ncmsa	noun	each	ἄνθρωπος	G0444	ἄνθρωπος	
@@ -16488,7 +16488,7 @@ o010280180012	GEN 28:18!1	1Móz 28:18	identitas	rendben	יַּשְׁכֵּ֨ם	�
 o010280180021	GEN 28:18!2	1Móz 28:18	identitas	rendben	יַעֲקֹ֜ב	יַעֲקֹב	H3290	3290	igen	Np	noun	Jacob	ιακωβ	G2384	ιακωβ	
 o010280180031	GEN 28:18!3	1Móz 28:18	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010280180031ה	GEN 28:18!3	1Móz 28:18	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010280180032	GEN 28:18!3	1Móz 28:18	identitas	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010280180032	GEN 28:18!3	1Móz 28:18	identitas	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010280180041	GEN 28:18!4	1Móz 28:18	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o010280180042	GEN 28:18!4	1Móz 28:18	identitas	rendben	יִּקַּ֤ח	לָקַח	H3947	3947	igen	Vqw3ms	verb	he.took	ἔλαβεν	G2983	ἔλαβεν	
 o010280180051	GEN 28:18!5	1Móz 28:18	identitas	rendben	אֶת	אֵת	H0853	0853	igen	To	particle	(et)				
@@ -19429,7 +19429,7 @@ o010320010012	GEN 32:1!1	1Móz 31:55	terkep	rendben	יַּשְׁכֵּ֨ם	שׁ�
 o010320010021	GEN 32:1!2	1Móz 31:55	terkep	rendben	לָבָ֜ן	לָבָן	H3837	3837	igen	Np	noun	Laban	λαβαν		λαβαν	
 o010320010031	GEN 32:1!3	1Móz 31:55	terkep	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010320010031ה	GEN 32:1!3	1Móz 31:55	terkep	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010320010032	GEN 32:1!3	1Móz 31:55	terkep	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010320010032	GEN 32:1!3	1Móz 31:55	terkep	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010320010041	GEN 32:1!4	1Móz 31:55	terkep	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o010320010042	GEN 32:1!4	1Móz 31:55	terkep	rendben	יְנַשֵּׁ֧ק	נָשַׁק	H5401	5401	igen	Vpw3ms	verb	he.kissed	κατεφίλησεν	G2705	κατεφίλησεν	
 o010320010051	GEN 32:1!5	1Móz 31:55	terkep	rendben	לְ	לְ		3807a	javaslat:funkcio_kod	R	preposition	(to)	τοὺς	G3588	τοὺς	
@@ -24648,7 +24648,7 @@ o010400060022	GEN 40:6!2	1Móz 40:6	identitas	rendben	הֶ֛ם	הוּא		3963a	j
 o010400060031	GEN 40:6!3	1Móz 40:6	identitas	rendben	יוֹסֵ֖ף	יוֹסֵף	H3130	3130	igen	Np	noun	Joseph	ιωσηφ	G2501	ιωσηφ	
 o010400060041	GEN 40:6!4	1Móz 40:6	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o010400060041ה	GEN 40:6!4	1Móz 40:6	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010400060042	GEN 40:6!4	1Móz 40:6	identitas	rendben	בֹּ֑קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010400060042	GEN 40:6!4	1Móz 40:6	identitas	rendben	בֹּ֑קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010400060051	GEN 40:6!5	1Móz 40:6	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o010400060052	GEN 40:6!5	1Móz 40:6	identitas	rendben	יַּ֣רְא	רָאָה	H7200	7200	igen	Vqw3ms	verb	he.saw	εἶδεν	G1492	εἶδεν	
 o010400060061	GEN 40:6!6	1Móz 40:6	identitas	rendben	אֹתָ֔	אֵת	H0853	0853	igen	To	particle					
@@ -25164,7 +25164,7 @@ o010410080011	GEN 41:8!1	1Móz 41:8	identitas	rendben	וַ	וְ		2050b	javaslat:
 o010410080012	GEN 41:8!1	1Móz 41:8	identitas	rendben	יְהִ֤י	הָיָה	H1961	1961	igen	Vqw3ms	verb	it.was	ἐγένετο	G1096	ἐγένετο	
 o010410080021	GEN 41:8!2	1Móz 41:8	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o010410080021ה	GEN 41:8!2	1Móz 41:8	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o010410080022	GEN 41:8!2	1Móz 41:8	identitas	rendben	בֹּ֨קֶר֙	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010410080022	GEN 41:8!2	1Móz 41:8	identitas	rendben	בֹּ֨קֶר֙	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010410080031	GEN 41:8!3	1Móz 41:8	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o010410080032	GEN 41:8!3	1Móz 41:8	identitas	rendben	תִּפָּ֣עֶם	פָּעַם	H6470	6470	igen	VNw3fs	verb	it.was.troubled	ἐταράχθη	G5015	ἐταράξθη	rahlfs_igazolt
 o010410080041	GEN 41:8!4	1Móz 41:8	identitas	rendben	רוּח֔	רוּחַ	H7307	7307	igen	Ncbsc	noun	spirit				
@@ -27887,7 +27887,7 @@ o010440020141	GEN 44:2!14	1Móz 44:2	identitas	rendben	יוֹסֵ֖ף	יוֹסֵ
 o010440020151	GEN 44:2!15	1Móz 44:2	identitas	rendben	אֲשֶׁ֥ר	אֲשֶׁר	H0834	0834	igen	Tr	particle	which	καθὼς	G2531	καθὼς	
 o010440020161	GEN 44:2!16	1Móz 44:2	identitas	rendben	דִּבֵּֽר	דָבַר	H1696	1696	igen	Vpp3ms	verb	he.had.spoken	εἶπεν	G2036	εἶπεν	
 o010440030011	GEN 44:3!1	1Móz 44:3	identitas	rendben	הַ	הַ		1886a	javaslat:funkcio_kod	Td	particle	the	τὸ	G3588	τὸ	
-o010440030012	GEN 44:3!1	1Móz 44:3	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o010440030012	GEN 44:3!1	1Móz 44:3	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o010440030021	GEN 44:3!2	1Móz 44:3	identitas	rendben	א֑וֹר	אוֹר	H0215	0215	igen	Vqp3ms	verb	it.was.light	διέφαυσεν		διέφαυσεν	
 o010440030031	GEN 44:3!3	1Móz 44:3	identitas	rendben	וְ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o010440030041	GEN 44:3!4	1Móz 44:3	identitas	rendben	שֻׁלְּח֔וּ	שָׁלַח	H7971	7971	igen	VPp3cp	verb	they.were.sent.off	ἀπεστάλησαν	G0868	ἀπεστάλησαν	
