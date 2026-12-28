@@ -134,7 +134,7 @@ def _vegyes_miert(a, b, vers_kodok):
     if kar:
         return Miert(AjanlasFajta.KAROLI, (forras,), None, None, None, False)
     raise KapuHiba('6.: a kereszthivatkozást egyik gyűjtemény sem igazolja: %s → %s (%s)'
-                   % (forras.kod, ', '.join(vers_kodok), a.fajta.value))
+                   % (forras.kod, tuple(vers_kodok), a.fajta.value))
 
 
 def _forras_kapu(b, m, vers_kodok):
@@ -178,7 +178,7 @@ def ajanlas_miert(a, b=None, vers=None):
             if kar and not any(kh_be.tsk_par_szavazatok(b, (f,), vers_kodok)[0] for f in m.forrasok):
                 m = Miert(AjanlasFajta.KAROLI, m.forrasok[:1], None, None, None, False)
             elif not kar:
-                m = dataclasses.replace(m, karoli_is=False)
+                m = Miert(m.fajta, m.forrasok, m.cel, m.szavazatok, m.talalat, False, m.utalas_db)
     _forras_kapu(b, m, vers_kodok)
     return m
 
