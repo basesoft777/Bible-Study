@@ -137,7 +137,7 @@ def _cimke_token(g, f, szotar, strong, jelentes_szam, vers, kutatoi_token):
             peldak.append((pelda.kulcs, pelda))
     tobb_token = []
     n_token = g.token_szam(vers.kod, st)
-    if peldak and n_token >= 2:
+    if peldak and g.pelda_ketes_szo(vers.kod, st):
         kulcsok = _jel_szerint(kjel, [k for k, _r in peldak])
         tobb_token.append(Indok(IndokFajta.TOBB_TOKEN, prov(
             'a BDB a verset {} szakaszban idézi (`{}` sorszam {}), de a versben a szó {} áll (`{}`), és a szótár nem '

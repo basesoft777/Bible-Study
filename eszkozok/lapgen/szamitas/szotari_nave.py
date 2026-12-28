@@ -6,8 +6,8 @@ tiltott téma a tágabb kör felé mutat). Az altétel sora kimarad, ha a dönt�
 kulccsal `kizart` (a téma versszámát ez nem érinti). Ha a motívumnak van kiválasztott témája, csak a kiválasztottak állnak a
 lapon; különben a szóba jöhetők a kizártak nélkül. A pont csak akkor épül, ha a motívumnak van döntése.
 
-A motívum verse itt a motívumsor igehelye, ahogy a táblában áll (a verstartomány nem bomlik versekre: a régi
-szabály szerint a tartománnyal álló sor a tematikus index egyes verseivel nem egyezik).
+A motívum verse a motívumsor igehelyének minden Károli-verse: a verstartomány versekre bomlik (az 1Móz 4:10-11 sor az
+1Móz 4:11 témaverssel egyezik; DT-F241dnm, #1).
 """
 import collections
 import dataclasses
@@ -67,7 +67,7 @@ def szamit(f, motivum):
         return (karoli.sorrend(nave_be.vers(kod)), kod)
 
     tiltott = {t for t, d in index.dontesek.items() if d == nave_be.DONTES_TILTOTT}
-    sajat = {s.igehely.kod for s in f.sorok}
+    sajat = {v.kod for s in f.sorok for v in karoli.versek(s.igehely)}
     nevek, tema_vers = {}, collections.defaultdict(set)
     talalat = collections.OrderedDict()
     for tema_id, tema, cimke, versek in index.sorok:

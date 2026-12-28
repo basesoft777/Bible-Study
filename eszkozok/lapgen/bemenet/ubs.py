@@ -101,8 +101,18 @@ class UbsDbh:
     def __init__(self, b, hivatkozasok, jelentesek):
         self._b, self._hivatkozasok, self._jelentesek = b, hivatkozasok, jelentesek
 
-    def lexidek(self, strong_kod, mt_vers_kod):
-        return sorted(set(self._hivatkozasok.get((strong_kod, mt_vers_kod), ())))
+    def lexidek(self, strong_kod, mt_vers_kod, elofordulas=None):
+        """A versben a Strong-számra hivatkozott jelentések azonosítói, rendezve, ismétlés nélkül. `elofordulas` (hányadik,
+        hányból): a versben többször álló szónak csak ez az előfordulása számít. A szótár a szó helyét adja (`szopozicio`),
+        a helyek rendje a versbeli előfordulások rendje; ha a helyek száma nem az előfordulások száma, a megfeleltetés
+        nem egyértelmű, és minden jelentés áll (DT-F241dnm, #5)."""
+        hiv = self._hivatkozasok.get((strong_kod, mt_vers_kod), ())
+        if elofordulas is not None:
+            hanyadik, hanybol = elofordulas
+            helyek = sorted({hely for hely, _lexid in hiv})
+            if len(helyek) == hanybol:
+                return sorted({lexid for hely, lexid in hiv if hely == helyek[hanyadik]})
+        return sorted({lexid for _hely, lexid in hiv})
 
     def glosszak(self, strong_kod, lexid, hely):
         """A jelentés angol glosszái, vagy None, ha a jelentés nincs a táblában."""
@@ -114,12 +124,12 @@ def b33_ubs_dbh(b):
     """B33 — az UBS héber szótár (DBH) hivatkozásai és jelentései; a hivatkozás masszoréta versszámozású."""
     def betolt():
         hiv_ut, jel_ut = b._utvonalak('B33')
-        hiv = b._tabla('B33', utvonal=hiv_ut, oszlopok=('strong', 'igehely', 'lexid'))
+        hiv = b._tabla('B33', utvonal=hiv_ut, oszlopok=('strong', 'igehely', 'lexid', 'szopozicio'))
         jel = b._tabla('B33', utvonal=jel_ut, oszlopok=('strong', 'lexid', 'glosszak'))
-        s, i, x = hiv.oszlop('strong'), hiv.oszlop('igehely'), hiv.oszlop('lexid')
+        s, i, x, h = (hiv.oszlop(o) for o in ('strong', 'igehely', 'lexid', 'szopozicio'))
         hivatkozasok = {}
         for sor in hiv.sorok:
-            hivatkozasok.setdefault((sor[s], sor[i]), []).append(sor[x])
+            hivatkozasok.setdefault((sor[s], sor[i]), []).append((int(sor[h]), sor[x]))
         js, jx, jg = (jel.oszlop(o) for o in ('strong', 'lexid', 'glosszak'))
         jelentesek = {}
         for sor in jel.sorok:

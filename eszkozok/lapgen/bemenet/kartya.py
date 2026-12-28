@@ -807,8 +807,22 @@ def belso_jelek_torlese(bek):
 
 _OU_VEDETT = re.compile(r'<!--.*?-->|<sup class="strong"[^>]*>[^<]*</sup>|<[^>]+>|`[^`]*`|\]\([^)]*\)|https?://\S+|'
                         r'(?:\\?\|\s*)?scope=.*?ts=[\dT:Z.-]+')
+# A BDB felső indexe Ézsaiás könyvének részét jelöli (Isa^2: a 40–55., Isa^3: az 56–66. fejezet szerzője), nem fejezetet
+# (DT-F241dnm, #33): „Ézs^2” → „a második Ézsaiás”, „Ézs^2, 3-nál” → „a második és a harmadik Ézsaiásnál”.
+_EZSAIAS_RESZ = {'1': 'az első', '2': 'a második', '3': 'a harmadik'}
+_EZSAIAS_RAG = {'ben': 'ban', 'nél': 'nál', 'nál': 'nál', 'ban': 'ban'}
+
+
+def _ezsaias_resz(m):
+    resz = _EZSAIAS_RESZ[m.group(1)]
+    if m.group(2):
+        resz += ' és ' + _EZSAIAS_RESZ[m.group(2)]
+    return resz + ' Ézsaiás' + (_EZSAIAS_RAG[m.group(3)] if m.group(3) else '')
+
+
 _BDB_CSERE = (
     (re.compile('ֿ'), ''),
+    (re.compile(r'(?:\baz )?\bÉzs\^([123])(?!\d)(?:, ([23])(?![\d:]))?(?: ?-(ben|ban|nál|nél)\b)?'), _ezsaias_resz),
     (re.compile(r'(?<=[^\s,]),,'), ','),
     (re.compile(r' ?(?<!\[)\^ ?'), ' '),
     # a BDB szövegtanúinak gót betűs jelei a digitalizálásban betű+szám alakban (𝔊 = ᵐ5, 𝔖 = ᵑ6, 𝔗 = ᵑ7, 𝔙 = ᵑ9,
@@ -1061,7 +1075,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
 
     for vers in dict.fromkeys(versek):
         sorok = g.vers_sorok(strong_kod, vers)
-        tobb_token = bool(sorok) and g.token_szam(vers, strong_kod) >= 2
+        tobb_token = bool(sorok) and g.pelda_ketes_szo(vers, strong_kod)
         kut_k = None
         if tobb_token and kut_versek.get(vers):
             kut_k = g.kutatoi_szakasz('BDB', strong_kod, kut_versek[vers])

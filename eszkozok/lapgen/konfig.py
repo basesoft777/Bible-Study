@@ -184,7 +184,13 @@ KAROLI_OLVADAS_MIN = 3         # a ritkább szótári alak a legalább ennyi bet
 KAROLI_CSALAD_MIN = 5          # a ragozott maradék a legalább ennyi betűs szótári alakba olvad (szócsalád)
 KAROLI_HAMIS_NYITVA = 5        # a hamis párhuzam listája ennyi versig nyitva áll, fölötte összegző mondat és lenyíló (F241 D23, DT-F241zy)
 
-# 4.7 (Megfelelők a másik nyelven): a híd mondatában ennyi igehely áll; a görög szócsalád előtagjai és a tő hossza
+# A BDB idézete a szót a motívum kifejezésével azonosítja, ezért a versben többször álló szó ellenére is példahely
+# (DT-F241dnm, #9). H8034, 3.: „in phrase ק׳ בשׁ׳ י׳ Gen 4:26”; H7121, Qal 2.c: „ק׳ בשׁם י׳ call with name of י׳ … Gen 4:26”: a
+# vers másik szópárja Énós elnevezése. Az 1Kir 18:24 nem ilyen (ott a vers mindkét szópárja segítségül hívás).
+KIFEJEZES_PELDAHELYEK = frozenset({('H8034', '1Móz 4:26'), ('H7121', '1Móz 4:26')})
+
+# 4.7 (Megfelelők a másik nyelven): a pontos megfelelők mondatában ennyi igehely áll (utána „…”); a görög szócsalád
+# előtagjai és a tő hossza
 HID_HELYEK = 4
 GOROG_ELOTAGOK = ('επι', 'κατα', 'κατ', 'δια', 'δι', 'συν', 'εκ', 'απο', 'προ')
 GOROG_TO_HOSSZ = 3
@@ -203,6 +209,9 @@ GOROG_KETTOSHANGZO_ELOTAG = 'αεηο'   # ezek után az υ kettőshangzó rész
 # (az ókori fordítás a visszhang-táblában, a tanú forrása a tanúk táblájában) a licencleltár kulcsával. Ha a licencleltár
 # sorának állapota „tisztázatlan” (LICENC_TISZTAZATLAN), a lapon a címke helyett az `irod.licenc.chain_lineage` mondat áll
 # (az orkesztrátor döntése, 2026-11-11: a „tisztázatlan” szó félrevezető; a GK-28 maradéka, S8d: az állapot a B01-ből jön).
+# az ókori fordítások táblájából (B38) e szakaszok a héber szó rokon nyelvi sorait, ill. a Septuaginta-társítást veszik, a
+# Vulgatát nem mutatják: a Kolofon forrástáblájában a Vulgata nem áll náluk (DT-F241dnm, #19)
+VULGATA_NELKULI_SZAKASZOK = ('szocikkek', 'lxx')
 IROD_KULSO_LICENC = {'vulgata': 'Vulgata_Clementina', 'glossa': 'Glossa_Ordinaria', 'hcf': 'Tanu_atyak_index',
                      'sefaria': 'Tanu_rabbinikus_index', 'chain_lineage': 'Chain_Lineage_Browser',
                      'macula_heber': 'Macula_heber'}

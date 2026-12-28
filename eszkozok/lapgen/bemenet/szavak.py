@@ -295,20 +295,7 @@ class Kiejtes:
         versben sem áll."""
         heber = strong.kod.startswith(_HEBER_ELOTAG)
         szoveg = self._tahot if heber else self._tagnt
-        valasztott = None
-        for vers in versek:
-            sorok = szoveg.sorok(vers.kod)
-            kotott = self._kotott_hely(sorok, vers, strong, karoli_szo)
-            if kotott is not None:
-                valasztott = (vers, kotott)
-                break
-            helyek = [k for k, s in enumerate(sorok) if s[0] == strong.kod]
-            if helyek and valasztott is None:
-                tars = [k for k, s in enumerate(sorok) if s[0] in kozel] if len(helyek) > 1 and kozel else []
-                if tars:
-                    valasztott = (vers, min(helyek, key=lambda k: (min(abs(k - t) for t in tars), -k if utolso else k)))
-                else:
-                    valasztott = (vers, helyek[-1] if utolso else helyek[0])
+        valasztott = self._elofordulas(szoveg, versek, strong, karoli_szo, utolso, kozel)
         for vers, i in ((valasztott,) if valasztott is not None else ()):
             sorok = szoveg.sorok(vers.kod)
             if not heber:
@@ -325,6 +312,37 @@ class Kiejtes:
             return Szo(strong, self._b.forrasszoveg('B08', 'ragozott_alak', _ZARO_IRASJEL_RX.sub('', teljes), vers),
                        self._b.forrasszoveg('B13', 'kiejtes', gepi, vers))
         return None
+
+    def elofordulas_sorszam(self, versek, vers, strong, karoli_szo=None):
+        """(hányadik, hányból) a `ragozott` választotta előfordulás a szó versbeli előfordulásai között, a megadott versen;
+        None, ha a szó a versben legfeljebb egyszer áll, vagy több vers közül a kiírt alak másik versé (akkor ezen a
+        versen nem tudni, melyik előfordulás a motívum szava)."""
+        szoveg = self._tahot if strong.kod.startswith(_HEBER_ELOTAG) else self._tagnt
+        helyek = [k for k, s in enumerate(szoveg.sorok(vers.kod)) if s[0] == strong.kod]
+        if len(helyek) < 2:
+            return None
+        valasztott = self._elofordulas(szoveg, versek, strong, karoli_szo, False, ())
+        if valasztott is None or valasztott[0] != vers:
+            return None
+        return helyek.index(valasztott[1]), len(helyek)
+
+    def _elofordulas(self, szoveg, versek, strong, karoli_szo, utolso, kozel):
+        """A `ragozott` választása: (a vers, a szó helye a vers sorai között), vagy None."""
+        valasztott = None
+        for vers in versek:
+            sorok = szoveg.sorok(vers.kod)
+            kotott = self._kotott_hely(sorok, vers, strong, karoli_szo)
+            if kotott is not None:
+                valasztott = (vers, kotott)
+                break
+            helyek = [k for k, s in enumerate(sorok) if s[0] == strong.kod]
+            if helyek and valasztott is None:
+                tars = [k for k, s in enumerate(sorok) if s[0] in kozel] if len(helyek) > 1 and kozel else []
+                if tars:
+                    valasztott = (vers, min(helyek, key=lambda k: (min(abs(k - t) for t in tars), -k if utolso else k)))
+                else:
+                    valasztott = (vers, helyek[-1] if utolso else helyek[0])
+        return valasztott
 
 
     def _valtozat(self, strong, versek, pontos):
@@ -453,7 +471,7 @@ class Kiejtes:
             k = kiejtes_szoveg.heber_kulcs(w)
             m0 = kiejtes_szoveg.ELOTAG_RE.match(k)
             if m0 and m0.end() == len(k) and wi < len(szavak) - 1:
-                elo = kiejtes_szoveg.ELOTAG_KIEJTES[m0.group(1)]
+                elo = kiejtes_szoveg.elotag_kiejtes(m0)
                 continue
             if k in jo:
                 ki.append(elo + jo[k])
@@ -461,7 +479,7 @@ class Kiejtes:
                 continue
             m = kiejtes_szoveg.ELOTAG_RE.match(k)
             if m and k[m.end():] in jo:
-                ki.append(kiejtes_szoveg.ELOTAG_KIEJTES[m.group(1)] + jo[k[m.end():]])
+                ki.append(kiejtes_szoveg.elotag_kiejtes(m) + jo[k[m.end():]])
                 continue
             massalhangzok = ''.join(c for c in k if 'א' <= c <= 'ת')
             if massalhangzok == k and len(vaz.get(k, ())) == 1:
