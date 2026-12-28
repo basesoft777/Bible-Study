@@ -6,6 +6,8 @@
 
 Éles minta: GY/naplok/MINOSEG_meres/vak_<LANC>.tsv; vak minta és ítélet: MAPPA/minta_<LANC>.tsv, MAPPA/itelet_<LANC>.tsv.
 Csak bájtra azonos (1–4., 8., 9. mező) mintára ír; bármely lánc bármely hibájánál egyetlen fájl sem íródik.
+Ha az átvett sorban döntés- vagy N-tétel-helyőrző áll (a törölt javítósor régi szövege hordozhatja), a `megjegyzes`
+megkapja a számkiosztás kihagyó jelét, hogy az E26 és a számkiosztás a sort békén hagyja.
 Kilépési kód: 0 = minden sor `jo`; 3 = átvéve (próbában: átvehető), de van `hiba` vagy nem dönthető sor; 1 = eltérés, nem írt; 2 = hívási hiba."""
 import argparse
 import os
@@ -19,6 +21,9 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ITT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ITT, '..', '..', '..', 'eszkozok'))
+import szamkiosztas  # noqa: E402
+
 ITELO = 'fuggetlen-ellenor (vak ítélő; claude-opus-5-6)'
 FEJ = ['fajl', 'kulcs', 'regi', 'uj', 'itelet', 'itelo', 'megjegyzes', 'lenyomat', 'iro']
 IFEJ = ['lenyomat', 'itelet', 'megjegyzes']
@@ -58,6 +63,14 @@ def duplak(lenyomatok):
             dupla[x] = None
         latott.add(x)
     return list(dupla)
+
+
+def kihagy_jel(sor):
+    """A sor, helyőrző esetén a `megjegyzes` mezőben a számkiosztás kihagyó jelével (egyszer)."""
+    jel = szamkiosztas.KIHAGY_JELOLES
+    if jel in sor[6] or not any(szamkiosztas._HELYORZO_BARMELY.search(x) for x in sor):
+        return sor
+    return sor[:6] + ['%s; %s' % (sor[6], jel) if sor[6] else jel] + sor[7:]
 
 
 def azonossag(eles, vak):
@@ -124,7 +137,7 @@ def ellenoriz(lanc, gyoker, vakmappa, hibak):
     uj = [eles[0]]
     for s in eles[1:]:
         _, ertek, megj = szerint[s[7]]
-        uj.append(s[:4] + [ertek, ITELO if ertek else '', megj] + s[7:])
+        uj.append(kihagy_jel(s[:4] + [ertek, ITELO if ertek else '', megj] + s[7:]))
     if azonossag(eles, uj):
         hiba('a kimenet rögzített mezője eltérne az eredetitől')
         return None
