@@ -341,7 +341,7 @@ def _usz(iro, ny, u):
         csal = ny.s('s9.usz.csalad', c=s.csalad) if s.csalad is not None else None
         if s.mit is UszMit.EGYEZO:
             mit = ny.s('s9.usz.mit.egyezo.szopar', db=s.osz_db, csal=csal) if szopar \
-                else ny.s('s9.usz.mit.egyezo', konyv=konyv, db=s.osz_db, csal=csal)
+                else ny.s('s9.usz.mit.egyezo', db=s.osz_db, csal=csal)
         elif s.mit is UszMit.RESZBEN:
             if szopar and s.hianyzo_latin:   # HF48: a görög szócsalád verseinek egy része nem ellenőrzött latin
                 k = s.hianyzo_latin
@@ -462,12 +462,14 @@ RABBINIKUS = 'rabbinikus'
 
 def _bevezeto(ny, tanuk):
     """A szakasz bevezetője: az értelmezők mondata csak a táblában tényleg szereplő hagyományokat nevezi meg (DT-F241dnm,
-    #26); tanú nélkül a mondat elmarad."""
+    #26); tanú nélkül a mondat elmarad. Ha a tanútábla címe „Ókori és középkori értelmezők” (`tanuk.glossa`), és
+    rabbinikus meg keresztény hagyomány is szerepel, a mondat is a középkort nevezi meg (DT-F241dno, 9.)."""
     szerepel = {t.hagyomany.ertek for t in tanuk.sorok}
     mondatok = [ny.s('s9.bevezeto')]
     if szerepel:
+        mindketto = 's9.bevezeto.mindketto.kozepkori' if tanuk.glossa else 's9.bevezeto.mindketto'
         mondatok.append(ny.s('s9.bevezeto.rabbinikus' if szerepel == {RABBINIKUS} else
-                             's9.bevezeto.mindketto' if RABBINIKUS in szerepel else 's9.bevezeto.kereszteny'))
+                             mindketto if RABBINIKUS in szerepel else 's9.bevezeto.kereszteny'))
     return ny.s('s4.mondatok', mondatok=tuple(mondatok))
 
 

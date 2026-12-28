@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F241_KI23_26_sece_elem.py — a SECE héber kötetének görög megfelelő-listájában álló hat, tanú nélküli elem számlálója.
+"""F241_KI23_26_sece_elem.py — a SECE héber kötetének görög megfelelő-listájában álló hét, tanú nélküli elem számlálója.
 
 Az ok: a SECE (konkordancia/SECE_H_teljes.tsv) `Greek:` listája olyan görög szót is felsorol, amelyet a Septuaginta az adott
-héber szó egyetlen versében sem hoz, vagy hoz, de nem a szó fordításaként. A lista rögzített (`lista` hatókör): a hat elem a két
-lap (HAMART-001, ISTENTISZT-001) olvasásán derült ki. Versenként méri, hány versben áll együtt a héber Strong-szám (TAHOT) és a
+héber szó egyetlen versében sem hoz, vagy hoz, de nem a szó fordításaként. A lista rögzített (`lista` hatókör): hat elem a két
+lap (HAMART-001, ISTENTISZT-001) olvasásán derült ki, a hetedik (H7451 ἐχθρός) a számláló független mérésén (DT-F241dnn). Versenként méri, hány versben áll együtt a héber Strong-szám (TAHOT) és a
 görög szó (LXX_OS), és hány elem marad a listán az adat/sece_javitas.tsv üres `javitott_alak`-ú sorai után.
 
 Futtatás: python naplok/F241_KI23_26_sece_elem.py [--elott]   (az utolsó kiírt egész szám a listán maradt hibás elemek száma;
@@ -23,7 +23,8 @@ if hasattr(sys.stderr, 'reconfigure'):
 GY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (héber Strong, görög elem, a megengedett együttállás: az itt megnyitott versekben az elem nem az ige fordítása)
 ELEMEK = (('H0056', 'ἰδού', 2), ('H0056', 'πλήν', 0), ('H0779', 'γυμνός', 0), ('H0779', 'πτωχός', 0),
-          ('H0779', 'ταπεινός', 0), ('H7451', 'ἀρκέω', 0))
+          ('H0779', 'ταπεινός', 0), ('H7451', 'ἀρκέω', 0),
+          ('H7451', 'ἐχθρός', 17))
 
 
 def nfc(s):

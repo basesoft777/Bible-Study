@@ -295,8 +295,14 @@ def nfc(szoveg):
 class Sece:
     """A kétnyelvű szótár (SECE): szavanként a másik nyelvi megfelelők listája, és a szócikkek címszavai."""
 
-    def __init__(self, b, megfelelok, cimszavak, alsorok):
+    def __init__(self, b, megfelelok, cimszavak, alsorok, kivetelek=None):
         self._b, self._megfelelok, self.cimszavak, self.alsorok = b, megfelelok, cimszavak, alsorok
+        self._kivetelek = kivetelek or {}
+
+    def kivetel(self, strong):
+        """(a forrás listájának elemszáma, a javítás által kivett elemek száma) a szóra, ha a javítás (B82, üres
+        javított alak) vett ki elemet; különben None (DT-F241dno, 3.)."""
+        return self._kivetelek.get(strong.kod)
 
     def alsor(self, gorog_strong, heber_strong):
         """Forrásolt G–H → B15 alsor-kapcsolat; hiányzó kapcsolatnál None, default fallback marad."""
@@ -458,7 +464,7 @@ def b28_sece(b):
     """B28 — a kétnyelvű szótár (SECE) görög és héber kötete: a görög szócikk `Hebrew:`, a héber szócikk `Greek:`
     mezőjének szólistája, és a szócikkek címszava (a szócikk szövegének eleje az első zárójelig)."""
     def betolt():
-        megfelelok, cimszavak = {}, []
+        megfelelok, cimszavak, kivetelek = {}, [], {}
         javitas = b82_sece_javitas(b)
         for utvonal in b._utvonalak('B28'):
             tabla = b._tabla('B28', utvonal=utvonal, oszlopok=_SECE_OSZLOPOK)
@@ -469,14 +475,20 @@ def b28_sece(b):
                 if not m:
                     continue
                 lista = []
-                for elem in m.group(1).split(','):
-                    elem = javitas.get((sor[st], elem.strip()), elem.strip())
-                    if elem and elem not in lista:
+                forras = [e.strip() for e in m.group(1).split(',') if e.strip()]
+                kivett = 0
+                for nyers in forras:
+                    elem = javitas.get((sor[st], nyers), nyers)
+                    if not elem:
+                        kivett += 1
+                    elif elem not in lista:
                         lista.append(elem)
+                if kivett:
+                    kivetelek[sor[st]] = (len(forras), kivett)
                 if lista:
                     megfelelok[sor[st]] = tuple(lista)
         alsorok = b81_sece_homonim_alsor(b)
-        return Sece(b, megfelelok, tuple(cimszavak), alsorok)
+        return Sece(b, megfelelok, tuple(cimszavak), alsorok, kivetelek)
     return b.egyszer('B28', betolt)
 
 

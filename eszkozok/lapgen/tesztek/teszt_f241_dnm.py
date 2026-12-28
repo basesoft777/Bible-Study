@@ -153,7 +153,7 @@ class DontesiUt(unittest.TestCase):
     def test_27_a_szotari_kereses_a_ket_igere_futott(self):
         self.assertIn('ahol a héber és a görög szótár a két igénél (קָרָא (kárá), ἐπικαλέω (epikaleó)) egy verset idéz',
                       sor(IST, 'dontesi_ut', '| A szótárak idézőhelyei |'))
-        self.assertIn('ezeknél a szavaknál', sor(HAM, 'dontesi_ut', '| A szótárak idézőhelyei |'))
+        self.assertIn('ahol a szótár a következő szavaknál egy verset idéz: ', sor(HAM, 'dontesi_ut', '| A szótárak idézőhelyei |'))
 
     def test_ismert_2_a_kulon_szokeresesek(self):
         s = sor(HAM, 'dontesi_ut', 'Külön szókeresés')
@@ -195,7 +195,7 @@ class Szocikkek(unittest.TestCase):
     def test_ismert_12_az_ala_a_gorog_szo_felol(self):
         s = next(x for x in szakasz(HAM, 'szocikkek') if x.startswith('A görög Biblia a héber szavakat'))
         self.assertIn('Az אָלָה (álá) a görög szó felől kapcsolódik: a kétnyelvű szótárban a κατάρα (katara) héber '
-                      'megfelelői között szerepel', s)
+                      'megfelelői között ez a szóalak szerepel; saját görög megfelelőit a szólista nem adja meg.', s)
 
     def test_13_a_szotari_resz_szavai(self):
         s = sor(HAM, 'szocikkek', 'A szótári rész héber szavai: ')
@@ -204,7 +204,7 @@ class Szocikkek(unittest.TestCase):
 
     def test_24_a_sem_gorog_megfeleloje(self):
         self.assertEqual(sor(IST, 'szocikkek', 'A שֵׁם (sém) a motívum'),
-                         'A שֵׁם (sém) a motívum 16 ószövetségi versében áll; a vizsgált újszövetségi igék között nincs '
+                         'A שֵׁם (sém) a motívum 16 ószövetségi versében áll; a motívum újszövetségi szava nem ennek a '
                          'párja. A 16 ószövetségi helyből 15-ben az ὄνομα (onoma) áll.')
 
     def test_28_a_szotar_altal_nem_idezett_hely(self):
@@ -237,9 +237,9 @@ class Lxx(unittest.TestCase):
         self.assertIn('| 1Móz 4:10 | 1Móz 4:10 | הָֽאֲדָמָֽה (háadámá) | γῆ (gé) *(', sor(HAM, 'lxx', '| 1Móz 4:10 |'))
         for vers in ('Ézs 24:5', 'Hós 4:1', 'Hós 4:2'):
             self.assertTrue(sor(HAM, 'lxx', '| %s |' % vers).endswith('| — | (a) |'))   # az ismétlődő mondat a tábla alatt
-        self.assertIn('(a) A versben nem áll a motívum héber szava.', szakasz(HAM, 'lxx'))
+        self.assertIn('(a) A versben a motívum egyik héber szava sem áll.', szakasz(HAM, 'lxx'))
         szoveg = '\n'.join(szakasz(HAM, 'lxx'))
-        self.assertIn('A motívum héber szava 3 versben nem áll.', szoveg)
+        self.assertIn(kozos.sablon_mondat('s5.osszesites.nincs_szo').replace('{n}', '3'), szoveg)
         m = modell(HAM, 'lxx')
         self.assertEqual((m.szamlalo.osszes(), m.szamlalo.nincs_szo), (len(m.sorok), 3))
 
@@ -247,7 +247,7 @@ class Lxx(unittest.TestCase):
 class Hatastortenet(unittest.TestCase):
     def test_15_az_oszlopfej_a_lanc_fejezeteit_nevezi(self):
         szoveg = '\n'.join(szakasz(HAM, 'hatastortenet'))
-        self.assertIn('| Ugyanez a szó az 1Móz 3–9 görög fordításában |', szoveg)
+        self.assertIn('| Ugyanez a szó az ószövetségi táblázat Septuaginta-oszlopában (1Móz 3–9) |', szoveg)
         self.assertNotIn('Ugyanez a szó a Genezis könyvének', szoveg)
 
     def test_16_a_szocsalad_all_minden_kiadasban(self):
@@ -262,10 +262,10 @@ class Hatastortenet(unittest.TestCase):
 
     def test_26_csak_a_szereplo_hagyomanyok(self):
         self.assertNotIn('rabbinikus', '\n'.join(szakasz(IST, 'hatastortenet')))
-        self.assertIn('ókori keresztény és rabbinikus értelmezések', '\n'.join(szakasz(HAM, 'hatastortenet')))
+        self.assertIn('ókori és középkori keresztény, valamint rabbinikus értelmezések', '\n'.join(szakasz(HAM, 'hatastortenet')))
 
     def test_4_az_oszlopfej_es_a_hianyzo_kor(self):
-        self.assertIn('| Hely | Tanú · hagyomány · kor (a felhasznált tanúindex évszáma szerint) |',
+        self.assertIn('| Hely | Tanú · hagyomány · kor (az évszázad a felhasznált tanúindex évszámából) |',
                       '\n'.join(szakasz(IST, 'hatastortenet')))
         self.assertEqual(kozos.sablon_mondat('s9.tanu.kor.nincs'), 'nincs adat')
 
