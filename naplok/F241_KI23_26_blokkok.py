@@ -42,8 +42,8 @@ UJ_SOR = [(('1Pét 3:4',), 'romlás|G0862/romolhatatlanság', 'romlás', 'a', 'r
 EGYEDI_SOR = [('Zsolt 14:3', 'romlás'), ('Zsolt 53:4', 'romlás')]
 EGYEDI_INDOK = ('A héberben az אָלַח (álach) áll, nem a lánc romlás-igéje, a שָׁחַת (sáchat), és a vers a földről nem '
                 'szól.')
-EGYEDI_KERESES = ('a romlás szavának párhuzamos helyei a Károli-szólista bővítésekor | scope=TAHOT-teljes | '
-                  'forras=konkordancia/TAHOT_kivonat.tsv | strong=H0444 | n=3 | ts=2026-12-28')
+EGYEDI_KERESES = ('scan H0444 | scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0444 '
+                  '| n=3 | ts=2026-12-28T12:01Z | csatorna=cli')
 # a TAHOT zárójeles alakjának hangsúlyjele (U+05AB) a mondatban nem áll
 VART = {(H, "szotar", "H7451"): 3, (H, 'szotar', 'H2555'): 1, (H, 'szotar', 'H2403'): 20, (H, 'szotar', 'H7843'): 6,
         (H, 'szotar', 'G5356'): 2, (H, 'f212', 'H0056'): 26,
