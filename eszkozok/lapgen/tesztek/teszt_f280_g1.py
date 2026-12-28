@@ -275,8 +275,10 @@ class D23_Mondatok(unittest.TestCase):
 
     def test_m1_nincs_par_ag_is(self):
         t = self._m1(3, 4, van_par=False)
-        # F241-KI16.7 ÚSZ-ONOMA (a szerkesztő, 2026-12-21): a mondat az itt vizsgált szavakra szűkül
-        self.assertIn('a motívum 3 helyén, 4 ószövetségi versében áll; az itt vizsgált újszövetségi szavak között nincs párja', t)
+        # F241-KI23.26 (a szerkesztő, 2026-12-27; a 2026-12-21-i ÚSZ-ONOMA mondat helyett): a szótári kapcsolatot nem tagadja
+        self.assertIn('a motívum 3 helyén, 4 ószövetségi versében áll; a görög fordítás alapján az itt vizsgált újszövetségi '
+                      'szavak között nem mutatható ki párja. ', t)
+        self.assertNotIn('egyezés nem várható', t)
 
     def _p13_teljes(self, hely, osszes, merheto=False):
         m = types.SimpleNamespace(merheto=(), hely_szam=hely, osszes_hely=osszes, csaladok=(), tobbi=0,

@@ -145,7 +145,14 @@ def _teologiai(iro, ny, szakasz, resz, keret):
             reszek = [ny.s('s4.p3.nincs')]
         if sor.twot is not None and sor.cimek:
             reszek.append(ny.s('s4.p3.twot', szamok=sor.twot) if sor.twot else ny.s('s4.p3.twot.nincs'))
-        _bekezdes(iro, ny.s('s4.p3.sor', szo=szo_iras(ny, sor.szo), reszek=tuple(reszek), strong=sor.szo.strong))
+        # a „kapcsolódó szócikkek:” csak ott áll, ahol van szócikkcím (a „nem szerepel” és a „csak szám” mondat elé nem kerül);
+        # egyetlen szócikknél egyes szám (F275): a részek (cím, TWOT-szám) egy mezőben, ugyanazzal az elválasztóval
+        if len(sor.cimek) == 1:
+            _bekezdes(iro, ny.s('s4.p3.sor.cikkek.egy', szo=szo_iras(ny, sor.szo),
+                                resz=ny.s('e2.ubs.tokenek', tokenek=tuple(reszek)), strong=sor.szo.strong))
+        else:
+            _bekezdes(iro, ny.s('s4.p3.sor.cikkek' if sor.cimek else 's4.p3.sor', szo=szo_iras(ny, sor.szo),
+                                reszek=tuple(reszek), strong=sor.szo.strong))
 
 
 def _domen(iro, ny, szakasz, resz, keret):

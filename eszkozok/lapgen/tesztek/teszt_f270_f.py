@@ -52,9 +52,11 @@ class A_Szabaly(unittest.TestCase):
         f = _forrasok([_sor('1Móz 4:11', 'H0779'), _sor('1Móz 4:11', 'H0127'), _sor('1Móz 3:17', 'H0127')], lambda v, s: 1)
         self.assertEqual(_kodok(f, 'H0779'), ['1Móz 4:11', '1Móz 3:17'])
 
-    def test_gorog_szo_a_mai_szabaly(self):
-        f = _forrasok([_sor('Mt 24:37-38', 'G3957'), _sor('Mt 5:1', 'G0001')], lambda v, s: 1)
-        self.assertEqual(_kodok(f, 'G3957'), ['Mt 24:37', 'Mt 24:38'])
+    def test_gorog_szo_a_sajat_sora_minden_verse_es_a_masik_sor_ahol_all(self):
+        """F241-KI23.26: a görög szó a másik szó sorában is számít, ha a versben áll; a saját sora minden verse marad."""
+        f = _forrasok([_sor('Mt 24:37-38', 'G3957'), _sor('Mt 5:1', 'G0001'), _sor('Mt 5:2', 'G0001')],
+                      lambda v, s: 1 if v == 'Mt 5:2' else 0)
+        self.assertEqual(_kodok(f, 'G3957'), ['Mt 24:37', 'Mt 24:38', 'Mt 5:2'])
 
 
 class B_ValodiAdat(unittest.TestCase):
@@ -69,6 +71,16 @@ class B_ValodiAdat(unittest.TestCase):
         self.assertIn('1Móz 5:29', kodok)
         self.assertNotIn('1Móz 4:10', kodok)
         self.assertEqual(len(kodok), 6)
+
+    def test_a_katara_a_gal_3_13_ban_is_all(self):
+        """F241-KI23.26: a κατάρα a TAGNT szerint a Gal 3:13-ban is áll (az ἐπικατάρατος sora): két hely; a többi görög szó marad."""
+        f = SZ.forrasok(self.b, MotivumId('HAMART-001'))
+        self.assertEqual({st.kod: f.szo_helyei(st) for st in SZ.motivum_szavai(f.sorok) if not st.heber},
+                         {'G1311': 1, 'G1944': 1, 'G2671': 2, 'G5351': 1, 'G5356': 1})
+        self.assertIn('Gal 3:13', _kodok(f, 'G2671'))
+        v = SZ._versenkenti(f, SZ.Nyelv.GOROG, tuple(s for s in SZ.motivum_szavai(f.sorok) if not s.heber))
+        s = next(s for s in v.szavak if s.szo.strong.kod == 'G2671')
+        self.assertEqual((s.helyek, s.egy + s.tobb), (2, 2))     # mindkét helyhez van jelentés (UBS_DNTG): egy sem „nem rendel”
 
     def test_teremt_szo_valtozatlan(self):
         f = SZ.forrasok(self.b, MotivumId('TEREMT-001'))

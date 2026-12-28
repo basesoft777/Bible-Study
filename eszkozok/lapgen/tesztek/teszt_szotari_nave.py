@@ -130,6 +130,9 @@ class ALapon(unittest.TestCase):
         # az elvárt szöveg a jóváhagyott sablontáblából (`s4.p12.nev`, `s4.p12.tema`; D56), nem a generált lapról
         nev = kozos.sablon_mondat('s4.p12.nev').format(angol='CURSE', magyar='átok')
         self.assertEqual(nev, '<span title="angol eredeti: CURSE">átok</span>')
+        # az altétel döntése (F241-KI23.26, 12. pont): az „Arts of” sora kimarad, a téma versei és a többi altétel marad
+        self.assertFalse(any('Arts of' in s for s in sorok))
+        self.assertTrue(any('ANTEDILUVIANS' in s and '1Móz 6:17' in s for s in sorok))
         tema = kozos.sablon_mondat('s4.p12.tema').split('{versek')[0]
         self.assertIn(tema.format(nev=nev, mv=7, tv=51, szazalek='13,7'), sorok[6])
         self.assertTrue(any('title="angol eredeti: Of Cain, to be “a fugitive and vagabond,”"' in s for s in sorok))

@@ -135,7 +135,8 @@ def elso_tagmondat(szoveg, hatar=90, csonkit_jel=False):
         if csonkit_jel and folytatodik:
             s, csonk = s.rstrip(' ,;:'), CSONK_SZOKOZZEL
     elif len(s) > hatar:
-        s = s[:hatar].rstrip()
+        # szó közben nem vág: az utolsó szóközig megy vissza (F241-KI23.26: a csonka „נִקְרֵאת” átírása „nikrét” lett)
+        s = (s[:hatar] if s[hatar].isspace() or ' ' not in s[:hatar] else s[:s.rindex(' ', 0, hatar)]).rstrip(' ,;')
         if s.count('(') > s.count(')'):
             s = s[:s.rfind('(')].rstrip(' ,;')
         csonk = CSONK_TAPADT
@@ -960,6 +961,13 @@ def ketes_pont(r, vers_sorai=None):
 BIZONYTALAN_PONT = 'ketes_pont'
 
 
+def mas_igetorzs(sor_k, kut_k):
+    """Igaz, ha a két szakasz ugyanannak a szócikknek két különböző igetörzse alatt áll."""
+    # az útvonal eleje az igetörzs neve („Qal”, „Hiph'il.A”), vagy nem törzs („-”, „fej”, „tagolatlan”, szám)
+    a, b = (k[1].split('/')[0].split('.')[0] for k in (sor_k, kut_k))
+    return sor_k[0] == kut_k[0] and a != b and a[:1].isupper() and b[:1].isupper()
+
+
 def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
     """A BDB-kártya pontjai a versekre (a motívum versei a szó soraiból, a sorok rendjében) és a szerkesztői
     jelentésszámokra (`kut_kulcsok`). `fa`: a `kartya_fa` eredménye.
@@ -967,7 +975,9 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
     `kut_versek` ({vers kódja: kutatói kulcs}; F270, HF12): a kétszer (vagy többször) álló szónál a kártya ugyanazt
     mondja, mint a 2. tábla (`szotari_gerinc._cimke_token`, `TOBB_TOKEN`): ha a versben a szó legalább kétszer áll,
     a példahely-sor pontja csak akkor kerül a pontokhoz, ha a vers kutatói kulcsa megvan, leképezhető a BDB
-    szakaszára, és a sor szakasza ez alá esik (a fej-sornál a fej-kulcs); különben a vers pont nélkül áll."""
+    szakaszára, és a sor szakasza ez alá esik (a fej-sornál a fej-kulcs); különben a vers pont nélkül áll.
+    Kivétel (a szerkesztő, 2026-12-27, F241-KI23.26): ha a sor pontja a kutatói kulcsétól eltérő igetörzsben áll, a
+    szótár a vers másik szavára hivatkozik, ezért ez a pont is kiíródik (1Móz 6:12: Niph'al és Hiph'il 2)."""
     from lapgen.bemenet import gerinc as gerinc_be   # a gerinc a kartya-modult importálja: késői import
     kut_versek = kut_versek or {}
     szocikkek, elnyelt = fa
@@ -1011,7 +1021,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
                 continue
             if tobb_token:
                 sor_k = (b_id, 'fej') if r['utvonal'] == 'fej' else teljes_ut.get((b_id, utvonal_vag(r['utvonal'])))
-                if kut_k is None or sor_k is None or not gerinc_be.kulcs_ala_esik(sor_k, kut_k):
+                if kut_k is None or sor_k is None or not (gerinc_be.kulcs_ala_esik(sor_k, kut_k) or mas_igetorzs(sor_k, kut_k)):
                     p.pont_nelkul.append(vers)
                     continue
             if r['utvonal'] == 'fej':

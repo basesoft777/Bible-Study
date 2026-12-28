@@ -270,8 +270,9 @@ class Kiejtes:
         self._parok = b54_karoli_parok(b)
 
     def token_szam(self, vers, strong):
-        """Hányszor áll a héber Strong-szám a versben."""
-        return self._tahot.token_szam(vers.kod, strong.kod)
+        """Hányszor áll a Strong-szám a versben: héber szónál a TAHOT, görögnél a TAGNT szerint."""
+        szoveg = self._tahot if strong.kod.startswith(_HEBER_ELOTAG) else self._tagnt
+        return szoveg.token_szam(vers.kod, strong.kod)
 
     def _kotott_hely(self, sorok, vers, strong, karoli_szo):
         """A Károli-szóhoz a párosításban kötött előfordulás helye a vers sorai között; None, ha nincs ilyen.

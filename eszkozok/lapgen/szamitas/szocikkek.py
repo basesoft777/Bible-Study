@@ -226,8 +226,8 @@ class _Forrasok:
         tényleg áll; ha a sor egyik versében sem áll [adathiány], a sor minden verse marad; egyverses sor és görög
         szó minden verse marad), vagy (b) a szó a vers forrásszövegében áll (`token_szam` > 0), akkor is, ha a
         motívumsor másik kulcsszó sora (a sor soronként egy kulcsszót tart: az 1Móz 3:17 a H0127, az 5:29 a H6093
-        soráé, de mindkettőben áll a H0779). A (b) ág csak héber szónál van: a görög szónál a `token_szam` a TAHOT-ot
-        számolja, a TAGNT-ot nem, így ott a mai szabály marad. A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
+        soráé, de mindkettőben áll a H0779). A (b) ág görög szónál is él, a TAGNT szerint (F241-KI23.26: a κατάρα a
+        Gal 3:13-ban is áll, az ἐπικατάρατος sorában). A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
         használja (a 4.9 és az áttekintő tábla számai a motívum soraiból; l. a megjelenítő megjegyzését)."""
         karoli = bemenet.b07_karoli(self.b)
         ki, lattuk = [], set()
@@ -238,10 +238,8 @@ class _Forrasok:
                     allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
                     if allo:
                         vs = allo
-            elif strong.heber:
-                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
             else:
-                continue
+                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
             for v in vs:
                 if v.kod not in lattuk:
                     lattuk.add(v.kod)
@@ -250,20 +248,20 @@ class _Forrasok:
 
     def szo_helyei(self, strong):
         """A motívum azon helyeinek (sorainak) száma, amelyeken a szó áll, a `szo_versei` szabályával (F241 D19, F286
-        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál a sor valamelyik versében a TAHOT
-        szerint áll (a fő-szó mező soronként egy kulcsszót tart). A görög szónál a TAGNT nem számol: a mai szabály marad."""
+        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy a sor valamelyik versében a TAHOT, görög szónál
+        a TAGNT szerint áll (a fő-szó mező soronként egy kulcsszót tart; a görög ág: F241-KI23.26)."""
         return sum(1 for s in self.sorok if self.szo_soron(s, strong))
 
     def szo_soron(self, sor, strong):
-        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy héber szónál a sor valamelyik versében a TAHOT
-        szerint."""
+        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy a sor valamelyik versében a TAHOT, ill. a
+        TAGNT szerint."""
         if strong in sor.strongok:
             return True
         # a B07 egyszer épül (a `b07_karoli` minden hívásra újraépít; a soronkénti hívás a lapot 60 s fölé vitte: GK-31)
         karoli = getattr(self, '_karoli', None)
         if karoli is None:
             karoli = self._karoli = bemenet.b07_karoli(self.b)
-        return strong.heber and any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
+        return any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
 
     def lxx_osszevetes(self):
         """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
@@ -457,7 +455,9 @@ def _versenkenti(f, nyelv, sajat):
             if not f.szo_soron(sor, strong):
                 continue
             helyek += 1
-            jelentesek = [g for t in cella.tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
+            # a más szó sorában álló görög szó a saját jelentését kapja: a „nem rendel jelentést” különben hamis volna
+            tokenek = cella.tokenek if heber or strong in sor.strongok else elofordulas_sz.ubs_gorog_tokenek(f.b, sor, strong)
+            jelentesek = [g for t in tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
             if not jelentesek:
                 continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
             if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):

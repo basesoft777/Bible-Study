@@ -14,7 +14,7 @@ from lapgen.bemenet import szavak
 from lapgen.ertekek import HordozoFajta, KerdesRes, MaradtFajta, Megbizhatosag
 from lapgen.szamitas import vizsgalat
 from lapgen.szamitas.vizsgalat import Vizsgalat, html_ben
-from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, Strong, idezet, proza
+from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, MotivumId, Strong, idezet, proza
 
 
 @dataclasses.dataclass(frozen=True)
@@ -24,6 +24,7 @@ class Targy:
     heber: int
     gorog: int
     szoparok: int
+    motivum: Optional[MotivumId] = None   # a tematikus keresőszavak névtábla-kulcsa (`kereses_tematikus`)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -146,7 +147,8 @@ def szamit(korny):
         vizsgalat=v,
         targy=Targy(heber=sum(1 for strong in lanc if strong.heber),
                     gorog=sum(1 for strong in lanc if not strong.heber),
-                    szoparok=sum(1 for c in maradt if c.fajta is MaradtFajta.NEVES_SZOPAR or len(c.szavak) > 1)),
+                    szoparok=sum(1 for c in maradt if c.fajta is MaradtFajta.NEVES_SZOPAR or len(c.szavak) > 1),
+                    motivum=motivum),
         szavak=tuple(lancszo(strong) for strong in lanc),
         maradt=tuple(maradt),
         hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok

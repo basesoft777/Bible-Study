@@ -57,7 +57,13 @@ class Szamok(unittest.TestCase):
         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
         # F241-K15), nem a mai kimenet másolata. 5 csoport-ok: a K3 (DT-F241zzk) a 98-as címkéről saját címkére tette a
         # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg változatlanul 1542).
-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 27))
+        # 29 egyenként-ok: a „föld gyásza” öt verse egy ok helyett háromba kerül, a 242 vers nem változik. A KI16.7 kettéosztotta
+        # (megnevezett bűn nélkül: Jer 14:2, Jóel 1:10; a lánc szava nélkül: Jer 12:11, Ámós 1:2), a nyolcadik beírás 8. pontja saját
+        # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27).
+        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 29))
+        gyasz = {'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
+        self.assertEqual(sorted([x.kod for x in o.versek] for o in v.egyen_okok if gyasz & {x.kod for x in o.versek}),
+                         [['Hós 10:5'], ['Jer 12:11', 'Ámós 1:2'], ['Jer 14:2', 'Jóel 1:10']])
 
     def test_gk09_a_kapu_a_modellen_fut(self):
         """GK-09: a számegyezés-kapu a lapmodell számait veti össze: az elrontott modell BUKÁS, kiírt szöveg

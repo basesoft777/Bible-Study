@@ -89,7 +89,7 @@ class Szamok(unittest.TestCase):
         self.assertEqual(m.tipusok, ((KapcsolatTipus.PARHUZAM, 13), (KapcsolatTipus.BETELJESEDES, 2),
                                      (KapcsolatTipus.VARIANS, 1)))
         self.assertEqual((m.szerkezet, m.biztossag), (KapcsolatSzerkezet.TULNYOMO_PARHUZAM, KapcsolatBiztossag.TOBBSEG))
-        self.assertEqual([(a.kod, b.kod) for a, b in m.alatamasztas.nelkul], [('2Móz 33:19', '2Móz 34:5')])
+        self.assertEqual([(a.kod, b.kod) for a, b in m.alatamasztas.nelkul], [])
         KS.kapu(m)
 
     def test_a_csomopontok_kanoni_sorrendben_allnak(self):

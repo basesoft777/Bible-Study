@@ -212,8 +212,10 @@ def _app_elem(iro, ny, elem, kartya, szo_fn):
         if elem.arami:
             kulcs = ny.kulcs(kulcs, 'arami')
         if elem.van_cimszo:
+            # az arámi szócikk Strong-száma más (שֻׁם: H8036, nem H8034): a mondata nem nevezi meg (F241-KI23.26)
+            strong = {} if elem.arami else {'strong': kartya.strong}
             iro.sor(ny.s(ny.kulcs(kulcs, 'eleje'), szam=elem.szam), *darabok(ny, elem.darabok, szo_fn),
-                    ny.s(ny.kulcs(kulcs, 'vege'), strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
+                    ny.s(ny.kulcs(kulcs, 'vege'), i=elem.sorszam, n=elem.osszes, **strong))
         else:
             iro.sor(ny.s(kulcs, szam=elem.szam, strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
     elif elem.fajta is AppFajta.FEJ:
