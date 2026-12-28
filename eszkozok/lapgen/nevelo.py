@@ -10,7 +10,8 @@ Markdown-szövegen nem. A névelő karakterének fajtája dönt (D16 (c)):
 - idézet (`Forrasszoveg`, pl. a Károli-szó a Kulcsszó oszlopban): nem mérődik, a forrásszöveg nem írható át;
 - kézi próza (`Kezi`, a szerkesztő jóváhagyott kifejezése, GK-27): nem mérődik;
 - sablon (a sablonmondat, a névtábla neve, a sablon által tett névelő): BUKÁS, a lap nem íródik ki.
-A kivétel a cella típusából jön, nem oszlopnév-listából.
+A kivétel a cella típusából jön, nem oszlopnév-listából. A kiírt lapon a típus már nem látszik, ezért a generálás a lap mellé
+írja a mentes elemeket (`<ID>_nevelo.tsv`, `terkep_szoveg`); a kész lap kapuja ebből olvas (`terkep_mentes`).
 """
 import re
 
@@ -85,6 +86,36 @@ def mentes_fv(sorok):
     """A kész sorokból a Markdown-mérő (`olvasoi_kapu.lap_meres(..., mentes=...)`) hívható alakja: (1-től számolt
     sorszám, hely) → igaz, ha a hely idézet vagy kézi próza. A lap szövege `iro.lap_szoveg(sorok)`."""
     return lambda n, hol: 1 <= n <= len(sorok) and mentes(sorok[n - 1], hol)
+
+
+TERKEP_OSZLOPOK = ('sor', 'hely', 'fajta', 'elem')
+TERKEP_FEJ = '# GENERÁLT: general.py --cel lexikon — a TUDOMANYOS nézet idézetből vagy kézi prózából jövő névelős elemei\n'
+
+
+def terkep_szoveg(sorok):
+    """A `<ID>_nevelo.tsv` szövege: a kész sorok mentes névelős elemei; sor 1-től, a hely a névelő helye a sorban."""
+    ki = [TERKEP_FEJ, '\t'.join(TERKEP_OSZLOPOK) + '\n']
+    for n, sor in enumerate(sorok, start=1):
+        for elem, kezdet in elemek(sor.szoveg):
+            hol = nevelo_helye(elem, kezdet)
+            if nevelos(elem) and mentes(sor, hol):
+                ki.append('%d\t%d\t%s\t%s\n' % (n, hol, _fajta_itt(sor, hol).value, elem.replace('\t', ' ')))
+    return ''.join(ki)
+
+
+def terkep_mentes(terkep, lap):
+    """A kiírt lapból és a mellé írt térképből a Markdown-mérő hívható alakja (mint a `mentes_fv`). Csak az a sor mentesít,
+    amelynek a fajtája idézet vagy kézi próza, és az eleme a lapon ugyanott, ugyanúgy áll: az elavult térkép nem mentesít."""
+    tabla = [s.split('\t') for s in terkep.replace('\r\n', '\n').split('\n') if s and not s.startswith('#')]
+    if not tabla or tuple(tabla[0]) != TERKEP_OSZLOPOK or any(len(s) != len(TERKEP_OSZLOPOK) for s in tabla):
+        raise ValueError('a névelő-térkép fejléce vagy mezőszáma hibás (várt: %s)' % ' '.join(TERKEP_OSZLOPOK))
+    lapsorok, helyek = lap.replace('\r\n', '\n').split('\n'), set()
+    for n, hol, fajta, szoveg in tabla[1:]:
+        n, hol = int(n), int(hol)
+        if fajta in [f.value for f in MENTES] and 1 <= n <= len(lapsorok) and any(
+                nevelo_helye(e, k) == hol and e.replace('\t', ' ') == szoveg for e, k in elemek(lapsorok[n - 1])):
+            helyek.add((n, hol))
+    return lambda n, hol: (n, hol) in helyek
 
 
 def talalatok(sorok):

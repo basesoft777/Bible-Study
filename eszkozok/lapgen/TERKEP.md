@@ -61,7 +61,7 @@
 - **munkaszo** — három kapu a kész lap gépi szövegén (F241.Z16, a javítókör zárása).
   ny: maszk(), mondat_reszek(), munkaszo_talalatok(), szamkezdet_talalatok(), tabla_ismetlesek(), kapu(), tabla_jegyzetek() · imp: ismetles, konfig, md/iro, szamitas/vizsgalat, szoveg
 - **nevelo** — a lista- és táblaelem névelő-kapuja, a cella típusa szerint (F241.5b, D16 (c)).
-  ny: elemek(), nevelos(), nevelo_helye(), mentes(), mentes_fv(), talalatok(), NeveloHiba, kapu() · imp: bemenet/jegyzek, szoveg
+  ny: elemek(), nevelos(), nevelo_helye(), mentes(), mentes_fv(), terkep_szoveg(), terkep_mentes(), talalatok(), NeveloHiba, kapu() · imp: bemenet/jegyzek, szoveg
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
   ny: iras(), takaritas_szoveg(), olvas() · imp: konfig, md/iro, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).

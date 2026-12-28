@@ -6,10 +6,11 @@ használja; a fajta-térkép átadásával ott is mentes az idézet és a kézi 
 """
 import os
 import sys
+import tempfile
 import unittest
 
 import kozos  # noqa: F401  (a sys.path beállítása)
-from lapgen import nevelo
+from lapgen import konfig, nevelo
 from lapgen.megjelenites.md.iro import JELOLES, KeszSor
 from lapgen.szoveg import Fajta
 
@@ -117,6 +118,43 @@ class MarkdownMero(unittest.TestCase):
         talalt = self.ok.ell_lista_nevelo(sorok)
         self.assertEqual(len(talalt), 1)
         self.assertIn('a BDB-szótár', str(talalt[0]))
+
+    def test_a_lap_melletti_terkep(self):
+        """DT-F241dmo 2., DT-F241dmq C: a kiírt lap kapuja a lap melletti névelő-térképből (`<ID>_nevelo.tsv`) tudja a névelő
+        fajtáját; az idézet és a kézi próza mentes, a sablon névelője, a térkép nélküli és az elavult térképű elem nem."""
+        lap = [cella_sor([(I, 'az Úr nevét')], [(P, 'a népek ígérete')]), cella_sor([(S, 'a BDB-szótár')], [(S, 'a '), (P, 'hívás')])]
+        szoveg = '\n'.join(s.szoveg for s in lap) + '\n'
+        terkep = nevelo.terkep_szoveg(lap)
+        with tempfile.TemporaryDirectory() as d:
+            ut = os.path.join(d, 'X-001_TUDOMANYOS.md')
+            terkep_ut = os.path.join(d, konfig.NEVELO_FAJLNEV % 'X-001')
+
+            def elemek(lap_szoveg, terkep_sz):
+                with open(ut, 'w', encoding='utf-8', newline='') as f:
+                    f.write(lap_szoveg)
+                if terkep_sz is None:
+                    if os.path.exists(terkep_ut):
+                        os.remove(terkep_ut)
+                else:
+                    with open(terkep_ut, 'w', encoding='utf-8', newline='') as f:
+                        f.write(terkep_sz)
+                self.ok._NEVELO_MENTES = self.ok.lap_nevelo_mentes(ut)
+                return [t['idezet'] for t in self.ok.ell_lista_nevelo(self.ok.tagol(lap_szoveg))]
+
+            sablon = ['a BDB-szótár', 'a hívás']
+            mind = ['az Úr nevét', 'a népek ígérete'] + sablon
+            self.assertEqual(elemek(szoveg, terkep), sablon)
+            self.assertEqual(elemek(szoveg, terkep.replace('\n', '\r\n')), sablon)
+            self.assertEqual(elemek(szoveg, None), mind)
+            # elavult térkép: a sor elcsúszott, vagy az elem szövege más
+            self.assertEqual(elemek('új sor\n' + szoveg, terkep), mind)
+            self.assertEqual(elemek(szoveg.replace('népek', 'nemzetek'), terkep),
+                             ['a nemzetek ígérete'] + sablon)
+            # a térképbe írt sablon fajta nem mentesít
+            hamis = terkep + '\t'.join(('2', str(szoveg.split('\n')[1].index('a BDB')), 'sablon', 'a BDB-szótár')) + '\n'
+            self.assertEqual(elemek(szoveg, hamis), sablon)
+            with self.assertRaises(ValueError):
+                elemek(szoveg, 'más\tfejléc\n')
 
 
 if __name__ == '__main__':

@@ -2092,8 +2092,7 @@ def szabaly32_olvasoi_kapu_kiadott(adat_dir, lex_dir=None):
     for mid in sorted(kiadott - set(lapok)):
         hibak.append('%s: kiadott (kiadasok.tsv), de nincs lexikon/%s_TUDOMANYOS.md' % (mid, mid))
     for mid in lapok:
-        with open(os.path.join(lex_dir, mid + '_TUDOMANYOS.md'), encoding='utf-8') as f:
-            tal, _ = OK.lap_meres(f.read())
+        tal, _ = OK.lap_fajl_meres(os.path.join(lex_dir, mid + '_TUDOMANYOS.md'))
         kapunkent, buk, _ = OK.osszesit(tal)
         if not buk:
             continue
@@ -2435,14 +2434,14 @@ def dontesi_ut_hibak(lap):
     return hibak
 
 
-def lap_regresszio(mid, lap):
-    """[hiba] egy lapra (a 40. szabály mércéje)."""
+def lap_regresszio(mid, lap, mentes=None):
+    """[hiba] egy lapra (a 40. szabály mércéje). `mentes`: a lap névelő-térképe (`olvasoi_kapu.lap_nevelo_mentes`)."""
     import olvasoi_kapu as OK
     import proza_1a as P1
     import lexikon_general as LG
     hibak = []
     uj = bool(LG.UJ_SZERKEZET_RX.search(lap))
-    tal, _ = OK.lap_meres(lap)
+    tal, _ = OK.lap_meres(lap, mentes=mentes)
     _, buk, _ = OK.osszesit(tal)
     if buk:
         hibak.append('olvasói kapu%s: %d BUKÁS' % (' (kivétel nélkül)' if uj else '', buk))
@@ -2469,8 +2468,10 @@ def szabaly40_hamart_regresszio(adat_dir, lex_dir=None):
     sertes, jelentes = [], []
     for nev in sorted(n for n in os.listdir(lex_dir) if n.endswith('_TUDOMANYOS.md')):
         mid = nev[:-len('_TUDOMANYOS.md')]
-        with open(os.path.join(lex_dir, nev), encoding='utf-8') as f:
-            uj, hibak = lap_regresszio(mid, f.read().replace('\r\n', '\n'))
+        import olvasoi_kapu as OK
+        ut = os.path.join(lex_dir, nev)
+        with open(ut, encoding='utf-8') as f:
+            uj, hibak = lap_regresszio(mid, f.read().replace('\r\n', '\n'), OK.lap_nevelo_mentes(ut))
         if hibak:
             (sertes if uj else jelentes).append('%s%s: %s' % (mid, '' if uj else ' (2. kiadás)', '; '.join(hibak)))
     return Sor(cim, _verdikt(sertes, jelentes), (len(sertes) or len(jelentes)) or None, sertes or jelentes,

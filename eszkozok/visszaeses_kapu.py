@@ -51,12 +51,12 @@ ELFOGADAS_OSZLOPOK = ('id', 'kategoria', 'regi', 'uj', 'ok', 'dontes_ref', 'prov
 _MINDIG = re.compile('')     # az új szerkezet jele helyett: minden lap a szigorú szabállyal mérődik
 
 
-def kategoriak(szoveg):
-    """{kategória: darab} egy lapszövegen. A kategória `<azonosító> <súlyosság>` vagy FORDITASRA_VAR."""
+def kategoriak(szoveg, mentes=None):
+    """{kategória: darab} egy lapszövegen (`mentes`: a lap névelő-térképe, `olvasoi_kapu.lap_nevelo_mentes`). A kategória `<azonosító> <súlyosság>` vagy FORDITASRA_VAR."""
     eredeti = OK.UJ_SZERKEZET_RX
     OK.UJ_SZERKEZET_RX = _MINDIG
     try:
-        talalatok, _megj = OK.lap_meres(szoveg)
+        talalatok, _megj = OK.lap_meres(szoveg, mentes=mentes)
     finally:
         OK.UJ_SZERKEZET_RX = eredeti
     ki = {}
@@ -70,9 +70,9 @@ def kategoriak(szoveg):
     return ki
 
 
-def osszevet(regi_szoveg, uj_szoveg):
+def osszevet(regi_szoveg, uj_szoveg, uj_mentes=None):
     """[(kategória, régi, új)] minden kategóriára (rendezve); a visszaesés az, ahol új > régi."""
-    regi, uj = kategoriak(regi_szoveg), kategoriak(uj_szoveg)
+    regi, uj = kategoriak(regi_szoveg), kategoriak(uj_szoveg, uj_mentes)
     return [(k, regi.get(k, 0), uj.get(k, 0)) for k in sorted(set(regi) | set(uj))]
 
 
@@ -172,7 +172,7 @@ def main(argv=None):
     except (OSError, ValueError) as e:
         print('HIBA: %s' % e, file=sys.stderr)
         return 2
-    sorok = osszevet(regi, uj)
+    sorok = osszevet(regi, uj, OK.lap_nevelo_mentes(a.uj))
     rossz = visszaesesek(sorok)
     elfogadott, maradek = szetvalaszt(a.id, rossz, tabla)
     if a.json:

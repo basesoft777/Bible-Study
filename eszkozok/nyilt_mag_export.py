@@ -1111,8 +1111,7 @@ def feldolgozasi_allapot():
         ut = os.path.join(GYOKER, 'lexikon', mid + '_TUDOMANYOS.md')
         if not os.path.exists(ut):
             continue
-        with open(ut, encoding='utf-8') as f:
-            tal, _ = OK.lap_meres(f.read())
+        tal, _ = OK.lap_fajl_meres(ut)
         if not OK.osszesit(tal)[1]:
             ki[mid] = ALLAPOT_LEZART
     return ki

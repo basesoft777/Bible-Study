@@ -260,6 +260,9 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
                 f.write('%s\t%s\t%s\n' % (olvasas.b_id, olvasas.utvonal, olvasas.sha256))
         # a szövegdarabok forrásnyoma a lap mellé (F266): a lap bájtjait nem érinti
         nyom.iras(os.path.join(cel, konfig.NYOM_FAJLNEV % azonosito), eredmeny.nezetek, eredmeny.hivasok)
+        if konfig.NEZET_TUDOMANYOS in eredmeny.nezetek:
+            with open(os.path.join(cel, konfig.NEVELO_FAJLNEV % azonosito), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(nevelo.terkep_szoveg(eredmeny.nezetek[konfig.NEZET_TUDOMANYOS]))
         with open(os.path.join(cel, konfig.TAKARITAS_FAJLNEV % azonosito), 'w', encoding='utf-8', newline='\n') as f:
             f.write(nyom.takaritas_szoveg(eredmeny.takaritas))
         print('  %s' % takaritas_osszesites(azonosito, eredmeny.takaritas), file=ki)

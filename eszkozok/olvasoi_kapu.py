@@ -928,7 +928,8 @@ def ell_helyorzo(sorok):
 # névtöredék jele; a nagybetűs „A”/„Az” mondatkezdő listaelem (pl. a Nyitott kérdések pontjai), az megengedett.
 # A szabály és az elembontás egy helyen áll (`lapgen/nevelo.py`, F241.5b, D16 (c)); a lapgen a cella típusa szerint
 # méri (az idézet és a jóváhagyott kézi kifejezés nem mérődik). Itt, a Markdown-szövegen a cella típusa nem látszik:
-# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik.
+# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik. A kiírt lapnál a
+# térkép a lap mellett áll (`<ID>_nevelo.tsv`; `lap_nevelo_mentes`); nélküle minden névelős elem mérődik.
 from lapgen import nevelo as _nevelo  # noqa: E402
 NEVELO_ELEM_RX = _nevelo.NEVELO_ELEM_RX
 # a kész lap fajta-térképéből: (sorszám, a névelő helye a sorban) → igaz, ha a kapu nem méri; None: mindent mér
@@ -2020,6 +2021,29 @@ def lap_meres(szoveg, kh=True, atvett=True, arany=True, mentes=None):
     return csoportosit(ki, sorok), megj
 
 
+LAP_VEG = '_TUDOMANYOS.md'
+
+
+def lap_nevelo_mentes(ut):
+    """A `<ID>_TUDOMANYOS.md` lap mellett álló névelő-térkép (`lapgen.nevelo.terkep_szoveg`) mint a `lap_meres` `mentes`
+    paramétere; None, ha nincs térkép."""
+    from lapgen import konfig as LK
+    konyvtar, nev = os.path.split(ut)
+    if not nev.endswith(LAP_VEG):
+        return None
+    terkep = os.path.join(konyvtar, LK.NEVELO_FAJLNEV % nev[:-len(LAP_VEG)])
+    if not os.path.exists(terkep):
+        return None
+    with open(terkep, encoding='utf-8') as t, open(ut, encoding='utf-8') as f:
+        return _nevelo.terkep_mentes(t.read(), f.read())
+
+
+def lap_fajl_meres(ut):
+    """Egy kiírt lap mérése (`lap_meres`), a lap melletti névelő-térképpel."""
+    with open(ut, encoding='utf-8') as f:
+        return lap_meres(f.read(), mentes=lap_nevelo_mentes(ut))
+
+
 LEXIKON_KONYVTAR = os.path.join(GYOKER, 'lexikon')
 
 
@@ -2027,8 +2051,7 @@ def motivum_meres(mid):
     ut = os.path.join(LEXIKON_KONYVTAR, mid + '_TUDOMANYOS.md')
     if not os.path.exists(ut):
         return None, ['nincs lexikon/%s_TUDOMANYOS.md' % mid]
-    with open(ut, encoding='utf-8') as f:
-        return lap_meres(f.read())
+    return lap_fajl_meres(ut)
 
 
 def osszesit(talalatok):
