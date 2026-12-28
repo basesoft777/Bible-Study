@@ -592,7 +592,8 @@ class SzamlaloMondatok(unittest.TestCase):
                   'A megfelelő 3 esetben nincs megállapítva.*')
         ertek = R._lxx_osszesites(kozos.GYOKER, szoveg)
         self.assertEqual(ertek, {'egyező': 13, 'ugyanaz a szócsalád': 2, 'eltérő': 0, 'pár nélkül': 0,
-                                 'LXX-minusz': 1, 'függőben': 3, 'számozás miatt': 0})
+                                 'LXX-minusz': 1, 'függőben': 3, 'számozás miatt': 0,
+                                 'szó nélküli vers': 0})   # a kulcs a DT-F241dnm #11 (f4aae9886) óta
 
     def test_a_par_nelkuli_tag_vesszovel_es_az_osszevont_mondat(self):
         """#90/#92/#93: a pár nélküli tag a keret végén (vesszővel), a két külön eset egy mondatban."""
@@ -602,12 +603,24 @@ class SzamlaloMondatok(unittest.TestCase):
                   'esetben pedig a versszámozás eltérése miatt nincs párosítás.*')
         self.assertEqual(R._lxx_osszesites(kozos.GYOKER, szoveg),
                          {'egyező': 7, 'ugyanaz a szócsalád': 6, 'eltérő': 1, 'pár nélkül': 20, 'LXX-minusz': 0,
-                          'függőben': 13, 'számozás miatt': 1})
+                          'függőben': 13, 'számozás miatt': 1, 'szó nélküli vers': 0})   # DT-F241dnm, #11
         csak = ('*Összesen: 2 eset, ahol a görög szó nem tartozik az itt vizsgált újszövetségi szavak közé. A versszámozás '
                 'eltérése miatt 4 esetben nincs párosítás.*')
         self.assertEqual(R._lxx_osszesites(kozos.GYOKER, csak),
                          {'egyező': 0, 'ugyanaz a szócsalád': 0, 'eltérő': 0, 'pár nélkül': 2, 'LXX-minusz': 0,
-                          'függőben': 0, 'számozás miatt': 4})
+                          'függőben': 0, 'számozás miatt': 4, 'szó nélküli vers': 0})
+
+    def test_a_szo_nelkuli_versek_szama(self):
+        """DT-F241dnm, #11 (f4aae9886), DT-F241dno: a motívum héber szavai nélküli versek külön mondata is olvasott; a
+        HAMART-001 összegsora szó szerint."""
+        import kozos
+        szoveg = ('*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 21 eset, ahol a görög szó '
+                  'nem tartozik az itt vizsgált újszövetségi szavak közé. A megfelelő 9 esetben nincs megállapítva, 1 esetben '
+                  'pedig a versszámozás eltérése miatt nincs párosítás. Van 3 vers, amelyben a motívum héber szavai közül '
+                  'egyik sem áll.*')
+        self.assertEqual(R._lxx_osszesites(kozos.GYOKER, szoveg),
+                         {'egyező': 7, 'ugyanaz a szócsalád': 6, 'eltérő': 1, 'pár nélkül': 21, 'LXX-minusz': 0,
+                          'függőben': 9, 'számozás miatt': 1, 'szó nélküli vers': 3})
 
     def test_ismeretlen_tag_megall(self):
         import kozos

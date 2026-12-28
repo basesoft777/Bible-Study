@@ -22,6 +22,8 @@ from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, MotivumId, Strong, i
 
 _SZOKERESES = (JelolesFajta.SZO, JelolesFajta.SZOCSALAD, JelolesFajta.SZOPAR, JelolesFajta.SZO_TSK, JelolesFajta.ROKON)
 
+_LXX_HALOK = ('lxx_tobblet', 'lxx_hid')   # a Septuaginta keresései a jelölés hálói közt (`bemenet.vizsgalt._HALOK`)
+
 
 @dataclasses.dataclass(frozen=True)
 class Targy:
@@ -85,6 +87,7 @@ class DontesiUt:
     kulon_szavak: Tuple[LancSzo, ...] = ()   # a külön szókeresések szavai, amelyek nem a motívum szavai (DT-F241dnm)
     ajanlas_vizsgaltrol: bool = False   # van-e kereszthivatkozás nem a motívum igehelyéről, hanem vizsgált versről (#7)
     szotar_szavak: Tuple[LancSzo, ...] = ()  # a szótári keresés szavai, ha eltérnek az 1.2 listájától (#27)
+    lxx_kulon: Tuple[Igehely, ...] = ()  # a Septuaginta külön keresésének versei, amelyeket a tábla keresései nem hoznak
     szotar_igek: bool = False           # a szótári keresésből épp a szópáros formula neve hiányzik: a két ige maradt
 
 
@@ -161,6 +164,16 @@ def szamit(korny):
     for s in vizsgalt:
         if s.jeloles.fajta in _SZOKERESES:
             kulon.extend(st for st in s.jeloles.strongok if st not in sajat and st not in kulon)
+    # a teljesség-mérésnek a tábla keresésein kívüli versei: a csoport szava külön keresett szó, a Septuaginta keresése külön
+    # mondat (DT-F241dnz)
+    halok = {s.igehely: s.jeloles.halok for s in vizsgalt if s.jeloles.fajta is JelolesFajta.TELJESSEG}
+    lxx_kulon = []
+    for hely, kint, szo in v.fedetlen:
+        if szo is not None:
+            if szo not in sajat and szo not in kulon:
+                kulon.append(szo)
+        elif any(h.ertek in _LXX_HALOK for h in halok.get(hely, ())):
+            lxx_kulon.extend(vers for vers in kint if vers not in lxx_kulon)
     kulon.sort(key=lambda strong: (not strong.heber, strong.kod))
     ajanlas_vizsgaltrol = any(
         vers not in v.bent_kodok
@@ -173,6 +186,7 @@ def szamit(korny):
     return DontesiUt(
         vizsgalat=v,
         kulon_szavak=tuple(lancszo(strong) for strong in kulon), ajanlas_vizsgaltrol=ajanlas_vizsgaltrol,
+        lxx_kulon=tuple(lxx_kulon),
         szotar_szavak=tuple(lancszo(strong) for strong in szotar),
         szotar_igek=nev is not None and len(szotar) == 2
         and set(szotar) == {st for s in sorok for st in s.strongok} - {nev},

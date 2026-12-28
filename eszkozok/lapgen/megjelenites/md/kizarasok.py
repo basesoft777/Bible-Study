@@ -36,9 +36,9 @@ def _indok(ny, i):
     return ny.s('s6.indok', darabok=tuple(md_kh.indok_darab(ny, d) for d in i.indok))
 
 
-def _ok(iro, ny, ok, csoportos):
+def _ok(iro, ny, vizsgalat, ok, csoportos):
     iro.ures()
-    iro.cimsor(3, ny.s('kz.ok_cim', ok=ok.ok, n=ok.versszam))
+    iro.cimsor(3, K.melleklet_ok_cim(ny, ok, None if csoportos else vizsgalat))
     iro.ures()
     iro.sor(ok.leiras)
     iro.ures()
@@ -72,7 +72,7 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.ures()
         iro.cimsor(2, ny.s(cim))
         for ok in okok:
-            _ok(iro, ny, ok, cim == 'kz.cim.csoport')
+            _ok(iro, ny, v, ok, cim == 'kz.cim.csoport')
     if v.keresesek is not None:
         iro.ures()
         iro.cimsor(2, ny.s('kz.forrassorok.cim'))

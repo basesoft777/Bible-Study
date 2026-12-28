@@ -79,6 +79,8 @@ def _forrasok(iro, ny, szakasz, modell, keret):
         _bekezdes(iro, ny.s('d12.szavak', szavak=szavak))
     if modell.kulon_szavak:   # a jelöltet adó külön szókeresések (DT-F241dnm, ismert 2)
         _bekezdes(iro, ny.s('d12.szavak.kulon', szavak=tuple(_szo(ny, szo) for szo in modell.kulon_szavak)))
+    if modell.lxx_kulon:      # a Septuaginta külön keresése, amely az alábbi táblában nem szerepel (DT-F241dnz)
+        _bekezdes(iro, ny.s('d12.lxx.kulon', n=len(modell.lxx_kulon)))
     iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC_FORRASOK))
     iro.tabla_elvalaszto(len(FEJLEC_FORRASOK))
     for kereses in (v.keresesek or ()):
@@ -94,9 +96,10 @@ def _forrasok(iro, ny, szakasz, modell, keret):
                             horgony=cim_horgony(ny.s('kz.forrassorok.cim'))))
 
 
-def _melleklet_horgony(ny, ok):
-    """Az ok címsorának horgonya a mellékletben: ugyanabból a címből, amelyet a melléklet kiír."""
-    return cim_horgony(ny.s('kz.ok_cim', ok=ok.ok, n=ok.versszam))
+def _melleklet_horgony(ny, ok, vizsgalat=None):
+    """Az ok címsorának horgonya a mellékletben: ugyanabból a címből, amelyet a melléklet kiír. Az egyenként elbírált ok
+    címe a vizsgálat csoportos okaitól is függ (`vizsgalat`); csoportosan kizárt oknál None."""
+    return cim_horgony(K.melleklet_ok_cim(ny, ok, vizsgalat))
 
 
 def _bent_miert(ny, v):
@@ -131,7 +134,7 @@ def _kiesett(iro, ny, szakasz, modell, keret):
     blokkok = _ok_blokkok(v)
     for nev, cs, e in blokkok:
         iro.sor(ny.s('d13.ok.blokk', ok=nev, fej=_ok_fej(ny, cs, e),
-                     torzs=_csoport_torzs(ny, cs, keret) + _egyen_torzs(ny, e, keret)))
+                     torzs=_csoport_torzs(ny, cs, keret) + _egyen_torzs(ny, v, e, keret)))
     if blokkok:
         iro.ures()
 
@@ -165,10 +168,11 @@ def _csoport_torzs(ny, ok, keret):
     return ((ny.s('d13.peldak', peldak=peldak),) if peldak else ()) + (melleklet,)
 
 
-def _egyen_torzs(ny, ok, keret):
+def _egyen_torzs(ny, v, ok, keret):
     if ok is None:
         return ()
-    return (ny.s('d13.egyen.torzs', versek=ok.versek, motivum=keret.motivum, horgony=_melleklet_horgony(ny, ok)),)
+    return (ny.s('d13.egyen.torzs', versek=ok.versek, motivum=keret.motivum,
+                 horgony=_melleklet_horgony(ny, ok, v)),)
 
 
 def _csoport_nev(ny, csoport):

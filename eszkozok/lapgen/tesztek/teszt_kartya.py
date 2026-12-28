@@ -796,10 +796,21 @@ class AtvettTetelek(unittest.TestCase):
 
     def test_gk_a10_nincs_csupasz_zarojeles_strong_szam(self):
         """GK-A10: a lapon 0 csupasz, zárójeles Strong-szám („háttere: héberül a kárá (H7121)”); a Strong-szám a
-        `<sup class="strong">` jelölésben áll."""
+        `<sup class="strong">` jelölésben áll. Kivétel a BDB-szócikk fejcíme, ha a teljes sort az adja (`s4.p2.app.fejcim.*`;
+        DT-F241dnm, ismert 133; DT-F241dnz): „**A BDB-szótár 2699. szócikke** *(H2403)*”, címszóval vagy anélkül."""
         import re
+        fejcim = re.compile(r'^\*\*A BDB-szótár \d+\. szócikke(?: · [^*\n]+)?\*\* \*\([HG]\d{4}[a-z]?\)\*$', re.M)
+
+        def csupasz(szoveg):
+            return re.findall(r'\(\s*[HG]\d{4}[a-z]?\s*\)', fejcim.sub('', szoveg))
+
         for azonosito, szoveg in self.lap.items():
-            self.assertEqual(re.findall(r'\(\s*[HG]\d{4}[a-z]?\s*\)', szoveg), [], azonosito)
+            self.assertEqual(csupasz(szoveg), [], azonosito)
+        # ellenpróba: a mondatba írt szám és a fejcímsor folytatása bukik, a két fejcímalak nem
+        self.assertEqual(csupasz('háttere: héberül a kárá (H7121).'), ['(H7121)'])
+        self.assertEqual(csupasz('**A BDB-szótár 2699. szócikke** *(H2403)* és a kárá (H7121)'), ['(H2403)', '(H7121)'])
+        self.assertEqual(csupasz('**A BDB-szótár 2699. szócikke** *(H2403)*\n**A BDB-szótár 9990. szócikke · I. שֵׁם** *(H8034)*'),
+                         [])
 
     def test_gk_a12_nem_letezo_karoli_vers_jellel_link_nelkul(self):
         """GK-A12: a BDB-hivatkozásból képzett igehely csak akkor link, ha a vers a Károliban létezik. A HAMART-001

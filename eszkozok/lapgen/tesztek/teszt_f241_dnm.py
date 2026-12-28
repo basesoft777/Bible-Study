@@ -186,7 +186,8 @@ class Szocikkek(unittest.TestCase):
     def test_t3_a_gorog_szavak_az_otodik_szakaszban(self):
         for lap in (HAM, IST):
             s = sor(lap, 'szocikkek', '*A görög szó és a héber szó')
-            self.assertIn('görög szavait az 5. szakasz (A Septuaginta görög megfelelői) ismerteti', s)
+            self.assertIn('az 5. szakasz (A Septuaginta görög megfelelői) versenként egy héber kulcsszó görög '
+                          'megfelelőjét közli', s)   # DT-F241dnz
 
     def test_12_a_csaladmondat_minden_helyet_felsorol(self):
         s = next(x for x in szakasz(HAM, 'szocikkek') if x.startswith('Az Újszövetség görög szavai a görög Bibliában'))
