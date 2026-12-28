@@ -4605,7 +4605,11 @@ def karoli_szamozas(szoveg, terkep, versek=None):
         return szoveg
     ki, poz = [], 0
     tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
+    # a jelölésben álló vers (a kiemelés címe: a motívum Károli-verse) nem a szótár hivatkozása (F241-KI23.26)
+    jelolesek = [j.span() for j in re.finditer(r'<[^<>]*>', szoveg)]
     for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
+        if any(a <= m.start() < z for a, z in jelolesek):
+            continue
         tiltott = nem_tartalek(szoveg, m, tiltott)
         if not m.group('v3'):
             kiirt = fej

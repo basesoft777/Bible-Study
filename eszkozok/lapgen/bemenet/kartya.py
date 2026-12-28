@@ -315,6 +315,15 @@ class Bekezdes:
     def jeloltek(self):
         return [d for d in self.darabok if isinstance(d, Jelolt)]
 
+    def jeloles_tartomanyok(self):
+        """[(kezdet, vég)] a `szoveg()` pozícióival: a sorok jelölés-darabjai (`Jelolt.jeloles_tartomanyok`)."""
+        ki, kezd = [], 0
+        for d in self.darabok:
+            if isinstance(d, Jelolt):
+                ki += [(kezd + a, kezd + z) for a, z in d.jeloles_tartomanyok()]
+            kezd += len(self._t(d))
+        return ki
+
     def _hol(self, poz, vege=False):
         """(a darab indexe, helyi pozíció). Határon a `Jelolt` darab az elsőbb (a keret nem változhat); `vege`:
         a tartomány vége (a határon az előző darabhoz tartozik)."""
@@ -521,14 +530,17 @@ def szakszavak(bek):
 def karoli_szamozas(bek, terkep, karoli, b, strong):
     """A hivatkozások Károli-számozással, az eredeti (héber) szám jelölésével; a Károliban nem létező versre mutató
     hivatkozás mellé a hiány jele. `terkep`: {(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban};
-    `karoli`: (versek, könyvek)."""
+    `karoli`: (versek, könyvek). A jelölés belső alakjában álló vers (a kiemelés címe: a motívum Károli-verse) nem a szótár
+    hivatkozása: nem váltódik át (F241-KI23.26)."""
     versek, konyvek = karoli
     if not terkep and not versek:
         return
     muveletek = []
-    szoveg = bek.szoveg()
+    szoveg, jelolesek = bek.szoveg(), bek.jeloles_tartomanyok()
     tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
     for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
+        if any(a <= m.start() < z for a, z in jelolesek):
+            continue
         tiltott = nem_tartalek(szoveg, m, tiltott)
         if not m.group('v3'):
             kiirt = fej
