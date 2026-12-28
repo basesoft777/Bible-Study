@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-28",
-   "commit": "f0c74c4bb"
+   "commit": "b342fd130"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8531,6 +8531,16 @@
      "🟢"
     ],
     "sor": 1355
+   },
+   {
+    "id": "DT1426",
+    "feladat": "F241: a beolvasztó kapu és a számkiosztás helyőrzői (2026-12-28)",
+    "kerdes": "A számkiosztó robot az `adat/forditasok.tsv` négy SDBH-sorának megjegyzésében a helyőrzőt végleges számra írta; a csak bővíthető beolvasztási napló szándékosan nem íródik át, ezért a betűre hasonlító visszajátszás minden utómérésnél bukott.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1356
    }
   ],
   "javasolt": [],
