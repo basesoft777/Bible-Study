@@ -749,6 +749,109 @@ def _kiejtes_nelkul(szoveg):
     return _KIEJTES_ZAROJEL_RX.sub(r'\1', szoveg or '')
 
 
+# DT-F241dmz: az új generátor lapján (LG.UJ_SZERKEZET_RX) az `adat` forrású minősítés és alátámasztás rés tartalma a
+# táblával egyezzen, két irányban; a `tanulmany` rés forrássora a mögötte álló `eredeti` megjegyzéssel vethető össze.
+TARTALMI_RESEK = ('minosites', 'alatamasztas')
+_EREDETI_FORRAS_RX = re.compile(r'(?m)^\*Forrás: [^\n]*?\*<!-- eredeti: (\*Proveniencia:[^\n]*?) -->$')
+_BETUJEGYZET_DEF_RX = re.compile(r'(?m)^\(([a-z]{1,3})\) (.*)$')
+# a héber / görög szó utáni zárójel kiejtés, nem jegyzetbetű
+_BETUJEGYZET_REF_RX = re.compile(r'(?<![֐-׿Ͱ-Ͽἀ-῿] )\(([a-z]{1,3})\)')
+_NELKUL_RX = re.compile(r'(?m)^\*Rögzített indoklás nélküli kapcsolat-sor \(\d+\): (.*)\.\*$')
+
+
+def res_eredeti_forras(elvart, tenyleges):
+    """(elvárt, tényleges, visszaállított forrássorok száma): a lap `*Forrás: …*<!-- eredeti: X -->` sora X-ként áll;
+    az elvárt forrássorban a `--` úgy áll, ahogy a megjegyzés hordozza (`lexikon_general.olvasoi_atiras`)."""
+    elvart = re.sub(r'(?m)^\*Proveniencia:.*$', lambda m: m.group(0).replace('--', '—'), elvart or '')
+    tenyleges, n = _EREDETI_FORRAS_RX.subn(lambda m: m.group(1), tenyleges or '')
+    return elvart, tenyleges, n
+
+
+def _lap_tabla(torzs, fejlec):
+    """A `| <fejlec> |` kezdetű tábla cellasorai, a betűjeles jegyzetek kibontva."""
+    jegyzetek = dict(_BETUJEGYZET_DEF_RX.findall(torzs))
+    ki, benne = [], False
+    for s in torzs.split('\n'):
+        if s.startswith('| %s |' % fejlec):
+            benne = True
+        elif not s.startswith('|'):
+            benne = False
+        elif benne and not set(s) <= set('|-: '):
+            cellak = re.split(r'(?<!\\)\|', s.strip())[1:-1]
+            ki.append([_BETUJEGYZET_REF_RX.sub(lambda m: jegyzetek.get(m.group(1), m.group(0)), c.strip())
+                       for c in cellak])
+    return ki
+
+
+def _indok_alak(x):
+    """Az indoklás összevetési alakja: kiejtés-zárójel nélkül; a lap a közös mondatot jegyzetbe emeli, ezért a `;`
+    mondathatár lehet (és a mondat nagybetűvel kezdődik)."""
+    x = re.sub(r'\s+', ' ', _kiejtes_nelkul(x).replace(';', '.')).strip()
+    return re.sub(r'(^|\. )(\w)', lambda m: m.group(1) + m.group(2).upper(), x)
+
+
+def res_tabla_sorai(LG, adat_dir, motivum_id, res):
+    """A rés elvárt tartalma a táblából. minosites: [(igehely, döntés)] a `jeloltek.tsv` kereszthivatkozásból
+    vizsgált soraiból (az új generátor predikátuma és F241-KI23.26 kihagyása); alatamasztas: [(pár, {alakok})] a
+    `kapcsolatok.tsv`-ből."""
+    if res == 'alatamasztas':
+        _, sorok = G.tsv_beolvas(os.path.join(adat_dir, 'kapcsolatok.tsv'))
+        ki = []
+        for r in sorok:
+            if r['id'] != motivum_id:
+                continue
+            fo = (r.get('indoklas') or '').partition(' | ')[0].strip()
+            alakok = {fo}
+            if fo:
+                cella = LG.SZKZ.indok_cella(fo)
+                alakok |= {cella, LG.olvasoi_sor(cella)}
+            ki.append((LG._kapcsolat_par(r), {_indok_alak(x) for x in alakok}))
+        return ki
+    from lapgen import bemenet
+    from lapgen.bemenet import kereszthiv as KB
+    b = bemenet.Bemenet(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    _, sorok = G.tsv_beolvas(os.path.join(adat_dir, 'jeloltek.tsv'))
+    ki = []
+    for r in sorok:
+        if r['id'] != motivum_id or r['jelolt_tipus'] != 'elofordulas':
+            continue
+        forras = r['forras_kereses']
+        fo = KB._NAPLO_RX.split(forras.split(KB._MEZO_ELVALASZTO)[0].strip())[0].strip()
+        if KB.kereszthivbol_vizsgalt(fo, forras) and not KB.jelolt_kimarad(b, forras, r['igehely']):
+            ki.append((r['igehely'], r['dontes']))
+    return ki
+
+
+def res_tartalom_elteresek(torzs, res, vart):
+    """([eltérés-leírás], az összevetett táblasorok száma): a lap rése és a `res_tabla_sorai` két irányban."""
+    if res == 'minosites':
+        def dontes(cella):
+            for d, jel in (('nyitva', '**nyitott döntés**'), ('beépítve', '**beépítve**')):
+                if cella.startswith(jel):
+                    return d
+            return 'elutasítva'
+
+        kell = collections.Counter((h.replace('–', '-'), d) for h, d in vart)
+        van = collections.Counter((c[0].replace('–', '-'), dontes(c[-1])) for c in _lap_tabla(torzs, 'Igehely'))
+        hibak = ['hiányzik a lapról: %s (%s)' % k for k in sorted((kell - van).elements())]
+        hibak += ['a táblában nincs: %s (%s)' % k for k in sorted((van - kell).elements())]
+        return hibak, len(vart)
+    van = [(par, _indok_alak(c[1])) for c in _lap_tabla(torzs, 'Kapcsolat') for par in c[0].split('; ')]
+    for m in _NELKUL_RX.finditer(torzs):
+        van += [(par, '') for par in m.group(1).split('; ')]
+    maradek = list(vart)
+    hibak = []
+    for par, indok in van:
+        for i, (p, alakok) in enumerate(maradek):
+            if p == par and indok in alakok:
+                del maradek[i]
+                break
+        else:
+            hibak.append('a táblában nincs ilyen sor (pár és indoklás): %s' % par)
+    hibak += ['hiányzik vagy megváltozott a lapon: %s' % p for p, _a in maradek]
+    return hibak, len(vart)
+
+
 def szabaly11_res_forras_egyezes(adat_dir):
     """G4: SÉRTÉS, ha egy `tanulmany`/`adat` forrású rés a lexikonoldalon
     eltér a `res_forras.tsv` + a tanulmány/napló szerint elvárttól -- azaz
@@ -784,6 +887,7 @@ def szabaly11_res_forras_egyezes(adat_dir):
         for res in sorted(resek - set(LG.RES_SORREND)):
             hibas.append('%s / %s -- ismeretlen rés' % (motivum_id, res))
     lex_szoveg_cache = {}
+    osszevetve = []
     for r in erintett:
         motivum_id, res = r['id'], r['res']
         if motivum_id in LG.BEFAGYASZTOTT:
@@ -801,8 +905,20 @@ def szabaly11_res_forras_egyezes(adat_dir):
             continue
         if res == 'tanitoi' and LG.UJ_SZERKEZET_RX.search(lex_szoveg):
             continue  # F178.4: a nevesített tanítói rész az új szerkezetű lapon nem áll (a rés sorsa: DT-F178b)
+        uj = bool(LG.UJ_SZERKEZET_RX.search(lex_szoveg))
         try:
+            if uj and r['forras'] == 'adat' and res in TARTALMI_RESEK:
+                torzs = LG.res_torzs_lapbol(lex_szoveg, {'id': motivum_id}, res)
+                elteresek, n = res_tartalom_elteresek(torzs, res, res_tabla_sorai(LG, adat_dir, motivum_id, res))
+                osszevetve.append('%s %s: %d táblasor' % (motivum_id, res, n))
+                if not n:
+                    elteresek.append('0 összevetett sor')
+                hibas.extend('%s / %s -- %s' % (motivum_id, res, x) for x in elteresek)
+                continue
             elvart, tenyleges = res_elvart_es_tenyleges(LG, lex_szoveg, motivum_id, res, r)
+            if uj and r['forras'] == 'tanulmany':
+                elvart, tenyleges, n = res_eredeti_forras(elvart, tenyleges)
+                osszevetve.append('%s %s: %d forrássor' % (motivum_id, res, n))
         except Exception as exc:
             hibas.append('%s / %s -- hiba: %s' % (motivum_id, res, exc))
             continue
@@ -812,9 +928,10 @@ def szabaly11_res_forras_egyezes(adat_dir):
                 # lapon SÉRTÉS, a régi sablonún JELENTÉS), itt nem kétszer
                 continue
             hibas.append('%s / %s -- eltér a tábla + tanulmány szerint elvárttól' % (motivum_id, res))
+    megjegyzes = ('új generátor lapja -- ' + '; '.join(osszevetve)) if osszevetve else None
     if hibas:
-        return Sor(cim, 'SÉRTÉS', len(hibas), hibas)
-    return Sor(cim, 'RENDBEN')
+        return Sor(cim, 'SÉRTÉS', len(hibas), hibas, megjegyzes=megjegyzes)
+    return Sor(cim, 'RENDBEN', megjegyzes=megjegyzes)
 
 
 def szabaly12_lap_szamlalo(adat_dir):
@@ -2092,8 +2209,7 @@ def szabaly32_olvasoi_kapu_kiadott(adat_dir, lex_dir=None):
     for mid in sorted(kiadott - set(lapok)):
         hibak.append('%s: kiadott (kiadasok.tsv), de nincs lexikon/%s_TUDOMANYOS.md' % (mid, mid))
     for mid in lapok:
-        with open(os.path.join(lex_dir, mid + '_TUDOMANYOS.md'), encoding='utf-8') as f:
-            tal, _ = OK.lap_meres(f.read())
+        tal, _ = OK.lap_fajl_meres(os.path.join(lex_dir, mid + '_TUDOMANYOS.md'))
         kapunkent, buk, _ = OK.osszesit(tal)
         if not buk:
             continue
@@ -2399,22 +2515,50 @@ def szabaly39_hatar_frissesseg(adat_dir, naplo_dir=None):
 # 0 BUKÁS (Károli-idézet, belső jel), a Döntési út számai összeadódnak, döntés nélküli vers 0, a Nave-blokk nem üres.
 # Az új szerkezetű lapon SÉRTÉS; a régi szerkezetű lapon JELENTÉS (a lap 2. kiadásának tétele: F178.3, „nem kivétel
 # és nem kézi folt”), mert a Döntési út és a kivétel nélküli mérés ott még nem áll.
-OSSZEADAS_RX = re.compile(r'\*\*Összeadás:\*\*\s*(.*?)\s=\s([\d\u202f\u00a0 ]+)\s*megvizsgált vers\. Döntés nélkül maradt '
-                          r'vers:\s*([\d\u202f\u00a0 ]+)\.')
+# A Döntési út összege (DT-F241dmo 3., K5): az 1.3 pont táblája, a lapgen sablonjának sorneveivel (`d13.*.nev`); a régi
+# „Összeadás:” mondat az új lapon nem áll.
+DONTESI_UT_OSSZES = 'Megvizsgált versek összesen'
+DONTESI_UT_TAGOK = ('Csoportosan kizárva', 'Egyenként elbírálva és elutasítva', 'A motívumhoz tartozik')
+DONTESI_UT_NYITVA = 'Döntésre vár'
+DONTESI_UT_SOR_RX = re.compile(r'(?m)^\| \*\*(.+?)\*\* \| \*\*([\d\u202f\u00a0 ]+)\*\* \|')
 
 
 def _szam(s):
     return int(re.sub(r'\D', '', s) or 0)
 
 
-def lap_regresszio(mid, lap):
-    """[hiba] egy lapra (a 40. szabály mércéje)."""
+def dontesi_ut_hibak(lap):
+    """[hiba]: a Döntési út 1.3 táblájában a tagok összege a megvizsgált versek száma, és nincs döntésre váró vers."""
+    m = re.search(r'(?ms)^### 1\.3\. .*?(?=^#{1,3} |\Z)', lap)
+    sorok = DONTESI_UT_SOR_RX.findall(m.group(0)) if m else []
+    if not sorok:
+        return ['a Döntési út 1.3 táblája hiányzik']
+    hibak, szamok = [], {}
+    for nev, szam in sorok:
+        if nev not in DONTESI_UT_TAGOK + (DONTESI_UT_OSSZES, DONTESI_UT_NYITVA):
+            hibak.append('a Döntési út táblájában ismeretlen sor áll: %s' % nev)
+        elif nev in szamok:
+            hibak.append('a Döntési út táblájában kétszer áll: %s' % nev)
+        szamok[nev] = _szam(szam)
+    hianyzik = [n for n in (DONTESI_UT_OSSZES,) + DONTESI_UT_TAGOK if n not in szamok]
+    if hianyzik:
+        return hibak + ['a Döntési út táblájából hiányzik: %s' % ', '.join(hianyzik)]
+    tagok = [szamok[n] for n in DONTESI_UT_TAGOK + (DONTESI_UT_NYITVA,) if n in szamok]
+    if sum(tagok) != szamok[DONTESI_UT_OSSZES]:
+        hibak.append('a Döntési út számai nem adódnak össze: %s ≠ %d' % (' + '.join(map(str, tagok)), szamok[DONTESI_UT_OSSZES]))
+    if szamok.get(DONTESI_UT_NYITVA):
+        hibak.append('döntés nélkül maradt vers: %d' % szamok[DONTESI_UT_NYITVA])
+    return hibak
+
+
+def lap_regresszio(mid, lap, mentes=None):
+    """[hiba] egy lapra (a 40. szabály mércéje). `mentes`: a lap névelő-térképe (`olvasoi_kapu.lap_nevelo_mentes`)."""
     import olvasoi_kapu as OK
     import proza_1a as P1
     import lexikon_general as LG
     hibak = []
     uj = bool(LG.UJ_SZERKEZET_RX.search(lap))
-    tal, _ = OK.lap_meres(lap)
+    tal, _ = OK.lap_meres(lap, mentes=mentes)
     _, buk, _ = OK.osszesit(tal)
     if buk:
         hibak.append('olvasói kapu%s: %d BUKÁS' % (' (kivétel nélkül)' if uj else '', buk))
@@ -2424,16 +2568,7 @@ def lap_regresszio(mid, lap):
     elif d['arany'] < d['igehely']:
         hibak.append('az igehelyek prózája: %d hely nem kerek vagy „Funkció:” nélküli' % (d['igehely'] - d['arany']))
     if uj:
-        o = OSSZEADAS_RX.search(lap)
-        if not o:
-            hibak.append('a Döntési út összeadás-sora hiányzik')
-        else:
-            tagok = [_szam(x) for x in re.findall(r'([\d\u202f\u00a0 ]+)\s\(', o.group(1))]
-            if sum(tagok) != _szam(o.group(2)):
-                hibak.append('a Döntési út számai nem adódnak össze: %s ≠ %d' % (' + '.join(map(str, tagok)),
-                                                                                 _szam(o.group(2))))
-            if _szam(o.group(3)):
-                hibak.append('döntés nélkül maradt vers: %d' % _szam(o.group(3)))
+        hibak += dontesi_ut_hibak(lap)
     else:
         hibak.append('nincs Döntési út (régi szerkezet)')
     nave = re.search(r'(?ms)^#### (?:4\.[GHK]?)?\d+\. Tematikus index.*?(?=^#### |^### |^## )', lap)
@@ -2450,8 +2585,10 @@ def szabaly40_hamart_regresszio(adat_dir, lex_dir=None):
     sertes, jelentes = [], []
     for nev in sorted(n for n in os.listdir(lex_dir) if n.endswith('_TUDOMANYOS.md')):
         mid = nev[:-len('_TUDOMANYOS.md')]
-        with open(os.path.join(lex_dir, nev), encoding='utf-8') as f:
-            uj, hibak = lap_regresszio(mid, f.read().replace('\r\n', '\n'))
+        import olvasoi_kapu as OK
+        ut = os.path.join(lex_dir, nev)
+        with open(ut, encoding='utf-8') as f:
+            uj, hibak = lap_regresszio(mid, f.read().replace('\r\n', '\n'), OK.lap_nevelo_mentes(ut))
         if hibak:
             (sertes if uj else jelentes).append('%s%s: %s' % (mid, '' if uj else ' (2. kiadás)', '; '.join(hibak)))
     return Sor(cim, _verdikt(sertes, jelentes), (len(sertes) or len(jelentes)) or None, sertes or jelentes,

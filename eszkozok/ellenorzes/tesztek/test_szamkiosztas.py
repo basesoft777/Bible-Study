@@ -552,6 +552,31 @@ class E26HelyorzoUtkozesTeszt(E26Teszt):
         t = self._agak({'licenc.md': 'DT-F0a dontese szerint\n'}, {'x.md': 'x\n'})
         self.assertTrue(any('nincs definíciója' in x.reszlet for x in t), t)
 
+    # DT-F241dmm 3.: a `naplok/BEOLVASZTAS/<lanc>/` .tsv-i rogzitett adatok, a szamkiosztas kihagyja oket (DT1294)
+    KIOSZTVA = {'adat/szamkiosztas_naplo.tsv': 'helyorzo\tvegleges\tdatum\tforras\nDT-F0a\tDT4\t2026-12-28\tx\n'}
+
+    def test_rogzitett_beolvasztasi_adat_kiosztott_helyorzoje_rendben(self):
+        for ut in ('naplok/BEOLVASZTAS/lanc/naplo.tsv', 'naplok/BEOLVASZTAS/lanc/csere/lanc.tsv'):
+            self.assertEqual(self._agak({ut: 'a\tDT-F0a\n'}, self.KIOSZTVA), [], ut)
+
+    def test_rogzitett_beolvasztasi_adat_ismeretlen_helyorzoje_hiba(self):
+        t = self._agak({'naplok/BEOLVASZTAS/lanc/naplo.tsv': 'a\tDT-F0a\tDT-F0b\n'}, self.KIOSZTVA)
+        self.assertEqual(len(t), 1, t)
+        self.assertIn('DT-F0b helyőrzőre, amelynek nincs definíciója', t[0].reszlet)
+        # a kiosztast a main naploja mondja meg, nem az ag sajat sora
+        t = self._agak({'naplok/BEOLVASZTAS/lanc/naplo.tsv': 'a\tDT-F0a\n', **self.KIOSZTVA}, {'x.md': 'x\n'})
+        self.assertTrue(any('nincs definíciója' in x.reszlet for x in t), t)
+
+    def test_kiosztott_helyorzo_mas_fajlban_tovabbra_hiba(self):
+        for ut in ('naplok/BEOLVASZTAS/terkep.tsv', 'naplok/BEOLVASZTAS/lanc/OLVASAS.md', 'naplok/x/naplo.tsv',
+                   'adat/x.tsv'):
+            t = self._agak({ut: 'a\tDT-F0a\n'}, self.KIOSZTVA)
+            self.assertTrue(any('már kiosztotta: DT4' in x.reszlet for x in t), (ut, t))
+
+    def test_rogzitett_beolvasztasi_adat_masik_pr_helyorzoje_hiba(self):
+        t = self._agak({'naplok/BEOLVASZTAS/lanc/naplo.tsv': 'a\tDT-F0a\n'}, self.KIOSZTVA, mas_prok={898: ['DT-F0a']})
+        self.assertTrue(any('#898 nyitott PR' in x.reszlet for x in t), t)
+
 
 class KiosztasUtkozesTeszt(unittest.TestCase):
     def _kis_fajl(self, gy, nev, szoveg):

@@ -756,10 +756,11 @@ def ell_nyers_jel(sorok):
     return ki
 
 
-# első személyű többes számú múlt idejű igealak (a névutós személyragos alakok nélkül: alattuk, közöttük …)
+# első személyű többes számú múlt idejű igealak (a névutós személyragos alakok nélkül: alattuk, közöttük, köztük …)
 MI_HANG_RX = re.compile(r'(?<![\w-])([a-záéíóöőúüű]+(?:[lnrsztv]t|tt)(?:ük|uk|ünk|unk))(?![\w-])')
-MI_HANG_KIVETEL = {'alattuk', 'felettük', 'fölöttük', 'közöttük', 'között', 'mellettük', 'előttük', 'mögöttük',
-                   'körülöttük', 'helyettük', 'miattuk', 'értük', 'velük', 'nélkülük', 'rajtuk', 'bennük', 'tőlük'}
+MI_HANG_KIVETEL = {'alattuk', 'felettük', 'fölöttük', 'közöttük', 'köztük', 'között', 'mellettük', 'előttük', 'mögöttük',
+                   'körülöttük', 'helyettük', 'miattuk', 'értük', 'velük', 'nélkülük', 'rajtuk', 'bennük', 'tőlük',
+                   'szerintük'}
 IDEZET_KI_RX = re.compile(r'„[^”]*”|"[^"]*"|\*[^*]+\*')
 
 
@@ -927,7 +928,8 @@ def ell_helyorzo(sorok):
 # névtöredék jele; a nagybetűs „A”/„Az” mondatkezdő listaelem (pl. a Nyitott kérdések pontjai), az megengedett.
 # A szabály és az elembontás egy helyen áll (`lapgen/nevelo.py`, F241.5b, D16 (c)); a lapgen a cella típusa szerint
 # méri (az idézet és a jóváhagyott kézi kifejezés nem mérődik). Itt, a Markdown-szövegen a cella típusa nem látszik:
-# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik.
+# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik. A kiírt lapnál a
+# térkép a lap mellett áll (`<ID>_nevelo.tsv`; `lap_nevelo_mentes`); nélküle minden névelős elem mérődik.
 from lapgen import nevelo as _nevelo  # noqa: E402
 NEVELO_ELEM_RX = _nevelo.NEVELO_ELEM_RX
 # a kész lap fajta-térképéből: (sorszám, a névelő helye a sorban) → igaz, ha a kapu nem méri; None: mindent mér
@@ -1683,6 +1685,7 @@ def _vh_cellak(t):
 # alakú, a sávmondat a cellában vagy a tábla alatti jegyzetben („(a) Ez a szokásos fordítás, …”) áll
 VH_JEGYZET_RX = re.compile(r'^\(([a-z])\)\s+(.+)$')
 VH_JEGYZETJEL_RX = re.compile(r'\(([a-z])\)')
+VH_JEGYZETJEL_ELOL_RX = re.compile(r'((?:\([a-z]\)(?:\s+|$))+)(.*)$', re.S)
 VH_UJ_SAVOK = ((80, 'szokásos fordítás'), (40, 'gyakori, de nem kizárólagos'), (0, 'szokásostól eltérő'))
 
 
@@ -1693,6 +1696,20 @@ def _vh_jegyzetek(sorok):
         m = VH_JEGYZET_RX.match(s.szoveg.strip()) if s.fajta != 'tabla' else None
         if m:
             ki.setdefault(s.alszakasz, {})[m.group(1)] = m.group(2)
+    return ki
+
+
+def _vh_mondatok(cella):
+    """A cella mondatai. A mondat pontja után álló jegyzetjel („… is ez a szó áll. (a)”) az előtte álló mondathoz tartozik
+    (DT-F241dmm 2.); a jel utáni szöveg új mondat."""
+    ki = []
+    for resz in re.split(r'(?<=\.)\s+', cella):
+        m = VH_JEGYZETJEL_ELOL_RX.match(resz) if ki else None
+        if m:
+            ki[-1] += ' ' + m.group(1).strip()
+            resz = m.group(2)
+        if resz:
+            ki.append(resz)
     return ki
 
 
@@ -1742,7 +1759,7 @@ def ell_visszhang(sorok):
                     mondatok.setdefault(kulcs, []).append(s.n)
             # V7: a LXX alapvonal-mondata a sávja szerinti: ≥ 80% „szokásos”, 40–80% „gyakori, de nem kizárólagos”,
             # < 40% kiemelt „más szót választ”
-            for mondat in re.split(r'(?<=\.)\s+', mit.replace('**', '')):
+            for mondat in _vh_mondatok(mit.replace('**', '')):
                 uj = 'vizsgált verseken kívül' in mondat
                 pcts = [int(x) for x in re.findall(r'(\d+)%', mondat)] if ('láncon kívül' in mondat or uj) else []
                 if not pcts:
@@ -2004,6 +2021,29 @@ def lap_meres(szoveg, kh=True, atvett=True, arany=True, mentes=None):
     return csoportosit(ki, sorok), megj
 
 
+LAP_VEG = '_TUDOMANYOS.md'
+
+
+def lap_nevelo_mentes(ut):
+    """A `<ID>_TUDOMANYOS.md` lap mellett álló névelő-térkép (`lapgen.nevelo.terkep_szoveg`) mint a `lap_meres` `mentes`
+    paramétere; None, ha nincs térkép."""
+    from lapgen import konfig as LK
+    konyvtar, nev = os.path.split(ut)
+    if not nev.endswith(LAP_VEG):
+        return None
+    terkep = os.path.join(konyvtar, LK.NEVELO_FAJLNEV % nev[:-len(LAP_VEG)])
+    if not os.path.exists(terkep):
+        return None
+    with open(terkep, encoding='utf-8') as t, open(ut, encoding='utf-8') as f:
+        return _nevelo.terkep_mentes(t.read(), f.read())
+
+
+def lap_fajl_meres(ut):
+    """Egy kiírt lap mérése (`lap_meres`), a lap melletti névelő-térképpel."""
+    with open(ut, encoding='utf-8') as f:
+        return lap_meres(f.read(), mentes=lap_nevelo_mentes(ut))
+
+
 LEXIKON_KONYVTAR = os.path.join(GYOKER, 'lexikon')
 
 
@@ -2011,8 +2051,7 @@ def motivum_meres(mid):
     ut = os.path.join(LEXIKON_KONYVTAR, mid + '_TUDOMANYOS.md')
     if not os.path.exists(ut):
         return None, ['nincs lexikon/%s_TUDOMANYOS.md' % mid]
-    with open(ut, encoding='utf-8') as f:
-        return lap_meres(f.read())
+    return lap_fajl_meres(ut)
 
 
 def osszesit(talalatok):

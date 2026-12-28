@@ -1479,6 +1479,8 @@ def e25_dontes_atvezetes(fajlok):
 #       csak egy masik PR-ban vagy a main ki nem osztott fajlaiban all (a
 #       szamkiosztas a helyorzot az egesz repoban cseli, ezert az ilyen
 #       hivatkozas a masik definicio szamat kapna -- 2026-11-30, DT-F0a/DT978).
+#       Nem hiba a `naplok/BEOLVASZTAS/<lanc>/` .tsv-jeben a main szamkiosztas-
+#       naplojaban mar szamot kapott helyorzo (rogzitett adat; DT-F241dmm 3.).
 # Kivetel: a commit-uzenetben `SZÁMKIOSZTÁS-SZÁNDÉKOS:` kezdetu sor
 # (pl. egy regi, hibas szam atszamozasa) -- mint az E5 torles-jelolese.
 # Fajlszintu (D8): HIBA, ha a PR ilyet hoz.
@@ -1601,6 +1603,16 @@ def e26_kiosztott_uzenet(ref, helyorzo):
                 '`python eszkozok/helyorzo_atiras.py --ir`, majd commit (a hivatkozás a végleges számra íródik át).' % szamok[0])
     return (' A számkiosztás ezt a helyőrzőt többször kiosztotta (%s; adat/szamkiosztas_naplo.tsv): melyikre hivatkozol, az '
             'átíró nem dönti el; írd át kézzel a megfelelő végleges számra.' % ', '.join(szamok))
+
+
+def _e26_rogzitett_beolvasztasi_adat(fajl):
+    """DT-F241dmm 3.: a `naplok/BEOLVASZTAS/<lanc>/` .tsv-i rogzitett adatok, a szamkiosztas szandekosan kihagyja oket; a
+    fajlkor egy helyen all, a `szamkiosztas.beolvasztas_adata`-ban."""
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.append(eszkozok)
+    import szamkiosztas
+    return szamkiosztas.beolvasztas_adata(fajl)
 
 
 def e26_helyorzo_definiciok(ref):
@@ -1782,6 +1794,9 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
         if _E26_KIHAGY not in sor:
             for m in _E26_HELYORZO_BARMELY.finditer(sor[1:]):
                 h = m.group(0)
+                if (h not in sajat and h not in mas and _e26_rogzitett_beolvasztasi_adat(fajl)
+                        and e26_kiosztott_szamok(fo_ref or base_ref, h)):
+                    continue        # a rogzitett adat nem irhato at; a helyorzo feloldasa a szamkiosztas naploja
                 if h not in sajat and h not in mas and (fajl, h) not in jelentett                         and not e26_helyorzo_hasznalat(fo_ref or base_ref, h):
                     jelentett.add((fajl, h))
                     talalatok.append(Talalat('E26', SZINT['E26'], fajl, sorszam,
