@@ -160,11 +160,6 @@ class AzonosIndok(unittest.TestCase):
 
     _INDOK_RX = re.compile(r'^Összesítő sor \d+ versre \([^)]*\): (?:Itt|Ezekben a versekben) (?:a|az) »([^«]+)« '
                            r'a (?:héber|görög) (\S+) \([^)]*\) fordítása')
-    # A jelentett, döntésre váró párok: a sor blokkneve más Strong-szám, mint az indoklás eredeti szava (Sir 3:47
-    # שֶׁבֶר a H7612, 1Tim 6:9 ἀπώλεια a G3639 blokkban). Csak pontosan ezek a blokkok; összevonáskor a tétel törlendő.
-    ISMERT = {('HAMART-001', 'romlás', 'שֶׁבֶר'): ('romlás|H7612', 'romlás|H7667'),
-              ('HAMART-001', 'romlás', 'ἀπώλεια'): ('romlás|G3639', 'romlás|osztálytalan/G0684')}
-
     def _csoportok(self, azonosito):
         ki = {}
         for r in _jeloltek(azonosito):
@@ -177,13 +172,12 @@ class AzonosIndok(unittest.TestCase):
         return ki
 
     def test_egy_forditas_indok_egy_osszesito_sorban(self):
-        ismert = {(a, w, unicodedata.normalize('NFC', e)): v for (a, w, e), v in self.ISMERT.items()}
         for azonosito in MINTALAPOK:
             csoportok = self._csoportok(azonosito)
             if azonosito == 'HAMART-001':
                 self.assertGreater(len(csoportok), 10, 'a minta nem talál fordítás-indokot')
             tobb = {k: tuple(sorted(v)) for k, v in csoportok.items() if len(v) > 1}
-            self.assertEqual(tobb, {k: v for k, v in ismert.items() if k[0] == azonosito}, azonosito)
+            self.assertEqual(tobb, {}, azonosito)
 
 
 class Jeloles(unittest.TestCase):
