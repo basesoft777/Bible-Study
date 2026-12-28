@@ -550,7 +550,8 @@ _LENYITHATO = re.compile(r'<summary><strong>(?P<ok>[^<]+)</strong> — %s vers'
                          r'(?:(?P<cs_csak>, csoportosan kizárva)|(?P<e_csak>, egyenként elbírálva)'
                          r'| \(ebből csoportosan %s, egyenként %s\))?</summary>' % (_n('n'), _n('cs'), _n('e')))
 _KAPCS_TIPUS = re.compile(r'%s (?P<tipus>[^\s,;]+)' % _n('n'))
-_MELL_CIM = re.compile(r'^### (?P<ok>.+) — %s vers$' % _n('n'))
+# ütköző alcímnél az egyenkénti csoport címe kimondja az elbírálást (`kz.ok_cim.egyen`; DT-F241dnz)
+_MELL_CIM = re.compile(r'^### (?P<ok>.+) — %s vers(?:, egyenként elbírálva)?$' % _n('n'))
 _MELL_SZAKASZ = re.compile(r'^## (?P<cim>.+)$')
 _MELL_LISTA = re.compile(r'^- \*\*(?P<konyv>[^*]+)\*\* \((?P<n>\d+)\): (?P<helyek>.+)$')
 

@@ -103,9 +103,9 @@ class Attekintes(unittest.TestCase):
     def test_labjegyzet_heber_resz(self):
         s = ' '.join(self._sorok(modell('H7121', 'G1941'), KERET_MIND))
         self.assertIn('A szavak társulását valamennyi ószövetségi előfordulásuk alapján a héber rész '
-                      '[4.5. pontja](#szotari-heber-6) mutatja; a motívumhoz tartozó versek görög szavait az 5. '
-                      'szakasz (A Septuaginta görög megfelelői', s)
-        self.assertIn(') ismerteti. Ezért a két adat eltérhet.*', s)
+                      '[4.5. pontja](#szotari-heber-6) mutatja, és ugyanott áll szavanként a motívumhoz '
+                      'tartozó versek összevetése is a görög fordítással; az 5. szakasz (A Septuaginta görög megfelelői', s)
+        self.assertIn(') versenként egy héber kulcsszó görög megfelelőjét közli. Ezért a két adat eltérhet.*', s)   # DT-F241dnz
 
     def test_labjegyzet_hiany_ag(self):
         m = modell('H7121', 'G1941')
@@ -113,7 +113,7 @@ class Attekintes(unittest.TestCase):
                                               helyek=3),)
         with mock.patch.object(SM, 'szo_iras', lambda ny, sz: P('x')):
             s = ' '.join(self._sorok(m, KERET_MIND))
-        self.assertIn('alapján a héber rész [4.5. pontja](#szotari-heber-6) mutatja;', s)
+        self.assertIn('alapján a héber rész [4.5. pontja](#szotari-heber-6) mutatja, és ugyanott áll szavanként', s)
         self.assertIn('A gondolatjel azt jelzi', s)
 
 

@@ -253,7 +253,11 @@ def _osz(iro, ny, o, keret):
     iro.ures()
     van, nincs = o.aranyos
     if not van and o.mind_elteres:
-        iro.sor(ny.s('s9.osz.lab.arany_nelkul'))
+        # az oszlop csak azt írja ki, ami van: ha egy versben sem jelez más szót, a lábjegyzet sem ígéri (DT-F241dnz)
+        if any(m.lxx.mas for s in o.sorok for m in s.mondatok if m.lxx is not None):
+            iro.sor(ny.s('s9.osz.lab.arany_nelkul'))
+        else:
+            iro.sor(ny.s('s9.osz.lab.arany_nelkul.hiany', sz=keret.rend.sorszam(LXX)))
     else:
         iro.sor(ny.s('s9.osz.lab.resz' if nincs else 's9.osz.lab', sz=round(konfig.ALAPVONAL_SZOKASOS * 100),
                      r=round(konfig.ALAPVONAL_RITKA * 100)))
