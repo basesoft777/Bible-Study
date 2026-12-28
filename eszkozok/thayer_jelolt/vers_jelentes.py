@@ -19,6 +19,10 @@ etc.)”, G0027: a forrás `bcv`-je a mű fejezet:versét Lukácsnak jelöli), a
 változatlan), de a `karoli_vers` üres, és a proveniencia `nem_bibliai`: a fogyasztók (lap, olvasó, teljesség-mérés) a
 `karoli_vers`-en át keresnek, így bibliai helyként nem jelenik meg.
 
+Versszám-átváltás (241 KI23.4): az `adat/thayer_versszam_atvaltas.tsv` (SEMA 2.NN) sorai `strong` + `sorszam` kulccsal,
+a mai szám (`thayer_szam`) ellenőrzésével; eltérésnél és fel nem használt sornál megállás. A `konyv`, `fejezet`, `vers` csak a
+`hamis_vers` és a `hamis_filemon` fajtánál változik, a többinél csak a `karoli_vers`; a változást a proveniencia jelzi.
+
 Módok: (alap) írás · --meres · --ellenoriz (a fájl fejlécének --ts-ével újragenerál és bájtra összevet).
 TSV: split('\\t') / '\\t'.join, csv modul nélkül.
 """
@@ -45,6 +49,10 @@ KONYV_UT = os.path.join(GYOKER, 'konkordancia', 'Konyv_normalizalo_tabla.tsv')
 KAROLI_UT = os.path.join(GYOKER, 'konkordancia', 'Karoli_1908.tsv')
 KI_UT = os.path.join(GYOKER, 'adat', 'thayer_vers_jelentes.tsv')
 TAGNT_UT = os.path.join(GYOKER, 'konkordancia', 'TAGNT_kivonat.tsv')
+ATVALT_UT = os.path.join(GYOKER, 'adat', 'thayer_versszam_atvaltas.tsv')
+# fajta -> a proveniencia jele
+ATVALT_JEL = {'szamozas': 'atvaltas', 'nincs_link': 'nincs_link', 'hamis_vers': 'hamis_vers_javitva',
+              'hamis_filemon': 'hamis_filemon_javitva'}
 
 FEJLEC = ['strong', 'sorszam', 'szakasz', 'konyv', 'fejezet', 'vers', 'karoli_vers', 'utvonal', 'proveniencia']
 # A Karoli_1908.tsv a Siralmakat „Sir”-nek írja, a könyvtábla „JSir”-nek (a bdb_vers_jelentes.py KAROLI_KONYV mintája):
@@ -153,6 +161,42 @@ def folytatasok(raw, poz, fejezet):
     return ki
 
 
+def atvaltas_tabla(ut=ATVALT_UT):
+    """{(strong, sorszam): sor-dict} a versszám-átváltás táblájából (a `#` sorok nélkül)."""
+    s = [r for r in tsv_sorok(ut) if not r[0].startswith('#')]
+    return {(d['strong'], d['sorszam']): d for d in (dict(zip(s[0], r)) for r in s[1:])}
+
+
+def atvalt(sorok, tabla, kk):
+    """A táblát a sorokra alkalmazza (helyben). ValueError: eltérő szakasz vagy mai szám, ismeretlen fajta, nem létező
+    Károli-vers, vagy fel nem használt táblasor."""
+    felhasznalt = set()
+    for s in sorok:
+        kulcs = (s[0], s[1])
+        t = tabla.get(kulcs)
+        if t is None:
+            continue
+        nev, mai = '%s:%s' % kulcs, '%s %s:%s' % (s[3], s[4], s[5])
+        if t['fajta'] not in ATVALT_JEL:
+            raise ValueError('%s: ismeretlen fajta: %s' % (nev, t['fajta']))
+        if s[2] != t['szakasz'] or mai != t['thayer_szam']:
+            raise ValueError('%s: a sor (szakasz %s, %s) nem egyezik a táblával (szakasz %s, %s)'
+                             % (nev, s[2], mai, t['szakasz'], t['thayer_szam']))
+        if t['karoli_vers'] and t['karoli_vers'] not in kk:
+            raise ValueError('%s: nem létező Károli-vers: %s' % (nev, t['karoli_vers']))
+        jel = s[8]
+        if t['fajta'].startswith('hamis_'):
+            s[3], fv = t['thayer_uj'].rsplit(' ', 1)
+            s[4], s[5] = fv.split(':')
+        if t['fajta'] == 'hamis_filemon':
+            jel = jel.replace(', filemon_atkulcs', '')
+        s[6] = t['karoli_vers']
+        s[8] = jel.replace(') | ts=', ', %s) | ts=' % ATVALT_JEL[t['fajta']], 1)
+        felhasznalt.add(kulcs)
+    if set(tabla) - felhasznalt:
+        raise ValueError('fel nem használt átváltás-sor: %s' % sorted(set(tabla) - felhasznalt)[:10])
+
+
 def tsv_sorok(ut):
     with open(ut, encoding='utf-8', newline='') as f:
         return [s.rstrip('\r').split('\t') for s in f.read().split('\n') if s.rstrip('\r')]
@@ -179,7 +223,8 @@ def kod_hash():
     return h.hexdigest()
 
 
-def general(ts):
+def general(ts, tabla=None):
+    """(sorok, stat). `tabla`: a versszám-átváltás (`atvaltas_tabla()`); None: a mai `adat/` tábla; {}: átváltás nélkül."""
     lex = bont.lexikon_beolvas()
     kv = konyvek()
     kk = karoli_kulcsok()
@@ -255,6 +300,7 @@ def general(ts):
                     if not kar:
                         stat['nincs_karoli_usz'] += 1
                     sorok.append(s)
+    atvalt(sorok, atvaltas_tabla() if tabla is None else tabla, kk)
     stat['sor'] = len(sorok)
     return sorok, stat
 
@@ -264,9 +310,9 @@ def fajl_szoveg(sorok, ts):
            '# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@%s (a bcv-koordináta, a szerkezet és a `</ref>` utáni '
            'jelöletlen folytatás, DT384) + '
            'konkordancia/Konyv_normalizalo_tabla.tsv@%s + konkordancia/Karoli_1908.tsv@%s + konkordancia/TAGNT_kivonat.tsv@%s '
-           '(F0.81 A1: Filemon-átkulcsolás) + kód@%s'
+           '(F0.81 A1: Filemon-átkulcsolás) + adat/thayer_versszam_atvaltas.tsv@%s (241 KI23.4) + kód@%s'
            % (bont.sha256_fajl(bont.LEX_UT)[:12], bont.sha256_fajl(KONYV_UT)[:12], bont.sha256_fajl(KAROLI_UT)[:12],
-              bont.sha256_fajl(TAGNT_UT)[:12], kod_hash()[:12]),
+              bont.sha256_fajl(TAGNT_UT)[:12], bont.sha256_fajl(ATVALT_UT)[:12], kod_hash()[:12]),
            '\t'.join(FEJLEC)]
     return '\n'.join(fej + ['\t'.join(s) for s in sorok]) + '\n'
 

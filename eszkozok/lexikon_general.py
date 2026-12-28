@@ -44,6 +44,7 @@ import lap_befagyasztas as LB  # F212 (a befagyasztási döntés): a befagyaszto
 import szerep_karoli as SZK
 import szerep_nave as SZN
 import szerep_kizart as SZKZ
+from lapgen.dontetlen import dontes_nelkul, hivatkozas, hivatkozott_tagok
 import olvasoi_kovetkeztetes as OK  # az olvasói szöveg: lelet + következtetés (2026-10-30)
 import bdb_rovidites as BR  # a BDB egybetűs rövidítései, közös az olvasóval (N-F131x)
 import bdb_tagolas as BT  # a BDB-szócikk tagolása a szakasztáblából, közös az olvasóval (F182, F33)
@@ -680,14 +681,14 @@ SZERZO_NEV = 'Demeter Tamás'
 # új lapgen ugyanezt az olvasói névtáblából (`adat/olvasoi_nevtabla.tsv`, `kiadasi_adat`) veszi.
 LEXIKON_CIM_HU = 'Biblia-Lexikon'
 KANONIKUS_ALAP_URL = 'https://biblialex.org'
-# a nyílt adatmag concept DOI-ja (Zenodo); a felhasználó (2026-11-11): Zenodo-feltöltés „még nem volt” — a HAMART kiadása
-# után a felhasználó lépése, a kapott DOI ide kerül
-# a felhasználó (2026-11-11): „nyílt adatmag doi: 10.5281/zenodo.24141612” — egy Zenodo-piszkozat lefoglalt DOI-ja; a
-# rekord a HAMART kiadása után, ugyanezzel a DOI-val lesz közzétéve (addig a link nem oldódik fel: ez nem hiba)
-NYILT_MAG_DOI = '10.5281/zenodo.24141612'
-# a Károli–Strong párosítás lefoglalt DOI-ja (a felhasználó, 2026-11-11: „károli strong: 10.5281/zenodo.24141884”;
-# Zenodo-piszkozat, a közzététel később); a Kolofon forrástáblájának sorában hivatkozásként áll
-KAROLI_STRONG_DOI = '10.5281/zenodo.24141884'
+# az idézési DOI-k (N-F175f, F241-KI25.1): a nyílt adatmag és a Károli–Strong párosítás összesítő (concept) DOI-ja, a
+# csomagok közös helyéről (`nyilt_mag_export.DOI_*`); a felhasználó 2026-11-11-én a két Zenodo-piszkozat verzió-DOI-ját
+# adta meg, a concept DOI-k 2026-11-15 óta állnak a Károli-csomagokban. A lap a mindig a legfrissebb változatra mutató
+# concept DOI-t adja; a rekord a HAMART kiadása után lesz közzétéve (addig a link nem oldódik fel: ez nem hiba). A
+# Károli–Strong DOI a Kolofon forrástáblájának sorában hivatkozásként áll. Az új lapgen ugyanezt az olvasói névtáblából
+# veszi (`adat/olvasoi_nevtabla.tsv`, `kiadasi_adat`: `nyilt_mag_doi`, `karoli_strong_doi`).
+from nyilt_mag_export import DOI_KAROLI_STRONG as KAROLI_STRONG_DOI  # noqa: E402
+from nyilt_mag_export import DOI_MAG as NYILT_MAG_DOI  # noqa: E402
 KANONIKUS_URL_HIANY = 'a lap állandó webcíme az első nyilvános megjelenéskor kerül ide'
 NYILT_ADAT_MUTATO_UJ = 'A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is megjelennek'
 DOI_HIANY = 'az adatkészlet DOI-ja az első Zenodo-közléskor kerül ide'
@@ -3132,7 +3133,6 @@ SZAKASZ_CIMKE_FAJL = 'adat/szotar_szakasz_cimke.tsv'
 BDB_SZAKASZOK_FAJL = 'adat/bdb_szakaszok.tsv'
 BDB_SZAKASZ_HU_FAJL = 'adat/bdb_szakasz_hu.tsv'
 BDB_VERS_JELENTES_FAJL = 'adat/bdb_vers_jelentes.tsv'
-BDB_FORRAS_JAVITAS_FAJL = 'adat/bdb_forras_javitas.tsv'
 TAHOT_KIVONAT_FAJL = 'konkordancia/TAHOT_kivonat.tsv'
 _HANYSZOR = {2: 'kétszer', 3: 'háromszor', 4: 'négyszer', 5: 'ötször'}
 THAYER_SZAKASZOK_FAJL = 'adat/thayer_szakaszok.tsv'
@@ -3238,6 +3238,7 @@ def gerinc_adat():
     bdb_sz = {}
     for r in be(BDB_SZAKASZOK_FAJL):
         bdb_sz.setdefault(r['strong'], []).append(r)
+    bdb_sz = {s: BT.rendez(sorok) for s, sorok in bdb_sz.items()}  # a `folytatas` jelű sor a szakasza útvonalán (F241-KI23.21)
     bdb_hu = {}
     for r in be(BDB_SZAKASZ_HU_FAJL):
         bdb_hu[(r['strong'], r['sorszam'])] = r
@@ -3357,96 +3358,37 @@ def bdb_szocikk_fejcim(adat, strong, bdb_id):
 
 
 def _bdb_sor_kezdetek(adat, strong):
-    """[(bdb_id, kezdet vagy None)] a 2.30 sorrendjében: a sor szövegének kezdete a teljes angol szócikk `lapit`-alakjában
-    (a 2.29 `poz`-ának koordinátái), sorban előre keresve; None, ha a szöveg nem található vagy rövid (15 karakter alatt)."""
+    """[(bdb_id, sorszam)] a 2.30 sorrendjében: a 2.29 `szakasz_sorszam` kulcsának feloldója (F241-KI23.9: a nyers
+    szócikkben nem keresünk)."""
     cache = adat.setdefault('_bdb_kezdet', {})
     if strong not in cache:
-        s = _lapit((adat.get('bdb_en') or {}).get(strong, ''))
-        ki, kurzor = [], 0
-        for r in sorted(adat['bdb_sz'].get(strong, []), key=lambda x: int(x['sorszam'])):
-            t = _lapit(r.get('szoveg') or '')[:40]
-            i = s.find(t, kurzor) if s and len(t) >= 15 else -1
-            ki.append((r.get('bdb_id', ''), i if i >= 0 else None))
-            if i >= 0:
-                kurzor = i + 1
-        cache[strong] = ki
+        cache[strong] = [(r.get('bdb_id', ''), int(r['sorszam'])) for r in
+                         sorted(adat['bdb_sz'].get(strong, []), key=lambda x: int(x['sorszam']))]
     return cache[strong]
 
 
-def _bdb_poz_szocikkei(adat, strong, poz):
-    """A szócikkek, amelyekben a `poz` állhat: az előtte kezdődő utolsó megtalált sor szócikke és a következő megtalált
-    sorig a nem megtalált sorok szócikkei (szöveg nélkül: mind)."""
-    sorok = _bdb_sor_kezdetek(adat, strong)
-    elotte = [k for k, (_b, i) in enumerate(sorok) if i is not None and i <= poz]
-    utana = [k for k, (_b, i) in enumerate(sorok) if i is not None and i > poz]
-    tol = elotte[-1] if elotte else 0
-    ig = utana[0] if utana else len(sorok)
-    return {sorok[k][0] for k in range(tol, ig)}
-
-
-def _vers_ut_szocikkei(adat, strong, ut):
-    """Az útvonal szerint szóba jövő szócikkek: `fej` — amelynek van feje; `tagolatlan` — amelynek csak feje van."""
-    sorok = adat['bdb_sz'].get(strong, [])
-    if ut == 'fej':
-        return {x.get('bdb_id', '') for x in sorok if x['utvonal'] == 'fej'}
-    if ut == 'tagolatlan':
-        return {b for b in bdb_szocikkek(adat, strong)
-                if all(x['utvonal'] in ('cim', 'fej') for x in sorok if x.get('bdb_id', '') == b)}
-    return _utvonal_szocikkei(adat, strong, ut)
-
-
-def _bdb_poz_megbizhato(adat, strong):
-    """A hely (`poz`) szerinti szócikk-sávok megbízhatók-e a Strongban: az útvonalból egyértelmű minden 2.29-sorban a
-    hely szerinti jelöltek között ott van az útvonal szócikke (a két forrás szócikkhatára egyezik). Ha valahol nem,
-    a hely a Strongban nem dönt (mérés: naplok/F123_BDBGER_meres.md)."""
-    cache = adat.setdefault('_bdb_poz_ok', {})
-    if '_bdb_vj_strong' not in adat:
-        idx = {}
-        for (st, _v), sorok in adat['bdb_vj'].items():
-            idx.setdefault(st, []).append(sorok)
-        adat['_bdb_vj_strong'] = idx
-    if strong not in cache:
-        ok = True
-        for sorok in adat['_bdb_vj_strong'].get(strong, []):
-            for r in sorok:
-                if r['utvonal'] in ('fej', 'tagolatlan'):
-                    continue
-                ut_j = _utvonal_szocikkei(adat, strong, r['utvonal'])
-                try:
-                    if len(ut_j) == 1 and not ut_j <= _bdb_poz_szocikkei(adat, strong, int(r.get('poz'))):
-                        ok = False
-                except (TypeError, ValueError):
-                    pass
-        cache[strong] = ok
-    return cache[strong]
+def _bdb_poz_szocikkei(adat, strong, szakasz_sorszam):
+    """A `szakasz_sorszam` kulcsú 2.30-sor szócikke (egyelemű halmaz); üres kulcsnál üres halmaz. Nem létező sorra
+    mutató kulcs elavult 2.29: hiba, nem választás."""
+    if not szakasz_sorszam:
+        return set()
+    ki = {b for b, i in _bdb_sor_kezdetek(adat, strong) if i == int(szakasz_sorszam)}
+    if not ki:
+        raise GerincHiba('%s: a `szakasz_sorszam` %s nincs a szakasztáblában (elavult 2.29)' % (strong, szakasz_sorszam))
+    return ki
 
 
 def bdb_vers_szocikk(adat, strong, r):
-    """A 2.29 sorának szócikke: (bdb_id vagy None, ok). A 2.29 nem a 2.30 szócikk-azonosítóját hordozza; a szócikk az
-    útvonalból jön, ha az a Strongnak csak egy szócikkében áll, különben a hivatkozás helyéből (`poz`) is, ha az a
-    Strongban megbízható: az a szócikk, amely mindkettőnek megfelel (ha az útvonal a 2.30-ban nincs meg, csak a helyé).
-    Ha nem egyértelmű, None: a példa nem rendelhető szakaszhoz (választás nélkül)."""
+    """A 2.29 sorának szócikke: (bdb_id vagy None, ok). Több szócikkű Strongnál a `szakasz_sorszam` 2.30-sorának
+    `bdb_id`-je; üres kulcsnál None: a példa nem rendelhető szakaszhoz (választás nélkül)."""
     ids = bdb_szocikkek(adat, strong)
     if len(ids) <= 1:
         return (ids[0] if ids else None), ''
-    ut = r['utvonal']
-    ut_j = _vers_ut_szocikkei(adat, strong, ut)
-    if len(ut_j) == 1:
-        return next(iter(ut_j)), ''
-    if not _bdb_poz_megbizhato(adat, strong):
-        return None, ('a %s útvonal a %s szócikkei közül %s; a hivatkozás helye (`poz`) itt nem dönt, mert a 2.29 és a '
-                      '2.30 szócikkhatára a Strongban máshol eltér'
-                      % (ut, strong, ('ezekben áll: ' + ', '.join(b for b in ids if b in ut_j)) if ut_j else 'egyikben sem áll'))
-    try:
-        p_j = _bdb_poz_szocikkei(adat, strong, int(r.get('poz')))
-    except (TypeError, ValueError):
-        p_j = set(ids)
-    j = (ut_j & p_j) if ut_j else p_j
+    j = _bdb_poz_szocikkei(adat, strong, r['szakasz_sorszam'])
     if len(j) == 1:
         return next(iter(j)), ''
-    return None, ('a %s útvonal a %s szócikkében áll (%s), a hivatkozás helye (`poz` %s) szerint: %s'
-                  % (ut, strong, ', '.join(b for b in ids if b in ut_j) or EM_DASH, r.get('poz'),
-                     ', '.join(b for b in ids if b in p_j) or EM_DASH))
+    return None, ('a %s szócikkei (%s) közül nem azonosítható: a hivatkozás a szakasztábla szövegére nem illeszthető '
+                  '(`szakasz_sorszam` üres; útvonal %s)' % (strong, ', '.join(ids), r['utvonal']))
 
 
 def kutatoi_szakasz(adat, szotar, strong, kulcs):
@@ -3582,7 +3524,7 @@ def jelentes_cimke_token(adat, szotar, strong, jelentes_szam, vers, kutatoi_toke
             if 'forras_javitas' in (r.get('okkod') or '').split(','):
                 ip.append('a BDB forrásszövege itt a „%s” helyet idézi (sajtóhiba); javítva: %s — a javítás forrása: `%s`, '
                           'kézi sor (`hivatkozas_kezi`, `manual`; indok: a TAHOT és a szövegkörnyezet; DT381 (a))'
-                          % (r['nyers'], r['karoli_vers'], BDB_FORRAS_JAVITAS_FAJL))
+                          % (r['nyers'], r['karoli_vers'], BDB_SZAKASZOK_FAJL))
         if kut_k is None:
             valasztott = p_k
             ip.append('BDB-példa: a BDB %s szakaszban maga idézi a helyet (`%s` sorszam %s)'
@@ -4283,10 +4225,8 @@ def _szonezet_mutato(strong, forras):
 def bdb_gerinc_szocikkek(adat, strong):
     """A Strong BDB-szócikkei a 2.30 (a BDB) sorrendjében: ([{'bdb_id', 'fej', 'szakaszok'}], elnyelt). A fa egyetlen
     helye a `bdb_tagolas.szocikkek` (F33, egy szabály, egy hely: a kártya és az olvasó tagolása a szakasztáblából);
-    itt csak a megjelenítés előtti zárójel-javítás (F123.GENKOR, `bdb_forras_javitas.tsv` `zarojel`) és a szakaszjel
-    szabálya csatlakozik."""
-    return BT.szocikkek(adat['bdb_sz'].get(strong, []), _bdb_hu_strong(adat, strong), szakasz_jel,
-                        lambda t: BR.zarojel_javit(t, strong))
+    itt csak a szakaszjel szabálya csatlakozik (a szöveg javításai az adatban vannak)."""
+    return BT.szocikkek(adat['bdb_sz'].get(strong, []), _bdb_hu_strong(adat, strong), szakasz_jel)
 
 
 def _bdb_hu_strong(adat, strong):
@@ -4415,10 +4355,11 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
                     pont_nelkul.append(vers)
                 continue
             pont(vers, k, r)
-            # DT381 (a): a forrásjavított sornál a magyar szöveg a forrás alakját hordozza („26:35”): azt emeli ki
+            # DT381 (a): a forrásjavított sornál a magyar szöveg a gondozott számot hordozza (`mt_vers`): azt emeli ki
             keres = vers
-            if 'forras_javitas' in (r.get('okkod') or '').split(',') and re.fullmatch(r'\d+:\d+', r['nyers']):
-                keres = '%s %s' % (vers.rsplit(' ', 1)[0], r['nyers'])
+            if 'forras_javitas' in (r.get('okkod') or '').split(',') and r.get('mt_vers') \
+                    and r['mt_vers'].rsplit(' ', 1)[0] == vers.rsplit(' ', 1)[0]:
+                keres = r['mt_vers']
             # F123.BDBGER: az elnyelt szakasz szövege a hordozó szakaszban áll: ott emeli ki
             hova = elnyelt.get(k, k)
             if hova[1] == 'fej':
@@ -4470,13 +4411,12 @@ def gerinc_blokk(adat, szotar, strong, motivum_sorai, ctx=None):
         napl['nem_talalt'] += hiany
         bek.extend(lista)
     if szotar == 'BDB':
-        betu = bdb_betu_javit_aktiv((ctx or {}).get('id'))
-        bek[2:] = [bdb_rovidites_jelol(b, strong, betu) for b in bek[2:]]
+        bek[2:] = [bdb_rovidites_jelol(b, strong) for b in bek[2:]]
         if uj:
             # F182 (F32): a kutatói rétegben (az apparátusban) a BDB magyar szövegének hivatkozásai Károli-számozással, az
             # eredeti (héber) szám jelölésével; az olvasói réteg „A motívum helyein” sora eleve Károli-vers
             # (itt a `bek[2:]` még csak a kutatói tartalom; az olvasói réteg lent, külön épül)
-            terkep = bdb_karoli_terkep(adat, strong)
+            terkep = bdb_karoli_terkep(adat, strong, teljes=True)
             kv = karoli_versek()
             bek[2:] = [karoli_szamozas(b, terkep, kv) for b in bek[2:]]
     napl['elnyelt'] = ['%s → %s' % (' '.join(k), ' '.join(v)) for k, v in sorted(elnyelt.items())]
@@ -4544,40 +4484,80 @@ BDB_JAHVE_CIM = BR.JAHVE_CIM
 BDB_ROVIDITES_ALTALANOS = BR.ALTALANOS
 
 
-# A BETŰJAVÍTÁS KAPCSOLÓJA (F185, DT-F185f, orkesztrátori döntés, 2026-11-10): a 2.31 pe/mem és rés/dálet javításait
-# (`bdb_rovidites.betu_javit`) a lexikon-generátor csak bekapcsolt állapotban alkalmazza; ma ki van kapcsolva, így minden lap
-# bájtra a korábbi alakjában generálódik (E28). Tömeges újragenerálás nincs: a #182 kapcsolja be, a lapok motívumonként, a
-# teljes folyamatban kapják meg (az F35 mellé). Az olvasó (`olvaso_szerver/blokkok.py`) a javítást mindig alkalmazza.
-# A kapcsoló egyetlen helye ez.
-# F182 (2. fázis, F25): motívumhalmaz, a `KETRETEGU_BDB_KARTYA` mintájára; a HAMART-001 az F33 után kapcsolva be.
-BDB_BETU_JAVIT = frozenset({'HAMART-001', 'ISTENTISZT-001'})
-
-
-def bdb_betu_javit_aktiv(motivum_id):
-    return bool(motivum_id) and motivum_id in BDB_BETU_JAVIT
-
-
 # F182 (F32): a szótári szöveg versszámozása (a BDB a héber MT-t követi) a megjelenítésben Károli-számozásra vált, az eredeti
 # szám jelölésével („2Móz 22:28 (héber számozás: 22:27)”). A térkép a 2.29 átkulcsolt soraiból (`vers_feloldas` =
 # `atkulcsolt*`, `mt_vers` ≠ `karoli_vers`); a forrás szövege nem változik. A könyv és a fejezet a folytatólagos hivatkozásra
 # öröklődik („5Móz 29:11, 13” — a 13 is 5Móz 29).
 KAROLI_SZAM_JEL = ' (héber számozás: %s)'
-_HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6})\s(?P<c>\d{1,3}):(?P<v>\d{1,3})(?![\d:])'
-                      r'|(?<![\w:.])(?P<c2>\d{1,3}):(?P<v2>\d{1,3})(?![\d:])'
-                      r'|(?<=, )(?P<v3>\d{1,3})(?![\d:])')
+# F241-KI23.7 (D80): a szám után álló kettőspont („Hós 2:25: …”) nem zárja ki a hivatkozást, csak a „:szám” folytatás; a könyvneves
+# alakban a fejezet után egy fölös szóköz állhat („Náh 2 :14”). A „JSir” (Siralmak) könyvnév: nélküle a száma az előző könyvé lenne
+# („Zak 9:9; JSir 2:13”). A vessző utáni nyelvtani személy („2Sám 19:20, 1. egyes szám”) nem vers.
+_HIV_TOK = re.compile(r'(?P<k>(?<![\w])(?:JSir|(?:[1-5])?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6}))\s(?P<c>\d{1,3})\s?:(?P<v>\d{1,3})(?!\d|:\d)'
+                      r'|(?<![\w:.])(?P<c2>\d{1,3}):(?P<v2>\d{1,3})(?!\d|:\d)'
+                      r'|(?<=, )(?P<v3>\d{1,3})(?!\d|:\d)(?!\.? (?:egyes|többes|kettes|hímnemű|nőnemű|közös) )')
+# a már átváltott szám („Préd 5:1 (héber számozás: 4:17)”) és a zárójeles eredetije: újra nem váltható
+_ATVALTOTT_UTAN = re.compile(r'\s*\(héber számozás:')
+_ATVALTOTT_ELOTT = re.compile(r'\(héber számozás:\s*$')
+# F241-KI23.26 (D94): a szerkesztői helyesbítő megjegyzés („[helyesen 32:28; a héber számozásban 32:29]”) maga mondja ki a Károli- és a
+# héber számot; csak ez a teljes, zárt alak védett, más szögletes zárójel száma átváltódik
+_HELYESBITO = re.compile(r'\[helyesen \d{1,3}:\d{1,3}; a héber számozásban \d{1,3}:\d{1,3}\]')
+# más bibliakiadás száma („van d. H. 12:36”, „Baer 32:15”): a teljes verstábla nem írhatja át
+_MAS_KONYV_ELOTT = re.compile(r'(?:[A-ZÁÉÍÓÖŐÚÜŰ][\w.]*|\^)\s*$')      # „Ecclus 12:8”, „Hal 3:1”: nem az előző könyv száma
+_MAS_KIADAS_ELOTT = re.compile(r'(?:\b[Vv](?:an|\.) ?d\. ?H|\b(?:Baer|Bear|Gi|Ginsb|Ginsburg))[\s.,;]*(?:v\.)?\s*$')
 
 
-def bdb_karoli_terkep(adat, strong):
-    """{(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban} a Strong 2.29-soraiból (csak az átkulcsolt sorok)."""
-    ki = {}
+def atvaltott(szoveg, m):
+    """Igaz, ha a hivatkozás már a Károli-számozás kimenete (a szám vagy a zárójeles héber eredetije), vagy a helyesbítő megjegyzés
+    (`_HELYESBITO`) száma."""
+    if _ATVALTOTT_UTAN.match(szoveg, m.end()) or _ATVALTOTT_ELOTT.search(szoveg[max(0, m.start() - 20):m.start()]):
+        return True
+    h = _HELYESBITO.match(szoveg, max(szoveg.rfind('[', 0, m.start()), 0))
+    return bool(h and m.end() < h.end())
+
+
+def nem_tartalek(szoveg, m, elozo):
+    """Igaz, ha a számot a teljes verstábla nem válthatja át: más bibliakiadásé, vagy könyvnév nélkül áll egy más mű neve után; a
+    vesszős folytatás (`elozo`: az előző hivatkozás ítélete) örökli."""
+    if m.group('k'):
+        return False
+    if m.group('v3'):
+        return elozo
+    elotte = szoveg[max(0, m.start() - 40):m.start()]
+    return bool(_MAS_KIADAS_ELOTT.search(elotte) or _MAS_KONYV_ELOTT.search(elotte))
+
+
+class KaroliTerkep(dict):
+    """Az MT → Károli számtérkép; `tartalek`: a teljes verstáblából (nem a Strong saját soraiból) jött kulcsok."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.tartalek = set()
+
+
+def bdb_karoli_terkep(adat, strong, teljes=False):
+    """{(könyv, fejezet, vers) az MT szerint: (fejezet, vers) a Károliban} a Strong 2.29-soraiból (csak az átkulcsolt sorok);
+    `teljes`: a többi eltolt vers a versmegfeleltetésből (`tartalek`), kivéve, ahol a Strong saját sora azonos számot mond."""
+    ki, azonos = KaroliTerkep(), set()
     for sorok in adat['bdb_vj'].values():
         for r in sorok:
-            if r['strong'] != strong or not (r.get('vers_feloldas') or '').startswith('atkulcsolt'):
+            if r['strong'] != strong:
+                continue
+            if r.get('mt_vers') and r['mt_vers'] == r.get('karoli_vers'):
+                azonos.add(re.match(r'^(.+) (\d+):(\d+)$', r['mt_vers']).groups())
+            if not (r.get('vers_feloldas') or '').startswith('atkulcsolt'):
                 continue
             m1 = re.match(r'^(.+) (\d+):(\d+)$', r.get('mt_vers') or '')
             m2 = re.match(r'^(.+) (\d+):(\d+)$', r.get('karoli_vers') or '')
             if m1 and m2 and m1.group(1) == m2.group(1) and m1.groups() != m2.groups():
                 ki[(m1.group(1), m1.group(2), m1.group(3))] = (m2.group(2), m2.group(3))
+    for r in L.read_tsv_skip_comments(VERSMEGFELELTETES_TSV) if teljes else ():
+        konyv, cv = r['igehely_karoli'].rsplit(' ', 1)
+        mt = r['igehely_mt'].strip()
+        if re.match(r'^\d+:\d+$', mt) and mt != cv:
+            kulcs = (konyv,) + tuple(mt.split(':'))
+            if kulcs not in ki and kulcs not in azonos:
+                ki[kulcs] = tuple(cv.split(':'))
+                ki.tartalek.add(kulcs)
     return ki
 
 
@@ -4602,7 +4582,10 @@ def szotari_hivatkozasok(szoveg):
                 continue
             vers = m.group('v3')
         elozo_veg = m.end()
-        ki.append((m, konyv, fej, vers))
+        # F241-KI23.7: a szótár szövegében a „Sir” a Sirák fia (Ecclus.), nem a Siralmak (azt a forrás „Lam”, a fordítás „JSir”
+        # alakban írja): a száma és a folytatása nem vizsgált hivatkozás (sem átváltás, sem „nincs ilyen vers” jel)
+        if konyv != 'Sir':
+            ki.append((m, konyv, fej, vers))
     return ki
 
 
@@ -4630,8 +4613,20 @@ def karoli_szamozas(szoveg, terkep, versek=None):
     if not terkep and not versek:
         return szoveg
     ki, poz = [], 0
+    tiltott, kiirt = False, None        # `kiirt`: a lapon utoljára kiírt fejezet (a folytatás vers-száma ahhoz tartozna)
+    # a jelölésben álló vers (a kiemelés címe: a motívum Károli-verse) nem a szótár hivatkozása (F241-KI23.26)
+    jelolesek = [j.span() for j in re.finditer(r'<[^<>]*>', szoveg)]
     for m, konyv, fej, vers in szotari_hivatkozasok(szoveg):
+        if any(a <= m.start() < z for a, z in jelolesek):
+            continue
+        tiltott = nem_tartalek(szoveg, m, tiltott)
+        if not m.group('v3'):
+            kiirt = fej
+        if atvaltott(szoveg, m):
+            continue
         cel = (terkep or {}).get((konyv, fej, vers))
+        if cel and tiltott and (konyv, fej, vers) in getattr(terkep, 'tartalek', ()):
+            cel = None
         if not cel:
             if (versek and konyv in versek['konyvek'] and '%s %s:%s' % (konyv, fej, vers) not in versek['versek']):
                 ki.append(szoveg[poz:m.end()] + NINCS_KAROLI_JEL)
@@ -4640,22 +4635,20 @@ def karoli_szamozas(szoveg, terkep, versek=None):
         eredeti = '%s:%s' % (fej, vers)
         if m.group('k'):
             uj = '%s %s:%s' % (konyv, cel[0], cel[1])
-        elif m.group('c2') or cel[0] != fej:
+        elif m.group('c2') or cel[0] != kiirt:
             uj = '%s:%s' % cel
         else:
             uj = cel[1]
+        kiirt = cel[0]
         ki.append(szoveg[poz:m.start()] + uj + KAROLI_SZAM_JEL % eredeti)
         poz = m.end()
     return ''.join(ki) + szoveg[poz:]
 
 
-def bdb_rovidites_jelol(szoveg, strong, betu=False):
-    """A BDB-szöveg megjelenítése (`bdb_rovidites`, DT-F131z): a torz átírás javítása (B3; a magyar bekezdésben a magyar
-    alak, a „fordításra vár” jelű angol bekezdésben a helyreállított átírás), a Biblia által igazolt héber sorrend-javítás,
-    a futam utáni szám izolálása (LRM), majd az egybetűs rövidítések: „׳י” / „י׳” → `<abbr class="rovidites" title="…">י׳</abbr>`."""
+def bdb_rovidites_jelol(szoveg, strong):
+    """A BDB-szöveg megjelenítése (`bdb_rovidites`, DT-F131z): a futam utáni szám izolálása (LRM), majd az egybetűs rövidítések: „׳י” / „י׳” → `<abbr class="rovidites" title="…">י׳</abbr>`."""
     lk = lemma_kiejtes(strong)
-    szoveg = BR.atiras_javit(szoveg, strong, magyar=FORDITASRA_VAR not in szoveg)
-    szoveg = BR.izolal(BR.heber_sorrend_javit(szoveg, strong, betu=betu))
+    szoveg = BR.izolal(szoveg)
     return BR.jelol(szoveg, lemma_cim(lk) if lk else '', BR.alapbetu(lk[0]) if lk else '')
 
 
@@ -4746,7 +4739,7 @@ def _gerinc_bdb_fej_rovid(nyelv, n, tokenek_ny, reszek, ctx):
             alap = re.split(r'\s+—\s+', alap)[0].strip(' ;,')
             r_t = []
             if alap:
-                r_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t, bdb_betu_javit_aktiv(ctx.get('id'))))
+                r_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t))
             else:
                 rj, van = rovid_jelentes(t)
                 if van:
@@ -4757,7 +4750,7 @@ def _gerinc_bdb_fej_rovid(nyelv, n, tokenek_ny, reszek, ctx):
             continue
         reszek_t = []
         if alap:
-            reszek_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t, bdb_betu_javit_aktiv(ctx.get('id'))))
+            reszek_t.append('alapjelentés: %s' % bdb_rovidites_jelol(alap, t))
         else:
             # a BDB-fej nem mondja ki az alapjelentést (pl. H7585): a TBESH rövid magyar jelentése, jelölve
             rj, van = rovid_jelentes(t)
@@ -7139,6 +7132,11 @@ UJ_CIMCSERE = [
     ('## 8. Irodalom és idézés', '## 12. Irodalom és idézés'),
 ]
 
+# az új generátor lapján más címen álló rés (DT-F241dmo 3., K4): {a mai cím (`lapgen_sablonok.tsv`): a `res_forras.tsv` fejléce};
+# csak a visszaolvasáshoz (`regi_szerkezetre`), a régi generátor kimenetét nem érinti
+UJ_RES_CIMEK = {'### Miért fontos ez a szótári adat': '### Miért fontos ez a lelet',
+                '## 5. A Septuaginta görög megfelelői': '## 3. LXX-fordítói döntések'}
+
 # a generált szövegek szakaszhivatkozásai (a régi szám -> az új); csak ezek a fordulatok, a szótárak saját
 # „N. szakasz”-a (BDB, Thayer) érintetlen
 UJ_SZOVEGCSERE = [
@@ -7202,6 +7200,7 @@ def regi_szerkezetre(szoveg):
         k = re.compile(r'(?m)^## ').search(szoveg, h.end())
         szoveg = szoveg[:h.start()] + (szoveg[k.start():] if k else '')
     vissza = {uj: regi for regi, uj in UJ_CIMCSERE}
+    vissza.update(UJ_RES_CIMEK)
     ki = []
     for sor in szoveg.split('\n'):
         alap = sor.rstrip()
@@ -7393,6 +7392,28 @@ def teljesseg_halok(motivum_id):
     return [(h, len(v), prov[h]) for h, v in halo.items()]
 
 
+def teljesseg_versek(motivum_id, utotag=''):
+    """A teljesség-mérés (`utotag='_blokkok'`: a blokklista) versei; a fájl híján None."""
+    ut = os.path.join(ROOT, 'naplok', 'F123_teljesseg_%s%s.tsv' % (motivum_id, utotag))
+    if not os.path.exists(ut):
+        return None
+    with io.open(ut, encoding='utf-8') as f:
+        sorok = [s.rstrip('\r\n') for s in f if s.strip() and not s.startswith('#')]
+    i = sorok[0].split('\t').index('igehely')
+    return {s.split('\t')[i] for s in sorok[1:]}
+
+
+def teljesseg_blokk_sorok(motivum_id):
+    """A teljesség-mérés blokklistájának sorai szótárként; a fájl híján üres."""
+    ut = os.path.join(ROOT, 'naplok', 'F123_teljesseg_%s_blokkok.tsv' % motivum_id)
+    if not os.path.exists(ut):
+        return []
+    with io.open(ut, encoding='utf-8') as f:
+        sorok = [s.rstrip('\r\n') for s in f if s.strip() and not s.startswith('#')]
+    fej = sorok[0].split('\t')
+    return [dict(zip(fej, s.split('\t'))) for s in sorok[1:]]
+
+
 def _versek_halmaz(helyek):
     ki = set()
     for h in helyek:
@@ -7471,6 +7492,12 @@ def dontesi_ut_adat(m, sorai):
         if 'nyitva' not in d and ok:
             egyen_ok.setdefault(ok, []).append(v)
     n_egyen = sum(len(v) for v in egyen_ok.values())
+    # F241-KI23.26: a teljesség-mérés döntés nélkül maradt versei is döntésre várnak (közös szabály a lapgennel)
+    mind = [r for r in jeloltek_sorok() if r['id'] == mid]
+    nyitva += len(dontes_nelkul(
+        teljesseg_versek(mid), [s['igehely'] for s in sorai] + [r['igehely'] for r in mind],
+        hivatkozott_tagok(teljesseg_blokk_sorok(mid), (hivatkozas(r.get('forras_kereses') or '') for r in mind)),
+        SZKZ.versek))
     return {'bent': len(bent), 'egyen': n_egyen, 'csoport': csoport, 'nyitva': nyitva,
             'osszes': len(bent) + n_egyen + csoport + nyitva, 'csoport_ok': csoport_ok, 'egyen_ok': egyen_ok,
             'tsk': tsk, 'pelda': {}}
@@ -7582,7 +7609,7 @@ def kizarasok_melleklet(m, sorai):
     ki = ['<!-- GENERÁLT: general.py --cel lexikon | melléklet: %s -->' % mid, '',
           '# 📎 %s — Kizárt és vizsgált versek (melléklet)' % mid, '',
           'A [%s lap](%s_TUDOMANYOS.md#1-döntési-út) Döntési útjának melléklete: a motívum %s versén túl megvizsgált, '
-          'a motívumhoz nem tartozó mind %s %s vers, okonként, a saját indokával. A csoportosan kizárt verseket gépi '
+          'a motívumhoz nem tartozó mind %s %s vers, okonként, indokkal. A csoportosan kizárt verseket gépi '
           'mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két '
           'keresés csoportjában is szerepel, az elsőnél.'
           % (mid, mid, OK._ezres(a['bent']), _nevelo(str(a['csoport'] + a['egyen'])),
@@ -7711,8 +7738,8 @@ def blokk_dontesi_ut(m, sorai):
                      '| **Megvizsgált versek összesen** | **%s** | az 1.2. lépés minden találata |' % OK._ezres(a['osszes']),
                      '| **Csoportosan kizárva** | **%s** | a keresés találata, de egy közös ok miatt egyik sem tartozik ide '
                      '(%d ok, lent lenyitható) |' % (OK._ezres(a['csoport']), len(a['csoport_ok'])),
-                     '| **Egyenként elbírálva és elutasítva** | **%s** | egyenként olvasott versek, mindegyik saját '
-                     'indokkal (%d ok, lent lenyitható) |' % (OK._ezres(a['egyen']), len(a['egyen_ok'])),
+                     '| **Egyenként elbírálva és elutasítva** | **%s** | egyenként olvasott versek, indokkal '
+                     '(%d ok, lent lenyitható) |' % (OK._ezres(a['egyen']), len(a['egyen_ok'])),
                      '| **A motívumhoz tartozik** | **%s** | %d hely (a tartomány-soroknál több vers egy helyen) |'
                      % (OK._ezres(a['bent']), len(sorai))]
                     + (['| **Döntésre vár** | **%s** | |' % OK._ezres(a['nyitva'])] if a['nyitva'] else [])),

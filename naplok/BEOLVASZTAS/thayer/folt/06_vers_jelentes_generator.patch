@@ -1,0 +1,333 @@
+From 83dcd9d8a1f369d0616bbf0201c673fdb42633a9 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 15:49:34 +0100
+Subject: [PATCH 06/13] =?UTF-8?q?F241-KI23.4:=20a=20vers=5Fjelentes.py=20a?=
+ =?UTF-8?q?lkalmazza=20a=20verssz=C3=A1m-=C3=A1tv=C3=A1lt=C3=A1s=20t=C3=A1?=
+ =?UTF-8?q?bl=C3=A1t=20(kulcs,=20mai=20=C3=A9rt=C3=A9k,=20fel=20nem=20hasz?=
+ =?UTF-8?q?n=C3=A1lt=20sor),=20tesztekkel;=20a=20kapu=20a=20be=C3=ADr?=
+ =?UTF-8?q?=C3=B3=20=C3=A1tkulcsol=C3=A1s=20v=C3=A1ltoz=C3=A1sait=20is=20e?=
+ =?UTF-8?q?lfogadja?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ eszkozok/thayer_jelolt/teszt_vers_jelentes.py | 75 +++++++++++++++++--
+ eszkozok/thayer_jelolt/vers_jelentes.py       | 52 ++++++++++++-
+ naplok/BEOLVASZTAS/thayer/kapu_versszam.py    | 34 ++++++++-
+ naplok/BEOLVASZTAS/thayer/versszam_tabla.py   |  2 +-
+ 4 files changed, 151 insertions(+), 12 deletions(-)
+
+diff --git a/eszkozok/thayer_jelolt/teszt_vers_jelentes.py b/eszkozok/thayer_jelolt/teszt_vers_jelentes.py
+index 26ca731b6..c82975ee6 100644
+--- a/eszkozok/thayer_jelolt/teszt_vers_jelentes.py
++++ b/eszkozok/thayer_jelolt/teszt_vers_jelentes.py
+@@ -35,8 +35,16 @@ def olvas(ut):
+ _C = {}
+ 
+ 
++def alap(prov):
++    """A proveniencia a versszám-átváltás jele nélkül (241 KI23.4)."""
++    for jel in V.ATVALT_JEL.values():
++        prov = prov.replace(', %s)' % jel, ')')
++    return prov
++
++
+ def folytatas(r):
+-    return '(fejléc, folytatas)' in r['proveniencia'] or '(fejléc, folytatas, filemon_atkulcs)' in r['proveniencia']
++    p = alap(r['proveniencia'])
++    return '(fejléc, folytatas)' in p or '(fejléc, folytatas, filemon_atkulcs)' in p
+ 
+ 
+ def szoveg_ref(r):
+@@ -83,7 +91,7 @@ class Tabla(unittest.TestCase):
+         g = [(r['konyv'], r['fejezet'], r['vers']) for r in a['sorok'] if r['strong'] == 'G3685']
+         self.assertIn(('Filem', '1', '20'), g)
+         self.assertNotIn(('Fil', '1', '20'), g)
+-        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 134)
++        self.assertEqual(sum(1 for r in a['sorok'] if r['konyv'] == 'Filem'), 133)   # 134 - 1 hamis (G1487, 241 KI23.4)
+         for r in a['sorok']:
+             if r['konyv'] == 'Filem':
+                 self.assertIn('filemon_atkulcs', r['proveniencia'])
+@@ -145,7 +153,10 @@ class Tabla(unittest.TestCase):
+         ures = 0
+         for r in adat()['sorok']:
+             self.assertIn(r['konyv'], kv)
+-            if r['karoli_vers']:
++            if 'atvaltas)' in r['proveniencia'] or 'nincs_link)' in r['proveniencia']:
++                # 241 KI23.4: az átváltott helyen a konyv/fejezet/vers a Thayer száma, a karoli_vers a tábláé (vagy üres)
++                self.assertTrue(not r['karoli_vers'] or r['karoli_vers'] in kk, r)
++            elif r['karoli_vers']:
+                 self.assertIn(r['karoli_vers'], kk)
+                 self.assertEqual(r['karoli_vers'],
+                                  '%s %s:%s' % (V.KAROLI_KONYV.get(r['konyv'], r['konyv']), r['fejezet'], r['vers']))
+@@ -187,7 +198,7 @@ class Tabla(unittest.TestCase):
+ 
+     def test_proveniencia(self):
+         for r in adat()['sorok']:
+-            self.assertIn(r['proveniencia'].split(' | ')[:2],
++            self.assertIn(alap(r['proveniencia']).split(' | ')[:2],
+                           (['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc)'],
+                            ['scope=%s' % r['strong'], 'forras=thayer_jelolt/vers_jelentes.py (fejléc, folytatas)'],
+                            # F0.81 A1: Filemon-átkulcsolás és jelöletlen Júdás-szöveg
+@@ -223,6 +234,8 @@ NEM_JAVITOTT_SOR = {'U014'}
+ # F07 A10 (b): G1473 — az egyedüli `I.` az angol „I” glossza, nem romai fej (bont.py angol_en_glossza): a seed-201 T127 (Luk 1:43)
+ # útvonala `I/2/-` helyett `-/2/-`; a kézi aranyminta-tábla érintetlen, a mai elvárás itt áll
+ ARANY_FELULIR = {'T127': '-/2/-'}
++# 241 KI23.4: a V051 (G2190) aranysora a hamis „Luk 1:1”-et rögzítette; az igazolt vers Luk 1:71 (a csereterv versszám-sora)
++ARANY_HELY_FELULIR = {'V051': 'Luk 1:71'}
+ 
+ 
+ def arany():
+@@ -282,7 +295,7 @@ class Aranyminta(unittest.TestCase):
+         rossz = []
+         for r in arany():
+             s = self.sor(r)
+-            if '%s %s:%s' % (s['konyv'], s['fejezet'], s['vers']) != r['arany_konyv_vers']:
++            if '%s %s:%s' % (s['konyv'], s['fejezet'], s['vers']) != ARANY_HELY_FELULIR.get(r['azon'], r['arany_konyv_vers']):
+                 rossz.append((r['azon'], 'könyv/vers'))
+             if r['osztaly'] not in NEM_JAVITOTT and r['azon'] not in NEM_JAVITOTT_SOR and jp(s['utvonal']) != ARANY_FELULIR.get(r['azon'], r['arany_utvonal']):
+                 rossz.append((r['azon'], s['utvonal'], r['arany_utvonal']))
+@@ -314,6 +327,58 @@ class Aranyminta(unittest.TestCase):
+             self.assertEqual(a['szak'][(s['strong'], s['szakasz'])]['utvonal'], s['utvonal'], r['azon'])
+ 
+ 
++class Atvaltas(unittest.TestCase):
++    """241 KI23.4: a versszám-átváltás táblájának alkalmazása (`vers_jelentes.atvalt`)."""
++
++    PROV = 'scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc%s) | ts=x'
++    KK = {'Zsolt 34:13', 'Mk 4:15', 'Fil 1:18'}
++
++    def sor(self, n, konyv, f, v, kar, jel=''):
++        return ['G0001', n, '2', konyv, f, v, kar, '-', self.PROV % jel]
++
++    def tabla(self, n, fajta, szam, uj='', kar='', szakasz='2'):
++        return {('G0001', n): {'fajta': fajta, 'szakasz': szakasz, 'thayer_szam': szam, 'thayer_uj': uj,
++                               'karoli_vers': kar}}
++
++    def test_szamozas_csak_a_karoli_verset_irja(self):
++        s = [self.sor('1', 'Zsolt', '33', '13', 'Zsolt 33:13')]
++        V.atvalt(s, self.tabla('1', 'szamozas', 'Zsolt 33:13', kar='Zsolt 34:13'), self.KK)
++        self.assertEqual(s[0][3:7], ['Zsolt', '33', '13', 'Zsolt 34:13'])
++        self.assertIn('(fejléc, atvaltas)', s[0][8])
++
++    def test_nincs_link_ures(self):
++        s = [self.sor('1', 'Dán', '4', '2', 'Dán 4:2')]
++        V.atvalt(s, self.tabla('1', 'nincs_link', 'Dán 4:2'), self.KK)
++        self.assertEqual(s[0][6], '')
++        self.assertIn('(fejléc, nincs_link)', s[0][8])
++
++    def test_hamis_vers_es_filemon(self):
++        s = [self.sor('1', 'Mk', '4', '1', 'Mk 4:1'), self.sor('2', 'Filem', '1', '18', 'Filem 1:18', ', filemon_atkulcs')]
++        t = self.tabla('1', 'hamis_vers', 'Mk 4:1', 'Mk 4:15', 'Mk 4:15')
++        t.update(self.tabla('2', 'hamis_filemon', 'Filem 1:18', 'Fil 1:18', 'Fil 1:18'))
++        V.atvalt(s, t, self.KK)
++        self.assertEqual(s[0][3:7], ['Mk', '4', '15', 'Mk 4:15'])
++        self.assertIn('(fejléc, hamis_vers_javitva)', s[0][8])
++        self.assertEqual(s[1][3:7], ['Fil', '1', '18', 'Fil 1:18'])
++        self.assertIn('(fejléc, hamis_filemon_javitva)', s[1][8])
++
++    def test_elteres_es_fel_nem_hasznalt_sor_megall(self):
++        sorok = [self.sor('1', 'Zsolt', '33', '13', 'Zsolt 33:13')]
++        for t in (self.tabla('1', 'szamozas', 'Zsolt 33:14', kar='Zsolt 34:13'),
++                  self.tabla('1', 'szamozas', 'Zsolt 33:13', kar='Zsolt 34:13', szakasz='3'),
++                  self.tabla('1', 'szamozas', 'Zsolt 33:13', kar='Zsolt 999:1'),
++                  self.tabla('9', 'szamozas', 'Zsolt 33:13', kar='Zsolt 34:13')):
++            with self.assertRaises(ValueError):
++                V.atvalt([list(x) for x in sorok], t, self.KK)
++
++    def test_tabla_minden_sora_a_kimenetben(self):
++        t = V.atvaltas_tabla()
++        ki = {(r['strong'], r['sorszam']): r for r in adat()['sorok']}
++        for k, d in t.items():
++            self.assertEqual(ki[k]['karoli_vers'], d['karoli_vers'], k)
++            self.assertIn(', %s)' % V.ATVALT_JEL[d['fajta']], ki[k]['proveniencia'], k)
++
++
+ class Determinizmus(unittest.TestCase):
+     def test_ellenoriz(self):
+         r = subprocess.run([sys.executable, os.path.join(ITT, 'vers_jelentes.py'), '--ellenoriz'],
+diff --git a/eszkozok/thayer_jelolt/vers_jelentes.py b/eszkozok/thayer_jelolt/vers_jelentes.py
+index 16cafb841..8a1b983f2 100644
+--- a/eszkozok/thayer_jelolt/vers_jelentes.py
++++ b/eszkozok/thayer_jelolt/vers_jelentes.py
+@@ -19,6 +19,10 @@ etc.)”, G0027: a forrás `bcv`-je a mű fejezet:versét Lukácsnak jelöli), a
+ változatlan), de a `karoli_vers` üres, és a proveniencia `nem_bibliai`: a fogyasztók (lap, olvasó, teljesség-mérés) a
+ `karoli_vers`-en át keresnek, így bibliai helyként nem jelenik meg.
+ 
++Versszám-átváltás (241 KI23.4): az `adat/thayer_versszam_atvaltas.tsv` (SEMA 2.NN) sorai `strong` + `sorszam` kulccsal,
++a mai szám (`thayer_szam`) ellenőrzésével; eltérésnél és fel nem használt sornál megállás. A `konyv`, `fejezet`, `vers` csak a
++`hamis_vers` és a `hamis_filemon` fajtánál változik, a többinél csak a `karoli_vers`; a változást a proveniencia jelzi.
++
+ Módok: (alap) írás · --meres · --ellenoriz (a fájl fejlécének --ts-ével újragenerál és bájtra összevet).
+ TSV: split('\\t') / '\\t'.join, csv modul nélkül.
+ """
+@@ -45,6 +49,10 @@ KONYV_UT = os.path.join(GYOKER, 'konkordancia', 'Konyv_normalizalo_tabla.tsv')
+ KAROLI_UT = os.path.join(GYOKER, 'konkordancia', 'Karoli_1908.tsv')
+ KI_UT = os.path.join(GYOKER, 'adat', 'thayer_vers_jelentes.tsv')
+ TAGNT_UT = os.path.join(GYOKER, 'konkordancia', 'TAGNT_kivonat.tsv')
++ATVALT_UT = os.path.join(GYOKER, 'adat', 'thayer_versszam_atvaltas.tsv')
++# fajta -> a proveniencia jele
++ATVALT_JEL = {'szamozas': 'atvaltas', 'nincs_link': 'nincs_link', 'hamis_vers': 'hamis_vers_javitva',
++              'hamis_filemon': 'hamis_filemon_javitva'}
+ 
+ FEJLEC = ['strong', 'sorszam', 'szakasz', 'konyv', 'fejezet', 'vers', 'karoli_vers', 'utvonal', 'proveniencia']
+ # A Karoli_1908.tsv a Siralmakat „Sir”-nek írja, a könyvtábla „JSir”-nek (a bdb_vers_jelentes.py KAROLI_KONYV mintája):
+@@ -153,6 +161,42 @@ def folytatasok(raw, poz, fejezet):
+     return ki
+ 
+ 
++def atvaltas_tabla(ut=ATVALT_UT):
++    """{(strong, sorszam): sor-dict} a versszám-átváltás táblájából (a `#` sorok nélkül)."""
++    s = [r for r in tsv_sorok(ut) if not r[0].startswith('#')]
++    return {(d['strong'], d['sorszam']): d for d in (dict(zip(s[0], r)) for r in s[1:])}
++
++
++def atvalt(sorok, tabla, kk):
++    """A táblát a sorokra alkalmazza (helyben). ValueError: eltérő szakasz vagy mai szám, ismeretlen fajta, nem létező
++    Károli-vers, vagy fel nem használt táblasor."""
++    felhasznalt = set()
++    for s in sorok:
++        kulcs = (s[0], s[1])
++        t = tabla.get(kulcs)
++        if t is None:
++            continue
++        nev, mai = '%s:%s' % kulcs, '%s %s:%s' % (s[3], s[4], s[5])
++        if t['fajta'] not in ATVALT_JEL:
++            raise ValueError('%s: ismeretlen fajta: %s' % (nev, t['fajta']))
++        if s[2] != t['szakasz'] or mai != t['thayer_szam']:
++            raise ValueError('%s: a sor (szakasz %s, %s) nem egyezik a táblával (szakasz %s, %s)'
++                             % (nev, s[2], mai, t['szakasz'], t['thayer_szam']))
++        if t['karoli_vers'] and t['karoli_vers'] not in kk:
++            raise ValueError('%s: nem létező Károli-vers: %s' % (nev, t['karoli_vers']))
++        jel = s[8]
++        if t['fajta'].startswith('hamis_'):
++            s[3], fv = t['thayer_uj'].rsplit(' ', 1)
++            s[4], s[5] = fv.split(':')
++        if t['fajta'] == 'hamis_filemon':
++            jel = jel.replace(', filemon_atkulcs', '')
++        s[6] = t['karoli_vers']
++        s[8] = jel.replace(') | ts=', ', %s) | ts=' % ATVALT_JEL[t['fajta']], 1)
++        felhasznalt.add(kulcs)
++    if set(tabla) - felhasznalt:
++        raise ValueError('fel nem használt átváltás-sor: %s' % sorted(set(tabla) - felhasznalt)[:10])
++
++
+ def tsv_sorok(ut):
+     with open(ut, encoding='utf-8', newline='') as f:
+         return [s.rstrip('\r').split('\t') for s in f.read().split('\n') if s.rstrip('\r')]
+@@ -179,7 +223,8 @@ def kod_hash():
+     return h.hexdigest()
+ 
+ 
+-def general(ts):
++def general(ts, tabla=None):
++    """(sorok, stat). `tabla`: a versszám-átváltás (`atvaltas_tabla()`); None: a mai `adat/` tábla; {}: átváltás nélkül."""
+     lex = bont.lexikon_beolvas()
+     kv = konyvek()
+     kk = karoli_kulcsok()
+@@ -255,6 +300,7 @@ def general(ts):
+                     if not kar:
+                         stat['nincs_karoli_usz'] += 1
+                     sorok.append(s)
++    atvalt(sorok, atvaltas_tabla() if tabla is None else tabla, kk)
+     stat['sor'] = len(sorok)
+     return sorok, stat
+ 
+@@ -264,9 +310,9 @@ def fajl_szoveg(sorok, ts):
+            '# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@%s (a bcv-koordináta, a szerkezet és a `</ref>` utáni '
+            'jelöletlen folytatás, DT384) + '
+            'konkordancia/Konyv_normalizalo_tabla.tsv@%s + konkordancia/Karoli_1908.tsv@%s + konkordancia/TAGNT_kivonat.tsv@%s '
+-           '(F0.81 A1: Filemon-átkulcsolás) + kód@%s'
++           '(F0.81 A1: Filemon-átkulcsolás) + adat/thayer_versszam_atvaltas.tsv@%s (241 KI23.4) + kód@%s'
+            % (bont.sha256_fajl(bont.LEX_UT)[:12], bont.sha256_fajl(KONYV_UT)[:12], bont.sha256_fajl(KAROLI_UT)[:12],
+-              bont.sha256_fajl(TAGNT_UT)[:12], kod_hash()[:12]),
++              bont.sha256_fajl(TAGNT_UT)[:12], bont.sha256_fajl(ATVALT_UT)[:12], kod_hash()[:12]),
+            '\t'.join(FEJLEC)]
+     return '\n'.join(fej + ['\t'.join(s) for s in sorok]) + '\n'
+ 
+diff --git a/naplok/BEOLVASZTAS/thayer/kapu_versszam.py b/naplok/BEOLVASZTAS/thayer/kapu_versszam.py
+index e96ab2c67..ef56ad20e 100644
+--- a/naplok/BEOLVASZTAS/thayer/kapu_versszam.py
++++ b/naplok/BEOLVASZTAS/thayer/kapu_versszam.py
+@@ -8,6 +8,9 @@ Szabály: a `thayer_vers_jelentes.tsv`-ben csak az `osz_szamozas_atvaltas.tsv` `
+ mezőben, pontosan a listán álló versre (`nincs_link`: üresre); a `thayer_szakaszok.tsv` `szoveg`-e és a `forditasok.tsv`
+ Thayer-sorainak `forditas_hu`-ja és `forras_hash`-e bájtra azonos; a második futás 0 változás. Fejezetszabály nincs: a lista
+ soronkénti kulccsal (`strong:sorszam`) dolgozik, és a kulcs mai értékét is megköveteli.
++
++Beírás után (`--alap`) a beíró átkulcsolás két további változását is elfogadja: a proveniencia jelét a listán álló sorokon, és a
++`hamis_vers` / `hamis_filemon` soroknál (`adat/thayer_versszam_atvaltas.tsv`) a `konyv`, `fejezet`, `vers`, `karoli_vers` új értékét.
+ """
+ import os
+ import re
+@@ -79,17 +82,42 @@ def beir(tabla, L):
+     return (fej, ki), n
+ 
+ 
+-def tabla_hibak(elott, utan, L):
++def hamis_sorok():
++    """{strong:sorszam: sor-dict} a javított versszámokra (241 KI23.4)."""
++    fej, sorok = olvas('adat/thayer_versszam_atvaltas.tsv')
++    ki = [dict(zip(fej, r)) for r in sorok]
++    return {d['strong'] + ':' + d['sorszam']: d for d in ki if d['fajta'].startswith('hamis_')}
++
++
++def proveniencia_jo(elott, utan, listan):
++    """Változatlan, vagy (listán álló soron) csak az átváltás jele került be; a hamis Filemonnál a `filemon_atkulcs` kikerül."""
++    if elott == utan:
++        return True
++    jel = re.search(r', (atvaltas|nincs_link|hamis_vers_javitva|hamis_filemon_javitva)\) \| ts=', utan)
++    return bool(listan and jel) and utan.replace(', ' + jel.group(1) + ')', ')') in (
++        elott, elott.replace(', filemon_atkulcs', ''))
++
++
++def tabla_hibak(elott, utan, L, hamis=()):
+     if elott[0] != utan[0] or len(elott[1]) != len(utan[1]):
+         return ['a fejléc vagy a sorszám változott']
+     fej = elott[0]
+     kv, st, so = fej.index('karoli_vers'), fej.index('strong'), fej.index('sorszam')
+     terv, h = {r['sorkulcs']: r for r in L}, []
++    hamis = dict(hamis)
++    ky, pr = fej.index('konyv'), fej.index('proveniencia')
+     for a, b in zip(elott[1], utan[1]):
+         k = a[st] + ':' + a[so]
+         r = terv.get(k)
+         c = cel(r) if r else None
+-        if a[:kv] + a[kv + 1:] != b[:kv] + b[kv + 1:]:
++        d = hamis.get(k)
++        if d:
++            konyv, fv = d['thayer_uj'].rsplit(' ', 1)
++            a = a[:ky] + [konyv] + fv.split(':') + a[ky + 3:]
++            c = d['karoli_vers']
++        if not proveniencia_jo(a[pr], b[pr], c is not None):
++            h.append('%s: a proveniencia más módon változott' % k)
++        if a[:kv] + a[kv + 1:pr] + a[pr + 1:] != b[:kv] + b[kv + 1:pr] + b[pr + 1:]:
+             h.append('%s: a karoli_vers-en kívüli mező változott' % k)
+         elif b[kv] != (a[kv] if c is None else c):
+             h.append('%s: %r -> %r, a lista szerint %r' % (k, a[kv], b[kv], a[kv] if c is None else c))
+@@ -157,7 +185,7 @@ def main():
+     vj, sz, fo = olvas(VJ, commit), olvas(SZ, commit), olvas(FO, commit)
+     if commit:
+         utan = olvas(VJ)
+-        hibak += tabla_hibak(vj, utan, L) + szoveg_hibak(sz, olvas(SZ), fo, olvas(FO))
++        hibak += tabla_hibak(vj, utan, L, hamis_sorok()) + szoveg_hibak(sz, olvas(SZ), fo, olvas(FO))
+         print('változott karoli_vers: %d' % sum(a != b for a, b in zip(vj[1], utan[1])))
+     else:
+         assert vj[0][:2] == ['strong', 'sorszam']
+diff --git a/naplok/BEOLVASZTAS/thayer/versszam_tabla.py b/naplok/BEOLVASZTAS/thayer/versszam_tabla.py
+index dbf85e1b9..0c7037a49 100644
+--- a/naplok/BEOLVASZTAS/thayer/versszam_tabla.py
++++ b/naplok/BEOLVASZTAS/thayer/versszam_tabla.py
+@@ -42,7 +42,7 @@ def tsv(nev):
+ 
+ def sorok(ts):
+     """A tábla sorai (listák) a FEJLEC rendjében."""
+-    nyers, _stat = V.general(ts)
++    nyers, _stat = V.general(ts, tabla={})
+     ix = {(r[0], r[1]): r for r in nyers}
+     kk = V.karoli_kulcsok()
+ 
+-- 
+2.55.0.windows.4
+

@@ -1,0 +1,15 @@
+vak_azon	A	B	jobb	bizonyitek
+atiras-001	jo	hibas	A	Sefaria BDB02148: „out of Shee’ôl cf. v 4”; Zsolt 30:4 שְׁאוֹל; a ®° kódolási hiba
+atiras-002	hibas	jo	B	a BDB átírása Sheʾôl (Sefaria, több tucat hely); a ®° kódolási hiba
+atiras-003	jo	hibas	A	Hós 13:14 שְׁאוֹל; a BDB átírása Sheʾôl; a ®° kódolási hiba
+atiras-004	hibas	hibas	B	Sefaria BDB08931: „القُرْآنُ the Ḳorʾān; Aramaic” — a B olvasható, de a nyomtatott betűk Ḳ és ā, nem Q és â; A kódolási hiba
+atiras-005	hibas	jo	B	Jób 21:13 שְׁאוֹל; a BDB átírása Sheʾôl; a ®° kódolási hiba
+atiras-006	hibas	jo	B	Sefaria BDB10031: „pit of She’ôl, ירד שׁ׳ Jb 33:24”
+atiras-007	hibas	jo	B	Ézs 5:14 שְׁאוֹל; a BDB átírása Sheʾôl; a ®° kódolási hiba
+atiras-008	jo	hibas	A	Zsolt 141:7 שְׁאוֹל; a BDB átírása Sheʾôl; a ®° kódolási hiba
+atiras-009	jo	hibas	A	Sefaria BDB10183: „in She’ôl Ez 32:21” (a nyomtatottban nagy kezdőbetű, csak ez tér el); a ®° kódolási hiba
+atiras-010	hibas	hibas	A	Sefaria BDB08931: „recite (the ‘Ḳorʾān’), القُرْآنُ the Ḳorʾān” — az A olvasható, de a nyomtatott betűk Ḳ és ā, nem Q és â; B kódolási hiba
+atiras-011	jo	hibas	A	Sefaria BDB01247: „לְבַלּוֹת שְׁאוֹל is for She’ôl to consume away”
+atiras-012	hibas	jo	B	Jób 26:6 שְׁאוֹל; a BDB átírása Sheʾôl; a ®° kódolási hiba
+atiras-013	hibas	jo	B	Ézs 7:11, שְׁאֹלָה olvasattal; a BDB átírása Sheʾôl; a ®° kódolási hiba
+atiras-014	jo	hibas	A	Zsolt 49:15 לִשְׁאוֹל; a BDB átírása Sheʾôl; a ®° kódolási hiba

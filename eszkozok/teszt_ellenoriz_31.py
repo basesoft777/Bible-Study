@@ -85,6 +85,56 @@ class Szabaly31(unittest.TestCase):
         self.assertEqual(LG.lap_ures_szerkezeti_resek(lap, M), [])
 
 
+class LxxSzakaszMaiCime(unittest.TestCase):
+    """DT-F241dmy 1. (K4): az új generátor lapján az 5. szakasz címe „A Septuaginta görög megfelelői” (`cim.lxx`); ez a
+    `res_forras.tsv` rés-határának fejléce, ezért a visszaolvasás ismeri."""
+
+    def test_mai_cim_ismert(self):
+        with open(os.path.join(E.ROOT, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as fh:
+            (cim,) = [s.split('\t')[1] for s in fh if s.startswith('cim.lxx\t')]
+        lap = '## 1. Döntési út\n\nx\n\n## 5. %s\n\ny\n' % cim
+        regi = LG.regi_szerkezetre(lap).split('\n')
+        self.assertIn('## 3. LXX-fordítói döntések', regi)
+        self.assertNotIn('## 5. %s' % cim, regi)
+
+
+class MiertFontosMaiCime(unittest.TestCase):
+    """DT-F241dmo 3. (K4): az új szerkezetű lapon a rés címe „Miért fontos ez a szótári adat” (2026-11-25 óta); a 11. és a
+    31. szabály rés-határa ezt is ismeri, más címet nem."""
+    ID = 'HAMART-001'
+
+    def setUp(self):
+        with open(os.path.join(E.ROOT, 'lexikon', self.ID + '_TUDOMANYOS.md'), encoding='utf-8') as fh:
+            self.regi = fh.read().replace('\r\n', '\n')
+        self.regi_cim = LG.res_forras_sorok()[(self.ID, 'miert_fontos')]['fejlec']
+        self.uj_cim = '### Miért fontos ez a szótári adat'
+        # DT-F241dnh 1.: a kiadott lapon a régi vagy az új cím áll, a kettő közül pontosan az egyik
+        cimek = [c for c in (self.regi_cim, self.uj_cim) if '\n%s\n' % c in self.regi]
+        self.lap_cim = cimek[0] if len(cimek) == 1 else None
+        self.torzs = LG.res_torzs_lapbol(self.regi, {'id': self.ID}, 'miert_fontos') if self.lap_cim else None
+
+    def _lap(self, cim):
+        self.assertIsNotNone(self.torzs)
+        self.assertEqual(self.regi.count('\n%s\n' % self.lap_cim), 1)
+        return self.regi.replace('\n%s\n' % self.lap_cim, '\n%s\n' % cim)
+
+    def test_a_cim_a_sablontablae(self):
+        with open(os.path.join(E.ROOT, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as fh:
+            cimek = [s.split('\t')[1] for s in fh if s.startswith('cim.miert_fontos\t')]
+        self.assertEqual(['### ' + c for c in cimek], [self.uj_cim])
+        self.assertIn(self.uj_cim, LG.UJ_RES_CIMEK)
+
+    def test_mai_cim_ismert(self):
+        lap = self._lap(self.uj_cim)
+        self.assertEqual(LG.lap_ures_szerkezeti_resek(lap, {'id': self.ID}), [])
+        self.assertEqual(LG.res_torzs_lapbol(lap, {'id': self.ID}, 'miert_fontos'), self.torzs)
+
+    def test_ismeretlen_cim_tovabbra_hiba(self):
+        lap = self._lap('### Miért érdekes ez a szótári adat')
+        with self.assertRaises(ValueError):
+            LG.lap_ures_szerkezeti_resek(lap, {'id': self.ID})
+
+
 class SzabalyARepon(unittest.TestCase):
     def test_migralt_lap_gatol_regi_lap_jelentes(self):
         # migrált lapon (E28-lista) adat nélküli 2/b nincs; a régi sablonú lap találata JELENTÉS (DT507 (a))

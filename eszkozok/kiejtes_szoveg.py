@@ -85,6 +85,15 @@ def _massalhangzo(w):
 
 ELOTAG_RE = re.compile('^([%s])[ְ-ׇּׁׂ]*' % ELOTAG)
 ELOTAG_KIEJTES = {'ב': 'be', 'ל': 'le', 'ו': 've', 'כ': 'ke', 'מ': 'mi', 'ה': 'ha', 'ש': 'se'}
+KAMEC = '\u05b8'
+
+
+def elotag_kiejtes(m):
+    """Az `ELOTAG_RE` találatának kiejtése: a kámeccel pontozott kötőszó „vá” (וָשֵׁם: vásém; TAHOT „va.”), különben a
+    szokásos alak (DT-F241dnm, #32)."""
+    if m.group(1) == 'ו' and KAMEC in m.group(0):
+        return 'vá'
+    return ELOTAG_KIEJTES[m.group(1)]
 
 
 def heber_kiejtes(szo):
@@ -104,7 +113,7 @@ def heber_kiejtes(szo):
         k = heber_kulcs(w)
         m0 = ELOTAG_RE.match(k)
         if m0 and m0.end() == len(k) and wi < len(szavak) - 1:  # önálló előtag (a בְּ előtag): gépi kiejtés
-            elo = ELOTAG_KIEJTES[m0.group(1)]  # külön írt előtag (בְּ שֵׁם): a következő szóhoz tartozik
+            elo = elotag_kiejtes(m0)  # külön írt előtag (בְּ שֵׁם): a következő szóhoz tartozik
             continue
         if k in jo:
             ki.append(elo + jo[k])
@@ -112,7 +121,7 @@ def heber_kiejtes(szo):
             continue
         m = ELOTAG_RE.match(k)
         if m and k[m.end():] in jo:
-            ki.append(ELOTAG_KIEJTES[m.group(1)] + jo[k[m.end():]])
+            ki.append(elotag_kiejtes(m) + jo[k[m.end():]])
             continue
         if _massalhangzo(k) == k and len(vaz.get(k, ())) == 1:
             ki.append(next(iter(vaz[k])))

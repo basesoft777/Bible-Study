@@ -135,10 +135,12 @@ class VersenkentiSzo:
 @dataclasses.dataclass(frozen=True)
 class Versenkenti:
     """A versenkénti jelentés pontja: szavanként a számok, a nyelv különböző helyeinek száma, és a következtetés
-    fokozata (None: kis elemszámnál nincs következtetés)."""
+    fokozata (None: kis elemszámnál nincs következtetés). A `mashol` azoknak a szó–hely pároknak a száma, amelyeknél a szó más
+    kulcsszó sorában áll: a jelentésük a 2. táblázatban nem olvasható, csak itt számít (F241-KI23.26)."""
     szavak: Tuple[VersenkentiSzo, ...]
     hely_szam: int
     fok: Optional[Fok]
+    mashol: int = 0
 
 
 class HatterFajta(enum.Enum):
@@ -162,6 +164,7 @@ class GorogHatter:
     fajta: HatterFajta
     szulok: Tuple[LsjSzulo, ...]
     rokon: Tuple[Szo, ...]
+    sajat: Tuple[Szo, ...] = ()     # a motívum szavai, amelyeknek önálló LSJ-szócikke van (DT-F241dnm, ismert 143)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -183,6 +186,10 @@ class Nyelvresz:
     kartyak: Tuple[Kartya, ...] = ()        # a 4.2 kártyái (S3b: BDB a héber, Thayer a görög nyelvrészen)
     lxx: Optional[LxxHid] = None            # a 4.6 (LXX-híd; S4)
     sece_labjegyzet: bool = False           # a 4.7 közös lábjegyzete: csak az első táblás nyelvrészen (Z13, O73)
+    # a szótári rész és a motívum szólistája (1.2) eltér: `tematikus_szo`: a szótári részben nem hordozó szó is áll;
+    # `hianyzo`: a motívum szavai, amelyek itt nem kapnak pontot (DT-F241dnm, #13)
+    tematikus_szo: bool = False
+    hianyzo: Tuple[Szo, ...] = ()
     eredet: Tuple[EredetSzo, ...] = ()      # a 4.8 szó-eredet sorai szavanként (F263); a pont nélküli nyelvrészen üres
 
 
@@ -226,8 +233,8 @@ class _Forrasok:
         tényleg áll; ha a sor egyik versében sem áll [adathiány], a sor minden verse marad; egyverses sor és görög
         szó minden verse marad), vagy (b) a szó a vers forrásszövegében áll (`token_szam` > 0), akkor is, ha a
         motívumsor másik kulcsszó sora (a sor soronként egy kulcsszót tart: az 1Móz 3:17 a H0127, az 5:29 a H6093
-        soráé, de mindkettőben áll a H0779). A (b) ág csak héber szónál van: a görög szónál a `token_szam` a TAHOT-ot
-        számolja, a TAGNT-ot nem, így ott a mai szabály marad. A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
+        soráé, de mindkettőben áll a H0779). A (b) ág görög szónál is él, a TAGNT szerint (F241-KI23.26: a κατάρα a
+        Gal 3:13-ban is áll, az ἐπικατάρατος sorában). A kártya, a 4.6, a 4.9 és az áttekintő tábla ezt
         használja (a 4.9 és az áttekintő tábla számai a motívum soraiból; l. a megjelenítő megjegyzését)."""
         karoli = bemenet.b07_karoli(self.b)
         ki, lattuk = [], set()
@@ -238,10 +245,8 @@ class _Forrasok:
                     allo = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
                     if allo:
                         vs = allo
-            elif strong.heber:
-                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
             else:
-                continue
+                vs = tuple(v for v in vs if self.kiejtes.token_szam(v, strong) > 0)
             for v in vs:
                 if v.kod not in lattuk:
                     lattuk.add(v.kod)
@@ -250,20 +255,20 @@ class _Forrasok:
 
     def szo_helyei(self, strong):
         """A motívum azon helyeinek (sorainak) száma, amelyeken a szó áll, a `szo_versei` szabályával (F241 D19, F286
-        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál a sor valamelyik versében a TAHOT
-        szerint áll (a fő-szó mező soronként egy kulcsszót tart). A görög szónál a TAGNT nem számol: a mai szabály marad."""
+        H:964–972, K10): a sor számít, ha a `strongok`-jában a szó áll, vagy a sor valamelyik versében a TAHOT, görög szónál
+        a TAGNT szerint áll (a fő-szó mező soronként egy kulcsszót tart; a görög ág: F241-KI23.26)."""
         return sum(1 for s in self.sorok if self.szo_soron(s, strong))
 
     def szo_soron(self, sor, strong):
-        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy héber szónál a sor valamelyik versében a TAHOT
-        szerint."""
+        """A szó a motívum során áll-e (`szo_helyei`): a `strongok`-ban, vagy a sor valamelyik versében a TAHOT, ill. a
+        TAGNT szerint."""
         if strong in sor.strongok:
             return True
         # a B07 egyszer épül (a `b07_karoli` minden hívásra újraépít; a soronkénti hívás a lapot 60 s fölé vitte: GK-31)
         karoli = getattr(self, '_karoli', None)
         if karoli is None:
             karoli = self._karoli = bemenet.b07_karoli(self.b)
-        return strong.heber and any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
+        return any(self.kiejtes.token_szam(v, strong) > 0 for v in karoli.versek(sor.igehely))
 
     def lxx_osszevetes(self):
         """Az 5. szakasz összevetése (a 4.6 ugyanebből számol), egyszer kiszámolva."""
@@ -293,7 +298,7 @@ class _Forrasok:
 
     def jelentes(self, strong):
         """A szó rövid jelentése az egy glossza-úton (GK-16); a hiányt és az elavulást az állapot gyűjti."""
-        rovid = self.rovid.jelentes(strong)
+        rovid = self.rovid.jelentes(strong, self.versek)
         if rovid.magyar is None and rovid.angol is not None:
             self.allapot.jelez(ForditasFajta.HIANYZIK, konfig.SZOTAR_ROVID, strong, konfig.MEZO_ROVID_JELENTES)
         if rovid.elavult:
@@ -444,11 +449,12 @@ def _domen(f, strong):
 
 def _versenkenti(f, nyelv, sajat):
     """A versenkénti jelentés számai a 2. tábla UBS-cellájának modelljéből: a szó a nyelve szövetségének soraiban
-    számít (héber szó az ószövetségi, görög az újszövetségi sorokban)."""
+    számít (héber szó az ószövetségi, görög az újszövetségi sorokban). Ahol a szó más kulcsszó sorában áll, a sor cellája
+    nem róla szól: a jelentését ugyanaz a szótár adja, a sor verseire (`ubs_szo_tokenek`; F241-KI23.26)."""
     heber = nyelv is Nyelv.HEBER
     cellak = [(sor, cella) for sor, cella in f.ubs_cellak()
               if f.konyvek.ujszovetsegi(sor.igehely.konyv) != heber]
-    szavak = []
+    szavak, mashol = [], 0
     for strong in sajat:
         helyek = egy = tobb = 0
         nem_egy = []
@@ -457,9 +463,15 @@ def _versenkenti(f, nyelv, sajat):
             if not f.szo_soron(sor, strong):
                 continue
             helyek += 1
-            jelentesek = [g for t in cella.tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
+            # a más szó sorában álló szó a saját jelentését kapja: a „nem rendel jelentést” különben hamis volna
+            tokenek = cella.tokenek
+            mas_soraban = not any(t.strong == strong for t in tokenek)
+            if mas_soraban:
+                tokenek = elofordulas_sz.ubs_szo_tokenek(f.b, sor, strong)
+            jelentesek = [g for t in tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
             if not jelentesek:
                 continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
+            mashol += mas_soraban
             if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
                 tobb += 1
                 nem_egy.append(sor.igehely)
@@ -478,7 +490,7 @@ def _versenkenti(f, nyelv, sajat):
         # kizárja, és a régi fok-sor felső foka áll (F291, T:853: a tehóm 33 egy + 2 nem rendelt helye)
         if kovetkeztetes is Fok.MIND and sum(s.egy for s in vannak) != sum(s.helyek for s in vannak):
             kovetkeztetes = Fok.SZINTE
-    return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes)
+    return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes, mashol)
 
 
 def _rokon_szavak(f, szavak, hiv):
@@ -517,18 +529,23 @@ def _gorog_hatter(f, sajat, szavak):
         fajta = HatterFajta.ROKON
     else:
         fajta = HatterFajta.NINCS
-    return GorogHatter(fajta=fajta, szulok=tuple(szulok) if fajta is HatterFajta.SZULO else (), rokon=rokon)
+    return GorogHatter(fajta=fajta, szulok=tuple(szulok) if fajta is HatterFajta.SZULO else (), rokon=rokon,
+                       sajat=tuple(f.szo(s) for s in sajat if lsj.sajat_szocikk(s)))
 
 
 def _nyelvresz(f, nyelv, szavak, szerepek):
     sajat = tuple(s for s in szavak if szotari_be.nyelv_kulcs(s) == nyelv.value)
     pontok = szerepek.nyelvi(nyelv.value)
+    lanc = {r for s in f.sorok for r in s.gerinc_reszek if isinstance(r, Strong)
+            and szotari_be.nyelv_kulcs(r) == nyelv.value}
     hatter = (_gorog_hatter(f, sajat, szavak)
               if nyelv is Nyelv.GOROG and sajat and konfig.PONT_NYELVI_HATTER in pontok else None)
     return Nyelvresz(
         nyelv=nyelv,
         szavak=tuple(f.szo(s) for s in sajat),
         pontok=pontok,
+        tematikus_szo=bool(set(sajat) - lanc),
+        hianyzo=tuple(f.szo(s) for s in sorted(lanc - set(sajat), key=lambda s: s.kod)),
         rovid_szotar_licenc=idezet(f.licencek.cimke(konfig.LICENC_ROVID_SZOTAR[nyelv.value])),
         alapjelentes=tuple(SzoJelentes(f.szo(s), f.jelentes(s)) for s in sajat),
         teologiai=tuple(_teologiai(f, s) for s in sajat),
@@ -592,6 +609,7 @@ def _kartyak(f, sajat, heber):
         else:
             kartyak.append(kartya_lap.thayer_kartya(k, strong, dict.fromkeys(kut), versek))
             elavult_jelez(f.allapot, strong, kartyak[-1])
+    f.b.takaritas.extend((kk.strong.kod, kk.szotar, jel, t) for kk in kartyak for jel, t in kk.takaritas)
     kartya_lap.kiejtes_menet(kartyak, latott, f.kiejtes.szoveg_heber_kiejtes if heber
                              else f.kiejtes.szoveg_kartya_kiejtes_gorog,
                              bdb_jelek.b84_bdb_jelek(f.b) if heber else ())

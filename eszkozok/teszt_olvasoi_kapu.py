@@ -383,6 +383,79 @@ class Pozitiv(unittest.TestCase):
         self.nincs(lap(egy_a=egy_a), 'ATIRAS_VALT')
 
 
+class SajatPontEsMegnevezettIdezet(unittest.TestCase):
+    """F241-KI23.26: a lap saját pontjára mutató utalás és a mondatban megnevezett vers idézete nem találat."""
+
+    # a horgonyok a generált lap alakja szerint (a horgony száma nem a pont száma)
+    PONTOK = ('## 4. Szótári háttér\n\n<a id="szotari-gorog-1"></a>\n\n#### 4.G1. Alapjelentés\n\nx\n\n'
+              '<a id="szotari-gorog-2"></a>\n\n#### 4.G2. Részletes szócikk\n\ny\n\n'
+              '<a id="szotari-heber-2"></a>\n\n#### 4.H2. Részletes szócikk\n\nz\n')
+    EGY_A = ('**Ézs 24:5-6**\n*A föld megfertőztetett lakosai alatt, mert áthágták a törvényeket.*\n'
+             'A fejezet az özönvíz képével folytatódik: %s Ennyi.')
+
+    def pont(self, mondat):
+        return [t for t in meres(lap(kivonat=mondat, tobbi=self.PONTOK)) if t['azonosito'] == 'PONT']
+
+    def test_letezo_sajat_pont_nem_talalat(self):
+        for mondat in ('A héber rész [4.H2. pontja](#szotari-heber-2) és a görög rész 4.G2. pontja tárgyalja.',
+                       'Szótári adatai a görög rész 4.G1–4.G2. pontjában állnak.'):
+            self.assertEqual(self.pont(mondat), [], mondat)
+
+    def test_nem_letezo_sajat_pont_bukik(self):
+        for mondat, hiany in (('Lásd a 4.H9. pontot.', '4.H9'), ('Lásd a 4.K2. pontban.', '4.K2'),
+                              ('A 4.G1–4.G4. pontjában állnak.', '4.G3, 4.G4')):
+            t = self.pont(mondat)
+            self.assertEqual([x['sulyossag'] for x in t], [K.BUKAS], mondat)
+            self.assertIn('nincs %s. pont' % hiany, t[0]['uzenet'])
+
+    def test_rossz_pontra_mutato_utalas_bukik(self):
+        for mondat, ok in (('A héber rész 4.G2. pontja tárgyalja.', 'betűje (G)'),
+                           ('A görög 4.H2. pontja tárgyalja.', 'betűje (H)'),
+                           ('Lásd a [4.H2. pontja](#szotari-gorog-1) részt.', 'nem a megnevezett pont'),
+                           ('Lásd a [4.H2 pontban](#nincs-ilyen) részt.', 'nem a megnevezett pont'),
+                           ('A 4.G1–4.H2. pontjában állnak.', 'más betűjű'),
+                           ('A Thayer 4.G2. pontja szerint.', 'saját pontszámozása'),
+                           ('A BDB-szótár 4.H2. pontja szerint.', 'saját pontszámozása')):
+            t = self.pont(mondat)
+            self.assertEqual([x['sulyossag'] for x in t], [K.BUKAS], mondat)
+            self.assertIn(ok, t[0]['uzenet'], mondat)
+
+    def test_jo_link_es_tartomany_nem_talalat(self):
+        for mondat in ('A héber rész [4.H2. pontja](#szotari-heber-2) tárgyalja.',
+                       'Lásd a [4.G2. pontot](#4g2-részletes-szócikk).',
+                       'A görög rész [4.G1–4.G2. pontja](#szotari-gorog-1) tárgyalja.',
+                       'A BDB-szócikk bevezetője a 4.H2. pontban áll.'):
+            self.assertEqual(self.pont(mondat), [], mondat)
+
+    def test_fejezeteken_atnyulo_tartomany_nem_idezetforras(self):
+        self.assertEqual(len(self.idezet('„megrontatott a mi vétkeinkért” (Ézs 1:1-66:24).')), 1)
+        self.assertEqual(self.idezet('„megrontatott a mi vétkeinkért” (Ézs 53:5).'), [])
+
+    def test_idegen_szamozas_marad(self):
+        t = self.pont('A szótár 4. pontja szerint.')
+        self.assertEqual([x['sulyossag'] for x in t], [K.FIGY])
+
+    def idezet(self, folytatas):
+        return [t for t in meres(lap(egy_a=self.EGY_A % folytatas)) if t['azonosito'] == 'IDEZET']
+
+    def test_megnevezett_vers_idezete_nem_talalat(self):
+        for folytatas in ('„az egek csatornái megnyílnak” (Ézs 24:18; vö. 1Móz 7:11).',
+                          '„az egek csatornái megnyílnak” (Ézs 24:17-18).'):
+            self.assertEqual(self.idezet(folytatas), [], folytatas)
+
+    def test_nem_a_megnevezett_versben_allo_idezet_bukik(self):
+        for folytatas in ('„az egek csatornái megnyílnak” (Ézs 24:17).',
+                          '„az egek csatornái megnyílnak” (1Móz 1:1; vö. Ézs 24:18).'):
+            t = self.idezet(folytatas)
+            self.assertEqual(len(t), 1, folytatas)
+            self.assertIn('megnevezett versben', t[0]['uzenet'])
+
+    def test_meg_nem_nevezett_idezet_bukik(self):
+        for folytatas in ('„az egek csatornái megnyílnak” mondja.',
+                          '„az egek csatornái megnyílnak” (vö. Ézs 24:18).'):
+            self.assertEqual(len(self.idezet(folytatas)), 1, folytatas)
+
+
 class UjSzerkezet(unittest.TestCase):
     """F178.4: az új szerkezetű lapon (1. Döntési út) a kapu kivétel nélkül mér; a régi lapon a régi mérce."""
 

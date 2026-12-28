@@ -2,17 +2,15 @@
 """A BDB szakaszonkénti fordításának bemenete (F128, FELADATOK #128; DT181 (b), DT269 (1), DT-F128a–d).
 
 Strongonként a szakasztábla (`adat/bdb_szakaszok.tsv`, 2.30) sorai, sorszám szerint: a szakasz szövege a `jel` + `szoveg` egy
-szóközzel (mint a `nezet_general.py` nézetében), a javítótábla (`adat/bdb_forras_javitas.tsv`, 2.31) `hivatkozas` / `javitva`
-soraival, **pe/mem csere nélkül** (DT269 (1)). A hivatkozás-javítás a Strong nézet-szövegében áll (a `forras_alak` k-adik
-egész-token előfordulása), ezért a csere a Strong-nézeten történik, és a szakaszhatár mentén vágódik vissza; határon átnyúló
-javítás hibát ad (mért: 0 / 412).
+szóközzel (mint a `nezet_general.py` nézetében). A szöveg a gondozott tábla szövege: a forrás javításai benne vannak
+(`eredet` oszlop), ráillesztés nincs.
 
 A fordító bemenete a szakaszok egymásutánja, minden szakasz előtt a határtokennel: `⟪<sorszam>⟫` (a sorszám a szakasztábla
 `sorszam`-a; a `⟦n⟧` az `emeles.py` héber/görög helyőrzője, ezért a határtoken más jel). A tokent a fordítás változatlanul
 viszi át (prompt v5; kapu: `forditas_kapuk.ellenoriz_szakasz`).
 
   - `szakaszok(strong)`: [{sorszam, jel, utvonal, szoveg, hash}] vagy None (a 9 táblán kívüli Strong: a régi `teljes` út,
-    DT-F128d (2)); a `szoveg` a javított szakaszszöveg token nélkül, a `hash` ennek SHA-1-e (a `forditasok.tsv` `sz<n>`
+    DT-F128d (2)); a `szoveg` a tábla szakaszszövege token nélkül, a `hash` ennek SHA-1-e (a `forditasok.tsv` `sz<n>`
     sorának `forras_hash`-e, DT-F128b (1)).
   - `tokenes(szakaszok)`: a bemenet szövege, soronként `⟪n⟫ <szöveg>`.
   - `csoportok(szakaszok)`: a hívások egysége (DT-F128c (2)): 20 000 karakterig egy csoport; fölötte egymást követő csoportok
@@ -23,7 +21,7 @@ viszi át (prompt v5; kapu: `forditas_kapuk.ellenoriz_szakasz`).
 CLI:
   python eszkozok/bdb_jelolt/szakasz_bemenet.py H0001 [--ki PATH]   a tokenes bemenet (a csoportokkal)
   python eszkozok/bdb_jelolt/szakasz_bemenet.py --ellenoriz        determinizmus, egyezés a nezet_general.py (pe/mem nélküli)
-                                                                   nézetével, 0 pe/mem csere, csoport-statisztika
+                                                                   nézetével, csoport-statisztika
 TSV: split('\\t'), csv modul nélkül. Fájlt nem ír (csak a --ki útvonalra).
 """
 import argparse
@@ -41,24 +39,36 @@ if hasattr(sys.stderr, 'reconfigure'):
 ITT = os.path.dirname(os.path.abspath(__file__))
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 TABLA = os.path.join(GYOKER, 'adat', 'bdb_szakaszok.tsv')
-JAV = os.path.join(GYOKER, 'adat', 'bdb_forras_javitas.tsv')
 
 
-def _modulok():
-    """A forras_javit és a nezet_general lustán: a `strong_magyar` (az olvasó szerver, F128 DT-F128g) csak stdlib-et húz be."""
+def _nezet_general():
+    """A nezet_general lustán: a `strong_magyar` (az olvasó szerver, F128 DT-F128g) csak stdlib-et húz be."""
     if ITT not in sys.path:
         sys.path.insert(0, ITT)
-    import forras_javit
     import nezet_general
-    return forras_javit, nezet_general
+    return nezet_general
 
 
 def __getattr__(nev):
     # visszafelé: `szakasz_bemenet.nezet_general` (tesztek, eseti szkriptek)
-    if nev in ('nezet_general', 'forras_javit'):
-        fj, ng = _modulok()
-        return ng if nev == 'nezet_general' else fj
+    if nev == 'nezet_general':
+        return _nezet_general()
     raise AttributeError(nev)
+
+
+def strong_nezet(sorok):
+    """A Strong nézet-szövege (jel + szoveg, egy szóközzel) és a sorhatárok."""
+    darabok, hatar, p = [], [], 0
+    for x in sorok:
+        t = ' '.join(y for y in (x['jel'], x['szoveg']) if y)
+        if not t:
+            continue
+        if darabok:
+            p += 1
+        hatar.append((p, p + len(t), x))
+        darabok.append(t)
+        p += len(t)
+    return ' '.join(darabok), hatar
 
 
 TOKEN = re.compile(r'⟪(\d+)⟫')
@@ -87,56 +97,33 @@ def sha1(t):
 _CACHE = {}
 
 
-def _betolt(tabla=None, jav_ut=None):
-    """(szakasztábla Strongonként, `hivatkozas` / `javitva` javítások Strongonként); útvonalanként gyorsítótárazva
-    (az `ellenoriz.py` 13. szabálya a saját `adat_dir`-jéből hívja)."""
-    tabla, jav_ut = tabla or TABLA, jav_ut or JAV
-    kulcs = (os.path.abspath(tabla), os.path.abspath(jav_ut))
+def _betolt(tabla=None):
+    """A szakasztábla Strongonként; útvonalanként gyorsítótárazva (az `ellenoriz.py` 13. szabálya a saját `adat_dir`-jéből hívja)."""
+    tabla = tabla or TABLA
+    kulcs = os.path.abspath(tabla)
     if kulcs not in _CACHE:
-        _, ng = _modulok()
         tab = collections.OrderedDict()
-        for r in ng.olvas(tabla):
+        for r in _nezet_general().olvas(tabla):
             tab.setdefault(r['strong'], []).append(r)
-        jav = collections.defaultdict(list)
-        for d in ng.olvas(jav_ut):
-            if d['allapot'] == 'javitva' and d['hiba'] == 'hivatkozas':
-                jav[d['strong']].append(d)
-        _CACHE[kulcs] = (tab, jav)
+        _CACHE[kulcs] = tab
     return _CACHE[kulcs]
 
 
-def szakaszok(strong, tabla=None, jav_ut=None):
-    """A Strong szakaszai a javított szöveggel; None, ha a Strong nincs a szakasztáblában."""
-    forras_javit, _ = _modulok()
-    tab, jav = _betolt(tabla, jav_ut)
-    sorok = tab.get(strong)
+def szakaszok(strong, tabla=None):
+    """A Strong szakaszai a tábla szövegével; None, ha a Strong nincs a szakasztáblában."""
+    sorok = _betolt(tabla).get(strong)
     if sorok is None:
         return None
-    szoveg, hatar = forras_javit.strong_nezet(sorok)
-    # a hivatkozás-javítás a nezet_general.py logikájával: a k-adik egész-token előfordulás, a szakaszhoz rendelve
-    cserek = collections.defaultdict(list)
-    for d in jav.get(strong, []):
-        poz = forras_javit.token_elofordulas(szoveg, d['forras_alak'])
-        k = int(d['elofordulas'])
-        if k < 1 or k > len(poz):
-            raise ValueError('%s: a hivatkozás-javítás nem alkalmazható (%s, %d.)' % (strong, d['forras_alak'], k))
-        p = poz[k - 1]
-        e = p + len(d['forras_alak'])
-        h = [i for i, (a, b, _) in enumerate(hatar) if a <= p < b]
-        if not h or e > hatar[h[0]][1]:
-            raise ValueError('%s: a hivatkozás-javítás szakaszhatáron nyúlik át (%s)' % (strong, d['forras_alak']))
-        cserek[h[0]].append((p - hatar[h[0]][0], d['forras_alak'], d['javitott_alak']))
+    szoveg, hatar = strong_nezet(sorok)
     ki = []
-    for i, (a, b, x) in enumerate(hatar):
+    for a, b, x in hatar:
         t = szoveg[a:b]
-        for p, regi, uj in sorted(cserek.get(i, []), reverse=True):
-            t = t[:p] + uj + t[p + len(regi):]
         ki.append({'sorszam': int(x['sorszam']), 'jel': x['jel'], 'utvonal': x['utvonal'], 'szoveg': t, 'hash': sha1(t)})
     return ki
 
 
 def nezet(szak):
-    """A token nélküli Strong-szöveg (= a nezet_general.py pe/mem nélküli nézete)."""
+    """A token nélküli Strong-szöveg (= a nezet_general.py nézete)."""
     return ' '.join(x['szoveg'] for x in szak)
 
 
@@ -235,7 +222,7 @@ def kesz_magyar_csoportositva(strong):
         return None
     if 'hu' not in _CACHE:
         hu = collections.defaultdict(dict)
-        for r in _modulok()[1].olvas(HU_TABLA):
+        for r in _nezet_general().olvas(HU_TABLA):
             hu[r['strong']][int(r['sorszam'])] = r
         _CACHE['hu'] = hu
     hu = _CACHE['hu'].get(strong)
@@ -258,12 +245,9 @@ def kesz_magyar_csoportositva(strong):
 
 def ellenoriz():
     """-> (hibák listája, statisztika)."""
-    import unicodedata
     hibak, stat = [], collections.Counter()
-    tab, _ = _betolt()
-    ref, _, _ = _modulok()[1].general(pe_mem=False)
-    mem_dag = unicodedata.normalize('NFD', 'מּ')
-    pe_dag = unicodedata.normalize('NFD', 'פּ')
+    tab = _betolt()
+    ref, _, _ = _nezet_general().general()
     nagy = []
     for st in tab:
         a = szakaszok(st)
@@ -272,11 +256,6 @@ def ellenoriz():
             hibak.append('%s: nem determinisztikus' % st)
         if nezet(a) != ref[st]:
             hibak.append('%s: a token nélküli szöveg eltér a nezet_general.py nézetétől' % st)
-        nyers = ' '.join(' '.join(y for y in (x['jel'], x['szoveg']) if y) for x in tab[st])
-        for jel in (mem_dag, pe_dag, 'מּ', 'פּ'):
-            if unicodedata.normalize('NFD', nezet(a)).count(jel) != unicodedata.normalize('NFD', nyers).count(jel):
-                hibak.append('%s: pe/mem eltérés a nyers táblához képest' % st)
-                break
         if [int(x['sorszam']) for x in tab[st]] != [x['sorszam'] for x in a]:
             hibak.append('%s: a szakaszsorrend eltér' % st)
         t = tokenes(a)

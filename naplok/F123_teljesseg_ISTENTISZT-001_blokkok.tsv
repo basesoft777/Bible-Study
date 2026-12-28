@@ -1,4 +1,5 @@
 # F123 ISTTELJ: a kifejezés nélküli ELTÉRÉS-találatok gépi osztálya (naplok/F123_ISTTELJ_meres.py; döntés nélkül) | scope=naplok/F123_teljesseg_ISTENTISZT-001.tsv ELTÉRÉS × TAHOT_kivonat.tsv+TAGNT_kivonat.tsv | forras=split('\t') | ts=2026-11-04T07:34Z
+# F241-KI23.26 (2026-12-28, DT1370): 17 vers (nifal H7121 + H8034 + H5921) → passziv_al; 1Móz 41:52 → elnevezes_nev; Ézs 49:1, Mik 6:9 → kulon_kontextus; a Sir 3:55 kivéve, egyenként elbírált sora van (a vers nem lehet egyszerre egyéni sor és csoporttag)
 blokk	igehely	halo	reszlet
 besem_JHVH_nelkul	1Krón 6:65	strong	H7121, H8034 [a versben: H7121, H8034]
 besem_JHVH_nelkul	1Krón 6:65	szotar	BDB H7121 sorszam 322 (Qal/6/i)
@@ -62,6 +63,8 @@ elnevezes_nev	1Móz 19:37	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Móz 19:38	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Móz 21:3	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Móz 22:14	strong	H7121, H8034 [a versben: H7121, H8034]
+elnevezes_nev	1Móz 25:25	strong	H7121, H8034 [a versben: H7121, H8034]
+elnevezes_nev	1Móz 25:26	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Móz 25:30	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Móz 26:18	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Móz 26:18	szotar	BDB H7121 sorszam 318 (Qal/6/f)
@@ -107,8 +110,6 @@ elnevezes_nev	1Sám 1:20	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	1Sám 7:12	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Kir 14:7	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Krón 3:17	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	2Krón 7:14	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	2Krón 7:14	szotar	BDB H7121 sorszam 364 (Niph'al/2/d)
 elnevezes_nev	2Krón 20:26	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Móz 2:10	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Móz 2:10	szotar	BDB H7121 sorszam 274 (Qal/6/a)
@@ -121,8 +122,6 @@ elnevezes_nev	2Móz 17:15	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Sám 5:20	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Sám 12:24	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Sám 12:25	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	2Sám 12:28	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	2Sám 12:28	szotar	BDB H7121 sorszam 377 (Niph'al/2/d)
 elnevezes_nev	2Sám 18:18	karoli	hívattatik; nevemnek; nevére [a versben: H7121, H8034]
 elnevezes_nev	2Sám 18:18	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	2Sám 18:18	szotar	BDB H7121 sorszam 347 (Niph'al/2/d)
@@ -146,15 +145,11 @@ elnevezes_nev	Bír 15:19	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Bír 15:19	szotar	BDB H7121 sorszam 288 (Qal/6/a)
 elnevezes_nev	Bír 18:29	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Bír 18:29	szotar	BDB H7121 sorszam 289 (Qal/6/a)
-elnevezes_nev	Dán 9:18	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Dán 9:18	szotar	BDB H7121 sorszam 375 (Niph'al/2/d)
 elnevezes_nev	Dán 10:1	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Dán 10:1	szotar	BDB H7121 sorszam 353 (Niph'al/2/d)
 elnevezes_nev	Eszt 9:26	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ez 20:29	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ez 20:29	szotar	BDB H7121 sorszam 326 (Niph'al/-); BDB H7121 sorszam 354 (Niph'al/2/d); BDB H7121 sorszam 355 (Niph'al/2/d)
-elnevezes_nev	Ezsd 2:61	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Ezsd 2:61	szotar	BDB H7121 sorszam 383 (Niph'al/2/d)
 elnevezes_nev	Hós 1:4	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Hós 1:4	szotar	BDB H7121 sorszam 276 (Qal/6/a)
 elnevezes_nev	Hós 1:6	strong	H7121, H8034 [a versben: H7121, H8034]
@@ -162,25 +157,12 @@ elnevezes_nev	Hós 1:6	szotar	BDB H7121 sorszam 277 (Qal/6/a)
 elnevezes_nev	Hós 1:9	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Hós 1:9	szotar	BDB H7121 sorszam 278 (Qal/6/a)
 elnevezes_nev	Jer 11:16	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Jer 15:16	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Jer 15:16	szotar	BDB H7121 sorszam 359 (Niph'al/2/d)
 elnevezes_nev	Jer 20:3	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Jer 25:29	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Jer 25:29	szotar	BDB H7121 sorszam 374 (Niph'al/2/d)
-elnevezes_nev	Jer 32:34	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Jer 32:34	szotar	BDB H7121 sorszam 372 (Niph'al/2/d)
-elnevezes_nev	Jer 34:15	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Jer 34:15	szotar	BDB H7121 sorszam 116 (Qal/3/a); BDB H7121 sorszam 373 (Niph'al/2/d)
 elnevezes_nev	Jób 42:14	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Józs 5:9	karoli	hívják; nevét [a versben: H7121, H8034]
 elnevezes_nev	Józs 5:9	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Józs 7:26	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Józs 19:47	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Mik 6:9	karoli	kiált; neved [a versben: H7121, H8034]
-elnevezes_nev	Mik 6:9	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Mik 6:9	szotar	BDB H7121 sorszam 80 (Qal/2/a)
-elnevezes_nev	Neh 7:63	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Neh 7:63	szotar	BDB H7121 sorszam 384 (Niph'al/2/d)
 elnevezes_nev	Préd 6:10	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Préd 6:10	szotar	BDB H7121 sorszam 390 (Niph'al/2/d)
 elnevezes_nev	Ruth 4:11	strong	H7121, H8034 [a versben: H7121, H8034]
@@ -189,13 +171,6 @@ elnevezes_nev	Ruth 4:14	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ruth 4:14	szotar	BDB H7121 sorszam 333 (Niph'al/2/a)
 elnevezes_nev	Ruth 4:17	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ruth 4:17	szotar	BDB H7121 sorszam 9 (Qal/-); BDB H7121 sorszam 316 (Qal/6/f)
-elnevezes_nev	Sir 3:55	karoli	Segítségül; hívtam; nevedet [a versben: H7121, H8034]
-elnevezes_nev	Sir 3:55	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Sir 3:55	szotar	BDB H7121 sorszam 248 (Qal/5/c)
-elnevezes_nev	Ámós 9:12	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Ámós 9:12	szotar	BDB H7121 sorszam 362 (Niph'al/2/d); Thayer G1941 sorszam 17 (-/2/-)
-elnevezes_nev	Ézs 4:1	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Ézs 4:1	szotar	BDB H7121 sorszam 378 (Niph'al/2/d)
 elnevezes_nev	Ézs 7:14	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ézs 7:14	szotar	BDB H7121 sorszam 2 (Qal/-); BDB H7121 sorszam 279 (Qal/6/a)
 elnevezes_nev	Ézs 8:3	strong	H7121, H8034 [a versben: H7121, H8034]
@@ -205,24 +180,13 @@ elnevezes_nev	Ézs 9:6	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ézs 9:6	szotar	BDB H7121 sorszam 281 (Qal/6/a)
 elnevezes_nev	Ézs 48:2	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ézs 48:2	szotar	BDB H7121 sorszam 331 (Niph'al/1)
-elnevezes_nev	Ézs 49:1	karoli	hívott; nevemről [a versben: H7121, H8034]
-elnevezes_nev	Ézs 49:1	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Ézs 49:1	szotar	BDB H7121 sorszam 262 (Qal/5/e)
 elnevezes_nev	Ézs 62:2	strong	H7121, H8034 [a versben: H7121, H8034]
 elnevezes_nev	Ézs 62:2	szotar	BDB H7121 sorszam 395 (Pu'al/-)
-elnevezes_nev	Ézs 63:19	strong	H7121, H8034 [a versben: H7121, H8034]
-elnevezes_nev	Ézs 63:19	szotar	BDB H7121 sorszam 363 (Niph'al/2/d)
 elnevezes_nev	Ézs 65:15	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	1Kir 8:43	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	1Kir 8:43	szotar	BDB H7121 sorszam 367 (Niph'al/2/d)
+elnevezes_nev	1Móz 41:52	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	1Kir 13:2	karoli	kiálta; neve [a versben: H7121, H8034]
 kulon_kontextus	1Kir 13:2	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	1Kir 13:2	szotar	BDB H7121 sorszam 143 (Qal/3/d)
-kulon_kontextus	1Móz 41:52	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	1Móz 48:6	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	1Móz 48:6	szotar	BDB H7121 sorszam 379 (Niph'al/2/d)
-kulon_kontextus	2Krón 6:33	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	2Krón 6:33	szotar	BDB H7121 sorszam 368 (Niph'al/2/d)
 kulon_kontextus	2Krón 14:11	karoli	kiálta; nevedben [a versben: H7121, H8034]
 kulon_kontextus	2Krón 14:11	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	2Sám 9:2	strong	H7121, H8034 [a versben: H7121, H8034]
@@ -230,30 +194,32 @@ kulon_kontextus	2Sám 9:2	szotar	BDB H7121 sorszam 190 (Qal/5/a)
 kulon_kontextus	4Móz 13:17	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	5Móz 32:3	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	5Móz 32:3	szotar	BDB H7121 sorszam 7 (Qal/-); BDB H7121 sorszam 127 (Qal/3/b)
-kulon_kontextus	Dán 9:19	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	Dán 9:19	szotar	BDB H7121 sorszam 376 (Niph'al/2/d)
 kulon_kontextus	Eszt 3:12	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Eszt 3:12	szotar	BDB H7121 sorszam 338 (Niph'al/2/c)
 kulon_kontextus	Jer 3:17	karoli	hívják; nevéért [a versben: H7121, H8034]
 kulon_kontextus	Jer 3:17	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	Jer 14:9	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	Jer 14:9	szotar	BDB H7121 sorszam 361 (Niph'al/2/d)
 kulon_kontextus	Jer 23:6	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Jer 23:6	szotar	BDB H7121 sorszam 5 (Qal/-); BDB H7121 sorszam 293 (Qal/6/c)
 kulon_kontextus	Jer 44:26	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Jer 44:26	szotar	BDB H7121 sorszam 328 (Niph'al/-); BDB H7121 sorszam 332 (Niph'al/2/a)
-kulon_kontextus	Zsolt 80:19	strong	H7121, H8034 [a versben: H7121, H8034]
+besem_JHVH_nelkul	Zsolt 80:19	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Zsolt 147:4	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Zsolt 147:4	szotar	BDB H7121 sorszam 315 (Qal/6/f)
 kulon_kontextus	Ámós 5:8	karoli	hívja; neve [a versben: H7121, H8034]
 kulon_kontextus	Ámós 5:8	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Ámós 5:8	szotar	BDB H7121 sorszam 17 (Qal/-)
 kulon_kontextus	Ámós 9:6	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	Ézs 40:26	strong	H7121, H8034 [a versben: H7121, H8034]
-kulon_kontextus	Ézs 40:26	szotar	BDB H7121 sorszam 313 (Qal/6/f)
+besem_JHVH_nelkul	Ézs 40:26	strong	H7121, H8034 [a versben: H7121, H8034]
+besem_JHVH_nelkul	Ézs 40:26	szotar	BDB H7121 sorszam 313 (Qal/6/f)
 kulon_kontextus	Ézs 54:5	karoli	hívattatik; neve [a versben: H7121, H8034]
 kulon_kontextus	Ézs 54:5	strong	H7121, H8034 [a versben: H7121, H8034]
 kulon_kontextus	Ézs 54:5	szotar	BDB H7121 sorszam 268 (Qal/5/f); BDB H7121 sorszam 380 (Niph'al/2/d)
+kulon_kontextus	Mik 6:9	karoli	kiált; neved [a versben: H7121, H8034]
+kulon_kontextus	Mik 6:9	strong	H7121, H8034 [a versben: H7121, H8034]
+kulon_kontextus	Mik 6:9	szotar	BDB H7121 sorszam 80 (Qal/2/a)
+kulon_kontextus	Ézs 49:1	karoli	hívott; nevemről [a versben: H7121, H8034]
+kulon_kontextus	Ézs 49:1	strong	H7121, H8034 [a versben: H7121, H8034]
+kulon_kontextus	Ézs 49:1	szotar	BDB H7121 sorszam 262 (Qal/5/e)
 mas_lexema	1Krón 12:21	karoli	segítségül [a versben: —]
 mas_lexema	1Krón 22:17	karoli	segítségül [a versben: —]
 mas_lexema	1Sám 24:8	szotar	BDB H7121 sorszam 43 (Qal/1/a)
@@ -263,26 +229,17 @@ mas_lexema	2Móz 18:4	karoli	segítségül [a versben: H8034]
 mas_lexema	2Sám 10:11	karoli	segítségül [a versben: —]
 mas_lexema	2Sám 15:12	szotar	BDB H7121 sorszam 220 (Qal/5/c)
 mas_lexema	2Sám 18:3	karoli	segítségül [a versben: —]
-mas_lexema	2Sám 18:16	szotar	BDB H7121 sorszam 319 (Qal/6/g)
-mas_lexema	4Móz 1:17	szotar	BDB H7121 sorszam 259 (Qal/5/d)
 mas_lexema	4Móz 26:9	szotar	BDB H7121 sorszam 25 (Qal/-); BDB H7121 sorszam 260 (Qal/5/d)
-mas_lexema	5Móz 3:18	szotar	BDB H7121 sorszam 357 (Niph'al/2/d)
 mas_lexema	ApCsel 11:29	karoli	segítségül [a versben: —]
 mas_lexema	ApCsel 15:22	szotar	Thayer G1941 sorszam 7 (-/1/-)
 mas_lexema	ApCsel 16:9	karoli	segítségül [a versben: —]
 mas_lexema	ApCsel 19:13	karoli	hívni; nevét [a versben: G3686]
 mas_lexema	ApCsel 21:28	karoli	segítségül [a versben: —]
-mas_lexema	Bír 14:16	szotar	BDB H7121 sorszam 193 (Qal/5/a)
 mas_lexema	Fil 4:3	karoli	segítségül [a versben: G3686]
-mas_lexema	Hós 3:5	szotar	BDB H7121 sorszam 67 (Qal/2/a)
-mas_lexema	Hós 4:4	szotar	BDB H7121 sorszam 68 (Qal/2/a)
 mas_lexema	Jak 5:14	karoli	Hívja; nevében [a versben: G3686]
 mas_lexema	Jel 12:16	karoli	segítségül [a versben: —]
-mas_lexema	Jer 4:6	szotar	BDB H7121 sorszam 29 (Qal/1/a)
 mas_lexema	Ján 12:13	karoli	kiált; nevében [a versben: G3686]
 mas_lexema	Jób 13:16	karoli	segítségül [a versben: —]
-mas_lexema	Jób 14:14	szotar	BDB H7121 sorszam 71 (Qal/2/a)
-mas_lexema	Jón 1:3	szotar	BDB H7121 sorszam 144 (Qal/3/d)
 mas_lexema	Luk 11:15	szotar	Thayer G1941 sorszam 22 (-/3/-)
 mas_lexema	Luk 19:2	karoli	hívtak; nevéről [a versben: G3686]
 mas_lexema	Luk 22:3	szotar	Thayer G1941 sorszam 3 (-/1/-)
@@ -303,7 +260,6 @@ mas_lexema	Zsolt 6:2	szotar	Thayer G1941 sorszam 35 (-/5/-)
 mas_lexema	Zsolt 7:2	szotar	Thayer G1941 sorszam 36 (-/5/-)
 mas_lexema	Zsolt 52:11	karoli	híveid; nevedben [a versben: H8034]
 mas_lexema	Zsolt 94:17	karoli	segítségül [a versben: —]
-mas_lexema	Ézs 52:2	szotar	BDB H7121 sorszam 254 (Qal/5/d)
 mas_lexema	Ézs 65:11	szotar	BDB H7121 sorszam 314 (Qal/6/f)
 qara_nev_nelkul	1Kir 1:9	szotar	BDB H7121 sorszam 225 (Qal/5/c)
 qara_nev_nelkul	1Kir 1:10	szotar	BDB H7121 sorszam 226 (Qal/5/c)
@@ -560,6 +516,13 @@ qara_nev_nelkul	Ézs 62:4	szotar	BDB H7121 sorszam 344 (Niph'al/2/d)
 qara_nev_nelkul	Ézs 62:12	szotar	BDB H7121 sorszam 345 (Niph'al/2/d)
 qara_nev_nelkul	Ézs 65:12	szotar	BDB H7121 sorszam 255 (Qal/5/d)
 qara_nev_nelkul	Ézs 66:4	szotar	BDB H7121 sorszam 256 (Qal/5/d)
+qara_nev_nelkul	5Móz 3:13	szotar	BDB H7121 sorszam 357 (Niph'al/2/d)
+qara_nev_nelkul	Jer 4:5	szotar	BDB H7121 sorszam 29 (Qal/1/a)
+qara_nev_nelkul	Jób 12:4	szotar	BDB H7121 sorszam 71 (Qal/2/a)
+qara_nev_nelkul	Jón 1:2	szotar	BDB H7121 sorszam 144 (Qal/3/d)
+qara_nev_nelkul	Zsolt 3:5	szotar	BDB H7121 sorszam 67 (Qal/2/a)
+qara_nev_nelkul	Zsolt 4:4	szotar	BDB H7121 sorszam 68 (Qal/2/a)
+qara_nev_nelkul	Ézs 50:2	szotar	BDB H7121 sorszam 254 (Qal/5/d)
 lxx_szenvedo_hely	5Móz 12:5	lxx	τὸ ὄνομα αὐτοῦ ἐκεῖ ἐπικληθῆναι καὶ ἐκζητήσετε καὶ εἰσελεύσεσθε [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
 lxx_szenvedo_hely	5Móz 12:11	lxx	ὑμῶν ἐπικληθῆναι τὸ ὄνομα αὐτοῦ ἐκεῖ ἐκεῖ οἴσετε [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
 lxx_szenvedo_hely	5Móz 12:21	lxx	σου ἐπικληθῆναι τὸ ὄνομα αὐτοῦ ἐκεῖ καὶ θύσεις [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
@@ -574,3 +537,37 @@ lxx_szenvedo_hely	5Móz 17:10	lxx	σου ἐπικληθῆναι τὸ ὄνο�
 lxx_szenvedo_hely	5Móz 26:2	lxx	σου ἐπικληθῆναι τὸ ὄνομα αὐτοῦ ἐκεῖ [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
 lxx_szenvedo_hely	2Krón 6:20	lxx	εἶπας ἐπικληθῆναι τὸ ὄνομά σου ἐκεῖ τοῦ ἀκοῦσαι [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
 lxx_szenvedo_hely	Ézs 18:7	lxx	τὸ ὄνομα κυρίου σαβαωθ ἐπεκλήθη ὄρος Σιων [F194.2 LXX-híd; ts=2026-11-12T06:59Z]
+passziv_al	2Krón 7:14	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	2Krón 7:14	szotar	BDB H7121 sorszam 364 (Niph'al/2/d)
+passziv_al	2Sám 12:28	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	2Sám 12:28	szotar	BDB H7121 sorszam 377 (Niph'al/2/d)
+passziv_al	Dán 9:18	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Dán 9:18	szotar	BDB H7121 sorszam 375 (Niph'al/2/d)
+passziv_al	Ezsd 2:61	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Ezsd 2:61	szotar	BDB H7121 sorszam 383 (Niph'al/2/d)
+passziv_al	Jer 15:16	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Jer 15:16	szotar	BDB H7121 sorszam 359 (Niph'al/2/d)
+passziv_al	Jer 25:29	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Jer 25:29	szotar	BDB H7121 sorszam 374 (Niph'al/2/d)
+passziv_al	Jer 32:34	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Jer 32:34	szotar	BDB H7121 sorszam 372 (Niph'al/2/d)
+passziv_al	Jer 34:15	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Jer 34:15	szotar	BDB H7121 sorszam 116 (Qal/3/a); BDB H7121 sorszam 373 (Niph'al/2/d)
+passziv_al	Neh 7:63	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Neh 7:63	szotar	BDB H7121 sorszam 384 (Niph'al/2/d)
+passziv_al	Ámós 9:12	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Ámós 9:12	szotar	BDB H7121 sorszam 362 (Niph'al/2/d); Thayer G1941 sorszam 17 (-/2/-)
+passziv_al	Ézs 4:1	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Ézs 4:1	szotar	BDB H7121 sorszam 378 (Niph'al/2/d)
+passziv_al	Ézs 63:19	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Ézs 63:19	szotar	BDB H7121 sorszam 363 (Niph'al/2/d)
+passziv_al	1Kir 8:43	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	1Kir 8:43	szotar	BDB H7121 sorszam 367 (Niph'al/2/d)
+passziv_al	1Móz 48:6	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	1Móz 48:6	szotar	BDB H7121 sorszam 379 (Niph'al/2/d)
+passziv_al	2Krón 6:33	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	2Krón 6:33	szotar	BDB H7121 sorszam 368 (Niph'al/2/d)
+passziv_al	Dán 9:19	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Dán 9:19	szotar	BDB H7121 sorszam 376 (Niph'al/2/d)
+passziv_al	Jer 14:9	strong	H7121, H8034 [a versben: H7121, H8034]
+passziv_al	Jer 14:9	szotar	BDB H7121 sorszam 361 (Niph'al/2/d)

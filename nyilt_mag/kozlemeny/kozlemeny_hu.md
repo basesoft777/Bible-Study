@@ -1,6 +1,6 @@
 # Kizárva, okkal: bibliai motívumok nyílt adatkészlete
 
-*Közlemény-tervezet · Biblia-Lexikon — nyílt adatmag · DOI: 10.5281/zenodo.24141612*
+*Közlemény-tervezet · Biblia-Lexikon — nyílt adatmag · DOI: 10.5281/zenodo.24141611*
 
 Mikor tartozik egy vers egy bibliai motívumhoz, és mikor nem? A Biblia-Lexikon szabad licenccel közreadja motívumkutatásának
 adatrétegét. Ez az adat nemcsak azt rögzíti, hol fordul elő egy motívum, hanem azt is, mely helyeket vizsgáltuk meg,
@@ -8,7 +8,7 @@ adatrétegét. Ez az adat nemcsak azt rögzíti, hol fordul elő egy motívum, h
 
 **Mi van benne.** 9 motívum, köztük , összesen 251 előfordulással. Minden előfordulás a héber
 vagy a görög szöveg egy szaván áll, és mellette ott van a Károli-fordítás megfelelő szava. A kizárások ugyanilyen
-részletesek: 456 egyenként eldöntött hely és 4 135 csoportban elutasított vers, 66 okkal és
+részletesek: 459 egyenként eldöntött hely és 4 154 csoportban elutasított vers, 73 okkal és
 indoklással.
 
 **Hogyan.** Minden motívum négy kérdéssel indul, és a legfontosabb közülük az, hogy mi az a legkisebb jegy, amely
@@ -34,4 +34,4 @@ is látni akarják. A magyar fordítástörténet kutatóinak, akik a Károli sz
 vizsgálnák. Fejlesztőknek, akik indokolt felvételeket és kizárásokat használnának próbaanyagként.
 
 Az adatkészlet CC BY 4.0 licenccel szabadon használható (a szemantikai domének külön rétege CC BY-SA 4.0):
-https://doi.org/10.5281/zenodo.24141612
+https://doi.org/10.5281/zenodo.24141611

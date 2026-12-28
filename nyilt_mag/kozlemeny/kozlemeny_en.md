@@ -1,6 +1,6 @@
 # Excluded, with reasons: an open dataset of biblical motifs
 
-*Announcement draft · Bible Lexicon — open data core · DOI: 10.5281/zenodo.24141612*
+*Announcement draft · Bible Lexicon — open data core · DOI: 10.5281/zenodo.24141611*
 
 When does a verse belong to a biblical motif, and when does it not? The Bible Lexicon releases the data layer of its motif
 research under an open licence. These data record not only where a motif occurs, but also which passages we examined
@@ -8,8 +8,8 @@ and why we left them out.
 
 **What is in it.** 9 motifs, among them , with 251 occurrences in all. Every occurrence rests on
 a word of the Hebrew or Greek text, with the corresponding word of the Károli translation beside it. The exclusions
-are just as detailed: 456 passages decided one by one and 4,135 verses rejected in groups, with
-66 reasons and a rationale.
+are just as detailed: 459 passages decided one by one and 4,154 verses rejected in groups, with
+73 reasons and a rationale.
 
 **How.** Every motif starts with four questions, and the most important of them is this: what is the smallest
 feature without which a passage does not belong here? Candidates are brought up from the Hebrew and the Greek text
@@ -37,4 +37,4 @@ of inclusion. Researchers of Hungarian translation history who would study Káro
 original word. Developers who would use reasoned inclusions and exclusions as test material.
 
 The dataset can be freely used under CC BY 4.0 (the separate layer of semantic domains is under CC BY-SA 4.0):
-https://doi.org/10.5281/zenodo.24141612
+https://doi.org/10.5281/zenodo.24141611

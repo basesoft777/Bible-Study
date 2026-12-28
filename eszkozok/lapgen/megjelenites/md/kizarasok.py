@@ -4,6 +4,7 @@ Minden látható mondat a sablontáblából jön (`kz.*` kulcsok); az ok címké
 forrássora proveniencia: megjegyzésben áll, a látható sor a keresés olvasói nevét és versszámát adja.
 """
 from lapgen import konfig
+from lapgen.megjelenites.md import kereszthiv as md_kh
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.iro import DETAILS_NYIT, DETAILS_ZAR, SUMMARY_NYIT, SUMMARY_ZAR
 from lapgen.szoveg import prov
@@ -13,9 +14,31 @@ DONTESI_UT = 'dontesi_ut'
 ALPONT_FORRASOK = 2   # a Döntési út „A keresés forrásai” pontja
 
 
-def _ok(iro, ny, ok):
+def _indokok(iro, ny, ok, csoportos):
+    """A sorok saját indoka, ahol a csoport közös okától eltér (DT-F241dnm, #42, #44, #47, #54)."""
+    if not ok.indokok:
+        return
     iro.ures()
-    iro.cimsor(3, ny.s('kz.ok_cim', ok=ok.ok, n=ok.versszam))
+    if csoportos and len(ok.indokok) == 1:
+        iro.sor(ny.s('kz.indok.csoport', indok=_indok(ny, ok.indokok[0])))
+        return
+    if not csoportos and len(ok.indokok) > 1:
+        iro.sor(ny.s('kz.indok.cim'))
+        iro.ures()
+    for i in ok.indokok:
+        if csoportos and i.versszam > 1:
+            iro.sor(ny.s('kz.indok.csoport.tobb', n=i.versszam, hely=i.helyek[0], indok=_indok(ny, i)))
+        else:
+            iro.sor(ny.s('kz.indok.sor', helyek=i.helyek, indok=_indok(ny, i)))
+
+
+def _indok(ny, i):
+    return ny.s('s6.indok', darabok=tuple(md_kh.indok_darab(ny, d) for d in i.indok))
+
+
+def _ok(iro, ny, vizsgalat, ok, csoportos):
+    iro.ures()
+    iro.cimsor(3, K.melleklet_ok_cim(ny, ok, None if csoportos else vizsgalat))
     iro.ures()
     iro.sor(ok.leiras)
     iro.ures()
@@ -29,6 +52,7 @@ def _ok(iro, ny, ok):
     if hosszu:
         iro.ures()
         iro.sor(DETAILS_ZAR)
+    _indokok(iro, ny, ok, csoportos)
 
 
 def megjelenit(iro, modell, keret, forrasok):
@@ -48,7 +72,7 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.ures()
         iro.cimsor(2, ny.s(cim))
         for ok in okok:
-            _ok(iro, ny, ok)
+            _ok(iro, ny, v, ok, cim == 'kz.cim.csoport')
     if v.keresesek is not None:
         iro.ures()
         iro.cimsor(2, ny.s('kz.forrassorok.cim'))
@@ -56,8 +80,11 @@ def megjelenit(iro, modell, keret, forrasok):
         iro.sor(ny.s('kz.forrassorok.bevezeto', szakasz=keret.rend.sorszam(DONTESI_UT), alpont=ALPONT_FORRASOK))
         iro.ures()
         for kereses in v.keresesek:
-            iro.sor(ny.s('kz.forrassorok.kereses', kereses=ny.nev('halo', kereses.kulcs), n=kereses.versszam),
-                    kereses.forrassor)
+            sor = dict(kereses=ny.nev('halo', kereses.kulcs), n=kereses.versszam)
+            iro.sor(ny.s('kz.forrassorok.kereses.forras', forrasok=tuple(ny.nev('forras', f) for f in kereses.forrasok), **sor)
+                    if kereses.forrasok else ny.s('kz.forrassorok.kereses', **sor), kereses.forrassor)
+        if v.ajanlas:   # az 1.2 tábla negyedik sora (DT-F241dnm, #48, #56)
+            iro.sor(ny.s('kz.forrassorok.ajanlas', nev=ny.s('d12.ajanlas.nev'), n=v.ajanlas))
     iro.ures()
     if keret.datum is not None:
         iro.sor(ny.s('kz.forras', datum=keret.datum))

@@ -14,7 +14,7 @@ jelöléseit oldjuk fel olvasói alakra, mindig ugyanazzal a szabállyal (a list
   nyomtatott alakja), a nyers „^” nem marad.
 
 A feliratok (a „párhuzamos hely”, „ellentétben” stb.) a fordítótáblából jönnek (DT897, `feliratok.py`).
-Csak standard könyvtár és a közös `bdb_rovidites`; SQL nincs benne.
+Csak standard könyvtár; SQL nincs benne.
 """
 import re
 import sys
@@ -44,7 +44,9 @@ def _betuszam(t):
 _R0 = re.compile('(%s)([%s][%s]*)%s(\\s+)%s(?=[%s])' % ('[%s][%s%s]*?' % (BETU, BETU, JEL), BETU, JEL.replace(RAFE, ''), RAFE,
                                                          GERES, BETU))
 # R1: magában álló rövid (1–2 betűs) szó, utána szóköz (vessző) és a következő szó elején a geres: a geres a rövid szóé
-_R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?=[%s])' % (BETU, JEL, GERES, BETU, JEL, GERES, BETU))
+# Kivétel: a magában álló „׳י” maga a rövidítés (יהוה): ott a geres nem a megelőző szóé, az R2 teszi a jód után (H5127)
+_R1 = re.compile('(?<![%s%s%s])((?:[%s][%s]*){1,2})(\\s*,?\\s+)%s(?!י[%s]*(?![%s%s]))(?=[%s])'
+                 % (BETU, JEL, GERES, BETU, JEL, GERES, JEL, BETU, JEL, BETU))
 # R2: a szó elején álló geres egy legfeljebb háromjegyű szón: a szó végére („׳הַבּ” → „הַבּ׳”)
 _R2 = re.compile('(?<![%s%s%s])%s((?:[%s][%s]*){1,3})(?![%s%s%s])' % (BETU, JEL, GERES, GERES, BETU, JEL, BETU, JEL, GERES))
 # R3: hosszú szó elején álló geres egy héber futamban, amelyben magában álló egybetűs szó van geres nélkül: a geres azé
@@ -145,7 +147,7 @@ def tudosjel_html(html):
 # --- 11. a tagolási jelző és a meghatározás nélküli pont címe ------------------------------------------------------------
 _HEBER_RE = re.compile('[%s%s%s%s]+' % (BETU, JEL, GERES, MAQQEF))
 _PARADIGMA_RE = re.compile(
-    r'^(?:perfectum|imperfectum|participium|infinitivus|imperativus|jussivus|cohortativus|consecutiv\w*|(?:\d\.?\s*)?(?:hímnemű\s+|nőnemű\s+|közös\s+)?(?:egyes|többes|kettes)\s+szám|'
+    r'^(?:perfectum|imperfectum|participium|infinitivus(?! előtt\b)|imperativus|jussivus|cohortativus|consecutiv\w*|(?:\d\.?\s*)?(?:hímnemű\s+|nőnemű\s+|közös\s+)?(?:egyes|többes|kettes)\s+szám|'
     r'\d\.?\s+(?:hímnemű|nőnemű|közös)|perfect|imperfect|participle|infinitive|imperative|jussive|cohortative|'
     r'\d\s+(?:masculine|feminine|common|singular|plural))\b', re.I)
 
@@ -153,7 +155,8 @@ _PARADIGMA_RE = re.compile(
 def paradigma(s):
     """A pont szövege alaktani felsorolással nyílik (a héber alakok nélkül: „perfectum כ׳ 1Kir 6:38”, „3. nőnemű egyes szám”):
     ilyenkor a pont nem jelentés, hanem a ragozás egy sora (a tagolási jelző rossz tagolást mutat). A „status constructus” és a
-    „suffixummal” nem jelző: a BDB névszóknál jelentéspontot nyit vele (H0430 4.b „status constructus … személyekkel”)."""
+    „suffixummal” nem jelző: a BDB névszóknál jelentéspontot nyit vele (H0430 4.b „status constructus … személyekkel”).
+    Az „infinitivus előtt” sem az: a szó használata (H9004 3. „infinitivus előtt:”, angolul „before an infinitive:”)."""
     t = _HEBER_RE.sub(' ', s or '')
     t = re.sub(r'^[\s,;:.‎‏()\-—–]+', '', t)
     return bool(_PARADIGMA_RE.match(t))
@@ -199,11 +202,9 @@ def _elso_tagmondat(s, hatar, heber_ki):
     return t + '…' if vagott and t else t
 
 
-def olvasoi(s, magyar=True, elotte=None):
-    """A szakaszszöveg olvasói alakja (a linkelés és az escape előtt): rövidítőjel, párhuzam, ellentét, tanú-jel, takarítás.
-    `elotte`: a Biblia által igazolt héber javítás (`bdb_rovidites.heber_sorrend_javit` a Strongra kötve), amely a forrás alakját
-    keresi, ezért a rövidítőjel áthelyezése ELŐTT kell lefutnia (különben a „׳א אברהם אדני” forrásalak nem ismerhető fel)."""
-    s = elotte(s or '') if elotte else (s or '')
+def olvasoi(s, magyar=True):
+    """A szakaszszöveg olvasói alakja (a linkelés és az escape előtt): rövidítőjel, párhuzam, ellentét, tanú-jel, takarítás."""
+    s = s or ''
     s = re.sub(r'^\s*_\d+\s*', '', s)    # a pont elején álló BDB-gyakoriság („_140”): a törzs fejében már áll
     s = geresh_javit(s)
     s = nemi_tanu(s)

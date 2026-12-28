@@ -1,0 +1,151 @@
+vak_azon	A	B	jobb	bizonyitek
+utana-001	jo	hibas	A	Sefaria BDB04264 „saves not ψ 44:7”; a „Psalm” kettőzés
+utana-002	hibas	jo	B	Ez 39:7 את שם קדשי; Sefaria BDB03103; A-ban elcsúszott kötőjel (rafe)
+utana-003	jo	hibas	A	Péld 15:1 מענה רך; Sefaria BDB07515; B-ben rafe a kötőjel helyén
+utana-004	jo	hibas	A	Sefaria BDB09858 Sheʾôl; B betűromlás
+utana-005	jo	hibas	A	1Sám 13:5 בית און
+utana-006	hibas	jo	B	1Móz 19:8; Sefaria BDB06001 אוציאה־נא; A-ban rafe
+utana-007	hibas	jo	B	Ézs 65:11 עזבי יהוה; Sefaria BDB10189 עֹזְבֵי י׳
+utana-008	hibas	hibas	B	Ézs 32:12; Sefaria BDB06834 עַל־שָׁדַיִם; a kötőjel B-ben jó, de az elején fölös geres maradt (a וגו׳ jele)
+utana-009	hibas	jo	B	Sefaria BDB02076 „Ez 40:38, so 2 Ch 4:6”; Énekek-hely nincs
+utana-010	hibas	jo	B	5Móz 28:43 szórendje; Sefaria BDB07293
+utana-011	jo	hibas	A	Zsolt 60:2 בהצותו את ארם; Sefaria BDB06466
+utana-012	jo	hibas	A	Sefaria BDB03272 בֵּית חָנָן; helynév, a בית elöl áll
+utana-013	jo	hibas	A	Zak 12:6 לפיד אש; Sefaria BDB04426; B מ/פ csere
+utana-014	jo	hibas	A	Mik 6:7 פרי בטני חטאת נפשי; Sefaria BDB03002
+utana-015	jo	hibas	A	Bír 7:16 ביד כלם; Sefaria BDB04514
+utana-016	hibas	jo	B	1Móz 12:13 וחיתה נפשי; Sefaria BDB06444
+utana-017	jo	hibas	A	Jón 4:5 עד אשר יראה; Sefaria BDB06992
+utana-018	jo	hibas	A	Sefaria BDB00997 Sheʾôl
+utana-019	jo	hibas	A	1Kir 9:14: 120 talentum arany; 2Kir 9:14-ben nincs talentum; Sefaria BDB04704
+utana-020	hibas	jo	B	Sefaria BDB06689 חֲצַר סוּסִים (helynév)
+utana-021	jo	hibas	A	פרה nőnemű part.; Ez 19:10; Sefaria BDB08052; B מ/פ csere
+utana-022	hibas	jo	B	Ám 1:2 ראש הכרמל; Sefaria BDB04693 רֹאשׁ הַכּ׳
+utana-023	jo	hibas	A	3Móz 7:33 (מבני אהרן); 4Móz 7:83 Ahira áldozata; Sefaria BDB01292 „Lv … 7:10, 33”; a „7:83” versszám a helyen kívül hibás
+utana-024	jo	hibas	A	Sefaria BDB03528: itt arab szó áll (حَرَثَ); B nem jelöli a hiányt
+utana-025	jo	hibas	A	Zak 13:5 אדם→אדמה קניני; Sefaria BDB08854; B ד/ר csere
+utana-026	jo	hibas	A	Sefaria BDB00013 Sheʾôl
+utana-027	hibas	jo	B	Bír 15:9 Lehi; Sefaria BDB03025 „to Leḥi”
+utana-028	hibas	jo	B	Zsolt 75:6 בצור; Sefaria BDB08333; A ד/ר csere
+utana-029	jo	hibas	A	Sefaria BDB00464: arab névelő اَلْ áll itt; B nem jelöli a hiányt
+utana-030	hibas	jo	B	Ézs 41:29 רוח ותהו נסכיהם; Sefaria BDB09201
+utana-031	jo	hibas	A	Hós 5:13 ולא יגהה מכם מזור; Sefaria BDB01699
+utana-032	jo	hibas	A	Sefaria BDB06816: arab szavak + etióp ፃፄ; B-ből mindkettő jelöletlenül hiányzik
+utana-033	jo	hibas	A	2Kir 1:2 בעל זבוב; Sefaria BDB02533
+utana-034	hibas	jo	B	4Móz 14:1 את קולם; Sefaria BDB06533; A-ban elcsúszott kötőjel (rafe)
+utana-035	jo	hibas	A	Sefaria BDB04108 Sheʾôl
+utana-036	hibas	jo	B	1Sám 29:3 זה ימים או זה שנים; Sefaria BDB10440
+utana-037	hibas	jo	B	Hós 9:1 זנית מעל אלהיך; Sefaria BDB07310
+utana-038	hibas	hibas	A	1Móz 32:8 ויצר (ר); Sefaria BDB08600 וַיֵּ֫צֶר; A betűi jók, de a hangsúlyjel a ו fölé csúszott (mindkettőben)
+utana-039	jo	hibas	A	1Móz 7:2 איש ואשתו; Sefaria BDB00435
+utana-040	jo	hibas	A	Zsolt 25:14 להודיעם (לְ + inf.); Sefaria BDB03837 „25:4, v 14”
+utana-041	jo	hibas	A	Ez 12:4 כמוצאי גולה; Sefaria BDB04101
+utana-042	hibas	jo	B	1Móz 14:5 עשתרת קרנים; LXX-sorrend a szövegben; Sefaria BDB07736
+utana-043	jo	hibas	A	Zak 6:12 איש צמח שמו; Sefaria BDB08442
+utana-044	jo	hibas	A	Zsolt 73:20 כחלום מהקיץ
+utana-045	hibas	jo	B	1Móz 14:13 בעלי ברית; Sefaria BDB01347; A ד/ר csere
+utana-046	hibas	jo	B	Préd 4:13 ילד מסכן וחכם; Sefaria BDB05569
+utana-047	jo	hibas	A	2Sám 11:23 ונהיה עליהם עד פתח השער; Sefaria BDB02394
+utana-048	hibas	jo	B	2Móz 11:2 ואשה מאת רעותה; Sefaria BDB00682
+utana-049	jo	hibas	A	Péld 31:30 שקר החן והבל היפי; Sefaria BDB02263
+utana-050	jo	hibas	A	Jer 51:11 העיר … את רוח; Sefaria BDB07119; B-ben rafe a kötőjel helyén
+utana-051	jo	hibas	A	Sefaria BDB01311 Sheʾôl
+utana-052	hibas	jo	B	2Móz 3:18 דרך שלשת ימים; Sefaria BDB02413
+utana-053	hibas	jo	B	Sefaria BDB06150 (Sheʿôl, azaz Seól); A betűromlás
+utana-054	hibas	jo	B	Zsolt 89:36 אם … אכזב; Sefaria BDB09919
+utana-055	jo	hibas	A	Sefaria BDB07379 Sheʾôl
+utana-056	hibas	jo	B	Mal 3:15 עשי רשעה; Sefaria BDB02613; a שֹׁ kódolása mindkettőben a nyomdai közös pontot követi
+utana-057	hibas	jo	B	Zsolt 55:23; Sefaria BDB05154 לֹא־יִתֵּן; A-ban elcsúszott kötőjel
+utana-058	hibas	jo	B	Sefaria BDB03720 Arabic طَعَنَ; A-ban jelöletlen hiány
+utana-059	hibas	jo	B	status constructus מרעה עדרים: Ézs 32:14, Ez 34:14-ben nincs constructus; Sefaria BDB09428 „Is 32:14”; a „34:14” szám a helyen kívül hibás
+utana-060	hibas	jo	B	Zsolt 33:21; Sefaria BDB01134 „in the name of God ψ 33:21”
+utana-061	jo	hibas	A	3Móz 11:20 שרץ העוף ההלך על ארבע; Sefaria BDB07100
+utana-062	jo	hibas	A	Zsolt 47:1 למנצח לבני קרח מזמור; Sefaria BDB02673
+utana-063	hibas	jo	B	Zsolt 119:4 פקדיך; Sefaria BDB08026; A מ/פ csere
+utana-064	jo	hibas	A	Sefaria BDB10612 Ethiopic ሰረየ; B-ben jelöletlen hiány
+utana-065	hibas	jo	B	Dán 6:1 שנין שתין ותרתין; Sefaria BDBA0809
+utana-066	hibas	jo	B	Sefaria BDB01623: itt arab szó áll (جَبَرَ); A nem jelöli a hiányt
+utana-067	jo	hibas	A	Zsolt 51:21 אז תחפץ זבחי צדק עולה וכליל; Sefaria BDB04515
+utana-068	hibas	jo	B	Ézs 22:17 מטלטלך טלטלה גבר; Sefaria BDB03673
+utana-069	hibas	hibas	B	Ezsd 4:4 מרפים; Sefaria BDB09488 מְרַפִּים; B-ben a פ jó, de a ר mindkettőből hiányzik
+utana-070	hibas	jo	B	Sefaria BDB10146: itt arab szó áll (سطف); A nem jelöli a hiányt
+utana-071	hibas	jo	B	Ez 26:20 והורדתיך; 26:30 nincs (26 fejezet 21 vers); Sefaria BDB04163
+utana-072	jo	hibas	A	Ez 36:23 וקדשתי את שמי; 2Móz 36:23 talpakról szól; Sefaria BDB08675
+utana-073	hibas	jo	B	Préd 7:28 בקשה נפשי; Péld 7-nek nincs 28. verse; Sefaria BDB01435 „Ec 7:28”
+utana-074	hibas	jo	B	Sefaria BDB04941: itt szír szó áll (ܠܡܰܕ); A nem jelöli a hiányt
+utana-075	jo	hibas	A	Sefaria BDBA0158 Arabic جَنْبٌ side, Syriac ܓܰܒܴ݁ܐ; B-ből mindkettő jelöletlenül hiányzik
+utana-076	hibas	jo	B	Sefaria BDB09600 Sheʾôl
+utana-077	jo	hibas	A	1Kir 2:31 והסירת; Sefaria BDB06698
+utana-078	hibas	hibas	A	סִפָּא a jó (פ), Sefaria BDB06855; de a szír alak (ܣܶܦܳܐ) jelöletlenül hiányzik, és a sippu akkád, nem arab (mindkettőben)
+utana-079	hibas	jo	B	Jer 12:13 וקצים קצרו; Sefaria BDB08737
+utana-080	jo	hibas	A	Ézs 47:1 לא תוסיפי יקראו לך; Sefaria BDB04017
+utana-081	hibas	jo	B	Sefaria BDB07527: itt etióp szó áll (ዐጸወ); A nem jelöli a hiányt
+utana-082	jo	hibas	A	Bír 9:4 בעל ברית; Sefaria BDB01165; B-ben elcsúszott kötőjel
+utana-083	jo	hibas	A	2Móz 28:36 פתוחי חתם; Sefaria BDB08178; B מ/פ csere és fordított rend
+utana-084	hibas	hibas	A	Ézs 48:2 מעיר הקדש נקראו; Sefaria BDB08931 azonos rend; A rendje jó, de a ר alól a kamec hiányzik (mindkettőben)
+utana-085	jo	hibas	A	Neh 12:29 בית הגלגל; Sefaria BDB01844
+utana-086	hibas	jo	B	פרסה többes; 5Móz 14:6; Sefaria BDB08088; A מ/פ csere
+utana-087	jo	hibas	A	1Móz 18:3 אל נא תעבר מעל עבדך; Sefaria BDB06001
+utana-088	jo	hibas	A	1Móz 47:6 שרי מקנה; Sefaria BDB09825
+utana-089	hibas	jo	B	Sefaria BDB03409: itt etióp szó áll (ሕቅ); A nem jelöli a hiányt
+utana-090	jo	hibas	A	Zsolt 44:15 מנוד ראש; Sefaria BDB06140
+utana-091	jo	hibas	A	Zsolt 13:3 בנפשי; a 13. zsoltárnak nincs 8. verse; Sefaria BDB06444
+utana-092	jo	hibas	A	1Móz 13:16 גם זרעך ימנה; Sefaria BDB01872
+utana-093	jo	hibas	A	Zsolt 146:5 שברו על יהוה; Sefaria BDB07310
+utana-094	jo	hibas	A	Sefaria BDB06037 Arabic نَبَطَ; B-ben jelöletlen hiány
+utana-095	jo	hibas	A	gyök פשׂע (késői héber פסע a szövegben); Ézs 27:4 אפשעה; B מ/פ csere
+utana-096	hibas	jo	B	1Kir 2:46 נכונה ביד; Sefaria BDB05448
+utana-097	jo	hibas	A	2Kir 21:6 ועשה אוב; Sefaria BDB03846
+utana-098	jo	hibas	A	Zsolt 5:5 לא אל חפץ רשע אתה; Sefaria BDB03341
+utana-099	jo	hibas	A	פלשתים; Sefaria BDB07951; B מ/פ csere
+utana-100	jo	hibas	A	1Sám 2:25 יתפלל לו; Sefaria BDB04760; B מ/פ csere
+utana-101	jo	hibas	A	Sefaria BDB01628: itt arab szó áll (جَبَّارٌ); B nem jelöli a hiányt
+utana-102	hibas	jo	B	Sefaria BDB01733 Arabic جَارَ; A-ban jelöletlen hiány
+utana-103	jo	hibas	A	2Krón 3:9 חפה זהב; Zsolt 3:9-ben nincs ilyen ige; Sefaria BDB03325 „2 Ch 3:5, 9”
+utana-104	hibas	jo	B	Sefaria BDB09362 Ethiopic ረመየ; A-ban jelöletlen hiány
+utana-105	hibas	jo	B	רכב + 1. sz. rag; Bír 4:7; Sefaria BDB09336; A ד/ר csere
+utana-106	jo	hibas	A	2Kir 25:19 מראי פני המלך; Sefaria BDB07957
+utana-107	jo	hibas	A	1Móz 20:10 מה ראית כי עשית; Sefaria BDB05120
+utana-108	jo	hibas	A	Sefaria BDB03250 Ethiopic ሐነጠ; B-ben jelöletlen hiány
+utana-109	jo	hibas	A	Zsolt 68:29 פעלת לנו; Sefaria BDB04760 פָּעַל לְ; B מ/פ csere
+utana-110	jo	hibas	A	a versek MT-je ד, de Sefaria BDB02289 (Hadadezer) épp e helyekre a „הֲדַרְעֶזֶר q.v.” címszóra utal (10:16, 19; 1Krón 18–19, „all erron.”): ez az a szócikk
+utana-111	jo	hibas	A	JSir 1:14 נשקד על; Sefaria BDB09774
+utana-112	hibas	jo	B	Zak 7:2 ורגם מלך; Sefaria BDB09153 címszó
+utana-113	jo	hibas	A	Eszt 9:5 מכת חרב והרג ואבדן
+utana-114	hibas	jo	B	Ézs 44:19 אצלה בשר; Sefaria BDB08387
+utana-115	hibas	jo	B	Péld 19:22 איש כזב; Sefaria BDB04440 אִישׁ כ׳
+utana-116	jo	hibas	A	Jer 43:9 אנשים יהודים; Sefaria BDB03861
+utana-117	hibas	jo	B	Ézs 22:18 מרכבות כבודך; Sefaria BDB09343; A ד/ר csere
+utana-118	jo	hibas	A	Sefaria BDB06444 Sheʾôl
+utana-119	jo	hibas	A	Ám 4:10 עם שבי סוסיכם; Sefaria BDB09882 עִם שׁ׳
+utana-120	jo	hibas	A	Sefaria BDB05847: itt arab szó áll (مُرٌّ); B nem jelöli a hiányt
+utana-121	hibas	jo	B	1Móz 48:4 הנני מפרך והרביתך; Sefaria BDB08052
+utana-122	hibas	hibas	B	Sefaria BDBA0183 „𝔗 גַּף, גַּפָּא, גַּנְפָּא”: a פ a jó, de a felsorolás B-ben is fordított, és גַּפְּא áll גַּפָּא helyett
+utana-123	hibas	jo	B	Sefaria BDB09492 Sheʾôl
+utana-124	jo	hibas	A	ישראל; Sefaria BDB10520; B ד/ר csere
+utana-125	hibas	jo	B	Ézs 34:14 שם הרגיעה לילית; Sefaria BDB09157
+utana-126	jo	hibas	A	Ruth 1:19 בית לחם; Sefaria BDB01190
+utana-127	hibas	hibas	A	2Krón 18:33 לרכב; Sefaria BDB09338 הָרַכָּב; A-ban a ר jó, de a כ alól a kamec hiányzik (mindkettőben)
+utana-128	jo	hibas	A	Sefaria BDB07379 Sheʾôl = Seól; B betűromlás
+utana-129	hibas	jo	B	Sefaria BDB03817 Ethiopic ወደደ; A-ban jelöletlen hiány
+utana-130	hibas	jo	B	JSir 2:15-16 שרקו (Sefaria BDB10636 maga is „La 2:15; La 2:16”); 3Móz 2:15 olaj és tömjén; a Sefaria ezen a ponton „Lv”-t ír, a tartalom ellene szól
+utana-131	jo	hibas	A	Ez 48:12 תרומה … הארץ קדש קדשים; Sefaria BDB09226
+utana-132	hibas	hibas	A	Sefaria BDB09046 אֶת־פְּנֵי; A-ban a פ jó, de a kötőjel helyén rafe maradt (mindkettőben)
+utana-133	hibas	jo	B	Sefaria BDB04590 Arabic كُرْسِىٌّ; A-ban jelöletlen hiány
+utana-134	hibas	jo	B	Sefaria BDB09501 מַרְפְּקָא; gyök רפק; A מ/פ csere
+utana-135	jo	hibas	A	3Móz 19:19 שדך לא תזרע כלאים; Sefaria BDB02750
+utana-136	hibas	jo	B	a „Ginsb; 32:22 van d. H. Baer” szembeállítás csak eltérő számmal értelmes; a BDB Jób 32-ben Ginsburgot eggyel magasabban számozza (Sefaria BDB07750: 32:16 Gi, v 15 van d. H. Baer); a Sefaria itt 32:22-t ír
+utana-137	jo	hibas	A	2Sám 6:13 שור ומריא; Sefaria BDB05764; B ד/ר csere
+utana-138	jo	hibas	A	1Sám 18:10 כיום ביום; Sefaria BDB00981
+utana-139	jo	hibas	A	Ezsd 3:5; Sefaria BDB07297 „Ezr 3:5; Ne 10:34”; B-ben a „Neh” kettőzés
+utana-140	jo	hibas	A	Sefaria BDB02002 Ethiopic ድብ; B-ben jelöletlen hiány
+utana-141	hibas	hibas	B	2Sám 10:9 מפנים ומאחור; Sefaria BDB00374 מִפָּ׳ וּמֵאָ׳: a פ jó, de a geres B-ben is a szó elejére csúszott
+utana-142	hibas	jo	B	Ézs 57:8 ותכרת לך מהם; Sefaria BDB04709
+utana-143	hibas	jo	B	Zsolt 31:19 שפתי שקר; Sefaria BDB00549
+utana-144	hibas	jo	B	Sefaria BDB06995: itt arab szavak állnak (غُدْوَةٌ, غَدْوَةٌ); A nem jelöli a hiányt
+utana-145	hibas	jo	B	5Móz 33:15 וממגד גבעות עולם; Sefaria BDB05063
+utana-146	jo	hibas	A	Sefaria BDB10134 Arabic سَحَتَ; B csak a hiányt jelöli
+utana-147	jo	hibas	A	Sefaria BDB10687 She’ôl = Seól; B betűromlás
+utana-148	hibas	jo	B	Ez 5:13 אפי … חמתי; Sefaria BDB04493; A מ/פ csere
+utana-149	hibas	jo	B	Jer 13:23 היהפך כושי עורו; 13:33 nincs; Sefaria BDB02466
+utana-150	jo	hibas	A	5Móz 14:1 לא תתגדדו ולא תשימו קרחה בין עיניכם למת; Sefaria BDB01640

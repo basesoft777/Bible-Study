@@ -1,4 +1,4 @@
-kiadas_azonosito: 2026-12-13-a1d458423baff63f
-adatallapot_datuma: 2026-12-13
-tartalmi_hash_sha256: a1d458423baff63f98984e89f9f48415acf17ca45b60b02fd5a05182505085b3
-kozzeteteli_hely: https://doi.org/10.5281/zenodo.24141612
+kiadas_azonosito: 2026-12-28-b8e3e871e8b27be8
+adatallapot_datuma: 2026-12-28
+tartalmi_hash_sha256: b8e3e871e8b27be8b176c46bd3acf80415c8b9d27ab284e46ac2c349433f13e8
+kozzeteteli_hely: https://doi.org/10.5281/zenodo.24141611

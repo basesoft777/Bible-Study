@@ -102,6 +102,15 @@ class Jelolt:
             kezd += len(sz)
         return ki
 
+    def jeloles_tartomanyok(self):
+        """[(kezdet, vég)]: a jelölés-darabok belső alakjának helye a `szoveg()` pozícióival; ami itt áll, nem a forrás betűje."""
+        ki, kezd = [], 0
+        for jel, sz in self._d:
+            if jel is not None:
+                ki.append((kezd, kezd + len(sz)))
+            kezd += len(sz)
+        return ki
+
     # --- a pozíciók -----------------------------------------------------------------------------------------
     def _hol(self, poz, beszuras=True):
         """(darab indexe, eltolás a darabon belül) a szöveg pozíciójához. Beszúrásnál a darabhatár megengedett

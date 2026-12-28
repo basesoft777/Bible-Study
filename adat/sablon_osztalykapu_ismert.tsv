@@ -51,7 +51,6 @@ s4.p13.lelet.kevesebb	SZAM_VALTOZAT	látens: lappangó, n=1-nél előállna („
 s4.p13.lelet.nincs.kevesebb	SZAM_EGYEZTETES	zaj: a „közül” kvantor miatt minden 0/1 szám jelez (a hibafajta mintája durva); a kevesebb ágban osszes > n ≥ 1 és m ≥ 1, a legfeljebb állandó (KAROLI_MIN_HELY − 1) (md/szotari_karoli.py 46, 54); jóváhagyta: DT1194
 s4.p13.lelet.nincs.kevesebb	SZAM_VALTOZAT	látens: lappangó, n=1-nél előállna („1 helyen …; ezeken”); a KapuHiba (eszkozok/lapgen/szamitas/szotari_karoli.py `_megfelelok`: hely_szam == 1 < a helyek száma) megakadályozza; jóváhagyta: DT1194
 s4.p13.tobbi	SZAM_EGYEZTETES	zaj: a k=0 esetben a hívó nem ír mondatot (`if m.tobbi`), a minimum állandó (KAROLI_MIN_HELY); a statikus próba a hívó ágát nem látja (szotari_karoli.py 52–56)
-s4.p13.tobbi	SZAM_VALTOZAT	zaj: k=1 a s4.p13.tobbi.egy sorra ágazik (DT1120, szotari_karoli.py 53–54); a statikus próba a hívó ágát nem látja
 s4.p14.kov	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p14.kov	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p14.kov.rejtettel	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
@@ -62,15 +61,9 @@ s4.p14.modszer	SZAM_EGYEZTETES	valódi: egy szóra „szava közül” (a s6.hat
 s4.p14.modszer	SZAM_VALTOZAT	valódi: egy elemre többes számú szó, nincs .egy változat
 s4.p14.modszer.mind	SZAM_EGYEZTETES	zaj: a minimum=1 és a nevek=0 próba nem fordul elő (a minimum állandó 3, a sor legalább egy kulcsszavas szóra fut); jóváhagyta: DT1120
 s4.p14.modszer.mind	SZAM_VALTOZAT	látens: szélső eset: egy szavú motívumnál (n == osszes == 1) „mindegyik szavának”; a .mind mondat: DT1120; az egyelemű eset: N286
-s4.p2.app.fejcim.arami.vege	SZAM_EGYEZTETES	zaj (ágszűrés): a „szócikk a n közül” fej csak n≥2-re fut
-s4.p2.app.fejcim.arami.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
-s4.p2.app.fejcim.arami.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.ures	SZAM_EGYEZTETES	zaj (ágszűrés): a „szócikk a n közül” fej csak n≥2-re fut
 s4.p2.app.fejcim.ures	NEVELO_SZAM	valódi: „a {n} közül” 5-re, 1000-re (a {x|a} módosító kell)
 s4.p2.app.fejcim.ures	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
-s4.p2.app.fejcim.ures.arami	SZAM_EGYEZTETES	zaj (ágszűrés): a „szócikk a n közül” fej csak n≥2-re fut
-s4.p2.app.fejcim.ures.arami	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
-s4.p2.app.fejcim.ures.arami	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.vege	SZAM_EGYEZTETES	zaj (ágszűrés): a „szócikk a n közül” fej csak n≥2-re fut, a 0 próba nem jön létre
 s4.p2.app.fejcim.vege	NEVELO_SZAM	valódi: rögzített névelő változó mező előtt ({x|a} kell)
 s4.p2.app.fejcim.vege	NEVELO_ROGZITETT	valódi: rögzített névelő változó mező előtt ({x|a} kell)
@@ -141,3 +134,13 @@ s9.usz.bevezeto.tematikus.nulla	SZAM_EGYEZTETES	zaj: a .nulla csak n ≥ 2-nél 
 s9.usz.bevezeto.tematikus.egy	SZAM_EGYEZTETES	zaj: a helyek=1 próba (egy kivételhely) a „helyein … görög szavak … e szavak” többes számára talál, amely a görög szavakra, nem a kivételhelyekre vonatkozik: egy hellyel is helyes („… e szavak nélkül: Mt 5:3.”); az első két mondat a szülősoré változatlanul; jóváhagyta: DT1209
 s9.usz.bevezeto.tematikus.egy.elter	SZAM_EGYEZTETES	zaj: a helyek=1 próba (egy kivételhely) a „helyein … görög szavak … e szavak” többes számára talál, amely a görög szavakra, nem a kivételhelyekre vonatkozik: egy hellyel is helyes („… e szavak nélkül: Mt 5:3.”); az első két mondat a szülősoré változatlanul; jóváhagyta: DT1209
 tartalom.hatokor	SZAM_EGYEZTETES	zaj (a hibafajta mintája durva): „száma: 1” helyes
+s4.p9.mutato.tobbi	SZAM_EGYEZTETES	zaj: n=0 mellett „a többi szó … (0 eset)”; a generátor a sort csak n > 0-nál hívja (`if v.mashol`, megjelenites/md/szocikkek.py); F241-KI23.26; jóváhagyta: DT1374
+s4.nyelv.gorog.resz	NEVELO_HIANY	zaj: a névelő a „görög/héber rész” előtt áll („a görög rész 4.1–4.7. pontjában”), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a testvérsorok DT1120 szerint már a listán; jóváhagyta: DT1374
+s4.nyelv.heber.resz	NEVELO_HIANY	zaj: a névelő a „görög/héber rész” előtt áll („a görög rész 4.1–4.7. pontjában”), a kapu csak a pontszám előtti közvetlen névelőt ismeri; a testvérsorok DT1120 szerint már a listán; jóváhagyta: DT1374
+s4.nyelv.hianyzo	SZAM_EGYEZTETES	zaj: csak üres listánál hibás; a generátor a sort csak nem üres listával hívja (`if resz.hianyzo`, megjelenites/md/szocikkek.py); jóváhagyta: DT1374
+s4.p8.gorog.rokon.sajat	SZAM_EGYEZTETES	zaj: csak üres `sajat` listánál hibás; a generátor a sort csak nem üres listával hívja (`if h.sajat`, megjelenites/md/szocikkek.py); jóváhagyta: DT1374
+s4.p7.tabla_cim.heber.kivett	SZAM_EGYEZTETES	zaj: m=0 és n=0 nem fordul elő: a „kivett” cím csak akkor hívódik, ha a javítás legalább egy elemet kivett, és maradt kiírt sor (m > n ≥ 1; `if tabla.forras_elemszam is not None`, megjelenites/md/szocikkek.py; `if not kiirt or forras_elemszam - kivett != kiirt`: KapuHiba, szamitas/szotari_sece.py); jóváhagyta: DT1375
+s4.p7.tabla_cim.heber.csak_strong.kivett	SZAM_EGYEZTETES	zaj: m=0 és n=0 nem fordul elő: a „kivett” cím csak akkor hívódik, ha a javítás legalább egy elemet kivett, és maradt kiírt sor (m > n ≥ 1; `if tabla.forras_elemszam is not None`, megjelenites/md/szocikkek.py; `if not kiirt or forras_elemszam - kivett != kiirt`: KapuHiba, szamitas/szotari_sece.py); jóváhagyta: DT1375
+s4.p7.tabla_cim.heber.csak_strong.kivett	KOD_NYERS	valódi: nyers kód (Strong-szám vagy motívum-azonosító) az olvasói szövegben; ugyanaz az eset, mint a már listán álló s4.p7.tabla_cim.heber.csak_strong sor (a szónak nincs szótári alakja: `if tabla.szo.alak is None`, megjelenites/md/szocikkek.py); jóváhagyta: DT1375
+s5.hid.nincs_szo	SZAM_EGYEZTETES	zaj: n=0 mellett a hívás nem fut le (a mondat csak `if db` feltétellel áll, hid_bekezdes, megjelenites/md/lxx.py); jóváhagyta: DT1375
+s5.osszesites.nincs_szo	SZAM_EGYEZTETES	zaj: n=0 mellett a hívás nem fut le (`if sz.nincs_szo`, megjelenites/md/lxx.py); jóváhagyta: DT1375

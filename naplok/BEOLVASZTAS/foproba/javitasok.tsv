@@ -1,0 +1,2 @@
+# Két fázis közti javítás, tételenként (FUTOLAP.md 3. pont; foproba.py javit). `fajta`: sor = egy naplózott csere visszavonása | kod = egy commit az eszkozok/ alatt. `azonosito`: sor: <lánc>/<azon>; kod: a commit. `tabla`, `sorkulcs`: a naplósor két mezője szó szerint (kod: „-”). `fajlok`: minden fájl, amelyet a javítás írhat, szóközzel; se több, se kevesebb. `jovahagyta`: név és nap
+lepes	fajta	azonosito	tabla	sorkulcs	fajlok	indok	jovahagyta

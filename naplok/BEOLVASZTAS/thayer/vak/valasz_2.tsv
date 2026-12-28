@@ -1,0 +1,250 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	jobb	masik_hibas	jobb_hibatlan	alap	indok
+249	B	igen	igen	szövegkörnyezet	a sor eleji nyitó zárójelnek nincs párja
+250	B	igen	igen	TAGNT Filem 1:24	Λουκᾶς a Filemonban áll; Fil 1:24 versben nincs
+251	B	igen	igen	TAGNT Mt 9:33	ἐθαύμασαν a versben, 9:8 és 15:31 közé illik
+252	B	igen	nem	szövegkörnyezet	a másik csonka; itt is összetapadt „πρωιearly”, zárójel hiányzik
+253	B	igen	igen	szövegkörnyezet	a [ET] webes fordításlink maradéka, magyar szövegben értelmetlen
+254	A	igen	igen	TAGNT Jn 18:5	Ἰούδας a versben, sorrend jó; a 18:3-at a 18:2ff már fedi
+255	B	igen	igen	szövegkörnyezet	Szophoklész, Philoktétész; antik szerző
+256	A	igen	igen	szövegkörnyezet	προ után fölösleges, pár nélküli nyitó zárójel
+257	B	igen	igen	szövegkörnyezet	a [ET] linkmaradék; az 5, 6 után sincs
+258	A	igen	nem	szövegkörnyezet	a másik csonka; itt is összetapadt „πρωιMar 15:1”
+259	A	nem	igen	szövegkörnyezet	Diodórosz a görög névsorhoz illik; Diodorus latinosan is használatos
+260	B	igen	igen	szövegkörnyezet	a sor eleji nyitó zárójelnek nincs párja
+261	B	igen	igen	szövegkörnyezet	Mk 7:24 és Lk 4:26 között kiesett hely; üres „, ;” csonka
+262	B	nem	igen	szövegkörnyezet	idézeten belüli belső idézőjel magyarul »…«
+263	B	igen	igen	szövegkörnyezet	Jel 2:9 után két üres hivatkozáshely, a jelölés helyénvaló
+264	A	igen	igen	szövegkörnyezet; héber szókészlet	böjtölni = צוּם; a záró nun betűcsere
+265	B	igen	igen	szövegkörnyezet	a ῆ előtti zárójelnek nincs párja
+266	A	igen	igen	TAGNT Mt 13:49	συντελείᾳ τοῦ αἰῶνος a versben, 13:40 és 24:3 között
+267	A	igen	igen	TAGNT Lk 7:40	ἔχω σοί τι εἰπεῖν szó szerint itt áll
+268	A	igen	igen	szövegkörnyezet	hiányzó szóköz a kiadásszám és a görög szó között
+269	A	igen	igen	szövegkörnyezet	2Kor 12:5 után kiesett hely, az angolban is üres
+270	B	igen	igen	TAGNT Jn 3:8	γεγεννημένος ἐκ τοῦ πνεύματος, 3:6 után egyedül ez illik
+271	A	igen	igen	TAGNT Filem 1:11	ἄχρηστον a Filemonban áll; Fil 1:11 versben nincs
+272	A	igen	igen	szövegkörnyezet	ApCsel 4:17 és Ef 6:9 között két kiesett hely
+273	A	igen	igen	szövegkörnyezet	a zárójeles magyarázat előtt kiesett az igehelye
+274	B	igen	igen	szövegkörnyezet	a ης előtti zárójelnek nincs párja
+275	B	igen	igen	szövegkörnyezet	Szophoklész, Aiasz; antik szerző
+276	A	igen	igen	TAGNT ApCsel 23:24	τε a versben, 23:10 és 24:5 közé illik
+277	A	igen	igen	TAGNT Jn 8:59	λίθους … βάλωσιν ἐπ᾽ αὐτόν a versben; előtte a 8:1 csonka
+278	A	igen	igen	szövegkörnyezet	a másikból hiányzik az állítmány, a „szóra” csonka
+279	A	igen	igen	TAHOT Józs 21:45; Zak 1:13	főnév áll elöl, jelző utána
+280	A	igen	igen	szövegkörnyezet	ApCsel 2:7 és 28:4 között kiesett hely
+281	B	igen	igen	TAGNT Filem 1:14	ἀνάγκην a Filemonban áll; Fil 1:14 versben nincs
+282	B	igen	nem	szövegkörnyezet	szóköz helyreállt, de a 8 utáni zárójel és mondathatár hiányzik
+283	B	igen	igen	TAGNT Filem 1:14	ἑκούσιον a Filemonban áll; Fil 1:14 versben nincs
+284	B	igen	igen	szövegkörnyezet	Aiszkhülosz, Eumeniszek; antik szerző
+285	A	igen	igen	szövegkörnyezet	Zsid 10:7 után két kiesett hely, az angolban is üres
+286	B	igen	igen	szövegkörnyezet	Róm 8:1 és 2Kor 10:2 között két kiesett hely
+287	B	igen	igen	TAGNT Fil 1:18	εἴτε … εἴτε ige nélkül a Filippiben; Filem 1:18-ban csak εἰ δέ
+288	A	igen	igen	szövegkörnyezet	Szophoklész, Élektra; mellette Polübiosz is magyaros
+289	A	igen	igen	szövegkörnyezet	Ján 5:15 és 6:41 között kiesett hely
+290	B	igen	igen	szövegkörnyezet	antik szerző, Hérodotosz mellett
+291	B	igen	igen	TAGNT Mk 16:10	ἀπήγγειλεν a 16:10-ben áll, a 16:1-ben nincs
+292	A	igen	igen	TAGNT Filem 1:18	ἠδίκησεν a Filemonban áll; Fil 1:18 versben nincs
+293	B	igen	igen	szövegkörnyezet; héber nyelvtan	העולם הזה: a mutató névmás a főnév után áll
+294	B	igen	igen	TAGNT Filem 1:14	ὡς κατὰ ἀνάγκην a Filemonban áll; Fil 1:14 versben nincs
+295	A	igen	igen	szövegkörnyezet; héber szókészlet	kereskedő = סֹחֵר; a dalet betűcsere
+296	A	igen	igen	TAHOT 2Kir 10:6; 2Sám 11:15	a versekben ויכתב előzi meg a לאמר szót
+297	A	igen	igen	TAGNT Filem 1:5	ἔχεις ... πίστιν a Filemonban áll; Fil 1:5 versben nincs
+298	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+299	A	igen	igen	szövegkörnyezet	antik szerző, „Szophoklésztől kezdve”
+300	B	igen	igen	szövegkörnyezet; héber nyelvtan	birtokos szerkezet: גרי elöl, הצדק utána
+301	A	igen	igen	szövegkörnyezet	a „szóra” állítmány nélkül csonka
+302	A	igen	igen	szövegkörnyezet	Róm 8:1 és 2Kor 10:2 között két kiesett hely
+303	A	igen	igen	szövegkörnyezet	Jel 2:9 után két kiesett hely
+304	A	igen	igen	TAGNT ApCsel 15:2	στάσεως … οὐκ ὀλίγης a versben, a στάσις példája
+305	B	nem	igen	szövegkörnyezet	egész mondatnyi értelmezés, magyar idézőjel jobb; félidézőjel elfogadható
+306	B	igen	igen	szövegkörnyezet	a [ET] linkmaradék az Ignatius-hely után
+307	A	igen	nem	szövegkörnyezet	a nyitó zárójel pár nélküli; a kettős vessző viszont megmaradt
+308	A	igen	igen	szövegkörnyezet	csonka „6:()” után kiesett hely, Ján 13:6 előtt
+309	B	igen	igen	TAGNT Jn 9:15	ἐπέθηκεν ἐπὶ τοὺς ὀφθαλμούς a versben
+310	A	nem	igen	szövegkörnyezet	magyar idézőjel jobb; a szomszéd tagok félidézőjelesek, egységesítendő
+311	B	igen	igen	szövegkörnyezet	Szophoklész, Oidipusz király; Thuküdidész mellett
+312	A	igen	igen	szövegkörnyezet	hiányzó szóköz a kiadásszám és a görög szó között
+313	B	igen	igen	szövegkörnyezet	Jel 7:1 és 9:12 között kiesett hely
+314	B	nem	igen	szövegkörnyezet	kiegészített mondat, magyar idézőjel jobb; a párja félidézőjeles
+315	B	igen	igen	szövegkörnyezet	Szophoklész, Élektra 369; nem Szophista-hely
+316	A	igen	igen	TAGNT ApCsel 11:30	Βαρναβᾶ a versben, 11:22 és 12:25 között
+317	B	igen	igen	TAGNT Jn 6:22	πλοιάριον a 6:22-ben áll, a 6:1-ben nincs
+318	A	igen	igen	TAGNT ApCsel 21:2	ἀνήχθημεν a versben, a 21-es fejezet helye
+319	egyforma	nem	igen	szövegkörnyezet	Aelianus latin, Ailianosz görögös alak; magyarul mindkettő használatos
+320	B	nem	igen	szövegkörnyezet	névjelentés; mindkét jelölés elfogadható, a magyar idézőjel szabályosabb
+321	B	igen	nem	szövegkörnyezet	a έος előtti zárójel fölösleges; az (οῦς előtti is megmaradt
+322	B	igen	igen	TAGNT Mt 18:19	πατρός μου τοῦ ἐν οὐρανοῖς, 18:14 után illik
+323	A	igen	igen	TAHOT 2Móz 26:32	a versben מצפים זהב a sorrend
+324	B	igen	igen	szövegkörnyezet	Pindarosz a magyar alak; Pindaros félig átírt
+325	B	igen	igen	szövegkörnyezet	1Kor 9:18 és 2Kor 8:18 között két kiesett hely
+326	B	igen	igen	szövegkörnyezet	Szophoklész Élektrájának szkholionja; antik szerző
+327	A	igen	igen	szövegkörnyezet	a εως előtti zárójelnek nincs párja
+328	B	igen	igen	TAHOT Jer 31:31	a versben ברית חדשה a sorrend
+329	A	igen	igen	szövegkörnyezet	a felsorolás többi tagja is עליון; az alef betűcsere
+330	B	nem	igen	szövegkörnyezet	Diodórosz a magyar alak; Diodorus latinosan is használatos
+331	A	igen	igen	TAGNT ApCsel 23:24	τε a versben, 23:10 és 24:5 között
+332	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+333	B	igen	igen	szövegkörnyezet	Lk 9:56 és 11:30 között kiesett hely
+334	A	igen	igen	TAGNT Filem 1:2	συστρατιώτῃ a Filemonban áll; Fil 1:2 versben nincs
+335	A	igen	igen	szövegkörnyezet	feloldott cím, szóköz és kettőspont; a másik összetapadt
+336	B	igen	igen	szövegkörnyezet	Hésziodosz a magyar alak; Hesiod angol
+337	A	nem	igen	szövegkörnyezet	Diodórosz Polübiosz mellett egységes; Diodorus is létező alak
+338	A	igen	nem	szövegkörnyezet	a másik csonka; itt is hiányos „Additions to” és „Latinmensam”
+339	B	igen	igen	TAGNT Filem 1:10	δεσμοῖς a Filemonban áll; Fil 1:10 versben nincs
+340	A	igen	igen	TAHOT Ézs 6:10	a versben השמן לב a sorrend
+341	B	igen	igen	szövegkörnyezet	az 1Ján-hely után két kiesett hivatkozás
+342	B	igen	igen	szövegkörnyezet	a szomszédos „ship” így jelölt, a másik keveri
+343	A	igen	igen	TAGNT Filem 1:10	παρακαλῶ ... περί a Filemonban áll; Fil 1:10 versben nincs
+344	A	igen	igen	TAGNT Mt 7:24	ὁμοιωθήσεται a 7:24-ben áll, a 7:1-ben nincs
+345	B	igen	igen	TAHOT Jób 30:23	a versben בית מועד לכל חי a sorrend
+346	A	igen	igen	TAGNT Lk 1:71	ἐχθρῶν az 1:71-ben áll, az 1:1-ben nincs
+347	B	igen	igen	szövegkörnyezet	a „szóra” állítmány nélkül csonka
+348	B	igen	igen	szövegkörnyezet	a [ET] linkmaradék a Kelemen-hely után
+349	A	igen	igen	szövegkörnyezet	a másik nyitójele fordított ékezet
+350	A	igen	igen	TAGNT Jn 17:17	ὁ λόγος ὁ σός szó szerint itt áll
+351	B	igen	igen	TAHOT 2Krón 23:20	a versben שרי המאות: שר áll elöl
+352	B	igen	igen	szövegkörnyezet	magyar alak; „Sophocles-tól” ragozása is hibás
+353	A	igen	igen	szövegkörnyezet	a [ET] linkmaradék a Teaching-hely után
+354	A	igen	igen	TAGNT 1Kor 14:4	ἑαυτὸν / ἐκκλησίαν οἰκοδομεῖ, tárgyesettel; sorrend jó
+355	A	igen	igen	TAGNT Filem 1:6	ἐνεργής a Filemonban áll; Fil 1:6 versben nincs
+356	A	igen	igen	TAGNT Mk 15:39	ὁ παρεστηκώς a versben, Jn 18:22 előtt
+357	B	igen	igen	TAHOT 3Móz 21:10; 4Móz 35:25	a versben הכהן הגדול a sorrend
+358	A	igen	igen	szövegkörnyezet	„add” után kiesett hely, 1Móz 37:27 előtt
+359	A	igen	igen	szövegkörnyezet	az οῦς előtti zárójelnek nincs párja
+360	A	igen	igen	szövegkörnyezet	Lk 11:42-44 után kiesett hely; a következő rész is csonka
+361	A	igen	igen	TAGNT Jn 8:59	λίθους ἵνα βάλωσιν ἐπ᾽ αὐτόν; előtte a 8:1 csonka
+362	B	igen	igen	szövegkörnyezet	Aiszkhülosz, Hérodotosz mellett
+363	B	igen	igen	szövegkörnyezet	három nyitó zárójelhez három záró kell, nem négy
+364	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+365	B	nem	igen	szövegkörnyezet	angol kifejezés idézése, magyar idézőjel illik
+366	A	igen	igen	szövegkörnyezet	a [ET] linkmaradék az Ignatiosz-hely után
+367	B	igen	igen	szövegkörnyezet	a szomszédos „szétvágni” így jelölt, a másik keveri
+368	B	igen	igen	TAGNT Filem 1:6	ἐνεργής a Filemonban áll; Fil 1:6 versben nincs
+369	A	igen	igen	szövegkörnyezet	a megelőző „kő”, „szikla” így jelölt, a másik keveri
+370	B	igen	igen	TAGNT Filem 1:1	συνεργῷ a Filemonban áll; Fil 1:1 versben nincs
+371	A	igen	igen	szövegkörnyezet	a εως előtti zárójelnek nincs párja
+372	B	igen	igen	TAGNT Filem 1:16	ὑπὲρ δοῦλον a Filemonban áll; Fil 1:16 versben nincs
+373	A	igen	igen	szövegkörnyezet	kettőspontos alak egységes a 20,5-tel; [ET] linkmaradék
+374	A	igen	igen	TAGNT Zsid 3:17	τεσσεράκοντα ἔτη, meddig kérdésre; 3:10 után illik
+375	B	igen	igen	szövegkörnyezet	a είας előtti zárójelnek nincs párja
+376	A	igen	igen	szövegkörnyezet	a ῆς előtti zárójelnek nincs párja
+377	A	igen	igen	TAHOT 1Móz 22:12	a versben תשלח ידך אל a sorrend
+378	B	igen	igen	TAHOT 1Krón 29:17	a versben בישר לבבי: ישר áll elöl
+379	B	igen	igen	szövegkörnyezet	a nyitó zárójel sehol nem záródik
+380	A	nem	igen	szövegkörnyezet	gyökjelentés; félidézőjel is elfogadható
+381	B	igen	igen	szövegkörnyezet	Szophoklész, Aiszkhülosz mellett
+382	B	igen	igen	szövegkörnyezet	Hésziodosz, Munkák 600; Hesiod angol alak
+383	B	nem	igen	szövegkörnyezet	műcím idézőjelben, magyar alakja jobb
+384	A	igen	igen	TAGNT Róm 3:8	ποιήσωμεν τὰ κακά, pontosan a többes névelős alak
+385	B	igen	nem	szövegkörnyezet	a másik csonka; itt is összetapadt „πρωιearly”
+386	B	igen	igen	TAGNT Mt 3:13	Ἰορδάνην a versben, 3:5 és 4:15 között
+387	B	igen	igen	TAGNT Lk 1:71	ἐχθρῶν az 1:71-ben áll, az 1:1-ben nincs
+388	A	igen	igen	szövegkörnyezet	antik szerző a görög névsorban
+389	A	igen	igen	TAGNT Filem 1:16	ὡς δοῦλον a Filemonban áll; Fil 1:16 versben nincs
+390	A	igen	igen	TAGNT Jel 9:20	πληγαῖς a versben, 9:18 és 11:6 között egyedül ez
+391	A	igen	igen	szövegkörnyezet	Arisztophanész, Xenophón mellett
+392	B	igen	igen	szövegkörnyezet; héber nyelvtan	ירושלים של מעלה: a név áll elöl
+393	B	igen	igen	TAGNT Jn 9:15	ἐπέθηκεν ἐπὶ τοὺς ὀφθαλμούς a versben
+394	A	igen	igen	szövegkörnyezet	a τος előtti zárójelnek nincs párja
+395	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+396	A	igen	igen	szövegkörnyezet; héber szókészlet	húros hangszeren játszani = נגן; a másikban nun betűcsere
+397	B	nem	igen	szövegkörnyezet	mondatnyi értelmezés, magyar idézőjel jobb
+398	A	igen	igen	TAGNT Filem 1:7	χαρὰν πολλήν a Filemonban áll; Fil 1:7 versben nincs
+399	B	igen	igen	szövegkörnyezet	a [ET] linkmaradék; az előző két hely után sincs
+400	B	igen	igen	szövegkörnyezet	Sztrabón a magyar alak; Strabón félig átírt
+401	A	nem	igen	szövegkörnyezet	szó szerinti kifejezés, magyar idézőjel jobb
+402	A	igen	igen	TAGNT Filem 1:12	ἀνέπεμψα a Filemonban áll; Fil 1:12 versben nincs
+403	B	igen	igen	szövegkörnyezet	Mk 7:11 és Zsid 7:2 között kiesett hely
+404	B	igen	igen	TAGNT Filem 1:18	εἰ + felszólító mód a Filemonban áll; Fil 1:18 versben nincs
+405	A	igen	igen	TAGNT Jel 2:16	ἔρχομαί σοι ταχύ a versben, 2:5 és 3:11 között
+406	B	igen	igen	szövegkörnyezet	a [ET] linkmaradék az Ignatius-hely után
+407	B	igen	igen	szövegkörnyezet	Mt 22:2kk. és Lk 12:36 között két kiesett hely
+408	B	igen	igen	TAGNT Mt 6:32	τὰ ἔθνη = pogányok, a versben; sorrend jó
+409	B	nem	igen	TAHOT 5Móz 7:14	hímnem, majd nőnem, mint a versben; felsorolásként a fordított is érthető
+410	B	igen	igen	TAGNT Lk 4:11	πρὸς λίθον τὸν πόδα, a 4-es fejezet helye
+411	B	igen	igen	szövegkörnyezet	antik szerző, Platón mellett
+412	A	igen	igen	TAGNT Jel 6:8	ἵππος a versben, 6:4kk. és 9:7 között
+413	A	igen	igen	szövegkörnyezet	a ης előtti zárójel fölösleges
+414	A	nem	igen	szövegkörnyezet	jegyzetcím, magyar idézőjel illik
+415	A	igen	igen	szövegkörnyezet	Mt 5:39 után kiesett hely, utána „stb.”
+416	B	igen	igen	TAGNT Filem 1:24	Ἀρίσταρχος a Filemonban áll; Fil 1:24 versben nincs
+417	B	igen	igen	szövegkörnyezet	ApCsel 8:18 és 9:31 között kiesett hely
+418	B	igen	igen	TAGNT Filem 1:24	Δημᾶς a Filemonban áll; Fil 1:24 versben nincs
+419	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+420	B	igen	igen	szövegkörnyezet	ApCsel 24:15 és 1Kor 15:12 között két kiesett hely
+421	B	igen	igen	szövegkörnyezet	„under the phrase” után kiesett a szótári címszó
+422	A	igen	igen	TAGNT Filem 1:12	τὰ ἐμὰ σπλάγχνα a Filemonban áll; Fil 1:12 versben nincs
+423	A	igen	igen	szövegkörnyezet	a [ET] linkmaradék; az 51, 1 után sincs
+424	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+425	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+426	A	igen	igen	TAHOT Zsolt 1:1	אשרי áll elöl, utána a személy
+427	B	nem	nem	szövegkörnyezet	magyar idézőjel jobb, de a vessző az idézőjelen kívülre való
+428	B	igen	igen	TAGNT Jel 18:19	κλαίοντες a versben, 18:15 után illik
+429	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölésmaradék
+430	A	igen	igen	TAGNT Lk 7:40	ἔχω σοί τι εἰπεῖν szó szerint itt áll
+431	B	igen	igen	szövegkörnyezet	„a kifejezésnél” után kiesett a szótári címszó
+432	B	igen	igen	szövegkörnyezet	a ας előtti zárójelnek nincs párja
+433	B	igen	igen	szövegkörnyezet	Mt 6:25 és Mk 14:25 között két kiesett hely
+434	A	nem	nem	szövegkörnyezet	magyar idézőjel jobb, de a vessző az idézőjelen kívülre való
+435	B	igen	igen	TAGNT 2Tim 4:14	ἀποδώσει κατὰ τὰ ἔργα a versben; előtte a 4:1 csonka
+436	A	igen	igen	szövegkörnyezet	Démoszthenész, antik szónok
+437	B	igen	igen	szövegkörnyezet	Démoszthenész, Platón mellett
+438	B	igen	nem	szövegkörnyezet	a másikból kiesett 1Kor 14:15; itt is összetapadt „νοι1Co”
+439	B	igen	igen	szövegkörnyezet	ApCsel 20:18 után, új ige előtt kiesett hely
+440	A	igen	igen	szövegkörnyezet	a εως előtti zárójelnek nincs párja
+441	B	igen	igen	szövegkörnyezet	a „szóra” állítmány nélkül csonka
+442	A	igen	igen	TAGNT Jel 9:19	οὐραὶ ὅμοιαι ὄφεσιν a versben, 9:10 és 11:1 között
+443	A	igen	igen	szövegkörnyezet	Arisztophanész, antik szerző
+444	B	igen	igen	TAHOT 5Móz 6:4	יהוה אלהינו a sorrend; megfelel a κύριος ὁ Θεός-nak
+445	A	igen	igen	szövegkörnyezet	Euripidész, Hekabé 295
+446	A	igen	igen	szövegkörnyezet	antik szerző, Aiszkhülosz és Platón között
+447	A	igen	nem	szövegkörnyezet	a másik csonka; itt is összetapadt „πρωιὁ”
+448	B	igen	igen	TAGNT ApCsel 12:6	ἐτήρουν τὴν φυλακήν, a τί tárgy példája
+449	A	igen	igen	TAHOT 2Móz 30:11	az ige megelőzi az אל elöljárót
+450	A	igen	igen	szövegkörnyezet	a ης előtti zárójelnek nincs párja
+451	A	igen	igen	TAGNT Filem 1:9	νυνί a Filemonban áll; Fil 1:9 versben nincs
+452	A	igen	igen	TAGNT 1Jn 2:7	ἀπ᾽ ἀρχῆς a 2:7-ben áll, a 2:1-ben nincs
+453	A	igen	igen	szövegkörnyezet	Zsid 7:20(21) után kiesett hely
+454	B	igen	igen	TAGNT Mt 28:10	ἀπαγγείλατε τοῖς ἀδελφοῖς, 28:8 után, részes esettel
+455	B	igen	igen	TAHOT Zsolt 118:25	a versben הושיעה נא a sorrend
+456	egyforma	igen	nem	TAHOT 4Móz 12:8	a versben פה אל־פה és ige; mindkét változat szórendje rossz
+457	A	igen	igen	szövegkörnyezet	νήπιοι ἐν Χριστῷ után kiesett az igehelye
+458	B	igen	igen	szövegkörnyezet; héber szókészlet	átok = קללה, nem כללה; a névelő is kell
+459	A	igen	igen	TAGNT Mt 7:26	ὁμοιωθήσεται a versben, szenvedő alak
+460	B	igen	igen	TAGNT Filem 1:22	χαρισθήσομαι a Filemonban áll; Fil 1:22 versben nincs
+461	B	igen	igen	szövegkörnyezet	Aelian angol alak; Ailianosz elfogadott átírás
+462	egyforma	nem	igen	szövegkörnyezet	Aelianus latin, Ailianosz görögös alak; magyarul mindkettő használatos
+463	B	igen	igen	szövegkörnyezet	Aelian angol alak; Ailianosz elfogadott átírás
+464	egyforma	nem	igen	szövegkörnyezet	Aelianus latin, Ailianosz görögös alak; magyarul mindkettő használatos
+465	B	igen	igen	TAGNT ApCsel 21:31	ὅλη Ἰερουσαλήμ szó szerint itt áll
+466	B	igen	igen	TAGNT Filem 1:9	ὡς Παῦλος a Filemonban áll; Fil 1:9 versben nincs
+467	A	igen	igen	TAGNT Jel 18:16	βύσσινον a versben, 18:12 és 19:8 között
+468	A	igen	igen	TAGNT Filem 1:23	συναιχμάλωτος a Filemonban áll; Fil 1:23 versben nincs
+469	B	igen	igen	szövegkörnyezet	Lk 10:21 után két kiesett hely
+470	A	igen	igen	szövegkörnyezet	1Kor 2:1 után kiesett hely, utána mondatvég
+471	B	igen	igen	szövegkörnyezet	az ή előtti zárójelnek nincs párja
+472	A	nem	igen	szövegkörnyezet	angol szó idézése, magyar idézőjel illik
+473	B	igen	igen	szövegkörnyezet	a „szóra” állítmány nélkül csonka
+474	B	igen	igen	szövegkörnyezet; héber nyelvtan	בעיני áll elöl, utána a személy
+475	A	igen	igen	TAGNT Filem 1:22	ἐλπίζω ὅτι a Filemonban áll; Fil 1:22 versben nincs
+476	A	igen	igen	szövegkörnyezet	(R G) után kiesett hely; a szomszéd kihagyások is így jelöltek
+477	A	igen	igen	szövegkörnyezet	Szophoklész, Aiasz 149
+478	A	igen	igen	TAGNT Filem 1:18	ἐλλόγα a Filemonban áll; Fil 1:18 versben nincs
+479	A	igen	igen	szövegkörnyezet	„the deep sea” értelme: a tenger mint mélység; a másik birtokviszonya téves
+480	B	nem	igen	szövegkörnyezet	a közmondás jelentése teljes mondat, magyar idézőjel jobb
+481	A	igen	igen	szövegkörnyezet	a [ET] linkmaradék a Kelemen-hely után
+482	A	nem	nem	szövegkörnyezet	magyar idézőjel jobb, de a vessző az idézőjelen kívülre való
+483	B	igen	igen	szövegkörnyezet	ἦσαν καθήμενοι után kiesett az igehelye
+484	A	igen	igen	TAGNT Filem 1:24	συνεργοί a Filemonban áll; Fil 1:24 versben nincs
+485	A	igen	igen	szövegkörnyezet	Mt 26:60 és 28:2 között kiesett hely
+486	A	igen	igen	szövegkörnyezet	Lk 1:1 után kiesett hely, 6:27 előtt
+487	A	igen	igen	szövegkörnyezet	Hóreb = חורב, a folytatás is Hórebet mond
+488	B	igen	igen	szövegkörnyezet	a „szóra” állítmány nélkül csonka
+489	B	igen	igen	TAGNT Filem 1:8	παρρησίαν ἔχων a Filemonban áll; Fil 1:8 versben nincs
+490	A	igen	igen	TAGNT Filem 1:8	ἀνῆκον a Filemonban áll; Fil 1:8 versben nincs
+491	A	igen	igen	szövegkörnyezet	Aelian angol alak; Ailianosz a görög névsorhoz illik
+492	A	igen	igen	TAGNT Filem 1:6	κοινωνία τῆς πίστεως a Filemonban áll; Fil 1:6 versben nincs
+493	B	igen	igen	szövegkörnyezet	a ητος előtti zárójelnek nincs párja
+494	A	igen	igen	TAGNT ApCsel 21:2	ἀνήχθημεν a versben, a 21-es fejezet helye
+495	B	igen	igen	TAGNT Filem 1:4	τῷ θεῷ μου a Filemonban áll; Fil 1:4 versben nincs
+496	B	igen	nem	szövegkörnyezet	a másikból kiesett 1Kor 14:15; itt is összetapadt „νοι1Co”

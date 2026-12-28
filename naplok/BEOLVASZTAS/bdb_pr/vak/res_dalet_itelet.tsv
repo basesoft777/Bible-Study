@@ -1,0 +1,28 @@
+vak_azon	A	B	jobb	bizonyitek
+res_dalet-001	hibas	hibas	B	1Kir 13:34, Sefaria שׁמד: (+ מֵעַל־פְּנֵי הָאֲדָמָה); a B betűi jók, sorrendje fordított
+res_dalet-002	hibas	hibas	B	Náh 1:14, Sefaria זרע: יִזָּרַע; a B ר-e jó, de ז helyett ו
+res_dalet-003	hibas	hibas	B	1Móz 2:7, Sefaria אֲדָמָה: (עָפָר מִן־הָא׳); a B betűi jók, de a sorrend fordított, a geres elszakadt
+res_dalet-004	hibas	hibas	egyforma	Sefaria: נְוָלִי (Dán 2:5; 3:29); a ד és a ר egyaránt idegen a szó végén
+res_dalet-005	hibas	jo	B	a gyök גדשׁ, arámi גְּדַשׁ
+res_dalet-006	hibas	hibas	egyforma	a szó כִּכְּרִין (Ezsd 7:22 כַּכְּרִין); az A-ban a ר hibás, a B-ben a két szótag fordított sorrendű
+res_dalet-007	hibas	hibas	A	Eszt 1:4, Sefaria מַלְכוּת: כְּבוֹד; az A ד-ja jó, de כ helyett ב
+res_dalet-008	jo	hibas	A	אָפַד és אֵפוֹד, a szövegkörnyezet szerint
+res_dalet-009	hibas	hibas	B	a „nő” ellentéte זָכָר (1Móz 1:27; 4Móz 5:3), Sefaria: opp. זָכָר; a B ר-e jó, de כ helyett ב
+res_dalet-010	hibas	hibas	A	Ezsd 6:9 דִּכְרִין; az A betűi jók, de a szó második fele elszakadt és a דִּכְּ elé került
+res_dalet-011	hibas	hibas	B	2Sám 22:11 וַיִּרְכַּב עַל־כְּרוּב; a B betűi jók, sorrendje fordított
+res_dalet-012	jo	hibas	A	1Kir 6:17 javítása: לִפְנֵי הַדְּבִיר
+res_dalet-013	hibas	hibas	B	1Krón 21:27, Sefaria: חַרְבּוֹ אֶל־נְדָנָהּ; a B betűi jók, sorrendje fordított
+res_dalet-014	hibas	jo	B	a címszó בַּרְבֻּר, targumi ברברי
+res_dalet-015	hibas	hibas	B	Jer 50:36 חֶרֶב אֶל־הַבַּדִּים; a B betűi jók, sorrendje fordított
+res_dalet-016	hibas	jo	B	késői héber יֵצֶר הָרַע, „evil inclination”
+res_dalet-017	jo	hibas	A	arámi סִידָא mész, a gyök שׂיד
+res_dalet-018	hibas	hibas	B	1Móz 4:3, Sefaria פְּרִי: פְּרִי הָאֲדָמָה; a B betűi jók, sorrendje fordított
+res_dalet-019	hibas	hibas	A	a „woman” ellentéte זָכָר, Sefaria: all opp. זָכָר; az A ר-e jó, de כ helyett ב
+res_dalet-020	hibas	hibas	B	1Móz 29:3, Sefaria עַל: מֵעַל פִּי הַבְּאֵר; a B betűi jók, sorrendje fordított
+res_dalet-021	hibas	jo	B	a templom דְּבִיר-je (1Kir 6)
+res_dalet-022	jo	hibas	A	Zsolt 31:21 מֵרִיב לְשֹׁנוֹת
+res_dalet-023	jo	hibas	A	Dán 7:11 לִיקֵדַת, „burning”
+res_dalet-024	hibas	jo	B	a szócikk עֲדֻלָּם-ot vezeti le belőle
+res_dalet-025	hibas	hibas	B	2Kir 14:13, Sefaria פִּנָּה: שַׁעַר הַפּ׳; a B betűi jók, sorrendje fordított, a geres elszakadt
+res_dalet-026	hibas	hibas	egyforma	Ezsd 7:22 כַּכְּרִין; az A-ban a ר hibás, a B-ben a két szótag fordított sorrendű
+res_dalet-027	hibas	jo	B	a címszó אֹרֶן (Ézs 44:14), többes száma ארנים

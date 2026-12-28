@@ -1,0 +1,43 @@
+# proveniencia: scope=a kötés-csoport vak mintájának kulcsa, mag 20261224; olvasónak nem adható | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_szakasz_hu.tsv@672d195535bf + adat/forditasok.tsv@10107ce484ff | ts=2026-12-24
+azon	csoport	nyelv	strong	sorszam	hanyadik	regi	uj	jo_valasz	helyes
+K001	KOT	angol	H4427	3	1	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	2	uj
+K002	KONTROLL-KOT	angol	H3318	45	1	אֶל־הַיָּ֫מָּה	(kontroll)	1	mai
+K003	KOT	angol	H5378	6	1	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	1	uj
+K004	KOT	angol	H5378	6	1	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	2	uj
+K005	KOT	angol	H3605	6	1	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	1	uj
+K006	KONTROLL-KOT	angol	H6357	2	1	פִּטְדַת־כּוּשׁ	(kontroll)	1	mai
+K007	KOT	angol	H0834	19	1	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	2	uj
+K008	KOT	angol	H2266	15	1	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	2	uj
+K009	KOT	angol	H3018	4	1	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	2	uj
+K010	KONTROLL-KOT	angol	H1763	3	1	מִן־קֳדָם	(kontroll)	1	mai
+K011	KOT	angol	H2561	2	1	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	1	uj
+K012	KOT	angol	H2022	2	1	הוֺרֵיעָֿד	הוֺרֵי עָד	2	uj
+K013	KONTROLL-KOT	angol	H2266	6	1	אל־אחותה	(kontroll)	1	mai
+K014	KOT	angol	H6440	71	1	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	2	uj
+K015	KONTROLL-KOT	angol	H7725	60	1	אֶת־פְּנֵי	(kontroll)	1	mai
+K016	KONTROLL-KOT	angol	H3027	33	6	עַל־יְדֵי	(kontroll)	1	mai
+K017	KOT	angol	H0834	19	1	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	1	uj
+K018	KOT	angol	H4210	2	1	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	2	uj
+K019	KOT	magyar	H1768	teljes/forditas_hu	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	1	uj
+K020	KOT	angol	H5144	4	1	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	1	uj
+K021	KOT	magyar	H5377	sz5/forditas_hu	1	אַליַֿשִּׁאֲךָ	אַל־יַשִּׁאֲךָ	2	uj
+K022	KOT	angol	H3014	3	1	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	1	uj
+K023	KOT	angol	H7980	5	1	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	1	uj
+K024	KOT	magyar	H3789	sz8/forditas_hu	1	אֶתהָֿאָרֶץ	אֶת־הָאָרֶץ	1	uj
+K025	KOT	angol	H3254	9	1	כלאֿשׁרהֿיה	כל־אשׁר־היה	2	uj
+K026	KONTROLL-KOT	angol	H6310	6	1	עִם־פִּיו	(kontroll)	1	mai
+K027	KOT	angol	H0220	2	1	כלבֿהמה	כל־בהמה	2	uj
+K028	KONTROLL-KOT	angol	H2102	6	1	עַל־רֵעֵהוּ	(kontroll)	1	mai
+K029	KOT	angol	H1961	30	1	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	2	uj
+K030	KOT	angol	H7737	4	1	פֶּןתִּֿשְׁוֶהלֿוֺ	פֶּן־תִּשְׁוֶה־לוֺ	1	uj
+K031	KOT	angol	H1980	15	1	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	1	uj
+K032	KOT	angol	H7186	6	1	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	2	uj
+K033	KONTROLL-KOT	angol	H1588	2	1	גַּן־עֻזָּא	(kontroll)	2	mai
+K034	KONTROLL-KOT	angol	H0168	5	1	אֶת־הַמִּשְׁכָּן	(kontroll)	1	mai
+K035	KOT	angol	H3426	7	1	אםיֿשׁךנֿא	אם־ישׁך־נא	2	uj
+K036	KOT	angol	H3423	15	1	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	2	uj
+K037	KONTROLL-KOT	angol	H3605	5	1	בכל־עיר	(kontroll)	1	mai
+K038	KOT	angol	H4136	9	1	אלמֿול	אל־מול	1	uj
+K039	KOT	angol	H6903	12	1	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	2	uj
+K040	KOT	angol	H1878	4	1	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	2	uj
+K041	KONTROLL-KOT	angol	H1121	11	1	בֶּן־רְמַלְיָהוּ	(kontroll)	2	mai

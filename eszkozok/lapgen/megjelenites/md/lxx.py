@@ -5,6 +5,7 @@ Minden látható mondat a sablontáblából jön (`s5.*`); a szöveg a lapmodell
 """
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.szocikkek import szo_nevelovel
+from lapgen.szamitas.hatastortenet import szam_rag
 from lapgen.szamitas.lxx import GorogFajta, Itelet
 from lapgen.szoveg import prov
 
@@ -29,7 +30,7 @@ def hid_bekezdes(ny, m):
     sz = m.szamlalo
     n = sz.osszes()
     if m.nincs_gorog:
-        return ny.s('s5.hid', mondatok=(nincs_gorog_mondat(ny, sz),))
+        return ny.s('s5.hid', mondatok=(nincs_gorog_mondat(ny, sz, m.heber_db == 1),))
     mondatok = [ny.s('s5.hid.n', n=n)]
     par_n = sz.egyezo + sz.szocsalad + sz.eltero
     par_vers = par_n + m.par_minusz   # a párral bíró szó versei: a görögből hiányzó is (F278, HF42)
@@ -48,21 +49,24 @@ def hid_bekezdes(ny, m):
         mondatok.append(ny.s('s5.hid.nincs_par.tobbi' if nevek else 's5.hid.nincs_par.mind', n=sz.nincs_par))
     # önálló, ponttal záródó mondatok: az `s5.hid` szóközzel fűzi őket (F241r; a régi `s5.hid.tobbi` vesszővel és
     # „és”-sel fűzte, és pontot tett utánuk: „… nem állapítja meg. és 1 verset … nem párosít..”)
-    mondatok.extend(ny.s(k, n=db) for k, db in (('s5.hid.fuggoben', sz.fuggoben), ('s5.hid.szamozas', sz.szamozas),
-                                                 ('s5.hid.minusz', sz.minusz)) if db)
+    nincs_szo = 's5.hid.nincs_szo.egy_szo' if m.heber_db == 1 else 's5.hid.nincs_szo'   # DT-F241dno, 7.
+    mondatok.extend(ny.s(k, n=db) for k, db in (('s5.hid.fuggoben', sz.fuggoben), (nincs_szo, sz.nincs_szo),
+                                                 ('s5.hid.szamozas', sz.szamozas), ('s5.hid.minusz', sz.minusz)) if db)
     if par_n:
         mondatok.append(ny.s('s5.hid.kov', jelzo=jelzo(ny, m.fok)))   # a számok a fenti mondatokban (Z13 O32)
     return ny.s('s5.hid', mondatok=tuple(mondatok))
 
 
-def nincs_gorog_mondat(ny, sz):
+def nincs_gorog_mondat(ny, sz, egy_szo=False):
     """A görög szó nélküli motívum mondata (DT1028, 3A; a régi `olvasoi_kovetkeztetes.lxx`, `nincs_gorog`, a
     következtetés nélkül, Z13 O32). Görög szó nélkül minden eltérő vers a `nincs_par`-ba kerül (a régi „saját görög
     szóval”); a függőben és a számozás miatt nem párosított vers a régi `egyeb` szerint együtt áll."""
     if sz.egyezo or sz.szocsalad:
         raise ValueError('5.: görög szó nélkül egyező vagy szócsaládos vers nem lehet')
+    nincs_szo = 's5.hid.nincs_gorog.nincs_szo.egy_szo' if egy_szo else 's5.hid.nincs_gorog.nincs_szo'
     reszek = tuple(ny.s(k, n=db) for k, db in (('s5.hid.nincs_gorog.sajat', sz.nincs_par + sz.eltero),
                                                 ('s5.hid.nincs_gorog.minusz', sz.minusz),
+                                                (nincs_szo, sz.nincs_szo),
                                                 ('s5.hid.nincs_gorog.egyeb', sz.fuggoben + sz.szamozas)) if db)
     tobbi = ny.s('s5.hid.nincs_gorog.tobbi', elemek=reszek) if reszek else ny.s('s5.hid.nincs_gorog.egyik_sem')
     return ny.s('s5.hid.nincs_gorog', n=sz.osszes(), tobbi=tobbi)
@@ -117,6 +121,13 @@ def magyarazat(ny, sorok):
     return ny.s('s5.magyarazat.tobb_sor' if tobb_sor else 's5.magyarazat')
 
 
+def _itelet(ny, itelet, egy_szo):
+    """Az ítélet cellája; a „nincs szó” egyetlen héber szónál egyes számban áll (DT-F241dno, 7.)."""
+    if itelet is Itelet.NINCS_SZO and egy_szo:
+        return ny.s('s5.itelet.nincs_szo.egy_szo')
+    return ny.s(ny.kulcs('s5.itelet', itelet.value))
+
+
 def megjelenit(iro, modell, keret, forrasok):
     ny = keret.ny
     K.szakasz_cim(iro, keret, AZONOSITO)
@@ -128,11 +139,11 @@ def megjelenit(iro, modell, keret, forrasok):
     iro.tabla_elvalaszto(len(_FEJLEC))
     for sor in modell.sorok:
         iro.tabla_sor((ny.s('s5.vers', vers=sor.vers), _lxx(ny, sor), _heber(ny, sor.heber), _gorog(ny, sor.gorog),
-                       ny.s(ny.kulcs('s5.itelet', sor.itelet.value))))
+                       _itelet(ny, sor.itelet, modell.heber_db == 1)))
     iro.ures()
     iro.sor(magyarazat(ny, modell.sorok))
     iro.ures()
-    mondatok = osszesites(ny, modell.szamlalo)
+    mondatok = osszesites(ny, modell.szamlalo, modell.heber_db == 1)
     if mondatok:
         iro.sor(ny.s('s5.osszesites', mondatok=mondatok))
         iro.ures()
@@ -145,7 +156,7 @@ _OSSZ_ESET = (Itelet.EGYEZO, Itelet.SZOCSALAD, Itelet.ELTERO, Itelet.MINUSZ)
 _OSSZ_KULON = (Itelet.FUGGOBEN, Itelet.SZAMOZAS)
 
 
-def osszesites(ny, sz):
+def osszesites(ny, sz, egy_szo=False):
     """Az 5. szakasz összegsorának mondatai: az esetfajták a nem nullás számokkal (a pár nélküli eset a keret
     végén), a függőben maradt és a számozás miatt nem párosítható eset külön mondatban (mindkettő: egy mondat),
     ha van; mondat nem kezdődik számjeggyel (#92/#93)."""
@@ -165,6 +176,9 @@ def osszesites(ny, sz):
     else:
         mondatok += [ny.s(ny.kulcs('s5.osszesites', it.value), n=getattr(sz, it.value))
                      for it in _OSSZ_KULON if getattr(sz, it.value)]
+    if sz.nincs_szo:
+        kulcs = 's5.osszesites.nincs_szo.egy_szo' if egy_szo else 's5.osszesites.nincs_szo'
+        mondatok.append(ny.s(kulcs, n=sz.nincs_szo))
     return tuple(mondatok)
 
 
@@ -193,6 +207,11 @@ def _szo_mondat(ny, mondat, szo_nagy):
     # a szó helyeinek és verseinek száma eltér (a tartomány két verse egy hely): a mondat mindkettőt mondja (F241-D23 M1)
     hely = not (mondat.helyek is None or mondat.helyek == n)
     kul = {'h': mondat.helyek} if hely else {}
+    # a szópáros formula neve (DT-F241dnm, #24); görög szó nélküli motívumnál az általános ág fut (DT-F241dno, 8.)
+    if mondat.nev_tars is not None and not hely and mondat.gorog_db:
+        kulcs = 's4.p6.szo.nincs_par.nev.egy_szo' if mondat.gorog_db == 1 else 's4.p6.szo.nincs_par.nev'
+        return ny.s(kulcs, nev=nev, n=n, k=mondat.nev_tars_versek,
+                    rag=ny.nev('szamrag', szam_rag(mondat.nev_tars_versek)), tars=szo_nevelovel(ny, mondat.nev_tars))
     if not mondat.van_par:
         reszek = ((ny.s('s4.p6.resz.mas', n=sz.nincs_par + sz.eltero),) if sz.nincs_par + sz.eltero else ()) + tuple(
             ny.s(k, n=getattr(sz, m)) for k, m in _RESZ_NINCS_PAR if getattr(sz, m))

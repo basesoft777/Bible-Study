@@ -295,7 +295,15 @@ class PontcimLapiMeres(unittest.TestCase):
 
     def test_nev_szerinti_kivetel_a_regi_kimenet(self):    # H3334/4+7; kibontott cím: H1602/5, H7667/6
         hu = 'Qal perfectum 3. hímnemű egyes szám צָרַר Hós 4:19; — köt vagy felköt, a dagasztóteknőkről 2Móz 12:34 (E)'
-        self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False, ('BDB7254', 'Qal/-/-')), 'szűkös, szorongatott, szorult helyzetben van')
+        # F241-KI23.7: a H3334 kivétele adat, nem kód (naplok/BEOLVASZTAS/bdb_jel/folt/cimke.patch): a cím a címketáblában áll, és a
+        # glossza abból jön; a kódbeli kivételtábla üres
+        gyoker = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+        with open(os.path.join(gyoker, 'adat', 'szotar_szakasz_cimke.tsv'), encoding='utf-8', newline='') as f:
+            cimkek = [x.rstrip('\r').split('\t') for x in f.read().split('\n')]
+        cimke = [x[5] for x in cimkek if x[:4] == ['BDB', 'H3334', 'BDB7254', 'Qal/-/-']]
+        self.assertEqual(cimke, ['szűkös, szorongatott, szorult helyzetben van'])
+        self.assertEqual(KL._szakasz_glossza('Qal', cimke[0], hu, False, ('BDB7254', 'Qal/-/-')), cimke[0])
+        self.assertEqual(KL._PONTCIM_REGI_KIMENET_KIVETEL, {})
         self.assertEqual(KL._szakasz_glossza('Qal', None, hu, False), 'köt vagy felköt, a dagasztóteknőkről')
         hu = 'Niph`al גִּבּוֺרִים מָגֵן נִגְעַל 2Sám 1:21 a hősök pajzsa bemocskolódott RVm VB Kirkp. de < elvettetett, elhajíttatott (utálattal) Dr'
         self.assertIsNone(KL._kibontott_cim('Niph`al', hu, False, ('BDB1713', "Niph'al/-/-")))   # a közös utószűrő viszi el (kivétel nélkül)

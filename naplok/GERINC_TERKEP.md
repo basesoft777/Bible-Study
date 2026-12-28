@@ -1,4 +1,4 @@
-# GENERÁLT: gerinc_terkep.py | scope=TAHOT-teljes+TAGNT-teljes | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv | bemenet=adat/motivumok.tsv@45aa0a7a1b,adat/elofordulasok.tsv@b99dc01807,adat/jeloltek.tsv@611eeae11d,adat/grammatikai_strongok.tsv@6339df44f4,konkordancia/TAHOT_kivonat.tsv@a337d3c858,konkordancia/TAGNT_kivonat.tsv@d3ae4ed4a2,konkordancia/Konyv_normalizalo_tabla.tsv@19e4d1bd58,eszkozok/gerinc_terkep.py@56240fb67a,eszkozok/gerinc_kartya.py@a36f96b341,eszkozok/gerinc_szuro.py@24690476cb,eszkozok/general.py@ade00f5f11,eszkozok/lekerdez.py@a975bfa109,eszkozok/strong_util.py@46bc09c70a,tanulmanynevek@7214858e10 | ts=2026-12-20T12:42Z
+# GENERÁLT: gerinc_terkep.py | scope=TAHOT-teljes+TAGNT-teljes | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv | bemenet=adat/motivumok.tsv@ada92e660a,adat/elofordulasok.tsv@5b49582d4c,adat/jeloltek.tsv@db6c9a21b1,adat/grammatikai_strongok.tsv@6339df44f4,konkordancia/TAHOT_kivonat.tsv@a337d3c858,konkordancia/TAGNT_kivonat.tsv@d3ae4ed4a2,konkordancia/Konyv_normalizalo_tabla.tsv@19e4d1bd58,eszkozok/gerinc_terkep.py@56240fb67a,eszkozok/gerinc_kartya.py@a36f96b341,eszkozok/gerinc_szuro.py@24690476cb,eszkozok/general.py@ade00f5f11,eszkozok/lekerdez.py@0c43e136ec,eszkozok/strong_util.py@46bc09c70a,tanulmanynevek@7214858e10 | ts=2026-12-28T17:34Z
 
 # Prioritási térkép — hol sűrűsödnek a feldolgozatlan gerinc-találatok
 
@@ -38,7 +38,7 @@ A `szuretlen_tag` arány azt mutatja, a motívum új találatainak mekkora hány
 | Motívum | Szűrt találat | Szűretlen tag | `szuretlen_tag` arány | Nyitva |
 |---|---|---|---|---|
 | ANTROP-001 | 432 | 1027 | 70% | 0 |
-| HAMART-001 | 58 | 1130 | 95% | 0 |
+| HAMART-001 | 59 | 1129 | 95% | 0 |
 | ISTENTISZT-001 | 10 | 0 | 0% | 0 |
 | KIRALY-001 | 225 | 643 | 74% | 0 |
 | MENNY-001 | 0 | 5496 | 100% | 0 |

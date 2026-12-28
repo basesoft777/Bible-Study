@@ -1,0 +1,22 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_kiertekel.py — kézzel nem szerkesztendő
+# scope=vak minta csoportonként | forras=vak/valasz_*.tsv, vak/kulcs.tsv | ts=2026-12-23
+csoport	minta	uj_jobb	arany	regi_jobb	egyforma	nem_eldontheto	uj_jobb_es_regi_hibas	uj_hibatlan
+en:beszuras	15	15	100,0%	0	0	0	15	0
+en:filemon	50	49	98,0%	1	0	0	49	49
+en:jel	50	50	100,0%	0	0	0	50	50
+en:potlas	50	50	100,0%	0	0	0	50	50
+en:versszam	13	13	100,0%	0	0	0	13	13
+hu:alaki:et_torles	50	50	100,0%	0	0	0	50	50
+hu:alaki:idezojel	50	46	92,0%	2	2	0	11	39
+hu:alaki:nevalak	50	47	94,0%	0	3	0	20	47
+hu:alaki:zarojel_szokoz	4	4	100,0%	0	0	0	4	3
+hu:arva_jel	50	50	100,0%	0	0	0	50	50
+hu:b78:egyeb	37	34	91,8%	2	1	0	26	32
+hu:b78:heber_betu	18	18	100,0%	0	0	0	18	16
+hu:b78:zarojel	50	50	100,0%	0	0	0	50	48
+hu:filemon	50	50	100,0%	0	0	0	50	50
+hu:heber_sorrend	50	48	96,0%	1	1	0	47	46
+hu:jel	50	50	100,0%	0	0	0	50	50
+hu:ketseges_nev	43	42	97,6%	0	0	1	15	42
+hu:potlas	50	50	100,0%	0	0	0	50	50
+hu:versszam	13	13	100,0%	0	0	0	13	13

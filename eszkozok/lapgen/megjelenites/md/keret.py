@@ -42,6 +42,18 @@ def blokk_zar(iro, keret, azonosito, lap_vege=False):
         iro.ures()
 
 
+def melleklet_ok_cim(ny, ok, vizsgalat=None):
+    """Egy kizárási ok címe a kizárt versek mellékletében. Ha az egyenként elbírált versek címe ugyanazt a horgonyt
+    adná, mint egy csoportosan kizárt oké (azonos ok és versszám; a `vizsgalat` csoportos okai), a cím kimondja az
+    egyenkénti elbírálást: két azonos alcímnél a hivatkozás a rossz listára vinne (DT-F241dnz). Csoportosan kizárt
+    oknál a `vizsgalat` None."""
+    cim = ny.s('kz.ok_cim', ok=ok.ok, n=ok.versszam)
+    if vizsgalat is None or cim_horgony(cim) not in {cim_horgony(ny.s('kz.ok_cim', ok=o.ok, n=o.versszam))
+                                             for o in vizsgalat.csoport_okok}:
+        return cim
+    return ny.s('kz.ok_cim.egyen', ok=ok.ok, n=ok.versszam)
+
+
 def olvasoi_bekezdes(iro, szoveg):
     """Olvasói bekezdés: a sor végén a láthatatlan jelölővel, utána üres sor."""
     iro.sor(szoveg, OLVASOI_JEL)

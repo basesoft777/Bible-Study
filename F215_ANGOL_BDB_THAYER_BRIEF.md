@@ -11,7 +11,7 @@ ag: claude/f215-angol-bdb-thayer-357f75
 ad: az olvasó angol Thayer-blokkja a thayer_forras_javitas mind a 15 beszúrását tartalmazza; az angol BDB hivatkozás-javításáról mérés igazolja, hogy a DB szövege már a javított; a fogyasztók listája a nyers táblák olvasóiról
 kovetkezo: "Te: a draft PR átnézése; merge az orkesztrátoré"
 munka: adat
-olvas: [CLAUDE.md, NYITOTT_FELADATOK.md, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/thayer_jelolt/thayer_bemenet.py, eszkozok/bdb_jelolt/szakasz_bemenet.py, adat/thayer_forras_javitas.tsv, adat/bdb_forras_javitas.tsv]
+olvas: [CLAUDE.md, NYITOTT_FELADATOK.md, eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/thayer_jelolt/thayer_bemenet.py, eszkozok/bdb_jelolt/szakasz_bemenet.py, adat/thayer_forras_javitas.tsv, archivum/bdb_egyreteg/bdb_forras_javitas.tsv]
 ir: [eszkozok/olvaso_szerver/lekerdezesek.py, eszkozok/olvaso_szerver/teszt_olvaso_szerver.py, eszkozok/olvaso_szerver/teszt_angol_javitott.py, eszkozok/olvaso_szerver/README.md, naplok/F215_jelentes.md, F215_ANGOL_BDB_THAYER_BRIEF.md]
 lezarva_osszegzes: "angol Thayer: a 15 beszúrás a lekérdezésben (thayer_forras_javitas a DB-ből), 15 Strong változott; angol BDB: a hivatkozás-javítás a DB szövegében már benne van, 0 Strong változott, teszt őrzi"
 fugg: []

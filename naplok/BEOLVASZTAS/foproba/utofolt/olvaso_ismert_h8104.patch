@@ -1,0 +1,41 @@
+diff --git a/eszkozok/teszt_olvaso_bdb.py b/eszkozok/teszt_olvaso_bdb.py
+index de66d2e67..5f598f577 100644
+--- a/eszkozok/teszt_olvaso_bdb.py
++++ b/eszkozok/teszt_olvaso_bdb.py
+@@ -72,9 +72,9 @@ class Kapu(unittest.TestCase):
+                          ([], [tuple(self.m[k] for k in O.KULCS)]))
+ 
+     def test_a_csonka_h8104_nincs_a_listan(self):
+-        """A H8104 Qal 1.b magyarja csonka (HIBA): a 29-es jelzést a lista nem fedheti."""
++        """A H8104 Qal 1.b csonka magyarjának 29-es jelzését (HIBA) a lista nem fedi; a pótlás utáni 32-es áll rajta."""
+         self.assertEqual({r['jelzes'] for r in self.sorok if r['strong'] == 'H8104' and r['lepes'] == 'jeloles'},
+-                         {'elveszett hivatkozás: 8', 'elveszett hivatkozás: 1'})
++                         {'elveszett hivatkozás: 8', 'elveszett hivatkozás: 1', 'elveszett hivatkozás: 32'})
+ 
+     def test_hibas_lista_megall(self):
+         jo = ['jel', 'H0001', 'hu', 'több […]', 'VÁRT', 'ok', '0' * 16]
+diff --git a/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv b/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
+index 3fe2914b8..e7a97e398 100644
+--- a/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
++++ b/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
+@@ -1,4 +1,4 @@
+-# A zarolista.py --bdb-olvaso ismert, megítélt jelzései lépésenként, jelzésenként egy sor; HIBA nem lehet a listán. ujjlenyomat = sha1(strong, nyelv, jelzes, régi bekezdés, új bekezdés; 0-bájttal elválasztva) első 16 jegye | scope=a teljes BDB, 8090 szócikk | forras=próbamenet: c 5839129d9→cfdcaf754 (ítélet: naplok/BEOLVASZTAS/bdb_igehely/zaro/osszevet_itelet.tsv, szavanként), jel cfdcaf754→49ba30dd3, adatok 49ba30dd3→aad3cc9d7, jeloles aad3cc9d7→138cde487 (ítélet: naplok/BEOLVASZTAS/olvasojelek/JELENTES.md) | ts=2026-12-27
++# A zarolista.py --bdb-olvaso ismert, megítélt jelzései lépésenként, jelzésenként egy sor; HIBA nem lehet a listán. ujjlenyomat = sha1(strong, nyelv, jelzes, régi bekezdés, új bekezdés; 0-bájttal elválasztva) első 16 jegye | scope=a teljes BDB, 8090 szócikk | forras=próbamenet: c 5839129d9→cfdcaf754 (ítélet: naplok/BEOLVASZTAS/bdb_igehely/zaro/osszevet_itelet.tsv, szavanként), jel cfdcaf754→49ba30dd3, adatok 49ba30dd3→aad3cc9d7, jeloles aad3cc9d7→138cde487 (ítélet: naplok/BEOLVASZTAS/olvasojelek/JELENTES.md); a jeloles H8034 74-es és H8104 32-es sora a nyolcadik lista beírása után mérve (naplok/BEOLVASZTAS/foproba/OSSZEILLESZTES.md) | ts=2026-12-27
+ lepes	strong	nyelv	jelzes	itelet	indok	ujjlenyomat
+ c	H0082	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	be98c7eae752eeea
+ c	H0082	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	c203bd1ab1cbc313
+@@ -668,12 +668,13 @@ jeloles	H7931	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	24884f
+ jeloles	H7979	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	0bd4777efeb20536
+ jeloles	H7992	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	b0c372f7147656fb
+ jeloles	H8033	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	6ba4468425c3a3b1
+-jeloles	H8034	hu	elveszett hivatkozás: 74	VÁRT	angol ismétlés tűnt el	d0bbfb63fd1ab330
++jeloles	H8034	hu	elveszett hivatkozás: 74	VÁRT	angol ismétlés tűnt el	b58b0c7a740c2b32
+ jeloles	H8085	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	cd5161892b36b304
+ jeloles	H8085	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	126d203f20f6d211
+ jeloles	H8085	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	a2fddbc309e65cfb
+ jeloles	H8104	hu	elveszett hivatkozás: 8	VÁRT	angol ismétlés tűnt el	64dbeed9bafd958e
+ jeloles	H8104	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	ad1e5fcd7cb7f951
++jeloles	H8104	hu	elveszett hivatkozás: 32	VÁRT	angol ismétlés tűnt el (a H8104 pótlása után)	66f7d382102cd89d
+ jeloles	H8121	hu	elveszett hivatkozás: 6	VÁRT	a szöveg a saját pontjához került	56a84ca3d3793e79
+ jeloles	H8121	hu	elveszett hivatkozás: 32	VÁRT	angol ismétlés tűnt el	5e6eb99c47eab47f
+ jeloles	H8121	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	998e71426cd380f3

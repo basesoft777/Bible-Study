@@ -1,4 +1,4 @@
-# proveniencia: scope=manual | forras=f22/valaszok/sonnet/Ezs.jsonl, f22/versmegfeleltetes.tsv, f22/versmegfeleltetes_kezi.tsv, f22/versosszevonas.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/Karoli_1908.tsv | ts=manual (csak Sonnet, DT-F22c: nincs C futásnapló; az API (Batch)-futásnak nincs lekérdezés-időbélyege) | modell-kimenet, javaslat: nem lekérdezés-eredmény; minden link `alacsony` (egy modell, nincs egyezés); a strong a TAHOT-ból, modell nem írja | előállítás: eszkozok/karoli_strong/egyesit.py
+# proveniencia: scope=manual | forras=f22/valaszok/sonnet/Ezs.jsonl, f22/valaszok/sonnet/Ezs_javito.jsonl, f22/versmegfeleltetes.tsv, f22/versmegfeleltetes_kezi.tsv, f22/versosszevonas.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/Karoli_1908.tsv | ts=manual (csak Sonnet, DT-F22c: nincs C futásnapló; az API (Batch)-futásnak nincs lekérdezés-időbélyege) | modell-kimenet, javaslat: nem lekérdezés-eredmény; minden link `alacsony` (egy modell, nincs egyezés); a strong a TAHOT-ból, modell nem írja | előállítás: eszkozok/karoli_strong/egyesit.py
 vers	hu_sorszam	hu_szo	er_sorszam	er_szo	strong	bizonyossag	forras
 Ézs 1:1	1	Ésaiásnak	2	יְשַֽׁעְיָ֣הוּ	H3470	alacsony	S
 Ézs 1:1	2	Ámós	4	אָמ֔וֹץ	H0531	alacsony	S
@@ -16420,6 +16420,7 @@ vers	hu_sorszam	hu_szo	er_sorszam	er_szo	strong	bizonyossag	forras
 Ézs 43:22	3	sem	2	לֹא	H3808	alacsony	S
 Ézs 43:22	4	engem	4	י	H9030	alacsony	S
 Ézs 43:22	5	hívtál	5	קָרָ֖אתָ	H7121	alacsony	S
+Ézs 43:22	6	segítségül	5	קָרָ֖אתָ	H7121	alacsony	S
 Ézs 43:22	7	Jákób	6	יַֽעֲקֹ֑ב	H3290	alacsony	S
 Ézs 43:22	8	hanem	7	כִּֽי	H3588	alacsony	S
 Ézs 43:22	9	megfáradtál	8	יָגַ֥עְתָּ	H3021	alacsony	S

@@ -13,12 +13,13 @@ döntése): a kereszthivatkozásból vizsgált helyek indoklása a Minősítés 
 A jelöltek és a csoportlista igehelyei a Károli-fájl kulcsai: a könyv rövidítése úgy áll, ahogy az adatban
 (a normalizáló táblán nem megy át; könyvnév-alias a kódban nincs).
 """
+import os
 import re
 
 from lapgen import szokincs
-from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.bemenet.jegyzek import BemenetHiba, Tabla
 from lapgen.ertekek import Dontes  # noqa: F401 (a réteg neve is)
-from lapgen.szoveg import Igehely, SzovegHiba
+from lapgen.szoveg import Igehely, Strong, SzovegHiba
 
 _JELOLT_OSZLOPOK = ('id', 'igehely', 'forras_kereses', 'dontes', 'indoklas', 'jelolt_tipus')
 _ELOFORDULAS_JELOLT = 'elofordulas'
@@ -37,6 +38,9 @@ _STRONG_HALO = 'strong'
 _STRONG_EGYUTT_HALO = 'strong_egyutt'   # az együttes (egy versben álló) szópárok keresése; a frissességi kapu a `strong` hálón marad
 _EGYUTT_RX = re.compile(r'egy versben')
 _MERT_STRONG_RX = re.compile(r'strong=([\w+]+)')
+_SZOTAR_HALO = 'szotar'                  # a szótárak idézőhelyeinek keresése; a forrássor `scope`-ja a keresett szavak
+_SZOTAR_SCOPE_RX = re.compile(r'\bscope=([HG]\d{4}[a-z]?(?:\+[HG]\d{4}[a-z]?)*)(?=\s|$)')
+_MERES_FORRASOK = ('B08', 'B09', 'B07', 'B55', 'B19', 'B21')   # a mérések forrásfájljai (a mellékletben olvasói névvel)
 
 
 def tartomany_versei(igehely_kod):
@@ -68,8 +72,21 @@ class Jelolt:
 def jeloltnaplo_tabla(b, tovabbi=()):
     """A B04 egyetlen hozzáférési pontja (GK-01): a döntésnapló táblája a közös oszlopokkal, és a hívó által kért
     további oszlopokkal (pl. a motívumközi jelöltek `cel_id` mezője). A réteg minden B04-olvasója (az
-    előfordulás-jelöltek, a kereszthivatkozásos jelöltek, a motívumközi jelöltek) ezt hívja."""
-    return b._tabla('B04', oszlopok=_JELOLT_OSZLOPOK + tuple(o for o in tovabbi if o not in _JELOLT_OSZLOPOK))
+    előfordulás-jelöltek, a kereszthivatkozásos jelöltek, a motívumközi jelöltek) ezt hívja.
+
+    Itt marad ki a lapról az a kereszthivatkozásból jött előfordulás-jelölt, amelynek utalását sem a Károli-KH
+    megerősített szintje, sem a TSK nem igazolja (`kereszthiv.jelolt_kimarad`; F241-KI23.26): a sor semelyik
+    szakaszban és összegben nem szerepel. A beolvasott tábla közös és változatlan; a szűrt tábla új objektum."""
+    tabla = b._tabla('B04', oszlopok=_JELOLT_OSZLOPOK + tuple(o for o in tovabbi if o not in _JELOLT_OSZLOPOK))
+    return b.egyszer(('B04_szurt', id(tabla)), lambda: _szurt(b, tabla))
+
+
+def _szurt(b, tabla):
+    from lapgen.bemenet import kereszthiv as kh_be   # körkörös import ellen
+    i_tipus, i_forras, i_hely = (tabla.oszlop(o) for o in ('jelolt_tipus', 'forras_kereses', 'igehely'))
+    return Tabla(tabla.fejlec, [sor for sor in tabla.sorok
+                                if sor[i_tipus] != _ELOFORDULAS_JELOLT
+                                or not kh_be.jelolt_kimarad(b, sor[i_forras], sor[i_hely])])
 
 
 def b04_jeloltek(b, motivum):
@@ -164,16 +181,20 @@ def b56_okok(b, motivum):
 # --- B05: a teljesség-mérés pillanatképe ----------------------------------------------------------------------------
 
 class Kereses:
-    """A teljesség-mérés egy keresése (hálója): a kulcsa, a megvizsgált versek száma és a mérés forrássora."""
-    __slots__ = ('kulcs', 'versszam', 'forrassor')
+    """A teljesség-mérés egy keresése (hálója): a kulcsa, a megvizsgált versek, azok száma és a mérés forrássora."""
+    __slots__ = ('kulcs', 'versek', 'versszam', 'forrassor', 'strongok', 'forrasok')
 
-    def __init__(self, kulcs, versszam, forrassor):
-        self.kulcs, self.versszam, self.forrassor = kulcs, versszam, forrassor
+    def __init__(self, kulcs, versek, forrassor, strongok=(), forrasok=()):
+        self.kulcs, self.versek, self.versszam, self.forrassor = kulcs, versek, len(versek), forrassor
+        # a forrássorban megnevezett keresett szavak (a szótári keresésnél) és a megnevezett források
+        # B-azonosítói (a névtábla `forras` kulcsai)
+        self.strongok, self.forrasok = strongok, forrasok
 
 
 def b05_teljesseg(b, motivum, mai_strongok):
     """B05 — a teljesség-mérés pillanatképe keresésenként, az első előfordulás rendjében. Opcionális: ha a
-    motívumnak nincs mérése, az eredmény None (kimondott hiány).
+    motívumnak nincs mérése, az eredmény None (kimondott hiány). A keresések verseinek uniója a mérés minden
+    verse; a B05-öt csak ez a függvény olvassa (GK-01).
 
     Frissességi kapu: a pillanatkép a mérés idején érvényes Strong-halmazra készült. Ha a Strong-keresés
     forrássora nem nevezi meg a mért halmazt, vagy az nem a motívum mai Strong-halmaza (`mai_strongok`), a
@@ -201,7 +222,20 @@ def b05_teljesseg(b, motivum, mai_strongok):
         if halo == _STRONG_HALO and _EGYUTT_RX.search(forrassor[halo]):
             return _STRONG_EGYUTT_HALO
         return halo
-    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), len(vv), b.belso('B05', 'proveniencia', forrassor[halo]))
+    def strongok(halo):
+        m = _SZOTAR_SCOPE_RX.search(forrassor[halo])
+        return tuple(Strong(s) for s in m.group(1).split('+')) if halo == _SZOTAR_HALO and m else ()
+
+    # jegyzéksor nélküli forrásnál a mérés sora forrásnév nélkül áll a mellékletben
+    fajlok = [(b_id, os.path.basename(ut)) for b_id in _MERES_FORRASOK if b_id in b.jegyzek_azonositok()
+              for ut in b._utvonalak(b_id)]
+
+    def forrasok(halo):
+        return tuple(b.kulcs('B05', 'forras', b_id) for b_id in dict.fromkeys(
+            b_id for b_id, fajl in fajlok if fajl in forrassor[halo]))
+
+    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), frozenset(vv), b.belso('B05', 'proveniencia', forrassor[halo]),
+                         strongok(halo), forrasok(halo))
                  for halo, vv in versek.items())
 
 
@@ -212,6 +246,10 @@ class Csoportlista:
 
     def __init__(self, tabla):
         self._tabla = tabla
+
+    def sorok(self):
+        """A csoportlista sorai szótárként (oszlopnév → érték)."""
+        return self._tabla.szotarak()
 
     def tagok(self, oszlop, blokk, halo):
         """A csoport verseinek kódja rendezve: az `oszlop` értéke a `blokk`; ha a jelölés keresést (`halo`) is

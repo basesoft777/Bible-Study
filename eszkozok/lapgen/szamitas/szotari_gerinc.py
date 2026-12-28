@@ -12,6 +12,7 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen.bemenet import gerinc as G
+from lapgen.bemenet.kartya import pelda_ketes_szo
 from lapgen.szamitas.vizsgalat import adatallitas
 from lapgen.ertekek import IndokFajta, JelentesFajta, PontKetesseg
 from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, prov_fuz, proza
@@ -137,7 +138,7 @@ def _cimke_token(g, f, szotar, strong, jelentes_szam, vers, kutatoi_token):
             peldak.append((pelda.kulcs, pelda))
     tobb_token = []
     n_token = g.token_szam(vers.kod, st)
-    if peldak and n_token >= 2:
+    if peldak and pelda_ketes_szo(g, vers.kod, st):
         kulcsok = _jel_szerint(kjel, [k for k, _r in peldak])
         tobb_token.append(Indok(IndokFajta.TOBB_TOKEN, prov(
             'a BDB a verset {} szakaszban idézi (`{}` sorszam {}), de a versben a szó {} áll (`{}`), és a szótár nem '
@@ -169,7 +170,7 @@ def _cimke_token(g, f, szotar, strong, jelentes_szam, vers, kutatoi_token):
                 indokok.append(Indok(IndokFajta.FORRAS_JAVITAS, prov(
                     'a BDB forrásszövege itt a „{}” helyet idézi (sajtóhiba); javítva: {} — a javítás forrása: `{}`, '
                     'kézi sor (`hivatkozas_kezi`, `manual`; indok: a TAHOT és a szövegkörnyezet; DT381 (a))',
-                    r.idezett, r.karoli_vers, f.utvonal('B17', 1)),
+                    r.idezett, r.karoli_vers, f.utvonal('B17', 0)),
                     idezett=idezet(r.idezett)))
         p_jel = _proza_jelek(g, szotar, strong, [p_k])
         if kut_k is None:

@@ -7,6 +7,9 @@ Az átvilágítás (2026-11-02, A5/T5/G1) szerint a Károli-KH sorok egy része 
 azonosak az `Act.7.14`-ével, az `Isa.34.11`-é az `Isa.40.11`-ével. Ez az eszköz a teljes táblán méri, hány
 forrásvers hordoz ilyen másolt listát. Csak olvas; adatot nem javít (a javítás: N-F156a).
 
+A KH-listák bemenete a NYERS HunKar-tábla (`karoli_kh_mek.hunkar_nyers`), nem a mai fájl: az a KI23.3 óta rövidített (a
+kieső sorok törölve, a MEK-sorok beszúrva), abból a másolt listák nem mérhetők.
+
 Gyanús (másolt) egy forrásvers, ha
   (1) a KH-listája szó szerint megegyezik legalább egy másik forrásvers listájával, ÉS
   (2) a saját listájának egyetlen eleme sem támogatott, ÉS
@@ -60,8 +63,9 @@ def step_ref(ref):
 
 def betolt():
     """(KH-listák: forrás -> [cél], TSK-szomszédság: (könyv, fej, vers) -> {(könyv, fej, vers)})."""
+    from karoli_kh_mek import hunkar_nyers
     kh = collections.OrderedDict()
-    for m in sorok(KH):
+    for m in hunkar_nyers():
         if len(m) >= 2:
             kh.setdefault(m[0], []).append(m[1])
     norm = hu_step()

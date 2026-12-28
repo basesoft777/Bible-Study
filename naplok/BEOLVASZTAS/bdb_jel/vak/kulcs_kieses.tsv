@@ -1,0 +1,124 @@
+# proveniencia: scope=a kiesésjel vak mintája, mag 20261224; olvasónak nem adható | forras=kieses_igazolt.tsv | ts=2026-12-24
+azon	iras	fajta	tabla	kulcs	elofordulas	regi	hianyzo
+K1001	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1992|entry_id=H1992|jelentes_szam=teljes|mezo=forditas_hu	1	 ,	هُنَّ هُمْ
+K2001	szir	kontroll	adat/bdb_szakaszok.tsv	strong=H0992|sorszam=2	1	, ,	ܒܶܛܡܬܳܐ
+K1002	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	2	 )	صَغَا و ى
+K2002	szir	valodi	adat/bdb_szakaszok.tsv	strong=H3423|sorszam=2	1	, ,	ܝܺܪܶܬ
+K1003	arab	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H6705|entry_id=H6705|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	صَحْصَحَانٌ صَحْصَحٌ
+K2003	szir	valodi	adat/bdb_szakaszok.tsv	strong=H0992|sorszam=2	1	, ,	ܒܶܛܡܬܳܐ
+K1004	szir	valodi	adat/bdb_szakaszok.tsv	strong=H8574|sorszam=2	1	 ,	ܬܰܢܽܘܪܳܐ
+K2004	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H4448|entry_id=H4448|jelentes_szam=sz2|mezo=forditas_hu	1	()	ملو مَلَا
+K1005	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1975|entry_id=H1975|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	اَلْ
+K2005	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6808|entry_id=H6808|jelentes_szam=sz2|mezo=forditas_hu	1	 )	صَغَا و ى
+K1006	szir	valodi	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=4	1	, ,	ܒܰܝܢܰܝ ܒܰܝܢܳܬ በበይናት
+K2006	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	2	 ,	غير غَارَ
+K1007	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H2933|entry_id=H2933|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܛܰܡܶܡ
+K2007	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H0859|entry_id=H859|jelentes_szam=teljes|mezo=forditas_hu	2	 ,	ܐܰܢ̱ܬ݀ ܐܰܢ̱ܬ݀ܝ
+K1008	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H2603|entry_id=H2603|jelentes_szam=teljes|mezo=forditas_hu	1	 ;	ܚܰܢ
+K2008	szir	valodi	adat/bdb_szakaszok.tsv	strong=H7791|sorszam=2	1	 )	ܫܽܘܪܳܐ
+K1009	szir	valodi	adat/bdb_szakaszok.tsv	strong=H8130|sorszam=2	1	, ,	ܣܢܳܐ
+K2009	arab	valodi	adat/bdb_szakaszok.tsv	strong=H7462|sorszam=20	1	 ,	أُرْعُوَّةٌ
+K1010	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6620|entry_id=H6620|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܦܰܬܳܢܳܐ
+K2010	arab	valodi	adat/bdb_szakaszok.tsv	strong=H7743|sorszam=2	2	()	ساح ى
+K1011	szir	kontroll	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=4	1	, ,	ܒܰܝܢܰܝ ܒܰܝܢܳܬ በበይናት
+K2011	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6017|sorszam=2	1	 ;	غ
+K1012	szir	valodi	adat/bdb_szakaszok.tsv	strong=H6620|sorszam=2	1	 ,	ܦܰܬܳܢܳܐ
+K2012	szir	valodi	adat/bdb_szakaszok.tsv	strong=H1384|sorszam=2	1	, ,	ܓܒܺܝܢܳܐ
+K1013	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H3654|entry_id=H3654|jelentes_szam=sz4|mezo=forditas_hu	1	 ,	ܩܰܠܡܬܳܐ
+K2013	etiop	valodi	adat/bdb_szakaszok.tsv	strong=H6633|sorszam=2	1	 )	ጸብአ ፀብአ
+K1014	arab	kontroll	adat/bdb_szakaszok.tsv	strong=H0646|sorszam=2	1	 ,	وفاد
+K2014	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H0354|entry_id=H354|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	وَعْلٌ وَعِلٌ
+K1015	arab	valodi	adat/bdb_szakaszok.tsv	strong=H3266|sorszam=2	1	 ;	ع
+K2015	arab	valodi	adat/bdb_szakaszok.tsv	strong=H7136|sorszam=2	1	 ,	قَرَى
+K1016	arab	valodi	adat/bdb_szakaszok.tsv	strong=H0646|sorszam=2	1	 ,	وفاد
+K2016	arab	valodi	adat/bdb_szakaszok.tsv	strong=H4127|sorszam=2	1	()	مَاجَ موج
+K1017	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H4119|entry_id=H4119|jelentes_szam=sz3|mezo=forditas_hu	1	, )	ܡܰܗܪܳܐ
+K2017	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H5737|entry_id=H5737|jelentes_szam=sz4|mezo=forditas_hu	1	 ,	عَدَرَ مَعْدُور
+K1018	szir	valodi	adat/bdb_szakaszok.tsv	strong=H1000|sorszam=2	1	, )	ܒܺܝܥܬܳܐ
+K2018	arab	valodi	adat/bdb_szakaszok.tsv	strong=H0605|sorszam=2	1	 ,	سَيْف أَنِيث
+K1019	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H8297|entry_id=H8297|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	شراة
+K2019	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H3462|entry_id=H3462|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	سِنَةٌ
+K1020	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6705|sorszam=2	1	, ,	صَحْصَحَانٌ صَحْصَحٌ
+K2020	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6622|entry_id=H6622|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܦܫܰܪ
+K1021	szir	valodi	adat/bdb_szakaszok.tsv	strong=H0992|sorszam=2	1	 ,	ܒܶܛܡܬܳܐ
+K2021	szir	valodi	adat/bdb_szakaszok.tsv	strong=H6285|sorszam=2	1	, )	ܦܰܐܬܳܐ
+K1022	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1413|entry_id=H1413|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܓܰܕ
+K2022	arab	valodi	adat/bdb_szakaszok.tsv	strong=H1975|sorszam=2	2	 ,	اَلْ
+K1023	szir	valodi	adat/bdb_szakaszok.tsv	strong=H1600|sorszam=2	1	 )	ܓܥܳܐ
+K2023	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1518|entry_id=H1518|jelentes_szam=sz2|mezo=forditas_hu	1	 ;	ܓܳܚ
+K1024	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H5473|entry_id=H5473|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܣܘܓ ܣܳܓ
+K2024	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H7264|entry_id=H7264|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	رجز
+K1025	etiop	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H0116|entry_id=H116|jelentes_szam=teljes|mezo=forditas_hu	1	 :	ይእዜ
+K2025	szir	valodi	adat/bdb_szakaszok.tsv	strong=H0686|sorszam=2	1	 ,	ܐܶܨܰܪ
+K1026	szir	valodi	adat/bdb_szakaszok.tsv	strong=H8295|sorszam=2	1	 ,	ܣܪܰܛ ܣܪܶܛ
+K2026	arab	valodi	adat/bdb_szakaszok.tsv	strong=H1097|sorszam=2	1	(, 	بِلًى ܒܠܳܝ
+K1027	szir	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H1777|entry_id=H1777|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܕܰܝܳܢܳܐ
+K2027	etiop	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6633|entry_id=H6633|jelentes_szam=sz2|mezo=forditas_hu	1	 )	ጸብአ ፀብአ
+K1028	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6017|entry_id=H6017|jelentes_szam=sz2|mezo=forditas_hu	1	 ;	غ
+K2028	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H0784|entry_id=H784|jelentes_szam=teljes|mezo=forditas_hu	1	, ,	أَنَسَ
+K1029	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6953|sorszam=2	1	 ,	خَلِيفَةٌ
+K2029	szir	valodi	adat/bdb_szakaszok.tsv	strong=H7235|sorszam=2	2	 ,	ܪܒܳܐ ܪܒܺܝ
+K1030	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6705|entry_id=H6705|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	صَحْصَحَانٌ صَحْصَحٌ
+K2030	szir	kontroll	adat/bdb_szakaszok.tsv	strong=H7947|sorszam=2	1	, ,	ܫܰܠܒܳܐ
+K1031	arab	kontroll	adat/bdb_szakaszok.tsv	strong=H3266|sorszam=2	1	 )	غ
+K2031	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6705|sorszam=2	1	 ,	صَحْصَحَانٌ صَحْصَحٌ
+K1032	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6749|entry_id=H6749|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܨܰܠ
+K2032	arab	valodi	adat/bdb_szakaszok.tsv	strong=H2008|sorszam=2	2	 ,	هُنَا هَنَّا هِنَّا
+K1033	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5341|sorszam=2	1	(, 	نَاطُورٌ
+K2033	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6186|sorszam=2	1	 ,	مَعْرَكٌ مَعْرَكَةٌ
+K1034	szir	valodi	adat/bdb_szakaszok.tsv	strong=H7893|sorszam=2	1	 ,	ܫܺܝܫܳܐ
+K2034	arab	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H0354|entry_id=H354|jelentes_szam=sz2|mezo=forditas_hu	2	 ,	وَعْلٌ وَعِلٌ
+K1035	arab	valodi	adat/bdb_szakaszok.tsv	strong=H3266|sorszam=2	1	 )	غ
+K2035	szir	valodi	adat/bdb_szakaszok.tsv	strong=H3123|sorszam=2	1	 )	ܝܰܘܢܳܐ
+K1036	szir	valodi	adat/bdb_szakaszok.tsv	strong=H2630|sorszam=2	1	, ,	ܚܣܰܢ ܚܣܶܢ
+K2036	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	عيف عَافَ
+K1037	arab	valodi	adat/bdb_szakaszok.tsv	strong=H2008|sorszam=2	1	, ,	هُنَا هَنَّا هِنَّا
+K2037	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6953|entry_id=H6953|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	خَلِيفَةٌ
+K1038	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5737|sorszam=4	1	 ,	عَدَرَ مَعْدُور
+K2038	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1963|entry_id=H1963|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܗܝܟ
+K1039	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6775|entry_id=H6775|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܨܡܰܕ
+K2039	szir	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H5125|entry_id=H5125|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܢܽܘܢܳܐ
+K1040	szir	valodi	adat/bdb_szakaszok.tsv	strong=H2687|sorszam=2	1	, )	ܚܨܳܨܳܐ
+K2040	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6979|sorszam=4	1	()	قَارَ و
+K1041	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H2118|entry_id=H2118|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܙܳܚ
+K2041	szir	kontroll	adat/bdb_szakaszok.tsv	strong=H8574|sorszam=2	1	 ,	ܬܰܢܽܘܪܳܐ
+K1042	szir	valodi	adat/bdb_szakaszok.tsv	strong=H7477|sorszam=2	1	 ,	ܪܥܶܠ
+K2042	etiop	valodi	adat/bdb_szakaszok.tsv	strong=H0116|sorszam=2	1	 :	ይእዜ
+K1043	arab	valodi	adat/bdb_szakaszok.tsv	strong=H7493|sorszam=2	2	 ,	رَعِشَ رَعَشَ
+K2043	arab	valodi	adat/bdb_szakaszok.tsv	strong=H0354|sorszam=2	1	 , )	وَعْلٌ وَعِلٌ
+K1044	etiop	valodi	adat/bdb_szakaszok.tsv	strong=H7043|sorszam=3	1	 :	ቈልቈለ
+K2044	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H5125|entry_id=H5125|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܢܽܘܢܳܐ
+K1045	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H0354|entry_id=H354|jelentes_szam=sz2|mezo=forditas_hu	1	 , )	وَعْلٌ وَعِلٌ
+K2045	szir	valodi	adat/bdb_szakaszok.tsv	strong=H2344|sorszam=2	1	 )	ܚܳܠܴܐ
+K1046	arab	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H3462|entry_id=H3462|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	سِنَةٌ
+K2046	szir	kontroll	adat/bdb_szakaszok.tsv	strong=H8295|sorszam=2	1	 ,	ܣܪܰܛ ܣܪܶܛ
+K1047	szir	valodi	adat/bdb_szakaszok.tsv	strong=H0354|sorszam=2	1	 ,	ܐܰܝܠܴܐ
+K2047	szir	valodi	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=5	1	, ,	ܕ أَنْ
+K1048	arab	kontroll	adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	1	, ,	غير غَارَ
+K2048	arab	valodi	adat/bdb_szakaszok.tsv	strong=H0354|sorszam=2	1	 )	وَعْلٌ وَعِلٌ
+K1049	szir	valodi	adat/bdb_szakaszok.tsv	strong=H7947|sorszam=2	1	, ,	ܫܰܠܒܳܐ
+K2049	arab	valodi	adat/bdb_szakaszok.tsv	strong=H3543|sorszam=2	1	 ,	أَكْهَى
+K1050	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1777|entry_id=H1777|jelentes_szam=sz3|mezo=forditas_hu	1	 ,	ܕܰܝܳܢܳܐ
+K2050	szir	valodi	adat/bdb_szakaszok.tsv	strong=H4530|sorszam=2	1	, ,	ܡܶܣܰܬ
+K1051	etiop	valodi	adat/forditasok.tsv	szotar=BDB|strong=H0116|entry_id=H116|jelentes_szam=teljes|mezo=forditas_hu	1	 :	ይእዜ
+K2051	arab	valodi	adat/bdb_szakaszok.tsv	strong=H3467|sorszam=3	1	 )	س
+K1052	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H3344|entry_id=H3344|jelentes_szam=sz2|mezo=forditas_hu	1	 ,	ܝܺܩܶܕ
+K2052	szir	valodi	adat/bdb_szakaszok.tsv	strong=H1058|sorszam=2	1	 ,	ܒܟܳܐ
+K1053	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5710|sorszam=2	1	()	عدو عَدَا
+K2053	arab	valodi	adat/forditasok.tsv	szotar=BDB|strong=H2362|entry_id=H2362|jelentes_szam=sz2|mezo=forditas_hu	1	 )	حَوْرَان
+K1054	arab	valodi	adat/bdb_szakaszok.tsv	strong=H0784|sorszam=2	1	, ,	أَنَسَ
+K2054	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H5125|entry_id=H5125|jelentes_szam=sz2|mezo=forditas_hu	1	, ,	ܢܽܘܢܳܐ
+K1055	arab	valodi	adat/bdb_szakaszok.tsv	strong=H7185|sorszam=2	1	()	قَسَا ى
+K2055	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5473|sorszam=2	1	 ;	سِيَاجٌ
+K1056	szir	valodi	adat/bdb_szakaszok.tsv	strong=H4834|sorszam=2	1	 ,	ܡܪܰܥ
+K2056	szir	kontroll	adat/forditasok.tsv	szotar=BDB|strong=H1300|entry_id=H1300|jelentes_szam=sz2|mezo=forditas_hu	1	, )	ܒܰܪܩܳܐ
+K1057	etiop	valodi	adat/bdb_szakaszok.tsv	strong=H5564|sorszam=2	1	()	ሰመከ አስመከ
+K2057	szir	valodi	adat/bdb_szakaszok.tsv	strong=H2522|sorszam=3	1	 ,	ܚܰܠܳܫ
+K1058	szir	valodi	adat/bdb_szakaszok.tsv	strong=H6775|sorszam=2	1	 ,	ܨܡܰܕ
+K2058	arab	kontroll	adat/bdb_szakaszok.tsv	strong=H6705|sorszam=2	2	 ,	صَحْصَحَانٌ صَحْصَحٌ
+K1059	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5782|sorszam=2	1	, ,	غير غَارَ
+K2059	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H6658|entry_id=H6658|jelentes_szam=sz4|mezo=forditas_hu	1	, ,	ܨܕܳܐ ܨܕܺܝ
+K1060	arab	valodi	adat/bdb_szakaszok.tsv	strong=H6705|sorszam=2	2	 ,	صَحْصَحَانٌ صَحْصَحٌ
+K2060	szir	valodi	adat/bdb_szakaszok.tsv	strong=H4043|sorszam=2	1	, )	ܡܓܶܢܳܐ
+K1061	arab	valodi	adat/bdb_szakaszok.tsv	strong=H5168|sorszam=2	1	 ,	نَحْنُ ንሕነ
+K2061	szir	valodi	adat/forditasok.tsv	szotar=BDB|strong=H1300|entry_id=H1300|jelentes_szam=sz2|mezo=forditas_hu	1	, )	ܒܰܪܩܳܐ

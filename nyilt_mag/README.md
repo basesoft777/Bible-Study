@@ -5,7 +5,7 @@
 An open dataset of biblical motifs: the defining and excluding features of the motifs, their occurrences on the words of the Hebrew and Greek text, the passages examined but excluded with reasons, the relations between passages, and the decision log. One of the open data cores of the Bible Lexicon. *Magyar változat: `OLVASSEL.md`.*
 
 - **Licence:** CC BY 4.0 (`LICENSE`); the `cc_by_sa_reteg/` directory is under a separate licence, CC BY-SA 4.0. Attribution of the third-party data used, and the excluded sources: `ATTRIBUCIO.md`.
-- **DOI:** 10.5281/zenodo.24141612 — release identifier and content hash: `RELEASE.txt`.
+- **DOI:** 10.5281/zenodo.24141611 — release identifier and content hash: `RELEASE.txt`.
 - **Author:** Demeter Tamás (ORCID 0009-0005-9254-9731).
 
 ## Contents
@@ -15,17 +15,17 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 | `motivumok.tsv` | the motifs: title, definition, carrier of identity, exclusion criterion, superordinate concept, processing stage | 9 |
 | `elofordulasok.tsv` | the occurrences: passage, anchor word and its Strong's number, dictionary meaning, Károli word, provenance | 251 |
 | `beepitesi_dontesek.tsv` | the inclusion decisions, with rationale | 254 |
-| `kizarasok.tsv` | the passages examined but excluded, with reason and rationale; a summary row stands for a group | 584 |
-| `kizaras_csoportok.tsv` | every verse of the summary-row groups | 4,135 |
+| `kizarasok.tsv` | the passages examined but excluded, with reason and rationale; a summary row stands for a group | 635 |
+| `kizaras_csoportok.tsv` | every verse of the summary-row groups | 4,154 |
 | `kapcsolatok.tsv` | relations between passages within a motif | 86 |
 | `motivum_kapcsolatok.tsv` | relations between two motifs | 4 |
-| `dontesnaplo.tsv` | the editorial decisions referred to (`NYD-nnn`) | 23 |
+| `dontesnaplo.tsv` | the editorial decisions referred to (`NYD-nnn`) | 40 |
 | `visszhang_megfelelok.tsv` | the counterparts of the anchor words in the Targum, the Vulgate and the Septuagint | 231 |
 | `visszhang_tanuk.tsv` | patristic, rabbinic and Glossa Ordinaria witnesses, without quotation | 14 |
 | `vitatott_forrasok.tsv` | the peer-reviewed literature on the disputed points (bibliographic data) | 9 |
 | `sblgnt_apparatus.tsv` | the critical apparatus of the SBL Greek New Testament for the New Testament passages | 58 |
 | `forrasok_es_licencek.tsv` | the project's source inventory: licence and role in the package | 65 |
-| `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 451 |
+| `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 459 |
 | `KODKONYV.md` | the same in readable form |  |
 | `cc_by_sa_reteg/szemantikai_domenek.tsv` | semantic domains (UBS SDBH/SDGNT), **separate licence: CC BY-SA 4.0** | 231 |
 | `cc_by_sa_reteg/OLVASSEL.md` | licence and attribution of the separate layer |  |
@@ -41,8 +41,8 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 
 - 9 motifs. Closed releases: 0; earlier processing, being rewritten: 9, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 occurrences and 254 inclusion decisions.
-- 584 exclusion rows with 66 reasons: 456 passages decided one by one, and 128 summary rows standing for 4,135 verses.
-- 86 relations between passages, 4 relations between motifs, 23 public editorial decisions.
+- 635 exclusion rows with 73 reasons: 459 passages decided one by one, and 176 summary rows standing for 4,154 verses.
+- 86 relations between passages, 4 relations between motifs, 40 public editorial decisions.
 - In the echo layer: 231 counterparts, 14 witnesses, 9 disputed points and 58 apparatus notes.
 
 **Known issues:** `KNOWN_ISSUES.md`. **Methods:** `METHODS.md`.
@@ -66,9 +66,9 @@ Three questions, step by step, on the motif `HAMART-001`. The numbers in the ans
 
 ### 3. Was every place where the words of the motif occur examined?
 
-1. Among the `HAMART-001` rows of `kizarasok.tsv`, those with a filled `csoport_versszam` column are summary rows: there are 78. Each stands for a group of verses excluded for one reason: "a motívum tematikus szava áll, a lánc szava nélkül" (571 verses, word: רַע, ra‘; first verse: 1Kir 1:52); "a szó áll, de általános használatban, a lánc nélkül" (255 verses, word: חַטָּאת, chattát; first verse: 1Kir 8:36); "a szó áll, de általános használatban, a lánc nélkül" (173 verses, word: אֲדָמָה, adámá; first verse: 1Kir 7:46); and 75 further groups.
-2. `kizaras_csoportok.tsv` lists every verse of these groups (filter: `motivum_azonosito` = `HAMART-001`): 1556 verses.
-3. Together: 49 occurrences, 218 passages excluded one by one and 1556 verses excluded in groups, 1823 rows with a decision in all. The unit of counting is the row, and one row may cover several verses (for example: 1Kir 14:15-16); this total may therefore differ from the number of verses in the decision path of the lexicon page. Candidates not yet decided are not in the package; their number is given under "What is in it and what is not".
+1. Among the `HAMART-001` rows of `kizarasok.tsv`, those with a filled `csoport_versszam` column are summary rows: there are 91. Each stands for a group of verses excluded for one reason: "a motívum tematikus szava áll, a lánc szava nélkül" (571 verses, word: רַע, ra‘; first verse: 1Kir 1:52); "a szó áll, de általános használatban, a lánc nélkül" (255 verses, word: חַטָּאת, chattát; first verse: 1Kir 8:36); "a szó áll, de általános használatban, a lánc nélkül" (173 verses, word: אֲדָמָה, adámá; first verse: 1Kir 7:46); and 88 further groups.
+2. `kizaras_csoportok.tsv` lists every verse of these groups (filter: `motivum_azonosito` = `HAMART-001`): 1586 verses.
+3. Together: 49 occurrences, 220 passages excluded one by one and 1586 verses excluded in groups, 1855 rows with a decision in all. The unit of counting is the row, and one row may cover several verses (for example: 1Kir 14:15-16); this total may therefore differ from the number of verses in the decision path of the lexicon page. Candidates not yet decided are not in the package; their number is given under "What is in it and what is not".
 
 ## What is in it and what is not (the data core and the lexicon)
 
@@ -82,14 +82,14 @@ The open data core is the data layer of the lexicon; the lexicon itself (its int
 
 ## Citation and place of publication
 
-**Cite as:** Demeter Tamás (ORCID: 0009-0005-9254-9731): Bible Lexicon — open data core: biblical motifs. DOI: 10.5281/zenodo.24141612. Citation metadata: `CITATION.cff`.
+**Cite as:** Demeter Tamás (ORCID: 0009-0005-9254-9731): Bible Lexicon — open data core: biblical motifs. DOI: 10.5281/zenodo.24141611. Citation metadata: `CITATION.cff`.
 
-The canonical place of publication of the package: `https://doi.org/10.5281/zenodo.24141612`. A version is identified by the release identifier (`RELEASE.txt`: the date of the data state and the content hash), not by a development repository or a commit. The website of the lexicon: `https://biblialex.org`.
+The canonical place of publication of the package: `https://doi.org/10.5281/zenodo.24141611`. A version is identified by the release identifier (`RELEASE.txt`: the date of the data state and the content hash), not by a development repository or a commit. The website of the lexicon: `https://biblialex.org`.
 
 ## Related datasets
 
-- Károli 1908 – Strong word alignment: https://doi.org/10.5281/zenodo.24141884
-- Modernised Károli – Strong: https://doi.org/10.5281/zenodo.24141950
+- Károli 1908 – Strong word alignment: https://doi.org/10.5281/zenodo.24141883
+- Modernised Károli – Strong: https://doi.org/10.5281/zenodo.24141949
 
 The full Strong's alignment of the Károli text is in these; this package gives only the Károli counterpart of the motif word.
 

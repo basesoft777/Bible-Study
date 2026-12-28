@@ -1,0 +1,22 @@
+Vak ítéletlap (4 tétel). Tételenként külön ítéld meg az A és a B szöveget a „szó:” sorhoz: sajat (a szó saját szócikke) | szulo (szülőszócikk, amely a szót tárgyalja) | vegyes (saját és idegen is) | mas (másik szó) | nem_dont.
+Kimenet, soronként, tabulátorral: tétel, A ítélete, B ítélete, megjegyzés.
+
+### N1
+szó: Ἑλληνίς=Ἑλληνίς · N:N-F-LG · Gentile
+A: ἐλλογ-έω, (λόγος) = ἐν λόγῳ τιθέναι, 1. reckon, put to an account, Philem. 18; τινί PRyl. 243.11 (ii A.D.), etc.: - Pass., to be reckoned in, IG 9(1).61.37 (Daulis, ii A.D.), PStrassb. 1.32.10 (iii A.D.), etc. 2. metaph., impute, BGU 140.32 (ii A.D.): - Pass., Rom 5:13.
+B: Ἑλλην-ίς, Dor. Ἑλλᾱνίς, ίδος, ἡ,= fem. of Ἑλλήνιος, Pi. P. 11.50; ἀρεταὶ ἀέθλων Id. Pae. 4.23, cf. Cratin. 293, Lys. 30.18, Th. 1.35, D. 18.304, etc.; Ἑ. διάλεκτος, γλῶττα, Phld. D. 3.14. Ἑλληνίς (sc. γυνή), ἡ, Grecian woman, E. El. 1076, Men. 79. pagan woman, Jul. Ep. 112.
+
+### N2
+szó: Ἑλληνικός=Ἑλληνικός · N:A--LG · Greek
+A: ἑλίσσω or ἐλίσσω (the latter more freq. in codd. of Hom.), Att. ἑλιξό-ττω, inf. -έμεν Il. 23.309; Ion. εἰλίσσω or εἱλίσσω (εἱ. is found in codd. of Hdt. (v. infr.), but κατ-ελίσσειν Hp. Acut.(Sp.)37, κατειλίξαι Id. Morb. 2.18, al.): fut. ἑλίξω E. Ph. 711: aor. εἴλιξα Pl. Ti. 73a (εἵλ- codd., but κατ-ειλίξας IG 22.204.32); part. ἑλίξας Il. 23.466, Ion. εἰλίξας Hdt. 4.34: - Med., Il. 23.320: fut. ἑλίξομαι 17.728: aor.  […]
+B: Ἑλλην-ικός, ή, όν, Hellenic, Greek, Hdt. 4.108, etc. ἑλληνική (sc. γλῶσσα), ἡ, the Greek language, Apoc. 9.11. τὸ Ἑ. the Greeks collectively, Hdt. 7.139, al.; Greek soldiery, X. An. 1.4.13. Greek culture, D.H. 1.89: pl., Hdt. 4.78. τὰ Ἑ. the history of Greek affairs, Th. 1.97, etc.; title of works by X., Theopomp.Hist., etc.; Greek literature, App. BC 4.67. like the Greeks, οὐ.. πατρῷον τόνδ' ἐδεξάμην νόμον, οὐδ' Ἑ.  […]
+
+### N3
+szó: Ζεύς, Δίς · N:N--T · Zeus
+A: Ζεύς, ὁ, nom. Il. 1.175, al., once written Ζηύς IG 12(3).1313 (Thera), but Ζεύς ib. 1316, al.; Boeot. Δεύς (q.v.); voc. Ζεῦ Il. 1.503, etc.; gen. Διϝός BMus.Inscr. 952 (Cephallenia, vi B.C.), Διός Il. 1.63, etc.; dat. Διϝί Schwyzer 80 (Argive, from Olympia, v B.C.), Διί Il. 1.578, al., IG 12.80.12 (v B.C.), etc., contr. Δί [ῑ] Pi. O. 13.106, SIG 9, 35 (Elis, vi B.C., Syrac., v B.C., from Olympia); late Δεΐ JHS 32.167 […]
+B: ζηλ-όω, (ζῆλος): I c. acc. pers., vie with, emulate, τινα Th. 2.37, Pl. R. 553a, Michel 1007.29 (Teos, ii B.C.): - 1. Pass., Phld. Rh. 1.125S., etc.: c.acc. rei, Th. 2.64; in bad sense, to be jealous of, envy, ζηλοῖ δέ τε γείτονα γείτων Hes. Op. 23, cf. h.Cer. 168, 223, Theoc. 6.27; τὴν αὑτοῦ γυναῖκα LXX Si. 9.1: abs., to be jealous, 1Co 13:4; ζηλώσαντες through jealousy, Act 7:9. c. acc. pers., to be jealous for, LX […]
+
+### N4
+szó: Ἕλλην=Ἕλλην · N:N--LG · Greek, Gentile
+A: ἑλκόω, I 1. wound, lacerate, E. Hec. 405; ἑ. ὄνυξιν Arist. HA 630a5, etc. 2. ulcerate, βλέφαρα Hp. VM 19, al.: - Pass., of persons, to suffer from wounds or sores, Com.Adesp. 106.8, Luk 16:20; of sores, suppurate, X. Eq. 1.5. 3. make an incision in a tree, Thphr. HP 4.16.1 (Pass.), CP 3.2.2 (Pass.). II metaph., ἑ. φρένας, οἴκους, E. Alc. 878 (lyr.), Supp. 223: - Pass., τὴν διάνοιαν ἑλκοῦσθαι Ph. 2.551.
+B: Ἕλλην, ηνος, ὁ, Hellen, son of Deucalion, Hes. Fr. 7.1. Ἕλληνες, οἱ, the Thessalian tribe of which Hellen was the reputed chief, Il. 2.684. of all Greeks, Epigr. ap. Paus. 10.7.6, Hdt. 1.56, Th. 1.3, etc.; cf. Πανέλληνες. Gentiles, whether heathens or Christians, opp. Jews, LXX Is. 9.12, Ev.Jo. 7.35, etc. non-Egyptian (incl. Persians, etc.), PTeb. 5.169 (ii B.C.). pagan, Jul. Ep. 114, Eun. VS p.524B., Dam. Isid. 204, […]

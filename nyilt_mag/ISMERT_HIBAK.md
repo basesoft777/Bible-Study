@@ -2,7 +2,7 @@
 
 <!-- GENERÁLT: a Biblia-Lexikon nyílt adatmagjának exportja, a projekt adataiból generálva; kézzel nem szerkesztendő. -->
 
-*Biblia-Lexikon — nyílt adatmag · adatállapot: 2026-12-13*
+*Biblia-Lexikon — nyílt adatmag · adatállapot: 2026-12-28*
 
 Itt mondjuk ki azokat a forráshibákat, amelyeket a saját méréseink kimutattak, és azt, hogyan kezeli őket a csomag. A hiányt nem töltjük ki: ahol a forrás hibás vagy hiányos, az üres eredmény nem negatív lelet. A módszer korlátait a `MODSZER.md` 12. pontja sorolja fel.
 

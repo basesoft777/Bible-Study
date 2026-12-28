@@ -1,0 +1,14 @@
+# A rögzített bemenetek (D116, a javítókör új fejeivel). A fej csak a D115 szerinti egyetlen javítással változhat. `folt`: a fej fájára kerülő folt e mappából (a szál ága változatlan; `foproba.py`, `fa`); „-”: nincs. VART_…: még készülő ág, nélküle az éles menet megáll
+szal	ag	fej	folt	mit
+gyujto	claude/f241-egyadat-gyujto	99f624faf	-	a befagyasztott gyűjtőág
+A	claude/f241-ki23-3-szal	cb1f5a418	utofolt/a_uritett_kimarad.patch	LSJ, LXX, versmegfeleltetés, kereszthivatkozás
+B	claude/f241-ki23-4-szal	b72d64789	-	Thayer
+C	claude/f241-ki23-5-szal	381f9bd0e	utofolt/c_igehely_kivetel.patch	BDB-igehely, szórend, betű
+jel	claude/f241-ki23-7-szal	142d2655b	utofolt/jel_ujrakeszitett.patch	versszámok és jelek
+jeloles	claude/f241-ki23-21-jeloles	7b2d6000a	-	a hamis szakaszhatárok jele
+adatok	claude/f241-foproba-elokeszites	6485141de	-	adat-okok: a `claude/f241-ki16-7-elokeszites` b282db156 listája a DT564 végleges számával
+ismert	claude/f241-foproba-ismert	31fa0105a	utofolt/ismert_osszeillesztes.patch	nyolcadik beírás: a jóváhagyott ismert javítások; a folt a kapitány 2026-12-27-i döntései
+proza	claude/f241-ki16-8-elokeszites	f8d33a9df	-	próza
+foltsor	claude/f241-foproba-nevengedely	8fdffbd25	-	a hét beírás kódja egymásra illesztve, adat nélkül (a claude/f241-foproba-elokeszites 73149d5a8 fejére a további kódcommitok, a `kodcommitok.tsv` sorai szerint)
+olvaso	claude/f241-foproba-olvasojelek	f5036b9fc	-	az olvasói BDB-kapu jelzésenként, a H9004 tagolása, a H8104 javaslata
+lapgatak	claude/f241-foproba-lapgatak	320d429d8	-	a lapgenerálást megállító helyek (TEREMT-001, ALVIL-001) foltjai

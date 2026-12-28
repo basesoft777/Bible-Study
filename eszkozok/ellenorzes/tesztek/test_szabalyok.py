@@ -16,6 +16,8 @@ vagy
     python eszkozok/ellenorzes/tesztek/test_szabalyok.py
 """
 
+import contextlib
+import io
 import os
 import re
 import shutil
@@ -736,8 +738,6 @@ class E19SzakaszTeszt(unittest.TestCase):
         "H0001\tBDB17\t1\tcim\tcim\t\tH1. ab\tegyezik\n"
         "H0001\tBDB17\t2\t-/1/-\tpoint\t1\tfather\tegyezik\n"
     )
-    BDB_JAV = ("# GENERALT: teszt\n# forras: teszt\n"
-               "strong\tsorszam\tbdb_id\thiba\tszo_sorszam\telofordulas\tforras_alak\tjavitott_alak\tallapot\n")
 
     @staticmethod
     def _sz(szotar, strong, entry, n, allapot='sonnet'):
@@ -751,7 +751,6 @@ class E19SzakaszTeszt(unittest.TestCase):
                 _ir(gy, 'adat/thayer_szakaszok.tsv', self.THAYER)
             if bdb:
                 _ir(gy, 'adat/bdb_szakaszok.tsv', self.BDB)
-                _ir(gy, 'adat/bdb_forras_javitas.tsv', self.BDB_JAV)
             return SZ.e19_szotari_forditas_hiany(list(fajlok))
 
     def _teljes_ot(self):
@@ -2138,7 +2137,16 @@ class E33Teszt(unittest.TestCase):
 _E34_FEJ = '# fejlec\nid\tigehely\tkapcsolodas\n'
 _E34_KAROLI = ('Igehely\tKároli-szöveg (teljes vers)\n'
                'Ézs 52:6\tAzért megismeri az én népem az én nevemet.\n'
-               'Ézs 52:7\tMely szépek a hegyeken az örömhírhozónak lábai!\n')
+               'Ézs 52:7\tMely szépek a hegyeken az örömhírhozónak lábai!\n'
+               '1Móz 7:11\tFelfakadának a nagy mélység minden forrásai.\n')
+# HAMART-001 Ézs 24:5-6 `kapcsolodas` mondata (megnevezett helyű idézettel)
+_E34_EZS_24 = ('Ézsaiás a földről mondja: „A föld megfertőztetett lakosai alatt”, és „Ezért átok emészti meg a földe'
+               't”. A föld, az átok és a lakók hármasa az 1Móz 3:17 szerkezete, de a héberben itt az átok más szava '
+               '(álá) áll; a hely ezért tematikus, nem lexikai kapcsolatként tartozik ide. A vers az örök szövetség '
+               'megszegéséről szól, mégis ide tartozik: az átok a földet és lakóit éri. Az „örök szövetség” kifejezé'
+               's (berít ólám) az özönvíz után is áll, ott minden élőlényre szól (1Móz 9:16), és a fejezet az özönví'
+               'z képével folytatódik: „az egek csatornái megnyílnak” (Ézs 24:18; vö. 1Móz 7:11). Hogy Ézsaiás melyi'
+               'k szövetségre gondol, azt a szöveg nem mondja meg.')
 
 
 class E34Teszt(unittest.TestCase):
@@ -2180,6 +2188,58 @@ class E34Teszt(unittest.TestCase):
     def test_pozitiv_rovid_idezet_es_glossza_zold(self):
         self.assertEqual(self._fut('a kifejezés „kihirdet”, és a „nevet” szó'), [])
         self.assertEqual(self._fut('héber szó („kihirdetem az én nevemet az én népemnek”) glosszája'), [])
+
+    def test_pozitiv_megnevezett_vers_idezete_zold(self):
+        self.assertEqual(self._fut('„mely szépek a hegyeken” (Ézs 52:7; vö. 1Móz 7:11)', kiadott=True), [])
+        # a sor saját verse hiányzik a Károliból: a megnevezett helyű idézet akkor is mérendő
+        t = self._fut('„kihirdetem az én nevemet” (Ézs 52:7)', igehely='Ézs 99:1')
+        self.assertEqual(len(t), 1)
+
+    def test_negativ_megnevezett_verssel_nem_egyezo_idezet(self):
+        t = self._fut('„kihirdetem az én nevemet” (Ézs 52:7)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:7 --', t[0].reszlet)
+
+    def test_negativ_sajat_verssel_egyezo_de_mas_helyre_hivatkozo_idezet(self):
+        t = self._fut('„megismeri az én népem” (Ézs 52:7)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+
+    def test_negativ_vo_hivatkozas_nem_ment_fel(self):
+        t = self._fut('„felfakadának a nagy mélység” (vö. 1Móz 7:11)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+
+    def test_negativ_nem_letezo_megnevezett_vers_a_sajattal_merodik(self):
+        self.assertEqual(self._fut('„megismeri az én népem” (Ézs 99:1)'), [])
+        t = self._fut('„kihirdetem az én nevemet” (Ézs 99:1)')
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+
+    def test_fejezet_hivatkozas_nem_megnevezett_hely(self):
+        t = self._fut('„mely szépek a hegyeken” (Ézs 52)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+        self.assertEqual(self._fut('„megismeri az én népem” (Ézs 52)', kiadott=True), [])
+
+    def test_fejezeteken_atnyulo_tartomany_nem_idezetforras(self):
+        # az 52:7 szövege benne van a két fejezetet átfogó tartományban, de az nem megnevezett vers (DT-F241dlz 4.)
+        t = self._fut('„mely szépek a hegyeken” (Ézs 1:1-66:24)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+
+    def test_megnevezett_hely_az_eles_karolival(self):
+        with open(os.path.join(SZ.ROOT, *SZ.E34_KAROLI.split('/')), encoding='utf-8') as f:
+            karoli = f.read()
+
+        def fut(kapcsolodas):
+            with _IdeiglenesGyoker() as gy:
+                _ir(gy, 'konkordancia/Karoli_1908.tsv', karoli)
+                _ir(gy, 'adat/elofordulasok.tsv', _E34_FEJ + 'PROBA-001\tÉzs 24:5-6\t%s\n' % kapcsolodas)
+                return SZ.e34_karoli_idezet(['__TELJES__'])
+
+        self.assertEqual(fut(_E34_EZS_24), [])
+        t = fut(_E34_EZS_24.replace('megnyílnak', 'bezárultak mind'))
+        self.assertEqual(len(t), 1)
+        self.assertIn('PROBA-001 | Ézs 24:18 --', t[0].reszlet)
 
     def test_szint_fajlszintu_adatszabaly(self):
         self.assertIn('E34', SZ.FAJLSZINTU_SZABALYOK)
@@ -2826,6 +2886,52 @@ class VisszaesesKapuTeszt(unittest.TestCase):
         eredeti = self.V.OK.UJ_SZERKEZET_RX
         self.V.kategoriak(self.REGI.replace('## 1. Döntési út', '## 1. Más'))
         self.assertIs(self.V.OK.UJ_SZERKEZET_RX, eredeti)
+
+    # --- a névelő-térkép (DT-F241dmy 3.) ---------------------------------------------------------------------------
+    MENTES = '- az Úr nevét\n' * 6
+    SABLON = ''.join('- a BDB-szótár %d\n' % i for i in range(5))
+
+    @staticmethod
+    def _terkep(lap):
+        """A lap „az Úr nevét” elemeit idézetként jelölő térkép."""
+        return 'sor\thely\tfajta\telem\n' + ''.join('%d\t2\tidezet\taz Úr nevét\n' % n
+                                                    for n, s in enumerate(lap.split('\n'), 1) if s == '- az Úr nevét')
+
+    def _futtat(self, regi, uj, regi_terkep=None, uj_terkep=None):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        utak = []
+        for mappa, lap, terkep in (('regi', regi, regi_terkep), ('uj', uj, uj_terkep)):
+            os.mkdir(os.path.join(d, mappa))
+            utak.append(os.path.join(d, mappa, 'X-001_TUDOMANYOS.md'))
+            for ut, sz in ((utak[-1], lap), (os.path.join(d, mappa, 'X-001_nevelo.tsv'), terkep)):
+                if sz is not None:
+                    with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+                        f.write(sz)
+        ki = io.StringIO()
+        with contextlib.redirect_stdout(ki):
+            kod = self.V.main(['X-001', '--regi', utak[0], '--uj', utak[1], '--elfogadas', os.path.join(d, 'nincs.tsv')])
+        return kod, ki.getvalue()
+
+    def test_uj_sablonnevelo_nem_bujhat_a_regi_idezetek_moge(self):
+        uj = self.MENTES + self.SABLON
+        for regi_terkep in (None, self._terkep(self.MENTES)):
+            kod, ki = self._futtat(self.MENTES, uj, regi_terkep, self._terkep(uj))
+            self.assertEqual(kod, 1, ki)
+            self.assertIn('(0 → 5)', ki)
+
+    def test_csak_idezet_nevelo_rendben(self):
+        kod, ki = self._futtat(self.MENTES, self.MENTES, None, self._terkep(self.MENTES))
+        self.assertEqual(kod, 0, ki)
+
+    def test_hianyzo_vagy_idegen_terkep_szigoru_es_kiirja(self):
+        idegen = self._terkep('x\n' + self.MENTES)
+        for uj_terkep, ok in ((None, 'nincs névelő-térkép'), (idegen, 'nem a laphoz tartozik'),
+                              ('más\tfejléc\n', 'hibás')):
+            kod, ki = self._futtat(self.MENTES, self.MENTES + self.SABLON, None, uj_terkep)
+            self.assertEqual(kod, 1, ki)
+            self.assertIn(ok, ki)
+            self.assertIn('(6 → 11)', ki)
 
     # --- az elfogadási tábla (SEMA 2.76; az integrátor döntése, 2026-11-24) ---------------------------------------------
     FEJ = 'id\tkategoria\tregi\tuj\tok\tdontes_ref\tproveniencia\n'

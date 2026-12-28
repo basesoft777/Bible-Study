@@ -69,7 +69,6 @@ ELFOGADOTT = {
     'ubs_d2': ({'ubs_dbh_referenciak', 'ubs_dbh_jelentesek'}, _F2 + ' (lexid)'),
     'kjv_karoli_terkep': ({'vers_szamozas'}, _F2 + ' (a `substr` helyett tartomány-feltétel)'),
     'nave_fejezet': ({'nave_basokant'}, _F2 + ' (hely_tipus, igehely)'),
-    'bdb_szakasz_sorok': ({'bdb_szakaszok'}, _F2 + ' (strong)'),
     'bdb_szakasz_hu_sorok': ({'bdb_szakasz_hu'}, _F2 + ' (strong)'),
     'bdb_vers_jelentes': ({'bdb_vers_jelentes'}, _F2 + ' (strong)'),
     'tbesh_lemma': ({'tbesh'}, _F2 + ' (a `GLOB ? || [a-zA-Z]` helyett tartomány-feltétel)'),
@@ -83,7 +82,7 @@ ELFOGADOTT = {
     # a frázis-kereső önillesztése: a terv a helyőrző-értékekkel egy generikus terv, a mért idő 8–11 ms; külön vizsgálat kell
     '_frazis_sql': ({'token_karoli'}, 'külön tétel: a frázis-kereső terve (a `nyitott/uj/` alatt)'),
 }
-ELFOGADOTT_DB = 23     # a lista rögzített darabszáma (függvények): a második rész ezt csökkenti (a törölt tétellel együtt)
+ELFOGADOTT_DB = 22     # a lista rögzített darabszáma (függvények): a második rész ezt csökkenti (a törölt tétellel együtt)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -327,6 +326,26 @@ class TestTervor(unittest.TestCase):
         self.assertEqual(uj, [], 'kéréskor futó lekérdezés végigolvas egy %d sornál nagyobb táblát (hiányzó index?)' % HATAR_SOR)
         elavult = sorted(set(ELFOGADOTT) - {f for f, _, _ in talalat})
         self.assertEqual(elavult, [], 'az ELFOGADOTT függvény már nem olvas végig: töröld a listáról (és az ELFOGADOTT_DB-t csökkentsd)')
+
+    def test_bdb_szakaszok_strong_index(self):
+        """F241 KI23.9: a `bdb_szakaszok` Strong szerinti lekérdezése (egyenkénti és `IN`-listás) indexen megy, és a tárolt séma
+        indexe bájtra az, amit az `sqlite_epit.py` épít (a kettő külön él, az eltérés elavult tervet mérne)."""
+        for sql in ('SELECT * FROM bdb_szakaszok WHERE strong=?',
+                    'SELECT * FROM bdb_szakaszok WHERE strong IN (?,?) ORDER BY strong, CAST(sorszam AS INTEGER)'):
+            t = tervek(self.con, sql)
+            self.assertTrue(t and all(m == 'SEARCH' for m, _, _ in t), t)
+        sys.path.insert(0, os.path.join(GY, 'eszkozok'))
+        import sqlite_epit as SE
+        epito = SE.Epito.__new__(SE.Epito)
+        epito.con, epito.tablak, epito.tabla_lic, epito.kihagyott = sqlite3.connect(':memory:'), {}, {}, []
+        epito.licenc_feloldas = lambda lic: 'teszt'
+        oszl = [r[1] for r in self.con.execute('PRAGMA table_info(bdb_szakaszok)')]
+        ix = [o for o in SE.ALTALANOS_TOVABBI_INDEX['bdb_szakaszok'] if o in oszl]
+        self.assertTrue(epito.tabla('bdb_szakaszok', [(o, 'TEXT') for o in oszl], [], ['x'], ix))
+        lek = "SELECT name, sql FROM sqlite_master WHERE type='index' AND tbl_name='bdb_szakaszok' ORDER BY name"
+        epitett = epito.con.execute(lek).fetchall()
+        epito.con.close()
+        self.assertEqual(epitett, self.con.execute(lek).fetchall())
 
     def test_a_tervor_pirosat_ad_szandekosan_index_nelkuli_probalekerdezesre(self):
         """A kapu valóban jelez: egy index nélküli, nagy táblára kimondott lekérdezés a tervellenőrön piros ."""

@@ -81,6 +81,22 @@ További `hianyzo` alfajok és szabályok:
 A `proba.tsv` a javító commitok diffjéből vett sorokat rögzít (és két kontrollt); a teszt a `035ef16e7` adatállapoton
 ellenőrzi, hogy a számláló látja őket. Új felismerési hibánál először ide kerül próbasor, aztán a javítás.
 
+## Hiányzó tábla
+
+A hiányzó, az üres (0 bájt) és a csak fejléces segédtábla hiba, nem nulla sor. Két név szerinti kivétel van:
+
+- **Megszűnt tábla** (`MEGSZUNT_TABLAK`, egy helyen: `eszkozok/folt_kapu.py`): a fájlja hiányozhat, ha minden utódja
+  legalább egy adatsorral áll; a futás `JELZÉS` sort ír a stderr-re. Ma egy ilyen van: `adat/bdb_forras_javitas.tsv`.
+  A `javitoreteg` ennél nem csendes nulla: a javítás a szótárszövegben áll, a bevitelt az angol és a magyar réteg méri; a
+  jelentés „Nem eldöntött javítósor-megfeleltetés” pontja ilyenkor „Tárgytalan, nem mért”.
+- **Jogosan csak fejléces tábla** (`elszamolas.py` `CSAK_FEJLECES_LEHET`): ma az `adat/sece_javitas.tsv` (a KI23.2 a
+  javításokat az adatba írta). Hiányozni és 0 bájtos lenni ez sem lehet.
+
+## Kihagyott BDB-sor: a régi hely
+
+A kihagyott-lista (`bdb_kihagyott`) „hiba” sora a be nem írás okából jön, nem ítéletből. Ha a régi igehely verse a héber
+(Macula) számozásban létezik, és ott a sor Strong-szava áll, a sor `nem_hiba` (`regi_hely_jo`).
+
 ## Kimenet
 
 - `sorok.tsv`: soronként tábla, sorkulcs, ítéletérték, szótár, strong, ma, helyes, osztály, ok, angol, magyar, cikk,

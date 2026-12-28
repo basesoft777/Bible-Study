@@ -1,12 +1,12 @@
 # Methods — the motif data core
 
-*Bible Lexicon — open data core · data state: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
+*Bible Lexicon — open data core · data state: 2026-12-28 · DOI: 10.5281/zenodo.24141611*
 
 ## 1. What this dataset is
 
 This package is an open dataset of biblical motifs. By a motif we mean a recurring biblical theme whose presence in
 a verse can be checked on the Hebrew or Greek text: on a word, on a fixed phrase or on a co-occurrence of words. The
-package contains 9 motifs with 251 occurrences. The other side is recorded in the same detail: 584
+package contains 9 motifs with 251 occurrences. The other side is recorded in the same detail: 635
 exclusion rows record, with a rationale, the passages that we examined but did not assign to the motif.
 
 The open data core is the data layer of the lexicon; the lexicon itself (its interpretive text, the Hungarian translation of the dictionaries, and the printed volume) is a separate work, all rights reserved. The data core holds decisions and short rationales, not interpretive prose.
@@ -54,15 +54,15 @@ correction are described in section 1 of `KNOWN_ISSUES.md`.
 
 A search hit never becomes an occurrence directly: every candidate receives a decision with a rationale. An accepted
 candidate goes into `elofordulasok.tsv`, the rationale of the decision into `beepitesi_dontesek.tsv` (254 rows).
-A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (66 reasons) and a rationale.
+A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (73 reasons) and a rationale.
 
-Of the exclusion rows, 456 concern a single passage each. 128 rows are summary rows: each stands for
-a group whose verses were all rejected for the same reason. The 4,135 verses of the groups are listed in
+Of the exclusion rows, 459 concern a single passage each. 176 rows are summary rows: each stands for
+a group whose verses were all rejected for the same reason. The 4,154 verses of the groups are listed in
 `kizaras_csoportok.tsv`, and the rationale of the summary row applies to every verse of the group.
 
 If a search is empty, the result stays empty: a gap is not filled with weak or associative material. Candidates not
 yet decided (20) are not in the package. Where a row refers to an editorial decision, the public identifier
-of the decision (`NYD-nnn`) is resolved in `dontesnaplo.tsv` (23 decisions).
+of the decision (`NYD-nnn`) is resolved in `dontesnaplo.tsv` (40 decisions).
 
 ## 5. The occurrence row
 
@@ -124,8 +124,8 @@ Column names and values are Hungarian; English parallel columns stand next to th
   the key denotes the Károli verse.
 - **Closed values:** next to every closed-vocabulary column, `…_en`, with the edited English label of the codebook.
 - **Free text** (rationale, function, the definition of the motif, the decision log): an `…_en` parallel field, a
-  **machine translation** (mainly `claude-sonnet-5-5`; in a few cells `claude-opus-5-5`). The `forditas_modja` column of the row names the model and states any gap
-  (the translation is missing wholly or in part in 484 rows).
+  **machine translation** (mainly `claude-sonnet-5-5`; in a few cells `claude-opus-5-5`, `claude-opus-5-6`). The `forditas_modja` column of the row names the model and states any gap
+  (the translation is missing wholly or in part in 636 rows).
 
 ## 9. Licence filtering
 

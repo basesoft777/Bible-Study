@@ -40,12 +40,12 @@ def szoveg(lathato):
 
 
 def szo_a_soron(b, sor, strong):
-    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál
-    a sor valamelyik versében a TAHOT szerint áll."""
+    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy a sor valamelyik
+    versében a TAHOT, görög szónál a TAGNT szerint áll (F241-KI23.26; a görög ág tételesen: `test_a_gorog_ag_helyei`)."""
     if strong in sor.strongok:
         return True
     kiejtes = szavak_be.kiejtes(b)
-    return strong.heber and any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
+    return any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
 
 
 class Vaz(unittest.TestCase):
@@ -80,6 +80,21 @@ class Vaz(unittest.TestCase):
             for sor in m.attekintes:
                 self.assertEqual(sor.helyek, sum(1 for s in sorok if szo_a_soron(b, s, sor.szo.strong)))
 
+    def test_a_gorog_ag_helyei(self):
+        """A görög szó más kulcsszó sorában, tételesen a TAGNT-ből: a két mintalapon egyetlen ilyen hely van, a κατάρα a
+        Gal 3:13-ban (kétszer), az ἐπικατάρατος sorában; ezért a κατάρα helyeinek száma 1 helyett 2 (F241-KI23.26, 16. sor)."""
+        ki = []
+        for azonosito in kozos.MINTALAPOK:
+            m, b = modell(azonosito)
+            kiejtes, karoli = szavak_be.kiejtes(b), bemenet.b07_karoli(b)
+            for szo in (x.szo.strong for x in m.attekintes if not x.szo.strong.heber):
+                for s in bemenet.b03_elofordulasok(b, MotivumId(azonosito)):
+                    if szo not in s.strongok:
+                        ki += [(azonosito, szo.kod, s.igehely.kod, [t.kod for t in s.strongok], v.kod, kiejtes.token_szam(v, szo))
+                               for v in karoli.versek(s.igehely) if kiejtes.token_szam(v, szo)]
+        self.assertEqual(ki, [('HAMART-001', 'G2671', 'Gal 3:13-14', ['G1944'], 'Gal 3:13', 2)])
+        self.assertEqual([x.helyek for x in modell('HAMART-001')[0].attekintes if x.szo.strong.kod == 'G2671'], [2])
+
 
 class Glossza(unittest.TestCase):
     def test_gk16_egy_glossza_ut(self):
@@ -89,14 +104,15 @@ class Glossza(unittest.TestCase):
         for azonosito in kozos.MINTALAPOK:
             m, b = modell(azonosito)
             rovid = motivum_be.rovid_jelentes(b)
+            versek = sz._Forrasok(b, MotivumId(azonosito)).versek   # a kiírt címszó jelentése (H7451, F241-KI25.1)
             egy = {sor.szo.strong: sor.jelentes for resz in m.nyelvek for sor in resz.alapjelentes}
             for sor in m.attekintes:
                 self.assertEqual(sor.jelentes, egy[sor.szo.strong])
-                kozvetlen = rovid.jelentes(sor.szo.strong)
+                kozvetlen = rovid.jelentes(sor.szo.strong, versek)
                 self.assertEqual(sor.jelentes.magyar is None, kozvetlen.magyar is None)
                 if kozvetlen.magyar is not None:
                     self.assertEqual(szoveg(sor.jelentes.magyar), kozvetlen.magyar.ertek)
-                    self.assertEqual(rovid.magyar(sor.szo.strong).ertek, kozvetlen.magyar.ertek)
+                    self.assertEqual(rovid.magyar(sor.szo.strong, versek).ertek, kozvetlen.magyar.ertek)
                     self.assertIsNone(sor.jelentes.angol)
 
     def test_gk16_magyar_hijan_az_angol_all_kimondott_hianykent(self):

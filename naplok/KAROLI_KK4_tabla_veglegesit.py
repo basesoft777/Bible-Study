@@ -1,3 +1,12 @@
+"""KK4: a Károli-versmegfeleltetés táblájának összeállítása a KK1b tervezetből, az F91- és az F117/F146-javítással,
+a zárolt javítósorokkal és a versszám-napló visszajátszásával (KI23.3).
+
+A konkordancia/Karoli_versmegfeleltetes.tsv kanonikus adat (KI23.3, 2026-12-23): ez a generátor többé nem írhatja, a
+javítás csak csere-naplóval történik. Más célfájl a KK4_KIMENET környezeti változóval adható meg; ott a
+versmegf_javitas őre dönt. A javítótábla kiürülése után a zárolt sorokat (naplok/BEOLVASZTAS/tobbi/versmegf_zar.tsv) a
+kanonikus táblából veszi (csak olvasva, soronkénti SHA-1-gyel ellenőrizve); a héber versszámokat a
+naplok/BEOLVASZTAS/versszam/naplo.tsv visszajátszása adja. Enélkül a lánc a régi versszámokat állítaná elő.
+"""
 import sys
 import hashlib
 import os
@@ -6,6 +15,24 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
+
+KANONIKUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "konkordancia", "Karoli_versmegfeleltetes.tsv")
+out_path = os.environ.get("KK4_KIMENET", "konkordancia/Karoli_versmegfeleltetes.tsv")
+
+
+def kanonikus_cel(ut):
+    """Igaz, ha a feloldott, abszolút út a kanonikus tábla (ebben vagy másik munkapéldányban)."""
+    cel = os.path.realpath(ut)
+    if os.path.exists(cel) and os.path.exists(KANONIKUS) and os.path.samefile(cel, KANONIKUS):
+        return True
+    vege = os.path.join(os.path.basename(os.path.dirname(cel)), os.path.basename(cel))
+    return os.path.normcase(vege) == os.path.normcase(os.path.join("konkordancia", "Karoli_versmegfeleltetes.tsv"))
+
+
+if kanonikus_cel(out_path):
+    sys.exit("KK4: MEGÁLLT, semmi nem íródott. A cél (%s) a kanonikus versmegfeleltetési tábla; ez kanonikus adat, "
+             "javítani csak csere-naplóval szabad (minta: naplok/BEOLVASZTAS/versszam/versszam_naplo.py). Próbafuttatás "
+             "más célfájlra: KK4_KIMENET=<út>." % os.path.realpath(out_path))
 
 LXX_MORPH_COMMIT = "c91f6b1e8fb3ba37df701e6ae31f675ace71a2b2"
 VERSE_PAIRS_SHA256 = "3a91c571f1f32545f78397a256fdfa5124bcbcbc42902411a8a93209dcb2e985"
@@ -45,7 +72,6 @@ for igehely_karoli, sorok in sorted(rows_by_karoli.items()):
         final_rows.append((igehely_karoli,) + sorok[0])
         osszevont.append((igehely_karoli, "VARATLAN_TOBBSOR_NEM_KEZI", len(sorok)))
 
-out_path = os.environ.get("KK4_KIMENET", "konkordancia/Karoli_versmegfeleltetes.tsv")
 fejlec = [
     "# GENERÁLT: naplok/KAROLI_KK4_tabla_veglegesit.py — kézzel nem szerkesztendő.",
     f"# forras: lxx-morph@{LXX_MORPH_COMMIT} (verse_pairs.jsonl, TVTMS-alapu MT-KJV kulcs, CC BY 4.0) "
@@ -67,7 +93,47 @@ sorok = f91_versmegf_javit.javit(sorok)
 # (konkordancia/Karoli_versmegfeleltetes_javitas.tsv). A szabály egy helyen él: eszkozok/versmegf_javitas.py
 # (felülír + pótol, halmaz-őrrel: a bemeneten kívüli sor nem változhat). Az F91 UTÁN fut.
 import versmegf_javitas
-sorok = versmegf_javitas.javit(sorok)
+# KI23.3: a napló-őr (`naplo_or`) a napló visszajátszása UTÁN fut, ezért a `javit()` kapja meg a javítótáblát (így maga
+# nem hívja az őrt; a halmaz-őr fut).
+javitas = versmegf_javitas.betolt()
+sorok = versmegf_javitas.javit(sorok, javitas=javitas)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "BEOLVASZTAS", "versszam"))
+import versszam_naplo
+
+_alap, naplosorok = versszam_naplo.naplo_bont(versszam_naplo.olvas(versszam_naplo.NAPLO))
+
+
+def zarolt_potlas(sorok):
+    """A javítótáblából már kikerült zárolt sorok a kanonikus táblából, a napló visszajátszása ELŐTTI alakjukban
+    (a naplóval írt cellák visszaállítva); a zár SHA-1-ével nem egyező sornál a lánc megáll, nem ír."""
+    zar = versmegf_javitas.zar_betolt()
+    hiany = {k for k in zar if k not in javitas}
+    if not hiany:
+        return sorok
+    with open(KANONIKUS, encoding="utf-8", newline="") as f:
+        kanon = [s for s in f.read().split("\n") if s]
+    adat = {s.split("\t")[0]: s.split("\t") for s in kanon if not s.startswith("#")}
+    for n in reversed(naplosorok):
+        k = versszam_naplo.vers(n)
+        if k in hiany and k in adat:
+            adat[k][versmegf_javitas.FEJ.index(n["mezo"])] = n["regi"]
+    hibas = sorted(k for k in hiany
+                   if k not in adat or versmegf_javitas.sor_hash("\t".join(adat[k])) != zar[k][1])
+    if hibas:
+        sys.exit("KK4: MEGÁLLT, semmi nem íródott. %d zárolt sor hiányzik vagy eltér a zártól (%s …)."
+                 % (len(hibas), ", ".join(hibas[:5])))
+    jegyzetek = versmegf_javitas.JEGYZETEK
+    fej = [s for s in sorok if s.startswith("#") and not s.startswith(jegyzetek)]
+    fej += [s for s in kanon if s.startswith(jegyzetek)]
+    uj = {s.split("\t")[0]: s for s in sorok if not s.startswith("#")}
+    oszlopfej = uj.pop("igehely_karoli")
+    uj.update((k, "\t".join(adat[k])) for k in hiany)
+    return fej + [oszlopfej] + [uj[k] for k in sorted(uj)]
+
+
+sorok = zarolt_potlas(sorok)
+sorok = versszam_naplo.visszajatszas("\n".join(sorok) + "\n", naplosorok)[:-1].split("\n")
+versmegf_javitas.naplo_or(sorok, javitas=javitas)
 
 # LF sorvég minden platformon (a .gitattributes is *.tsv eol=lf)
 with open(out_path, "w", encoding="utf-8", newline="\n") as out:

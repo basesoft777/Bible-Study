@@ -620,17 +620,6 @@ class TestLapok(unittest.TestCase):
         self.assertEqual(h.count('tabindex'), 1)
         self.assertTrue(h.startswith('<a href="#x"><span><abbr class="rovidites" title="a címszó: &lt;i&gt;&#34;x&#34;&lt;/i&gt;">ק׳</abbr>'))
 
-    def test_bdb_atiras_magyar_es_angol(self):
-        """B3, DT-F164a (felhasználó, 2026-11-03: „Seól álljon”): a torz átírás („Sh®°ôl”) a magyar blokkban „Seól”, az angolban a
-        helyreállított „Sheʾôl” (adat/bdb_forras_javitas.tsv `atiras` / `javitva`)."""
-        class K:
-            strong = 'H0011'
-
-            def memo(self, kulcs, f):
-                return '', ''
-        self.assertEqual(str(blokkok._rovidites(K(), blokkok.Markup('<p>a Sh®°ôlban</p>'), magyar=True)), '<p>a Seólban</p>')
-        self.assertEqual(str(blokkok._rovidites(K(), blokkok.Markup('<p>in Sh®°ôl</p>'))), '<p>in Sheʾôl</p>')
-
     def test_bdb_proba_es_mert_pontossag(self):
         """DT-F99l (c), F185 DT-F185e: a BDB-blokkban a nyers mért pontosság és a konfidencia-intervallum áll (seed-103: 188/200,
         a szakasztábla hozzárendelése), a „próba” felirat nélkül, a kétes pontok jelölésének említésével."""
@@ -1565,7 +1554,8 @@ class TestF104BdbJeloles(unittest.TestCase):
         self.assertNotIn('bdb-itt', b)
         self.assertNotIn('bdb-vonatkozhat', b)
         # idézet nélküli versnél jelentéspont nem kap jelölést; az igetörzs a dobozban szövegesen áll, jelölés nélkül (DT914)
-        b = self.blokk('/r/szo/H3615?ig=1Moz/6/16')
+        # H3615 1Móz 43:2: a BDB nem idézi (a korábbi minta, 1Móz 6:16, F241-KI23.26 óta idézett: a nyomtatott „16:16” javítva „6:16”-ra)
+        b = self.blokk('/r/szo/H3615?ig=1Moz/43/2')
         self.assertIn('A BDB ezt a verset nem idézi;', b)
         self.assertNotRegex(b, r'<li [^>]*class="szk-(?:jel|alpont) bdb-')
         self.assertNotIn('igehely bdb-', b)
@@ -1573,7 +1563,8 @@ class TestF104BdbJeloles(unittest.TestCase):
 
     def test_gyenge_kulonbozik_az_erostol(self):
         """DT914 (DT-F231c): kétes besorolásnál nincs jelentéspont-jelölés (a „vonatkozhat” kivezetve), a doboz ezt kimondja."""
-        gy = self.blokk('/r/szo/H1802?ig=2Moz/2/6')            # forras_hiba: a BDB nyomtatott igehelye hibás (F99 M049)
+        # forras_hiba: a BDB nyomtatott igehelye hibás (a korábbi minta, H1802 2Móz 2:6, F241-KI23.26 óta javítva 2:16-ra)
+        gy = self.blokk('/r/szo/H3051?ig=Dan/7/6')
         self.assertNotRegex(gy, r'<li id="[^"]+" data-jel="[^"]*" class="szk-(?:jel|alpont) bdb-')
         self.assertNotIn('>vonatkozhat</span>', gy)
         self.assertIn('a jelentéspont gépi besorolása kétes', gy)
@@ -1710,6 +1701,17 @@ class TestF187ThayerKartya(unittest.TestCase):
         forras = open(os.path.join(D, 'blokkok.py'), encoding='utf-8').read()
         self.assertIn('szotari_glossza.thayer_glossza(', forras)
         self.assertNotIn('def _th_glossza', forras)
+
+    def test_a_fej_jovahagyott_cimkeje_elsobb(self):
+        """F241-KI23.4: a szócikk elejének jóváhagyott címkéje megelőzi a szövegből kinyert meghatározást, mint a lapon."""
+        con = self._con()
+        con.execute("INSERT INTO szotar_szakasz_cimke VALUES ('Thayer', 'G1311', '', 'fej', '', 'próbacímke')")
+        self.assertNotIn('próbacímke', self._html())
+        eredeti, self._con = self._con, lambda: con
+        try:
+            self.assertIn('próbacímke', self._szoveg(self._html('Gal 3:13')))
+        finally:
+            self._con = eredeti
 
     def test_forditas_nelkuli_pont_jelolve(self):
         """F231 (#22): fordítás nélküli pontnál az angol eredeti áll a kártyában (nem külön blokkban, nem „fordításra vár”)."""
