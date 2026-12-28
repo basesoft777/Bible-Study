@@ -3284,7 +3284,7 @@ SZABALYOK_FUGGVENYEI['E33'] = e33_tanulmany_regiszterbe_kerul
 # tartalmaz „saját fordítás” (illetve „szó szerint:” / „ford.:”) jelolest. A zarojel utani
 # glossza (`(„...”)`) nem versidezet. Az `igehely` tartomany minden versenek szoveget
 # egybevetve nezi. Ha a zaro idezojel utan zarojel nyilik, es az elso tetele (az elso `;` vagy `vö.`
-# elott) feloldhato igehely, az idezet annak a Karoli-szovegevel (es csak azzal) vetendo ossze.
+# elott) versszamot is tartalmazo, feloldhato igehely, az idezet annak a Karoli-szovegevel (es csak azzal) vetendo ossze.
 # Szint: HIBA a kiadott motivumokon (`adat/kiadasok.tsv` `id`-i), FIGYELMEZTETES (a
 # diff-minosites nelkul, JELENTES a futtatoban --teljes modban) a tobbin: a regi, ki nem
 # adott lapok helyei az uj cikk menetenek bemenete, nem teszik pirossa a main-t.
@@ -3385,7 +3385,7 @@ def e34_karoli_idezet(fajlok=None):
                 continue
             z = E34_HIVATKOZAS.match(szoveg, m.end())
             hely = z.group(1).strip() if z else ''
-            vers = OK.normal_szoveg(_e34_vers_szoveg(L, karoli, hely)) if hely else ''
+            vers = OK.normal_szoveg(_e34_vers_szoveg(L, karoli, hely)) if ':' in hely else ''    # a puszta fejezet nem idézet-forrás
             if not vers:    # nincs vagy a Károliban nem található megnevezett vers: a sor saját verse
                 hely, vers = d.get('igehely', ''), sajat
             if not vers or OK.karoli_egyezik(idez, vers):
