@@ -128,6 +128,8 @@ forras	B35	a Septuaginta szövege	olvasoi_forrasnev (a kézi forrássor olvasói
 forras	B38	a visszhang-megfelelők táblája	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 forras	B74	az SBL Greek New Testament apparátusa	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 kezi_forrasfajl	konkordancia/Vulgata_Clementina.tsv	a Vulgata (Clementina)	olvasoi_forrasnev (a kézi forrássor olvasói neve)
+kezi_forrasfajl	naplok/F123_teljesseg_HAMART-001.tsv	a szócikk teljességmérése	olvasoi_forrasnev (a kézi forrássor olvasói neve)
+kezi_forrasfajl	naplok/F123_teljesseg_HAMART-001_blokkok.tsv	a csoportos kizárások listája	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 irod_szotar	konkordancia/BDB_teljes_unabridged.tsv	BDB (Brown–Driver–Briggs, A Hebrew and English Lexicon of the Old Testament, 1906)	FAJL_TELJES_NEV
 irod_szotar	konkordancia/TBESG.txt	TBESG (görög rövid szótár, STEPBible)	uj
 irod_szotar	konkordancia/TBESH.txt	TBESH (héber rövid szótár, STEPBible)	uj
@@ -324,6 +326,7 @@ ok_leiras_cella	a Septuaginta többlete, az eredetiben nincs a szópár	A görö
 ok_leiras_cella	a hely egy másik sorban áll	A versablak tartomány-sora; a hely a saját sorában szerepel	az elutasítási ok megjegyzése (adat/elutasitasi_okok.tsv) cellakezdő alakban, a 3. szakasz okainak táblájában (S9a; a régi lap a cella elején nagybetűsített)
 forras	B22	a BDB-szótár teljes szövege	OLVASOI_FORRASNEV
 forras	B20	a Thayer-szótár szakaszai	OLVASOI_FORRASNEV
+forras	B45	a kapcsolat-tábla	olvasoi_forrasnev (a kézi forrássor olvasói neve)
 bdb_szakszo	status_absolutus	a főnév önálló alakja (nem birtokos szerkezetben)	uj
 bdb_szakszo	status_constructus	a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja	uj
 bdb_szakszo	parhuzam	párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll	uj
