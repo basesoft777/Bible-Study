@@ -16,7 +16,7 @@ b	kapu_versszam	naplok/BEOLVASZTAS/thayer/kapu_versszam.py --alap {b_adat}	igen	
 b	forras_javit	eszkozok/thayer_jelolt/forras_javit.py --ellenoriz	igen	-
 b	kivett_javitosorok	naplok/BEOLVASZTAS/thayer/kivett_javitosorok.py --alap {alap}	igen	hiányzik:? 0\b
 b	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes b	igen	eltérő 0
-c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	angol 6052/6067.*magyar 6053/6067.*1050/1057.*8674/8854
+c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	angol 6050/6065.*magyar 6051/6065.*1049/1056.*8672/8852
 c	olvaso	naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap {alap} --ki {ki}	igen	romló hely: en 0, hu 0\); besorolás nélkül: 0
 c	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py c --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 c	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes c	igen	eltérő 0

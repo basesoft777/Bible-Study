@@ -67,11 +67,12 @@ Eldobható klónon, a beírt állapoton mérve; az érték a futás napjától f
 | Lépés | Pár = érték | Ok |
 |---|---|---|
 | `a` | `lancon_kivul:M2:konkordancia/Karoli_kereszthivatkozasok.tsv=13730-693ea8f2` | négy kettőzött sor törlése; a kulcsképzés kettős sort nem tud soronként naplózni; a KI23.3-ban a kapitány elfogadta |
-| `b` | `thayer:M3=84221/95678` | görög arány 88,0299% → 88,0255%: a 15 beszúrás 90 szavából 75 ismert alak |
-| `c` | `bdb_igehely:M5=5890-865e7376` | szórendsorok, amelyekre a Macula egy versen belül nem ad szomszédpárt; a tanú a Sefaria-BDB és az idézett vers; a Macula ellen szóló 179 pár egyenként átnézve, mind jó |
+| `b` | `thayer:M3=84228/95678` | görög arány 84228/95678 (88,03%): a 15 beszúrás 90 szavából 75 ismert alak, nélkülük az arány a régi |
+| `c` | `bdb_igehely:M5=5890-905be0e0` | szórendsorok, amelyekre a Macula egy versen belül nem ad szomszédpárt; a tanú a Sefaria-BDB és az idézett vers; a Macula ellen szóló 179 pár egyenként átnézve, mind jó |
 | `jel` | `ki23_7:M5=3-b1143e29` | H3334/4, a két tanús kivételcsere három táblában |
-| `jel` | `ki23_7j:M5=18-04bc359e` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 387 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
+| `jel` | `ki23_7j:M5=18-dbdcc849` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 387 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
 | `jel` | `ki23_7k:M5=2-e712ba57` | a jellista két helye (H5704/5, H6605/3) a „[…]” jel mellett; betűsort a 293 csere sem változtat |
+| `ismert` | `ismert_szotar:M1=1-dd893833` | a H8034/9 hivatkozása Ézs 56:5 helyett a helyes Ézs 56:6 |
 VEG_PAROK
 
 **Az `adatok`, az `ismert`, a `jeloles` és a `proza` lépésnek nincs sora, mert ott a minőségőrnek még nincs mérése:** a két régi lépés beírt állapotán a `rogzit` futásának a próbákból nincs nyoma (helye a fenti VEG_PAROK), a nyolcadik lista valós beírásán pedig még nem futott (a lap-fele a `proza` lépésben ír egy mért táblát, a `kapcsolatok.tsv`-t). A hiány tehát nem azt jelenti, hogy nem lesz pár. A száraz menet `rogzit` hívása a meg nem nevezett bukást kész párként írja ki, és a `szaraz_menet.sh` a `munka/parok_uj.tsv`-be gyűjti (a lánc próbaértékkel megy tovább; ez nem jóváhagyás); az új sor indokkal, `-` jóváhagyással kerül az `elfogadas.tsv`-be. Az `a`–`jel` hat párját is a kapitány hagyja jóvá, a száraz menet után.
