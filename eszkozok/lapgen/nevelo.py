@@ -92,28 +92,35 @@ TERKEP_OSZLOPOK = ('sor', 'hely', 'fajta', 'elem')
 TERKEP_FEJ = '# GENERÁLT: general.py --cel lexikon — a TUDOMANYOS nézet idézetből vagy kézi prózából jövő névelős elemei\n'
 
 
+def _lapsorok(szoveg):
+    """A szöveg sorai `\n` mentén, a sorvégi `\r` nélkül (a számozás a mérőével egyezik)."""
+    return [s.removesuffix('\r') for s in szoveg.split('\n')]
+
+
 def terkep_szoveg(sorok):
-    """A `<ID>_nevelo.tsv` szövege: a kész sorok mentes névelős elemei; sor 1-től, a hely a névelő helye a sorban."""
+    """A `<ID>_nevelo.tsv` szövege: a kész sorok mentes névelős elemei; sor 1-től, a hely a névelő helye a sorban.
+
+    A tabulátort tartalmazó elem nem kerül a térképbe (a TSV mezőhatára; a kapu ezért méri), szövege nem alakul át."""
     ki = [TERKEP_FEJ, '\t'.join(TERKEP_OSZLOPOK) + '\n']
     for n, sor in enumerate(sorok, start=1):
         for elem, kezdet in elemek(sor.szoveg):
             hol = nevelo_helye(elem, kezdet)
-            if nevelos(elem) and mentes(sor, hol):
-                ki.append('%d\t%d\t%s\t%s\n' % (n, hol, _fajta_itt(sor, hol).value, elem.replace('\t', ' ')))
+            if nevelos(elem) and mentes(sor, hol) and '\t' not in elem:
+                ki.append('%d\t%d\t%s\t%s\n' % (n, hol, _fajta_itt(sor, hol).value, elem))
     return ''.join(ki)
 
 
 def terkep_mentes(terkep, lap):
     """A kiírt lapból és a mellé írt térképből a Markdown-mérő hívható alakja (mint a `mentes_fv`). Csak az a sor mentesít,
     amelynek a fajtája idézet vagy kézi próza, és az eleme a lapon ugyanott, ugyanúgy áll: az elavult térkép nem mentesít."""
-    tabla = [s.split('\t') for s in terkep.replace('\r\n', '\n').split('\n') if s and not s.startswith('#')]
+    tabla = [s.split('\t') for s in _lapsorok(terkep) if s and not s.startswith('#')]
     if not tabla or tuple(tabla[0]) != TERKEP_OSZLOPOK or any(len(s) != len(TERKEP_OSZLOPOK) for s in tabla):
         raise ValueError('a névelő-térkép fejléce vagy mezőszáma hibás (várt: %s)' % ' '.join(TERKEP_OSZLOPOK))
-    lapsorok, helyek = lap.replace('\r\n', '\n').split('\n'), set()
+    lapsorok, helyek = _lapsorok(lap), set()
     for n, hol, fajta, szoveg in tabla[1:]:
         n, hol = int(n), int(hol)
         if fajta in [f.value for f in MENTES] and 1 <= n <= len(lapsorok) and any(
-                nevelo_helye(e, k) == hol and e.replace('\t', ' ') == szoveg for e, k in elemek(lapsorok[n - 1])):
+                nevelo_helye(e, k) == hol and e == szoveg for e, k in elemek(lapsorok[n - 1])):
             helyek.add((n, hol))
     return lambda n, hol: (n, hol) in helyek
 
