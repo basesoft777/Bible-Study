@@ -1,0 +1,2 @@
+- **N-F241uud** — Kiadás utánra: egységes Károli-kereszthivatkozástábla. A lap ma két helyről olvas: a közös, ellenőrzött táblából (`konkordancia/Karoli_KH_javitott.tsv`) és a jelöltlista régi forrásjelöléséből (`adat/jeloltek.tsv`); a DT-F241dlr óta az első dönt, a második csak jelölve marad. A régi jelölés kivezetése, hogy egy vers Károli-utalása egyetlen helyen álljon.
+- **N-F241uuf** — Kiadás utánra: az ISTENTISZT-001 20 helyéhez a TSK 309 verset ajánl, ebből 256 nincs a vizsgált versek között (öt legalább 10 szavazatos). Eldöntendő, kell-e átnézni.
