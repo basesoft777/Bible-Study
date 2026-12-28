@@ -1,0 +1,42 @@
+# proveniencia: scope=a jellista JAHVE csoportja (4190 sor) | forras=illeszt.py + helyek.tsv, kézi olvasás | ts=2026-12-28
+# A helyes betű beírása kiadás utáni tétel; most csak a téves csere marad ki (DT1295). lista: jellista = a kivett 37 sor; listan_kivul = a forrásban eleve „י׳” (nem csere)
+lista	regi_listasor	tabla	kulcs	elofordulas	mai_alak	helyes_alak	tanu	kornyezet
+jellista	233	adat/bdb_szakaszok.tsv	strong=H0342|sorszam=2	1/1	׳י	א׳	SEFARIA:BDB00415	אֵיבָה noun feminine enmity — [׳י] Gen 3:15 2t.; construct אֵיבַת Ezek 25:
+jellista	16178	adat/forditasok.tsv	szotar=BDB|strong=H0342|entry_id=H342|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	א׳	SEFARIA:BDB00415	אֵיבָה főnév nőnemű ellenségeskedés — [׳י] 1Móz 3:15 összesen 2-szer; status const
+jellista	4757	adat/bdb_szakaszok.tsv	strong=H5656|sorszam=3	1/1	׳י	ע׳	SEFARIA:BDB06918	n formation see Lag^BN 179 Ba^NB 61); — [׳י] Exod 1:14 41t.; construct עֲבֹדַת 30:16
+jellista	10730	adat/forditasok.tsv	szotar=BDB|strong=H5656|entry_id=H5656|jelentes_szam=teljes|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB06918	(a képzésről l. Lag^BN 179 Ba^NB 61); — [׳י] 2Móz 1:14 összesen 41-szer; status cons
+jellista	4774	adat/bdb_szakaszok.tsv	strong=H5676|sorszam=2	1/1	׳י	ע׳	SEFARIA:BDB06942	êbirtu, id., êbirtan, adverb beyond); — [׳י] absolute 14:4 +; construct Josh 24:4 +;
+jellista	11371	adat/forditasok.tsv	szotar=BDB|strong=H5676|entry_id=H5676|jelentes_szam=teljes|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB06942	irtu, ua., êbirtan, határozószó túl); — [׳י] status absolutus 14:4 és máshol; status
+jellista	5212	adat/bdb_szakaszok.tsv	strong=H6005|sorszam=2	1/1	׳י	ע׳	SEFARIA:BDB07382	 masculine Immanuel (with us is God); — [׳י] Isa 7:14 van d. H. Baer; עִמָּנוּ אֵל G
+jellista	16435	adat/forditasok.tsv	szotar=BDB|strong=H6005|entry_id=H6005|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07382	 hímnemű Immánuel (velünk van Isten); — [׳י] Ézs 7:14 van d. H. Baer; עִמָּנוּ אֵל G
+jellista	5224	adat/bdb_szakaszok.tsv	strong=H6010|sorszam=2	1/1	׳י	ע׳	SEFARIA:BDB07403	f.; compare נַחַל גַּיְא, בִּקְעָה,); — [׳י] absolute Josh 8:13 +, construct Gen 14:
+jellista	11825	adat/forditasok.tsv	szotar=BDB|strong=H6010|entry_id=H6010|jelentes_szam=teljes|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07403	654 k.; vö. נַחַל גַּיְא, בִּקְעָה,); — [׳י] status absolutus Józs 8:13 és máshol, s
+jellista	5238	adat/bdb_szakaszok.tsv	strong=H6030|sorszam=10	1/1	׳י	ע׳	SEFARIA:BDB07434	אֶלֿ Gen 27:39 16t.; + ׳א לְ 27:37 8t.; [׳י] + accusative of person + אמר, 1Sam 9:8 
+jellista	9749	adat/forditasok.tsv	szotar=BDB|strong=H6030|entry_id=H6030|jelentes_szam=teljes|mezo=forditas_hu	3/3	׳י	ע׳	SEFARIA:BDB07434	16-szor; + ׳א לְ 27:37 összesen 8-szor; [׳י] + a személy tárgyesete + אמר, 1Sám 9:8 
+jellista	5278	adat/bdb_szakaszok.tsv	strong=H6086|sorszam=5	1/1	׳י	ע׳	SEFARIA:BDB07529	 2:16; 3:1-2, 8 (all J); usually later, [׳י] 1:12, 29 (twice in verse) (P), +; פְּרִ
+jellista	9764	adat/forditasok.tsv	szotar=BDB|strong=H6086|entry_id=H6086|jelentes_szam=teljes|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07529	 3:1-2, 8 (mind J); rendszerint később, [׳י] 1:12, 29 (a versben kétszer) (P), és má
+jellista	13262	adat/forditasok.tsv	szotar=BDB|strong=H6086|entry_id=H6086|jelentes_szam=sz5|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07529	3:1-2, 8 (mind J); rendszerint későbbi, [׳י] 1:12, 29 (a versben kétszer) (P), +; פְ
+jellista	5300	adat/bdb_szakaszok.tsv	strong=H6100|sorszam=2	1/1	׳י	ע׳	nincs Sefaria-cikk; a címszó és az 1Kir 22:49 (עֶצְיוֹן גֶּבֶר)	d of Gulf of Akaba 1Kin 9:26 2Chr 8:17, [׳י] גָּ֑בֶר 1Kin 22:49 2Chr 20:36; עֶצְיֹן 
+jellista	15131	adat/forditasok.tsv	szotar=BDB|strong=H6100|entry_id=H6100|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	ע׳	nincs Sefaria-cikk; a címszó és az 1Kir 22:49 (עֶצְיוֹן גֶּבֶר)	ai-öböl csúcsánál 1Kir 9:26 2Krón 8:17, [׳י] גָּ֑בֶר 1Kir 22:49 2Krón 20:36; עֶצְיֹן
+jellista	5302	adat/bdb_szakaszok.tsv	strong=H6102|sorszam=2	1/1	׳י	ע׳	SEFARIA:BDB07536	ָצֵל adjective sluggish, lazy; — always [׳י] absolute; — ׳אִישׁעֿ Prov 24:30; elsewhe
+jellista	15133	adat/forditasok.tsv	szotar=BDB|strong=H6102|entry_id=H6102|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07536	עָצֵל melléknév lomha, rest; — mindig [׳י] absolutus; — ׳אִישׁעֿ Péld 24:30; másutt
+jellista	5303	adat/bdb_szakaszok.tsv	strong=H6103|sorszam=2	1/1	׳י	ע׳	SEFARIA:BDB07537	עֵצְלָה noun feminine sluggishness; — [׳י] Prov 19:15; dual intensive עֲצַלְתַּיִם
+jellista	16916	adat/forditasok.tsv	szotar=BDB|strong=H6103|entry_id=H6103|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07537	עֵצְלָה főnév nőnemű rest, lomhaság; — [׳י] Péld 19:15; dualis intenzív עֲצַלְתַּיִ
+jellista	5304	adat/bdb_szakaszok.tsv	strong=H6104|sorszam=2	1/1	י ׳	ע׳	SEFARIA:BDB07538	עַצְלוּת noun feminine id.; — [י ׳]לֶחֶם Prov 31:27.
+jellista	17073	adat/forditasok.tsv	szotar=BDB|strong=H6104|entry_id=H6104|jelentes_szam=sz2|mezo=forditas_hu	1/1	י ׳	ע׳	SEFARIA:BDB07538	עַצְלוּת nőnemű főnév ua.; — [י ׳]לֶחֶם Péld 31:27.
+jellista	5305	adat/bdb_szakaszok.tsv	strong=H6106|sorszam=2	1/1	׳י	ע׳	SEFARIA:BDB07542	. 73) bone, substance, self; — absolute [׳י] Gen 2:23 +; עָ֑צֶם; Prov 15:30; 16:24; 
+jellista	10927	adat/forditasok.tsv	szotar=BDB|strong=H6106|entry_id=H6106|jelentes_szam=teljes|mezo=forditas_hu	1/1	׳י	ע׳	SEFARIA:BDB07542	csont, lényeg, maga; — status absolutus [׳י] 1Móz 2:23 és máshol; עָ֑צֶם; Péld 15:30
+jellista	5310	adat/bdb_szakaszok.tsv	strong=H6108|sorszam=3	2/2	׳י	ע׳	nincs Sefaria-cikk; a címszó (עֹצֶם) és az 5Móz 8:17, Jób 30:21 szövege	might, construct ׳י יָדִי Deut 8:17, [׳י] יָָֽדְךָ Job 30:21; suffixעָצְמָהֿ Nahu
+jellista	5311	adat/bdb_szakaszok.tsv	strong=H6108|sorszam=3	1/1	׳י	ע׳	nincs Sefaria-cikk; a címszó (עֹצֶם) és az 5Móz 8:17, Jób 30:21 szövege	might, construct [׳י] יָדִי Deut 8:17, ׳י יָָֽדְךָ Job 30:21;
+jellista	16635	adat/forditasok.tsv	szotar=BDB|strong=H6108|entry_id=H6108|jelentes_szam=sz3|mezo=forditas_hu	2/2	׳י	ע׳	nincs Sefaria-cikk; a címszó (עֹצֶם) és az 5Móz 8:17, Jób 30:21 szövege	 status constructus ׳י יָדִי 5Móz 8:17, [׳י] יָָֽדְךָ Jób 30:21; suffixummalעָצְמָהֿ
+jellista	16636	adat/forditasok.tsv	szotar=BDB|strong=H6108|entry_id=H6108|jelentes_szam=sz3|mezo=forditas_hu	1/1	׳י	ע׳	nincs Sefaria-cikk; a címszó (עֹצֶם) és az 5Móz 8:17, Jób 30:21 szövege	1 erő, status constructus [׳י] יָדִי 5Móz 8:17, ׳י יָָֽדְךָ Jób 30:21;
+jellista	6554	adat/bdb_szakaszok.tsv	strong=H7218|sorszam=12	1/1	׳י	ר׳	SEFARIA:BDB09072	r 27:5, ׳הַכּ ׳הָר2Chr 31:10; Ezra 7:5; [׳י] alone 2Chr 24:6; רָאשֵׁי הַכֹּהֲנִים Neh
+jellista	6555	adat/bdb_szakaszok.tsv	strong=H7218|sorszam=13	1/1	׳י	ר׳	SEFARIA:BDB09072	:1; לְאָכוֺת רָאשִׁים Neh 11:13; so also [׳י] alone 1Chr 5:7, 12; 7:3; 8:28 +; appare
+jellista	9210	adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=teljes|mezo=forditas_hu	3/3	׳י	ר׳	SEFARIA:BDB09072	אָכוֺת רָאשִׁים Neh 11:13; így önmagában [׳י] is 1Krón 5:7, 12; 7:3; 8:28 és máshol; 
+jellista	9214	adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=teljes|mezo=forditas_hu	2/2	׳י	ר׳	SEFARIA:BDB09072	27:5, ׳הַכּ ׳הָר 2Krón 31:10; Ezsd 7:5; [׳י] önmagában 2Krón 24:6; רָאשֵׁי הַכֹּהֲנִי
+jellista	13111	adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=sz12|mezo=forditas_hu	1/1	׳י	ר׳	SEFARIA:BDB09072	27:5, ׳הַכּ ׳הָר 2Krón 31:10; Ezsd 7:5; [׳י] önmagában 2Krón 24:6; רָאשֵׁי הַכֹּהֲנִי
+jellista	13112	adat/forditasok.tsv	szotar=BDB|strong=H7218|entry_id=H7218|jelentes_szam=sz13|mezo=forditas_hu	1/1	׳י	ר׳	SEFARIA:BDB09072	sd 8:1; לְאָכוֺת רָאשִׁים Neh 11:13; így [׳י] önmagában 1Krón 5:7, 12; 7:3; 8:28 +; l
+jellista	7169	adat/bdb_szakaszok.tsv	strong=H7757|sorszam=2	1/1	׳י	א׳	SEFARIA:BDB10048	a 6:1 +, שׁוּלֶיהָ Lam 1:9; — skirts; of [׳י]s train, in vision Isa 6:1; elsewhere of
+jellista	15489	adat/forditasok.tsv	szotar=BDB|strong=H7757|entry_id=H7757|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	א׳	SEFARIA:BDB10048	:1 +, שׁוּלֶיהָ JSir 1:9; — szegélyek; a [׳י] uszályáról, látomásban Ézs 6:1; másutt 
+listan_kivul	-	adat/bdb_szakaszok.tsv	strong=H1323|sorszam=14	-	י׳	ע׳	SEFARIA:BDB01311	9:6; Lam 3:48; 4:3, 6, 10, בְּתוּלַת ב׳ [י׳] Jer 14:17; בַּת־מִצְרָ֑יִם 46:24; also 
+listan_kivul	-	adat/bdb_szakaszok.tsv	strong=H6089|sorszam=6	-	׳י	ע׳	SEFARIA:BDB07522	e vessel (as fashioned); — וגו ׳נִבְזֶה [׳י] Jer 22:28 a vessel despised, etc. (figu

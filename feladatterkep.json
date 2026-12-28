@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-26",
-   "commit": "c12beef07"
+   "datum": "2026-12-28",
+   "commit": "669b98bde"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -6911,6 +6911,446 @@
      "🟢"
     ],
     "sor": 1193
+   },
+   {
+    "id": "DT1264",
+    "feladat": "F241: a kapitány-utód jel nélkül átveszi a munkát",
+    "kerdes": "A DT1252 szerint az utód 300 ezernél készenlétbe indult, és az „ÁTVÉTEL” üzenetig csak olvasott; a kapitánycserénél a várakozás a szerkesztőnek külön lépés volt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1194
+   },
+   {
+    "id": "DT1265",
+    "feladat": "F241: a kapitány effortja high (2026-12-27)",
+    "kerdes": "Milyen efforttal induljon a kapitány és a gazda?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1195
+   },
+   {
+    "id": "DT1266",
+    "feladat": "F241: a főpróba előkészítése párhuzamosan (2026-12-26/27)",
+    "kerdes": "A főpróba előkészítésének független részei egymás után vagy egyszerre fussanak-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1196
+   },
+   {
+    "id": "DT1267",
+    "feladat": "F241-KI23.26: az olvasói BDB-kapu jelzésenként mér (2026-12-27)",
+    "kerdes": "Az olvasói összevetés 604 jelzése közül 597 várt volt; a szavankénti engedélysor egy szó minden későbbi jelzését átengedte volna. Javuljon-e a kapu a főpróba előtt?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1197
+   },
+   {
+    "id": "DT1268",
+    "feladat": "F241-KI23.26: a H9004 kódhibája a főpróba előtt javul (2026-12-27)",
+    "kerdes": "A H9004 „infinitivus előtt:” jelentéspontját a kártya ragozási sornak vette, ezért a jelentéspontok a jelölés után egy bekezdéssé olvadtak volna. A két kiadandó lapon nem látszik. Most javuljon, vagy a kiadás után?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1198
+   },
+   {
+    "id": "DT1269",
+    "feladat": "F241-KI23.26: a beírók független ellenőrzésének elvetett tételei (2026-12-27)",
+    "kerdes": "A főpróba három új írási útjának ellenőrzése 8 védelmi hiányt talált, a rögzített bemeneten egyik sem sül el. Melyik nem javul?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1199
+   },
+   {
+    "id": "DT1270",
+    "feladat": "F241-KI23.26: a foltsor helyi fejként használható (2026-12-27)",
+    "kerdes": "A foltsor ága (`73149d5a8`) nem ment fel a GitHubra, mert a kapu a beírt adat nélkül szükségszerűen piros.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1200
+   },
+   {
+    "id": "DT1271",
+    "feladat": "F241-KI23.21: a jelölés zárt listájából 11 sor lenyomata újul meg, nem 8 (2026-12-26)",
+    "kerdes": "A C és a jellista cseréi után a zárt lista mely sorainak hash-e számolandó újra?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1201
+   },
+   {
+    "id": "DT1272",
+    "feladat": "F241-KI23.26: a KI24.2 nem bemenete a főpróbának (2026-12-26)",
+    "kerdes": "Bekerüljön-e a KI24.2 előkészített listája a főpróba beírásai közé?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1202
+   },
+   {
+    "id": "DT1273",
+    "feladat": "F241-KI23.26: a zárómérés a főpróba gazdájáé (2026-12-26)",
+    "kerdes": "Ki futtatja a zárómérést (a kilenc lépés 4. lépése)?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1203
+   },
+   {
+    "id": "DT1274",
+    "feladat": "F241-KI23.26: a kiadás gyorsítása (2026-12-27)",
+    "kerdes": "A két lap kiadásáig ellenőrzés elhagyása nélkül mi hozható előre?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1204
+   },
+   {
+    "id": "DT1275",
+    "feladat": "F241: a sessionök helye (2026-12-27)",
+    "kerdes": "Hol fussanak a párhuzamos sessionök?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1205
+   },
+   {
+    "id": "DT1276",
+    "feladat": "F241-KI23.26: a H0559 és a H0256 kártyahibája a kiadás utánra megy (2026-12-27)",
+    "kerdes": "Az összeillesztés ellenőre talált egy eltérést (E1): két szócikk (H0559: 115 hely, H0256: Jer 29:22) olvasói kártyáján egy sor csak a fejrészben áll. Megállítja-e a száraz menetet?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1206
+   },
+   {
+    "id": "DT1277",
+    "feladat": "F241-KI23.26: az előre megítélt minta átvétele a főpróbán (2026-12-27)",
+    "kerdes": "A száraz menet mintáján hozott független ítélet mikor vehető át az éles menetbe?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1207
+   },
+   {
+    "id": "DT1278",
+    "feladat": "F241-KI23.26: az Opus-olvasó mikor kapja meg az eltéréslistát (2026-12-27)",
+    "kerdes": "A végleges olvasásnál az Opus-olvasó megkapja-e a beírások hatásának listáját?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1208
+   },
+   {
+    "id": "DT1279",
+    "feladat": "F241: a tokenspórolás első két javaslata (2026-12-27)",
+    "kerdes": "A tokenspórolás négy javaslata közül mi készüljön el a két lap kiadása előtt?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1209
+   },
+   {
+    "id": "DT1280",
+    "feladat": "F241-KI23.26: a külső olvasó próbaterve jóváhagyva (2026-12-27)",
+    "kerdes": "A két végleges lapot egy külső modell is végigolvassa-e, és milyen keretben?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1210
+   },
+   {
+    "id": "DT1281",
+    "feladat": "F241-KI23.26: a két lapon látszó ismert helyek még a kiadás előtt javulnak (2026-12-27)",
+    "kerdes": "A kiadás utáni listából 27 név szerinti hely (HAMART-001: 13, ISTENTISZT-001: 14) és néhány lapmondat a két kiadandó lapon látszik. A kiadás után javuljanak?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1211
+   },
+   {
+    "id": "DT1282",
+    "feladat": "F241-KI23.26: az LSJ-ürítések teljes listájának átnézése, és a kétes mintasorok (2026-12-27)",
+    "kerdes": "A független ítélő 691 mintasorból 17 hibát talált, mind a „nincs szócikk” okú LSJ-ürítésekben (150-ből 17), és 7 kétes sort. Elég-e a hibás sorok visszavonása?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1212
+   },
+   {
+    "id": "DT1283",
+    "feladat": "F241-KI23.26: az ürítésből kivett LSJ-szavak olvasói mondata (2026-12-27)",
+    "kerdes": "Az ürítésből kivett szavaknál a javítótábla sora `nincs_szocikk` marad, ezért az olvasó hamisan azt írja, hogy a szónak nincs önálló szócikke. Most javuljon, vagy külön tételként?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1213
+   },
+   {
+    "id": "DT1284",
+    "feladat": "F241-KI23.26: a két lap javítólistája (2026-12-27)",
+    "kerdes": "A mérés szerint a DT1281 „27 látszó helyéből” csak 6 látszik a két lapon, 21 csak a szó-lapokon; 13 új, látszó hiba is van. Mi kerül a kiadás előtti javításba?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1214
+   },
+   {
+    "id": "DT1285",
+    "feladat": "F241-KI23.26: a H0834 cseréjének visszavonása (2026-12-27)",
+    "kerdes": "A `c` lépés vak mintájában a Józs 4:6 → 5Móz 4:6 csere hibás (729 sorból az egyetlen). Elég-e ezt az egyet visszavonni?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1215
+   },
+   {
+    "id": "DT1286",
+    "feladat": "F241-KI23.26: a jellista 16 sora a javított C lista után (2026-12-27)",
+    "kerdes": "A `csere/rovidites_jel.tsv` 16 sora a H0413 és a H4421 négy cellájának régi lenyomatához kötött, a javított C után a `jel` lépés megállna. Újrakészülhet-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1216
+   },
+   {
+    "id": "DT1287",
+    "feladat": "F241: az E56 F6 a kiadás egyetlen PR-jában (2026-12-27)",
+    "kerdes": "A PR egyszerre írja a mérőt (`eszkozok/ki16_szamlalo/adat.py`, két fájl a `naplok/KI16_meres/`-ben) és a lapbemenetet; a kapu a kitolást megállítaná. Mi legyen?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1217
+   },
+   {
+    "id": "DT1288",
+    "feladat": "F241-KI23.13: a 4Móz 26:1 héber verse és a targum (2026-12-27)",
+    "kerdes": "A megfeleltetésben a 4Móz 26:1 héber verse 25:19 lett, ettől a `teszt_visszhang.py` piros. Az adat vagy a kinyerő hibás?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1218
+   },
+   {
+    "id": "DT1289",
+    "feladat": "F241-KI23.26: a javítólista független ellenőrzésének négy eltérése (2026-12-27)",
+    "kerdes": "Az ellenőr az 58 cserét tartalmilag jónak találta, négy eltéréssel a lista körül. Mi javul?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1219
+   },
+   {
+    "id": "DT1290",
+    "feladat": "F241-KI23.26: hat hely, amelynek csak egy tanúja van (2026-12-27)",
+    "kerdes": "A javítólista 58 helyéből hatnál a Sefaria a javasolt alakot adja, de második tanú nincs, ezért a beíró kapuja megállítja. Kimaradjanak, vagy legyen út?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1220
+   },
+   {
+    "id": "DT1291",
+    "feladat": "F241-KI23.26: a magyarban megmaradt hamis hiányjel (H6307 és négy társa) (2026-12-27)",
+    "kerdes": "A `bdb_pr` lánc öt helyen csak az angolból vette ki a hamis „[…]” jelet (H1639/5, H4985/6, H6307/3, H7549/2, H8288/2); a magyar törlése tanú nélkül nem megy át a kapun, a 2026-12-25-i döntés ezért hagyta nyitva. Megnevezett kivétel vagy új tanú?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1221
+   },
+   {
+    "id": "DT1292",
+    "feladat": "F241-KI23.26: az LSJ-cellák kiürítése kimarad a kiadásból (2026-12-27)",
+    "kerdes": "A lánc a helykitöltő LSJ-cellát üríti ki, „nincs önálló szócikk” okkal. Az első vak mintában 22 sor volt hibás, 87 szó kivétele után az új mintában 130-ból megint 12 (6 erős, 6 csak utaló címszó). Újabb kivételi kör, vagy maradjon ki?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1222
+   },
+   {
+    "id": "DT1293",
+    "feladat": "F241-KI23.26: három várt érték a visszavont téves igehelycserék után (2026-12-27)",
+    "kerdes": "A DT1285 javítása (H0834, H0413, H4421) után két olvasói jelzés ujjlenyomata és a `bdb_igehely:M5` értéke más, mint a rögzített. Hiba, vagy a javítás következménye?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1223
+   },
+   {
+    "id": "DT1294",
+    "feladat": "F241-KI23.26: a rögzített listák védelme a számkiosztástól (2026-12-27)",
+    "kerdes": "A számkiosztás a main-en a döntés-helyőrzőt két rögzített lenyomatú listában is átírná (`bdb_jel/csere/kieses_egytanu.tsv`, `bdb_pr/elutasitott_cserek.tsv`), és utána a beolvasztó megállna. Mi védje őket?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1224
+   },
+   {
+    "id": "DT1295",
+    "feladat": "F241-KI23.26: a téves „Jahve”-cserék kivétele a jellistából (2026-12-27)",
+    "kerdes": "A `ki23_7j` vak mintájában 171 sorból 2 hibás (H7218/13 és a teljes cella): a lánc minden „׳י”-t Jahve-rövidítésnek vesz, pedig a nyers BDB betűje néhol elírás (ר׳, ע׳, א׳ helyett). Elég-e a két sort visszavonni?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1225
+   },
+   {
+    "id": "DT1296",
+    "feladat": "F241-KI23.26: a H2403 qeré-alakja a HAMART-001 lapján (2026-12-27)",
+    "kerdes": "A H2403 arámi szócikkében „Ezsd 6:17 Kt, Qr הַטָּאָה” áll, a TAHOT szerint az alak חַטָּאָה; a hiba a nyers BDB-ben is benne van, a Sefariában ez a szócikk nincs meg. Javuljon-e a kiadás előtt?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1226
+   },
+   {
+    "id": "DT1297",
+    "feladat": "F241-KI23.26: a két lap javításának két nyitott kérdése (2026-12-27)",
+    "kerdes": "(1) Az olvasó mércéjének két fájlja (`szo_G2671.txt`, `szo_H7451.txt`) 23 helyen a hibás régi alakot őrzi: frissülhet-e? (2) A HAMART-001 lapján a H0127/2 és a H7843/2 magyarjában négy arab, illetve etióp szó helyén „[…]” áll, az angolban már a szó; bekerüljön-e a szó a kiadás előtt?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1227
+   },
+   {
+    "id": "DT1298",
+    "feladat": "F241-KI23.26: a H8034 áthelyezett igehelye a minőségőrnél (2026-12-28)",
+    "kerdes": "Az `ismert` lépésben a minőségőr megállna (`ismert_szotar:M1`, 1-dd893833): a H8034 egyik igazolt hivatkozása, az Ézs 56:5, naplózott ok nélkül eltűnik. Jogos-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1228
+   },
+   {
+    "id": "DT1299",
+    "feladat": "F241-KI23.26: a `ki23_7j` minőségőr-értéke a Jahve-kivétel után (2026-12-28)",
+    "kerdes": "A 37 téves Jahve-csere kihagyása után a `ki23_7j:M5` értéke 18-04bc359e helyett 18-dbdcc849. Elfogadható-e?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1229
+   },
+   {
+    "id": "DT1300",
+    "feladat": "F241: mikor olvassuk végig a két lapot (2026-12-28)",
+    "kerdes": "Elinduljon-e a HAMART-001 és az ISTENTISZT-001 végigolvasása már az éjjeli lánc lapjain, a főpróbával párhuzamosan?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1230
+   },
+   {
+    "id": "DT1301",
+    "feladat": "F241-KI23.26: a `teszt_bdb_zaras.py` hat bukása (2026-12-28)",
+    "kerdes": "A teszt az F38 októberi fordítási záróállapotát rögzíti; ugyanez a hat bukás a mai main-en és a foltok nélkül is megvan, a CI-ben és a főpróba méréseiben nem szerepel. Megállítja-e a főpróbát?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1231
+   },
+   {
+    "id": "DT1302",
+    "feladat": "F241-KI23.26: két listán kívüli elírás a második javítás celláiban (2026-12-28)",
+    "kerdes": "A nyolc kézi ítélet ellenőre két további hibát talált ugyanazokban a cellákban: H6030/10, 1Móz 23:5 „׳עא” a „לא׳” helyett (angol, magyar); H2403/10, Jer 17:1 „hear” a „heart” helyett (angol). Most javuljanak, vagy a kiadás után?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1232
+   },
+   {
+    "id": "DT1303",
+    "feladat": "F241-KI23.26: a minőségőr utolsó három jóváhagyatlan értéke (2026-12-28)",
+    "kerdes": "Elfogadható-e: (1) `a` / Karoli_kereszthivatkozasok M2 = 13730-693ea8f2; (2) `jel` / ki23_7:M5 = 3-b1143e29; (3) `jel` / ki23_7k:M5 = 2-e712ba57?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1233
+   },
+   {
+    "id": "DT1304",
+    "feladat": "F241-KI23.26: a jelölési lánc 17 hibás mintasora (2026-12-28)",
+    "kerdes": "A független ítélet 150 sorból 17-et hibásnak talált (a két lapon egyik sem látszik): H1323 elveszti az „I” homonimaszámot (33 sor a táblában), H5920 és H0834 téves pontot kap (10 + 1), hat sor forrásmegjegyzése üres sorra mutat (18 a táblában). Mi legyen velük?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1234
+   },
+   {
+    "id": "DT1305",
+    "feladat": "F241-KI23.26: a javítósor-kapu (E49) leletei a száraz menet végén (2026-12-28)",
+    "kerdes": "(1) A 15 módosult LSJ-javítósorhoz nincs hibaok (rosszul kiegészített alakváltozat, „ἀπό-ττω” → „ἀποτά-ττω”). Kapjon újat? (2) Az egysoros `adat/bdb_jp_kezi.tsv`-t (H7451, 1Móz 6:5 a 10.c pontban) a kapu új javítótáblának látja. Kivétel, vagy maradjon kódban?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1235
+   },
+   {
+    "id": "DT1306",
+    "feladat": "F241-KI23.26: a „kapcsolódó szócikkek” egyetlen szócikk előtt (2026-12-28)",
+    "kerdes": "A jóváhagyott sablonsor (`s4.p3.sor.cikkek`) egyetlen felsorolt szócikk előtt is többes számot ír: a HAMART-001-en 5, az ISTENTISZT-001-en 1 sorban. Mehet-e az egyes számú változat?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1236
+   },
+   {
+    "id": "DT1307",
+    "feladat": "F241: bizonyíték-kapu a próza mondatcseréjén (2026-12-28)",
+    "kerdes": "Mi tartsa gépileg azt a sorrendet, hogy a javított és az új mondat is a megnyitott adatsor után, ne emlékezetből készüljön?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1237
    }
   ],
   "javasolt": [],

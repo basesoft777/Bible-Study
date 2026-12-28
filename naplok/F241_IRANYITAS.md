@@ -393,7 +393,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D42 — tokentakarékosság: kisebb és olcsóbb kapitány (a szerkesztő, 2026-12-19)
 - **Döntés** (a szerkesztő a hat javaslatra: „elfogadom az összes pontot”; előtte: „Tegyél javaslatot további token takarékosságra . Az orkesztrátor / kapitány pl high effort?”). A mért ok: az orkesztrátor kontextusa 2026-12-19 délután 512 ezer token volt, és minden lépése a teljes kontextust olvasta újra; az ötórás keret 86%-ra fogyott.
   1. **Csere kb. 300 ezernél:** a kapitány 300 ezer tokennél átadót ír, és a szerkesztő szavára cserél; az utód a tervtáblából indul (`terv_futtat.py allapot`). Ez felülírja a 2026-12-10-i szót („nem cserélünk integrátort 300k nál”), amelynek oka a szétesett koordináció volt; ezt most a tervtábla és a D41 kezeli. Az első csere K56-mérése igazolja vagy cáfolja. A `kontextus_figyelo.py` hook 300 ezres orkesztrátori jelzése külön, kis kódlépés (gazdáé, Sonnet).
-  2. **A kapitány medium efforttal:** `eszkozok/modell_szerepek.json` `effort_min` = medium; a mérlegelést igénylő tervezés tiszta kontextusú alágensben (Opus, xhigh; a szerkesztő, 2026-12-20: „legyen mindig extra effor a tervező”; előtte: high/xhigh), mint a D40 tervezője. Felülírja a 2026-12-13-i szót („Oreksztrátor mindig high.”).
+  2. **A kapitány medium efforttal** *(2026-12-27 óta high; a szerkesztő: „a kapitány mindig high, gazda medium”; DT1265)*: `eszkozok/modell_szerepek.json` `effort_min`; a mérlegelést igénylő tervezés tiszta kontextusú alágensben (Opus, xhigh; a szerkesztő, 2026-12-20: „legyen mindig extra effor a tervező”; előtte: high/xhigh), mint a D40 tervezője. Felülírja a 2026-12-13-i szót („Oreksztrátor mindig high.”), amely a 2026-12-10-it („semmi nem igazoljan a magasabb szintet”) írta felül.
   3. **Kevesebb betöltött eszköz a kapitánynál:** a böngésző-, Chrome-, számítógép- és design-konnektorok kikapcsolva a kapitány sessionjében (fordulónként kb. 20–25 ezer token).
   4. **Sonnet a végrehajtó lépésnek:** a futtató a tervtábla `szerep` oszlopa szerint oszt; Opus a tervező, az ellenőr, a prózagazda és a mérlegelő gazda.
   5. **Kevesebb kapitányi forduló:** kötegelt merge, a gazdák átiratát nem olvassa, a CI-várás egy háttérfeladat.
@@ -402,7 +402,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 ### D43 — szűkített csapat: kapitány és két hosszú életű gazda (a szerkesztő, 2026-12-19)
 - **Döntés** (a szerkesztő kérdésére: „ez nem túl nagy TEAM , a feladat nagyságát nézve?”, a kérdésre „Szűkítsük a csapatot kapitány + két gazda méretre?”: „Igen, szűkítsd”). Mért ok: 2026-12-19 délután két lap kiadásán 10 session, több tucat alágens és PR-onként 1–5 Opus-ellenőri kör dolgozott; a B40 két táblasora egy 165 ezres Opus-sessionbe került; a hátralévő kritikus út (KI14–KI21) soros.
 - **A csapat:**
-  - **kapitány** (Opus, medium; D41, D42): futtató, merge, a szerkesztő kérdései;
+  - **kapitány** (Opus, 2026-12-27 óta high; D41, D42): futtató, merge, a szerkesztő kérdései;
   - **kiadás-gazda** (Opus): a KI10, KI11, KI13, majd a KI14–KI19 sorban, egy kézben; a következő lépést a kapitány üzenettel adja ki neki (a futtató mezőivel), új session nélkül;
   - **próza-gazda** (Opus): a KI12, és a KI16 prózaleletei (a próza egy kézben, egy modellel; `CLAUDE.md`).
   A KI8 (héber szórend) a mostani Károli-gazdánál fejeződik be; utána kilép.
@@ -771,7 +771,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
 ### D85 — átmeneti kötelező kapitány- és gazdacsere 500 ezer tokennél (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint): „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”; „ez csak átmeneti mivel csökkent a felügyeletem a gépnél”. Kapcsoló: `kemeny_csere` (`adat/kapu_modok.tsv`); a visszavétel a szerkesztő szavára. A #1478 beolvasztása: „Igen”.
-- **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után.
+- **Automatikus átvétel** (a „Nem mehet teljesen automatikusan?” kérdése után, szó szerint: „Igen”): ha az előd leállt, az utód „ÁTVÉTEL” üzenet nélkül is átveszi; külön PR, a #1478 után. *(2026-12-27 óta a kapitány-utód jelre egyáltalán nem vár; a szerkesztő: „az utódnak nem kell várnia átvétel üzenetre , eztc töröld”; `.claude/commands/csere.md` „Csere-utód”. A gazda-utód rendje változatlan.)*
 - **A `CLAUDE.md` „Munkamód” 10. pontja** („Mehet”): a csere mondata bekerül, a 2026-12-13-i idézet kikerül; az idézet helye az `IRANY.md` „Így dolgozunk” szakasza.
 - **Érinti:** `MUNKAMENET.md` „Lépéshatári átadás”; a F241-D42 és D45 300 ezres átadóküszöbe változatlan.
 
@@ -782,7 +782,7 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 
 ### D87 — sessionindítás, amíg a szerkesztő távolról dolgozik (a szerkesztő, 2026-12-23)
 - **Döntés** (szó szerint): „Most a remote sessiont vesszük igénybe erre. Ez lesz az áthidaló”; a felhős szálakra: „Ha lehet párhuzamosan a felhőben”, „Én magam nyitnom”.
-- **Hatása:** új helyi sessiont a szerkesztő indít a távoli sessionjéből, a kapitány az indítószöveget készíti elő; felhős sessiont a szerkesztő maga nyit. Az automatikus átvétel (D85) munkája félretéve, csak a szerkesztő szavára folytatódik.
+- **Hatása:** új helyi sessiont a szerkesztő indít a távoli sessionjéből, a kapitány az indítószöveget készíti elő; felhős sessiont a szerkesztő maga nyit. Az automatikus átvétel (D85) munkája félretéve, csak a szerkesztő szavára folytatódik. *(A kapitány-utódra 2026-12-27 óta rendezve: l. D85.)*
 - **Érinti:** D85.
 
 ### D88 — a KI23.4 beolvasztójának bővítése a helyi gépen (a szerkesztő, 2026-12-23)
@@ -955,3 +955,28 @@ Nyers jegyzetek: `naplok/jegyzetek_2026-12-14/local_54a7cd44-1f2b-42b1-94d6-5c3e
 - **Nyitott, a KI23.27 futása előtt eldöntendő:** a KI23.7 mai lánca a kivételeket és a H0423-at az átváltás előtt írja, a D80 szerint az átváltás az első.
 - **Érinti:** KI23.3, KI23.4, KI23.5, KI23.7, KI23.21–KI23.27, KI22.7, KI24.1, D80, D110, D111.
 
+### D115 — a kiadásig vezető rövid út, hét pontban (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint: „Elfogadom a 7 javaslatot”; a kapitány hétpontos listájára, a Fable felmérése után):
+  1. A main befésülése a gyűjtőágba (#1532) az ismert okú piros CI-vel is bemegy.
+  2. A listánkénti külön záróellenőrzés elmarad (KI23.23–KI23.25, KI23.27); a főpróba méri ugyanezt a végállapoton.
+  3. Megállási szabály: lépésenként egy független ellenőrzés és egy javítás; a szerkesztő elé csak hamis vagy félrevezető szöveg kerül, a TEREMT-001 és az ANTROP-001 lapon is; minden más név szerint a kiadás utánra.
+  4. A két lapon maradó, nem hamis hiba név szerinti kivétel; a nulla-mérce (D112) ennyiben lazul.
+  5. A közös megjelenítő modul (KI23.6), az új kapuk és a táblatörlés (KI26.1) a kiadás után: KU27.
+  6. A bukó tesztek névsorának egyszeri futtatása engedélyezve, a főpróba végén, az induló és a végállapoton.
+  7. Két mondat elfogadott alakja. HAMART-001: „csoportosan kizárva 571, illetve 71 olyan vers szerepel, amelyben csak ezek állnak”. ISTENTISZT-001: „Az egyik különbség az, hogy a motívum a Baál nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja; a másik az, hogy a névmási raggal álló helyeket („nevedet”) nem veszi fel.”
+- **Alap:** a Fable felmérése (`HATRALEVO_UT_FABLE_2026-12-26.md`, a `local_a296cdc6` session jegyzetmappájában, a repón kívül): 28 nyitott tervsor a kiadásig; 33 ellenőri jelentésből 32 eltéréssel zárt, a 14 újraellenőrzésből egy sem lett tiszta.
+- **A menet:** (1) a bemenetek lezárása, (2) száraz előkészítés, (3) főpróba hét beírással (A, B, C, versszám és jelek, adat-okok, jelölés, próza), (4) zárómérés egyszer, (5) az egyetlen olvasás és a maradéklista, (6) egy javítás a szerkesztő döntései szerint, (7) egy PR a mainre, (8) végleges generálás, (9) kiadás a szerkesztő szavára.
+- **Módosítja:** D98, D99 (a modul ideje), D103, D112, D113 (a romlásból csak a hamis szöveg), D114 (sorrend, a névsor helye).
+- **Érinti:** KI16.6–KI16.8, KI22.7, KI23.3–KI23.7, KI23.16, KI23.17, KI23.21–KI23.27, KI24.1–KI24.3, KI25.1, KI26.1, KI26.4, KU27.
+
+### D116 — a főpróba technikai feltételei (kapitányi döntés, DT920, 2026-12-26)
+- **Rögzített bemenetek:** a gyűjtőág `99f624faf` (a #1532 és a #1533 után befagyasztva), A `cb1f5a418`, B `b72d64789`, C `381f9bd0e`, versszám és jelek `142d2655b`, jelölés `7b2d6000a`, adat-okok `e945032ed`, próza `b9c56d2e7`. A fej csak a D115 szerinti egyetlen javítással változhat.
+- **Olvasó csak végleges lapon:** a próbalap fejeit az indítás előtt össze kell vetni a rögzített fejekkel; eltérésnél olvasó nem indul. Oka: 2026-12-26-án az olvasás nem végleges lapon indult, és le kellett állítani.
+- **Az olvasás:** laponként egy Opus- és egy külső olvasó, egymás leletei nélkül, egyszer; a külső leletet Opus igazolja (a szerkesztő, 2026-12-26: „Külső modell be kellene az olvasás”).
+- **A 12 elavult várt érték** (KI23.7): soronként, az adathoz mérve igazolt tesztfolt készül, nem kivétel.
+- **A jelölés nyolc zárt sora:** az új szöveg-hash a C lista és a jellista naplózott cseréjével is bekerülhet, a sor ítéletének újraolvasása után.
+- **Érinti:** KI23.7, KI23.21, KI23.26.
+
+### D117 — a tervező modell a Fable; a szótárjavítás terve elfogadva, indulás nélkül (a szerkesztő, 2026-12-26)
+- **Döntés** (szó szerint): „Fable a Tervező modell”; a kiadás utáni szótárjavítás tervére: „Csak elfogadom a tervét meg nem indul”.
+- **Hatása:** nagyobb átfogó tervet a Fable ír. A szótárjavítás egyik lépése sem indul a szerkesztő külön szaváig.
