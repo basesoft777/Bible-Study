@@ -397,6 +397,10 @@ class Kapuk(unittest.TestCase):
         self.assertEqual(kapu(uj_lap('Tizenegy hely kikerült, köztük a Jer 51:25. Köztük áll a Hab 2:8 is.'), 'MI_HANG'), [])
         self.assertEqual([t['uzenet'] for t in kapu(uj_lap('A helyeket, köztük a Jer 51:25-öt, kivettük.'), 'MI_HANG')],
                          ['„mi”-hangú igealak: kivettük'])
+        # DT-F241dmo 1.: a „szerintük” ugyanígy névmási határozó
+        self.assertEqual(kapu(uj_lap('A tételt elemzik, és szerintük a nyelvtani jelek erre mutatnak.'), 'MI_HANG'), [])
+        self.assertEqual([t['uzenet'] for t in kapu(uj_lap('A tételt, szerintük is, elvetettük.'), 'MI_HANG')],
+                         ['„mi”-hangú igealak: elvetettük'])
 
     def test_nevelo(self):
         self.assertTrue(kapu(uj_lap('A arar önmagában nem a motívum, csak a adamá.'), 'NEVELO'))

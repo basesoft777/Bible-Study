@@ -759,7 +759,8 @@ def ell_nyers_jel(sorok):
 # első személyű többes számú múlt idejű igealak (a névutós személyragos alakok nélkül: alattuk, közöttük, köztük …)
 MI_HANG_RX = re.compile(r'(?<![\w-])([a-záéíóöőúüű]+(?:[lnrsztv]t|tt)(?:ük|uk|ünk|unk))(?![\w-])')
 MI_HANG_KIVETEL = {'alattuk', 'felettük', 'fölöttük', 'közöttük', 'köztük', 'között', 'mellettük', 'előttük', 'mögöttük',
-                   'körülöttük', 'helyettük', 'miattuk', 'értük', 'velük', 'nélkülük', 'rajtuk', 'bennük', 'tőlük'}
+                   'körülöttük', 'helyettük', 'miattuk', 'értük', 'velük', 'nélkülük', 'rajtuk', 'bennük', 'tőlük',
+                   'szerintük'}
 IDEZET_KI_RX = re.compile(r'„[^”]*”|"[^"]*"|\*[^*]+\*')
 
 
