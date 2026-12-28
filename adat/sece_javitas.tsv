@@ -1,2 +1,8 @@
 # A SECE (B28) szólistájának forráshibái: a SECE-szócikk megfelelő-listájának egy eleme (strong + forras_alak) -> a javított alak. Séma: adat/SEMA.md 2.95; betölti: eszkozok/lapgen/bemenet/szotari.py (B82).
 strong	forras_alak	javitott_alak	indoklas	proveniencia
+H0056	ἰδού		A H0056 38 verséből kettőben áll (2Sám 19:1, Ez 7:12), egyikben sem az ige fordításaként: a 2Sám 19:1-ben az igét a πενθεῖ adja, az Ez 7:12-ben a θρηνείτω. A szó kimarad a listából.	scope=a héber szó minden verse (TAHOT) × LXX_OS | forras=naplok/F241_KI23_26_sece_elem.py | ts=2026-12-28
+H0056	πλήν		A H0056 38 versének egyikében sem áll. A 2Krón 33:17-ben áll, ott a H0061 (אֲבָל, „de”) versében. A szó kimarad a listából.	scope=a héber szó minden verse (TAHOT) × LXX_OS | forras=naplok/F241_KI23_26_sece_elem.py | ts=2026-12-28
+H0779	γυμνός		A H0779 52 versének egyikében sem áll a Septuagintában. A szó kimarad a listából.	scope=a héber szó minden verse (TAHOT) × LXX_OS | forras=naplok/F241_KI23_26_sece_elem.py | ts=2026-12-28
+H0779	πτωχός		A H0779 52 versének egyikében sem áll a Septuagintában. A szó kimarad a listából.	scope=a héber szó minden verse (TAHOT) × LXX_OS | forras=naplok/F241_KI23_26_sece_elem.py | ts=2026-12-28
+H0779	ταπεινός		A H0779 52 versének egyikében sem áll a Septuagintában. A szó kimarad a listából.	scope=a héber szó minden verse (TAHOT) × LXX_OS | forras=naplok/F241_KI23_26_sece_elem.py | ts=2026-12-28
+H7451	ἀρκέω		A H7451 621 verséből 609 áll az LXX_OS-ben; a szó egyikben sem áll. A szó kimarad a listából.	scope=a héber szó minden verse (TAHOT) × LXX_OS | forras=naplok/F241_KI23_26_sece_elem.py | ts=2026-12-28
