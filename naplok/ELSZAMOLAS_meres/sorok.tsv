@@ -5528,7 +5528,7 @@ naplok/F241_EGYADAT_probahelyek.tsv	L6 	rossz	BDB	H0056	1Sám 3:26	Ézs 3:26 (K�
 naplok/F241_EGYADAT_probahelyek.tsv	L7 	rossz	BDB	H7843	Péld 57:1	Zsolt 57:1	hianyzo	reszben	R	R	J	R		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol: `ma` áll: 1; magyar: `ma` áll: 1; olvaso: `ma` áll: 3
 naplok/F241_EGYADAT_probahelyek.tsv	L8 	rossz	BDB	H8034	1Móz 26:35	1Móz 26:25	hianyzo	nincs_bevive	R	R	R	R				angol: `ma` áll: 1; magyar: `ma` áll: 1; cikk: `ma` áll: 1; olvaso: `ma` áll: 2
 naplok/F241_EGYADAT_probahelyek.tsv	L9 	rossz	BDB	H0423	1Móz 24:11	1Móz 24:41	hianyzo	reszben	R	R	J	R		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol: `ma` áll: 1; magyar: `ma` áll: 1; olvaso: `ma` áll: 1
-naplok/F241_EGYADAT_probahelyek.tsv	L10 	rossz	Thayer	G2671	Verfiuchung	Verfluchung	hianyzo	reszben	R	R	J	R		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol: `ma` áll: 1; magyar: `ma` áll: 1; olvaso: `ma` áll: 2
+naplok/F241_EGYADAT_probahelyek.tsv	L10 	rossz	Thayer	G2671	Verfiuchung	Verfluchung	hianyzo	reszben	R	R	J	R				javítótáblában: szotar_hu_javitas; angol: `ma` áll: 1; magyar: `ma` áll: 1; olvaso: `ma` áll: 2
 naplok/F241_EGYADAT_probahelyek.tsv	L11 	rossz	Thayer	G0890	Fil 1:11	Filem 1:11	hianyzo	nincs_bevive	R	R	R	R				angol: `ma` áll: 2; magyar: `ma` áll: 2; cikk: `ma` áll: 2; olvaso: `ma` áll: 4
 naplok/F241_EGYADAT_probahelyek.tsv	L12 	rossz	Thayer	G1214	Fil 1:24	Filem 1:24	hianyzo	nincs_bevive	R	R	R	R				angol: `ma` áll: 1; magyar: `ma` áll: 1; cikk: `ma` áll: 1; olvaso: `ma` áll: 2
 naplok/F241_EGYADAT_probahelyek.tsv	L13 	rossz	SECE	G2671	עָלָה	אָלָה	hianyzo	reszben	R	-	J	R		sece_javitas		javítótáblában: sece_javitas; angol: `ma` áll: 1; olvaso: `ma` áll: 1; magyar „-”: a SECE-nak nincs magyar rétege
@@ -36706,95 +36706,95 @@ naplok/THAYER_DONTESEK/elveszett_elem.tsv	L151 G5564|sz4|, ;	nyitott	Thayer	G556
 naplok/THAYER_DONTESEK/elveszett_elem.tsv	L152 G5565|sz5|,;	nyitott	Thayer	G5565	,;	, […];	kimaradt	eldontetlen								
 naplok/THAYER_DONTESEK/elveszett_elem.tsv	L153 G5613|sz16|, ;	nyitott	Thayer	G5613	, ;	, […];	kimaradt	eldontetlen								
 naplok/THAYER_DONTESEK/glossza.tsv	L3 G0012|sz2|a klasszikus görögben melléknév, (ος, (a ὁ βύσσος = βυθός szóból), feneketlen	nyitott	Thayer	G0012	a klasszikus görögben melléknév, (ος, (a ὁ βύσσος = βυθός szóból), feneketlen	a klasszikus görögben melléknév, ος, (a ὁ βύσσος = βυθός szóból), feneketlen	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/glossza.tsv	L4 G0012|sz2|Aeschylus, a Septuaginta (931) 950	nyitott	Thayer	G0012	Aeschylus, a Septuaginta (931) 950	Aiszkhülosz, Heten Théba ellen (931) 950	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L5 G0012|sz2|Római Kelemen, 1 Cor. 20, 5 [ET] ἀβύσσων	nyitott	Thayer	G0012	Római Kelemen, 1 Cor. 20, 5 [ET] ἀβύσσων	Római Kelemen első levele 20,5: ἀβύσσων	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L6 G0012|sz2|uo. 59, 3 [ET] ὁ ἐπιβλέπων	nyitott	Thayer	G0012	uo. 59, 3 [ET] ὁ ἐπιβλέπων	uo. 59,3: ὁ ἐπιβλέπων	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L7 G0012|sz2|(Act. Thom.32ὁ τήν	nyitott	Thayer	G0012	(Act. Thom.32ὁ τήν	(Tamás cselekedetei 32: ὁ τήν	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L8 G0012|sz2|B. D. American edition under the word )	nyitott	Thayer	G0012	B. D. American edition under the word )	B. D. amerikai kiadás, a címszónál)	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L9 G0016|sz2|(ας, ἡ, a	nyitott	Thayer	G0016	(ας, ἡ, a	ας, ἡ, a	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L10 G0018|sz2|(ή, (roko	csere	Thayer	G0018	(ή, (roko	ή, (roko	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L11 G0020|sz2|(εως, ἡ (	csere	Thayer	G0020	(εως, ἡ (	εως, ἡ (	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L12 G0026|sz2|(ης, ἡ, t	csere	Thayer	G0026	(ης, ἡ, t	ης, ἡ, t	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L13 G0027|sz2|(ῆ, (ἀγαπ	nyitott	Thayer	G0027	(ῆ, (ἀγαπ	ῆ, (ἀγαπ	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L14 G0041|sz2|(ητος, ἡ,	csere	Thayer	G0041	(ητος, ἡ,	ητος, ἡ,	hianyzo	reszben	-	R	J	R		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: `ma` áll: 1; olvaso: `ma` áll: 2
-naplok/THAYER_DONTESEK/glossza.tsv	L15 G0081|sz2|(ητος, ἡ,	nyitott	Thayer	G0081	(ητος, ἡ,	ητος, ἡ,	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L16 G0105|sz2|(οῦ, ὁ (m	csere	Thayer	G0105	(οῦ, ὁ (m	οῦ, ὁ (m	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L17 G0144|sz2|(εως, ἡ (	nyitott	Thayer	G0144	(εως, ἡ (	εως, ἡ (	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L18 G0208|sz2|(ῶ, 1. ao	nyitott	Thayer	G0208	(ῶ, 1. ao	ῶ, 1. ao	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L19 G0219|sz2|(ας, ἡ (ἀ	csere	Thayer	G0219	(ας, ἡ (ἀ	ας, ἡ (ἀ	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L20 G0250|sz2|(ης, ἡ, (	csere	Thayer	G0250	(ης, ἡ, (	ης, ἡ, (	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L21 G0290|sz2|(ῶνος, ὁ,	csere	Thayer	G0290	(ῶνος, ὁ,	ῶνος, ὁ,	hianyzo	reszben	-	R	J	R		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: `ma` áll: 1; olvaso: `ma` áll: 2
-naplok/THAYER_DONTESEK/glossza.tsv	L22 G0335|sz2|(ας, ἡ, (	nyitott	Thayer	G0335	(ας, ἡ, (	ας, ἡ, (	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L23 G0351|sz2|(εως, ἡ, vizsgá	csere	Thayer	G0351	(εως, ἡ, vizsgá	εως, ἡ, vizsgá	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
-naplok/THAYER_DONTESEK/glossza.tsv	L24 G0021|sz4|(ῶ, és (de	nyitott	Thayer	G0021	(ῶ, és (de	ῶ, és (de	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L25 G4750|sz2|ς(, a τέμνω	nyitott	Thayer	G4750	ς(, a τέμνω	ς, a τέμνω	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/glossza.tsv	L26 G0012|sz2|Innen: 'a mélység' tengere:	nyitott	Thayer	G0012	Innen: 'a mélység' tengere:	Innen a tengerről mint „mélységről”:	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L4 G0012|sz2|Aeschylus, a Septuaginta (931) 950	nyitott	Thayer	G0012	Aeschylus, a Septuaginta (931) 950	Aiszkhülosz, Heten Théba ellen (931) 950	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L5 G0012|sz2|Római Kelemen, 1 Cor. 20, 5 [ET] ἀβύσσων	nyitott	Thayer	G0012	Római Kelemen, 1 Cor. 20, 5 [ET] ἀβύσσων	Római Kelemen első levele 20,5: ἀβύσσων	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L6 G0012|sz2|uo. 59, 3 [ET] ὁ ἐπιβλέπων	nyitott	Thayer	G0012	uo. 59, 3 [ET] ὁ ἐπιβλέπων	uo. 59,3: ὁ ἐπιβλέπων	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L7 G0012|sz2|(Act. Thom.32ὁ τήν	nyitott	Thayer	G0012	(Act. Thom.32ὁ τήν	(Tamás cselekedetei 32: ὁ τήν	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L8 G0012|sz2|B. D. American edition under the word )	nyitott	Thayer	G0012	B. D. American edition under the word )	B. D. amerikai kiadás, a címszónál)	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L9 G0016|sz2|(ας, ἡ, a	nyitott	Thayer	G0016	(ας, ἡ, a	ας, ἡ, a	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L10 G0018|sz2|(ή, (roko	csere	Thayer	G0018	(ή, (roko	ή, (roko	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L11 G0020|sz2|(εως, ἡ (	csere	Thayer	G0020	(εως, ἡ (	εως, ἡ (	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L12 G0026|sz2|(ης, ἡ, t	csere	Thayer	G0026	(ης, ἡ, t	ης, ἡ, t	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L13 G0027|sz2|(ῆ, (ἀγαπ	nyitott	Thayer	G0027	(ῆ, (ἀγαπ	ῆ, (ἀγαπ	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L14 G0041|sz2|(ητος, ἡ,	csere	Thayer	G0041	(ητος, ἡ,	ητος, ἡ,	hianyzo	reszben	-	R	J	R				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: `ma` áll: 1; olvaso: `ma` áll: 2
+naplok/THAYER_DONTESEK/glossza.tsv	L15 G0081|sz2|(ητος, ἡ,	nyitott	Thayer	G0081	(ητος, ἡ,	ητος, ἡ,	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L16 G0105|sz2|(οῦ, ὁ (m	csere	Thayer	G0105	(οῦ, ὁ (m	οῦ, ὁ (m	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L17 G0144|sz2|(εως, ἡ (	nyitott	Thayer	G0144	(εως, ἡ (	εως, ἡ (	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L18 G0208|sz2|(ῶ, 1. ao	nyitott	Thayer	G0208	(ῶ, 1. ao	ῶ, 1. ao	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L19 G0219|sz2|(ας, ἡ (ἀ	csere	Thayer	G0219	(ας, ἡ (ἀ	ας, ἡ (ἀ	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L20 G0250|sz2|(ης, ἡ, (	csere	Thayer	G0250	(ης, ἡ, (	ης, ἡ, (	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L21 G0290|sz2|(ῶνος, ὁ,	csere	Thayer	G0290	(ῶνος, ὁ,	ῶνος, ὁ,	hianyzo	reszben	-	R	J	R				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: `ma` áll: 1; olvaso: `ma` áll: 2
+naplok/THAYER_DONTESEK/glossza.tsv	L22 G0335|sz2|(ας, ἡ, (	nyitott	Thayer	G0335	(ας, ἡ, (	ας, ἡ, (	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L23 G0351|sz2|(εως, ἡ, vizsgá	csere	Thayer	G0351	(εως, ἡ, vizsgá	εως, ἡ, vizsgá	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: kétes: a `ma` bizonytalan alakban vagy helyen állhat (1); cikk: sem a `ma`, sem elég `helyes` (0, elvárt 1); olvaso: kétes: a `ma` bizonytalan …
+naplok/THAYER_DONTESEK/glossza.tsv	L24 G0021|sz4|(ῶ, és (de	nyitott	Thayer	G0021	(ῶ, és (de	ῶ, és (de	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L25 G4750|sz2|ς(, a τέμνω	nyitott	Thayer	G4750	ς(, a τέμνω	ς, a τέμνω	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/glossza.tsv	L26 G0012|sz2|Innen: 'a mélység' tengere:	nyitott	Thayer	G0012	Innen: 'a mélység' tengere:	Innen a tengerről mint „mélységről”:	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L3 G0165|sz8|[ET];	nyitott	Thayer	G0165	[ET];	;	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L4 G0165|sz8|3 [ET]	nyitott	Thayer	G0165	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L5 G0225|sz6|5 [ET]	nyitott	Thayer	G0225	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L6 G0225|sz6|3 [ET]	nyitott	Thayer	G0225	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L7 G0411|sz2|5 [ET]	nyitott	Thayer	G0411	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L8 G0411|sz2|4 [ET]	nyitott	Thayer	G0411	4 [ET]	4	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L9 G0489|sz4|5 [ET]	nyitott	Thayer	G0489	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L10 G0489|sz4|7 [ET]	nyitott	Thayer	G0489	7 [ET]	7	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L11 G0489|sz4|6 [ET]	nyitott	Thayer	G0489	6 [ET]	6	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L12 G1217|sz4|11 [ET]	nyitott	Thayer	G1217	11 [ET]	11	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L13 G1217|sz4|1 [ET]	nyitott	Thayer	G1217	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L14 G1217|sz4|2 [ET]	nyitott	Thayer	G1217	2 [ET]	2	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L4 G0165|sz8|3 [ET]	nyitott	Thayer	G0165	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L5 G0225|sz6|5 [ET]	nyitott	Thayer	G0225	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L6 G0225|sz6|3 [ET]	nyitott	Thayer	G0225	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L7 G0411|sz2|5 [ET]	nyitott	Thayer	G0411	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L8 G0411|sz2|4 [ET]	nyitott	Thayer	G0411	4 [ET]	4	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L9 G0489|sz4|5 [ET]	nyitott	Thayer	G0489	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L10 G0489|sz4|7 [ET]	nyitott	Thayer	G0489	7 [ET]	7	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L11 G0489|sz4|6 [ET]	nyitott	Thayer	G0489	6 [ET]	6	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L12 G1217|sz4|11 [ET]	nyitott	Thayer	G1217	11 [ET]	11	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L13 G1217|sz4|1 [ET]	nyitott	Thayer	G1217	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L14 G1217|sz4|2 [ET]	nyitott	Thayer	G1217	2 [ET]	2	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L15 G1989|sz2|[ET]; 4	nyitott	Thayer	G1989	[ET]; 4	; 4	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L16 G1989|sz2|3 [ET]	nyitott	Thayer	G1989	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L16 G1989|sz2|3 [ET]	nyitott	Thayer	G1989	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L17 G1989|sz2|[ET]; é	nyitott	Thayer	G1989	[ET]; é	; é	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L18 G2443|sz10|5 [ET]	nyitott	Thayer	G2443	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L19 G2443|sz10|1 [ET]	nyitott	Thayer	G2443	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L20 G2636|sz2|1 [ET]	nyitott	Thayer	G2636	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L21 G2636|sz2|5 [ET]	nyitott	Thayer	G2636	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L22 G2637|sz2|5 [ET]	nyitott	Thayer	G2637	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L23 G2637|sz2|2 [ET]	nyitott	Thayer	G2637	2 [ET]	2	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L24 G2637|sz2|7 [ET]	nyitott	Thayer	G2637	7 [ET]	7	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L25 G2853|sz2|8 [ET]	nyitott	Thayer	G2853	8 [ET]	8	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L26 G2853|sz2|11 [ET]	nyitott	Thayer	G2853	11 [ET]	11	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L18 G2443|sz10|5 [ET]	nyitott	Thayer	G2443	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L19 G2443|sz10|1 [ET]	nyitott	Thayer	G2443	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L20 G2636|sz2|1 [ET]	nyitott	Thayer	G2636	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L21 G2636|sz2|5 [ET]	nyitott	Thayer	G2636	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L22 G2637|sz2|5 [ET]	nyitott	Thayer	G2637	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L23 G2637|sz2|2 [ET]	nyitott	Thayer	G2637	2 [ET]	2	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L24 G2637|sz2|7 [ET]	nyitott	Thayer	G2637	7 [ET]	7	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L25 G2853|sz2|8 [ET]	nyitott	Thayer	G2853	8 [ET]	8	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L26 G2853|sz2|11 [ET]	nyitott	Thayer	G2853	11 [ET]	11	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L27 G2853|sz2|2 [ET].	nyitott	Thayer	G2853	2 [ET].	2.	kimaradt	eldontetlen								
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L28 G2853|sz2|1 [ET];	nyitott	Thayer	G2853	1 [ET];	1;	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L29 G2853|sz2|3 [ET]	nyitott	Thayer	G2853	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L30 G2853|sz2|[ET]	nyitott	Thayer	G2853	[ET]		kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L31 G3140|sz4|. [ET]	nyitott	Thayer	G3140	. [ET]	.	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L32 G3140|sz4|8, 1 [ET]	nyitott	Thayer	G3140	8, 1 [ET]	8, 1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L33 G3140|sz4|9, 1 [ET]	nyitott	Thayer	G3140	9, 1 [ET]	9, 1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L34 G3140|sz4|4 [ET]	nyitott	Thayer	G3140	4 [ET]	4	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L35 G3140|sz4|8, 2 [ET]	nyitott	Thayer	G3140	8, 2 [ET]	8, 2	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L36 G3140|sz4|3 [ET]	nyitott	Thayer	G3140	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L37 G3140|sz4|2 [ET]	nyitott	Thayer	G3140	2 [ET]	2	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L38 G3140|sz4|1 [ET]	nyitott	Thayer	G3140	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L39 G4067|sz2|9 [ET]	nyitott	Thayer	G4067	9 [ET]	9	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L29 G2853|sz2|3 [ET]	nyitott	Thayer	G2853	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L30 G2853|sz2|[ET]	nyitott	Thayer	G2853	[ET]		kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L31 G3140|sz4|. [ET]	nyitott	Thayer	G3140	. [ET]	.	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L32 G3140|sz4|8, 1 [ET]	nyitott	Thayer	G3140	8, 1 [ET]	8, 1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L33 G3140|sz4|9, 1 [ET]	nyitott	Thayer	G3140	9, 1 [ET]	9, 1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L34 G3140|sz4|4 [ET]	nyitott	Thayer	G3140	4 [ET]	4	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L35 G3140|sz4|8, 2 [ET]	nyitott	Thayer	G3140	8, 2 [ET]	8, 2	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L36 G3140|sz4|3 [ET]	nyitott	Thayer	G3140	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L37 G3140|sz4|2 [ET]	nyitott	Thayer	G3140	2 [ET]	2	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L38 G3140|sz4|1 [ET]	nyitott	Thayer	G3140	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L39 G4067|sz2|9 [ET]	nyitott	Thayer	G4067	9 [ET]	9	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L40 G4067|sz2|[ET]; 1	nyitott	Thayer	G4067	[ET]; 1	; 1	kimaradt	eldontetlen								
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L41 G4067|sz2|[ET]; (	nyitott	Thayer	G4067	[ET]; (	; (	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L42 G4168|sz2|1 [ET]	nyitott	Thayer	G4168	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L43 G4168|sz2|3 [ET]	nyitott	Thayer	G4168	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L42 G4168|sz2|1 [ET]	nyitott	Thayer	G4168	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L43 G4168|sz2|3 [ET]	nyitott	Thayer	G4168	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L44 G4168|sz2|2 [ET];	nyitott	Thayer	G4168	2 [ET];	2;	kimaradt	eldontetlen								
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L45 G4168|sz2|[ET].	nyitott	Thayer	G4168	[ET].	.	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L46 G4337|sz6|3 [ET]	nyitott	Thayer	G4337	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L47 G4337|sz6|5 [ET]	nyitott	Thayer	G4337	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L48 G4383|sz5|1 [ET]	nyitott	Thayer	G4383	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L49 G4383|sz5|6 [ET]	nyitott	Thayer	G4383	6 [ET]	6	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L50 G4624|sz4|5 [ET]	nyitott	Thayer	G4624	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L51 G4624|sz4|3 [ET]	nyitott	Thayer	G4624	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L52 G4624|sz4|0 [ET]	nyitott	Thayer	G4624	0 [ET]	0	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L53 G4901|sz2|5 [ET]	nyitott	Thayer	G4901	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L54 G4901|sz2|1 [ET]	nyitott	Thayer	G4901	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L55 G5001|sz4|3 [ET]	nyitott	Thayer	G5001	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L56 G5001|sz4|1 [ET]	nyitott	Thayer	G5001	1 [ET]	1	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L57 G5261|sz4|17 [ET]	nyitott	Thayer	G5261	17 [ET]	17	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L58 G5261|sz4|8 [ET]	nyitott	Thayer	G5261	8 [ET]	8	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L59 G5457|sz9|[ET]	nyitott	Thayer	G5457	[ET]		kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L46 G4337|sz6|3 [ET]	nyitott	Thayer	G4337	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L47 G4337|sz6|5 [ET]	nyitott	Thayer	G4337	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L48 G4383|sz5|1 [ET]	nyitott	Thayer	G4383	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L49 G4383|sz5|6 [ET]	nyitott	Thayer	G4383	6 [ET]	6	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L50 G4624|sz4|5 [ET]	nyitott	Thayer	G4624	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L51 G4624|sz4|3 [ET]	nyitott	Thayer	G4624	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L52 G4624|sz4|0 [ET]	nyitott	Thayer	G4624	0 [ET]	0	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L53 G4901|sz2|5 [ET]	nyitott	Thayer	G4901	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L54 G4901|sz2|1 [ET]	nyitott	Thayer	G4901	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L55 G5001|sz4|3 [ET]	nyitott	Thayer	G5001	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L56 G5001|sz4|1 [ET]	nyitott	Thayer	G5001	1 [ET]	1	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L57 G5261|sz4|17 [ET]	nyitott	Thayer	G5261	17 [ET]	17	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L58 G5261|sz4|8 [ET]	nyitott	Thayer	G5261	8 [ET]	8	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L59 G5457|sz9|[ET]	nyitott	Thayer	G5457	[ET]		kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L60 G5457|sz9|[ET])	nyitott	Thayer	G5457	[ET])	)	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L61 G5541|sz2|2 [ET]	nyitott	Thayer	G5541	2 [ET]	2	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L62 G5541|sz2|3 [ET]	nyitott	Thayer	G5541	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L63 G5587|sz2|3 [ET]	nyitott	Thayer	G5587	3 [ET]	3	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L64 G5587|sz2|5 [ET]	nyitott	Thayer	G5587	5 [ET]	5	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L61 G5541|sz2|2 [ET]	nyitott	Thayer	G5541	2 [ET]	2	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L62 G5541|sz2|3 [ET]	nyitott	Thayer	G5541	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L63 G5587|sz2|3 [ET]	nyitott	Thayer	G5587	3 [ET]	3	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L64 G5587|sz2|5 [ET]	nyitott	Thayer	G5587	5 [ET]	5	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L65 G0193|sz2|t (	nyitott	Thayer	G0193	t (	t	kimaradt	eldontetlen								
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L66 G0240|sz2|(ας	nyitott	Thayer	G0240	(ας	ας	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L67 G0240|sz2|(ου	csere	Thayer	G0240	(ου	ου	hianyzo	reszben	-	H	H	H		szotar_hu_javitas		javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: a `ma` az alapállapotban sem állt: elírás?; cikk: a `ma` az alapállapotban sem állt: elírás?; olvaso: a `ma` az alapállapotban sem állt: elírás…
-naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L68 G0193|sz2|(ο	nyitott	Thayer	G0193	(ο	ο	kimaradt	eldontetlen						szotar_hu_javitas		javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L66 G0240|sz2|(ας	nyitott	Thayer	G0240	(ας	ας	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L67 G0240|sz2|(ου	csere	Thayer	G0240	(ου	ου	hianyzo	nem_merheto	-	H	H	H				javítótáblában: szotar_hu_javitas; angol „-”: magyar nyelvű javítás; magyar: a `ma` az alapállapotban sem állt: elírás?; cikk: a `ma` az alapállapotban sem állt: elírás?; olvaso: a `ma` az alapállapotban sem állt: elírás…
+naplok/THAYER_DONTESEK/kotott_sorrend.tsv	L68 G0193|sz2|(ο	nyitott	Thayer	G0193	(ο	ο	kimaradt	eldontetlen								javítótáblában: szotar_hu_javitas
 naplok/ZSOLTAR_UJRAELLENORZES_helyek.tsv	L6 Z01	modosul					hianyzo	nem_merheto	-	-	H	H				nincs mérő a táblára (nincs (strong, ma, helyes) pár vagy megjelenítő mérő)
 naplok/ZSOLTAR_UJRAELLENORZES_helyek.tsv	L7 Z02	modosul					hianyzo	nem_merheto	-	-	H	H				nincs mérő a táblára (nincs (strong, ma, helyes) pár vagy megjelenítő mérő)
 naplok/ZSOLTAR_UJRAELLENORZES_helyek.tsv	L8 Z03	megall					kimaradt	nem_hiba								

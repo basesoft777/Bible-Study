@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-166 modul (ebből 66 teszt); 1192 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1160. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+166 modul (ebből 66 teszt); 1193 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1161. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -90,7 +90,7 @@
 - **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.
   ny: fejlec_hashek(), fejlec_ellenoriz(), fejlec_kapu(), lefedettseg_b36(), lefedettseg_b38() · imp: bemenet/jegyzek
 - **bemenet/gerinc** — a szótári gerinc: a szótárak tagolása, a szakaszcímkék és a szótárak saját példahelyei.
-  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas, bemenet/thayer_normalizalo
+  ny: pelda_mellekmondat_nelkul(), GerincHiba, utvonal_vag(), szakasz_jel(), ala_esik(), kulcs_ala_esik(), kutatoi_kulcs(), pontos_jel(), szotaras_jel(), hanyszor(), nevelo(), forras_javitott(), lapit(), szakasz_token_glossza(), fej_glossza_szocikk(), fej_alap_gyok(), FejRovid, BdbFej, Tartomany, Peldahely, ThayerPelda, Szocikk, Gerinc, b16_szakasz_cimkek(), b17_bdb_szakaszok(), b18_bdb_szakasz_hu(), VersJelentes, b19_bdb_vers_jelentes(), b20_thayer_szakaszok(), b21_thayer_vers_jelentes(), b22_bdb_teljes(), gerinc() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/kartya, bemenet/kartya_lap, bemenet/konyvek, bemenet/nyelv, bemenet/szavak, bemenet/szotar_javitas, bemenet/thayer_versszam
 - **bemenet/hatastortenet** — a „9. Hatástörténet” szakasz bemenetei (S7).
   ny: OkoriSor, okori_sorok(), GorogLemma, tagnt_lemma(), TanuSor, b39_tanuk(), Valtozat, alak_tovek(), Valtozatok, b41_valtozatok(), b74_apparatus(), TargumLefedes, b64_targum(), b73_peshitta(), lxx_alapvonal(), lxx_tocsalad_tagok() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/konyvek, bemenet/szavak, bemenet/szotari, ertekek, konfig, szoveg
 - **bemenet/hibaok** — a hibaok-tábla (B83): a generált és adathibák okai (SEMA 2.88).
@@ -112,7 +112,7 @@
 - **bemenet/kartya** — a 4.2 kártya szövegeinek feldolgozása (S3b): a szótári szöveg szegmentált idézetként.
   ny: hivatkozasok(), szotari_hivatkozasok(), elso_tagmondat(), alak_utani_glossza(), gondolatjel_utani_glossza(), alakkal_nyilik(), Bekezdes, mark_nyit(), csonk(), kiejtes_jel(), kiemel(), izolal(), rovidites(), szakszavak(), karoli_szamozas(), azonosito_kapu(), TakaritasTorles, takaritas_torlesei(), takaritas(), belso_jelek_torlese(), digitalizalas_jelei(), bdb_jelek(), nfc(), Keret, Pontok, bizonytalan_kodok(), idezo_pontok(), ketes_pont(), bdb_pontok(), utvonal_vag(), hivatkozas_szam(), latott_kulcsok(), kiejtes_potlas(), thayer_pontok() · imp: bemenet/bdb_jelek, bemenet/gerinc, bemenet/jegyzek, bemenet/jelolt, bemenet/szavak, ertekek, szoveg
 - **bemenet/kartya_lap** — a 4.2 Mélységi szócikk kártyáinak tartalma (S3b: BDB; S3c: Thayer).
-  ny: b58_tiltott_fordulatok(), OlvasoiSor, PontNev, HelyCsoport, Osszecsukott, AppElem, Kartya, Kornyezet, Glossza, reszletek(), szakasz_token_glossza(), sajat_cimszo_kell(), tartomany_bontas(), bdb_kartya(), thayer_kartya(), kiejtes_menet() · imp: bemenet/gerinc, bemenet/jelolt, bemenet/kartya, szoveg
+  ny: b58_tiltott_fordulatok(), OlvasoiSor, PontNev, HelyCsoport, Osszecsukott, AppElem, Kartya, Kornyezet, Glossza, reszletek(), szakasz_token_glossza(), sajat_cimszo_kell(), tartomany_bontas(), bdb_kartya(), thayer_kartya(), kiejtes_menet() · imp: bemenet/gerinc, bemenet/jelolt, bemenet/kartya, bemenet/thayer_versszam, szoveg
 - **bemenet/kereszthiv** — a két hagyományos kereszthivatkozás-gyűjtemény a 6. szakaszhoz és a Minősítéshez (S5).
   ny: Utalas, b44_tsk(), tsk_par_szavazatok(), b72_karoli_kh_javitott(), b43_karoli_kh(), Ajanlas, IndokDarab, KhJelolt, ProvSor, cimke_tartalom_ismetles(), cimke_ismetles(), ajanlasbol(), naplobol(), kereszthivbol_vizsgalt(), nem_olvasoi(), nevelo_felold(), kereszthiv_jeloltek() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/konyvek, bemenet/olvasoi_indok, cimke_ismetles, ertekek, szoveg
 - **bemenet/kolofon** — a Kolofon saját bemenetei (S8d): a lap kiadásai, átnézései és javításai (B48), a modell- lektor kérdéslistája (B49), a közel-keleti határ motívumai (B50) és a közel-kele…
@@ -141,8 +141,8 @@
   ny: SzotarHuJavitas, nyersjel_talalatok(), utalasjelek(), zarojel_hibak(), nyersjel_kapu(), nyersjel_hibak(), b78_szotar_hu_javitas() · imp: bemenet/jegyzek
 - **bemenet/szotari** — a „Szótári háttér” szakasz kisebb bemenetei.
   ny: nyelv_kulcs(), Szerepek, b52_szerepek(), TwCikk, b29_tw(), b30_twot(), Domenek, b31_domenek(), LxxParok, b36_lxx_parok(), b35_lxx_szo_versszam(), lxx_lemmak(), nfc(), Sece, sece_javitas_ertelmez(), sece_itelet_ertelmez(), sece_homonim_itelet_ertelmez(), pontcim_itelet_ertelmez(), b82_sece_javitas(), b28_sece(), b81_sece_homonim_alsor(), b42_szarmazas(), lemma_strong_index() · imp: bemenet/frissesseg, bemenet/jegyzek, bemenet/szavak, szoveg
-- **bemenet/thayer_normalizalo** — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46, DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
-  ny: NormalizaltSzoveg, nyers_alak(), nevalak(), idezojel_parok(), ketes_jelek(), idezojel(), szetesett_jel(), heber_sorrend_szerkesztesek(), heber_sorrend(), szerkesztesek(), reszlet_normalizal(), normalizal()
+- **bemenet/thayer_versszam** — a Thayer magyar szövegének hivatkozásai a Károli számozásával (241 KI23.4).
+  ny: atir(), van_hianyjel(), b85_thayer_versszam(), alkalmaz()
 - **bemenet/ubs** — az UBS-szótárak igehelyszintű jelentései és a fordítások.
   ny: Forditas, Forditasok, b14_forditasok(), UbsDntg, b32_ubs_dntg(), UbsDbh, b33_ubs_dbh(), Versmegfeleltetes, b34_versmegfeleltetes(), usz_versek() · imp: bemenet/konyvek, ertekek
 - **bemenet/vizsgalt** — a vizsgált helyek döntésnaplójának soronkénti szerkezete a „3. Kizárt és vizsgált helyek” táblájához (S9a).
@@ -215,7 +215,7 @@
 - **md/kapcsolatok** — a „7. Kapcsolatok” szakasz, az Alátámasztás és a „8. Kapcsolódó motívumok” szakasz (S6).
   ny: olvasoi(), megjelenit(), olvasoi_kapcsolodo(), megjelenit_kapcsolodo() · imp: ertekek, konfig, md/elofordulas, md/iro, md/keret, szoveg · kulcs: cim(1), e2(1), ertek(1), jel(1), s4(1), s7(35), s8(24) · →sz 2, 4, 7, 7 Alátámasztás, 8, keret
 - **md/kartya** — a 4.2 Mélységi szócikk kártyái.
-  ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(82), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
+  ny: darabok(), kartya(), melysegi() · imp: ertekek, md/iro, md/keret, szamitas/kartya, szoveg · kulcs: lista(1), s4(83), s4.p2.app.fejcim.*, s4.p2.app.teljes.*, s4.p2.bevezeto.*, s4.p2.bevezeto.dolt.*, s4.p2.bizonytalan.*, s4.p2.cim.*, s4.p2.rend.* · →sz 4, 4.2, keret
 - **md/kereszthiv** — a „6. Kereszthivatkozások” szakasz és a Minősítés (S5).
   ny: olvasoi(), min_olvasoi(), miert(), indok_darab(), indok_cella(), megjelenit() · imp: ertekek, konfig, md/iro, md/keret, md/lxx, szoveg · kulcs: cim(1), k3(1), s6(55), s6.min.lelet.*, szam(1) · →sz 3, 6, 6 Minősítés, keret
 - **md/keret** — a szakaszok közös kerete: címsor, a generált blokk nyitó és záró jelölője.
@@ -239,7 +239,7 @@
 
 ## Tesztek (`eszkozok/lapgen/tesztek/`)
 
-futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_cimszo_glossza, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f241_ki25_1_mondatok, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_normalizalo, teszt_vaz
+futtat, kozos, teszt_alaklista_glossza, teszt_bemenet, teszt_cimszo_glossza, teszt_d23_karoli_egyhely, teszt_dontes, teszt_dontesi_ut, teszt_eleje, teszt_elofordulas, teszt_f241_ki25_1_mondatok, teszt_f269, teszt_f270, teszt_f270_a, teszt_f270_b, teszt_f270_c, teszt_f270_d, teszt_f270_e, teszt_f270_f, teszt_f278_a, teszt_f278_c1, teszt_f278_c2, teszt_f278_c3, teszt_f278_d, teszt_f280_g1, teszt_f280_g2, teszt_f285, teszt_f291, teszt_festek, teszt_futas, teszt_hibafajta, teszt_hibafajta_d20, teszt_idezes, teszt_ismetles, teszt_kapcsolatok, teszt_kapuk, teszt_kartya, teszt_kartya_k47, teszt_kereszthiv, teszt_kizart, teszt_kolofon, teszt_kozos_gyorsitotar, teszt_kriterium, teszt_lxx, teszt_motivum_id, teszt_munkaszo, teszt_nevelo, teszt_nyersjel_meres, teszt_nyom, teszt_olvasoi_indok, teszt_regresszio, teszt_resek, teszt_s9_hatastortenet, teszt_sablontabla, teszt_sece_javitas, teszt_szerkezet, teszt_szo_eredet_lap, teszt_szocikkek, teszt_szofaj_fej_glossza, teszt_szotar_javitas, teszt_szotar_javitas_utalasjel, teszt_szotari_karoli, teszt_szotari_nave, teszt_szoveg, teszt_thayer_versszam, teszt_vaz
 
 ## Fordított mutató: kulcscsoport → modul:függvény
 
@@ -355,7 +355,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `s4.p12`(6): md/szotari_nave:_nev,tematikus
 - `s4.p13`(15): md/szotari_karoli:megfelelok
 - `s4.p14`(26): hibafajta:(modul),_hamis_masik; md/szotari_karoli:_bevezeto,_hamis_peldak,_hamis_vers,kovetkezo,parhuzam
-- `s4.p2`(108): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_tartomany_pont,_versek,darabok,kartya
+- `s4.p2`(109): hibafajta:(modul),_pont_hozzarendeles; md/kartya:(modul),_app_elem,_futam,_gl,_helyein,_karoli,_olvasoi_sor,_pont_nev,_szocikk_nev,_tartomany_pont,_versek,darabok,kartya
 - `s4.p3`(10): md/szocikkek:_teologiai,_tw_cim
 - `s4.p4`(4): md/szocikkek:_domen
 - `s4.p6`(28): hibafajta:(modul); md/lxx:(modul),_szo_mondat,_tars_elem,hid,rovid_mondat
