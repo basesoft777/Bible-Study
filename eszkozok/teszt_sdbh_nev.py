@@ -208,6 +208,17 @@ class Szukites(unittest.TestCase):
             B.tabla_csalad(B.FORDITASOK, 'szotar=BDB|strong=H1', B.SDBH_NEV_LANC)
         with self.assertRaisesRegex(B.Hiba, 'zárt'):
             B.tabla_csalad('adat/bdb_szakaszok.tsv', 'strong=H1|sorszam=1', B.SDBH_NEV_LANC)
+        with self.assertRaisesRegex(B.Hiba, 'zárt'):                # a zárt kulcs egyike, más táblában
+            B.tabla_csalad('adat/bdb_szakaszok.tsv', sorted(B.SDBH_NEV_KULCSOK)[0], B.SDBH_NEV_LANC)
+
+    def test_az_or_fejlece_es_a_reszcsere(self):
+        self.naplo_ir(self.cserelve('forditas_hu', pozicio='1'))
+        self.assertIn('nem teljes cellát cserélő sor', orzo_hiba(self.g))
+        self.naplo_ir(self.sorok)
+        with open(_ut(self.g, NAPLO), encoding='utf-8', newline='') as f:
+            szoveg = f.read()
+        self.ir(NAPLO, szoveg.replace('orzo=' + ORZO, 'orzo=eszkozok/teszt_sornaplok.py', 1))
+        self.assertIn('fejléce nem ennek az őrnek', orzo_hiba(self.g))
 
 
 if __name__ == '__main__':
