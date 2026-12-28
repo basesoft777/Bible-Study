@@ -194,7 +194,8 @@ class UjLapSzamai(unittest.TestCase):
 
     def test_k13_helye_kozul(self):
         a = adat('HAMART-001')
-        self.assertLess(a.ertek('k13_hely'), a.ertek('hely'))
+        # beírt érték: a két szám a lapgen függvényéből jön, a visszaesését csak ez fogja (DT-F241dmv 5.)
+        self.assertEqual((a.ertek('hely'), a.ertek('k13_hely'), a.ertek('k13_szo_csalad')), (49, 48, 22))
         self._egyezik_majd_elter(
             'A motívum %d helye közül %d helyen áll a motívum szavának Károli-megfelelője; ezeken a Károli %d '
             'különböző magyar szót használ (szócsaládonként).',
