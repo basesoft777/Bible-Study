@@ -22,7 +22,8 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-SINGULAR_KULCS = '7926b34943c2'
+# a két egyversű sor szövege a DT-F241dnp óta külön, ezért két kulcs
+SINGULAR_KULCSOK = {'Zsolt 18:3': 'ede923cc36e7', '2Móz 21:27': '8d08a65db285'}
 
 
 class SeceCim(unittest.TestCase):
@@ -110,16 +111,17 @@ class EgyesSzam(unittest.TestCase):
         return [(s[i_ig], s[i_in].partition(' | ')[0]) for s in tabla.sorok
                 if s[i_id] == HAM and 'ezeket a verseket' in s[i_in]]
 
-    def test_11_a_ket_egyversu_sor_kulcsa_kozos_es_a_tobbversueke_mas(self):
+    def test_11_a_ket_egyversu_sor_kulcsa_kulon_es_a_tobbversueke_mas(self):
         egy = [s for s in self._sorok() if olvasoi_be.egyversu(s[1])]
         self.assertEqual(sorted(h for h, _ in egy), ['2Móz 21:27', 'Zsolt 18:3'])
-        self.assertEqual({olvasoi_be.indok_hash(t) for _h, t in egy}, {SINGULAR_KULCS})
-        self.assertNotIn(SINGULAR_KULCS, {olvasoi_be.indok_hash(t) for _h, t in self._sorok()
-                                          if not olvasoi_be.egyversu(t)})
+        self.assertEqual({h: olvasoi_be.indok_hash(t) for h, t in egy}, SINGULAR_KULCSOK)
+        self.assertFalse(set(SINGULAR_KULCSOK.values()) & {olvasoi_be.indok_hash(t) for _h, t in self._sorok()
+                                                           if not olvasoi_be.egyversu(t)})
 
     def test_11_az_egyes_alak_csak_az_egyversu_sorra_lep_be(self):
         egyes = 'a szótár ezt a verset a szó szócikkében idézi.'
-        olvasoi = olvasoi_be.OlvasoiIndoklasok(b(), MotivumId(HAM), {SINGULAR_KULCS: egyes})
+        olvasoi = olvasoi_be.OlvasoiIndoklasok(b(), MotivumId(HAM),
+                                                {k: egyes for k in SINGULAR_KULCSOK.values()})
         sorok = self._sorok()
         for hely, teljes in sorok:
             lapra = vizsgalt_be._indoklas(b(), olvasoi, teljes, hely)[3][0]
