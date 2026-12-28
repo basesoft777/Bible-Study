@@ -186,7 +186,8 @@ class Kereses:
 
     def __init__(self, kulcs, versek, forrassor, strongok=(), forrasok=()):
         self.kulcs, self.versek, self.versszam, self.forrassor = kulcs, versek, len(versek), forrassor
-        # a forrássorban megnevezett keresett szavak (a szótári keresésnél) és a megnevezett források B-azonosítói
+        # a forrássorban megnevezett keresett szavak (a szótári keresésnél) és a megnevezett források
+        # B-azonosítói (a névtábla `forras` kulcsai)
         self.strongok, self.forrasok = strongok, forrasok
 
 
@@ -228,7 +229,8 @@ def b05_teljesseg(b, motivum, mai_strongok):
     fajlok = [(b_id, os.path.basename(ut)) for b_id in _MERES_FORRASOK for ut in b._utvonalak(b_id)]
 
     def forrasok(halo):
-        return tuple(dict.fromkeys(b_id for b_id, fajl in fajlok if fajl in forrassor[halo]))
+        return tuple(b.kulcs('B05', 'forras', b_id) for b_id in dict.fromkeys(
+            b_id for b_id, fajl in fajlok if fajl in forrassor[halo]))
 
     return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), frozenset(vv), b.belso('B05', 'proveniencia', forrassor[halo]),
                          strongok(halo), forrasok(halo))

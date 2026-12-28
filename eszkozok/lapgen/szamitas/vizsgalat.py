@@ -72,7 +72,7 @@ class Kereses:
     versszam: int
     forrassor: Proveniencia
     strongok: Tuple[Strong, ...] = ()   # a szótári keresés szavai, ha nem a motívum minden szava (DT-F241dnm, #27)
-    forrasok: Tuple[str, ...] = ()      # a mérés forrásainak B-azonosítói (a mellékletben olvasói névvel; #56)
+    forrasok: Tuple[Kulcs, ...] = ()    # a mérés forrásainak B-azonosítói (a mellékletben olvasói névvel; #56)
 
 
 @dataclasses.dataclass(frozen=True)

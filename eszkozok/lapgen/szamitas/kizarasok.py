@@ -71,10 +71,6 @@ def szamit(korny):
     return Melleklet(vizsgalat=v, csoport=okok(v.csoport_okok, csoportos), egyen=okok(v.egyen_okok, egyenkent))
 
 
-def _norma(szoveg):
-    return szoveg.strip().rstrip('.').casefold()
-
-
 def _indokok(korny, v):
     """({ok: a csoportos sorok indokai}, {ok: az egyenként elutasított sorok indokai}) a döntésnapló rendjében, a helyek
     kánoni rendjében; az az indok marad ki, amely csak a közös okot (címkét vagy leírást) ismétli. Az azonos szövegű
@@ -86,12 +82,9 @@ def _indokok(korny, v):
     ok_versei = {o.ok: frozenset(o.versek) for o in v.egyen_okok}
     csoportos, egyen = {}, {}
     sorok = [s for s in vizsgalt_be.vizsgalt_sorok(b, korny.motivum)
-             if s.dontes is Dontes.ELUTASITVA and s.ok is not None and s.lapra is not None]
+             if s.dontes is Dontes.ELUTASITVA and s.sajat_indok]
     for s in sorted(sorok, key=lambda s: konyvek.kanoni_kulcs(s.igehely)):
         szoveg = s.lapra[0]
-        kozos = {_norma(x.ertek) for x in (s.ok.cimke, s.ok.megjegyzes) if x is not None}
-        if _norma(szoveg) in kozos:
-            continue
         kulcs = proza(s.ok.cimke)
         indok = tuple(indok_resz(b, rovid, d) for d in s.indok)
         if s.jeloles.csoport_versszam is not None:
