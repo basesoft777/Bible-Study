@@ -108,12 +108,15 @@ class MiertFontosMaiCime(unittest.TestCase):
             self.regi = fh.read().replace('\r\n', '\n')
         self.regi_cim = LG.res_forras_sorok()[(self.ID, 'miert_fontos')]['fejlec']
         self.uj_cim = '### Miért fontos ez a szótári adat'
-        self.torzs = LG.res_torzs_lapbol(self.regi, {'id': self.ID}, 'miert_fontos') if self.regi_cim in self.regi else None
+        # DT-F241dnh 1.: a kiadott lapon a régi vagy az új cím áll, a kettő közül pontosan az egyik
+        cimek = [c for c in (self.regi_cim, self.uj_cim) if '\n%s\n' % c in self.regi]
+        self.lap_cim = cimek[0] if len(cimek) == 1 else None
+        self.torzs = LG.res_torzs_lapbol(self.regi, {'id': self.ID}, 'miert_fontos') if self.lap_cim else None
 
     def _lap(self, cim):
         self.assertIsNotNone(self.torzs)
-        self.assertEqual(self.regi.count('\n%s\n' % self.regi_cim), 1)
-        return self.regi.replace('\n%s\n' % self.regi_cim, '\n%s\n' % cim)
+        self.assertEqual(self.regi.count('\n%s\n' % self.lap_cim), 1)
+        return self.regi.replace('\n%s\n' % self.lap_cim, '\n%s\n' % cim)
 
     def test_a_cim_a_sablontablae(self):
         with open(os.path.join(E.ROOT, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as fh:
