@@ -1,4 +1,4 @@
-# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:9d32c59fa1bc55d12c2e6d664fe03d1091291041e9a1b05782491edb79eecc84) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-19T15:00Z
+# GENERÁLT: eszkozok/szoto/szotari_alak_epit.py (F94.3) — kézzel nem szerkeszthető | scope=a Károli 1908 korpusz-lexikonjának minden írásmódja (66824 alak) | forras=hibrid v3, C+K változat, simplemma nélkül (hibrid.py sha256:7cdd153042cd0eae4b9d0a5c8e1323bb59446edbea85cd9399c753c969ee9f7d) + adat/szoto/gyakori_alakok.tsv (K tábla, felhasználó által ellenőrzött; sha256:1e60f2aa363a) + adat/szoto/karoli_lexikon.tsv (sha256:215f687f5d68; konkordancia/Karoli_1908.tsv, közkincs) | ts=2026-12-28T14:45Z
 # allapot: a kiadott hibrid a C+K (DT-F94e); a simplemma csak fejlesztési mérce, a táblába simplemma-eredetű szótári alak nem kerül. FIGYELEM, keresési mód: a mért pontosság a (c) módra érvényes (szótári alak VAGY Strong): a 4. (független) mintán az M2 (c) 98,4% (a K nélküli lemmákon 98,0%); tisztán szótári alakra keresve (a) a K nélküli lemmákon 91,8%, és a ritka alakokon alakonként gyengébb (N-F94g). A kereső (#76) a szótári alakot a Strong-ággal együtt használja.
 # megjegyzes: modszer = k_tabla | kivetel | nev | szabaly | lexikon; szabaly_forras = korpusz_strong | manual | modell_ellenorizetlen | üres; regies_jegy értékkészlete: SEMA 2.27. A szótári alakok modell-állítások (szabály, kivételtábla) vagy a felhasználó által ellenőrzött K tábla; ismert korlátok: naplok/SZOTOVEZES_meres.md 11.6, 16. szakasz
 alak	szotari_alak	szotari_alak_mai	alapige	tovabbi_elfogadhato	modszer	szabaly_forras	regies_jegy
@@ -42087,8 +42087,8 @@ megrontják	megront	megront	ront		szabaly	modell_ellenorizetlen
 megrontjátok	megront	megront	ront		szabaly	modell_ellenorizetlen	
 megrontom	megront	megront	ront		szabaly	modell_ellenorizetlen	
 megrontott	megront	megront	ront		szabaly	modell_ellenorizetlen	
-megrontotta	megrontott	megrontott			lexikon		
-megrontottad	megrontott	megrontott			lexikon		
+megrontotta	megront	megront			kivetel		
+megrontottad	megront	megront			kivetel		
 megrontottal	megrontottal	megrontottal			lexikon		
 megrontották	megrontották	megrontották			lexikon		
 megrontsa	megrontsa	megrontsa			lexikon		
