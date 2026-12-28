@@ -19,7 +19,10 @@ menet nem írja.
 Három helyen a lap (lapgen) szabálya a mérőé is (DT-F241dmp): a döntésnaplóból kimarad az, amit a
 `kereszthiv.jelolt_kimarad` a lapról is elhagy; a 4.13 szócsaládszáma csak a motívum szavaiból áll
 (`szotari_karoli`, szűrt megfelelők); a melléklet tagonkénti összevetése mindkét oldalon adat-alakú könyvnevet vet
-össze (B63: `JSir` = `Sir`). A lap kész számait a mérő nem veszi át, az összegeket maga számolja az adatból.
+össze (B63: `JSir` = `Sir`). A lap kész számait a mérő nem veszi át, az összegeket maga számolja az adatból. Kivétel a
+4.13 két száma (a szócsaládok száma és a motívum szavának Károli-megfelelőjével álló helyeké): ezek a lapgen
+függvényéből jönnek (`szotari_karoli`), tehát a lapgen hibáját a mérő nem fogja meg; a visszaesést a
+`teszt_allitas_adat.py` beírt várt értéke fogja.
 
 A lap hiányzó mondata nem hiba: a kapu csak azt méri, ami a lapon áll. Az egyező és az eltérő állítás egyaránt
 listázódik; a nem mérhető állítás (az adat nem számolható) „nem mérhető” jelölést kap, nem egyezést.
@@ -78,6 +81,22 @@ def sorszam(szoveg, poz):
     return szoveg.count('\n', 0, poz) + 1
 
 
+_BEMENET = []
+
+
+def _bemenet():
+    if not _BEMENET:
+        from lapgen.bemenet.jegyzek import Bemenet
+        _BEMENET.append(Bemenet(GYOKER))
+    return _BEMENET[0]
+
+
+def adat_kod(igehely):
+    """Az igehely adat-alakja (B63): a lap `JSir 2:8` alakja és az adat `Sir 2:8` alakja ugyanaz a vers."""
+    from lapgen.bemenet.konyvek import b63_konyvek
+    return b63_konyvek(_bemenet()).adat_kod(igehely)
+
+
 # ---------------------------------------------------------------------------
 # Az adat: egy motívum értékei, lustán számolva
 # ---------------------------------------------------------------------------
@@ -112,17 +131,6 @@ class Adat(object):
         self._cache = {}
 
     # -- a lapgen közös szabályai (DT-F241dmp) ------------------------------------
-    def _bemenet(self):
-        if '_b' not in self._cache:
-            from lapgen.bemenet.jegyzek import Bemenet
-            self._cache['_b'] = Bemenet(GYOKER)
-        return self._cache['_b']
-
-    def adat_kod(self, igehely):
-        """Az igehely adat-alakja (B63): a lap `JSir 2:8` alakja és az adat `Sir 2:8` alakja ugyanaz a vers."""
-        from lapgen.bemenet.konyvek import b63_konyvek
-        return b63_konyvek(self._bemenet()).adat_kod(igehely)
-
     @contextlib.contextmanager
     def _szurt_jeloltek(self):
         """A blokk idejére a generátor függvényei a lapéval azonos döntésnaplót látják: a motívum
@@ -130,7 +138,7 @@ class Adat(object):
         from lapgen.bemenet import kereszthiv as KH
         LG = self.LG
         if '_jel' not in self._cache:
-            b = self._bemenet()
+            b = _bemenet()
             self._cache['_jel'] = [r for r in LG.jeloltek_sorok() if r['id'] != self.mid or not KH.jelolt_kimarad(
                 b, r.get('forras_kereses') or '', r['igehely'])]
         regi, regi_csoport = LG._jeloltek_cache, LG._csoport_egyedi_cache.pop(self.mid, None)
@@ -143,15 +151,24 @@ class Adat(object):
             if regi_csoport is not None:
                 LG._csoport_egyedi_cache[self.mid] = regi_csoport
 
-    def _motivum_csaladok(self):
-        """A 4.13 szócsaládjai: a sorok Károli-szavai közül csak a motívum szavai (`motivum_szavai`, F270)."""
+    def _motivum_sz(self):
+        """A lapgen 4.13-as számolója és a motívum előfordulás-sorai (`szotari_karoli`)."""
         from lapgen import bemenet
         from lapgen.szamitas import szotari_karoli as SK
         from lapgen.szoveg import MotivumId
-        b = self._bemenet()
+        b = _bemenet()
         sorok = bemenet.b03_elofordulasok(b, MotivumId(self.mid))
-        sz = SK._Szamolo(types.SimpleNamespace(b=b, sorok=sorok))
+        return SK._Szamolo(types.SimpleNamespace(b=b, sorok=sorok)), sorok
+
+    def _motivum_csaladok(self):
+        """A 4.13 szócsaládjai: a sorok Károli-szavai közül csak a motívum szavai (`motivum_szavai`, F270)."""
+        sz, sorok = self._motivum_sz()
         return sz.szocsalad(sz.megfelelok(sorok, szuro=True))
+
+    def _motivum_helyek(self):
+        """A 4.13 helyei: ahol a motívum szavának Károli-megfelelője áll (`szotari_karoli._megfelelok`, hely_szam)."""
+        sz, sorok = self._motivum_sz()
+        return [r for r in sorok if r.karoli_szo is not None and sz.motivum_szavai(r)]
 
     # -- a kulcsok -----------------------------------------------------------
     def ertek(self, kulcs):
@@ -182,6 +199,9 @@ class Adat(object):
                 if arg in d['csoport_ok']:
                     return d['csoport_ok'][arg]
                 return len(d['egyen_ok'].get(arg, []))
+            if nev == 'ok_ossz':    # a vegyes ok-sor: csoportos + egyenkénti
+                d = self._dontesi()
+                return d['csoport_ok'].get(arg, 0) + len(d['egyen_ok'].get(arg, []))
             if nev == 'kapcs_tipus':
                 return sum(1 for r in self._kapcs() if (r.get('tipus') or '').lower() == arg.lower())
             if nev == 'nyelv_szo':
@@ -206,6 +226,8 @@ class Adat(object):
         if kulcs == 'top_konyv':
             db = collections.Counter(G.konyv_token(r['igehely']) for r in s)
             return max(db.values()) if db else 0
+        if kulcs == 'tobbvers':     # az 1.3 „közülük N több verset fog át”
+            return sum(1 for r in s if len(LG._versek_halmaz([r['igehely']])) > 1)
         if kulcs == 'genezis':
             return sum(1 for r in s if G.konyv_token(r['igehely']) == '1Móz')
         if kulcs == 'osz_tobbi':
@@ -263,6 +285,8 @@ class Adat(object):
         # 4.13 (lexikon_general.olvasoi_13 / olvasoi_13_szavankent számai)
         if kulcs == 'k13_n':
             return sum(1 for r in s if r.get('karoli_szo'))
+        if kulcs == 'k13_hely':
+            return len(self._motivum_helyek())
         if kulcs == 'k13_szo_csalad':
             return len(self._motivum_csaladok())
         if kulcs == 'k13_szo':
@@ -392,8 +416,14 @@ ALLITASOK = [
      r'\*\*Egyenként elbírálva és elutasítva\*\* \| \*\*%s\*\* \|[^|]*\(%s ok' % (_n('egyen'), _n('okdb')),
      [('egyen', 'egyen'), ('okdb', 'egyen_ok_db')], 'lap'),
     ('DONTES_BENT', 'az 1.3 tábla: a motívumhoz tartozó versek és helyek',
-     r'\*\*A motívumhoz tartozik\*\* \| \*\*%s\*\* \| %s hely' % (_n('bent'), _n('hely')),
-     [('bent', 'bent'), ('hely', 'hely')], 'lap'),
+     r'\*\*A motívumhoz tartozik\*\* \| \*\*%s\*\* \| %s (?:ige)?hely(?:; közülük (?P<tobb>egy|\d+) több verset fog át)?'
+     % (_n('bent'), _n('hely')),
+     [('bent', 'bent'), ('hely', 'hely'), ('tobb', 'tobbvers')], 'lap'),
+    ('DONTES_BENT_EGYVERSES', 'az 1.3 tábla: minden hely egyetlen vers',
+     r'\*\*A motívumhoz tartozik\*\* \|[^|\n]*\|[^|\n]*igehely,(?: mindegyik)? egyetlen vers\.',
+     [(None, 'tobbvers')], 'lap'),
+    ('FORRAS_OSSZESEN', 'az 1.2 tábla: az összesen-sor',
+     r'\*\*Összesen, minden vers egyszer számolva\*\* \| \*\*%s\*\*' % _n('osszes'), [('osszes', 'osszes')], 'lap'),
     ('DONTES_NYITVA', 'az 1.3 tábla: döntésre váró versek',
      r'\*\*Döntésre vár\*\* \| \*\*%s\*\*' % _n('nyitva'), [('nyitva', 'nyitva')], 'lap'),
     ('DONTES_OSSZEADAS', 'az 1.3 összeadása',
@@ -457,6 +487,10 @@ ALLITASOK = [
     ('K13_UJ', 'a 4.13: Károli-szóval álló helyek és szócsaládok',
      r'A motívum %s igehelyén a Károli %s különböző magyar szót használ \(szócsaládonként\)' % (_n('n'), _n('k')),
      [('n', 'k13_n'), ('k', 'k13_szo_csalad')], 'lap'),
+    ('K13_KEVESEBB', 'a 4.13: ahol a motívum szava nem minden helyen áll',
+     r'A motívum %s helye közül %s helyen áll a motívum szavának Károli-megfelelője; ezeken a Károli %s különböző '
+     r'magyar szót használ \(szócsaládonként\)' % (_n('n'), _n('m'), _n('k')),
+     [('n', 'hely'), ('m', 'k13_hely'), ('k', 'k13_szo_csalad')], 'lap'),
     ('K13_REGI', 'a 4.13 (régi): Károli-szóval álló helyek és szótári alakok',
      r'A motívum %s igehelyén a Károli %s különböző magyar szót használ\. ' % (_n('n'), _n('k')),
      [('n', 'k13_n'), ('k', 'k13_szo')], 'lap'),
@@ -502,13 +536,19 @@ ALLITASOK = [
      'melleklet'),
     ('MELL_OSSZES', 'a melléklet: a kizárt versek összesen',
      r'nem tartozó mind (?:az? )?%s vers' % _n('n'), [('n', 'mell_osszes')], 'melleklet'),
+    ('MELL_OSSZESEN', 'a melléklet Összesen-sora',
+     r'\*\*Összesen:\*\* %s közös ok alapján kizárt \+ %s egyenként elutasított = %s vers'
+     % (_n('csoport'), _n('egyen'), _n('n')),
+     [('csoport', 'csoport'), ('egyen', 'egyen'), ('n', 'kizart_osszes')], 'melleklet'),
     ('MELL_OSSZEADAS', 'a melléklet összeadása',
      r'\*\*Összeadás:\*\* %s \(csoportosan kizárva\) \+ %s \(egyenként elutasítva\) = %s vers'
      % (_n('csoport'), _n('egyen'), _n('n')),
      [('csoport', 'csoport'), ('egyen', 'egyen'), ('n', 'kizart_osszes')], 'melleklet'),
 ]
 
-_LENYITHATO = re.compile(r'<summary><strong>(?P<ok>[^<]+)</strong> — %s vers</summary>' % _n('n'))
+_LENYITHATO = re.compile(r'<summary><strong>(?P<ok>[^<]+)</strong> — %s vers'
+                         r'(?:(?P<cs_csak>, csoportosan kizárva)|(?P<e_csak>, egyenként elbírálva)'
+                         r'| \(ebből csoportosan %s, egyenként %s\))?</summary>' % (_n('n'), _n('cs'), _n('e')))
 _KAPCS_TIPUS = re.compile(r'%s (?P<tipus>[^\s,;]+)' % _n('n'))
 _MELL_CIM = re.compile(r'^### (?P<ok>.+) — %s vers$' % _n('n'))
 _MELL_SZAKASZ = re.compile(r'^## (?P<cim>.+)$')
@@ -555,14 +595,24 @@ def meres_szoveg(szoveg, adat, fajl='lap'):
                     ki.append(_osszevet(adat, 'KAPCS_TIPUS', 'a 7. összegzés: típusonként [%s]' % t.group('tipus'),
                                         fajl, sor, szam(t.group('n')), ('kapcs_tipus', t.group('tipus'))))
     if fajl == 'lap':
-        # az 1.3 lenyitható okai: „<ok> — N vers”; ugyanaz az ok csoportos és egyenkénti is lehet, ezért az alcím dönt
+        # az 1.3 lenyitható okai: „<ok> — N vers, csoportosan kizárva” / „…, egyenként elbírálva” / „N vers (ebből
+        # csoportosan C, egyenként E)”. A régi lap utótag nélküli sorában ugyanaz az ok csoportos és egyenkénti is
+        # lehet, ezért ott az alcím dönt.
         for m in _LENYITHATO.finditer(lat):
             ok = m.group('ok').strip()
-            elotte = '\n' + lat[:m.start()]
-            cs, eg = elotte.rfind('\n#### Csoportosan'), elotte.rfind('\n#### Egyenként')
-            kulcs = ('csoport_ok', ok) if cs > eg else ('egyen_ok', ok) if eg > cs else ('ok', ok)
-            ki.append(_osszevet(adat, 'DONTES_OK', 'az 1.3 lenyitható ok-sora [%s]' % ok, fajl, sorszam(lat, m.start()),
-                                szam(m.group('n')), kulcs, _kulcs_nev(kulcs)))
+            if m.group('cs') is not None:
+                merendo = [('n', ('ok_ossz', ok)), ('cs', ('csoport_ok', ok)), ('e', ('egyen_ok', ok))]
+            elif m.group('cs_csak'):
+                merendo = [('n', ('csoport_ok', ok))]
+            elif m.group('e_csak'):
+                merendo = [('n', ('egyen_ok', ok))]
+            else:
+                elotte = '\n' + lat[:m.start()]
+                cs, eg = elotte.rfind('\n#### Csoportosan'), elotte.rfind('\n#### Egyenként')
+                merendo = [('n', ('csoport_ok', ok) if cs > eg else ('egyen_ok', ok) if eg > cs else ('ok', ok))]
+            for csop, kulcs in merendo:
+                ki.append(_osszevet(adat, 'DONTES_OK', 'az 1.3 lenyitható ok-sora [%s]' % ok, fajl,
+                                    sorszam(lat, m.start()), szam(m.group(csop)), kulcs, _kulcs_nev(kulcs)))
     else:
         ki += _melleklet_listak(lat, adat)
     return ki
@@ -587,6 +637,8 @@ def _melleklet_listak(lat, adat):
     ki = []
     szakasz = None
     aktualis = None   # (ok, sor, [versek])
+    felsorolt = collections.Counter()   # a szakaszokban felsorolt versek típusonként
+    cimek = 0                           # az ok-címsorok számainak összege, bárhol áll a címsor
 
     def lezar():
         if aktualis is None:
@@ -595,11 +647,12 @@ def _melleklet_listak(lat, adat):
         if not versek:
             return []
         tipus = 'csoport' if szakasz == 'csoport' else 'egyen'
+        felsorolt[tipus] += len(versek)
         e = [_osszevet(adat, 'MELL_LISTA', 'a melléklet felsorolt versei [%s]' % ok, 'melleklet', sor, len(versek),
                        ('mell_ok', (tipus, ok)))]
         try:
-            vart = {adat.adat_kod(v) for v in adat._melleklet()[tipus].get(ok, [])}
-            lapon = {adat.adat_kod(v) for v in versek}
+            vart = {adat_kod(v) for v in adat._melleklet()[tipus].get(ok, [])}
+            lapon = {adat_kod(v) for v in versek}
             if lapon ^ vart:
                 e.append(Eredmeny('MELL_LISTA_TAG', 'a melléklet felsorolt versei, tagonként [%s]' % ok, 'melleklet',
                                   sor, len(lapon - vart), 0, ELTER,
@@ -618,6 +671,8 @@ def _melleklet_listak(lat, adat):
             szakasz = 'csoport' if 'Csoportosan' in sz.group('cim') else 'egyen' if 'Egyenként' in sz.group('cim') else None
             continue
         c = _MELL_CIM.match(s)
+        if c:
+            cimek += szam(c.group('n'))
         if c and szakasz:
             ki += lezar()
             ok = c.group('ok').strip()
@@ -633,6 +688,15 @@ def _melleklet_listak(lat, adat):
                 if h:
                     aktualis[2].append('%s %s' % (konyv, h))
     ki += lezar()
+    # az ok-szakaszok összege az Összesen-sor számaival (törölt, kiürített vagy kitalált szakasz)
+    minta = next(a[2] for a in ALLITASOK if a[0] == 'MELL_OSSZESEN')
+    for m in re.finditer(minta, lat):
+        for csop, osszeg in (('csoport', felsorolt['csoport']), ('egyen', felsorolt['egyen']), ('n', cimek)):
+            lapon = szam(m.group(csop))
+            ki.append(Eredmeny('MELL_SZAKASZ_OSSZ', 'az ok-szakaszok összege az Összesen-sorhoz [%s]' % csop,
+                               'melleklet', sorszam(lat, m.start()), lapon, osszeg,
+                               EGYEZIK if lapon == osszeg else ELTER,
+                               'a szakaszok címsorai' if csop == 'n' else 'a szakaszokban felsorolt versek'))
     return ki
 
 
