@@ -134,7 +134,8 @@ class ALapon(unittest.TestCase):
         self.assertFalse(any('Arts of' in s for s in sorok))
         self.assertTrue(any('ANTEDILUVIANS' in s and '1Móz 6:17' in s for s in sorok))
         tema = kozos.sablon_mondat('s4.p12.tema').split('{versek')[0]
-        self.assertIn(tema.format(nev=nev, mv=7, tv=51, szazalek='13,7'), sorok[6])
+        # 7 → 8 vers, 13,7 → 15,7%: a verstartomány versekre bomlik, az 1Móz 4:10-11 mindkét verse számít (DT-F241dnm, #1)
+        self.assertIn(tema.format(nev=nev, mv=8, tv=51, szazalek='15,7'), sorok[6])
         self.assertTrue(any('title="angol eredeti: Of Cain, to be “a fugitive and vagabond,”"' in s for s in sorok))
 
 
