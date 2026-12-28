@@ -198,6 +198,40 @@ class NegativTeszt(unittest.TestCase):
                               'USZ-ONOMA'))
 
 
+class FeltetelesMentesseg(unittest.TestCase):
+    """DT-F241dmm 5–6., DT-F241dmq B: két hely csak addig nem találat, amíg a lapon a feltétele áll."""
+    SIMKA = 'suffixummal שִׁמְךָ\u200e 1Móz 32:8 (héber számozás: 32:9)%s és máshol'
+
+    def test_helyesbitett_igehely_nem_talalat(self):
+        self.assertEqual(okok(self.SIMKA % ' [helyesen 32:28; a héber számozásban 32:29]', 'BDB-VERSHIV'), [])
+
+    def test_helyesbites_nelkul_vagy_rossz_helyesbitessel_talalat(self):
+        for megj in ('', ' [helyesen 32:28; a héber számozásban 32:29', ' [32:28]', ' (helyesen 32:28)',
+                     ' [helyesen 32:20; a héber számozásban 32:21]',      # a megadott versben a szó nem áll
+                     '; máshol [helyesen 32:28; a héber számozásban 32:29]'):       # nem ehhez a hivatkozáshoz tartozik
+            self.assertEqual(len(okok(self.SIMKA % megj, 'BDB-VERSHIV')), 1, megj)
+
+    NEV = ('### Áttekintés: a motívum szavai\n\n| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek |\n|---|---|---|---|\n'
+           '| שֵׁם (sém) | név | ὄνομα (onoma) · 721 vers | 16 |\n%s\n### Görög szó\n\n| ὄνομα | onoma | név |\n\n'
+           '- **hív** (18) — hívni: 1Móz 4:26, ApCsel 2:21\n- **%s** (16) — 1Móz 4:26, Sof 3:9\n')
+    EPI = '| ἐπικαλέω (epikaleó) | hívni | héber megfelelője: קָרָא (kárá) | 4 |\n'
+
+    def test_nev_sora_nem_talalat_amig_az_onoma_nem_vizsgalt_szo(self):
+        self.assertEqual(okok(self.NEV % (self.EPI, 'név'), 'USZ-ONOMA'), [])
+
+    def test_nev_sora_talalat_ha_az_onoma_vizsgalt_szo(self):
+        self.assertEqual(len(okok(self.NEV % (self.EPI + '| ὄνομα (onoma) | név | x | 4 |\n', 'név'), 'USZ-ONOMA')), 1)
+
+    def test_nev_sora_talalat_ha_a_vizsgalt_szavak_nem_olvashatok(self):
+        for lap in (self.NEV % ('', 'név'),                                            # görög szó nincs a táblában
+                    (self.NEV % (self.EPI, 'név')).replace('Áttekintés: a motívum szavai', 'Más cím')):
+            self.assertEqual(len(okok(lap, 'USZ-ONOMA')), 1, lap)
+
+    def test_mas_szo_sora_es_a_tobbi_mondat_tovabbra_talalat(self):
+        self.assertEqual(len(okok(self.NEV % (self.EPI, 'szó'), 'USZ-ONOMA')), 1)
+        self.assertEqual(len(okok(self.NEV % (self.EPI, 'név') + 'x nincs a fordulat szavát érintő változat y', 'USZ-ONOMA')), 1)
+
+
 MOTIVUMOK_PROBA = 'id\tazonossag_tipusa\nA-1\tformulaikus\nB-1\tlexikai\nC-1\tformulaikus\nD-1\tformulaikus\n'
 ELOF_PROBA = ('id\tigehely\tstrong\n' + ''.join('%s\t1Móz %d:1\tH1+H2\n' % (m, i) for m in ('A-1', 'B-1', 'C-1') for i in (1, 2, 3, 4))
               + ''.join('D-1\t1Móz %d:1\tH1+H2\n' % i for i in (1, 2, 3, 4))

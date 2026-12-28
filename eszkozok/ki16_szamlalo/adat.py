@@ -101,6 +101,8 @@ BDB-VERSHIV (BDB_teljes_unabridged.tsv:7327 Deut 4:28 -> 4:25; :7501 Gen 32:9 ->
   (az egesz TAHOT-ban legfeljebb `_RITKA_VERS` versben all: a gyakori szo egy versszamnal nem bizonyit).
   Maradek rogzitett mondat: `5Móz 4:28 (+ a cselekedet igéje)` -- nincs mellette heber futam (a BDB „+ ige” megjegyzese), a TAHOT-tal
   nem vethető ossze; ugyanaz marad, mint volt.
+  Nem talalat a helyesbitett hivatkozas (DT-F241dmm 5., DT-F241dmq B): kozvetlenul utana `[helyesen c:v…]` all, es a megadott
+  versben a futam minden szava megvan (`1Móz 32:8 (héber számozás: 32:9) [helyesen 32:28; …]`).
   Kizart alpozitiv: 5Moz 4:28 mas kozegben; 1Moz 32:8 / 32:9 mas kozegben (Jakab imaja); olyan hivatkozas, amelynek versszama
   a TAHOT-ban nincs; szamozasi elteres (+1/+2).
   Hatokor: `lap` (a teljes forrason nem futtathato: a forras vershivatkozasai nem a lap futam+hivatkozas alakjaban allnak).
@@ -122,6 +124,8 @@ USZ-ONOMA (adat/lapgen_sablonok.tsv:622,917; eszkozok/lapgen/szamitas/szotari_ka
   versében áll; a szónak a motívumban nincs újszövetségi párja` mondat barmely szora, ha N*2 > formula-sorok; (2) a
   `- **szó** (n) — …` sor, ha n*2 > formula-sorok, a Karoli-szavak blokk mas soraban van UJSZ-i igehely, ebben nincs; (3) a
   `nincs a fordulat szavát érintő változat` mondat (kuszob nelkul).
+  Nem talalat a `- **név** (n)` sor, amig a lap `Áttekintés: a motívum szavai` tablajaban van gorog szo, de az ὄνομα nincs
+  koztuk (DT-F241dmm 6., DT-F241dmq B): a blokk csak a vizsgalt szavak Karoli-megfeleloit szamolja, a szam igaz.
   Kizart alpozitiv: a nem formula-motivum lapja (pl. a HAMART-lap igaz mondatai); a ritkabb szo (N*2 <= formula-sorok);
   `nincs az itt vizsgalt szot erinto valtozat` (a szukitett mondat); `**szó**` sor UJSZ-i igehellyel.
 
@@ -249,6 +253,10 @@ _USZ_NEV = re.compile(r'(?:[\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff]+ \([^()]*\)
                       r'a szónak a motívumban nincs újszövetségi párja[,.]')
 _USZ_MONDATOK = ('nincs a fordulat szavát érintő változat',)
 _USZ_NEV_SOR = re.compile(r'^- \*\*[^*]+\*\* \((\d[\d \u00a0\u202f]*)\) — ')
+# {a Karoli-szo: a gorog parja}: a sora nem talalat, amig a gorog szo nincs a lap vizsgalt szavai kozott
+_USZ_PAR = {'név': 'ὄνομα'}
+_USZ_SZAVAK_CIM = '### Áttekintés: a motívum szavai'
+_USZ_VIZSGALT = re.compile(r'^\| ([\u0370-\u03ff\u1f00-\u1fff]+)(?= \()')
 MOTIVUMOK_UT = os.path.join(REPO, 'adat', 'motivumok.tsv')
 ELOFORDULAS_UT = os.path.join(REPO, 'adat', 'elofordulasok.tsv')
 _FORMULA = None
@@ -625,6 +633,20 @@ def _szomszed_versek(vers):
     return ki
 
 
+# a hivatkozas utani szerkesztoi helyesbites (D94): `[helyesen 32:28; a héber számozásban 32:29]`
+_HELYESBITES = re.compile(r'[ \u200e\u200f]*(?:\(héber számozás: \d{1,3}:\d{1,3}\) )?\[helyesen (\d{1,3}:\d{1,3})'
+                          r'(?:; a héber számozásban \d{1,3}:\d{1,3})?\]')
+
+
+def _helyesbitve(plain, veg, vers, ws):
+    """Igaz, ha a `veg`-ig tarto hivatkozast a lap ott helyben helyesbiti, es a megadott versben a futam minden szava all."""
+    m = _HELYESBITES.match(plain, veg)
+    if not m:
+        return False
+    return any(h is not None and all(w in h for w in ws)
+               for h in (_halmaz(v) for v in _jeloltversek(['%s %s' % (vers.rsplit(' ', 1)[0], m.group(1))])))
+
+
 def _vers_talalatok(plain):
     """A sor L12-BETUCSERE es BDB-VERSHIV talalatai a heber futam melletti vershivatkozas TAHOT-ellenorzesevel:
     [(ok_id, kezdet, veg, szo)] (a `plain` karakterhelyei; `szo` az L12 hibas szava, a BDB-VERSHIV-nel '')."""
@@ -670,6 +692,8 @@ def _vers_talalatok(plain):
                 else:
                     tavol.append(v)
             if kozel or not (0 < len(tavol) <= 3) or not _ritka(ws):
+                continue
+            if _helyesbitve(plain, e, vers, ws):
                 continue
             ki.append(('BDB-VERSHIV', kezd, veg, ''))
     return ki
@@ -724,6 +748,19 @@ def _db(s):
     return int(re.sub(r'[^0-9]', '', s))
 
 
+def _vizsgalt_gorog_szavak(sorok):
+    """A lap vizsgalt gorog szavai az `Áttekintés: a motívum szavai` tabla elso oszlopabol; ures, ha nem olvashato."""
+    ki, bent = set(), False
+    for x in sorok:
+        if x.startswith('#'):
+            bent = x.strip() == _USZ_SZAVAK_CIM
+        elif bent:
+            m = _USZ_VIZSGALT.match(x)
+            if m:
+                ki.add(m.group(1))
+    return ki
+
+
 def talalatok(lap_id, szoveg):
     """(ok_id, sor_szam (1-tol), idezet) -- a lap teljes szovegere. Fajlt csak olvas, lustan (TAHOT, motivum-tablak)."""
     sorok = [_TAG.sub('', x) for x in _nfc(szoveg).split('\n')]
@@ -771,11 +808,15 @@ def talalatok(lap_id, szoveg):
             a = plain.find(t)
             if a >= 0:
                 ki.append(('USZ-ONOMA', n, _kivag(plain, a, a + len(t))))
+    vizsgalt = _vizsgalt_gorog_szavak(sorok)
     # USZ-ONOMA 2: a `**nev** (n)` sor, ha a Karoli-szavak blokk mas soraiban van UJSZ-i igehely, a `nev` sorban nincs
     for n, plain in enumerate(sorok, 1):
         ms = _USZ_NEV_SOR.match(plain)
         if formula is None or not ms or _db(ms.group(1)) * 2 <= formula:
             continue
+        par = _nfc(_USZ_PAR.get(plain.split('**')[1], ''))
+        if par and vizsgalt and par not in vizsgalt:
+            continue        # a szo gorog parja nem vizsgalt szo: a szam a vizsgalt szavakra igaz
         a = n - 1
         while a - 1 >= 0 and sorok[a - 1].startswith('- **'):
             a -= 1
