@@ -119,7 +119,7 @@ A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a 
 2. **Jóváhagyod-e a próba 15 USD-s Batch-keretét**, beküldés előtti token-számlálással és kemény plafonnal?
 3. **Az API-kredit igénylése** (fiókművelet, a te lépésed), ha még nincs meg.
 4. **A küszöbök** (70%, 90%, 80%, 50%): elfogadod, vagy más számot adsz.
-5. **Letölthető-e próbára a Thayer három forrásjelöltje** (13. pont)? Az egyiknek nincs megadott licence; a szöveg a VPS-en, a repón kívül maradna, a repóba csak kulcs és ítélet kerülne.
+5. **Letölthető-e próbára a Thayer három forrásjelöltje** (13. pont)? Az egyiknek nincs megadott licence; a szöveg a VPS-en, a repón kívül maradna, a repóba csak kulcs és ítélet kerülne. **Eldöntve** (a szerkesztő, 2026-12-28, szó szerint: „Letölthető próbára a Thayer három forrásjelöltje”): letölthető, próbára; a próba indítása ettől még külön szavadra vár.
 
 ## 10. Hol a leggyengébb ez a terv
 - Az ismert hibák készlete csak a már megtalált hibákat tartalmazza; az ismeretlen fajtákra a találati arány nem mérhető. Ezt a szökési arány és a két különböző modell enyhíti.
