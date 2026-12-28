@@ -1,0 +1,12 @@
+# F241 főpróba, c lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: e065c9ab17cb04d25f6a6a36b6fa1c58a57d87e1 | ts=2026-12-27
+meres	allapot	eredmeny	mp
+lenyomat	jó	kód 0; c: 28 tábla, eltérő 0	1
+negy.bdb_igehely	jó	kód 1; NÉGY SZÁM bdb_igehely: SÉRÜL; angol 6050/6065; `-` 3990: szövegcsere, a másik nyelv szövege más (3990); magyar 6051/6065; `-` 3990: a hely a másik nyelvben nem jelenik meg (1), szövegcsere, a másik ny	701
+olvaso	jó	kód 0; gépi besorolás: héber számozásra váltás 38 sor; kieg_m1.tsv szerint indokolt 6 sor; igazolatlan 0 sor (romló hely: en 0, hu 0); besorolás nélkül: 0	85
+olvaso_bdb	jó	kód 0; vizsgált szócikk: 8090; jelzés: 105 (50 szócikk), ebből ismert: 105, új: 0; megjelenítési hiba: 0	212
+utomeres.bdb_igehely	jó	kód 0; RENDBEN	138
+utomeres.bdb_pr	jó	kód 0; RENDBEN	410
+utomeres_archivum_nelkul.bdb_igehely	jó	kód 0; RENDBEN	138
+utomeres_archivum_nelkul.bdb_pr	jó	kód 0; RENDBEN	403
+visszajatszas.bdb_igehely	jó	kód 0; EGYEZIK: 1 napló, 12906 sor, 7807 változott cella	25
+visszajatszas.bdb_pr	jó	kód 0; EGYEZIK: 1 napló, 72657 sor, 34014 változott cella	253
