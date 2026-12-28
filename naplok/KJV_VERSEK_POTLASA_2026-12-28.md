@@ -1,6 +1,6 @@
 # KJV-versek pótlása az olvasó adatbázisában (2026-12-28)
 
-**A szerkesztő szava:** „A 17 vers és a 116 felirat bekerül az olvasóba; a BSB-hez nem nyúlok” (a szerkesztő, 2026-12-28, chat): a mért eredmény: mind a 31 102 KJV-vers és a 116 zsoltárfelirat bekerül (kimaradt eddig 133, most 0), és 20 rossz Károli-vers mellett álló KJV-vers a helyére került (12-t ezek közül a független ellenőr talált meg, a Ján 1-ben).
+**A szerkesztő szava:** „A 17 vers és a 116 felirat bekerül az olvasóba; a BSB-hez nem nyúlok” (a szerkesztő, 2026-12-28, chat). Mért eredmény: mind a 31 102 KJV-vers és a 116 zsoltárfelirat bekerül (kimaradt eddig 133, most 0), és 20 rossz Károli-vers mellett álló KJV-vers a helyére került (12-t ezek közül a független ellenőr talált meg, a Ján 1-ben).
 
 *modell: claude-opus-5-6 · ág: `claude/kjv-versek-potlasa` · alap: `02e6c81a` · brief nélkül, a szerkesztő közvetlen kérésére*
 
