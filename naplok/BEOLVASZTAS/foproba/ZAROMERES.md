@@ -91,6 +91,7 @@ cd $FA && $SOR --leiras "F241 zaromeres: szamlalok" -- $PY eszkozok/szamlalo_pon
 $PY eszkozok/szamlalo_pontossag.py --allapot
 ```
 - Újra kell mérni, mert a beírás változtatja (B-szál 8/b, D114): `THAYER-FORRAS-OCR`, `THAYER-NEVALAK-ANGOL`, `THAYER-SZORA`, `THAYER-IDEZOJEL-ANGOL`, `THAYER-TSV-SZOVEGVESZTES`; továbbá minden ok, amelynél a `--futtat` a tárolttól eltérő számot ad. Okonként a `szamlalo-ellenor` ír mérőtáblát, utána `--meres … --sor <OK>`.
+- Új ok: `LSJ-PERSEUS-ATIRAS` (276 → 255, `nyitott`): a `hibaokok.tsv`-sorát a `b` lépés írja, mérőtáblája még nincs. A `szamlalo-ellenor` mintát mér a `lsj_atiras/utana.tsv` előítéletétől függetlenül (ott 181 valódi, 74 álpozitív), utána `--sor`.
 - Új sor: `BDB-HAMIS-SZAKASZ`. A jelölés `hibaokok_sor.tsv`-je régi számot hordoz (708 / 582); a beírandó érték a mért: jel 710, név szerint nyitott 807 (a jelölés lépésének kimenete adja). Az `adat/SEMA.md` „a beírásig az oszlop hiányzik” mondata nem itt javul, hanem a `jeloles` lépésben (`utofolt/jeloles_sema_folytatas.patch`): a lapgenerálás után írva az `olvaso` mód a lapokat elavultnak venné.
 
 **A PROZA-TENY 0-ja nem bizonyíték.** A számláló mintája „`<N>, illetve <M> vers`” alakot keres; az elfogadott mondat „571, illetve 71 **olyan** vers”, erre vak (3. ellenőr, K2). Két út:

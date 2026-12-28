@@ -1,6 +1,7 @@
 # A táblák lenyomata az összeillesztett bemenettel (H8104, lapgátak), ahol a VART_ALLAPOT.tsv-től eltér: az `ismert` új lépés; a TEREMT-másolat minden lépésben új mért tábla | mérő: allapot.py `meres`
 # proveniencia: scope=eldobható VPS-klón: a foltsor klónjának adat-okok utáni állapota (VART_ALLAPOT.tsv `okok`: 27/27), majd foproba.py ismert, jeloles és a lapgátak foltjai | forras=naplok/BEOLVASZTAS/foproba/allapot.py | ts=2026-12-27
 # proveniencia: scope=a négy BDB-tábla, c–jeloles | forras=teljes menet (allapot.py; C-kivétel, jellista), a jel3-tól a Jahve-kivétel és a H6307-folt hatásával (jel3, jel4 mérve; okok, ismert, jeloles számított, sorszintű beírással) | ts=2026-12-28
+# proveniencia: scope=adat/javitosor_ok.tsv, b–jeloles | forras=a három ok_*.patch a próba foltláncán végigvezetve (számított) | ts=2026-12-28
 lepes	tabla	sor	sha1
 ismert	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
 ismert	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
@@ -15,7 +16,7 @@ ismert	adat/bdb_szakaszok.tsv	36621	3b93109c67636e6c9b1ce6a2d2de747ac0bcbc7d
 ismert	adat/bdb_szakasz_hu.tsv	36621	6ae517e2a2aca6a188a45a008b8cbd4d998e4a0c
 ismert	adat/bdb_vers_jelentes.tsv	162054	022616afc9a36bdbe5796ac786503608ad68f57d
 ismert	adat/szotar_hu_javitas.tsv	226	52da0836bc0ffacafe95ace345a44bb0b5b1ab89
-ismert	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+ismert	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
 ismert	adat/szotar_szakasz_cimke.tsv	63	3c0c87c1139478923c92a86d3fb520ef78b50966
 ismert	adat/lapgen_sablonok.tsv	1193	537410e7609275e8cea812940900fe8d0b634b49
 ismert	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520
@@ -90,3 +91,11 @@ okok	adat/forditasok.tsv	53340	b68c2b92186b6404c97f89cfd1580a9b9f55b883
 okok	adat/bdb_szakaszok.tsv	36621	94b249648580f14bdff42cb418c3d3b1db8a4eb4
 okok	adat/bdb_szakasz_hu.tsv	36621	832d1ac4534157445e3efd3f2144d115f290a8d7
 okok	adat/bdb_vers_jelentes.tsv	162054	cb03f37dcfb2faf9f79d986adc8216fa4e585699
+b	adat/javitosor_ok.tsv	190	4c5aab8620e98df981078c16bc5d13fc74c6da53
+c	adat/javitosor_ok.tsv	151	862fa3de8a65c7bf4cc467f284aec7400258984c
+jel1	adat/javitosor_ok.tsv	150	d86079c9bc7ba8da00c2d5f210b5f8dda61627f0
+jel2	adat/javitosor_ok.tsv	150	d86079c9bc7ba8da00c2d5f210b5f8dda61627f0
+jel3	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
+jel4	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
+okok	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
+jeloles	adat/javitosor_ok.tsv	152	74f847deabee109ebf03a3341e5dcad78336db57
