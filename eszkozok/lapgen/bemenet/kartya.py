@@ -123,11 +123,15 @@ def szotari_hivatkozasok(szoveg):
 CSONK_SZOKOZZEL, CSONK_TAPADT = ' …', '…'       # árnyék: s4.p2.jel.csonk, s4.p2.jel.csonk.tapadt, s4.p2.glossza.csonk
 
 
-# A csonkolt vázlatsor lógó vége (F241-KI23.26): magában álló jel, számnév, névelő vagy kötőszó; alak nélkül maradt
+# A csonkolt vázlatsor lógó vége (F241-KI23.26): magában álló jel, névelő, kötőszó vagy utalószó („vö.”, „l.”, „mint”);
+# számnév, ha a teljes szövegben főnév követi (különben maga a jelentés: „hímnemű és nőnemű hét”); alak nélkül maradt
 # nyelvtani fej („1. egyes szám”, „status constructus”); fejezetszám nélkül maradt könyvnév; a „=” és a „+” a saját,
 # vesszővel nyíló tagjával (a tag a levágott tárgy feje: „abszolút használatban =”, „alanya megnev. +”).
 _LOGO_JEL = re.compile(r'(?:^|\s)[=+|<>&/*?!–—-]+$')
-_LOGO_SZO = re.compile(r'(?:^|\s)(?:két|kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|egy|a|az|és|vagy)$')
+_LOGO_SZO = re.compile(r'(?:^|\s)(?:a|az|és|vagy)$|(?:^|[\s(])(?:vö\.|l\.|mint)$')
+_LOGO_SZAM = re.compile(r'(?:^|\s)(?:két|kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|egy)$')
+# a számnév utáni szöveg főnévvel (kisbetűs magyar szóval, nem kötő- vagy utalószóval) folytatódik
+_FONEV_KOVET = re.compile(r'\s+(?!(?:és|vagy|illetve|vö|mint|is|a|az|stb)(?![^\W\d_]))[a-záéíóöőúüű]{2}')
 _LOGO_NYELVTAN = re.compile(
     r'(?<!\+)(?:(?:^|\s+)(?:[1-3]\.|egyes|többes|kettes|szám|hímnemű|nőnemű|közös|perfectum|imperfectum|participium|'
     r'infinitivus|imperativus|jussivus|cohortativus|status|constructus|absolutus|suffixummal))+$')
@@ -161,6 +165,9 @@ def _logo_veg_le(s, teljes):
             m = rx.search(uj)
             if m:
                 uj = uj[:m.start()]
+        m = _LOGO_SZAM.search(uj)
+        if m and _FONEV_KOVET.match(teljes[len(uj):]):
+            uj = uj[:m.start()]
         m = _LOGO_KONYV.search(uj)
         if m and re.match(r'\s*\d', teljes[len(uj):]):
             uj = uj[:m.start()]

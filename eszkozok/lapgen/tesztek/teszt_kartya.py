@@ -70,6 +70,21 @@ class CsonkoltVazlatsor(unittest.TestCase):
                                      '(ua.), 1Sám 3:5-6, Zak 7:13; a többi.'),
                          'abszolút használatban hívni, megidézni Ámós 7:4 (+ a dolgot jelölő ל), Ézs 22:12 (ua.)')
 
+    def test_a_szamnev_jelentese_megmarad(self):
+        for szam in ('hét', 'öt', 'négy', 'nyolc'):
+            szoveg = 'főnév hímnemű és nőnemű %s (késői héber = bibliai héber; főniciai, pun, nabateus, palmürai)' % szam
+            self.assertEqual(self._vagas(szoveg + ' és tovább, hosszan ' + 'x' * 60), 'főnév hímnemű és nőnemű %s' % szam)
+
+    def test_fonev_elotti_szamnev_tovabbra_is_lekerul(self):
+        self.assertEqual(self._vagas('valakit így és így nevezni, mindig a teljes nevén szólítani a gyülekezetben, két '
+                                     'tárgyesettel.'),
+                         'valakit így és így nevezni, mindig a teljes nevén szólítani a gyülekezetben')
+
+    def test_logo_utaloszo_lekerul(self):
+        eleje = 'élettelen dolgokról = eltávolíttatni, az elnyomók igája, Ézs 14:25 a rudak a ládából'
+        for veg in (', vö.', ', l.', ', mint', ' (vö.'):
+            self.assertEqual(self._vagas(eleje + veg + ' 10:27 ' + 'x' * 60), eleje, veg)
+
     def test_nem_marad_ures(self):
         self.assertTrue(self._vagas('két ' + 'x' * 100))
 
