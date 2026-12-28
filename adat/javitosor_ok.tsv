@@ -133,6 +133,8 @@ adat/sece_homonim_alsor.tsv	G2934|H2416	sece_homonim
 adat/szotar_hu_javitas.tsv	BDB|H4828|2|מֵרָעָה-t (יָסֻר)	HEBER-SORREND-MAGYAR-ATRENDEZ
 adat/szotar_hu_javitas.tsv	BDB|H1980|17|az י י׳אֲרוֺן ׳ ládájáról) 1Sám 6:8	HEBER-SORREND-MAGYAR-ATRENDEZ
 eszkozok/szoto/hibrid.py:KIVETEL	levének	KAROLI-SZOTARI-ALAK
+eszkozok/szoto/hibrid.py:KIVETEL	megrontotta	KAROLI-SZOTARI-ALAK
+eszkozok/szoto/hibrid.py:KIVETEL	megrontottad	KAROLI-SZOTARI-ALAK
 adat/szotar_hu_javitas.tsv	BDB|H6340|7|I, II. פַּח l. פחח.	pontcim
 adat/szotar_hu_javitas.tsv	BDB|H8415|5|מִשְׁבָּרִים,; de itt	BDB-IRASJEL-MARADEK
 adat/szotar_hu_javitas.tsv	BDB|H8415|10|[תַּחְפֻּכָה] l. הפך. תָּו l. תוה. alább,	pontcim
@@ -152,3 +154,9 @@ adat/thayer_forras_javitas.tsv	G4406|4|205	THAYER-TSV-SZOVEGVESZTES
 adat/thayer_forras_javitas.tsv	G4407|2|200	THAYER-TSV-SZOVEGVESZTES
 adat/thayer_forras_javitas.tsv	G5132|5|418	THAYER-TSV-SZOVEGVESZTES
 adat/thayer_forras_javitas.tsv	G5567|4|1101	THAYER-TSV-SZOVEGVESZTES
+adat/sece_javitas.tsv	H0056|ἰδού	SECE-GOROG-ELEM-TANU-NELKUL
+adat/sece_javitas.tsv	H0056|πλήν	SECE-GOROG-ELEM-TANU-NELKUL
+adat/sece_javitas.tsv	H0779|γυμνός	SECE-GOROG-ELEM-TANU-NELKUL
+adat/sece_javitas.tsv	H0779|πτωχός	SECE-GOROG-ELEM-TANU-NELKUL
+adat/sece_javitas.tsv	H0779|ταπεινός	SECE-GOROG-ELEM-TANU-NELKUL
+adat/sece_javitas.tsv	H7451|ἀρκέω	SECE-GOROG-ELEM-TANU-NELKUL
