@@ -2,7 +2,7 @@
 
 **Hibajavítás (ok):** 2; folt (kézi sor/kivétel): 8
 
-**Mért lelet:** a két lap olvasásán talált hibákból 27 kizárt vers a HAMART-001-ben és 21 az ISTENTISZT-001-ben más okkal állt a döntésnaplóban, mint amit a héber szöveg mutat; a végösszeg (1886, 582) és a motívumhelyek listája nem változott, döntés nélküli vers 0.
+**Mért lelet:** a két lap olvasásán talált hibákból 34 kizárt vers a HAMART-001-ben és 21 az ISTENTISZT-001-ben más okkal állt a döntésnaplóban, mint amit a héber szöveg mutat; a végösszeg (1886, 582) és a motívumhelyek listája nem változott, döntés nélküli vers 0.
 
 - A kézi sorok: `megrontotta`, `megrontottad` (`eszkozok/szoto/hibrid.py`, KAROLI-SZOTARI-ALAK) és a SECE hat görög eleme (`adat/sece_javitas.tsv`, SECE-GOROG-ELEM-TANU-NELKUL, rögzített lista: 6 → 0).
 - A csoportok versszáma a `jeloltek.tsv` új sorai szerint: HAMART-001 általános használat 575 → 564, szótár 38 → 33, más szó áll 362 → 345, tematikus szó 612 → 623, szövetséges nép 5 → 16, szócsalád 8 → 12, tövis 11 → 18, föld gyásza bűn nélkül 2 → 3, másik motívum 11 → 10. ISTENTISZT-001 elnevezés 128 → 114, külön szerkezet 19 → 15, passzív 36 → 53, nem az Úr neve 27 → 28.
