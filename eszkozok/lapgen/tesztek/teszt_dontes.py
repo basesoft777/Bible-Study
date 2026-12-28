@@ -13,6 +13,7 @@ from kozos import MINTALAPOK, alap_minirepo, tsv
 from lapgen import bemenet, fo
 from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet import kereszthiv as KB
+from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizarasok, vizsgalat
 from lapgen.szoveg import Belso, Horgony, Igehely, MotivumId, SablonHiba, SablonSor, cim_horgony, kiiras, sablon
@@ -104,6 +105,15 @@ class Szamok(unittest.TestCase):
             kizarasok.kapu(dataclasses.replace(m, csoport=(csonka,) + m.csoport[1:]))
         leirok = {leiro.azonosito: leiro for leiro in fo.szakaszrend().mind()}
         self.assertIs(leirok['kizarasok_melleklet'].kapu, kizarasok.kapu)
+
+    def test_az_indokok_a_kiirt_hely_kanoni_rendjeben(self):
+        """DT-F241dnu, 4.: a csoportos sor indoka a csoport első (kiírt) versének helyén áll, nem a naplósorén."""
+        konyvek = b63_konyvek(bemenet.Bemenet(kozos.GYOKER))
+        for azonosito in kozos.MINTALAPOK:
+            m = melleklet(azonosito)
+            for ok in m.csoport + m.egyen:
+                kulcsok = [konyvek.kanoni_kulcs(i.helyek[0]) for i in ok.indokok]
+                self.assertEqual(kulcsok, sorted(kulcsok), (azonosito, ok.ok))
 
     def test_minden_vers_egyszer_all_a_mellekletben(self):
         for azonosito in MINTALAPOK:

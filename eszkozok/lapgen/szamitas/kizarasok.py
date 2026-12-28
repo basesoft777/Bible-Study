@@ -72,9 +72,9 @@ def szamit(korny):
 
 
 def _indokok(korny, v):
-    """({ok: a csoportos sorok indokai}, {ok: az egyenként elutasított sorok indokai}) a döntésnapló rendjében, a helyek
-    kánoni rendjében; az az indok marad ki, amely csak a közös okot (címkét vagy leírást) ismétli. Az azonos szövegű
-    egyenkénti indok egyszer áll, a helyei felsorolásával."""
+    """({ok: a csoportos sorok indokai}, {ok: az egyenként elutasított sorok indokai}) a kiírt helyük kánoni
+    rendjében (a csoportos soré a csoport első verse, DT-F241dnu, 4.); az az indok marad ki, amely csak a
+    közös okot (címkét vagy leírást) ismétli. Az azonos szövegű egyenkénti indok egyszer áll, a helyei felsorolásával."""
     b = korny.b
     konyvek = b63_konyvek(b)
     rovid = motivum_be.rovid_jelentes(b)
@@ -83,13 +83,17 @@ def _indokok(korny, v):
     csoportos, egyen = {}, {}
     sorok = [s for s in vizsgalt_be.vizsgalt_sorok(b, korny.motivum)
              if s.dontes is Dontes.ELUTASITVA and s.sajat_indok]
-    for s in sorted(sorok, key=lambda s: konyvek.kanoni_kulcs(s.igehely)):
+
+    def kiirt(s):
+        return elso.get(s.igehely, s.igehely) if s.jeloles.csoport_versszam is not None else s.igehely
+
+    for s in sorted(sorok, key=lambda s: konyvek.kanoni_kulcs(kiirt(s))):
         szoveg = s.lapra[0]
         kulcs = proza(s.ok.cimke)
         indok = tuple(indok_resz(b, rovid, d) for d in s.indok)
         if s.jeloles.csoport_versszam is not None:
             csoportos.setdefault(kulcs, []).append(MellekletIndok(
-                (konyvek.lap_igehely(elso.get(s.igehely, s.igehely)),), egyedi[s.igehely], indok))
+                (konyvek.lap_igehely(kiirt(s)),), egyedi[s.igehely], indok))
             continue
         hely = konyvek.lap_igehely(s.igehely)
         if not frozenset(korny_versek(b, hely)) & ok_versei.get(kulcs, frozenset()):
