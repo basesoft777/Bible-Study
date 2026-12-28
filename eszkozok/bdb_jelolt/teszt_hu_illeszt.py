@@ -327,6 +327,86 @@ class SzocikkhatarValos(unittest.TestCase):
         self.assertEqual(hi.SZOCIKKHATAR_KEZI, {})
 
 
+class TanusHatar(unittest.TestCase):
+    """F241-KI23.21: a szakaszhatár az igehelyek és a héber szavak szerint."""
+
+    @staticmethod
+    def _s(n, ut, jel, szoveg, jelolo='point', bdb='BDB1'):
+        return {'sorszam': str(n), 'utvonal': ut, 'jel': jel, 'szoveg': szoveg, 'jelolo': jelolo, 'bdb_id': bdb, 'strong': 'H1'}
+
+    def _sorok(self):
+        return [self._s(1, 'cim', '', 'H1. x', 'cim'), self._s(2, 'fej', '', 'אב noun Gen 1:1; אבי Gen 2:2; —', 'fej'),
+                self._s(3, '-/1/-', '1', 'father Gen 3:3'), self._s(4, '-/2/-', '2', 'ancestor Gen 4:4')]
+
+    def test_fejbeli_szamhoz_kotott_hatar_javul(self):
+        hu = 'H1. x אב főnév 1Móz 1:1; 1 személyű אבי 1Móz 2:2; — 1 apa 1Móz 3:3 2 ős 1Móz 4:4'
+        sorok = self._sorok()
+        er = [['jelolo_nelkul', '', None], ['jelolo_nelkul', '', None], ['illeszkedik', '1', hu.index('1 szem')],
+              ['illeszkedik', '2', hu.index('2 ős')]]
+        jav, nyitva = hi.tanus_hatarok(sorok, er, hu)
+        self.assertEqual((jav, nyitva), ({2: hu.index('1 szem')}, []))
+        self.assertEqual(er[2], ['illeszkedik', '1', hu.index('1 apa')])
+        self.assertEqual(er[3][2], hu.index('2 ős'))
+
+    def test_ket_egyforma_jel_nyitott(self):
+        hu = 'H1. x אב főnév 1Móz 1:1; אבי 1Móz 2:2; 1 vagy 1 apa 1Móz 3:3 2 ős 1Móz 4:4'
+        er = [['jelolo_nelkul', '', None], ['jelolo_nelkul', '', None], ['elakad', '1', None], ['illeszkedik', '2', hu.index('2 ős')]]
+        jav, nyitva = hi.tanus_hatarok(self._sorok(), er, hu)
+        self.assertEqual((jav, [i for i, _ok in nyitva]), ({}, [2]))
+        self.assertIsNone(er[2][2])
+
+    def test_hivatkozas_csonk_a_helyen_marad(self):
+        sorok = self._sorok()[:3] + [self._s(4, 'fej', '', '9b); לב Ezek 18:31', 'alcimszo')]
+        hu = 'H1. x אב főnév 1Móz 1:1; אבי 1Móz 2:2; — 1 apa 1Móz 3:3 (l. 9b); לב Ez 18:31'
+        er = [['jelolo_nelkul', '', None], ['jelolo_nelkul', '', None], ['illeszkedik', '1', hu.index('1 apa')], ['jelolo_nelkul', '', None]]
+        self.assertEqual([i for i, _ok in hi.tanus_hatarok(sorok, er, hu)[1]], [3])
+
+    def test_pontos_jel_elsobb_es_az_utalas_nem_jel(self):
+        hu = 'a a. főmondat; B. lent B. perfectum'
+        self.assertEqual(hi.sajat_jel_helyei('a.', hu, 0, len(hu)), [hu.index('a. ')])
+        self.assertEqual(hi.sajat_jel_helyei('B.', hu, 0, len(hu)), [hu.index('B. perf')])
+
+    def test_kapu_ures_es_csuszott(self):
+        en = self._sorok()
+        def hu(*t):
+            return [dict(strong='H1', sorszam=str(i + 1), szoveg_hu=x) for i, x in enumerate(t)]
+        jo = hu('', 'אב 1Móz 1:1; אבי 2:2; —', '1 apa 3:3', '2 ős 4:4')
+        self.assertEqual(hi.hatar_hibak(en, jo), [])
+        self.assertEqual([h[1:3] for h in hi.hatar_hibak(en, hu('', 'אב 1:1; אבי 2:2; —', '1 apa 3:3 2 ős 4:4', ''))], [('4', 'csuszott')])
+        ures = [dict(r, szoveg='father') if r['sorszam'] == '3' else r for r in en]
+        self.assertEqual([h[1:3] for h in hi.hatar_hibak(ures, hu('', 'אב 1:1; אבי 2:2; — apa', '', '2 ős 4:4'))], [('3', 'ures')])
+        self.assertEqual(hi.hatar_hibak(ures, hu('', 'אב 1:1; אבי 2:2; — apa', '', '2 ős 4:4'), {('H1', '3')}), [])
+
+
+class FolytatasMondat(unittest.TestCase):
+    """F241: a „szövege az előző sorban” csak akkor áll, ha a logikai szakaszban van magyar szöveg."""
+
+    def test_kitoltott_fo_sor(self):
+        e = [({'sorszam': '1'}, 'a'), ({'sorszam': '2'}, 'fő'), ({'sorszam': '3', 'folytatas': 'utalas'}, '')]
+        self.assertEqual(hi.folytatas_mondat({'sorszam': '4', 'folytatas': 'utalas'}, e),
+                         '; folytatás (utalas), a szövege az előző sorban')
+
+    def test_ures_fo_sor(self):
+        e = [({'sorszam': '1'}, 'a'), ({'sorszam': '2'}, 'b'), ({'sorszam': '3'}, '')]
+        self.assertEqual(hi.folytatas_mondat({'sorszam': '4', 'folytatas': 'zarojel'}, e),
+                         '; folytatás (zarojel), a szövege a(z) 2. sorban')
+
+
+class HatarkapuValos(unittest.TestCase):
+    """A határkapu a mai bemenetből generált teljes táblán: csak a név szerinti kivétel marad (a commitolt tábla egyezését a
+    generálással a 26. szabály őrzi)."""
+
+    def test_teljes_adat(self):
+        sorok = [dict(zip(hi.FEJLEC, r)) for r in hi.general('teszt')[0]]
+        szak = hi.tabla_sorok(hi.TABLA)
+        self.assertEqual(hi.hatar_hibak(szak, sorok), [])
+        # a `folytatas` jelű sor (F241-KI23.21) nem nyit szakaszt: annak a kivétele fölösleges lehet, másé nem
+        jelolt = {(r['strong'], r['sorszam']) for r in szak if r.get('folytatas')}
+        for kell in ({h[:2] for h in hi.hatar_hibak(szak, sorok, frozenset())}, {(s, n) for s, n, _ok in hi.HATAR_NYITOTT}):
+            self.assertLessEqual(kell, hi.HATAR_KIVETEL)
+            self.assertLessEqual(hi.HATAR_KIVETEL - kell, jelolt)
+
+
 class Kapu(unittest.TestCase):
     """F123.BDBILL, DT-F123z: az `ellenoriz.py` 26. szabálya (`kapu_elteresek`) a mai adat másolatán, ideiglenes könyvtárban."""
 
@@ -335,7 +415,7 @@ class Kapu(unittest.TestCase):
         import tempfile
         self.d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.d)
-        for f in ('bdb_szakaszok.tsv', 'forditasok.tsv', 'bdb_forras_javitas.tsv', 'bdb_szakasz_hu.tsv'):
+        for f in ('bdb_szakaszok.tsv', 'forditasok.tsv', 'bdb_szakasz_hu.tsv'):
             shutil.copy(os.path.join(os.path.dirname(hi.TABLA), f), self.d)
 
     def _cserel(self, fajl, fv):

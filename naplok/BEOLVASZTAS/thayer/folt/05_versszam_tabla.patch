@@ -1,0 +1,823 @@
+From 4afdd09fd5cd7ccddf831ddf9749a8f70e6dee7c Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 15:42:50 +0100
+Subject: [PATCH 05/13] =?UTF-8?q?F241-KI23.4:=20a=20Thayer=20verssz=C3=A1m?=
+ =?UTF-8?q?-=C3=A1tv=C3=A1lt=C3=A1sok=20t=C3=A1bl=C3=A1ja=20(adat/thayer?=
+ =?UTF-8?q?=5Fversszam=5Fatvaltas.tsv)=20gener=C3=A1torral=20=C3=A9s=20SEM?=
+ =?UTF-8?q?A-szakasszal?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ adat/SEMA.md                                |  21 +
+ adat/thayer_versszam_atvaltas.tsv           | 612 ++++++++++++++++++++
+ naplok/BEOLVASZTAS/thayer/versszam_tabla.py | 144 +++++
+ 3 files changed, 777 insertions(+)
+ create mode 100644 adat/thayer_versszam_atvaltas.tsv
+ create mode 100644 naplok/BEOLVASZTAS/thayer/versszam_tabla.py
+
+diff --git a/adat/SEMA.md b/adat/SEMA.md
+index 2cf3b52fc..7bf8bfdf2 100644
+--- a/adat/SEMA.md
++++ b/adat/SEMA.md
+@@ -3669,6 +3669,27 @@ vagy ág (`orokolt`), majd a prompt létező lépése (`prompt`), egyébként `I
+ eltérésnél listáz, 1-gyel lép ki. **Az alágens saját csúcsa nem becslési alap:** a `kontextus_becsles` csak a `session` sor
+ növekményéből (`csucs − betajolas`) dolgozik. **Teszt:** `eszkozok/tesztek/test_keret_meres.py`. A fájl `split('\t')`-bel olvasandó.
+ 
++### 2.NN `thayer_versszam_atvaltas.tsv` — a Thayer versszám-átváltásai (241 KI23.4, 2026-12-24)
++
++**Generált** (`python naplok/BEOLVASZTAS/thayer/versszam_tabla.py`, `--ellenoriz`; kézzel nem szerkeszthető). A futásidejű
++fogyasztók (a `vers_jelentes.py` és a lapgen) csak ezt a táblát olvassák, a `naplok/` alól semmit. Az első két sor
++`# GENERÁLT: …` és `# forras: …`, a harmadik a fejléc. Olvasás `split('\t')`. Licenc: projekt_adat.
++
++| Oszlop | Jelentés |
++|---|---|
++| `strong`, `sorszam` | a `thayer_vers_jelentes.tsv` kulcsa (2.35) |
++| `szakasz` | a hivatkozást tartalmazó szakasz (`thayer_szakaszok.tsv` `sorszam`) |
++| `fajta` | `szamozas` (csak a Károli-vers változik), `nincs_link` (a `karoli_vers` üres), `hamis_vers` (igazoltan hamis „:1” versszám), `hamis_filemon` (a Filemon-átkulcsolás téves eredménye); a két utóbbinál a `konyv`, `fejezet`, `vers` is javul |
++| `thayer_szam` | a mai `konyv fejezet:vers` a táblában; a `vers_jelentes.py` eltérésnél megáll |
++| `thayer_uj` | a javított szám (`hamis_vers`, `hamis_filemon`), különben üres |
++| `karoli_vers` | a beírandó Károli-vers; `nincs_link`: üres |
++| `cikk_alak` | a cikkben kiírandó alak („Zsolt 34:13 (Septuaginta-számozás: 33:13)”); a `hamis_*` sornál üres |
++| `mondatresz_ma`, `mondatresz_uj` | a B minta 25 helye: a cikkben a teljes mondatrész cserélődik; a `mondatresz_ma` a `>` jel törlése előtti alak |
++| `proveniencia` | `scope=<Strong>:<sorszám> \| forras=… \| ts=…` |
++
++**Kulcs:** `strong` + `sorszam`. Nincs benne a `nyitott` és a `valtozatlan` sor. **Teszt:**
++`eszkozok/thayer_jelolt/teszt_vers_jelentes.py`, `eszkozok/lapgen/tesztek/teszt_thayer_versszam.py`.
++
+ ## 3. Integritási szabályok
+ 
+ Ezeket az `ellenoriz.py` (F4/commit-hook) kényszeríti ki. Amíg az nem készül el, kézi
+diff --git a/adat/thayer_versszam_atvaltas.tsv b/adat/thayer_versszam_atvaltas.tsv
+new file mode 100644
+index 000000000..e5546be12
+--- /dev/null
++++ b/adat/thayer_versszam_atvaltas.tsv
+@@ -0,0 +1,612 @@
++# GENERÁLT: naplok/BEOLVASZTAS/thayer/versszam_tabla.py --ts 2026-12-24 — kézzel nem szerkesztendő (241 KI23.4; séma: adat/SEMA.md, thayer_versszam_atvaltas.tsv).
++# forras: naplok/BEOLVASZTAS/thayer/{osz_szamozas_atvaltas,kiiras_minta,be_versszam,irhato_csereterv}.tsv + a vers_jelentes.py átkulcsolás előtti sorai
++strong	sorszam	szakasz	fajta	thayer_szam	thayer_uj	karoli_vers	cikk_alak	mondatresz_ma	mondatresz_uj	proveniencia
++G0018	15	5	szamozas	Zsolt 33:13		Zsolt 34:13	Zsolt 34:13 (Septuaginta-számozás: 33:13)			scope=G0018:15 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0020	5	2	szamozas	Zsolt 44:8		Zsolt 45:8	Zsolt 45:8 (Septuaginta-számozás: 44:8)			scope=G0020:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0026	2	2	szamozas	Préd 9:1		Préd 9:3	Préd 9:3 (a Thayernél: 9:1)			scope=G0026:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0026	3	2	szamozas	Préd 9:6		Préd 9:8	Préd 9:8 (a Thayernél: 9:6)			scope=G0026:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0027	19	2	szamozas	Zsolt 59:7		Zsolt 60:7	Zsolt 60:7 (Septuaginta-számozás: 59:7)			scope=G0027:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0027	20	2	szamozas	Zsolt 107:7		Zsolt 108:7	Zsolt 108:7 (Septuaginta-számozás: 107:7)			scope=G0027:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0027	21	2	szamozas	Zsolt 126:2		Zsolt 127:2	Zsolt 127:2 (Septuaginta-számozás: 126:2)			scope=G0027:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0042	1	3	szamozas	Zsolt 95:6		Zsolt 96:6	Zsolt 96:6 (Septuaginta-számozás: 95:6)			scope=G0042:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0042	2	3	szamozas	Zsolt 144:5		Zsolt 145:5	Zsolt 145:5 (Septuaginta-számozás: 144:5)			scope=G0042:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0093	27	7	szamozas	Dán 4:20		Dán 4:24	Dán 4:24 (a Thayernél: 4:20)			scope=G0093:27 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0142	17	7	szamozas	Zsolt 90:12		Zsolt 91:12	Zsolt 91:12 (Septuaginta-számozás: 90:12)			scope=G0142:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0142	82	14	hamis_vers	Mk 4:1	Mk 4:15	Mk 4:15				scope=G0142:82 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0165	9	6	szamozas	Zsolt 44:7		Zsolt 45:7	Zsolt 45:7 (Septuaginta-számozás: 44:7)			scope=G0165:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0165	57	8	szamozas	Zsolt 144:13		Zsolt 145:13	Zsolt 145:13 (Septuaginta-számozás: 144:13)			scope=G0165:57 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0166	21	5	szamozas	Préd 12:5		Préd 12:7	Préd 12:7 (a Thayernél: 12:5)			scope=G0166:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0194	2	2	szamozas	Jer 32:1		Jer 25:15	Jer 25:15 (a Thayernél: 32:1)			scope=G0194:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0214	1	4	szamozas	Zsolt 46:2		Zsolt 47:2	Zsolt 47:2 (Septuaginta-számozás: 46:2)			scope=G0214:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0214	5	5	szamozas	Jer 32:20		Jer 25:34	Jer 25:34 (a Thayernél: 32:20)			scope=G0214:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0216	4	2	szamozas	Zsolt 37:14		Zsolt 38:14	Zsolt 38:14 (Septuaginta-számozás: 37:14)			scope=G0216:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0236	4	2	szamozas	Zsolt 105:20		Zsolt 106:20	Zsolt 106:20 (Septuaginta-számozás: 105:20)			scope=G0236:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0257	2	2	szamozas	Jób 39:12		Jób 39:15	Jób 39:15 (a Thayernél: 39:12)			scope=G0257:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0257	6	2	szamozas	Jób 39:12		Jób 39:15	Jób 39:15 (a Thayernél: 39:12)			scope=G0257:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0266	55	7	szamozas	Zsolt 39:7		Zsolt 40:7	Zsolt 40:7 (Septuaginta-számozás: 39:7)			scope=G0266:55 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0281	18	6	szamozas	Jer 35:6		Jer 28:6	Jer 28:6 (Septuaginta-számozás: 35:6)			scope=G0281:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0294	4	2	szamozas	Zsolt 72:6		Zsolt 73:6	Zsolt 73:6 (Septuaginta-számozás: 72:6)			scope=G0294:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0296	4	2	szamozas	Jer 30:16		Jer 49:27	Jer 49:27 (a Thayernél: 30:16)			scope=G0296:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0330	1	2	szamozas	Zsolt 27:7		Zsolt 28:7	Zsolt 28:7 (Septuaginta-számozás: 27:7)			scope=G0330:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0340	2	2	szamozas	Zsolt 102:5		Zsolt 103:5	Zsolt 103:5 (Septuaginta-számozás: 102:5)			scope=G0340:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0350	12	4	hamis_vers	1Kor 2:1	1Kor 2:14	1Kor 2:14				scope=G0350:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0355	5	4	szamozas	Jer 27:7		Jer 50:7	Jer 50:7 (Septuaginta-számozás: 27:7)			scope=G0355:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0361	3	2	nincs_link	5Móz 29:2			5Móz 29:2			scope=G0361:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0387	2	2	szamozas	5Móz 29:27		5Móz 29:28	5Móz 29:28 (Septuaginta-számozás: 29:27)			scope=G0387:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0387	3	2	szamozas	Zsolt 10:1		Zsolt 11:1	Zsolt 11:1 (Septuaginta-számozás: 10:1)			scope=G0387:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0387	4	2	szamozas	Zsolt 58:11		Zsolt 59:12	Zsolt 59:12 (a Thayernél: 58:11)			scope=G0387:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0392	2	2	szamozas	Préd 2:20		Préd 2:21	Préd 2:21 (a Thayernél: 2:20)			scope=G0392:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0404	2	2	szamozas	Zsolt 38:14		Zsolt 39:14	Zsolt 39:14 (Septuaginta-számozás: 38:14)			scope=G0404:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0417	7	2	szamozas	Jer 25:15		Jer 49:36	Jer 49:36 (a Thayernél: 25:15)			scope=G0417:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0437	3	5	szamozas	Zsolt 78:13		Zsolt 79:13	Zsolt 79:13 (Septuaginta-számozás: 78:13)			scope=G0437:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0441	3	2	szamozas	Zsolt 52:6		Zsolt 53:6	Zsolt 53:6 (Septuaginta-számozás: 52:6)			scope=G0441:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0453	8	4	szamozas	Zsolt 48:13		Zsolt 49:13	Zsolt 49:13 (Septuaginta-számozás: 48:13)			scope=G0453:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0455	48	2	szamozas	Zsolt 77:2		Zsolt 78:2	Zsolt 78:2 (Septuaginta-számozás: 77:2)			scope=G0455:48 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0458	13	4	szamozas	Zsolt 31:1		Zsolt 32:1	Zsolt 32:1 (Septuaginta-számozás: 31:1)			scope=G0458:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0487	2	2	szamozas	Zsolt 48:9		Zsolt 49:9	Zsolt 49:9 (Septuaginta-számozás: 48:9)			scope=G0487:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0496	3	3	szamozas	2Móz 36:12		2Móz 36:11	2Móz 36:11 (héber-számozás: 36:12)			scope=G0496:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0518	8	3	hamis_vers	Mk 16:1	Mk 16:10	Mk 16:10				scope=G0518:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0518	39	4	szamozas	Zsolt 21:23		Zsolt 22:23	Zsolt 22:23 (Septuaginta-számozás: 21:23)			scope=G0518:39 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0526	4	2	szamozas	Zsolt 57:4		Zsolt 58:4	Zsolt 58:4 (Septuaginta-számozás: 57:4)			scope=G0526:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0591	26	4	szamozas	4Móz 30:3		4Móz 30:2	4Móz 30:2 (Septuaginta-számozás: 30:3)			scope=G0591:26 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0591	44	6	hamis_vers	2Tim 4:1	2Tim 4:8	2Tim 4:8				scope=G0591:44 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0601	12	7	szamozas	Zsolt 97:2		Zsolt 98:2	Zsolt 98:2 (Septuaginta-számozás: 97:2)			scope=G0601:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0603	1	2	szamozas	Zsolt 36:7		Zsolt 37:7	Zsolt 37:7 (Septuaginta-számozás: 36:7)			scope=G0603:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0613	7	4	szamozas	Zsolt 37:10		Zsolt 38:10	Zsolt 38:10 (Septuaginta-számozás: 37:10)			scope=G0613:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0613	8	4	szamozas	Zsolt 118:19		Zsolt 119:19	Zsolt 119:19 (Septuaginta-számozás: 118:19)			scope=G0613:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0613	9	4	szamozas	Jer 39:17		Jer 32:17	Jer 32:17 (Septuaginta-számozás: 39:17)			scope=G0613:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0622	64	8	szamozas	Jer 27:6		Jer 50:6	Jer 50:6 (Septuaginta-számozás: 27:6)			scope=G0622:64 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0630	41	8	hamis_vers	Luk 23:1	Luk 23:16	Luk 23:16				scope=G0630:41 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0646	8	2	szamozas	Jer 36:32		Jer 29:32	Jer 29:32 (Septuaginta-számozás: 36:32)			scope=G0646:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0649	24	4	szamozas	Jóel 3:18		Jóel 3:13	Jóel 3:13 (a Thayernél: 3:18)			scope=G0649:24 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0721	7	2	szamozas	Zsolt 113:4		Zsolt 114:4	Zsolt 114:4 (Septuaginta-számozás: 113:4)			scope=G0721:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0721	8	2	szamozas	Zsolt 113:6		Zsolt 114:6	Zsolt 114:6 (Septuaginta-számozás: 113:6)			scope=G0721:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0724	4	4	szamozas	Ézs 3:14		Ézs 3:15	Ézs 3:15 (a Thayernél: 3:14)			scope=G0724:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0740	32	4	szamozas	Zsolt 40:10		Zsolt 41:10	Zsolt 41:10 (Septuaginta-számozás: 40:10)			scope=G0740:32 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0746	18	5	hamis_vers	1Ján 2:1	1Ján 2:7	1Ján 2:7				scope=G0746:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0747	2	3	szamozas	Ézs 3:5		Ézs 3:7	Ézs 3:7 (a Thayernél: 3:5)			scope=G0747:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0753	2	2	szamozas	Ézs 3:3		Ézs 3:4	Ézs 3:4 (a Thayernél: 3:3)			scope=G0753:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0802	4	4	szamozas	Zsolt 72:15		Zsolt 73:15	Zsolt 73:15 (Septuaginta-számozás: 72:15)			scope=G0802:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0810	5	2	nincs_link	Péld 28:2			Péld 28:2			scope=G0810:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0863	46	6	szamozas	Zsolt 31:1		Zsolt 32:1	Zsolt 32:1 (Septuaginta-számozás: 31:1)			scope=G0863:46 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0889	2	2	szamozas	Zsolt 13:3		Zsolt 14:3	Zsolt 14:3 (Septuaginta-számozás: 13:3)			scope=G0889:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0896	8	2	szamozas	Hós 2:8		Hós 2:7	Hós 2:7 (angol-számozás: 2:8)			scope=G0896:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0906	6	3	hamis_vers	Ján 8:1	Ján 8:7	Ján 8:7				scope=G0906:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0932	129	10	szamozas	Zsolt 102:19		Zsolt 103:19	Zsolt 103:19 (Septuaginta-számozás: 102:19)			scope=G0932:129 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0932	130	10	szamozas	Zsolt 104:11		Zsolt 145:11	Zsolt 145:11 (a Thayernél: 104:11)			scope=G0932:130 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0935	33	2	szamozas	Zsolt 135:3		Zsolt 136:3	Zsolt 136:3 (Septuaginta-számozás: 135:3)			scope=G0935:33 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0946	2	4	szamozas	1Kir 11:6		1Kir 11:5	1Kir 11:5 (Septuaginta-számozás: 11:6)			scope=G0946:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0969	3	2	szamozas	2Móz 36:20		2Móz 39:13	2Móz 39:13 (Septuaginta-számozás: 36:20)			scope=G0969:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G0985	2	2	szamozas	Préd 2:6		Préd 2:7	Préd 2:7 (a Thayernél: 2:6)			scope=G0985:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1028	3	2	szamozas	Zsolt 104:32		Zsolt 105:32	Zsolt 105:32 (Septuaginta-számozás: 104:32)			scope=G1028:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1031	3	2	szamozas	Zsolt 34:16		Zsolt 35:16	Zsolt 35:16 (Septuaginta-számozás: 34:16)			scope=G1031:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1031	4	2	szamozas	Zsolt 36:12		Zsolt 37:12	Zsolt 37:12 (Septuaginta-számozás: 36:12)			scope=G1031:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1037	2	2	szamozas	Zsolt 106:24		Zsolt 107:24	Zsolt 107:24 (Septuaginta-számozás: 106:24)			scope=G1037:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1089	13	4	szamozas	Zsolt 33:9		Zsolt 34:9	Zsolt 34:9 (Septuaginta-számozás: 33:9)			scope=G1089:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1094	2	2	szamozas	Zsolt 91:15		Zsolt 92:15	Zsolt 92:15 (Septuaginta-számozás: 91:15)			scope=G1094:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1096	142	8	szamozas	1Kir 20:3		1Kir 21:3	1Kir 21:3 (Septuaginta-számozás: 20:3)			scope=G1096:142 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1096	260	15	szamozas	Zsolt 68:23		Zsolt 69:23	Zsolt 69:23 (Septuaginta-számozás: 68:23)			scope=G1096:260 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1096	261	15	szamozas	Zsolt 68:23		Zsolt 69:23	(nem ismétlődik; az első tag, G1096:260 alakja tartalmazza)			scope=G1096:261 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1097	103	10	szamozas	Zsolt 94:10		Zsolt 95:10	Zsolt 95:10 (Septuaginta-számozás: 94:10)			scope=G1097:103 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1100	48	4	szamozas	Zsolt 125:2		Zsolt 126:2	Zsolt 126:2 (Septuaginta-számozás: 125:2)			scope=G1100:48 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1100	51	4	szamozas	Zsolt 38:4		Zsolt 39:4	Zsolt 39:4 (Septuaginta-számozás: 38:4)			scope=G1100:51 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1110	13	2	szamozas	Zsolt 30:12		Zsolt 31:12	Zsolt 31:12 (Septuaginta-számozás: 30:12)			scope=G1110:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1122	5	3	szamozas	Zsolt 44:2		Zsolt 45:2	Zsolt 45:2 (Septuaginta-számozás: 44:2)			scope=G1122:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1135	9	3	szamozas	1Kir 7:2		1Kir 7:14	1Kir 7:14 (Septuaginta-számozás: 7:2)			scope=G1135:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1140	9	4	szamozas	Zsolt 90:6		Zsolt 91:6	Zsolt 91:6 (Septuaginta-számozás: 90:6)			scope=G1140:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1140	40	4	szamozas	Zsolt 95:5		Zsolt 96:5	Zsolt 96:5 (Septuaginta-számozás: 95:5)			scope=G1140:40 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1140	42	4	szamozas	Zsolt 105:37		Zsolt 106:37	Zsolt 106:37 (Septuaginta-számozás: 105:37)			scope=G1140:42 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1141	2	2	szamozas	Zsolt 90:6		Zsolt 91:6	Zsolt 91:6 (Septuaginta-számozás: 90:6)			scope=G1141:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1144	13	2	szamozas	Zsolt 125:5		Zsolt 126:5	Zsolt 126:5 (Septuaginta-számozás: 125:5)			scope=G1144:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1157	3	2	szamozas	Zsolt 108:11		Zsolt 109:11	Zsolt 109:11 (Septuaginta-számozás: 108:11)			scope=G1157:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1188	36	2	szamozas	Zsolt 44:10		Zsolt 45:10	Zsolt 45:10 (Septuaginta-számozás: 44:10)			scope=G1188:36 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1188	37	2	szamozas	Zsolt 109:1		Zsolt 110:1	Zsolt 110:1 (Septuaginta-számozás: 109:1)			scope=G1188:37 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1223	47	9	szamozas	Zsolt 68:24		Zsolt 69:24	Zsolt 69:24 (Septuaginta-számozás: 68:24)			scope=G1223:47 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1228	32	2	szamozas	Zsolt 108:6		Zsolt 109:6	Zsolt 109:6 (Septuaginta-számozás: 108:6)			scope=G1228:32 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1269	2	2	szamozas	Zsolt 34:19		Zsolt 35:19	Zsolt 35:19 (Septuaginta-számozás: 34:19)			scope=G1269:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1278	5	5	szamozas	Préd 10:9		Préd 10:6	Préd 10:6 (a Thayernél: 10:9)			scope=G1278:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1290	3	2	szamozas	Jer 41:17		Jer 34:17	Jer 34:17 (Septuaginta-számozás: 41:17)			scope=G1290:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1290	5	2	szamozas	Zsolt 146:2		Zsolt 147:2	Zsolt 147:2 (Septuaginta-számozás: 146:2)			scope=G1290:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1314	2	2	szamozas	Zsolt 90:11		Zsolt 91:11	Zsolt 91:11 (Septuaginta-számozás: 90:11)			scope=G1314:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1314	5	2	szamozas	Zsolt 40:3		Zsolt 41:3	Zsolt 41:3 (Septuaginta-számozás: 40:3)			scope=G1314:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1325	256	39	szamozas	Zsolt 27:4		Zsolt 28:4	Zsolt 28:4 (Septuaginta-számozás: 27:4)			scope=G1325:256 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1342	51	5	szamozas	Jóel 3:24		Jóel 3:19	Jóel 3:19 (a Thayernél: 3:24)	Jóel 3:19 (Jóel 3:24)	Jóel 3:19 (a Thayernél: 3:24)	scope=G1342:51 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1344	1	3	szamozas	Zsolt 72:13		Zsolt 73:13	Zsolt 73:13 (Septuaginta-számozás: 72:13)			scope=G1344:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1344	10	4	szamozas	Zsolt 50:6		Zsolt 51:6	Zsolt 51:6 (Septuaginta-számozás: 50:6)			scope=G1344:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1372	18	4	szamozas	Zsolt 62:2		Zsolt 63:2	Zsolt 63:2 (Septuaginta-számozás: 62:2)			scope=G1372:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1378	7	3	szamozas	Dán 6:13		Dán 6:12	Dán 6:12 (Septuaginta-számozás: 6:13)			scope=G1378:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1381	17	3	szamozas	Zsolt 94:9		Zsolt 95:9	Zsolt 95:9 (Septuaginta-számozás: 94:9)			scope=G1381:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1383	3	4	szamozas	Zsolt 11:7		Zsolt 12:7	Zsolt 12:7 (Septuaginta-számozás: 11:7)			scope=G1383:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1387	4	2	szamozas	Zsolt 104:25		Zsolt 105:25	Zsolt 105:25 (Septuaginta-számozás: 104:25)			scope=G1387:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1388	13	2	szamozas	Zsolt 33:14		Zsolt 34:14	Zsolt 34:14 (Septuaginta-számozás: 33:14)			scope=G1388:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1399	55	5	szamozas	Zsolt 88:4		Zsolt 89:4	Zsolt 89:4 (Septuaginta-számozás: 88:4)			scope=G1399:55 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1400	55	5	szamozas	Zsolt 88:4		Zsolt 89:4	Zsolt 89:4 (Septuaginta-számozás: 88:4)			scope=G1400:55 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1401	55	5	szamozas	Zsolt 88:4		Zsolt 89:4	Zsolt 89:4 (Septuaginta-számozás: 88:4)			scope=G1401:55 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1412	4	2	szamozas	Préd 10:10		Préd 10:7	Préd 10:7 (a Thayernél: 10:10)			scope=G1412:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1412	6	2	szamozas	Zsolt 64:4		Zsolt 65:4	Zsolt 65:4 (Septuaginta-számozás: 64:4)			scope=G1412:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1431	21	4	szamozas	Zsolt 68:5		Zsolt 69:5	Zsolt 69:5 (Septuaginta-számozás: 68:5)			scope=G1431:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1431	22	4	szamozas	Zsolt 34:19		Zsolt 35:19	Zsolt 35:19 (Septuaginta-számozás: 34:19)			scope=G1431:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1431	25	4	szamozas	Zsolt 34:7		Zsolt 35:7	Zsolt 35:7 (Septuaginta-számozás: 34:7)			scope=G1431:25 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1437	62	6	szamozas	Zsolt 94:8		Zsolt 95:7	Zsolt 95:7 (a Thayernél: 94:8)			scope=G1437:62 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1454	1	2	szamozas	Zsolt 138:2		Zsolt 139:2	Zsolt 139:2 (Septuaginta-számozás: 138:2)			scope=G1454:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1459	8	3	szamozas	Zsolt 21:2		Zsolt 22:2	Zsolt 22:2 (Septuaginta-számozás: 21:2)			scope=G1459:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1474	2	2	szamozas	Zsolt 136:9		Zsolt 137:9	Zsolt 137:9 (Septuaginta-számozás: 136:9)			scope=G1474:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1474	3	2	szamozas	Ézs 3:26		Ézs 3:27	Ézs 3:27 (a Thayernél: 3:26)			scope=G1474:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1474	6	2	szamozas	Hós 13:16		Hós 14:1	Hós 14:1 (angol-számozás: 13:16)	Hós 14:1 (Hós 13:16)	Hós 14:1 (angol-számozás: 13:16)	scope=G1474:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1487	132	14	szamozas	Zsolt 94:11		Zsolt 95:11	Zsolt 95:11 (Septuaginta-számozás: 94:11)			scope=G1487:132 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1487	255	46	szamozas	1Kir 21:23		1Kir 20:23	1Kir 20:23 (Septuaginta-számozás: 21:23)			scope=G1487:255 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1487	311	55	hamis_filemon	Filem 1:18	Fil 1:18	Fil 1:18				scope=G1487:311 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1492	145	18	szamozas	Zsolt 33:13		Zsolt 34:13	Zsolt 34:13 (Septuaginta-számozás: 33:13)			scope=G1492:145 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1510	338	33	szamozas	Zsolt 35:2		Zsolt 36:2	Zsolt 36:2 (Septuaginta-számozás: 35:2)			scope=G1510:338 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1510	484	59	szamozas	Jer 38:1		Jer 31:1	Jer 31:1 (Septuaginta-számozás: 38:1)			scope=G1510:484 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1520	75	7	szamozas	Zsolt 13:3		Zsolt 14:3	Zsolt 14:3 (Septuaginta-számozás: 13:3)			scope=G1520:75 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1520	104	10	szamozas	1Kir 21:13		1Kir 20:13	1Kir 20:13 (Septuaginta-számozás: 21:13)			scope=G1520:104 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1537	353	36	szamozas	4Móz 30:15		4Móz 30:14	4Móz 30:14 (Septuaginta-számozás: 30:15)			scope=G1537:353 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1567	4	3	szamozas	Zsolt 13:2		Zsolt 14:2	Zsolt 14:2 (Septuaginta-számozás: 13:2)			scope=G1567:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1567	5	3	szamozas	Zsolt 33:5		Zsolt 34:5	Zsolt 34:5 (Septuaginta-számozás: 33:5)			scope=G1567:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1567	7	3	szamozas	Zsolt 68:33		Zsolt 69:33	Zsolt 69:33 (Septuaginta-számozás: 68:33)			scope=G1567:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1578	5	2	szamozas	Zsolt 13:3		Zsolt 14:3	Zsolt 14:3 (Septuaginta-számozás: 13:3)			scope=G1578:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1578	7	2	szamozas	Zsolt 33:15		Zsolt 34:15	Zsolt 34:15 (Septuaginta-számozás: 33:15)			scope=G1578:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1587	2	6	szamozas	Zsolt 101:1		Zsolt 102:28	Zsolt 102:28 (a Thayernél: 101:1)			scope=G1587:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1587	10	6	szamozas	Jer 49:17		Jer 42:17	Jer 42:17 (Septuaginta-számozás: 49:17)			scope=G1587:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1587	11	6	szamozas	Jer 49:22		Jer 42:22	Jer 42:22 (Septuaginta-számozás: 49:22)			scope=G1587:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1590	2	4	szamozas	Jer 45:4		Jer 38:4	Jer 38:4 (Septuaginta-számozás: 45:4)			scope=G1590:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1592	4	2	szamozas	Zsolt 34:16		Zsolt 35:16	Zsolt 35:16 (Septuaginta-számozás: 34:16)			scope=G1592:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1598	8	2	szamozas	Zsolt 77:18		Zsolt 78:18	Zsolt 78:18 (Septuaginta-számozás: 77:18)			scope=G1598:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1613	2	2	szamozas	Zsolt 17:5		Zsolt 18:5	Zsolt 18:5 (Septuaginta-számozás: 17:5)			scope=G1613:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1632	32	4	szamozas	Jóel 3:1		Jóel 2:28	Jóel 2:28 (Septuaginta-számozás: 3:1)	Jóel 2:28, Jóel 2:29 nyomán (Jóel 3:1,2>)	Jóel 2:28 (Septuaginta-számozás: 3:1), Jóel 2:29 (Septuaginta-számozás: 3:2) nyomán	scope=G1632:32 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1632	33	4	szamozas	Jóel 3:2		Jóel 2:29	Jóel 2:29 (Septuaginta-számozás: 3:2)	Jóel 2:28, Jóel 2:29 nyomán (Jóel 3:1,2>)	Jóel 2:28 (Septuaginta-számozás: 3:1), Jóel 2:29 (Septuaginta-számozás: 3:2) nyomán	scope=G1632:33 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1651	16	6	szamozas	Zsolt 37:2		Zsolt 38:2	Zsolt 38:2 (Septuaginta-számozás: 37:2)			scope=G1651:16 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1682	1	2	szamozas	Zsolt 21:2		Zsolt 22:2	Zsolt 22:2 (Septuaginta-számozás: 21:2)			scope=G1682:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1703	2	2	szamozas	Ézs 3:4		Ézs 3:5	Ézs 3:5 (a Thayernél: 3:4)			scope=G1703:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1705	4	2	szamozas	Jer 38:14		Jer 31:14	Jer 31:14 (Septuaginta-számozás: 38:14)			scope=G1705:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1705	5	2	szamozas	Zsolt 106:9		Zsolt 107:9	Zsolt 107:9 (Septuaginta-számozás: 106:9)			scope=G1705:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1743	8	2	szamozas	Zsolt 51:9		Zsolt 52:9	Zsolt 52:9 (Septuaginta-számozás: 51:9)			scope=G1743:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1744	27	5	szamozas	Zsolt 92:1		Zsolt 93:1	Zsolt 93:1 (Septuaginta-számozás: 92:1)			scope=G1744:27 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1745	2	2	szamozas	Jób 41:4		Jób 41:13	Jób 41:13 (a Thayernél: 41:4)			scope=G1745:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1757	6	2	szamozas	Zsolt 71:17		Zsolt 72:17	Zsolt 72:17 (Septuaginta-számozás: 71:17)			scope=G1757:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1781	18	2	szamozas	Zsolt 90:11		Zsolt 91:11	Zsolt 91:11 (Septuaginta-számozás: 90:11)			scope=G1781:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1787	2	2	szamozas	Zsolt 38:4		Zsolt 39:4	Zsolt 39:4 (Septuaginta-számozás: 38:4)			scope=G1787:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1791	3	2	szamozas	Zsolt 68:8		Zsolt 69:8	Zsolt 69:8 (Septuaginta-számozás: 68:8)			scope=G1791:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1791	4	2	szamozas	Zsolt 68:20		Zsolt 69:20	Zsolt 69:20 (Septuaginta-számozás: 68:20)			scope=G1791:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1804	2	2	szamozas	Zsolt 78:13		Zsolt 79:13	Zsolt 79:13 (Septuaginta-számozás: 78:13)			scope=G1804:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1813	10	4	szamozas	Zsolt 108:13		Zsolt 109:14	Zsolt 109:14 (a Thayernél: 108:13)			scope=G1813:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1813	12	4	szamozas	Zsolt 50:11		Zsolt 51:11	Zsolt 51:11 (Septuaginta-számozás: 50:11)			scope=G1813:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1843	9	4	szamozas	Zsolt 29:5		Zsolt 30:5	Zsolt 30:5 (Septuaginta-számozás: 29:5)			scope=G1843:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1843	10	4	szamozas	Zsolt 121:4		Zsolt 122:4	Zsolt 122:4 (Septuaginta-számozás: 121:4)			scope=G1843:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1849	82	9	szamozas	Zsolt 113:2		Zsolt 114:2	Zsolt 114:2 (Septuaginta-számozás: 113:2)			scope=G1849:82 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1851	1	3	szamozas	Jób 39:28		Jób 39:31	Jób 39:31 (a Thayernél: 39:28)			scope=G1851:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1869	5	2	szamozas	Zsolt 133:2		Zsolt 134:2	Zsolt 134:2 (Septuaginta-számozás: 133:2)			scope=G1869:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1869	27	2	szamozas	Zsolt 46:10		Zsolt 47:10	Zsolt 47:10 (Septuaginta-számozás: 46:10)			scope=G1869:27 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1871	3	4	szamozas	Zsolt 108:10		Zsolt 109:10	Zsolt 109:10 (Septuaginta-számozás: 108:10)			scope=G1871:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1886	2	2	szamozas	Zsolt 68:26		Zsolt 69:26	Zsolt 69:26 (Septuaginta-számozás: 68:26)			scope=G1886:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1905	33	4	szamozas	Zsolt 136:3		Zsolt 137:3	Zsolt 137:3 (Septuaginta-számozás: 136:3)			scope=G1905:33 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1909	1	2	szamozas	Zsolt 145:3		Zsolt 146:3	Zsolt 146:3 (Septuaginta-számozás: 145:3)			scope=G1909:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1909	437	40	szamozas	Zsolt 68:10		Zsolt 69:10	Zsolt 69:10 (Septuaginta-számozás: 68:10)			scope=G1909:437 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1909	462	41	szamozas	Zsolt 82:6		Zsolt 83:6	Zsolt 83:6 (Septuaginta-számozás: 82:6)			scope=G1909:462 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1909	464	42	szamozas	Zsolt 68:27		Zsolt 69:28	Zsolt 69:28 (a Thayernél: 68:27)			scope=G1909:464 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1914	6	2	szamozas	Zsolt 68:17		Zsolt 69:17	Zsolt 69:17 (Septuaginta-számozás: 68:17)			scope=G1914:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1939	12	2	szamozas	Péld 12:12		Péld 12:11	Péld 12:11 (a Thayernél: 12:12)			scope=G1939:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1942	2	2	szamozas	2Móz 36:19		2Móz 36:18	2Móz 36:18 (héber-számozás: 36:19)			scope=G1942:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1943	2	2	szamozas	Zsolt 31:1		Zsolt 32:1	Zsolt 32:1 (Septuaginta-számozás: 31:1)			scope=G1943:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1971	7	2	szamozas	Zsolt 41:2		Zsolt 42:2	Zsolt 42:2 (Septuaginta-számozás: 41:2)			scope=G1971:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1982	7	2	szamozas	Zsolt 90:4		Zsolt 91:4	Zsolt 91:4 (Septuaginta-számozás: 90:4)			scope=G1982:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1982	8	2	szamozas	Zsolt 139:8		Zsolt 140:8	Zsolt 140:8 (Septuaginta-számozás: 139:8)			scope=G1982:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1984	14	5	szamozas	Zsolt 108:8		Zsolt 109:8	Zsolt 109:8 (Septuaginta-számozás: 108:8)			scope=G1984:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G1988	5	2	szamozas	Jer 36:26		Jer 29:26	Jer 29:26 (Septuaginta-számozás: 36:26)			scope=G1988:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2008	20	6	szamozas	Zsolt 105:9		Zsolt 106:9	Zsolt 106:9 (Septuaginta-számozás: 105:9)			scope=G2008:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2008	21	6	szamozas	Zsolt 118:21		Zsolt 119:21	Zsolt 119:21 (Septuaginta-számozás: 118:21)			scope=G2008:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2014	1	2	szamozas	Zsolt 66:2		Zsolt 67:2	Zsolt 67:2 (Septuaginta-számozás: 66:2)			scope=G2014:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2017	4	2	szamozas	Jób 41:9		Jób 41:18	Jób 41:18 (a Thayernél: 41:9)			scope=G2017:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2038	41	7	szamozas	Zsolt 14:2		Zsolt 15:2	Zsolt 15:2 (Septuaginta-számozás: 14:2)			scope=G2038:41 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2041	102	5	szamozas	Jer 31:10		Jer 48:10	Jer 48:10 (Septuaginta-számozás: 31:10)			scope=G2041:102 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2044	3	5	szamozas	Zsolt 77:2		Zsolt 78:2	Zsolt 78:2 (Septuaginta-számozás: 77:2)			scope=G2044:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2044	4	5	szamozas	Zsolt 18:3		Zsolt 19:3	Zsolt 19:3 (Septuaginta-számozás: 18:3)			scope=G2044:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2084	1	2	szamozas	Zsolt 113:1		Zsolt 114:1	Zsolt 114:1 (Septuaginta-számozás: 113:1)			scope=G2084:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2097	10	2	szamozas	Zsolt 39:10		Zsolt 40:10	Zsolt 40:10 (Septuaginta-számozás: 39:10)			scope=G2097:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2097	11	2	szamozas	Zsolt 95:2		Zsolt 96:2	Zsolt 96:2 (Septuaginta-számozás: 95:2)			scope=G2097:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2106	35	4	szamozas	Zsolt 50:18		Zsolt 51:18	Zsolt 51:18 (Septuaginta-számozás: 50:18)			scope=G2106:35 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2106	36	4	szamozas	Zsolt 50:21		Zsolt 51:21	Zsolt 51:21 (Septuaginta-számozás: 50:21)			scope=G2106:36 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2106	39	4	szamozas	Zsolt 84:2		Zsolt 85:2	Zsolt 85:2 (Septuaginta-számozás: 84:2)			scope=G2106:39 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2107	8	3	szamozas	Zsolt 50:20		Zsolt 51:20	Zsolt 51:20 (Septuaginta-számozás: 50:20)			scope=G2107:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2111	4	4	szamozas	Zsolt 31:6		Zsolt 32:6	Zsolt 32:6 (Septuaginta-számozás: 31:6)			scope=G2111:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2117	10	4	szamozas	Zsolt 31:11		Zsolt 32:11	Zsolt 32:11 (Septuaginta-számozás: 31:11)			scope=G2117:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2118	2	2	szamozas	Zsolt 44:7		Zsolt 45:7	Zsolt 45:7 (Septuaginta-számozás: 44:7)			scope=G2118:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2125	7	4	nincs_link	Dán 4:2			Dán 4:2			scope=G2125:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2128	8	2	szamozas	Zsolt 112:2		Zsolt 113:2	Zsolt 113:2 (Septuaginta-számozás: 112:2)			scope=G2128:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2147	48	4	szamozas	Hós 2:7		Hós 2:6	Hós 2:6 (angol-számozás: 2:7)			scope=G2147:48 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2147	136	7	szamozas	Jer 36:13		Jer 29:13	Jer 29:13 (Septuaginta-számozás: 36:13)			scope=G2147:136 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2147	152	8	szamozas	1Móz 32:6		1Móz 32:5	1Móz 32:5 (Septuaginta-számozás: 32:6)			scope=G2147:152 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2190	18	4	hamis_vers	Luk 1:1	Luk 1:71	Luk 1:71				scope=G2190:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2190	26	4	szamozas	Zsolt 109:1		Zsolt 110:1	Zsolt 110:1 (Septuaginta-számozás: 109:1)			scope=G2190:26 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2193	98	14	szamozas	Zsolt 12:2		Zsolt 13:2	Zsolt 13:2 (Septuaginta-számozás: 12:2)			scope=G2193:98 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2193	132	19	szamozas	Zsolt 13:1		Zsolt 14:1	Zsolt 14:1 (Septuaginta-számozás: 13:1)			scope=G2193:132 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2205	7	3	szamozas	Zsolt 68:10		Zsolt 69:10	Zsolt 69:10 (Septuaginta-számozás: 68:10)			scope=G2205:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2219	7	2	hamis_vers	1Kor 5:1	1Kor 5:7	1Kor 5:7				scope=G2219:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2222	15	3	szamozas	Zsolt 127:5		Zsolt 128:5	Zsolt 128:5 (Septuaginta-számozás: 127:5)			scope=G2222:15 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2222	32	6	szamozas	Zsolt 33:13		Zsolt 34:13	Zsolt 34:13 (Septuaginta-számozás: 33:13)			scope=G2222:32 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2222	34	6	szamozas	Péld 12:28		Péld 12:27	Péld 12:27 (a Thayernél: 12:28)			scope=G2222:34 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2243	4	2	szamozas	Mal 4:4		Mal 4:5	Mal 4:5 (a Thayernél: 4:4)			scope=G2243:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2250	191	7	szamozas	Jer 26:10		Jer 46:10	Jer 46:10 (Septuaginta-számozás: 26:10)			scope=G2250:191 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2255	13	2	szamozas	2Móz 38:1		2Móz 37:1	2Móz 37:1 (Septuaginta-számozás: 38:1)			scope=G2255:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2281	18	3	szamozas	Zsolt 145:6		Zsolt 146:6	Zsolt 146:6 (Septuaginta-számozás: 145:6)			scope=G2281:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2288	81	3	szamozas	Zsolt 114:3		Zsolt 116:3	Zsolt 116:3 (Septuaginta-számozás: 114:3)			scope=G2288:81 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2288	104	5	szamozas	Zsolt 48:11		Zsolt 49:11	Zsolt 49:11 (Septuaginta-számozás: 48:11)			scope=G2288:104 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2295	3	4	szamozas	Jób 17:8		Jób 17:7	Jób 17:7 (a Thayernél: 17:8)			scope=G2295:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2296	30	2	szamozas	Ézs 9:14		Ézs 9:15	Ézs 9:15 (Septuaginta-számozás: 9:14)			scope=G2296:30 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2298	3	3	szamozas	Zsolt 92:4		Zsolt 93:4	Zsolt 93:4 (Septuaginta-számozás: 92:4)			scope=G2298:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2303	6	2	szamozas	Zsolt 10:6		Zsolt 11:6	Zsolt 11:6 (Septuaginta-számozás: 10:6)			scope=G2303:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2307	18	3	szamozas	Zsolt 102:7		Zsolt 103:7	Zsolt 103:7 (Septuaginta-számozás: 102:7)			scope=G2307:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	123	8	szamozas	Zsolt 111:1		Zsolt 112:1	Zsolt 112:1 (Septuaginta-számozás: 111:1)			scope=G2309:123 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	124	8	szamozas	Zsolt 146:10		Zsolt 147:10	Zsolt 147:10 (Septuaginta-számozás: 146:10)			scope=G2309:124 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	131	8	szamozas	Zsolt 21:9		Zsolt 22:9	Zsolt 22:9 (Septuaginta-számozás: 21:9)			scope=G2309:131 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	132	8	szamozas	Zsolt 40:12		Zsolt 41:12	Zsolt 41:12 (Septuaginta-számozás: 40:12)			scope=G2309:132 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	140	8	szamozas	Zsolt 39:7		Zsolt 40:7	Zsolt 40:7 (Septuaginta-számozás: 39:7)			scope=G2309:140 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	189	8	szamozas	Zsolt 39:7		Zsolt 40:7	Zsolt 40:7 (Septuaginta-számozás: 39:7)			scope=G2309:189 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2309	190	8	szamozas	Zsolt 39:9		Zsolt 40:9	Zsolt 40:9 (Septuaginta-számozás: 39:9)			scope=G2309:190 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2316	149	7	szamozas	Zsolt 81:6		Zsolt 82:6	Zsolt 82:6 (Septuaginta-számozás: 81:6)			scope=G2316:149 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2329	4	2	szamozas	Zsolt 18:7		Zsolt 19:7	Zsolt 19:7 (Septuaginta-számozás: 18:7)			scope=G2329:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2364	12	4	szamozas	Jer 26:19		Jer 46:19	Jer 46:19 (Septuaginta-számozás: 26:19)			scope=G2364:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2372	20	4	szamozas	Jer 32:1		Jer 25:15	Jer 25:15 (a Thayernél: 32:1)			scope=G2372:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2378	33	4	szamozas	Zsolt 106:22		Zsolt 107:22	Zsolt 107:22 (Septuaginta-számozás: 106:22)			scope=G2378:33 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2386	4	4	szamozas	Jer 40:6		Jer 33:6	Jer 33:6 (Septuaginta-számozás: 40:6)			scope=G2386:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2409	15	3	szamozas	Zsolt 109:4		Zsolt 110:4	Zsolt 110:4 (Septuaginta-számozás: 109:4)			scope=G2409:15 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2428	1	4	szamozas	Jób 40:22		Jób 41:3	Jób 41:3 (a Thayernél: 40:22)			scope=G2428:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2433	3	3	szamozas	Zsolt 78:9		Zsolt 79:9	Zsolt 79:9 (Septuaginta-számozás: 78:9)			scope=G2433:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2434	6	4	szamozas	Zsolt 129:4		Zsolt 130:4	Zsolt 130:4 (Septuaginta-számozás: 129:4)			scope=G2434:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2435	5	3	szamozas	2Móz 38:7		2Móz 37:6	2Móz 37:6 (a Thayernél: 38:7)	2Móz 38:7 (2Móz 37:6)	2Móz 37:6 (a Thayernél: 38:7)	scope=G2435:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2436	2	2	szamozas	Jer 43:3		Jer 36:3	Jer 36:3 (Septuaginta-számozás: 43:3)			scope=G2436:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2447	2	3	szamozas	Zsolt 139:3		Zsolt 140:4	Zsolt 140:4 (a Thayernél: 139:3)			scope=G2447:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2476	54	5	szamozas	Jer 39:9		Jer 32:9	Jer 32:9 (Septuaginta-számozás: 39:9)			scope=G2476:54 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2476	148	14	szamozas	Zsolt 35:13		Zsolt 36:13	Zsolt 36:13 (Septuaginta-számozás: 35:13)			scope=G2476:148 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2480	4	5	szamozas	1Móz 32:26		1Móz 32:25	1Móz 32:25 (Septuaginta-számozás: 32:26)			scope=G2480:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2518	18	6	szamozas	Zsolt 87:6		Zsolt 88:6	Zsolt 88:6 (Septuaginta-számozás: 87:6)			scope=G2518:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2521	14	3	szamozas	Zsolt 109:1		Zsolt 110:1	Zsolt 110:1 (Septuaginta-számozás: 109:1)			scope=G2521:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2537	40	4	szamozas	Zsolt 143:9		Zsolt 144:9	Zsolt 144:9 (Septuaginta-számozás: 143:9)			scope=G2537:40 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2537	42	4	szamozas	Zsolt 32:3		Zsolt 33:3	Zsolt 33:3 (Septuaginta-számozás: 32:3)			scope=G2537:42 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2555	5	2	szamozas	Péld 12:4		Péld 12:3	Péld 12:3 (a Thayernél: 12:4)			scope=G2555:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2556	7	4	szamozas	Péld 12:12		Péld 12:11	Péld 12:11 (a Thayernél: 12:12)			scope=G2556:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2559	8	4	szamozas	Zsolt 105:32		Zsolt 106:32	Zsolt 106:32 (Septuaginta-számozás: 105:32)			scope=G2559:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2572	8	2	szamozas	Zsolt 84:3		Zsolt 85:3	Zsolt 85:3 (Septuaginta-számozás: 84:3)			scope=G2572:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2588	3	5	szamozas	Zsolt 101:5		Zsolt 102:5	Zsolt 102:5 (Septuaginta-számozás: 101:5)			scope=G2588:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2588	5	5	szamozas	Zsolt 103:15		Zsolt 104:15	Zsolt 104:15 (Septuaginta-számozás: 103:15)			scope=G2588:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2588	96	6	szamozas	Jób 17:4		Jób 17:3	Jób 17:3 (a Thayernél: 17:4)			scope=G2588:96 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2590	37	3	szamozas	Zsolt 126:3		Zsolt 127:3	Zsolt 127:3 (Septuaginta-számozás: 126:3)			scope=G2590:37 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2590	62	7	szamozas	Hós 14:2		Hós 14:3	Hós 14:3 (angol-számozás: 14:2)			scope=G2590:62 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2590	63	7	szamozas	Péld 12:14		Péld 12:13	Péld 12:13 (a Thayernél: 12:14)			scope=G2590:63 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2596	114	18	szamozas	Zsolt 94:8		Zsolt 95:8	Zsolt 95:8 (Septuaginta-számozás: 94:8)			scope=G2596:114 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2608	2	2	szamozas	Jer 31:25		Jer 48:25	Jer 48:25 (Septuaginta-számozás: 31:25)			scope=G2608:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2614	2	2	szamozas	Zsolt 22:6		Zsolt 23:6	Zsolt 23:6 (Septuaginta-számozás: 22:6)			scope=G2614:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2617	9	4	szamozas	Zsolt 21:6		Zsolt 22:6	Zsolt 22:6 (Septuaginta-számozás: 21:6)			scope=G2617:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2617	10	4	szamozas	Zsolt 24:2		Zsolt 25:2	Zsolt 25:2 (Septuaginta-számozás: 24:2)			scope=G2617:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2620	7	2	szamozas	Jer 27:10		Jer 50:11	Jer 50:11 (a Thayernél: 27:10)			scope=G2620:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2620	8	2	szamozas	Jer 50:10		Jer 50:11	Jer 50:11 (a Thayernél: 50:10)			scope=G2620:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2623	3	2	szamozas	Jer 39:3		Jer 32:3	Jer 32:3 (Septuaginta-számozás: 39:3)			scope=G2623:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2649	4	2	szamozas	1Kir 20:10		1Kir 21:10	1Kir 21:10 (Septuaginta-számozás: 20:10)	1Kir 20:10, 1Kir 20:13 (1Kir 21:10,13>)	1Kir 21:10 (Septuaginta-számozás: 20:10), 1Kir 21:13 (Septuaginta-számozás: 20:13)	scope=G2649:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2649	5	2	szamozas	1Kir 20:13		1Kir 21:13	1Kir 21:13 (Septuaginta-számozás: 20:13)	1Kir 20:10, 1Kir 20:13 (1Kir 21:10,13>)	1Kir 21:10 (Septuaginta-számozás: 20:10), 1Kir 21:13 (Septuaginta-számozás: 20:13)	scope=G2649:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2659	3	5	szamozas	Zsolt 59:5		Zsolt 60:5	Zsolt 60:5 (Septuaginta-számozás: 59:5)			scope=G2659:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2660	2	2	szamozas	Zsolt 118:16		Zsolt 109:16	Zsolt 109:16 (a Thayernél: 118:16)			scope=G2660:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2663	8	4	szamozas	Zsolt 94:11		Zsolt 95:11	Zsolt 95:11 (Septuaginta-számozás: 94:11)			scope=G2663:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2675	6	4	szamozas	Zsolt 73:16		Zsolt 74:16	Zsolt 74:16 (Septuaginta-számozás: 73:16)			scope=G2675:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2700	4	2	szamozas	Zsolt 10:2		Zsolt 11:2	Zsolt 11:2 (Septuaginta-számozás: 10:2)			scope=G2700:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2719	20	11	szamozas	Zsolt 68:10		Zsolt 69:10	Zsolt 69:10 (Septuaginta-számozás: 68:10)			scope=G2719:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2765	3	2	szamozas	Jer 42:5		Jer 35:5	Jer 35:5 (Septuaginta-számozás: 42:5)			scope=G2765:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2768	9	4	szamozas	Zsolt 88:18		Zsolt 89:18	Zsolt 89:18 (Septuaginta-számozás: 88:18)			scope=G2768:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2768	11	4	szamozas	Zsolt 17:3		Zsolt 18:3	Zsolt 18:3 (Septuaginta-számozás: 17:3)			scope=G2768:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2777	4	5	szamozas	Zsolt 39:8		Zsolt 40:8	Zsolt 40:8 (Septuaginta-számozás: 39:8)			scope=G2777:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2795	6	4	szamozas	Zsolt 21:8		Zsolt 22:8	Zsolt 22:8 (Septuaginta-számozás: 21:8)			scope=G2795:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2813	1	2	szamozas	2Móz 20:14		2Móz 20:15	2Móz 20:15 (Septuaginta-számozás: 20:14)			scope=G2813:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2816	7	4	szamozas	Zsolt 36:9		Zsolt 37:9	Zsolt 37:9 (Septuaginta-számozás: 36:9)			scope=G2816:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2816	8	4	szamozas	Zsolt 36:11		Zsolt 37:11	Zsolt 37:11 (Septuaginta-számozás: 36:11)			scope=G2816:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2816	17	4	szamozas	Zsolt 36:11		Zsolt 37:11	Zsolt 37:11 (Septuaginta-számozás: 36:11)			scope=G2816:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2836	19	6	szamozas	Zsolt 21:11		Zsolt 22:11	Zsolt 22:11 (Septuaginta-számozás: 21:11)			scope=G2836:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2846	4	2	nincs_link	2Móz 8:1			2Móz 8:1			scope=G2846:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2853	4	2	szamozas	Zsolt 62:9		Zsolt 63:9	Zsolt 63:9 (Septuaginta-számozás: 62:9)			scope=G2853:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2859	9	4	szamozas	Jer 39:18		Jer 32:18	Jer 32:18 (Septuaginta-számozás: 39:18)			scope=G2859:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2873	1	4	szamozas	Jer 51:33		Jer 45:3	Jer 45:3 (Septuaginta-számozás: 51:33)			scope=G2873:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2894	8	2	szamozas	Zsolt 80:7		Zsolt 81:7	Zsolt 81:7 (Septuaginta-számozás: 80:7)			scope=G2894:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2896	7	2	szamozas	Zsolt 21:6		Zsolt 22:6	Zsolt 22:6 (Septuaginta-számozás: 21:6)			scope=G2896:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2896	63	4	szamozas	Zsolt 33:7		Zsolt 34:7	Zsolt 34:7 (Septuaginta-számozás: 33:7)			scope=G2896:63 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2896	66	4	szamozas	Zsolt 106:13		Zsolt 107:13	Zsolt 107:13 (Septuaginta-számozás: 106:13)			scope=G2896:66 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2902	36	7	szamozas	Zsolt 136:9		Zsolt 137:9	Zsolt 137:9 (Septuaginta-számozás: 136:9)			scope=G2902:36 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2919	29	8	szamozas	Zsolt 50:6		Zsolt 51:6	Zsolt 51:6 (Septuaginta-számozás: 50:6)			scope=G2919:29 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2936	9	2	szamozas	Préd 12:1		Préd 12:3	Préd 12:3 (a Thayernél: 12:1)			scope=G2936:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2936	14	2	szamozas	Zsolt 50:12		Zsolt 51:12	Zsolt 51:12 (Septuaginta-számozás: 50:12)			scope=G2936:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2941	3	2	szamozas	Jób 37:12		Jób 37:11	Jób 37:11 (a Thayernél: 37:12)			scope=G2941:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2974	14	4	szamozas	Zsolt 37:14		Zsolt 38:14	Zsolt 38:14 (Septuaginta-számozás: 37:14)			scope=G2974:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2980	22	4	szamozas	Zsolt 115:1		Zsolt 116:10	Zsolt 116:10 (Septuaginta-számozás: 115:1)			scope=G2980:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2980	72	7	szamozas	Zsolt 33:14		Zsolt 34:14	Zsolt 34:14 (Septuaginta-számozás: 33:14)			scope=G2980:72 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2982	3	2	szamozas	Zsolt 21:1		Zsolt 22:2	Zsolt 22:2 (a Thayernél: 21:1)			scope=G2982:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G2992	22	3	szamozas	Ézs 3:13		Ézs 3:14	Ézs 3:14 (a Thayernél: 3:13)			scope=G2992:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3001	5	2	szamozas	1Kir 20:2		1Kir 21:2	1Kir 21:2 (Septuaginta-számozás: 20:2)			scope=G3001:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3001	7	2	szamozas	Zsolt 36:2		Zsolt 37:2	Zsolt 37:2 (Septuaginta-számozás: 36:2)			scope=G3001:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3004	2	2	szamozas	Zsolt 81:6		Zsolt 82:6	Zsolt 82:6 (Septuaginta-számozás: 81:6)			scope=G3004:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3004	5	2	szamozas	Zsolt 94:10		Zsolt 95:10	Zsolt 95:10 (Septuaginta-számozás: 94:10)			scope=G3004:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3004	189	15	szamozas	Zsolt 13:1		Zsolt 14:1	Zsolt 14:1 (Septuaginta-számozás: 13:1)			scope=G3004:189 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3011	9	4	szamozas	Zsolt 103:4		Zsolt 104:4	Zsolt 104:4 (Septuaginta-számozás: 103:4)			scope=G3011:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3022	11	3	szamozas	Préd 9:8		Préd 9:10	Préd 9:10 (a Thayernél: 9:8)			scope=G3022:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3049	17	4	szamozas	Zsolt 105:31		Zsolt 106:31	Zsolt 106:31 (Septuaginta-számozás: 105:31)			scope=G3049:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3051	5	2	szamozas	Zsolt 18:15		Zsolt 19:15	Zsolt 19:15 (Septuaginta-számozás: 18:15)			scope=G3051:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3056	241	17	szamozas	2Móz 22:8		2Móz 22:9	2Móz 22:9 (Septuaginta-számozás: 22:8)			scope=G3056:241 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3085	4	2	szamozas	Zsolt 48:9		Zsolt 49:9	Zsolt 49:9 (Septuaginta-számozás: 48:9)			scope=G3085:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3086	4	2	szamozas	Zsolt 18:15		Zsolt 19:15	Zsolt 19:15 (Septuaginta-számozás: 18:15)			scope=G3086:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3113	17	2	szamozas	Zsolt 137:6		Zsolt 138:6	Zsolt 138:6 (Septuaginta-számozás: 137:6)			scope=G3113:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3126	8	2	szamozas	Zsolt 36:3		Zsolt 37:3	Zsolt 37:3 (Septuaginta-számozás: 36:3)			scope=G3126:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3142	22	5	szamozas	2Móz 38:26		2Móz 38:8	2Móz 38:8 (Septuaginta-számozás: 38:26)			scope=G3142:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3168	1	2	szamozas	Jer 40:9		Jer 33:9	Jer 33:9 (Septuaginta-számozás: 40:9)			scope=G3168:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3172	4	2	szamozas	Zsolt 144:3		Zsolt 145:3	Zsolt 145:3 (Septuaginta-számozás: 144:3)			scope=G3172:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3172	5	2	szamozas	Zsolt 144:6		Zsolt 145:6	Zsolt 145:6 (Septuaginta-számozás: 144:6)			scope=G3172:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3175	4	2	szamozas	Náh 2:6		Náh 2:5	Náh 2:5 (Septuaginta-számozás: 2:6)			scope=G3175:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3198	7	2	szamozas	Zsolt 109:4		Zsolt 110:4	Zsolt 110:4 (Septuaginta-számozás: 109:4)			scope=G3198:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3309	19	4	szamozas	Zsolt 37:19		Zsolt 38:19	Zsolt 38:19 (Septuaginta-számozás: 37:19)			scope=G3309:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3319	9	6	szamozas	Jer 44:4		Jer 37:4	Jer 37:4 (Septuaginta-számozás: 44:4)			scope=G3319:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3319	10	6	szamozas	Zsolt 37:4		Jer 37:4	Jer 37:4 (a Thayernél: Zsolt 37:4)			scope=G3319:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3338	7	2	szamozas	Zsolt 109:4		Zsolt 110:4	Zsolt 110:4 (Septuaginta-számozás: 109:4)			scope=G3338:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3349	5	7	szamozas	Zsolt 130:1		Zsolt 131:1	Zsolt 131:1 (Septuaginta-számozás: 130:1)			scope=G3349:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3352	2	2	szamozas	Zsolt 121:3		Zsolt 122:3	Zsolt 122:3 (Septuaginta-számozás: 121:3)			scope=G3352:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3353	6	4	szamozas	Zsolt 44:8		Zsolt 45:8	Zsolt 45:8 (Septuaginta-számozás: 44:8)			scope=G3353:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3376	25	4	szamozas	Zsolt 80:4		Zsolt 81:4	Zsolt 81:4 (Septuaginta-számozás: 80:4)			scope=G3376:25 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3379	7	4	szamozas	Zsolt 90:12		Zsolt 91:12	Zsolt 91:12 (Septuaginta-számozás: 90:12)			scope=G3379:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3403	13	2	szamozas	Zsolt 24:6		Zsolt 25:6	Zsolt 25:6 (Septuaginta-számozás: 24:6)			scope=G3403:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3403	20	2	szamozas	Zsolt 24:7		Zsolt 25:7	Zsolt 25:7 (Septuaginta-számozás: 24:7)			scope=G3403:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3410	1	3	szamozas	Hós 2:12		Hós 2:11	Hós 2:11 (angol-számozás: 2:12)			scope=G3410:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3417	6	2	szamozas	Zsolt 110:4		Zsolt 111:4	Zsolt 111:4 (Septuaginta-számozás: 110:4)			scope=G3417:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3430	6	2	szamozas	Hós 2:2		Hós 2:1	Hós 2:1 (angol-számozás: 2:2)			scope=G3430:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3456	3	2	szamozas	Zsolt 79:7		Zsolt 80:7	Zsolt 80:7 (Septuaginta-számozás: 79:7)			scope=G3456:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3464	12	2	szamozas	Zsolt 132:2		Zsolt 133:2	Zsolt 133:2 (Septuaginta-számozás: 132:2)			scope=G3464:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3474	13	2	szamozas	Zsolt 13:1		Zsolt 14:1	Zsolt 14:1 (Septuaginta-számozás: 13:1)			scope=G3474:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3474	17	2	szamozas	Zsolt 68:8		Zsolt 78:8	Zsolt 78:8 (a Thayernél: 68:8)			scope=G3474:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3502	4	2	szamozas	Jób 38:41		Jób 39:3	Jób 39:3 (a Thayernél: 38:41)			scope=G3502:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3516	5	5	szamozas	Zsolt 18:8		Zsolt 19:8	Zsolt 19:8 (Septuaginta-számozás: 18:8)			scope=G3516:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3528	17	3	szamozas	Zsolt 50:6		Zsolt 51:6	Zsolt 51:6 (Septuaginta-számozás: 50:6)			scope=G3528:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3551	149	6	szamozas	Zsolt 81:6		Zsolt 82:6	Zsolt 82:6 (Septuaginta-számozás: 81:6)			scope=G3551:149 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3551	151	6	szamozas	Zsolt 109:4		Zsolt 110:4	Zsolt 110:4 (Septuaginta-számozás: 109:4)			scope=G3551:151 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3551	155	6	szamozas	Zsolt 34:19		Zsolt 35:19	Zsolt 35:19 (Septuaginta-számozás: 34:19)			scope=G3551:155 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3556	3	2	szamozas	Zsolt 83:4		Zsolt 84:4	Zsolt 84:4 (Septuaginta-számozás: 83:4)			scope=G3556:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3570	11	3	szamozas	Zsolt 16:11		Zsolt 17:11	Zsolt 17:11 (Septuaginta-számozás: 16:11)			scope=G3570:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3573	2	3	szamozas	Zsolt 75:7		Zsolt 76:7	Zsolt 76:7 (Septuaginta-számozás: 75:7)			scope=G3573:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3577	2	2	szamozas	Zsolt 68:24		Zsolt 69:24	Zsolt 69:24 (Septuaginta-számozás: 68:24)			scope=G3577:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3594	6	4	szamozas	Zsolt 24:5		Zsolt 25:5	Zsolt 25:5 (Septuaginta-számozás: 24:5)			scope=G3594:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3594	8	4	szamozas	Zsolt 85:11		Zsolt 86:11	Zsolt 86:11 (Septuaginta-számozás: 85:11)			scope=G3594:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3598	76	7	szamozas	Hós 14:9		Hós 14:10	Hós 14:10 (angol-számozás: 14:9)			scope=G3598:76 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3598	77	7	szamozas	Zsolt 94:10		Zsolt 95:10	Zsolt 95:10 (Septuaginta-számozás: 94:10)			scope=G3598:77 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3602	2	2	szamozas	Jer 38:15		Jer 31:15	Jer 31:15 (Septuaginta-számozás: 38:15)			scope=G3602:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3608	5	2	szamozas	Hós 2:5		Hós 2:4	Hós 2:4 (angol-számozás: 2:5)			scope=G3608:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3618	48	4	szamozas	Zsolt 27:5		Zsolt 28:5	Zsolt 28:5 (Septuaginta-számozás: 27:5)			scope=G3618:48 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3618	50	4	szamozas	Jer 40:7		Jer 33:7	Jer 33:7 (Septuaginta-számozás: 40:7)			scope=G3618:50 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3651	3	2	szamozas	Zsolt 50:21		Zsolt 51:21	Zsolt 51:21 (Septuaginta-számozás: 50:21)			scope=G3651:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3661	12	2	szamozas	Jób 17:16		Jób 17:15	Jób 17:15 (a Thayernél: 17:16)			scope=G3661:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3666	16	4	hamis_vers	Mt 7:1	Mt 7:24	Mt 7:24				scope=G3666:16 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3667	1	3	szamozas	Zsolt 105:20		Zsolt 106:20	Zsolt 106:20 (Septuaginta-számozás: 105:20)			scope=G3667:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3679	6	2	szamozas	Zsolt 68:10		Zsolt 69:10	Zsolt 69:10 (Septuaginta-számozás: 68:10)			scope=G3679:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3699	49	4	szamozas	Préd 9:10		Préd 9:12	Préd 9:12 (a Thayernél: 9:10)			scope=G3699:49 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3717	3	4	szamozas	Péld 12:15		Péld 12:14	Péld 12:14 (a Thayernél: 12:15)			scope=G3717:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3722	4	2	szamozas	Jer 33:5		Jer 26:5	Jer 26:5 (Septuaginta-számozás: 33:5)			scope=G3722:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3749	5	2	szamozas	Jer 39:14		Jer 32:14	Jer 32:14 (Septuaginta-számozás: 39:14)			scope=G3749:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3759	20	2	szamozas	Ézs 3:9		Ézs 3:10	Ézs 3:10 (a Thayernél: 3:9)			scope=G3759:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3772	23	4	szamozas	Préd 2:3		Préd 2:4	Préd 2:4 (a Thayernél: 2:3)			scope=G3772:23 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3772	36	4	szamozas	Zsolt 103:2		Zsolt 104:2	Zsolt 104:2 (Septuaginta-számozás: 103:2)			scope=G3772:36 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3772	110	7	szamozas	Zsolt 10:4		Zsolt 11:4	Zsolt 11:4 (Septuaginta-számozás: 10:4)			scope=G3772:110 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3772	186	7	szamozas	Zsolt 95:11		Zsolt 96:11	Zsolt 96:11 (Septuaginta-számozás: 95:11)			scope=G3772:186 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3785	4	2	szamozas	Zsolt 118:5		Zsolt 119:5	Zsolt 119:5 (Septuaginta-számozás: 118:5)			scope=G3785:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3788	41	2	szamozas	Zsolt 10:4		Zsolt 11:4	Zsolt 11:4 (Septuaginta-számozás: 10:4)			scope=G3788:41 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3802	1	2	szamozas	Préd 9:12		Préd 9:14	Préd 9:14 (a Thayernél: 9:12)			scope=G3802:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3803	3	3	szamozas	Zsolt 90:3		Zsolt 91:3	Zsolt 91:3 (Septuaginta-számozás: 90:3)			scope=G3803:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3803	6	4	szamozas	Zsolt 68:23		Zsolt 69:23	Zsolt 69:23 (Septuaginta-számozás: 68:23)			scope=G3803:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3803	8	4	szamozas	Péld 12:13		Péld 12:12	Péld 12:12 (a Thayernél: 12:13)			scope=G3803:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3816	26	4	szamozas	Zsolt 68:18		Zsolt 69:18	Zsolt 69:18 (Septuaginta-számozás: 68:18)			scope=G3816:26 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3816	27	4	szamozas	Zsolt 112:1		Zsolt 113:1	Zsolt 113:1 (Septuaginta-számozás: 112:1)			scope=G3816:27 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3816	34	4	szamozas	Zsolt 17:1		Zsolt 18:1	Zsolt 18:1 (Septuaginta-számozás: 17:1)			scope=G3816:34 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3831	3	4	szamozas	Hós 2:11		Hós 2:10	Hós 2:10 (angol-számozás: 2:11)			scope=G3831:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3844	79	9	szamozas	1Kir 20:1		1Kir 21:1	1Kir 21:1 (Septuaginta-számozás: 20:1)			scope=G3844:79 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3844	176	19	szamozas	Zsolt 44:8		Zsolt 45:8	Zsolt 45:8 (Septuaginta-számozás: 44:8)			scope=G3844:176 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3847	9	2	szamozas	Zsolt 100:3		Zsolt 101:3	Zsolt 101:3 (Septuaginta-számozás: 100:3)			scope=G3847:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3855	11	9	szamozas	Zsolt 143:5		Zsolt 144:4	Zsolt 144:4 (a Thayernél: 143:5)			scope=G3855:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3857	2	4	szamozas	Préd 2:5		Préd 2:6	Préd 2:6 (a Thayernél: 2:5)			scope=G3857:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3860	62	4	szamozas	Jer 33:24		Jer 26:24	Jer 26:24 (Septuaginta-számozás: 33:24)			scope=G3860:62 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3863	7	4	szamozas	Zsolt 36:1		Zsolt 37:1	Zsolt 37:1 (Septuaginta-számozás: 36:1)			scope=G3863:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3863	8	4	szamozas	Zsolt 36:7		Zsolt 37:7	Zsolt 37:7 (Septuaginta-számozás: 36:7)			scope=G3863:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3886	9	2	szamozas	Jer 27:15		Jer 50:15	Jer 50:15 (Septuaginta-számozás: 27:15)			scope=G3886:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3893	2	2	szamozas	Zsolt 105:7		Zsolt 106:7	Zsolt 106:7 (Septuaginta-számozás: 105:7)			scope=G3893:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3893	4	2	szamozas	Jer 51:3		Jer 44:3	Jer 44:3 (Septuaginta-számozás: 51:3)	Jer 51:3,8> (Jer 44:3,8>)	Jer 44:3 (Septuaginta-számozás: 51:3), Jer 44:8 (Septuaginta-számozás: 51:8)	scope=G3893:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3893	5	2	szamozas	Jer 51:8		Jer 44:8	Jer 44:8 (Septuaginta-számozás: 51:8)	Jer 51:3,8> (Jer 44:3,8>)	Jer 44:3 (Septuaginta-számozás: 51:3), Jer 44:8 (Septuaginta-számozás: 51:8)	scope=G3893:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3894	3	2	szamozas	Zsolt 94:8		Zsolt 95:8	Zsolt 95:8 (Septuaginta-számozás: 94:8)			scope=G3894:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3906	2	3	szamozas	Zsolt 36:12		Zsolt 37:12	Zsolt 37:12 (Septuaginta-számozás: 36:12)			scope=G3906:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3908	22	6	szamozas	Zsolt 30:6		Zsolt 31:6	Zsolt 31:6 (Septuaginta-számozás: 30:6)			scope=G3908:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3927	5	2	szamozas	Zsolt 38:13		Zsolt 39:13	Zsolt 39:13 (Septuaginta-számozás: 38:13)			scope=G3927:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3928	29	5	szamozas	Jer 41:18		Jer 34:18	Jer 34:18 (Septuaginta-számozás: 41:18)			scope=G3928:29 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3940	2	2	szamozas	Zsolt 119:5		Zsolt 120:5	Zsolt 120:5 (Septuaginta-számozás: 119:5)			scope=G3940:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3947	5	4	szamozas	Zsolt 105:29		Zsolt 106:29	Zsolt 106:29 (Septuaginta-számozás: 105:29)			scope=G3947:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3957	1	2	szamozas	Jer 38:8		Jer 31:8	Jer 31:8 (Septuaginta-számozás: 38:8)			scope=G3957:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3961	5	3	szamozas	Jer 31:33		Jer 48:33	Jer 48:33 (Septuaginta-számozás: 31:33)			scope=G3961:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3961	8	4	szamozas	Zsolt 90:13		Zsolt 91:13	Zsolt 91:13 (Septuaginta-számozás: 90:13)			scope=G3961:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3962	35	5	szamozas	Zsolt 21:5		Zsolt 22:5	Zsolt 22:5 (Septuaginta-számozás: 21:5)			scope=G3962:35 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3973	3	2	szamozas	Zsolt 33:14		Zsolt 34:14	Zsolt 34:14 (Septuaginta-számozás: 33:14)			scope=G3973:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3985	44	8	szamozas	Zsolt 77:56		Zsolt 78:56	Zsolt 78:56 (Septuaginta-számozás: 77:56)			scope=G3985:44 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G3986	26	5	szamozas	Zsolt 94:8		Zsolt 95:8	Zsolt 95:8 (Septuaginta-számozás: 94:8)			scope=G3986:26 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4009	4	3	szamozas	Zsolt 71:8		Zsolt 72:8	Zsolt 72:8 (Septuaginta-számozás: 71:8)			scope=G4009:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4012	62	6	szamozas	Zsolt 39:7		Zsolt 40:7	Zsolt 40:7 (Septuaginta-számozás: 39:7)			scope=G4012:62 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4012	95	10	hamis_vers	ApCsel 10:1	ApCsel 10:3	ApCsel 10:3				scope=G4012:95 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4036	6	2	szamozas	Zsolt 41:6		Zsolt 42:6	Zsolt 42:6 (Septuaginta-számozás: 41:6)			scope=G4036:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4036	7	2	szamozas	Zsolt 41:12		Zsolt 42:12	Zsolt 42:12 (Septuaginta-számozás: 41:12)			scope=G4036:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4040	4	2	szamozas	Jer 30:5		Jer 49:5	Jer 49:5 (a Thayernél: 30:5)			scope=G4040:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4050	5	4	szamozas	Préd 2:13		Préd 2:14	Préd 2:14 (a Thayernél: 2:13)			scope=G4050:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4050	6	4	szamozas	Préd 10:10		Préd 10:7	Préd 10:7 (a Thayernél: 10:10)			scope=G4050:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4050	8	5	szamozas	Préd 2:11		Préd 2:12	Préd 2:12 (a Thayernél: 2:11)			scope=G4050:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4083	3	2	szamozas	1Kir 7:3		1Kir 7:15	1Kir 7:15 (Septuaginta-számozás: 7:3)			scope=G4083:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4087	5	4	szamozas	Jer 44:15		Jer 37:15	Jer 37:15 (Septuaginta-számozás: 44:15)			scope=G4087:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4097	13	2	szamozas	1Kir 20:25		1Kir 21:25	1Kir 21:25 (Septuaginta-számozás: 20:25)			scope=G4097:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4098	92	7	szamozas	Jer 28:8		Jer 51:8	Jer 51:8 (Septuaginta-számozás: 28:8)			scope=G4098:92 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4129	12	3	szamozas	Dán 3:98		Dán 3:31	Dán 3:31 (a Thayernél: 3:98)			scope=G4129:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4130	28	2	szamozas	Jób 39:2		Jób 39:5	Jób 39:5 (a Thayernél: 39:2)			scope=G4130:28 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4138	5	4	szamozas	Zsolt 23:1		Zsolt 24:1	Zsolt 24:1 (Septuaginta-számozás: 23:1)			scope=G4138:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4138	8	4	szamozas	Zsolt 95:11		Zsolt 96:11	Zsolt 96:11 (Septuaginta-számozás: 95:11)			scope=G4138:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4142	4	2	hamis_vers	Ján 6:1	Ján 6:22	Ján 6:22				scope=G4142:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4150	8	2	szamozas	Zsolt 50:4		Zsolt 51:4	Zsolt 51:4 (Septuaginta-számozás: 50:4)			scope=G4150:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4150	9	2	szamozas	Zsolt 50:9		Zsolt 51:9	Zsolt 51:9 (Septuaginta-számozás: 50:9)			scope=G4150:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4151	6	4	szamozas	Zsolt 103:4		Zsolt 104:4	Zsolt 104:4 (Septuaginta-számozás: 103:4)			scope=G4151:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4151	8	5	szamozas	Zsolt 32:6		Zsolt 33:6	Zsolt 33:6 (Septuaginta-számozás: 32:6)			scope=G4151:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4151	135	13	szamozas	Zsolt 50:13		Zsolt 51:13	Zsolt 51:13 (Septuaginta-számozás: 50:13)			scope=G4151:135 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4151	472	13	szamozas	Zsolt 105:33		Zsolt 106:33	Zsolt 106:33 (Septuaginta-számozás: 105:33)			scope=G4151:472 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4159	12	4	hamis_vers	Mt 13:1	Mt 13:27	Mt 13:27				scope=G4159:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4160	276	19	szamozas	2Krón 14:3		2Krón 14:4	2Krón 14:4 (Septuaginta-számozás: 14:3)			scope=G4160:276 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4172	21	3	szamozas	Zsolt 47:2		Zsolt 48:3	Zsolt 48:3 (a Thayernél: 47:2)			scope=G4172:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4202	19	3	szamozas	Hós 2:2		Hós 2:1	Hós 2:1 (angol-számozás: 2:2)			scope=G4202:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4221	18	4	szamozas	Zsolt 15:5		Zsolt 16:5	Zsolt 16:5 (Septuaginta-számozás: 15:5)			scope=G4221:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4221	19	4	szamozas	Zsolt 22:5		Zsolt 23:5	Zsolt 23:5 (Septuaginta-számozás: 22:5)			scope=G4221:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4221	20	4	szamozas	Zsolt 115:13		Zsolt 116:13	Zsolt 116:13 (a Thayernél: 115:13)			scope=G4221:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4221	21	4	szamozas	Zsolt 10:6		Zsolt 11:6	Zsolt 11:6 (Septuaginta-számozás: 10:6)			scope=G4221:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4221	22	4	szamozas	Zsolt 74:9		Zsolt 75:9	Zsolt 75:9 (Septuaginta-számozás: 74:9)			scope=G4221:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4236	23	2	szamozas	Zsolt 44:4		Zsolt 45:5	Zsolt 45:5 (a Thayernél: 44:4)			scope=G4236:23 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4241	2	4	szamozas	Zsolt 32:1		Zsolt 33:1	Zsolt 33:1 (Septuaginta-számozás: 32:1)			scope=G4241:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4286	2	3	szamozas	2Móz 39:18		2Móz 39:36	2Móz 39:36 (a Thayernél: 39:18)			scope=G4286:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4308	4	4	szamozas	Zsolt 15:8		Zsolt 16:8	Zsolt 16:8 (Septuaginta-számozás: 15:8)			scope=G4308:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4315	2	2	szamozas	Zsolt 92:1		Zsolt 93:1	Zsolt 93:1 (Septuaginta-számozás: 92:1)			scope=G4315:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4317	8	4	szamozas	Jer 26:3		Jer 46:3	Jer 46:3 (Septuaginta-számozás: 26:3)			scope=G4317:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4350	5	2	szamozas	Zsolt 90:12		Zsolt 91:12	Zsolt 91:12 (Septuaginta-számozás: 90:12)			scope=G4350:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4355	12	5	szamozas	Zsolt 26:10		Zsolt 27:10	Zsolt 27:10 (Septuaginta-számozás: 26:10)			scope=G4355:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4355	13	5	szamozas	Zsolt 64:5		Zsolt 65:5	Zsolt 65:5 (Septuaginta-számozás: 64:5)			scope=G4355:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4360	3	2	szamozas	Zsolt 94:10		Zsolt 95:10	Zsolt 95:10 (Septuaginta-számozás: 94:10)			scope=G4360:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4376	7	2	szamozas	Zsolt 39:7		Zsolt 40:7	Zsolt 40:7 (Septuaginta-számozás: 39:7)			scope=G4376:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4383	58	5	szamozas	Zsolt 33:17		Zsolt 34:17	Zsolt 34:17 (Septuaginta-számozás: 33:17)			scope=G4383:58 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4383	83	7	szamozas	Zsolt 103:30		Zsolt 104:30	Zsolt 104:30 (Septuaginta-számozás: 103:30)			scope=G4383:83 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4395	10	2	szamozas	Jer 33:9		Jer 26:9	Jer 26:9 (Septuaginta-számozás: 33:9)	Jer 33:9, Jer 33:11, Jer 33:20; Jer 26:9, Jer 26:11, Jer 26:20	Jer 26:9 (Septuaginta-számozás: 33:9), Jer 26:11 (Septuaginta-számozás: 33:11), Jer 26:20 (Septuaginta-számozás: 33:20)	scope=G4395:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4395	11	2	szamozas	Jer 33:11		Jer 26:11	Jer 26:11 (Septuaginta-számozás: 33:11)	Jer 33:9, Jer 33:11, Jer 33:20; Jer 26:9, Jer 26:11, Jer 26:20	Jer 26:9 (Septuaginta-számozás: 33:9), Jer 26:11 (Septuaginta-számozás: 33:11), Jer 26:20 (Septuaginta-számozás: 33:20)	scope=G4395:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4395	12	2	szamozas	Jer 33:20		Jer 26:20	Jer 26:20 (Septuaginta-számozás: 33:20)	Jer 33:9, Jer 33:11, Jer 33:20; Jer 26:9, Jer 26:11, Jer 26:20	Jer 26:9 (Septuaginta-számozás: 33:9), Jer 26:11 (Septuaginta-számozás: 33:11), Jer 26:20 (Septuaginta-számozás: 33:20)	scope=G4395:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4395	16	2	szamozas	Jer 35:8		Jer 28:8	Jer 28:8 (Septuaginta-számozás: 35:8)			scope=G4395:16 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4416	14	4	szamozas	Jer 38:9		Jer 31:9	Jer 31:9 (Septuaginta-számozás: 38:9)			scope=G4416:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4418	2	2	szamozas	Zsolt 40:10		Zsolt 41:10	Zsolt 41:10 (Septuaginta-számozás: 40:10)			scope=G4418:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4433	3	2	szamozas	Zsolt 78:8		Zsolt 79:8	Zsolt 79:8 (Septuaginta-számozás: 78:8)			scope=G4433:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4433	5	2	szamozas	Zsolt 33:11		Zsolt 34:11	Zsolt 34:11 (Septuaginta-számozás: 33:11)			scope=G4433:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4448	9	4	szamozas	Zsolt 11:7		Zsolt 12:7	Zsolt 12:7 (Septuaginta-számozás: 11:7)			scope=G4448:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4464	16	2	szamozas	Zsolt 45:8		Zsolt 45:7	Zsolt 45:7 (a Thayernél: 45:8)			scope=G4464:16 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4464	20	2	szamozas	Zsolt 45:8		Zsolt 45:7	Zsolt 45:7 (a Thayernél: 45:8)			scope=G4464:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4471	2	2	szamozas	Jer 38:15		Jer 31:15	Jer 31:15 (Septuaginta-számozás: 38:15)			scope=G4471:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4472	8	4	szamozas	Zsolt 50:9		Zsolt 51:9	Zsolt 51:9 (Septuaginta-számozás: 50:9)			scope=G4472:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4478	2	2	szamozas	Jer 38:15		Jer 31:15	Jer 31:15 (Septuaginta-számozás: 38:15)			scope=G4478:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4518	3	2	szamozas	Zsolt 21:2		Zsolt 22:2	Zsolt 22:2 (Septuaginta-számozás: 21:2)			scope=G4518:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4556	2	2	szamozas	2Móz 36:17		2Móz 39:10	2Móz 39:10 (Septuaginta-számozás: 36:17)	2Móz 36:17 (2Móz 39:10)	2Móz 39:10 (Septuaginta-számozás: 36:17)	scope=G4556:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4561	13	3	szamozas	Zsolt 26:2		Zsolt 27:2	Zsolt 27:2 (Septuaginta-számozás: 26:2)			scope=G4561:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4561	92	8	szamozas	Zsolt 55:5		Zsolt 56:5	Zsolt 56:5 (Septuaginta-számozás: 55:5)			scope=G4561:92 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4618	4	2	szamozas	Jer 26:21		Jer 46:21	Jer 46:21 (Septuaginta-számozás: 26:21)			scope=G4618:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4622	3	2	szamozas	Zsolt 136:1		Zsolt 137:1	Zsolt 137:1 (Septuaginta-számozás: 136:1)			scope=G4622:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4624	24	5	szamozas	Zsolt 63:9		Zsolt 64:9	Zsolt 64:9 (Septuaginta-számozás: 63:9)			scope=G4624:24 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4625	18	4	szamozas	Zsolt 68:23		Zsolt 69:23	Zsolt 69:23 (Septuaginta-számozás: 68:23)			scope=G4625:18 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4638	2	2	szamozas	Zsolt 14:1		Zsolt 15:1	Zsolt 15:1 (Septuaginta-számozás: 14:1)			scope=G4638:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4638	3	2	szamozas	Zsolt 25:8		Zsolt 26:8	Zsolt 26:8 (Septuaginta-számozás: 25:8)			scope=G4638:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4638	4	2	szamozas	Zsolt 42:3		Zsolt 43:3	Zsolt 43:3 (Septuaginta-számozás: 42:3)			scope=G4638:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4638	5	2	szamozas	Zsolt 45:5		Zsolt 46:5	Zsolt 46:5 (Septuaginta-számozás: 45:5)			scope=G4638:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4639	6	3	szamozas	Ézs 9:1		Ézs 9:2	Ézs 9:2 (Septuaginta-számozás: 9:1)			scope=G4639:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4640	5	2	szamozas	Zsolt 113:4		Zsolt 114:4	Zsolt 114:4 (Septuaginta-számozás: 113:4)			scope=G4640:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4640	6	2	szamozas	Zsolt 113:6		Zsolt 114:6	Zsolt 114:6 (Septuaginta-számozás: 113:6)			scope=G4640:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4645	5	2	szamozas	Zsolt 94:8		Zsolt 95:8	Zsolt 95:8 (Septuaginta-számozás: 94:8)			scope=G4645:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4647	3	2	szamozas	Hós 2:6		Hós 2:5	Hós 2:5 (angol-számozás: 2:6)			scope=G4647:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4650	6	2	szamozas	Zsolt 111:9		Zsolt 112:9	Zsolt 112:9 (Septuaginta-számozás: 111:9)			scope=G4650:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4650	8	2	szamozas	Zsolt 17:15		Zsolt 18:15	Zsolt 18:15 (Septuaginta-számozás: 17:15)			scope=G4650:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4654	2	2	szamozas	Préd 12:2		Préd 12:4	Préd 12:4 (a Thayernél: 12:2)			scope=G4654:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4679	2	3	szamozas	Zsolt 18:8		Zsolt 19:8	Zsolt 19:8 (Septuaginta-számozás: 18:8)			scope=G4679:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4679	3	4	szamozas	1Kir 4:27		1Kir 4:31	1Kir 4:31 (a Thayernél: 4:27)			scope=G4679:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4679	4	4	szamozas	Préd 2:15		Préd 2:16	Préd 2:16 (a Thayernél: 2:15)			scope=G4679:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4680	3	3	szamozas	Ézs 3:3		Ézs 3:4	Ézs 3:4 (a Thayernél: 3:3)			scope=G4680:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4698	13	4	szamozas	Zsolt 24:6		Zsolt 25:6	Zsolt 25:6 (Septuaginta-számozás: 24:6)			scope=G4698:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4698	14	4	szamozas	Zsolt 39:12		Zsolt 40:12	Zsolt 40:12 (Septuaginta-számozás: 39:12)			scope=G4698:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4698	16	4	szamozas	Péld 12:10		Péld 12:9	Péld 12:9 (a Thayernél: 12:10)			scope=G4698:16 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4733	3	4	szamozas	Zsolt 17:3		Zsolt 18:3	Zsolt 18:3 (Septuaginta-számozás: 17:3)			scope=G4733:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4735	3	3	szamozas	Zsolt 20:4		Zsolt 21:4	Zsolt 21:4 (Septuaginta-számozás: 20:4)			scope=G4735:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4735	27	4	szamozas	Péld 12:4		Péld 12:3	Péld 12:3 (a Thayernél: 12:4)			scope=G4735:27 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4750	40	3	szamozas	Zsolt 32:6		Zsolt 33:6	Zsolt 33:6 (Septuaginta-számozás: 32:6)			scope=G4750:40 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4750	53	3	szamozas	Zsolt 106:42		Zsolt 107:42	Zsolt 107:42 (Septuaginta-számozás: 106:42)			scope=G4750:53 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4750	58	4	szamozas	Józs 19:48		Józs 19:47	Józs 19:47 (Septuaginta-számozás: 19:48)			scope=G4750:58 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4781	2	2	szamozas	Zsolt 68:24		Zsolt 69:24	Zsolt 69:24 (Septuaginta-számozás: 68:24)			scope=G4781:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4788	5	4	szamozas	Zsolt 30:9		Zsolt 31:9	Zsolt 31:9 (Septuaginta-számozás: 30:9)			scope=G4788:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4839	2	2	szamozas	Zsolt 71:5		Zsolt 72:5	Zsolt 72:5 (Septuaginta-számozás: 71:5)			scope=G4839:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4876	6	2	szamozas	Préd 2:14		Préd 2:15	Préd 2:15 (a Thayernél: 2:14)			scope=G4876:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4876	7	2	szamozas	Préd 9:11		Préd 9:13	Préd 9:13 (a Thayernél: 9:11)			scope=G4876:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4881	1	2	szamozas	Zsolt 25:9		Zsolt 26:9	Zsolt 26:9 (Septuaginta-számozás: 25:9)			scope=G4881:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4892	2	3	szamozas	Zsolt 25:4		Zsolt 26:4	Zsolt 26:4 (Septuaginta-számozás: 25:4)			scope=G4892:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4893	39	4	szamozas	Préd 10:20		Préd 10:17	Préd 10:17 (a Thayernél: 10:20)			scope=G4893:39 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4920	37	6	szamozas	Zsolt 13:2		Zsolt 14:2	Zsolt 14:2 (Septuaginta-számozás: 13:2)			scope=G4920:37 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4931	11	6	szamozas	Jer 41:8		Jer 34:8	Jer 34:8 (Septuaginta-számozás: 41:8)	Jer 41:8, Jer 41:15 (Jer 34:8,15>)	Jer 34:8 (Septuaginta-számozás: 41:8), Jer 34:15 (Septuaginta-számozás: 41:15)	scope=G4931:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4931	12	6	szamozas	Jer 41:15		Jer 34:15	Jer 34:15 (Septuaginta-számozás: 41:15)	Jer 41:8, Jer 41:15 (Jer 34:8,15>)	Jer 34:8 (Septuaginta-számozás: 41:8), Jer 34:15 (Septuaginta-számozás: 41:15)	scope=G4931:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4937	7	2	szamozas	Zsolt 33:21		Zsolt 34:21	Zsolt 34:21 (Septuaginta-számozás: 33:21)			scope=G4937:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4937	13	2	szamozas	Zsolt 33:19		Zsolt 34:19	Zsolt 34:19 (Septuaginta-számozás: 33:19)			scope=G4937:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4937	14	2	szamozas	Zsolt 146:3		Zsolt 147:3	Zsolt 147:3 (Septuaginta-számozás: 146:3)			scope=G4937:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4963	2	4	szamozas	Zsolt 63:3		Zsolt 64:3	Zsolt 64:3 (Septuaginta-számozás: 63:3)			scope=G4963:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4990	11	2	szamozas	Zsolt 23:5		Zsolt 24:5	Zsolt 24:5 (Septuaginta-számozás: 23:5)			scope=G4990:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G4990	12	2	szamozas	Zsolt 26:1		Zsolt 27:1	Zsolt 27:1 (Septuaginta-számozás: 26:1)			scope=G4990:12 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5003	2	4	szamozas	Zsolt 16:9		Zsolt 17:9	Zsolt 17:9 (Septuaginta-számozás: 16:9)			scope=G5003:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5010	5	6	szamozas	Zsolt 109:5		Zsolt 110:4	Zsolt 110:4 (a Thayernél: 109:5)			scope=G5010:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5011	10	4	szamozas	Zsolt 33:19		Zsolt 34:19	Zsolt 34:19 (Septuaginta-számozás: 33:19)			scope=G5011:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5052	2	2	szamozas	Zsolt 64:10		Zsolt 65:10	Zsolt 65:10 (Septuaginta-számozás: 64:10)			scope=G5052:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5087	61	6	szamozas	Zsolt 12:3		Zsolt 13:3	Zsolt 13:3 (Septuaginta-számozás: 12:3)			scope=G5087:61 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5087	93	10	szamozas	Zsolt 109:1		Zsolt 110:1	Zsolt 110:1 (Septuaginta-számozás: 109:1)			scope=G5087:93 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5106	2	2	szamozas	Ézs 3:10		Ézs 3:11	Ézs 3:11 (a Thayernél: 3:10)			scope=G5106:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5116	3	2	szamozas	2Móz 36:17		2Móz 39:10	2Móz 39:10 (Septuaginta-számozás: 36:17)			scope=G5116:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5132	11	6	szamozas	Zsolt 68:23		Zsolt 69:23	Zsolt 69:23 (Septuaginta-számozás: 68:23)			scope=G5132:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5158	9	3	szamozas	Zsolt 41:2		Zsolt 42:2	Zsolt 42:2 (Septuaginta-számozás: 41:2)			scope=G5158:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5207	2	4	szamozas	Zsolt 28:1		Zsolt 29:1	Zsolt 29:1 (Septuaginta-számozás: 28:1)			scope=G5207:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5207	94	9	szamozas	Zsolt 10:4		Zsolt 11:4	Zsolt 11:4 (Septuaginta-számozás: 10:4)			scope=G5207:94 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5215	4	2	szamozas	Zsolt 39:4		Zsolt 40:4	Zsolt 40:4 (Septuaginta-számozás: 39:4)			scope=G5215:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5215	5	2	szamozas	Zsolt 64:2		Zsolt 65:2	Zsolt 65:2 (Septuaginta-számozás: 64:2)			scope=G5215:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5251	2	3	szamozas	Zsolt 96:9		Zsolt 97:9	Zsolt 97:9 (Septuaginta-számozás: 96:9)			scope=G5251:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5281	27	4	szamozas	Zsolt 38:8		Zsolt 39:8	Zsolt 39:8 (Septuaginta-számozás: 38:8)			scope=G5281:27 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5286	11	2	szamozas	Zsolt 109:2		Zsolt 110:1	Zsolt 110:1 (a Thayernél: 109:2)			scope=G5286:11 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5287	1	3	szamozas	Zsolt 68:3		Zsolt 69:3	Zsolt 69:3 (Septuaginta-számozás: 68:3)			scope=G5287:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5287	10	7	szamozas	Zsolt 38:8		Zsolt 39:8	Zsolt 39:8 (Septuaginta-számozás: 38:8)			scope=G5287:10 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5297	5	2	szamozas	Zsolt 68:8		Zsolt 69:8	Zsolt 69:8 (Septuaginta-számozás: 68:8)			scope=G5297:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5302	6	5	szamozas	Zsolt 38:5		Zsolt 39:5	Zsolt 39:5 (Septuaginta-számozás: 38:5)			scope=G5302:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5303	8	4	szamozas	Zsolt 33:10		Zsolt 34:10	Zsolt 34:10 (Septuaginta-számozás: 33:10)			scope=G5303:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5307	2	2	szamozas	2Móz 36:30		2Móz 39:22	2Móz 39:22 (a Thayernél: 36:30)	2Móz 36:30 (2Móz 39:22)	2Móz 39:22 (a Thayernél: 36:30)	scope=G5307:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5307	4	2	szamozas	2Móz 36:35		2Móz 39:27	2Móz 39:27 (a Thayernél: 36:35)	2Móz 36:35 (2Móz 39:27	2Móz 39:27 (a Thayernél: 36:35)	scope=G5307:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5308	7	3	szamozas	Zsolt 92:4		Zsolt 93:4	Zsolt 93:4 (Septuaginta-számozás: 92:4)			scope=G5308:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5308	8	3	szamozas	Zsolt 112:5		Zsolt 113:5	Zsolt 113:5 (Septuaginta-számozás: 112:5)			scope=G5308:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5336	5	2	szamozas	Jób 39:9		Jób 39:12	Jób 39:12 (a Thayernél: 39:9)			scope=G5336:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5353	3	2	szamozas	Zsolt 18:5		Zsolt 19:5	Zsolt 19:5 (Septuaginta-számozás: 18:5)			scope=G5353:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5356	1	3	szamozas	Zsolt 102:4		Zsolt 103:4	Zsolt 103:4 (Septuaginta-számozás: 102:4)			scope=G5356:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5394	2	2	szamozas	Zsolt 96:3		Zsolt 97:3	Zsolt 97:3 (Septuaginta-számozás: 96:3)			scope=G5394:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5399	107	5	szamozas	Zsolt 33:10		Zsolt 34:10	Zsolt 34:10 (Septuaginta-számozás: 33:10)			scope=G5399:107 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5407	6	2	szamozas	2Móz 20:15		2Móz 20:13	2Móz 20:13 (Septuaginta-számozás: 20:15)			scope=G5407:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5420	3	2	szamozas	Hós 2:6		Hós 2:5	Hós 2:5 (angol-számozás: 2:6)			scope=G5420:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5421	3	2	szamozas	Jer 48:7		Jer 41:7	Jer 41:7 (Septuaginta-számozás: 48:7)	Jer 48:7, Jer 48:9 (Jer 41:7,9>)	Jer 41:7 (Septuaginta-számozás: 48:7), Jer 41:9 (Septuaginta-számozás: 48:9)	scope=G5421:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5421	4	2	szamozas	Jer 48:9		Jer 41:9	Jer 41:9 (Septuaginta-számozás: 48:9)	Jer 48:7, Jer 48:9 (Jer 41:7,9>)	Jer 41:7 (Septuaginta-számozás: 48:7), Jer 41:9 (Septuaginta-számozás: 48:9)	scope=G5421:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5428	1	2	szamozas	1Kir 4:25		1Kir 4:29	1Kir 4:29 (a Thayernél: 4:25)			scope=G5428:1 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5442	9	6	szamozas	Zsolt 140:9		Zsolt 141:9	Zsolt 141:9 (Septuaginta-számozás: 140:9)			scope=G5442:9 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5456	31	3	szamozas	Jer 38:15		Jer 31:15	Jer 31:15 (Septuaginta-számozás: 38:15)			scope=G5456:31 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5457	22	6	szamozas	Zsolt 88:16		Zsolt 89:16	Zsolt 89:16 (Septuaginta-számozás: 88:16)			scope=G5457:22 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5457	28	8	szamozas	Zsolt 103:2		Zsolt 104:2	Zsolt 104:2 (Septuaginta-számozás: 103:2)			scope=G5457:28 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5462	2	4	szamozas	Zsolt 26:1		Zsolt 27:1	Zsolt 27:1 (Septuaginta-számozás: 26:1)			scope=G5462:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5462	3	4	szamozas	Zsolt 43:4		Zsolt 44:4	Zsolt 44:4 (Septuaginta-számozás: 43:4)			scope=G5462:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5462	4	4	szamozas	Zsolt 77:14		Zsolt 78:14	Zsolt 78:14 (Septuaginta-számozás: 77:14)			scope=G5462:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5462	6	4	szamozas	Zsolt 89:8		Zsolt 90:8	Zsolt 90:8 (Septuaginta-számozás: 89:8)			scope=G5462:6 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5485	3	3	szamozas	Préd 10:12		Préd 10:9	Préd 10:9 (a Thayernél: 10:12)			scope=G5485:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5521	2	3	szamozas	Zsolt 68:22		Zsolt 69:22	Zsolt 69:22 (Septuaginta-számozás: 68:22)			scope=G5521:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5526	15	4	szamozas	Zsolt 103:13		Zsolt 104:13	Zsolt 104:13 (Septuaginta-számozás: 103:13)			scope=G5526:15 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5526	19	4	szamozas	Zsolt 106:9		Zsolt 107:9	Zsolt 107:9 (Septuaginta-számozás: 106:9)			scope=G5526:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5537	2	2	szamozas	Jer 32:16		Jer 25:30	Jer 25:30 (a Thayernél: 32:16)			scope=G5537:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5537	3	2	szamozas	Jer 33:2		Jer 26:2	Jer 26:2 (Septuaginta-számozás: 33:2)			scope=G5537:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5537	4	4	szamozas	Jer 32:16		Jer 25:30	Jer 25:30 (a Thayernél: 32:16)			scope=G5537:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5537	7	4	szamozas	Jer 37:2		Jer 30:2	Jer 30:2 (Septuaginta-számozás: 37:2)			scope=G5537:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5537	13	4	szamozas	Jer 33:2		Jer 26:2	Jer 26:2 (Septuaginta-számozás: 33:2)			scope=G5537:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5537	14	4	szamozas	Jer 36:23		Jer 29:23	Jer 29:23 (Septuaginta-számozás: 36:23)			scope=G5537:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5543	7	4	szamozas	Zsolt 33:9		Zsolt 34:9	Zsolt 34:9 (Septuaginta-számozás: 33:9)			scope=G5543:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5544	2	3	szamozas	Zsolt 13:3		Zsolt 14:3	Zsolt 14:3 (Septuaginta-számozás: 13:3)			scope=G5544:2 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5547	3	2	szamozas	Zsolt 104:15		Zsolt 105:15	Zsolt 105:15 (Septuaginta-számozás: 104:15)			scope=G5547:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5547	16	2	nincs_link	Zsolt 18:6			Zsolt 18:6			scope=G5547:16 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5547	17	2	nincs_link	Zsolt 18:8			Zsolt 18:8			scope=G5547:17 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5548	4	3	szamozas	Zsolt 44:8		Zsolt 45:8	Zsolt 45:8 (Septuaginta-számozás: 44:8)			scope=G5548:4 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5555	3	2	szamozas	2Móz 36:20		2Móz 39:13	2Móz 39:13 (Septuaginta-számozás: 36:20)	2Móz 36:20 (2Móz 39:13)	2Móz 39:13 (Septuaginta-számozás: 36:20)	scope=G5555:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5562	8	5	szamozas	1Kir 7:24		1Kir 7:38	1Kir 7:38 (Septuaginta-számozás: 7:24)			scope=G5562:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5578	13	2	szamozas	Jer 33:8		Jer 26:8	Jer 26:8 (Septuaginta-számozás: 33:8)	Jer 33:8, Jer 33:11, Jer 33:16 (Jer 26:8,11,16>)	Jer 26:8 (Septuaginta-számozás: 33:8), Jer 26:11 (Septuaginta-számozás: 33:11), Jer 26:16 (Septuaginta-számozás: 33:16)	scope=G5578:13 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5578	14	2	szamozas	Jer 33:11		Jer 26:11	Jer 26:11 (Septuaginta-számozás: 33:11)	Jer 33:8, Jer 33:11, Jer 33:16 (Jer 26:8,11,16>)	Jer 26:8 (Septuaginta-számozás: 33:8), Jer 26:11 (Septuaginta-számozás: 33:11), Jer 26:16 (Septuaginta-számozás: 33:16)	scope=G5578:14 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5578	15	2	szamozas	Jer 33:16		Jer 26:16	Jer 26:16 (Septuaginta-számozás: 33:16)	Jer 33:8, Jer 33:11, Jer 33:16 (Jer 26:8,11,16>)	Jer 26:8 (Septuaginta-számozás: 33:8), Jer 26:11 (Septuaginta-számozás: 33:11), Jer 26:16 (Septuaginta-számozás: 33:16)	scope=G5578:15 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5578	19	2	szamozas	Jer 34:7		Jer 27:9	Jer 27:9 (a Thayernél: 34:7)			scope=G5578:19 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5578	20	2	szamozas	Jer 36:1		Jer 29:1	Jer 29:1 (Septuaginta-számozás: 36:1)	Jer 36:1, Jer 36:8 (Jer 29:1,8>	Jer 29:1 (Septuaginta-számozás: 36:1), Jer 29:8 (Septuaginta-számozás: 36:8)	scope=G5578:20 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5578	21	2	szamozas	Jer 36:8		Jer 29:8	Jer 29:8 (Septuaginta-számozás: 36:8)	Jer 36:1, Jer 36:8 (Jer 29:1,8>	Jer 29:1 (Septuaginta-számozás: 36:1), Jer 29:8 (Septuaginta-számozás: 36:8)	scope=G5578:21 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5587	3	2	szamozas	Préd 10:11		Préd 10:8	Préd 10:8 (a Thayernél: 10:11)			scope=G5587:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5592	5	2	szamozas	Zsolt 147:6		Zsolt 147:17	Zsolt 147:17 (Septuaginta-számozás: 147:6)			scope=G5592:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5595	5	4	szamozas	Zsolt 79:6		Zsolt 80:6	Zsolt 80:6 (Septuaginta-számozás: 79:6)			scope=G5595:5 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5604	7	2	szamozas	Zsolt 17:5		Zsolt 18:5	Zsolt 18:5 (Septuaginta-számozás: 17:5)			scope=G5604:7 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5604	8	2	szamozas	Zsolt 114:3		Zsolt 116:3	Zsolt 116:3 (Septuaginta-számozás: 114:3)			scope=G5604:8 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5613	293	18	szamozas	Zsolt 72:1		Zsolt 73:1	Zsolt 73:1 (Septuaginta-számozás: 72:1)			scope=G5613:293 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5613	368	24	szamozas	Zsolt 94:11		Zsolt 95:11	Zsolt 95:11 (Septuaginta-számozás: 94:11)			scope=G5613:368 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
++G5622	3	2	szamozas	Zsolt 29:10		Zsolt 30:10	Zsolt 30:10 (Septuaginta-számozás: 29:10)			scope=G5622:3 | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=2026-12-24
+diff --git a/naplok/BEOLVASZTAS/thayer/versszam_tabla.py b/naplok/BEOLVASZTAS/thayer/versszam_tabla.py
+new file mode 100644
+index 000000000..dbf85e1b9
+--- /dev/null
++++ b/naplok/BEOLVASZTAS/thayer/versszam_tabla.py
+@@ -0,0 +1,144 @@
++#!/usr/bin/env python
++"""241 KI23.4: a Thayer versszám-átváltások táblája (`adat/thayer_versszam_atvaltas.tsv`, SEMA 2.NN).
++
++  python naplok/BEOLVASZTAS/thayer/versszam_tabla.py [--ts <nap>] [--ellenoriz]
++
++A futásidejű fogyasztók (vers_jelentes.py, lapgen) csak a generált táblát olvassák; a naplok/ alatti bemeneteket ez a
++szkript. Sorai:
++  szamozas     `osz_szamozas_atvaltas.tsv` `irhato` + `atvaltas` sorai;
++  nincs_link   ugyanott az `irhato` + `nincs_link` sorok (üres karoli_vers);
++  hamis_vers   a csereterv `versszam` osztálya (13 hamis „:1” versszám; a be_versszam.tsv a két nyitott G2007, G2409 nélkül);
++  hamis_filemon G1487 55. szakasz (a tábla Filem 1:18-at mond, a helyes Fil 1:18).
++A `nyitott` és a `valtozatlan` sor nem kerül be. A B minta mondatrészei a `kiiras_minta.tsv` `egyszer` soraiból.
++"""
++import argparse
++import os
++import sys
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++sys.dont_write_bytecode = True
++
++ITT = os.path.dirname(os.path.abspath(__file__))
++GY = os.path.abspath(os.path.join(ITT, '..', '..', '..'))
++sys.path.insert(0, os.path.join(GY, 'eszkozok', 'thayer_jelolt'))
++import vers_jelentes as V  # noqa: E402
++
++KI = os.path.join(GY, 'adat', 'thayer_versszam_atvaltas.tsv')
++FEJLEC = ['strong', 'sorszam', 'szakasz', 'fajta', 'thayer_szam', 'thayer_uj', 'karoli_vers', 'cikk_alak',
++          'mondatresz_ma', 'mondatresz_uj', 'proveniencia']
++NYITOTT_HAMIS = ('G2007', 'G2409')
++HAMIS_FILEMON = ('G1487', '55', 'Filem 1:18', 'Fil 1:18')
++
++
++def tsv(nev):
++    """[dict] a napló-mappa egy TSV-jéből, `#` sorok nélkül."""
++    with open(os.path.join(ITT, nev), encoding='utf-8', newline='') as f:
++        s = [x.rstrip('\r').split('\t') for x in f.read().split('\n') if x.strip('\r') and not x.startswith('#')]
++    return [dict(zip(s[0], r + [''] * (len(s[0]) - len(r)))) for r in s[1:]]
++
++
++def sorok(ts):
++    """A tábla sorai (listák) a FEJLEC rendjében."""
++    nyers, _stat = V.general(ts)
++    ix = {(r[0], r[1]): r for r in nyers}
++    kk = V.karoli_kulcsok()
++
++    def szam(r):
++        return '%s %s:%s' % (r[3], r[4], r[5])
++
++    def keres(strong, szakasz, regi):
++        h = [r for r in nyers if r[0] == strong and r[2] == szakasz and szam(r) == regi]
++        if len(h) != 1:
++            raise SystemExit('%s szakasz %s %s: %d sor (1 kellene)' % (strong, szakasz, regi, len(h)))
++        return h[0]
++
++    mondat = {r['sorkulcs']: (r['mondatresz_ma'], r['mondatresz_uj']) for r in tsv('kiiras_minta.tsv')
++              if r['minta'] == 'egyszer'}
++    ki, latott = {}, set()
++
++    def add(r, fajta, thayer_uj, karoli, cikk, ma=('', '')):
++        kulcs = (r[0], r[1])
++        if kulcs in ki:
++            raise SystemExit('kettős kulcs: %s:%s' % kulcs)
++        if karoli and karoli not in kk:
++            raise SystemExit('%s:%s: nem létező Károli-vers: %s' % (kulcs + (karoli,)))
++        ki[kulcs] = [r[0], r[1], r[2], fajta, szam(r), thayer_uj, karoli, cikk, ma[0], ma[1],
++                     'scope=%s:%s | forras=naplok/BEOLVASZTAS/thayer/versszam_tabla.py | ts=%s' % (r[0], r[1], ts)]
++
++    for a in tsv('osz_szamozas_atvaltas.tsv'):
++        if not a['allapot'].startswith('irhato') or a['teendo'] not in ('atvaltas', 'nincs_link'):
++            continue
++        s, n = a['sorkulcs'].split(':')
++        r = ix[(s, n)]
++        if szam(r) != a['thayer_szam'] or r[6] != a['mai'] or r[2] != a['szakasz']:
++            raise SystemExit('%s: a lista (%s, %s) és a tábla (%s, %s) eltér' % (a['sorkulcs'], a['thayer_szam'],
++                                                                             a['mai'], szam(r), r[6]))
++        m = mondat.get(a['sorkulcs'], ('', ''))
++        latott.add(a['sorkulcs'])
++        if a['teendo'] == 'atvaltas':
++            add(r, 'szamozas', '', a['uj'], a['cikk_alak'], m)
++        else:
++            add(r, 'nincs_link', '', '', a['cikk_alak'], m)
++    if set(mondat) - latott:
++        raise SystemExit('B mintás sor a listán kívül: %s' % sorted(set(mondat) - latott))
++
++    hamis = [c for c in tsv('irhato_csereterv.tsv') if c['ok'] == 'versszam' and c['tabla'] == 'adat/forditasok.tsv']
++    jegyzek = {(b['strong'], b['nalunk'], b['csv_vers']) for b in tsv('be_versszam.tsv') if b['strong'] not in NYITOTT_HAMIS}
++    for c in hamis:
++        reszek = dict(x.split('=', 1) for x in c['kulcs'].split('|'))
++        s, sz = reszek['strong'], reszek['jelentes_szam'][2:]
++        if (s, c['regi'], c['uj']) not in jegyzek:
++            raise SystemExit('a csereterv versszám-sora nincs a be_versszam listán: %s %s' % (s, c['regi']))
++        jegyzek.discard((s, c['regi'], c['uj']))
++        add(keres(s, sz, c['regi']), 'hamis_vers', c['uj'], c['uj'], '')
++    if jegyzek:
++        raise SystemExit('be_versszam sor a cseretervben nincs: %s' % sorted(jegyzek))
++
++    s, sz, regi, uj = HAMIS_FILEMON
++    add(keres(s, sz, regi), 'hamis_filemon', uj, uj, '')
++    return [ki[k] for k in sorted(ki, key=lambda k: (k[0], int(k[1])))]
++
++
++def fajl_szoveg(adatok, ts):
++    fej = ['# GENERÁLT: naplok/BEOLVASZTAS/thayer/versszam_tabla.py --ts %s — kézzel nem szerkesztendő (241 KI23.4; '
++           'séma: adat/SEMA.md, thayer_versszam_atvaltas.tsv).' % ts,
++           '# forras: naplok/BEOLVASZTAS/thayer/{osz_szamozas_atvaltas,kiiras_minta,be_versszam,irhato_csereterv}.tsv '
++           '+ a vers_jelentes.py átkulcsolás előtti sorai',
++           '\t'.join(FEJLEC)]
++    return '\n'.join(fej + ['\t'.join(s) for s in adatok]) + '\n'
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument('--ts')
++    ap.add_argument('--ellenoriz', action='store_true')
++    a = ap.parse_args()
++    ts = a.ts
++    if not ts and a.ellenoriz:
++        with open(KI, encoding='utf-8') as f:
++            ts = f.readline().split('--ts ')[1].split()[0]
++    ts = ts or '2026-12-24'
++    adatok = sorok(ts)
++    db = {}
++    for s in adatok:
++        db[s[3]] = db.get(s[3], 0) + 1
++    print('sor: %d %s; mondatrészes: %d' % (len(adatok), db, sum(bool(s[8]) for s in adatok)))
++    szoveg = fajl_szoveg(adatok, ts)
++    if a.ellenoriz:
++        with open(KI, encoding='utf-8', newline='') as f:
++            if f.read() != szoveg:
++                print('ELTÉR: %s' % KI)
++                return 1
++        print('azonos: %s' % KI)
++        return 0
++    with open(KI, 'w', encoding='utf-8', newline='\n') as f:
++        f.write(szoveg)
++    print('írva: %s' % KI)
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+-- 
+2.55.0.windows.4
+

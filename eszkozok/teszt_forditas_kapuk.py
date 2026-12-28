@@ -683,6 +683,24 @@ class BdbJavitas(unittest.TestCase):
 
     F = 'A fold. Eccl 17:10 mondja.'
 
+    # F241-KI23.9: rögzített mintatábla. A hét `javitva` sor a javítás adatba írása óta nincs az éles táblában; a kapu logikáját a
+    # hét egykori sor (és egy `jelolt_marad`) méri, az elvárt értékek változatlanok.
+    MINTA = (('H0479', 'Ezra 16:8', 'Ezsd 6:8'), ('H2597', 'Ezra 16:17', 'Ezsd 6:17'), ('H4427', '2Ki 33:34', '2Kir 23:34'),
+             ('H5002', 'Jer 57:57', 'Jer 51:57'), ('H5046', '1Ki 29:41', '1Kir 2:41'), ('H5377', 'Obad 3:7', 'Abd 1:7'),
+             ('H7223', 'Eccl 17:10', 'Préd 7:10'), ('H0001', 'Esth 11:32', ''))
+
+    def setUp(self):
+        tabla = {}
+        for st, forras, javitott in self.MINTA:
+            tabla.setdefault(st, []).append({'strong': st, 'forras_hivatkozas': forras, 'javitott_hivatkozas': javitott,
+                                             'allapot': 'javitva' if javitott else 'jelolt_marad'})
+        regi = K._JAVITAS.get(K.JAVITAS_UT)
+        K._JAVITAS[K.JAVITAS_UT] = tabla
+        if regi is None:
+            self.addCleanup(K._JAVITAS.pop, K.JAVITAS_UT, None)
+        else:
+            self.addCleanup(K._JAVITAS.__setitem__, K.JAVITAS_UT, regi)
+
     def kapu(self, forras, forditas, strong='H7223', szotar='BDB'):
         return K.ellenoriz_bdb_javitas(szotar, forras, forditas, strong)
 

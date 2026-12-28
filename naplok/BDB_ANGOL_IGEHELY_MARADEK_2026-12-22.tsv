@@ -1,0 +1,655 @@
+# NYITOTT MARADÉK (F241-BDB1, 2026-12-22): a magyar BDB-szövegben javított igehelyek (a B78 két igehely-tétele) angol párja az adat/bdb_szakaszok.tsv-ben. Fogyasztó nem olvassa.
+# angol_allapot: a könyv is ellenőrizve (a szakaszban öröklődő könyvnévvel), vagy csak a szám áll. peldahely_sor: az adat/bdb_vers_jelentes.tsv sorai, amelyek a hibás verset hordozzák (a nyers TSV-ből számolva).
+strong	sorszam	angol_alak	angol_hely	magyar_volt	magyar_most	angol_allapot	peldahely_sor	peldahely_sorszam	b78_tetel
+H0001	3	1Ki 50:1	1Kir 50:1	1Kir 50:1	1Móz 50:1	hibás; könyv ellenőrizve	1	60	F241-D19-BDBHIV
+H0001	3	1Ki 50:5	1Kir 50:5	1Kir 50:5	1Móz 50:5	hibás; könyv ellenőrizve	1	61	F241-D19-BDBHIV
+H0001	12	Esth 11:32	Eszt 11:32	Eszt 11:32	1Kir 11:32	hibás; könyv ellenőrizve	1	163	F241-D19-BDBHIV
+H0006	4	Deuteronomy 20:22	5Móz 20:22	5Móz 20:22	5Móz 28:22	hibás; könyv ellenőrizve	1	55	F241-D19-BDBHIV
+H0056	3	1 Samuel 3:26	1Sám 3:26	1Sám 3:26	Ézs 3:26	hibás; könyv ellenőrizve	1	9	F241-D19-BDBHIV
+H0056	3	1Sam 24:4	1Sám 24:4	1Sám 24:4	Ézs 24:4	hibás; könyv ellenőrizve	1	10	F241-D19-BDBHIV
+H0113	6	Neh 1:11	Neh 1:11	Neh 1:11	2Sám 1:11	hibás; könyv ellenőrizve	1	190	F241-D19-BDBHIV
+H0138	5	Ezra 2:13	Ezsd 2:13	Ezsd 2:13	1Kir 2:13	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H0183	4	Deut 5:18	5Móz 5:18	5Móz 5:18	Ámós 5:18	hibás; könyv ellenőrizve	1	37	F241-D19-BDBHIV
+H0212	2	Exod 1:16	2Móz 1:16	2Móz 1:16	Ez 1:16	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H0312	2	Hosea 6:14	Hós 6:14	Hós 6:14	5Móz 6:14	hibás; könyv ellenőrizve	1	48	F241-D19-BDBHIV
+H0349	8	2Kin 6:13	2Kir 6:13	2Kir 6:13	2Móz 6:13	hibás; könyv ellenőrizve	1	49	F241-D19-BDBHIV
+H0398	7	2Sam 22:26	2Sám 22:26	2Sám 22:26	Zsolt 22:26	hibás; könyv ellenőrizve	1	138	F241-D19-BDBHIV
+H0410	4	Ezek 32:21	Ez 32:21	Ez 32:21	5Móz 32:21	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H0413	2	1 Samuel 3:22	1Sám 3:22	1Sám 3:22	Jób 3:22	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H0413	2	1 Samuel 5:26	1Sám 5:26	1Sám 5:26	Jób 5:26	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H0413	2	1 Samuel 29:19	1Sám 29:19	1Sám 29:19	Jób 29:19	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H0413	4	Deut 37:36	5Móz 37:36	5Móz 37:36	1Móz 37:36	hibás; könyv ellenőrizve	1	16	F241-D19-BDBHIV
+H0461	6	Ezek 10:18	Ez 10:18	Ez 10:18	Ezsd 10:18	hibás; könyv ellenőrizve	1	10	F241-D19-BDBHIV
+H0461	9	Ezek 8:16	Ez 8:16	Ez 8:16	Ezsd 8:16	hibás; könyv ellenőrizve	1	13	F241-D19-BDBHIV
+H0490	2	Job 27:18	Jób 27:18	Jób 27:18	5Móz 27:18	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H0517	3	Ruth 2:24	Ruth 2:24	Ruth 2:24	1Móz 2:24	hibás; könyv ellenőrizve	1	107	F241-D19-BDBHIV
+H0520	3	1 Kings 17:31	1Kir 17:31	1Kir 17:31	1Kir 7:31	hibás; könyv ellenőrizve	1	85	F241-D19-BDBHIV
+H0520	3	1 Kings 17:32	1Kir 17:32	1Kir 17:32	1Kir 7:32	hibás; könyv ellenőrizve	1	86	F241-D19-BDBHIV
+H0539	8	2Sam 20:19	2Sám 20:19	2Sám 20:19	2Krón 20:19	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H0567	4	Num 21:1	4Móz 21:1	4Móz 21:1	2Sám 21:1	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H0567	4	1Sam 21:2	1Sám 21:2	1Sám 21:2	2Sám 21:2	hibás; könyv ellenőrizve	1	42	F241-D19-BDBHIV
+H0595	2	Lev 20:5	3Móz 20:5	3Móz 20:5	1Móz 20:5	hibás; könyv ellenőrizve; másik szakaszban: 3	1	8	F241-D19-BDBHIV
+H0595	2	Psa 30:7	Zsolt 30:7	Zsolt 30:7	5Móz 30:7	hibás; könyv ellenőrizve; másik szakaszban: 3	1	66	F241-D19-BDBHIV
+H0622	5	Isa 40:11	Ézs 40:11	Ézs 40:11	Jer 40:11	hibás; könyv ellenőrizve	1	76	F241-D19-BDBHIV
+H0622	9	Habakkuk 1:25	Hab 1:25	Hab 1:25	Hab 1:15	hibás; könyv ellenőrizve	1	138	F241-D19-BDBHIV
+H0830	2	Job 2:8	Jób 2:8	Jób 2:8	1Sám 2:8	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H0834	24	Ruth 2:29	Ruth 2:29	Ruth 2:29	5Móz 2:29	hibás; könyv ellenőrizve	1	253	F241-D19-BDBHIV
+H0834	24	Ruth 8:12	Ruth 8:12	Ruth 8:12	5Móz 8:12	hibás; könyv ellenőrizve	1	254	F241-D19-BDBHIV
+H0834	24	Ruth 8:14	Ruth 8:14	Ruth 8:14	5Móz 8:14	hibás; könyv ellenőrizve	1	255	F241-D19-BDBHIV
+H0834	24	Ruth 9:1	Ruth 9:1	Ruth 9:1	5Móz 9:1	hibás; könyv ellenőrizve	1	256	F241-D19-BDBHIV
+H0926	6	Exod 5:1	2Móz 5:1	2Móz 5:1	Préd 5:1	hibás; könyv ellenőrizve	1	43	F241-D19-BDBHIV
+H0935	3	Genesis 30:88	1Móz 30:88	1Móz 30:88	1Móz 30:38	hibás; könyv ellenőrizve	1	43	F241-D19-BDBHIV
+H0954	6	Ezekiel 8:22	Ez 8:22	Ez 8:22	Ezsd 8:22	hibás; könyv ellenőrizve	1	31	F241-D19-BDBHIV
+H0957	2	Exod 29:19	2Móz 29:19	2Móz 29:19	Ez 29:19	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H1004	17			2Krón 10:26	2Kir 10:26	az angolban nincs meg	0		F241-D19-BDBHIV
+H1046	3	1Chr 11:27	1Krón 11:27	1Krón 11:27	Neh 11:27	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H1061	2	Neh 3:12	Neh 3:12	Neh 3:12	Náh 3:12	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H1097	10	Num 14:16	4Móz 14:16	4Móz 14:16	Ez 14:16	hibás; könyv ellenőrizve	1	34	F241-D19-BDBHIV
+H1104	11	Gen 11:7	1Móz 11:7	1Móz 11:7	5Móz 11:7	hibás; könyv ellenőrizve	1	79	F241-D19-BDBHIV
+H1121	14	Leviticus 7:83	3Móz 7:83	3Móz 7:83	4Móz 7:83	hibás; könyv ellenőrizve	1	360	F241-D19-BDBHIV
+H1129	18	Job 22:33	Jób 22:33	Jób 22:33	Jób 22:23	hibás; könyv ellenőrizve	1	258	F241-D19-BDBHIV
+H1157	6	Lam 9:10	JSir 9:10	Jób 9:10	Ámós 9:10	a szám áll, a könyv eltér vagy nem feloldható	0		F241-D19-BDBHIV
+H1241	6	1 Chronicles 21:33	1Krón 21:33	1Krón 21:33	1Krón 21:23	hibás; könyv ellenőrizve	1	82	F241-D19-BDBHIV
+H1245	6	Proverbs 7:28	Péld 7:28	Péld 7:28	Préd 7:28	hibás; könyv ellenőrizve	1	59	F241-D19-BDBHIV
+H1272	5	2Sam 21:11	2Sám 21:11	2Sám 21:11	1Sám 21:11	hibás; könyv ellenőrizve	1	54	F241-D19-BDBHIV
+H1285	6	Judg 8:33	Bír 8:33	Bír 8:33	Józs 8:33	hibás; könyv ellenőrizve	1	50	F241-D19-BDBHIV
+H1300	4	Exod 21:15	2Móz 21:15	2Móz 21:15	Ez 21:15	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H1309	3	1Kin 7:9	1Kir 7:9	1Kir 7:9	2Kir 7:9	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H1320	5	1Kin 4:34	1Kir 4:34	1Kir 4:34	2Kir 4:34	hibás; könyv ellenőrizve	1	46	F241-D19-BDBHIV
+H1330	2	Jer 8:13	Jer 8:13	Jer 8:13	Ámós 8:13	hibás; könyv ellenőrizve	1	30	F241-D19-BDBHIV
+H1438	5	Psa 7:5	Zsolt 7:5	Zsolt 7:5	5Móz 7:5	hibás; könyv ellenőrizve	1	32	F241-D19-BDBHIV
+H1504	10	Lam 3:24	JSir 3:24	Eszt 3:24	1Kir 3:24	a szám áll, a könyv eltér vagy nem feloldható	0		F241-D19-BDBHIV
+H1540	22	Job 33:6	Jób 33:6	Jób 33:6	Jer 33:6	hibás; könyv ellenőrizve	1	142	F241-D19-BDBHIV
+H1612	2	Song 8:9	Én 8:9	Én 8:9	5Móz 8:9	hibás; könyv ellenőrizve	1	50	F241-D19-BDBHIV
+H1616	2	Gen 15:16	1Móz 15:16	1Móz 15:16	4Móz 15:16	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H1653	2	Ezek 10:9	Ez 10:9	Ez 10:9	Ezsd 10:9	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H1663	2	1Sam 15:18	1Sám 15:18	1Sám 15:18	2Sám 15:18	hibás; könyv ellenőrizve	1	8	F241-D19-BDBHIV
+H1755	6	Jeremiah 45:18	Jer 45:18	Jer 45:18	Zsolt 45:18	hibás; könyv ellenőrizve	1	48	F241-D19-BDBHIV
+H1836	5	Est 4:14	Eszt 4:14	Eszt 4:14	Dán 4:14	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H1931	11	2Ki 33:23	2Kir 33:23	2Kir 33:23	2Krón 33:23	hibás; könyv ellenőrizve	1	89	F241-D19-BDBHIV
+H1931	13	Hosea 10:18	Hós 10:18	Hós 10:18	Péld 10:18	hibás; könyv ellenőrizve	1	108	F241-D19-BDBHIV
+H1931	13	Hosea 10:22	Hós 10:22	Hós 10:22	Péld 10:22	hibás; könyv ellenőrizve	1	109	F241-D19-BDBHIV
+H1931	13	Hosea 10:24	Hós 10:24	Hós 10:24	Péld 10:24	hibás; könyv ellenőrizve	1	110	F241-D19-BDBHIV
+H1931	13	Hosea 11:28	Hós 11:28	Hós 11:28	Péld 11:28	hibás; könyv ellenőrizve	1	111	F241-D19-BDBHIV
+H1931	13	Hos 19:21	Hós 19:21	Hós 19:21	Péld 19:21	hibás; könyv ellenőrizve	1	113	F241-D19-BDBHIV
+H1931	13	Hos 22:9	Hós 22:9	Hós 22:9	Péld 22:9	hibás; könyv ellenőrizve	1	114	F241-D19-BDBHIV
+H1931	13	Hos 24:12	Hós 24:12	Hós 24:12	Péld 24:12	hibás; könyv ellenőrizve	1	115	F241-D19-BDBHIV
+H1961	8	Hosea 2:33	Hós 2:33	Hós 2:33	1Sám 2:33	hibás; könyv ellenőrizve	1	217	F241-D19-BDBHIV
+H1961	11	Ezekiel 11:26	Ez 11:26	Ez 11:26	2Sám 11:26	hibás; könyv ellenőrizve	1	391	F241-D19-BDBHIV
+H1964	6	1Kin 6:1	1Kir 6:1	1Kir 6:1	Ézs 6:1	hibás; könyv ellenőrizve	1	36	F241-D19-BDBHIV
+H1984	20	Prov 12:18	Péld 12:18	Péld 12:18	Jób 12:18	hibás; könyv ellenőrizve	1	151	F241-D19-BDBHIV
+H1988	2	Judg 14:15	Bír 14:15	Bír 14:15	1Sám 14:15	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H1992	17	Isa 51:19	Ézs 51:19	Ézs 51:19	Jer 51:19	hibás; könyv ellenőrizve	1	85	F241-D19-BDBHIV
+H2063	10	Eccl 1:17	Préd 1:17	Préd 1:17	2Sám 1:17	hibás; könyv ellenőrizve	1	81	F241-D19-BDBHIV
+H2063	10	2Kin 4:43	2Kir 4:43	2Kir 4:43	5Móz 4:43	hibás; könyv ellenőrizve	1	88	F241-D19-BDBHIV
+H2063	14	Gen 7:1	1Móz 7:1	1Móz 7:1	3Móz 7:1	hibás; könyv ellenőrizve	1	130	F241-D19-BDBHIV
+H2063	15	Job 14:3	Jób 14:3	Jób 14:3	3Móz 14:3	hibás; könyv ellenőrizve	1	205	F241-D19-BDBHIV
+H2063	18	Job 38:2	Jób 38:2	Jób 38:2	Jer 38:2	hibás; könyv ellenőrizve	1	222	F241-D19-BDBHIV
+H2077	3	Ezek 34:15	Ez 34:15	Ez 34:15	2Móz 34:15	hibás; könyv ellenőrizve; másik szakaszban: 2	1	6	F241-D19-BDBHIV
+H2091	8	1 Chronicles 28:29	1Krón 28:29	1Krón 28:29	1Krón 28:19	hibás; könyv ellenőrizve	1	102	F241-D19-BDBHIV
+H2094	8	Eccl 12:2	Préd 12:2	Préd 12:2	Dán 12:2	hibás; könyv ellenőrizve	1	40	F241-D19-BDBHIV
+H2174	4	2Chr 2:6	2Krón 2:6	2Krón 2:6	1Krón 2:6	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H2224	3	Joel 4:8	Jóel 4:8	Jóel 4:8	Jón 4:8	hibás; könyv ellenőrizve	1	14	F241-D19-BDBHIV
+H2254	3	Ezek 22:25	Ez 22:25	Ez 22:25	2Móz 22:25	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H2365	2	1Sam 17:6	1Sám 17:6	1Sám 17:6	2Sám 17:6	hibás; könyv ellenőrizve	1	9	F241-D19-BDBHIV
+H2389	5	Exod 31:11	2Móz 31:11	2Móz 31:11	Jer 31:11	hibás; könyv ellenőrizve	1	26	F241-D19-BDBHIV
+H2398	7	Num 32:33	4Móz 32:33	4Móz 32:33	2Móz 32:33	hibás; könyv ellenőrizve	1	115	F241-D19-BDBHIV
+H2406	4	1 Chronicles 20:21	1Krón 20:21	1Krón 20:21	1Krón 21:21	hibás; könyv ellenőrizve	1	22	F241-D19-BDBHIV
+H2450	4	Judg 16:19	Bír 16:19	Bír 16:19	5Móz 16:19	hibás; könyv ellenőrizve	1	33	F241-D19-BDBHIV
+H2549	6	Lev 5:6	3Móz 5:6	3Móz 5:6	4Móz 5:6	hibás; könyv ellenőrizve	1	50	F241-D19-BDBHIV
+H2554	5	Exod 22:26	2Móz 22:26	2Móz 22:26	Ez 22:26	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H2572	5	Ezek 27:18	Ez 27:18	Ez 27:18	2Móz 27:18	hibás; könyv ellenőrizve	1	19	F241-D19-BDBHIV
+H2574	2	Ezekiel 47:48	Ez 47:48	Ez 47:48	Ez 47:18	hibás; könyv ellenőrizve	1	35	F241-D19-BDBHIV
+H2595	2	2Sam 13:19	2Sám 13:19	2Sám 13:19	1Sám 13:19	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H2625	2	Josh 1:4	Józs 1:4	Józs 1:4	Jóel 1:4	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H2645	5	Psa 3:8	Zsolt 3:8	Zsolt 3:8	2Krón 3:8	hibás; könyv ellenőrizve	1	10	F241-D19-BDBHIV
+H2645	5	Psalm 3:9	Zsolt 3:9	Zsolt 3:9	2Krón 3:9	hibás; könyv ellenőrizve	1	11	F241-D19-BDBHIV
+H2851	2	Ezekiel 26:26	Ez 26:26	Ez 26:26	Ez 26:16	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H2895	8	Est 1:19	Eszt 1:19	Eszt 1:19	1Móz 1:19	hibás; könyv ellenőrizve	1	42	F241-D19-BDBHIV
+H2902	3	Exod 22:28	2Móz 22:28	2Móz 22:28	Ez 22:28	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H2919	2	1Sam 1:21	1Sám 1:21	1Sám 1:21	2Sám 1:21	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H3045	10	Hosea 13:14	Hós 13:14	Hós 13:14	5Móz 13:14	hibás; könyv ellenőrizve	1	107	F241-D19-BDBHIV
+H3068	6	Genesis 21:83	1Móz 21:83	1Móz 21:83	1Móz 21:33	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H3077	6	Neh 12:10	Neh 12:10	Neh 12:10	2Kir 12:10	hibás; könyv ellenőrizve	1	51	F241-D19-BDBHIV
+H3091	7	Ezra 2:2	Ezsd 2:2	Ezsd 2:2	Józs 2:2	hibás; könyv ellenőrizve	1	53	F241-D19-BDBHIV
+H3091	12	2Chr 31:15	2Krón 31:15	2Krón 31:15	5Móz 31:15	hibás; könyv ellenőrizve	1	75	F241-D19-BDBHIV
+H3092	10	1Chr 15:24	1Krón 15:24	1Krón 15:24	1Kir 15:24	hibás; könyv ellenőrizve	1	21	F241-D19-BDBHIV
+H3117	12	Haggai 1:18	Hag 1:18	Hag 1:18	Sof 1:18	hibás; könyv ellenőrizve	1	124	F241-D19-BDBHIV
+H3196	2	Deut 32:18	5Móz 32:18	5Móz 32:18	Jób 32:18	hibás; könyv ellenőrizve	1	6	F241-D19-BDBHIV
+H3225	6	Psa 62:8	Zsolt 62:8	Zsolt 62:8	Ézs 62:8	hibás; könyv ellenőrizve	1	38	F241-D19-BDBHIV
+H3245	3	Ezra 7:9	Ezsd 7:9	Ezsd 7:9	1Kir 7:9	hibás; könyv ellenőrizve	1	38	F241-D19-BDBHIV
+H3254	11	Numbers 25:25	4Móz 25:25	4Móz 25:25	4Móz 22:25	hibás; könyv ellenőrizve	1	196	F241-D19-BDBHIV
+H3254	11	Judges 2:31	Bír 2:31	Bír 2:31	Bír 2:21	hibás; könyv ellenőrizve	1	202	F241-D19-BDBHIV
+H3289	3	Nah 7:5	Náh 7:5	Náh 7:5	Ézs 7:5	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H3356	2	Deut 24:12	5Móz 24:12	5Móz 24:12	1Krón 24:12	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H3372	3	Prov 31:30	Péld 31:30	Péld 31:30	1Móz 31:30	hibás; könyv ellenőrizve	2	23,287	F241-D19-BDBHIV
+H3381	8	1 Samuel 1:38	1Sám 1:38	1Sám 1:38	1Kir 1:38	hibás; könyv ellenőrizve	1	100	F241-D19-BDBHIV
+H3381	12	Psa 49:15	Zsolt 49:15	Zsolt 49:15	Jer 49:15	hibás; könyv ellenőrizve	1	139	F241-D19-BDBHIV
+H3381	27	1Kin 6:32	1Kir 6:32	1Kir 6:32	2Kir 6:32	hibás; könyv ellenőrizve	1	236	F241-D19-BDBHIV
+H3384	15	Isa 30:20	Ézs 30:20	Ézs 30:20	Jób 30:20	hibás; könyv ellenőrizve	1	68	F241-D19-BDBHIV
+H3427	10	Jeremiah 34:23	Jer 34:23	Jer 34:23	2Krón 34:23	hibás; könyv ellenőrizve	1	281	F241-D19-BDBHIV
+H3467	12	Jer 36:29	Jer 36:29	Jer 36:29	Ez 36:29	hibás; könyv ellenőrizve	1	232	F241-D19-BDBHIV
+H3489	3	Job 4:21	Jób 4:21	Jób 4:21	Bír 4:21	hibás; könyv ellenőrizve	1	16	F241-D19-BDBHIV
+H3498	4	1 Chronicles 22:20	1Krón 22:20	1Krón 22:20	1Krón 24:20	hibás; könyv ellenőrizve	1	59	F241-D19-BDBHIV
+H3498	5	2Chr 18:4	2Krón 18:4	2Krón 18:4	1Krón 18:4	hibás; könyv ellenőrizve	1	76	F241-D19-BDBHIV
+H3499	4	Jer 36:9	Jer 36:9	Jer 36:9	2Krón 36:9	hibás; könyv ellenőrizve	1	30	F241-D19-BDBHIV
+H3518	3	Prov 21:18	Péld 21:18	Péld 21:18	2Sám 21:18	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H3588	32	1Ki 47:18	1Kir 47:18	1Kir 47:18	1Móz 47:18	hibás; könyv ellenőrizve	1	578	F241-D19-BDBHIV
+H3651	19	Isa 51:6	Ézs 51:6	Ézs 51:6	Jer 51:6	hibás; könyv ellenőrizve	1	262	F241-D19-BDBHIV
+H3669	7	Hosea 12:8	Hós 12:8	Hós 12:8	Józs 12:8	hibás; könyv ellenőrizve	1	85	F241-D19-BDBHIV
+H3742	14	Isa 6:2	Ézs 6:2	Ézs 6:2	2Sám 6:2	hibás; könyv ellenőrizve	1	36	F241-D19-BDBHIV
+H3789	6	Jeremiah 38:29	Jer 38:29	Jer 38:29	Jer 36:29	hibás; könyv ellenőrizve	1	49	F241-D19-BDBHIV
+H3789	8	Judg 18:4	Bír 18:4	Bír 18:4	Józs 18:4	hibás; könyv ellenőrizve	1	95	F241-D19-BDBHIV
+H3820	23	Psalm 24:17	Zsolt 24:17	Zsolt 24:17	Péld 24:17	hibás; könyv ellenőrizve	1	403	F241-D19-BDBHIV
+H3836	2	Joel 1:7	Jóel 1:7	Jóel 1:7	Zak 1:7	hibás; könyv ellenőrizve	1	7	F241-D19-BDBHIV
+H3847	11	1Sam 1:24	1Sám 1:24	1Sám 1:24	2Sám 1:24	hibás; könyv ellenőrizve	1	111	F241-D19-BDBHIV
+H3915	5	Psalm 16:17	Zsolt 16:17	Zsolt 16:17	Zsolt 16:7	hibás; könyv ellenőrizve	1	121	F241-D19-BDBHIV
+H3940	2	Job 12:5	Jób 12:5	Jób 12:5	Zak 12:5	hibás; könyv ellenőrizve	1	22	F241-D19-BDBHIV
+H3947	12	Genesis 16:21	1Móz 16:21	1Móz 16:21	Ez 16:21	hibás; könyv ellenőrizve	1	112	F241-D19-BDBHIV
+H3988	5	Exod 20:24	2Móz 20:24	2Móz 20:24	Ez 20:24	hibás; könyv ellenőrizve	1	52	F241-D19-BDBHIV
+H4069	2	Exod 18:19	2Móz 18:19	2Móz 18:19	Ez 18:19	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H4116	10	Judg 2:17	Bír 2:17	Bír 2:17	2Móz 2:17	hibás; könyv ellenőrizve; másik szakaszban: 11	1	99	F241-D19-BDBHIV
+H4148	4	Ezek 1:2	Ez 1:2	Ez 1:2	Péld 1:2	hibás; könyv ellenőrizve	1	21	F241-D19-BDBHIV
+H4186	5	Exod 34:13	2Móz 34:13	2Móz 34:13	Ez 34:13	hibás; könyv ellenőrizve	1	28	F241-D19-BDBHIV
+H4191	10	Deut 17:2	5Móz 17:2	5Móz 17:2	2Móz 17:2	hibás; könyv ellenőrizve	1	98	F241-D19-BDBHIV
+H4191	11	Numbers 17:35	4Móz 17:35	4Móz 17:35	1Sám 17:35	hibás; könyv ellenőrizve	1	181	F241-D19-BDBHIV
+H4191	18	Joshua 17:50	Józs 17:50	Józs 17:50	1Sám 17:50	hibás; könyv ellenőrizve	1	294	F241-D19-BDBHIV
+H4196	16	Judg 22:28	Bír 22:28	Bír 22:28	Józs 22:28	hibás; könyv ellenőrizve; másik szakaszban: 17	1	121	F241-D19-BDBHIV
+H4306	2	1Chr 6:26	1Krón 6:26	1Krón 6:26	2Krón 6:26	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H4306	2	Psa 28:3	Zsolt 28:3	Zsolt 28:3	Péld 28:3	hibás; könyv ellenőrizve	1	38	F241-D19-BDBHIV
+H4310	8	Job 35:25	Jób 35:25	Jób 35:25	Jób 38:25	hibás; könyv ellenőrizve	1	175	F241-D19-BDBHIV
+H4325	4	Leviticus 12:32	3Móz 12:32	3Móz 12:32	3Móz 11:32	hibás; könyv ellenőrizve	1	80	F241-D19-BDBHIV
+H4325	4	Leviticus 12:34	3Móz 12:34	3Móz 12:34	3Móz 11:34	hibás; könyv ellenőrizve	1	81	F241-D19-BDBHIV
+H4421	2	Ezekiel 32:37	Ez 32:37	Ez 32:37	Ez 32:27	hibás; könyv ellenőrizve	1	104	F241-D19-BDBHIV
+H4428	9	Eccl 15:26	Préd 15:26	Préd 15:26	1Kir 15:26	hibás; könyv ellenőrizve	1	147	F241-D19-BDBHIV
+H4480	21	Esther 6:23	Eszt 6:23	Eszt 6:23	2Krón 6:23	hibás; könyv ellenőrizve	1	484	F241-D19-BDBHIV
+H4490	2	Dan 1:5	Dán 1:5	Dán 1:5	1Sám 1:5	hibás; könyv ellenőrizve	1	16	F241-D19-BDBHIV
+H4634	6	Num 23:4	4Móz 23:4	4Móz 23:4	1Sám 23:4	hibás; könyv ellenőrizve	1	18	F241-D19-BDBHIV
+H4672	22	Eccl 25:8	Préd 25:8	Préd 25:8	1Sám 25:8	hibás; könyv ellenőrizve	1	266	F241-D19-BDBHIV
+H4676	5	2Kin 14:23	2Kir 14:23	2Kir 14:23	1Kir 14:23	hibás; könyv ellenőrizve	1	35	F241-D19-BDBHIV
+H4686	5	1Sam 22:1	1Sám 22:1	1Sám 22:1	2Sám 22:1	hibás; könyv ellenőrizve	1	20	F241-D19-BDBHIV
+H4726	5	Ezek 13:1	Ez 13:1	Ez 13:1	Zak 13:1	hibás; könyv ellenőrizve	1	16	F241-D19-BDBHIV
+H4758	5	1Chr 11:23	1Krón 11:23	1Krón 11:23	Ez 11:23	hibás; könyv ellenőrizve	1	55	F241-D19-BDBHIV
+H4791	3	Job 5:18	Jób 5:18	Jób 5:18	Bír 5:18	hibás; könyv ellenőrizve	1	7	F241-D19-BDBHIV
+H4803	7	Ezra 9:20	Ezsd 9:20	Ezsd 9:20	Ezsd 9:2	hibás; könyv ellenőrizve	1	14	F241-D19-BDBHIV
+H4818	2	Judg 4:13	Bír 4:13	Bír 4:13	Jer 4:13	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H4829	2	Isa 34:14	Ézs 34:14	Ézs 34:14	Ez 34:14	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H4908	2	Ex 46:6	2Móz 46:6	2Móz 46:6	Zsolt 46:6	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H4908	5	Isa 46:5	Ézs 46:5	Ézs 46:5	Zsolt 46:5	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H4941	8	Ezekiel 16:68	Ez 16:68	Ez 16:68	Ez 16:38	hibás; könyv ellenőrizve	1	89	F241-D19-BDBHIV
+H5019	2	Ezekiel 29:30	Ez 29:30	Ez 29:30	Ez 29:20	hibás; könyv ellenőrizve	1	30	F241-D19-BDBHIV
+H5034	2	Neh 3:6	Neh 3:6	Neh 3:6	Náh 3:6	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H5046	3	Gen 21:6	1Móz 21:6	1Móz 21:6	Ézs 21:6	hibás; könyv ellenőrizve	1	68	F241-D19-BDBHIV
+H5090	4	1Chr 25:11	1Krón 25:11	1Krón 25:11	2Krón 25:11	hibás; könyv ellenőrizve	1	24	F241-D19-BDBHIV
+H5117	14	1Kin 10:26	1Kir 10:26	1Kir 10:26	1Sám 10:26	hibás; könyv ellenőrizve	1	156	F241-D19-BDBHIV
+H5158	4	1Ki 23:6	1Kir 23:6	1Kir 23:6	2Kir 23:6	hibás; könyv ellenőrizve; másik szakaszban: 5	1	113	F241-D19-BDBHIV
+H5158	4	2Sam 23:12	2Sám 23:12	2Sám 23:12	2Kir 23:12	hibás; könyv ellenőrizve; másik szakaszban: 5	1	114	F241-D19-BDBHIV
+H5197	7	Exod 21:2	2Móz 21:2	2Móz 21:2	Ez 21:2	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H5221	12	1Kin 8:28	1Kir 8:28	1Kir 8:28	2Kir 8:28	hibás; könyv ellenőrizve	1	116	F241-D19-BDBHIV
+H5234	15	Isa 19:4	Ézs 19:4	Ézs 19:4	Jer 19:4	hibás; könyv ellenőrizve	1	64	F241-D19-BDBHIV
+H5275	2	Judg 9:13	Bír 9:13	Bír 9:13	Józs 9:13	hibás; könyv ellenőrizve	1	18	F241-D19-BDBHIV
+H5337	8	Micah 4:30	Mik 4:30	Mik 4:30	Mik 4:10	hibás; könyv ellenőrizve	1	18	F241-D19-BDBHIV
+H5381	5	Lev 25:6	3Móz 25:6	3Móz 25:6	2Kir 25:6	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H5399	2	Gen 3:8	1Móz 3:8	1Móz 3:8	Jób 3:8	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H5456	2	Isaiah 44:46	Ézs 44:46	Ézs 44:46	Ézs 44:16	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H5462	8	1Chr 9:20	1Krón 9:20	1Krón 9:20	2Krón 9:20	hibás; könyv ellenőrizve	1	52	F241-D19-BDBHIV
+H5493	10	1 Kings 3:31	1Kir 3:31	1Kir 3:31	1Kir 2:31	hibás; könyv ellenőrizve	1	128	F241-D19-BDBHIV
+H5511	2	Judg 2:10	Bír 2:10	Bír 2:10	Józs 2:10	hibás; könyv ellenőrizve	1	6	F241-D19-BDBHIV
+H5518	5	Ezek 27:3	Ez 27:3	Ez 27:3	2Móz 27:3	hibás; könyv ellenőrizve	1	26	F241-D19-BDBHIV
+H5532	3	Eccl 22:22	Préd 22:22	Préd 22:22	Jób 22:22	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H5532	6	Num 22:20	4Móz 22:20	4Móz 22:20	Jób 22:20	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H5553	3	Isa 42:11	Ézs 42:11	Ézs 42:11	Zsolt 42:11	hibás; könyv ellenőrizve	1	32	F241-D19-BDBHIV
+H5560	2	Exod 29:9	2Móz 29:9	2Móz 29:9	4Móz 29:9	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H5592	2	Hab 2:15	Hab 2:15	Hab 2:15	Sof 2:15	hibás; könyv ellenőrizve	1	3	F241-D19-BDBHIV
+H5619	5	Ezek 19:13	Ez 19:13	Ez 19:13	2Móz 19:13	hibás; könyv ellenőrizve	1	22	F241-D19-BDBHIV
+H5650	7	Jeremiah 47:28	Jer 47:28	Jer 47:28	Jer 46:28	hibás; könyv ellenőrizve	1	226	F241-D19-BDBHIV
+H5656	7	2 Chronicles 31:33	2Krón 31:33	2Krón 31:33	2Krón 31:3	hibás; könyv ellenőrizve	1	88	F241-D19-BDBHIV
+H5656	7	2 Chronicles 31:39	2Krón 31:39	2Krón 31:39	2Krón 31:3	hibás; könyv ellenőrizve	1	90	F241-D19-BDBHIV
+H5656	7	2 Chronicles 31:43	2Krón 31:43	2Krón 31:43	2Krón 31:3	hibás; könyv ellenőrizve	1	91	F241-D19-BDBHIV
+H5674	12	Numbers 6:50	4Móz 6:50	4Móz 6:50	4Móz 6:5	hibás; könyv ellenőrizve	1	95	F241-D19-BDBHIV
+H5674	68	Psalm 88:39	Zsolt 88:39	Zsolt 88:39	Zsolt 89:39	hibás; könyv ellenőrizve	1	431	F241-D19-BDBHIV
+H5676	3	1Kin 14:5	1Kir 14:5	1Kir 14:5	1Sám 14:5	hibás; könyv ellenőrizve; másik szakaszban: 6	1	78	F241-D19-BDBHIV
+H5768	2	2Kin 8:2	2Kir 8:2	2Kir 8:2	Zsolt 8:2	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H5769	12	1 Chronicles 26:34	1Krón 26:34	1Krón 26:34	1Krón 16:34	hibás; könyv ellenőrizve	1	160	F241-D19-BDBHIV
+H5769	12	1 Chronicles 26:41	1Krón 26:41	1Krón 26:41	1Krón 16:41	hibás; könyv ellenőrizve	1	161	F241-D19-BDBHIV
+H5771	2	Exodus 21:43	2Móz 21:43	2Móz 21:43	2Móz 28:43	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H5774	6	Deut 32:11	5Móz 32:11	5Móz 32:11	Ez 32:11	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H5774	18	1Sam 14:28	1Sám 14:28	1Sám 14:28	Ézs 14:28	hibás; könyv ellenőrizve	1	44	F241-D19-BDBHIV
+H5826	3	Deut 32:8	5Móz 32:8	5Móz 32:8	2Krón 32:8	hibás; könyv ellenőrizve; másik szakaszban: 5	1	46	F241-D19-BDBHIV
+H5871	4	1Chr 19:7	1Krón 19:7	1Krón 19:7	Józs 19:7	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H5973	12	2Sam 26:16	2Sám 26:16	2Sám 26:16	2Krón 26:16	hibás; könyv ellenőrizve	1	232	F241-D19-BDBHIV
+H5975	48	2Ki 31:2	2Kir 31:2	2Kir 31:2	2Krón 31:2	hibás; könyv ellenőrizve	1	263	F241-D19-BDBHIV
+H6031	21	Ezekiel 8:21	Ez 8:21	Ez 8:21	Ezsd 8:21	hibás; könyv ellenőrizve	1	97	F241-D19-BDBHIV
+H6213	33	Ezekiel 12:35	Ez 12:35	Ez 12:35	2Móz 12:35	hibás; könyv ellenőrizve	1	407	F241-D19-BDBHIV
+H6213	33	Ezekiel 12:38	Ez 12:38	Ez 12:38	2Móz 12:38	hibás; könyv ellenőrizve	1	408	F241-D19-BDBHIV
+H6218	5	2Kin 25:8	2Kir 25:8	2Kir 25:8	3Móz 25:8	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H6240	35	Nah 5:14	Náh 5:14	Náh 5:14	Neh 5:14	hibás; könyv ellenőrizve	1	53	F241-D19-BDBHIV
+H6340	6	Est 3:3	Eszt 3:3	Eszt 3:3	Jóel 3:3	hibás; könyv ellenőrizve	1	15	F241-D19-BDBHIV
+H6440	61	2Ki 36:12	2Kir 36:12	2Kir 36:12	2Krón 36:12	hibás; könyv ellenőrizve	1	486	F241-D19-BDBHIV
+H6440	71	Zech 17:3	Zak 17:3	Zak 17:3	4Móz 17:3	hibás; könyv ellenőrizve	1	639	F241-D19-BDBHIV
+H6440	71	Zech 17:5	Zak 17:5	Zak 17:5	4Móz 17:5	hibás; könyv ellenőrizve	1	640	F241-D19-BDBHIV
+H6459	2	Exod 4:16	2Móz 4:16	2Móz 4:16	5Móz 4:16	hibás; könyv ellenőrizve	1	8	F241-D19-BDBHIV
+H6544	4	Ezek 32:25	Ez 32:25	Ez 32:25	2Móz 32:25	hibás; könyv ellenőrizve	1	10	F241-D19-BDBHIV
+H6586	3	Ezek 10:13	Ez 10:13	Ez 10:13	Ezsd 10:13	hibás; könyv ellenőrizve	1	8	F241-D19-BDBHIV
+H6607	2	Ezekiel 4:22	Ez 4:22	Ez 4:22	2Krón 4:22	hibás; könyv ellenőrizve	1	49	F241-D19-BDBHIV
+H6607	2	1Kin 17:20	1Kir 17:20	1Kir 17:20	Péld 17:20	hibás; könyv ellenőrizve	1	78	F241-D19-BDBHIV
+H6622	2	Genesis 40:41	1Móz 40:41	1Móz 40:41	1Móz 40:21	hibás; könyv ellenőrizve	1	1	F241-D19-BDBHIV
+H6635	14	1 Samuel 7:27	1Sám 7:27	1Sám 7:27	2Sám 7:27	hibás; könyv ellenőrizve	1	161	F241-D19-BDBHIV
+H6679	3	Hosea 9:13	Hós 9:13	Hós 9:13	Józs 9:13	hibás; könyv ellenőrizve	1	21	F241-D19-BDBHIV
+H6778	2	2 Samuel 12:40	2Sám 12:40	2Sám 12:40	1Krón 12:40	hibás; könyv ellenőrizve	1	6	F241-D19-BDBHIV
+H6779	4	Isa 5:6	Ézs 5:6	Ézs 5:6	Jób 5:6	hibás; könyv ellenőrizve	1	18	F241-D19-BDBHIV
+H6828	2	Jeremiah 26:26	Jer 26:26	Jer 26:26	Jer 25:26	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H6828	2	Ezekiel 25:23	Ez 25:23	Ez 25:23	Péld 25:23	hibás; könyv ellenőrizve	1	24	F241-D19-BDBHIV
+H6881	2	Dan 19:41	Dán 19:41	Dán 19:41	Józs 19:41	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H6895	3	Lev 24:11	3Móz 24:11	3Móz 24:11	4Móz 24:11	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H6913	2	Exod 32:23	2Móz 32:23	2Móz 32:23	Ez 32:23	hibás; könyv ellenőrizve	1	11	F241-D19-BDBHIV
+H6942	21	Exod 36:23	2Móz 36:23	2Móz 36:23	Ez 36:23	hibás; könyv ellenőrizve	1	82	F241-D19-BDBHIV
+H6965	66	Job 9:6	Jób 9:6	Jób 9:6	1Kir 9:6	hibás; könyv ellenőrizve	1	382	F241-D19-BDBHIV
+H6965	76	Neh 4:6	Neh 4:6	Neh 4:6	Ruth 4:6	hibás; könyv ellenőrizve	1	436	F241-D19-BDBHIV
+H6965	76	Ezek 41:11	Ez 41:11	Ez 41:11	Zsolt 41:11	hibás; könyv ellenőrizve (2 előfordulás)	2	461,462	F241-D19-BDBHIV
+H6965	76	Deut 12:5	5Móz 12:5	5Móz 12:5	Zsolt 12:5	hibás; könyv ellenőrizve	1	489	F241-D19-BDBHIV
+H6965	76	1Kin 8:29	1Kir 8:29	1Kir 8:29	Józs 8:29	hibás; könyv ellenőrizve	1	500	F241-D19-BDBHIV
+H6965	76	Ezek 43:7	Ez 43:7	Ez 43:7	1Móz 43:7	hibás; könyv ellenőrizve	1	508	F241-D19-BDBHIV
+H7084	2	2Chr 4:19	2Krón 4:19	2Krón 4:19	1Krón 4:19	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H7092	4	Deuteronomy 15:80	5Móz 15:80	5Móz 15:80	5Móz 15:8	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H7105	4	Isa 1:11	Ézs 1:11	Ézs 1:11	Jóel 1:11	hibás; könyv ellenőrizve	1	23	F241-D19-BDBHIV
+H7131	3	1Sam 17:14	1Sám 17:14	1Sám 17:14	4Móz 17:14	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H7138	7	Exod 22:5	2Móz 22:5	2Móz 22:5	Ez 22:5	hibás; könyv ellenőrizve	1	28	F241-D19-BDBHIV
+H7200	4	1Sam 32:31	1Sám 32:31	1Sám 32:31	1Móz 32:31	hibás; könyv ellenőrizve	1	39	F241-D19-BDBHIV
+H7200	4	1Sam 46:30	1Sám 46:30	1Sám 46:30	1Móz 46:30	hibás; könyv ellenőrizve	1	43	F241-D19-BDBHIV
+H7200	4	1Sam 48:11	1Sám 48:11	1Sám 48:11	1Móz 48:11	hibás; könyv ellenőrizve	1	44	F241-D19-BDBHIV
+H7223	4			Préd 17:10	1Krón 17:10	az angolban nincs meg	1	33	F241-D19-BDBHIV
+H7230	3	Lev 27:16	3Móz 27:16	3Móz 27:16	Ez 27:16	hibás; könyv ellenőrizve	1	18	F241-D19-BDBHIV
+H7243	4	Ezra 10:14	Ezsd 10:14	Ezsd 10:14	Ez 10:14	hibás; könyv ellenőrizve	1	41	F241-D19-BDBHIV
+H7291	13	Proverbs 13:31	Péld 13:31	Péld 13:31	Péld 13:21	hibás; könyv ellenőrizve; másik szakaszban: 14	1	121	F241-D19-BDBHIV
+H7307	10	Song 2:17	Én 2:17	Én 2:17	Préd 2:17	hibás; könyv ellenőrizve	1	66	F241-D19-BDBHIV
+H7311	31	Ezekiel 4:20	Ez 4:20	Ez 4:20	3Móz 4:20	hibás; könyv ellenőrizve	1	214	F241-D19-BDBHIV
+H7356	8	2Kin 3:26	2Kir 3:26	2Kir 3:26	1Kir 3:26	hibás; könyv ellenőrizve	1	86	F241-D19-BDBHIV
+H7386	4	Psa 4:3	Zsolt 4:3	Zsolt 4:3	2Kir 4:3	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H7462	3	Isaiah 27:20	Ézs 27:20	Ézs 27:20	Ézs 27:10	hibás; könyv ellenőrizve	1	4	F241-D19-BDBHIV
+H7489	10	Dan 11:27	Dán 11:27	Dán 11:27	2Sám 11:27	hibás; könyv ellenőrizve; másik szakaszban: 11	1	72	F241-D19-BDBHIV
+H7503	16	Job 5:18	Jób 5:18	Jób 5:18	2Móz 5:18	hibás; könyv ellenőrizve	1	60	F241-D19-BDBHIV
+H7597	2	Ezek 3:2	Ez 3:2	Ez 3:2	Ezsd 3:2	hibás; könyv ellenőrizve	1	7	F241-D19-BDBHIV
+H7617	8	1Sam 30:8	1Sám 30:8	1Sám 30:8	2Krón 30:8	hibás; könyv ellenőrizve	1	43	F241-D19-BDBHIV
+H7651	7	Job 42:19	Jób 42:19	Jób 42:19	Jób 42:9	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H7651	15	Genesis 23:25	1Móz 23:25	1Móz 23:25	1Móz 23:2	hibás; könyv ellenőrizve	1	76	F241-D19-BDBHIV
+H7676	4	Exod 23:12	2Móz 23:12	2Móz 23:12	3Móz 23:12	hibás; könyv ellenőrizve	1	40	F241-D19-BDBHIV
+H7676	10	Lev 28:8	3Móz 28:8	3Móz 28:8	4Móz 28:8	hibás; könyv ellenőrizve	1	102	F241-D19-BDBHIV
+H7704	19	Micah 5:2	Mik 5:2	Mik 5:2	Neh 5:2	hibás; könyv ellenőrizve	1	158	F241-D19-BDBHIV
+H7723	3	Hosea 5:11	Hós 5:11	Hós 5:11	5Móz 5:11	hibás; könyv ellenőrizve	1	11	F241-D19-BDBHIV
+H7723	6	Deut 5:17	5Móz 5:17	5Móz 5:17	Ézs 5:17	hibás; könyv ellenőrizve	1	35	F241-D19-BDBHIV
+H7725	22	Hosea 3:15	Hós 3:15	Hós 3:15	2Sám 3:15	hibás; könyv ellenőrizve	1	253	F241-D19-BDBHIV
+H7725	58	2Sam 26:23	2Sám 26:23	2Sám 26:23	1Sám 26:23	hibás; könyv ellenőrizve	1	668	F241-D19-BDBHIV
+H7725	65	Jeremiah 46:39	Jer 46:39	Jer 46:39	Jer 49:39	hibás; könyv ellenőrizve	1	726	F241-D19-BDBHIV
+H7760	4	Deut 45:7	5Móz 45:7	5Móz 45:7	1Móz 45:7	hibás; könyv ellenőrizve	1	28	F241-D19-BDBHIV
+H7760	6	Lev 40:15	3Móz 40:15	3Móz 40:15	1Móz 40:15	hibás; könyv ellenőrizve	1	43	F241-D19-BDBHIV
+H7794	2	Hosea 12:2	Hós 12:2	Hós 12:2	1Sám 12:2	hibás; könyv ellenőrizve	1	5	F241-D19-BDBHIV
+H7794	2	Deut 5:18	5Móz 5:18	5Móz 5:18	Neh 5:18	hibás; könyv ellenőrizve	1	10	F241-D19-BDBHIV
+H7819	7	2Chr 9:15	2Krón 9:15	2Krón 9:15	3Móz 9:15	hibás; könyv ellenőrizve (2 előfordulás)	2	62,64	F241-D19-BDBHIV
+H7819	9	Isa 37:30	Ézs 37:30	Ézs 37:30	1Móz 37:30	hibás; könyv ellenőrizve; másik szakaszban: 12	1	69	F241-D19-BDBHIV
+H7832	7	1Sam 6:21	1Sám 6:21	1Sám 6:21	2Sám 6:21	hibás; könyv ellenőrizve	1	25	F241-D19-BDBHIV
+H7857	4	Ezek 11:11	Ez 11:11	Ez 11:11	Dán 11:11	hibás; könyv ellenőrizve	1	21	F241-D19-BDBHIV
+H7911	6	Zech 11:17	Zak 11:17	Zak 11:17	Jób 11:17	hibás; könyv ellenőrizve	1	27	F241-D19-BDBHIV
+H7919	10	Hosea 9:14	Hós 9:14	Hós 9:14	Dán 9:14	hibás; könyv ellenőrizve	1	64	F241-D19-BDBHIV
+H7927	3	Genesis 33:47	1Móz 33:47	1Móz 33:47	1Móz 33:17	hibás; könyv ellenőrizve	1	8	F241-D19-BDBHIV
+H7967	19	Neh 3:15	Neh 3:15	Neh 3:15	1Krón 3:15	hibás; könyv ellenőrizve	1	26	F241-D19-BDBHIV
+H7992	2	2Sam 23:18	2Sám 23:18	2Sám 23:18	1Krón 23:18	hibás; könyv ellenőrizve; másik szakaszban: 3	1	16	F241-D19-BDBHIV
+H7998	4	Isa 8:1	Ézs 8:1	Ézs 8:1	Józs 8:1	hibás; könyv ellenőrizve	1	30	F241-D19-BDBHIV
+H8034	5	Dan 22:14	Dán 22:14	Dán 22:14	5Móz 22:14	hibás; könyv ellenőrizve	1	93	F241-D19-BDBHIV
+H8034	5	Dan 22:19	Dán 22:19	Dán 22:19	5Móz 22:19	hibás; könyv ellenőrizve	1	94	F241-D19-BDBHIV
+H8040	3	Judg 19:27	Bír 19:27	Bír 19:27	Józs 19:27	hibás; könyv ellenőrizve	1	9	F241-D19-BDBHIV
+H8045	6	2Kin 14:16	2Kir 14:16	2Kir 14:16	2Sám 14:16	hibás; könyv ellenőrizve	1	47	F241-D19-BDBHIV
+H8083	6	Jer 14:15	Jer 14:15	Jer 14:15	1Móz 14:15	hibás; könyv ellenőrizve	1	11	F241-D19-BDBHIV
+H8104	5	Proverbs 21:33	Péld 21:33	Péld 21:33	Péld 21:23	hibás; könyv ellenőrizve; másik szakaszban: 6	1	45	F241-D19-BDBHIV
+H8121	13	Exod 6:5	2Móz 6:5	2Móz 6:5	Préd 6:5	hibás; könyv ellenőrizve	1	61	F241-D19-BDBHIV
+H8144	2	Num 4:3	4Móz 4:3	4Móz 4:3	Én 4:3	hibás; könyv ellenőrizve	1	12	F241-D19-BDBHIV
+H8147	7	Zechariah 3:18	Zak 3:18	Zak 3:18	1Kir 3:18	hibás; könyv ellenőrizve	1	40	F241-D19-BDBHIV
+H8179	11	Psalm 100:19	Zsolt 100:19	Zsolt 100:19	Zsolt 107:19	hibás; könyv ellenőrizve; másik szakaszban: 12	1	141	F241-D19-BDBHIV
+H8193	4	Psalm 16:14	Zsolt 16:14	Zsolt 16:14	Péld 16:14	hibás; könyv ellenőrizve	1	73	F241-D19-BDBHIV
+H8259	5	1Chr 21:21	1Krón 21:21	1Krón 21:21	4Móz 21:21	hibás; könyv ellenőrizve	1	29	F241-D19-BDBHIV
+H8275	2	1Chr 5:2	1Krón 5:2	1Krón 5:2	Eszt 5:2	hibás; könyv ellenőrizve (2 előfordulás)	2	1,3	F241-D19-BDBHIV
+H8334	3	2Sam 13:9	2Sám 13:9	2Sám 13:9	2Krón 13:9	hibás; könyv ellenőrizve	1	9	F241-D19-BDBHIV
+H8384	4	Neh 8:13	Neh 8:13	Neh 8:13	Jer 8:13	hibás; könyv ellenőrizve	1	37	F241-D19-BDBHIV
+H8478	10	Dan 18:4	Dán 18:4	Dán 18:4	1Móz 18:4	hibás; könyv ellenőrizve	1	47	F241-D19-BDBHIV
+H8478	10	Dan 21:15	Dán 21:15	Dán 21:15	1Móz 21:15	hibás; könyv ellenőrizve	1	48	F241-D19-BDBHIV
+H8478	10	Dan 24:2	Dán 24:2	Dán 24:2	1Móz 24:2	hibás; könyv ellenőrizve	1	49	F241-D19-BDBHIV
+H8539	3	Exod 5:7	2Móz 5:7	2Móz 5:7	Préd 5:7	hibás; könyv ellenőrizve	1	11	F241-D19-BDBHIV
+H8559	5	2Chr 3:9	2Krón 3:9	2Krón 3:9	1Krón 3:9	hibás; könyv ellenőrizve	1	8	F241-D19-BDBHIV
+H8628	3	Jer 7:18	Jer 7:18	Jer 7:18	Bír 7:18	hibás; könyv ellenőrizve	1	2	F241-D19-BDBHIV
+H9004	6	Dan 23:22	Dán 23:22	Dán 23:22	2Kir 23:22	hibás; könyv ellenőrizve; másik szakaszban: 7	1	42	F241-D19-BDBHIV
+H9005	43	Hab 41:47	Hab 41:47	Hab 41:47	1Móz 41:47	hibás; könyv ellenőrizve	1	1226	F241-D19-BDBHIV
+H9009	14	1Ki 45:14	1Kir 45:14	1Kir 45:14	Ez 45:14	hibás; könyv ellenőrizve; másik szakaszban: 15	1	260	F241-D19-BDBHIV
+H9009	14	1Ki 45:16	1Kir 45:16	1Kir 45:16	Ez 45:16	hibás; könyv ellenőrizve; másik szakaszban: 15	1	261	F241-D19-BDBHIV
+H0779	3	1 Samuel 26:29	1Sám 26:29	1Sám 26:29	1Sám 26:19	hibás; könyv ellenőrizve	1	35	F241-D19-BDBHIV
+H7843	9	Prov 57:1	Péld 57:1	Péld 57:1	Zsolt 57:1	hibás; könyv ellenőrizve; másik szakaszban: 10	1	135	F241-D19-BDBHIV
+H7843	9	Prov 58:1	Péld 58:1	Péld 58:1	Zsolt 58:1	hibás; könyv ellenőrizve; másik szakaszban: 10	1	136	F241-D19-BDBHIV
+H7843	9	Prov 59:1	Péld 59:1	Péld 59:1	Zsolt 59:1	hibás; könyv ellenőrizve; másik szakaszban: 10	1	137	F241-D19-BDBHIV
+H7843	8	18:25	Ézs 18:25	Ézs 18:25	2Kir 18:25	hibás; könyv ellenőrizve	1	101	F241-D19-BDBHIV
+H0006	4	21:18	Péld 21:18	Péld 21:18	Péld 21:28	hibás; könyv ellenőrizve	1	87	F241-BDB-HIV-KETKEZES
+H0006	8	Ezek 22:17	Ez 22:17	Ez 22:17	Ez 22:27	hibás; könyv ellenőrizve	1	164	F241-BDB-HIV-KETKEZES
+H0006	8	Job 12:13	Jób 12:13	Jób 12:13	Jób 12:23	hibás; könyv ellenőrizve	1	171	F241-BDB-HIV-KETKEZES
+H0011	3	Job 28:32	Jób 28:32	Jób 28:32	Jób 28:22	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H0157	5	Prov 17:1	Péld 17:1	Péld 17:1	Péld 17:17	hibás; könyv ellenőrizve	1	87	F241-BDB-HIV-KETKEZES
+H0157	6	1Sam 1:23	1Sám 1:23	1Sám 1:23	Ézs 1:23	hibás; könyv ellenőrizve	1	102	F241-BDB-HIV-KETKEZES
+H0157	6	Hosea 4:13	Hós 4:13	Hós 4:13	Hós 4:18	hibás; könyv ellenőrizve	1	131	F241-BDB-HIV-KETKEZES
+H0247	5	Isaiah 50:12	Ézs 50:12	Ézs 50:12	Ézs 50:11	hibás; könyv ellenőrizve	1	24	F241-BDB-HIV-KETKEZES
+H0303	2	Judges 1:37	Bír 1:37	Bír 1:37	Bír 1:31	hibás; könyv ellenőrizve	0		F241-BDB-HIV-KETKEZES
+H0430	15	149:9	Zsolt 149:9	Zsolt 149:9	Zsolt 108:14	hibás; könyv ellenőrizve	1	272	F241-BDB-HIV-KETKEZES
+H0446	5	17:3	1Sám 17:3	1Sám 17:3	1Sám 17:13	hibás; könyv ellenőrizve	1	11	F241-BDB-HIV-KETKEZES
+H0475	5	12:12	Neh 12:12	Neh 12:12	Neh 12:22	hibás; könyv ellenőrizve	1	8	F241-BDB-HIV-KETKEZES
+H0500	2	3:37	4Móz 3:37	4Móz 3:37	4Móz 32:37	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H0518	9	Psa 121:2	Zsolt 121:2	Zsolt 121:2	Zsolt 131:2	hibás; könyv ellenőrizve	1	120	F241-BDB-HIV-KETKEZES
+H0595	2	Gen 24:14	1Móz 24:14	1Móz 24:14	1Móz 24:13	hibás; könyv ellenőrizve; másik szakaszban: 3	1	88	F241-BDB-HIV-KETKEZES
+H0622	4	Josh 2:16	Józs 2:16	Józs 2:16	Jóel 2:16	hibás; könyv ellenőrizve	1	34	F241-BDB-HIV-KETKEZES
+H0653	3	Jer 23:18	Jer 23:18	Jer 23:18	Jer 23:12	hibás; könyv ellenőrizve	1	10	F241-BDB-HIV-KETKEZES
+H0705	8	2Chron 22:20	2Krón 22:20	2Krón 22:20	2Krón 22:2	hibás; könyv ellenőrizve	1	43	F241-BDB-HIV-KETKEZES
+H0713	4	35:8	2Móz 35:8	2Móz 35:8	2Móz 35:6	hibás; könyv ellenőrizve	1	10	F241-BDB-HIV-KETKEZES
+H0727	13	7:84	4Móz 7:84	4Móz 7:84	4Móz 7:89	hibás; könyv ellenőrizve	1	65	F241-BDB-HIV-KETKEZES
+H0739	4	1Chr 11:26	1Krón 11:26	1Krón 11:26	1Krón 11:22	hibás; könyv ellenőrizve	1	5	F241-BDB-HIV-KETKEZES
+H0776	11	Exodus 14:34	2Móz 14:34	2Móz 14:34	3Móz 14:34	hibás; könyv ellenőrizve	1	117	F241-BDB-HIV-KETKEZES
+H0784	2	Num 21:23	4Móz 21:23	4Móz 21:23	4Móz 21:28	hibás; könyv ellenőrizve	1	7	F241-BDB-HIV-KETKEZES
+H0784	3	2Kin 23:1	2Kir 23:1	2Kir 23:1	2Kir 23:11	hibás; könyv ellenőrizve	1	26	F241-BDB-HIV-KETKEZES
+H0802	2	Genesis 2:33	1Móz 2:33	1Móz 2:33	1Móz 2:23	hibás; könyv ellenőrizve	1	1	F241-BDB-HIV-KETKEZES
+H0819	3	32:23	2Krón 32:23	2Krón 32:23	2Krón 33:23	hibás; könyv ellenőrizve	1	10	F241-BDB-HIV-KETKEZES
+H0842	4	Deut 16:1	5Móz 16:1	5Móz 16:1	5Móz 16:21	hibás; könyv ellenőrizve	1	17	F241-BDB-HIV-KETKEZES
+H0842	5	Jer 17:20	Jer 17:20	Jer 17:20	Jer 17:2	hibás; könyv ellenőrizve	1	31	F241-BDB-HIV-KETKEZES
+H0935	22	Exod 10:14	2Móz 10:14	2Móz 10:14	Zsolt 74:5	hibás; könyv ellenőrizve	1	326	F241-BDB-HIV-KETKEZES
+H0953	6	40:13	1Móz 40:13	1Móz 40:13	1Móz 40:15	hibás; könyv ellenőrizve	1	47	F241-BDB-HIV-KETKEZES
+H0977	12	13:12	1Sám 13:12	1Sám 13:12	1Sám 13:2	hibás; könyv ellenőrizve	1	116	F241-BDB-HIV-KETKEZES
+H0977	16	Exodus 18:28	2Móz 18:28	2Móz 18:28	2Móz 18:25	hibás; könyv ellenőrizve	1	130	F241-BDB-HIV-KETKEZES
+H0982	10	Deut 28:32	5Móz 28:32	5Móz 28:32	5Móz 28:52	hibás; könyv ellenőrizve	1	53	F241-BDB-HIV-KETKEZES
+H0990	3	15:19	Jób 15:19	Jób 15:19	Jób 32:19	hibás; könyv ellenőrizve	1	29	F241-BDB-HIV-KETKEZES
+H0995	21	Isa 10:12	Ézs 10:12	Ézs 10:12	Ézs 10:13	hibás; könyv ellenőrizve	1	71	F241-BDB-HIV-KETKEZES
+H1004	4	Song 1:7	Én 1:7	Én 1:7	Én 1:17	hibás; könyv ellenőrizve	1	53	F241-BDB-HIV-KETKEZES
+H1022	2	17:51	1Sám 17:51	1Sám 17:51	1Sám 17:58	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H1058	10	Jer 31:25	Jer 31:25	Jer 31:25	Jer 31:15	hibás; könyv ellenőrizve	1	146	F241-BDB-HIV-KETKEZES
+H1157	5	2 Samuel 6:26	2Sám 6:26	2Sám 6:26	2Sám 6:16	hibás; könyv ellenőrizve	1	16	F241-BDB-HIV-KETKEZES
+H1157	8	11:4	Jer 11:4	Jer 11:4	Jer 11:14	hibás; könyv ellenőrizve	1	60	F241-BDB-HIV-KETKEZES
+H1197	6	Lam 2:5	JSir 2:5	Ézs 2:5	Ézs 2:3	a szám áll, a könyv eltér vagy nem feloldható	0		F241-BDB-HIV-KETKEZES
+H1214	4	Isa 10:19	Ézs 10:19	Ézs 10:19	Ézs 38:12	hibás; könyv ellenőrizve	1	26	F241-BDB-HIV-KETKEZES
+H1241	4	Gen 12:6	1Móz 12:6	1Móz 12:6	1Móz 12:16	hibás; könyv ellenőrizve	1	20	F241-BDB-HIV-KETKEZES
+H1245	13	Psa 37:22	Zsolt 37:22	Zsolt 37:22	Zsolt 37:32	hibás; könyv ellenőrizve	1	164	F241-BDB-HIV-KETKEZES
+H1272	5	21:21	1Móz 21:21	1Móz 21:21	1Móz 31:21	hibás; könyv ellenőrizve	1	23	F241-BDB-HIV-KETKEZES
+H1272	8	1Chr 8:18	1Krón 8:18	1Krón 8:18	1Krón 8:13	hibás; könyv ellenőrizve	1	88	F241-BDB-HIV-KETKEZES
+H1272	8	Prov 19:16	Péld 19:16	Péld 19:16	Péld 19:26	hibás; könyv ellenőrizve	1	90	F241-BDB-HIV-KETKEZES
+H1314	3	Isaiah 39:9	Ézs 39:9	Ézs 39:9	Ézs 39:2	hibás; könyv ellenőrizve	1	11	F241-BDB-HIV-KETKEZES
+H1396	4	2Sam 1:24	2Sám 1:24	2Sám 1:24	2Sám 1:23	hibás; könyv ellenőrizve	1	8	F241-BDB-HIV-KETKEZES
+H1419	9	2Kin 5:12	2Kir 5:12	2Kir 5:12	2Kir 5:13	hibás; könyv ellenőrizve	1	66	F241-BDB-HIV-KETKEZES
+H1419	13	Ezek 17:8	Ez 17:8	Ez 17:8	Ez 17:3	hibás; könyv ellenőrizve	1	172	F241-BDB-HIV-KETKEZES
+H1431	10	Ezek 9:6	Ez 9:6	Ez 9:6	Ezsd 9:6	hibás; könyv ellenőrizve	1	29	F241-BDB-HIV-KETKEZES
+H1474	2	Josh 20:9	Józs 20:9	Józs 20:9	Józs 20:8	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H1478	3	Job 10:13	Jób 10:13	Jób 10:13	Jób 10:18	hibás; könyv ellenőrizve	1	31	F241-BDB-HIV-KETKEZES
+H1484	2	Nahum 2:14	Náh 2:14	Náh 2:14	Náh 2:13	hibás; könyv ellenőrizve	1	3	F241-BDB-HIV-KETKEZES
+H1486	3	Joshua 16:11	Józs 16:11	Józs 16:11	Józs 16:1	hibás; könyv ellenőrizve	1	25	F241-BDB-HIV-KETKEZES
+H1486	7	Neh 1:11	Neh 1:11	Neh 1:11	Neh 11:1	hibás; könyv ellenőrizve	1	66	F241-BDB-HIV-KETKEZES
+H1486	10	1:17	Jón 1:17	Jón 1:17	Jón 1:7	hibás; könyv ellenőrizve	1	71	F241-BDB-HIV-KETKEZES
+H1568	16	2 Kings 10:38	2Kir 10:38	2Kir 10:38	2Kir 10:33	hibás; könyv ellenőrizve	1	102	F241-BDB-HIV-KETKEZES
+H1571	3	Genesis 3:27	1Móz 3:27	1Móz 3:27	1Móz 3:22	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H1696	15	Neh 9:18	Neh 9:18	Neh 9:18	Neh 9:13	hibás; könyv ellenőrizve	1	273	F241-BDB-HIV-KETKEZES
+H1732	4	1Kin 14:13	1Kir 14:13	1Kir 14:13	1Kir 14:31	hibás; könyv ellenőrizve	1	88	F241-BDB-HIV-KETKEZES
+H1818	8	Psa 31:10	Zsolt 31:10	Zsolt 31:10	Zsolt 30:10	hibás; könyv ellenőrizve	1	123	F241-BDB-HIV-KETKEZES
+H1869	5	Psa 91:3	Zsolt 91:3	Zsolt 91:3	Zsolt 91:13	hibás; könyv ellenőrizve	1	37	F241-BDB-HIV-KETKEZES
+H1869	7	Jer 51:8	Jer 51:8	Jer 51:8	Jer 51:3	hibás; könyv ellenőrizve	1	54	F241-BDB-HIV-KETKEZES
+H1869	7	Psalm 7:18	Zsolt 7:18	Zsolt 7:18	Zsolt 7:13	hibás; könyv ellenőrizve	1	57	F241-BDB-HIV-KETKEZES
+H1877	2	Prov 21:25	Péld 21:25	Péld 21:25	Péld 27:25	hibás; könyv ellenőrizve	1	6	F241-BDB-HIV-KETKEZES
+H1961	3	Deut 26:10	5Móz 26:10	5Móz 26:10	5Móz 26:19	hibás; könyv ellenőrizve	1	55	F241-BDB-HIV-KETKEZES
+H1961	5	Isaiah 14:34	Ézs 14:34	Ézs 14:34	Ézs 14:24	hibás; könyv ellenőrizve	1	92	F241-BDB-HIV-KETKEZES
+H1961	10	Ex 12:80	2Móz 12:80	2Móz 12:80	2Móz 12:30	hibás; könyv ellenőrizve	1	299	F241-BDB-HIV-KETKEZES
+H1961	11	17:19	2Krón 17:19	2Krón 17:19	2Krón 17:10	hibás; könyv ellenőrizve	1	351	F241-BDB-HIV-KETKEZES
+H1961	11	35:25	1Móz 35:25	1Móz 35:25	1Móz 35:5	hibás; könyv ellenőrizve	1	349	F241-BDB-HIV-KETKEZES
+H1961	15	Gen 27:32	1Móz 27:32	1Móz 27:32	1Móz 27:23	hibás; könyv ellenőrizve; másik szakaszban: 16	1	420	F241-BDB-HIV-KETKEZES
+H1961	21	Gen 12:15	1Móz 12:15	1Móz 12:15	1Móz 12:16	hibás; könyv ellenőrizve	1	464	F241-BDB-HIV-KETKEZES
+H1961	28	20:25	2Sám 20:25	2Sám 20:25	2Sám 20:26	hibás; könyv ellenőrizve	1	546	F241-BDB-HIV-KETKEZES
+H1964	3	Isa 38:17	Ézs 38:17	Ézs 38:17	Ézs 39:7	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H1980	8	1Sam 23:17	1Sám 23:17	1Sám 23:17	1Sám 23:27	hibás; könyv ellenőrizve	1	49	F241-BDB-HIV-KETKEZES
+H1980	17	Hosea 14:3	Hós 14:3	Hós 14:3	Hós 14:7	hibás; könyv ellenőrizve	1	506	F241-BDB-HIV-KETKEZES
+H1980	33	Job 29:8	Jób 29:8	Jób 29:8	Jób 29:3	hibás; könyv ellenőrizve	1	687	F241-BDB-HIV-KETKEZES
+H2086	2	Malachi 4:19	Mal 4:19	Mal 4:19	Mal 3:19	hibás; könyv ellenőrizve	1	7	F241-BDB-HIV-KETKEZES
+H2142	37	89:5	Zsolt 89:5	Zsolt 89:5	Zsolt 89:51	hibás; könyv ellenőrizve	1	208	F241-BDB-HIV-KETKEZES
+H2181	3	Genesis 38:34	1Móz 38:34	1Móz 38:34	1Móz 38:24	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H2206	3	Psalm 133:4	Zsolt 133:4	Zsolt 133:4	Zsolt 133:2	hibás; könyv ellenőrizve	1	18	F241-BDB-HIV-KETKEZES
+H2224	5	Nahum 3:7	Náh 3:7	Náh 3:7	Náh 3:17	hibás; könyv ellenőrizve	1	17	F241-BDB-HIV-KETKEZES
+H2236	9	Num 19:18	4Móz 19:18	4Móz 19:18	4Móz 19:13	hibás; könyv ellenőrizve	1	43	F241-BDB-HIV-KETKEZES
+H2318	5	Psalm 51:21	Zsolt 51:21	Zsolt 51:21	Zsolt 51:12	hibás; könyv ellenőrizve	1	6	F241-BDB-HIV-KETKEZES
+H2388	28	2Sam 11:5	2Sám 11:5	2Sám 11:5	2Sám 15:5	hibás; könyv ellenőrizve	1	145	F241-BDB-HIV-KETKEZES
+H2543	5	Genesis 30:48	1Móz 30:48	1Móz 30:48	1Móz 30:43	hibás; könyv ellenőrizve	1	23	F241-BDB-HIV-KETKEZES
+H2583	3	Exodus 13:26	2Móz 13:26	2Móz 13:26	2Móz 13:20	hibás; könyv ellenőrizve	1	11	F241-BDB-HIV-KETKEZES
+H2617	16	41:11	Zsolt 41:11	Zsolt 41:11	Zsolt 40:11	hibás; könyv ellenőrizve	1	151	F241-BDB-HIV-KETKEZES
+H2648	3	Psalm 31:28	Zsolt 31:28	Zsolt 31:28	Zsolt 31:23	hibás; könyv ellenőrizve	1	3	F241-BDB-HIV-KETKEZES
+H2717	11	Ezekiel 19:17	Ez 19:17	Ez 19:17	Ez 19:7	hibás; könyv ellenőrizve	1	41	F241-BDB-HIV-KETKEZES
+H2803	15	Gen 31:13	1Móz 31:13	1Móz 31:13	1Móz 31:15	hibás; könyv ellenőrizve	1	118	F241-BDB-HIV-KETKEZES
+H2891	12	Leviticus 12:28	3Móz 12:28	3Móz 12:28	3Móz 13:28	hibás; könyv ellenőrizve	1	78	F241-BDB-HIV-KETKEZES
+H2896	34	Proverbs 2:28	Péld 2:28	Péld 2:28	Péld 2:20	hibás; könyv ellenőrizve	1	355	F241-BDB-HIV-KETKEZES
+H2981	2	Zech 8:2	Zak 8:2	Zak 8:2	Zak 8:12	hibás; könyv ellenőrizve	1	15	F241-BDB-HIV-KETKEZES
+H3027	7	Lev 21:9	3Móz 21:9	3Móz 21:9	3Móz 21:19	hibás; könyv ellenőrizve	1	164	F241-BDB-HIV-KETKEZES
+H3027	7	Isaiah 49:29	Ézs 49:29	Ézs 49:29	Ézs 49:22	hibás; könyv ellenőrizve	1	152	F241-BDB-HIV-KETKEZES
+H3027	28	11:4	2Sám 11:4	2Sám 11:4	2Sám 11:14	hibás; könyv ellenőrizve	1	374	F241-BDB-HIV-KETKEZES
+H3045	9	Deut 1:29	5Móz 1:29	5Móz 1:29	5Móz 1:39	hibás; könyv ellenőrizve	1	104	F241-BDB-HIV-KETKEZES
+H3045	30	Ezek 20:1	Ez 20:1	Ez 20:1	Ez 20:11	hibás; könyv ellenőrizve	1	369	F241-BDB-HIV-KETKEZES
+H3045	30	Job 38:2	Jób 38:2	Jób 38:2	Jób 38:3	hibás; könyv ellenőrizve	1	378	F241-BDB-HIV-KETKEZES
+H3045	30	Psalm 16:14	Zsolt 16:14	Zsolt 16:14	Zsolt 25:14	hibás; könyv ellenőrizve	1	361	F241-BDB-HIV-KETKEZES
+H3068	10	19:10	2Kir 19:10	2Kir 19:10	2Kir 19:19	hibás; könyv ellenőrizve	1	79	F241-BDB-HIV-KETKEZES
+H3117	24	29:10	1Móz 29:10	1Móz 29:10	1Móz 29:20	hibás; könyv ellenőrizve	1	333	F241-BDB-HIV-KETKEZES
+H3117	45	20:2	Ez 20:2	Ez 20:2	Ez 30:2	hibás; könyv ellenőrizve	1	677	F241-BDB-HIV-KETKEZES
+H3117	45	Numbers 28:34	4Móz 28:34	4Móz 28:34	4Móz 28:24	hibás; könyv ellenőrizve	1	670	F241-BDB-HIV-KETKEZES
+H3117	45	Malachi 1:17	Mal 1:17	Mal 1:17	Mal 3:17	hibás; könyv ellenőrizve	1	658	F241-BDB-HIV-KETKEZES
+H3205	5	Jer 31:18	Jer 31:18	Jer 31:18	Jer 31:8	hibás; könyv ellenőrizve	1	50	F241-BDB-HIV-KETKEZES
+H3220	13	Isa 11:5	Ézs 11:5	Ézs 11:5	Ézs 11:15	hibás; könyv ellenőrizve	1	113	F241-BDB-HIV-KETKEZES
+H3220	15	Ezek 10:19	Ez 10:19	Ez 10:19	2Móz 10:19	hibás; könyv ellenőrizve	1	136	F241-BDB-HIV-KETKEZES
+H3245	3	89:8	Zsolt 89:8	Zsolt 89:8	Zsolt 104:8	hibás; könyv ellenőrizve	1	24	F241-BDB-HIV-KETKEZES
+H3254	7	Joshua 23:18	Józs 23:18	Józs 23:18	Józs 23:13	hibás; könyv ellenőrizve	1	64	F241-BDB-HIV-KETKEZES
+H3254	10	23:23	Péld 23:23	Péld 23:23	Péld 23:28	hibás; könyv ellenőrizve	1	143	F241-BDB-HIV-KETKEZES
+H3254	11	10:16	Bír 10:16	Bír 10:16	Bír 10:6	hibás; könyv ellenőrizve	1	205	F241-BDB-HIV-KETKEZES
+H3254	11	18:20	1Móz 18:20	1Móz 18:20	1Móz 18:29	hibás; könyv ellenőrizve	1	149	F241-BDB-HIV-KETKEZES
+H3254	11	33:3	2Krón 33:3	2Krón 33:3	2Krón 33:8	hibás; könyv ellenőrizve	1	225	F241-BDB-HIV-KETKEZES
+H3303	2	Cant 4:17	Én 4:17	Én 4:17	Én 4:7	hibás; könyv ellenőrizve	1	22	F241-BDB-HIV-KETKEZES
+H3318	4	21:22	3Móz 21:22	3Móz 21:22	3Móz 21:12	hibás; könyv ellenőrizve	1	43	F241-BDB-HIV-KETKEZES
+H3318	8	1Sam 25:27	1Sám 25:27	1Sám 25:27	1Sám 25:37	hibás; könyv ellenőrizve	1	140	F241-BDB-HIV-KETKEZES
+H3318	10	Judg 11:26	Bír 11:26	Bír 11:26	Bír 11:36	hibás; könyv ellenőrizve; másik szakaszban: 11	1	209	F241-BDB-HIV-KETKEZES
+H3318	12	38:9	Jób 38:9	Jób 38:9	Jób 38:8	hibás; könyv ellenőrizve	1	240	F241-BDB-HIV-KETKEZES
+H3318	19	Jeremiah 26:33	Jer 26:33	Jer 26:33	Jer 26:23	hibás; könyv ellenőrizve	1	406	F241-BDB-HIV-KETKEZES
+H3318	42	Numbers 17:28	4Móz 17:28	4Móz 17:28	4Móz 17:23	hibás; könyv ellenőrizve	1	635	F241-BDB-HIV-KETKEZES
+H3318	43	15:3	Jób 15:3	Jób 15:3	Jób 15:13	hibás; könyv ellenőrizve	1	637	F241-BDB-HIV-KETKEZES
+H3318	44	Jeremiah 5:44	Jer 5:44	Jer 5:44	Jer 51:44	hibás; könyv ellenőrizve	1	648	F241-BDB-HIV-KETKEZES
+H3368	4	24:1	Péld 24:1	Péld 24:1	Péld 24:4	hibás; könyv ellenőrizve	1	17	F241-BDB-HIV-KETKEZES
+H3368	7	1:11	1Kir 1:11	1Kir 1:11	1Kir 10:11	hibás; könyv ellenőrizve	1	28	F241-BDB-HIV-KETKEZES
+H3377	2	Hosea 5:18	Hós 5:18	Hós 5:18	Hós 5:13	hibás; könyv ellenőrizve	1	1	F241-BDB-HIV-KETKEZES
+H3379	3	1 Kings 13:83	1Kir 13:83	1Kir 13:83	1Kir 13:33	hibás; könyv ellenőrizve	1	10	F241-BDB-HIV-KETKEZES
+H3381	31	Ezekiel 26:30	Ez 26:30	Ez 26:30	Ez 26:20	hibás; könyv ellenőrizve	1	303	F241-BDB-HIV-KETKEZES
+H3381	34	1 Samuel 30:34	1Sám 30:34	1Sám 30:34	1Sám 30:24	hibás; könyv ellenőrizve	1	323	F241-BDB-HIV-KETKEZES
+H3423	5	Josh 18:13	Józs 18:13	Józs 18:13	Józs 18:3	hibás; könyv ellenőrizve	1	41	F241-BDB-HIV-KETKEZES
+H3426	6	Lam 1:2	JSir 1:2	Jób 1:2	Jób 1:12	a szám áll, a könyv eltér vagy nem feloldható	0		F241-BDB-HIV-KETKEZES
+H3426	6	Psalm 14:22	Zsolt 14:22	Zsolt 14:22	Zsolt 14:2	hibás; könyv ellenőrizve	1	58	F241-BDB-HIV-KETKEZES
+H3427	10	Jeremiah 21:23	Jer 21:23	Jer 21:23	Jer 21:13	hibás; könyv ellenőrizve	1	256	F241-BDB-HIV-KETKEZES
+H3474	8	3:5	Péld 3:5	Péld 3:5	Péld 3:6	hibás; könyv ellenőrizve	1	37	F241-BDB-HIV-KETKEZES
+H3499	4	3:12	Józs 3:12	Józs 3:12	Józs 13:12	hibás; könyv ellenőrizve	1	19	F241-BDB-HIV-KETKEZES
+H3513	4	2Sam 13:23	2Sám 13:23	2Sám 13:23	2Sám 13:25	hibás; könyv ellenőrizve	1	21	F241-BDB-HIV-KETKEZES
+H3556	2	Num 24:12	4Móz 24:12	4Móz 24:12	4Móz 24:17	hibás; könyv ellenőrizve	1	8	F241-BDB-HIV-KETKEZES
+H3576	6	Ezek 13:9	Ez 13:9	Ez 13:9	Ez 13:19	hibás; könyv ellenőrizve	1	16	F241-BDB-HIV-KETKEZES
+H3588	19	Genesis 2:28	1Móz 2:28	1Móz 2:28	1Móz 2:23	hibás; könyv ellenőrizve	1	363	F241-BDB-HIV-KETKEZES
+H3627	3	Neh 13:18	Neh 13:18	Neh 13:18	Neh 13:8	hibás; könyv ellenőrizve	1	19	F241-BDB-HIV-KETKEZES
+H3627	5	Num 35:32	4Móz 35:32	4Móz 35:32	4Móz 35:22	hibás; könyv ellenőrizve	1	82	F241-BDB-HIV-KETKEZES
+H3627	5	50:20	Jer 50:20	Jer 50:20	Jer 51:20	hibás; könyv ellenőrizve	1	120	F241-BDB-HIV-KETKEZES
+H3627	9	1Sam 8:22	1Sám 8:22	1Sám 8:22	1Sám 8:12	hibás; könyv ellenőrizve	1	146	F241-BDB-HIV-KETKEZES
+H3639	4	Ezekiel 34:39	Ez 34:39	Ez 34:39	Ez 34:29	hibás; könyv ellenőrizve	1	30	F241-BDB-HIV-KETKEZES
+H3701	5	Prov 18:19	Péld 18:19	Péld 18:19	Péld 8:19	hibás; könyv ellenőrizve	1	42	F241-BDB-HIV-KETKEZES
+H3709	2	Job 13:31	Jób 13:31	Jób 13:31	Jób 13:21	hibás; könyv ellenőrizve	1	7	F241-BDB-HIV-KETKEZES
+H3766	4	1Kin 8:34	1Kir 8:34	1Kir 8:34	1Kir 8:54	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H3782	4	Jer 46:13	Jer 46:13	Jer 46:13	Jer 46:12	hibás; könyv ellenőrizve	1	15	F241-BDB-HIV-KETKEZES
+H3789	3	Psalm 87:8	Zsolt 87:8	Zsolt 87:8	Zsolt 87:6	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H3789	7	Est 9:13	Eszt 9:13	Eszt 9:13	Eszt 9:23	hibás; könyv ellenőrizve	1	76	F241-BDB-HIV-KETKEZES
+H3808	4	Job 3:1	Jób 3:1	Jób 3:1	Jób 3:11	hibás; könyv ellenőrizve	1	20	F241-BDB-HIV-KETKEZES
+H3808	5	Genesis 29:49	1Móz 29:49	1Móz 29:49	1Móz 24:49	hibás; könyv ellenőrizve	1	71	F241-BDB-HIV-KETKEZES
+H3808	8	Isa 44:9	Ézs 44:9	Ézs 44:9	Ézs 44:19	hibás; könyv ellenőrizve	1	159	F241-BDB-HIV-KETKEZES
+H3844	2	Jer 22:26	Jer 22:26	Jer 22:26	Jer 22:20	hibás; könyv ellenőrizve; másik szakaszban: 3	1	33	F241-BDB-HIV-KETKEZES
+H3847	5	35:18	Zsolt 35:18	Zsolt 35:18	Zsolt 109:18	hibás; könyv ellenőrizve	1	71	F241-BDB-HIV-KETKEZES
+H3852	3	Jer 48:4	Jer 48:4	Jer 48:4	Jer 48:45	hibás; könyv ellenőrizve	1	25	F241-BDB-HIV-KETKEZES
+H3915	6	Isa 16:8	Ézs 16:8	Ézs 16:8	Ézs 16:3	hibás; könyv ellenőrizve	1	134	F241-BDB-HIV-KETKEZES
+H3920	4	12:8	Bír 12:8	Bír 12:8	Bír 12:5	hibás; könyv ellenőrizve	1	21	F241-BDB-HIV-KETKEZES
+H3925	4	20:8	5Móz 20:8	5Móz 20:8	5Móz 20:18	hibás; könyv ellenőrizve	1	92	F241-BDB-HIV-KETKEZES
+H3947	21	2Sam 8:3	2Sám 8:3	2Sám 8:3	2Sám 8:8	hibás; könyv ellenőrizve	1	206	F241-BDB-HIV-KETKEZES
+H3967	7	1Chr 25:9	1Krón 25:9	1Krón 25:9	2Krón 25:9	hibás; könyv ellenőrizve	1	108	F241-BDB-HIV-KETKEZES
+H4069	2	3:8	2Móz 3:8	2Móz 3:8	2Móz 3:3	hibás; könyv ellenőrizve; másik szakaszban: 3	1	6	F241-BDB-HIV-KETKEZES
+H4133	4	Lev 26:18	3Móz 26:18	3Móz 26:18	3Móz 26:13	hibás; könyv ellenőrizve	1	20	F241-BDB-HIV-KETKEZES
+H4186	5	Genesis 10:39	1Móz 10:39	1Móz 10:39	1Móz 10:30	hibás; könyv ellenőrizve	1	18	F241-BDB-HIV-KETKEZES
+H4191	5	Job 12:22	Jób 12:22	Jób 12:22	Jób 12:2	hibás; könyv ellenőrizve	1	76	F241-BDB-HIV-KETKEZES
+H4191	11	12:36	2Móz 12:36	2Móz 12:36	2Móz 12:33	hibás; könyv ellenőrizve	1	166	F241-BDB-HIV-KETKEZES
+H4191	11	Genesis 20:19	1Móz 20:19	1Móz 20:19	1Móz 20:7	hibás; könyv ellenőrizve	1	161	F241-BDB-HIV-KETKEZES
+H4191	19	Deut 9:10	5Móz 9:10	5Móz 9:10	5Móz 13:11	hibás; könyv ellenőrizve	1	301	F241-BDB-HIV-KETKEZES
+H4332	4	Dan 1:5	Dán 1:5	Dán 1:5	Dán 1:6	hibás; könyv ellenőrizve	1	3	F241-BDB-HIV-KETKEZES
+H4421	2	2Sam 10:3	2Sám 10:3	2Sám 10:3	2Sám 10:13	hibás; könyv ellenőrizve	1	131	F241-BDB-HIV-KETKEZES
+H4428	2	Gen 14:7	1Móz 14:7	1Móz 14:7	1Móz 36:31	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H4471	6	50:3	1Móz 50:3	1Móz 50:3	1Móz 50:13	hibás; könyv ellenőrizve	1	8	F241-BDB-HIV-KETKEZES
+H4557	3	Ecclesiastes 6:18	Préd 6:18	Préd 6:18	Préd 6:12	hibás; könyv ellenőrizve	1	41	F241-BDB-HIV-KETKEZES
+H4687	2	Numbers 15:81	4Móz 15:81	4Móz 15:81	4Móz 15:31	hibás; könyv ellenőrizve	1	5	F241-BDB-HIV-KETKEZES
+H4713	4	43:22	1Móz 43:22	1Móz 43:22	1Móz 43:32	hibás; könyv ellenőrizve	1	26	F241-BDB-HIV-KETKEZES
+H4872	2	Josh 8:13	Józs 8:13	Józs 8:13	Józs 8:31	hibás; könyv ellenőrizve	1	87	F241-BDB-HIV-KETKEZES
+H5002	3	24:6	4Móz 24:6	4Móz 24:6	4Móz 24:16	hibás; könyv ellenőrizve	1	4	F241-BDB-HIV-KETKEZES
+H5015	5	Neh 7:34	Neh 7:34	Neh 7:34	Neh 7:33	hibás; könyv ellenőrizve	1	8	F241-BDB-HIV-KETKEZES
+H5019	2	Jer 49:8	Jer 49:8	Jer 49:8	Jer 49:28	hibás; könyv ellenőrizve	1	44	F241-BDB-HIV-KETKEZES
+H5045	7	18:3	Józs 18:3	Józs 18:3	Józs 18:13	hibás; könyv ellenőrizve	1	92	F241-BDB-HIV-KETKEZES
+H5048	6	Jer 31:29	Jer 31:29	Jer 31:29	Jer 31:39	hibás; könyv ellenőrizve	1	44	F241-BDB-HIV-KETKEZES
+H5060	4	30:20	2Móz 30:20	2Móz 30:20	2Móz 30:29	hibás; könyv ellenőrizve	1	23	F241-BDB-HIV-KETKEZES
+H5068	6	Ezra 1:4	Ezsd 1:4	Ezsd 1:4	Ezsd 1:6	hibás; könyv ellenőrizve	1	25	F241-BDB-HIV-KETKEZES
+H5090	4	1 Chronicles 20:12	1Krón 20:12	1Krón 20:12	1Krón 20:1	hibás; könyv ellenőrizve	1	23	F241-BDB-HIV-KETKEZES
+H5090	6	Exod 10:3	2Móz 10:3	2Móz 10:3	2Móz 10:13	hibás; könyv ellenőrizve	1	26	F241-BDB-HIV-KETKEZES
+H5159	4	Deuteronomy 21:28	5Móz 21:28	5Móz 21:28	5Móz 21:23	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H5186	8	2Chr 1:14	2Krón 1:14	2Krón 1:14	2Krón 1:4	hibás; könyv ellenőrizve	1	87	F241-BDB-HIV-KETKEZES
+H5203	10	Judg 15:19	Bír 15:19	Bír 15:19	Bír 15:9	hibás; könyv ellenőrizve	1	54	F241-BDB-HIV-KETKEZES
+H5262	3	Numbers 28:33	4Móz 28:33	4Móz 28:33	4Móz 28:31	hibás; könyv ellenőrizve	1	31	F241-BDB-HIV-KETKEZES
+H5307	15	Josh 21:43	Józs 21:43	Józs 21:43	Józs 21:45	hibás; könyv ellenőrizve	1	243	F241-BDB-HIV-KETKEZES
+H5307	18	Judg 9:12	Bír 9:12	Bír 9:12	Bír 7:12	hibás; könyv ellenőrizve	1	263	F241-BDB-HIV-KETKEZES
+H5307	29	1Sam 14:32	1Sám 14:32	1Sám 14:32	1Sám 14:42	hibás; könyv ellenőrizve	1	335	F241-BDB-HIV-KETKEZES
+H5315	9	14:9	2Sám 14:9	2Sám 14:9	2Sám 14:19	hibás; könyv ellenőrizve	1	77	F241-BDB-HIV-KETKEZES
+H5315	13	1Sam 20:21	1Sám 20:21	1Sám 20:21	1Sám 20:1	hibás; könyv ellenőrizve	1	124	F241-BDB-HIV-KETKEZES
+H5315	25	Job 30:35	Jób 30:35	Jób 30:35	Jób 30:25	hibás; könyv ellenőrizve	1	417	F241-BDB-HIV-KETKEZES
+H5315	37	Psalm 13:8	Zsolt 13:8	Zsolt 13:8	Zsolt 13:3	hibás; könyv ellenőrizve	1	497	F241-BDB-HIV-KETKEZES
+H5352	10	10:4	Jób 10:4	Jób 10:4	Jób 10:14	hibás; könyv ellenőrizve	1	55	F241-BDB-HIV-KETKEZES
+H5365	3	1Sam 11:3	1Sám 11:3	1Sám 11:3	1Sám 11:2	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H5397	4	Dan 10:7	Dán 10:7	Dán 10:7	Dán 10:17	hibás; könyv ellenőrizve	1	15	F241-BDB-HIV-KETKEZES
+H5397	5	Josh 10:14	Józs 10:14	Józs 10:14	Józs 10:40	hibás; könyv ellenőrizve	1	25	F241-BDB-HIV-KETKEZES
+H5414	5	2Kin 2:10	2Kir 2:10	2Kir 2:10	2Kir 22:10	hibás; könyv ellenőrizve	1	44	F241-BDB-HIV-KETKEZES
+H5414	8	38:21	1Móz 38:21	1Móz 38:21	1Móz 38:26	hibás; könyv ellenőrizve	1	98	F241-BDB-HIV-KETKEZES
+H5414	17	18:2	3Móz 18:2	3Móz 18:2	3Móz 18:21	hibás; könyv ellenőrizve	1	186	F241-BDB-HIV-KETKEZES
+H5414	28	2Chr 6:33	2Krón 6:33	2Krón 6:33	2Krón 6:30	hibás; könyv ellenőrizve	1	289	F241-BDB-HIV-KETKEZES
+H5437	25	2Kin 23:24	2Kir 23:24	2Kir 23:24	2Kir 23:34	hibás; könyv ellenőrizve	1	189	F241-BDB-HIV-KETKEZES
+H5437	25	2Kin 24:14	2Kir 24:14	2Kir 24:14	2Kir 24:17	hibás; könyv ellenőrizve	1	191	F241-BDB-HIV-KETKEZES
+H5439	9	14:16	Ez 14:16	Ez 14:16	Ez 41:16	hibás; könyv ellenőrizve; másik szakaszban: 10	1	35	F241-BDB-HIV-KETKEZES
+H5439	16	Gen 33:5	1Móz 33:5	1Móz 33:5	1Móz 35:5	hibás; könyv ellenőrizve; másik szakaszban: 17	1	105	F241-BDB-HIV-KETKEZES
+H5475	9	Prov 3:22	Péld 3:22	Péld 3:22	Péld 3:32	hibás; könyv ellenőrizve	1	27	F241-BDB-HIV-KETKEZES
+H5493	5	Psa 34:16	Zsolt 34:16	Zsolt 34:16	Zsolt 34:15	hibás; könyv ellenőrizve	1	77	F241-BDB-HIV-KETKEZES
+H5493	7	Exod 25:16	2Móz 25:16	2Móz 25:16	2Móz 25:15	hibás; könyv ellenőrizve	1	108	F241-BDB-HIV-KETKEZES
+H5493	11	2 Kings 16:32	2Kir 16:32	2Kir 16:32	2Kir 6:32	hibás; könyv ellenőrizve	1	172	F241-BDB-HIV-KETKEZES
+H5545	3	2Chr 6:23	2Krón 6:23	2Krón 6:23	2Krón 6:25	hibás; könyv ellenőrizve	1	33	F241-BDB-HIV-KETKEZES
+H5619	4	Exod 19:3	2Móz 19:3	2Móz 19:3	2Móz 19:13	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H5640	7	Gen 26:16	1Móz 26:16	1Móz 26:16	1Móz 26:15	hibás; könyv ellenőrizve	1	21	F241-BDB-HIV-KETKEZES
+H5647	5	Gen 2:16	1Móz 2:16	1Móz 2:16	1Móz 2:15	hibás; könyv ellenőrizve	1	45	F241-BDB-HIV-KETKEZES
+H5647	10	Judg 2:10	Bír 2:10	Bír 2:10	Bír 2:19	hibás; könyv ellenőrizve	1	133	F241-BDB-HIV-KETKEZES
+H5656	7	2 Chronicles 31:31	2Krón 31:31	2Krón 31:31	2Krón 31:21	hibás; könyv ellenőrizve	1	87	F241-BDB-HIV-KETKEZES
+H5674	18	Num 22:21	4Móz 22:21	4Móz 22:21	4Móz 21:23	hibás; könyv ellenőrizve	1	138	F241-BDB-HIV-KETKEZES
+H5674	21	Gen 15:7	1Móz 15:7	1Móz 15:7	1Móz 15:17	hibás; könyv ellenőrizve	1	179	F241-BDB-HIV-KETKEZES
+H5674	56	17:7	2Kir 17:7	2Kir 17:7	2Kir 17:17	hibás; könyv ellenőrizve	1	366	F241-BDB-HIV-KETKEZES
+H5704	30	2Chron 31:30	2Krón 31:30	2Krón 31:30	2Krón 31:10	hibás; könyv ellenőrizve	1	262	F241-BDB-HIV-KETKEZES
+H5725	2	2Chr 11:17	2Krón 11:17	2Krón 11:17	2Krón 11:7	hibás; könyv ellenőrizve	1	5	F241-BDB-HIV-KETKEZES
+H5739	4	30:4	1Móz 30:4	1Móz 30:4	1Móz 30:40	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H5800	14	Josh 2:21	Józs 2:21	Józs 2:21	Bír 2:21	hibás; könyv ellenőrizve	1	56	F241-BDB-HIV-KETKEZES
+H5848	5	Psalm 65:15	Zsolt 65:15	Zsolt 65:15	Zsolt 65:14	hibás; könyv ellenőrizve	1	4	F241-BDB-HIV-KETKEZES
+H5861	2	Jer 12:19	Jer 12:19	Jer 12:19	Jer 12:9	hibás; könyv ellenőrizve	1	1	F241-BDB-HIV-KETKEZES
+H5916	3	Josh 7:18	Józs 7:18	Józs 7:18	Józs 6:18	hibás; könyv ellenőrizve	1	17	F241-BDB-HIV-KETKEZES
+H5971	11	Ezekiel 26:30	Ez 26:30	Ez 26:30	Ez 26:20	hibás; könyv ellenőrizve	1	108	F241-BDB-HIV-KETKEZES
+H6051	4	11:35	4Móz 11:35	4Móz 11:35	4Móz 11:25	hibás; könyv ellenőrizve	1	12	F241-BDB-HIV-KETKEZES
+H6083	14	Zeph 1:7	Sof 1:7	Sof 1:7	Sof 1:17	hibás; könyv ellenőrizve	1	90	F241-BDB-HIV-KETKEZES
+H6106	5	Judg 9:29	Bír 9:29	Bír 9:29	Bír 19:29	hibás; könyv ellenőrizve	1	28	F241-BDB-HIV-KETKEZES
+H6113	4	12:5	Jób 12:5	Jób 12:5	Jób 12:15	hibás; könyv ellenőrizve	1	30	F241-BDB-HIV-KETKEZES
+H6213	6	Proverbs 31:39	Péld 31:39	Péld 31:39	Péld 31:29	hibás; könyv ellenőrizve	1	47	F241-BDB-HIV-KETKEZES
+H6213	11	12:14	1Móz 12:14	1Móz 12:14	1Móz 24:14	hibás; könyv ellenőrizve	1	146	F241-BDB-HIV-KETKEZES
+H6213	15	Job 32:23	Jób 32:23	Jób 32:23	Jób 32:22	hibás; könyv ellenőrizve	1	211	F241-BDB-HIV-KETKEZES
+H6213	22	13:5	Bír 13:5	Bír 13:5	Bír 13:15	hibás; könyv ellenőrizve	1	298	F241-BDB-HIV-KETKEZES
+H6213	26	31:5	1Móz 31:5	1Móz 31:5	1Móz 31:1	hibás; könyv ellenőrizve	1	354	F241-BDB-HIV-KETKEZES
+H6213	26	Ezek 22:18	Ez 22:18	Ez 22:18	Ez 22:13	hibás; könyv ellenőrizve	1	359	F241-BDB-HIV-KETKEZES
+H6213	33	2Sam 17:28	2Sám 17:28	2Sám 17:28	2Sám 17:23	hibás; könyv ellenőrizve	1	415	F241-BDB-HIV-KETKEZES
+H6213	38	Num 4:36	4Móz 4:36	4Móz 4:36	4Móz 4:26	hibás; könyv ellenőrizve	1	454	F241-BDB-HIV-KETKEZES
+H6235	7	Gen 18:23	1Móz 18:23	1Móz 18:23	1Móz 18:32	hibás; könyv ellenőrizve	1	48	F241-BDB-HIV-KETKEZES
+H6242	10	Zechariah 5:12	Zak 5:12	Zak 5:12	Zak 5:2	hibás; könyv ellenőrizve	1	17	F241-BDB-HIV-KETKEZES
+H6256	11	Psa 103:14	Zsolt 103:14	Zsolt 103:14	Zsolt 102:14	hibás; könyv ellenőrizve	1	119	F241-BDB-HIV-KETKEZES
+H6499	6	Psalm 51:20	Zsolt 51:20	Zsolt 51:20	Zsolt 51:21	hibás; könyv ellenőrizve	1	35	F241-BDB-HIV-KETKEZES
+H6629	4	31:28	1Móz 31:28	1Móz 31:28	1Móz 31:38	hibás; könyv ellenőrizve	1	13	F241-BDB-HIV-KETKEZES
+H6654	2	Ezek 34:12	Ez 34:12	Ez 34:12	Ez 34:21	hibás; könyv ellenőrizve	1	22	F241-BDB-HIV-KETKEZES
+H6680	2	Num 32:23	4Móz 32:23	4Móz 32:23	4Móz 32:25	hibás; könyv ellenőrizve	1	18	F241-BDB-HIV-KETKEZES
+H6680	8	32:38	4Móz 32:38	4Móz 32:38	4Móz 32:28	hibás; könyv ellenőrizve	1	65	F241-BDB-HIV-KETKEZES
+H6680	21	2Sam 17:4	2Sám 17:4	2Sám 17:4	2Sám 17:14	hibás; könyv ellenőrizve	1	163	F241-BDB-HIV-KETKEZES
+H6785	2	Prov 31:12	Péld 31:12	Péld 31:12	Péld 31:13	hibás; könyv ellenőrizve	1	14	F241-BDB-HIV-KETKEZES
+H6785	2	Psa 147:6	Zsolt 147:6	Zsolt 147:6	Zsolt 147:16	hibás; könyv ellenőrizve	1	12	F241-BDB-HIV-KETKEZES
+H6845	8	Job 14:18	Jób 14:18	Jób 14:18	Jób 14:13	hibás; könyv ellenőrizve	1	39	F241-BDB-HIV-KETKEZES
+H6908	5	Zeph 3:3	Sof 3:3	Sof 3:3	Sof 3:8	hibás; könyv ellenőrizve	1	38	F241-BDB-HIV-KETKEZES
+H6908	16	8:2	1Sám 8:2	1Sám 8:2	1Sám 8:4	hibás; könyv ellenőrizve	1	143	F241-BDB-HIV-KETKEZES
+H6913	2	Genesis 23:30	1Móz 23:30	1Móz 23:30	1Móz 23:20	hibás; könyv ellenőrizve	1	18	F241-BDB-HIV-KETKEZES
+H6924	9	8:2	Zsolt 8:2	Zsolt 8:2	Zsolt 78:2	hibás; könyv ellenőrizve	1	54	F241-BDB-HIV-KETKEZES
+H6963	6	1Kin 19:3	1Kir 19:3	1Kir 19:3	1Kir 19:13	hibás; könyv ellenőrizve	1	76	F241-BDB-HIV-KETKEZES
+H6975	3	Jeremiah 12:18	Jer 12:18	Jer 12:18	Jer 12:13	hibás; könyv ellenőrizve	1	16	F241-BDB-HIV-KETKEZES
+H7068	5	2Kin 10:26	2Kir 10:26	2Kir 10:26	2Kir 10:16	hibás; könyv ellenőrizve	1	19	F241-BDB-HIV-KETKEZES
+H7105	5	Joshua 3:21	Józs 3:21	Józs 3:21	Józs 3:15	hibás; könyv ellenőrizve	1	40	F241-BDB-HIV-KETKEZES
+H7126	15	Gen 47:27	1Móz 47:27	1Móz 47:27	1Móz 47:29	hibás; könyv ellenőrizve	1	84	F241-BDB-HIV-KETKEZES
+H7156	3	Josh 13:9	Józs 13:9	Józs 13:9	Józs 13:19	hibás; könyv ellenőrizve	1	5	F241-BDB-HIV-KETKEZES
+H7227	5	Genesis 30:48	1Móz 30:48	1Móz 30:48	1Móz 30:43	hibás; könyv ellenőrizve	1	30	F241-BDB-HIV-KETKEZES
+H7243	5	Zech 6:8	Zak 6:8	Zak 6:8	Zak 6:3	hibás; könyv ellenőrizve	1	56	F241-BDB-HIV-KETKEZES
+H7257	4	Isa 13:10	Ézs 13:10	Ézs 13:10	Ézs 13:20	hibás; könyv ellenőrizve	1	46	F241-BDB-HIV-KETKEZES
+H7272	9	Deut 33:8	5Móz 33:8	5Móz 33:8	5Móz 33:3	hibás; könyv ellenőrizve; másik szakaszban: 10	1	67	F241-BDB-HIV-KETKEZES
+H7311	24	Job 38:84	Jób 38:84	Jób 38:84	Jób 38:34	hibás; könyv ellenőrizve	1	171	F241-BDB-HIV-KETKEZES
+H7311	31	Numbers 18:82	4Móz 18:82	4Móz 18:82	4Móz 18:28	hibás; könyv ellenőrizve	1	224	F241-BDB-HIV-KETKEZES
+H7339	2	Song 3:3	Én 3:3	Én 3:3	Én 3:2	hibás; könyv ellenőrizve	1	58	F241-BDB-HIV-KETKEZES
+H7350	7	Gen 24:4	1Móz 24:4	1Móz 24:4	1Móz 22:4	hibás; könyv ellenőrizve	1	48	F241-BDB-HIV-KETKEZES
+H7368	3	Job 5:14	Jób 5:14	Jób 5:14	Jób 5:4	hibás; könyv ellenőrizve	1	30	F241-BDB-HIV-KETKEZES
+H7400	2	Lev 9:16	3Móz 9:16	3Móz 9:16	3Móz 19:16	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H7429	3	Isa 63:13	Ézs 63:13	Ézs 63:13	Ézs 63:3	hibás; könyv ellenőrizve	1	19	F241-BDB-HIV-KETKEZES
+H7453	2	Jeremiah 3:30	Jer 3:30	Jer 3:30	Jer 3:20	hibás; könyv ellenőrizve	1	10	F241-BDB-HIV-KETKEZES
+H7462	9	Zechariah 13:17	Zak 13:17	Zak 13:17	Zak 13:7	hibás; könyv ellenőrizve; másik szakaszban: 10	1	88	F241-BDB-HIV-KETKEZES
+H7533	8	Isa 42:2	Ézs 42:2	Ézs 42:2	Ézs 42:4	hibás; könyv ellenőrizve	1	25	F241-BDB-HIV-KETKEZES
+H7551	3	Exodus 26:69	2Móz 26:69	2Móz 26:69	2Móz 26:36	hibás; könyv ellenőrizve	1	3	F241-BDB-HIV-KETKEZES
+H7564	3	Prov 13:3	Péld 13:3	Péld 13:3	Péld 13:6	hibás; könyv ellenőrizve	1	5	F241-BDB-HIV-KETKEZES
+H7568	5	31:8	Zsolt 31:8	Zsolt 31:8	Zsolt 35:8	hibás; könyv ellenőrizve	1	27	F241-BDB-HIV-KETKEZES
+H7588	3	25:3	Ézs 25:3	Ézs 25:3	Ézs 25:5	hibás; könyv ellenőrizve	1	17	F241-BDB-HIV-KETKEZES
+H7626	5	1Chr 11:3	1Krón 11:3	1Krón 11:3	1Krón 11:23	hibás; könyv ellenőrizve	1	18	F241-BDB-HIV-KETKEZES
+H7657	14	Exodus 38:38	2Móz 38:38	2Móz 38:38	2Móz 38:28	hibás; könyv ellenőrizve	1	46	F241-BDB-HIV-KETKEZES
+H7676	2	Ex 31:41	2Móz 31:41	2Móz 31:41	2Móz 31:14	hibás; könyv ellenőrizve	1	1	F241-BDB-HIV-KETKEZES
+H7689	2	37:24	Jób 37:24	Jób 37:24	Jób 37:23	hibás; könyv ellenőrizve	1	2	F241-BDB-HIV-KETKEZES
+H7725	10	2Sam 12:13	2Sám 12:13	2Sám 12:13	2Sám 12:23	hibás; könyv ellenőrizve	1	194	F241-BDB-HIV-KETKEZES
+H7725	13	Jer 15:9	Jer 15:9	Jer 15:9	Jer 15:19	hibás; könyv ellenőrizve	1	198	F241-BDB-HIV-KETKEZES
+H7725	54	Job 33:20	Jób 33:20	Jób 33:20	Jób 33:30	hibás; könyv ellenőrizve	1	600	F241-BDB-HIV-KETKEZES
+H7725	58	25:31	1Sám 25:31	1Sám 25:31	1Sám 25:21	hibás; könyv ellenőrizve	1	662	F241-BDB-HIV-KETKEZES
+H7725	58	9:5	Bír 9:5	Bír 9:5	Bír 9:57	hibás; könyv ellenőrizve	1	652	F241-BDB-HIV-KETKEZES
+H7725	63	Job 15:43	Jób 15:43	Jób 15:43	Jób 15:13	hibás; könyv ellenőrizve	1	711	F241-BDB-HIV-KETKEZES
+H7760	31	Job 4:23	Jób 4:23	Jób 4:23	Jób 4:20	hibás; könyv ellenőrizve	1	396	F241-BDB-HIV-KETKEZES
+H7807	2	Job 22:39	Jób 22:39	Jób 22:39	Jób 22:29	hibás; könyv ellenőrizve	1	1	F241-BDB-HIV-KETKEZES
+H7901	15	3:12	Jób 3:12	Jób 3:12	Jób 3:13	hibás; könyv ellenőrizve	1	120	F241-BDB-HIV-KETKEZES
+H7931	18	Ezek 3:24	Ez 3:24	Ez 3:24	Ez 32:4	hibás; könyv ellenőrizve	1	123	F241-BDB-HIV-KETKEZES
+H7971	7	2Kin 11:14	2Kir 11:14	2Kir 11:14	2Kir 11:4	hibás; könyv ellenőrizve	1	54	F241-BDB-HIV-KETKEZES
+H7971	24	1Sam 10:23	1Sám 10:23	1Sám 10:23	1Sám 10:25	hibás; könyv ellenőrizve	1	159	F241-BDB-HIV-KETKEZES
+H8040	5	Ezek 39:8	Ez 39:8	Ez 39:8	Ez 39:3	hibás; könyv ellenőrizve	1	37	F241-BDB-HIV-KETKEZES
+H8052	3	Ezekiel 7:28	Ez 7:28	Ez 7:28	Ez 7:26	hibás; könyv ellenőrizve	1	24	F241-BDB-HIV-KETKEZES
+H8081	2	Genesis 28:28	1Móz 28:28	1Móz 28:28	1Móz 28:18	hibás; könyv ellenőrizve	1	3	F241-BDB-HIV-KETKEZES
+H8085	27	Gen 21:7	1Móz 21:7	1Móz 21:7	1Móz 21:17	hibás; könyv ellenőrizve	1	174	F241-BDB-HIV-KETKEZES
+H8085	27	Deuteronomy 3:36	5Móz 3:36	5Móz 3:36	5Móz 3:26	hibás; könyv ellenőrizve	1	177	F241-BDB-HIV-KETKEZES
+H8104	21	Exod 10:23	2Móz 10:23	2Móz 10:23	2Móz 10:28	hibás; könyv ellenőrizve	1	199	F241-BDB-HIV-KETKEZES
+H8145	2	Leviticus 13:93	3Móz 13:93	3Móz 13:93	3Móz 13:33	hibás; könyv ellenőrizve; másik szakaszban: 3	1	7	F241-BDB-HIV-KETKEZES
+H8152	2	Gen 14:2	1Móz 14:2	1Móz 14:2	1Móz 14:1	hibás; könyv ellenőrizve	1	6	F241-BDB-HIV-KETKEZES
+H8181	3	Gen 25:5	1Móz 25:5	1Móz 25:5	1Móz 25:25	hibás; könyv ellenőrizve	1	11	F241-BDB-HIV-KETKEZES
+H8213	5	Prov 16:9	Péld 16:9	Péld 16:9	Péld 16:19	hibás; könyv ellenőrizve	1	18	F241-BDB-HIV-KETKEZES
+H8251	2	Ezekiel 7:30	Ez 7:30	Ez 7:30	Ez 7:20	hibás; könyv ellenőrizve	1	20	F241-BDB-HIV-KETKEZES
+H8278	2	Exodus 39:49	2Móz 39:49	2Móz 39:49	2Móz 39:41	hibás; könyv ellenőrizve	1	4	F241-BDB-HIV-KETKEZES
+H8313	5	19:3	4Móz 19:3	4Móz 19:3	4Móz 19:8	hibás; könyv ellenőrizve	1	61	F241-BDB-HIV-KETKEZES
+H8337	10	2Chr 29:27	2Krón 29:27	2Krón 29:27	2Krón 29:17	hibás; könyv ellenőrizve	1	30	F241-BDB-HIV-KETKEZES
+H8393	3	23:29	3Móz 23:29	3Móz 23:29	3Móz 23:39	hibás; könyv ellenőrizve	1	19	F241-BDB-HIV-KETKEZES
+H8401	2	Job 21:28	Jób 21:28	Jób 21:28	Jób 21:18	hibás; könyv ellenőrizve	1	5	F241-BDB-HIV-KETKEZES
+H8432	2	1Kin 8:54	1Kir 8:54	1Kir 8:54	1Kir 8:64	hibás; könyv ellenőrizve	1	16	F241-BDB-HIV-KETKEZES
+H8432	2	22:11	Zsolt 22:11	Zsolt 22:11	Zsolt 40:11	hibás; könyv ellenőrizve	1	39	F241-BDB-HIV-KETKEZES
+H8454	3	12:6	Jób 12:6	Jób 12:6	Jób 12:16	hibás; könyv ellenőrizve	1	6	F241-BDB-HIV-KETKEZES
+H8467	3	Joshua 11:29	Józs 11:29	Józs 11:29	Józs 11:20	hibás; könyv ellenőrizve	1	6	F241-BDB-HIV-KETKEZES
+H8485	2	Gen 25:5	1Móz 25:5	1Móz 25:5	1Móz 25:15	hibás; könyv ellenőrizve	1	3	F241-BDB-HIV-KETKEZES
+H8548	4	Psalm 40:109	Zsolt 40:109	Zsolt 40:109	Zsolt 119:109	hibás; könyv ellenőrizve	1	40	F241-BDB-HIV-KETKEZES
+H8548	5	2Kin 4:19	2Kir 4:19	2Kir 4:19	2Kir 4:9	hibás; könyv ellenőrizve	1	61	F241-BDB-HIV-KETKEZES
+H8551	6	Exod 17:2	2Móz 17:2	2Móz 17:2	2Móz 17:12	hibás; könyv ellenőrizve	1	21	F241-BDB-HIV-KETKEZES
+H8610	4	Deut 20:9	5Móz 20:9	5Móz 20:9	5Móz 20:19	hibás; könyv ellenőrizve	1	40	F241-BDB-HIV-KETKEZES
+H8610	4	Josh 8:28	Józs 8:28	Józs 8:28	Józs 8:23	hibás; könyv ellenőrizve	1	30	F241-BDB-HIV-KETKEZES
+H8610	5	Jer 34:8	Jer 34:8	Jer 34:8	Jer 34:3	hibás; könyv ellenőrizve	1	57	F241-BDB-HIV-KETKEZES
+H9003	5	Leviticus 5:22	3Móz 5:22	3Móz 5:22	3Móz 5:2	hibás; könyv ellenőrizve; másik szakaszban: 4	1	11	F241-BDB-HIV-KETKEZES

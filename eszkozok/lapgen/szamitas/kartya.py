@@ -138,6 +138,7 @@ class Futam:
     glosszak: Tuple[TagoltGlossza, ...]
     hely_db: int
     vazlatok: Tuple[Vazlat, ...]
+    reszleges: bool = False   # N137: a kinyitott részben a `hely_db`-nél kevesebb hely látszik
 
 
 @dataclasses.dataclass(frozen=True)
@@ -194,6 +195,7 @@ class Kartya:
     # F241-K55 (D23): a lap többverses helyének nem idézett verse (a hely, a vers), ha a hely másik versét a szótár idézi
     nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
     tartomany_helyek: Tuple[TartomanyHely, ...] = ()     # a `tartomanyban` versei tartományonként és pontonként
+    hianyjel: bool = False                              # a Thayer-kártya végén a hiányjel magyarázata (241 KI23.4)
 
 
 # --- a bemenet eredményéből a lapmodell ----------------------------------------------------------------------------
@@ -274,7 +276,7 @@ def _app(b, e):
     vazlatok = tuple(Vazlat(_l(jel), darabok(b, t), None) if isinstance(t, KL.Jelolt) else Vazlat(_l(jel), (), _l(t))
                      for jel, t in oc.vazlatok)
     return AppElem(fajta, futam=Futam(tuple(_l(j) for j in oc.jelek), tuple(_g(g) for g in oc.glosszak), oc.hely_db,
-                                      vazlatok))
+                                      vazlatok, oc.reszleges))
 
 
 def thayer_forras(forditasok):
@@ -310,7 +312,7 @@ def modell(b, k, ubs=None, forras=None):
         megjegyzes=tuple(Megjegyzes(vers, _l(jel), t.kezdo_vers, t.veg, _l(t.nyers), _l(t.folytatas_idezet))
                          for vers, t, jel in k.megjegyzes),
         ubs=ubs, forras=forras, nem_idezett_tartomanyban=k.nem_idezett_tartomanyban,
-        tartomany_helyek=_tartomany_helyek(k))
+        tartomany_helyek=_tartomany_helyek(k), hianyjel=k.hianyjel)
 
 
 def ubs_sor(f, strong):

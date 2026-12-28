@@ -103,7 +103,7 @@ def hozzaadott_sorok(gyoker, alap, fej):
         if sor.startswith('diff --git'):
             m = re.search(r' b/(\S+)$', sor)
             fajl = m.group(1) if m else None
-            if fajl and (fajl in SK.KIZART or fajl.startswith(_KIZART_MAPPA)):
+            if fajl and (fajl in SK.KIZART or fajl.startswith(_KIZART_MAPPA) or SK.beolvasztas_adata(fajl)):
                 fajl = None
             continue
         if fajl is None or not sor.startswith('+') or sor.startswith('+++'):

@@ -35,10 +35,10 @@ A találatok (vers, háló szerint, egy vers több hálóban is szerepelhet) a v
 
 | Osztály | Vers | Tartalom |
 |---|---|---|
-| besem_JHVH_nelkul | 12 | qárá + be-sém áll, de nem JHVH a név birtokosa (névmási rag, más név, elohim: a DT476/DT478 kizárása) |
+| besem_JHVH_nelkul | 14 | qárá + be-sém áll, de nem JHVH a név birtokosa (névmási rag, más név, elohim: a DT476/DT478 kizárása); a Zsolt 80:19 és az Ézs 40:26 kézi átsorolásával (DT-F241keloe, DT-F241kelog) |
 | elnevezes_nev | 126 | qárá + sém, de elnevezés („nevét X-nek nevezte”), nem invokáció |
 | epikaleo_onoma_nelkul | 0 | G1941 áll, onoma nélkül (név nélküli segítségül hívás, DT476 K2) vagy nem a közelében |
-| kulon_kontextus | 21 | qárá és sém a versben, de nem egy szerkezetben |
+| kulon_kontextus | 19 | qárá és sém a versben, de nem egy szerkezetben; a Zsolt 80:19 és az Ézs 40:26 átsorolása után (DT-F241keloe, DT-F241kelog) |
 | qara_nev_nelkul | 246 | qárá áll a versben, név (sém) nélkül: hívás, kiáltás, meghívás |
 | mas_lexema | 51 | a vers más lexémája (a hív/kiált/segítségül magyar szó más héber vagy görög szót fordít) |
 

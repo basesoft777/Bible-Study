@@ -32,7 +32,7 @@ _HASH_HOSSZ = 12
 _TAGABB_RX = re.compile(r'(?<!\w)tágabb\s+\w+', re.I)
 # F283: a Strong-szám a szó helyén (HF49) és a versek többes száma egyetlen versre (HF89)
 _STRONG_RX = re.compile(r'(?<![\w/])[HG]\d{3,4}[a-zA-Z]?(?!\w)')
-_TOBBES_RX = re.compile(r'(?<!\w)(?:ezekben a versekben|e versekben|bennük)(?!\w)', re.I)
+_TOBBES_RX = re.compile(r'(?<!\w)(?:ezekben a versekben|ezeket a verseket|e versekben|bennük)(?!\w)', re.I)
 
 
 def indok_hash(szoveg):
@@ -73,6 +73,10 @@ class OlvasoiIndoklasok:
 
     def __init__(self, b, motivum, alakok, egy=None):
         self._b, self._motivum, self._alakok, self._egy = b, motivum, alakok, egy or {}
+
+    def van(self, szoveg):
+        """Van-e olvasói alak a szöveg hash-ére."""
+        return indok_hash(szoveg) in self._alakok
 
     def lapra(self, szoveg, igehely):
         """(a lapra kerülő szöveg, bemenet, mező): az olvasói alak, ha van; különben az indoklás, ha átmegy a

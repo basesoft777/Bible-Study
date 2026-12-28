@@ -1,0 +1,33 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/osz_szamozas.py — kézzel nem szerkesztendő
+# scope=adat/thayer_vers_jelentes.tsv ÓSZ-sorai | forras=Karoli_versmegfeleltetes.tsv, ures_igazolt.tsv, LXX_OS, thayer_szakaszok.tsv, forditasok.tsv | ts=2026-12-23
+strong	sorszam	thayer_szam	rend	karoli_helyes	kezi	megjegyzes
+G0214	5	Jer 32:20	nem_eldontheto		nyitott_helyes	kézzel: LXX-szám (Jer 25:34), a szó egyeztetése nem talál
+G0332	4	5Móz 13:15	angol=karoli	5Móz 13:15	egyezik	5Móz 13:15
+G0387	2	5Móz 29:27	nem_eldontheto		nyitott_helyes	Graecus Venetus, nem LXX
+G0603	1	Zsolt 36:7	nem_eldontheto		nyitott_helyes	a görög szó Aquila fordításában áll; kézzel: LXX-szám (Zsolt 37:7)
+G0646	7	Jer 36:29	nem_eldontheto		nyitott_helyes	Complutensis-olvasat; kézzel: LXX-szám
+G0932	130	Zsolt 104:11	nem_eldontheto		nyitott_helyes	a „Psa 104:11-13” a Thayerben tartalmilag bizonytalan (valószínűleg LXX 144:11–13 hibás alakja)
+G0932	132	Dán 6:26	angol=karoli	Dán 6:26	egyezik	Dán 6:26 birodalom
+G1031	4	Zsolt 36:12	lxx	Zsolt 37:12	egyezik	fogát csikorgatja: Zsolt 37:12
+G1344	1	Zsolt 72:13	lxx	Zsolt 73:13	egyezik	tisztán szívemet: Zsolt 73:13
+G1906	1	Dán 4:14	heber=karoli	Dán 4:14	egyezik	szentek parancsolata: Dán 4:14
+G2016	2	Jóel 2:31	angol=karoli	Jóel 2:31	egyezik	Jóel 2:31
+G2250	179	Jóel 2:31	angol=karoli	Jóel 2:31	egyezik	Jóel 2:31 az Úr napja
+G2982	3	Zsolt 21:1	nem_eldontheto		nyitott_helyes	héber szó átírása, az LXX-ben nincs; kézzel: MT 22:2 / LXX 21:2
+G3051	5	Zsolt 18:15	lxx	Zsolt 19:15	egyezik	„szájam mondásai”: Károli Zsolt 19:15
+G3053	5	Zsolt 32:10	lxx	Zsolt 33:10	egyezik	népek gondolatai: Zsolt 33:10
+G3086	4	Zsolt 18:15	lxx	Zsolt 19:15	egyezik	megváltóm: Zsolt 19:15
+G3168	1	Jer 40:9	lxx	Jer 33:9	egyezik	Jer 40:9 (LXX) = Jer 33:9
+G3431	10	5Móz 5:18	heber=angol=karoli	5Móz 5:18	egyezik	5Móz 5:18 házasságtörés-tilalom
+G3466	32	Dán 4:6	heber=karoli	Dán 4:6	egyezik	titok: Dán 4:6
+G3498	17	Jer 9:22	angol=karoli	Jer 9:22	egyezik	Jer 9:22 holttest
+G3942	2	Péld 25:1	nem_eldontheto		nyitott_helyes	alexandriai kézirat, nem a mért LXX-szöveg
+G3961	8	Zsolt 90:13	nem_eldontheto		nyitott_helyes	az LXX-ben összetett ige áll; kézzel: LXX-szám (Zsolt 91:13)
+G4036	9	Zsolt 42:12	heber=karoli	Zsolt 42:12	egyezik	a második (héber) szám sora; „miért csüggedsz el”
+G4050	6	Préd 10:10	heber=lxx=angol	Préd 10:7	egyezik	a Károli Préd 10:7 szövege a περισσεία-hely (eltér minden más rendtől)
+G4317	8	Jer 26:3	lxx	Jer 46:3	egyezik	Jer 26 (LXX) = Jer 46
+G4433	5	Zsolt 33:11	lxx	Zsolt 34:11	egyezik	oroszlánok szűkölködnek: Zsolt 34:11
+G4750	40	Zsolt 32:6	lxx	Zsolt 33:6	egyezik	szájának lehelete: Zsolt 33:6
+G5297	5	Zsolt 68:8	lxx	Zsolt 69:8	egyezik	gyalázatot viselek: Zsolt 69:8
+G5394	2	Zsolt 96:3	lxx	Zsolt 97:3	egyezik	tűz jár előtte: Zsolt 97:3
+G5613	368	Zsolt 94:11	lxx	Zsolt 95:11	egyezik	nem mennek be nyugalmamba: Zsolt 95:11

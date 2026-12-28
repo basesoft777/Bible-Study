@@ -13,6 +13,7 @@ nem adott lapon JELENTÉS-t kell adnia.
 """
 
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -116,6 +117,61 @@ class Szabaly32(unittest.TestCase):
     def test_repo_mai_allapota(self):
         # a repó élő adatán: minden kiadott lap 0 BUKÁS
         self.assertNotEqual(E.szabaly32_olvasoi_kapu_kiadott(os.path.join(E.ROOT, 'adat')).verdict, 'SÉRTÉS')
+
+
+class DontesiUt(unittest.TestCase):
+    """DT-F241dmo 3. (K5): a 40. szabály a Döntési út 1.3 táblájának összegét ellenőrzi (a régi „Összeadás:” sor az új
+    lapon nem áll)."""
+    ALAP = (('Megvizsgált versek összesen', '1 841'), ('Csoportosan kizárva', '1 543'),
+            ('Egyenként elbírálva és elutasítva', '242'), ('A motívumhoz tartozik', '56'))
+
+    @staticmethod
+    def lap(sorok):
+        return ('## 1. Döntési út\n\n### 1.2. A keresés forrásai\n\n| Keresés | Vers | Mit nézett |\n|---|---|---|\n'
+                '| **Összesen** | **9** | x |\n\n### 1.3. Mi esett ki és miért\n\n| Lépés | Vers | Miért |\n|---|---|---|\n'
+                + ''.join('| **%s** | **%s** | x |\n' % s for s in sorok)
+                + '\n<details><summary><strong>ok</strong> — 612 vers</summary></details>\n\n### 1.4. Mi maradt és miért\n\n'
+                '| **Csoportosan kizárva** | **1** | más tábla |\n')
+
+    def csere(self, nev, szam):
+        return [(n, szam if n == nev else sz) for n, sz in self.ALAP]
+
+    def test_helyes_osszeg(self):
+        self.assertEqual(E.dontesi_ut_hibak(self.lap(self.ALAP)), [])
+
+    def test_hamis_osszeg_bukik(self):
+        h = E.dontesi_ut_hibak(self.lap(self.csere('Csoportosan kizárva', '1 542')))
+        self.assertEqual(h, ['a Döntési út számai nem adódnak össze: 1542 + 242 + 56 ≠ 1841'])
+        self.assertTrue(E.dontesi_ut_hibak(self.lap(self.csere('Megvizsgált versek összesen', '1 840'))))
+
+    def test_dontesre_varo_vers_bukik_es_az_osszegbe_szamit(self):
+        sorok = self.csere('Csoportosan kizárva', '1 540') + [('Döntésre vár', '3')]
+        self.assertEqual(E.dontesi_ut_hibak(self.lap(sorok)), ['döntés nélkül maradt vers: 3'])
+
+    def test_hianyzo_kettos_es_ismeretlen_sor_bukik(self):
+        for i in range(4):
+            h = E.dontesi_ut_hibak(self.lap(self.ALAP[:i] + self.ALAP[i + 1:]))
+            self.assertTrue(any('hiányzik' in x and self.ALAP[i][0] in x for x in h), h)
+        self.assertTrue(any('kétszer' in x for x in E.dontesi_ut_hibak(self.lap(self.ALAP + self.ALAP[1:2]))))
+        self.assertTrue(any('ismeretlen' in x for x in E.dontesi_ut_hibak(self.lap(self.ALAP + (('Más sor', '0'),)))))
+
+    def test_tabla_vagy_szakasz_nelkul_bukik(self):
+        self.assertEqual(E.dontesi_ut_hibak('## 1. Döntési út\n\nszöveg\n'), ['a Döntési út 1.3 táblája hiányzik'])
+        self.assertEqual(E.dontesi_ut_hibak(self.lap(())), ['a Döntési út 1.3 táblája hiányzik'])
+
+    def test_a_sornevek_a_sablontablae(self):
+        with open(os.path.join(E.ROOT, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as fh:
+            nevek = dict(s.split('\t')[:2] for s in fh if s.startswith('d13.'))
+        self.assertEqual(['**%s**' % n for n in (E.DONTESI_UT_OSSZES,) + E.DONTESI_UT_TAGOK + (E.DONTESI_UT_NYITVA,)],
+                         [nevek['d13.%s.nev' % k] for k in ('osszes', 'csoport', 'egyen', 'bent', 'nyitva')])
+
+    def test_a_szabaly_hivja(self):
+        with open(os.path.join(E.ROOT, 'lexikon', 'HAMART-001_TUDOMANYOS.md'), encoding='utf-8') as fh:
+            lap = fh.read().replace('\r\n', '\n')
+        self.assertFalse([h for h in E.lap_regresszio('HAMART-001', lap)[1] if 'Döntési út' in h])
+        m = re.search(r'\| \*\*Csoportosan kizárva\*\* \| \*\*([^*]+)\*\*', lap)
+        rossz = lap[:m.start(1)] + '7' + lap[m.end(1):]
+        self.assertTrue([h for h in E.lap_regresszio('HAMART-001', rossz)[1] if 'nem adódnak össze' in h])
 
 
 if __name__ == '__main__':

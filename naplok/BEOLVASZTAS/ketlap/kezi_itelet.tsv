@@ -1,0 +1,11 @@
+# A régi alak kézi ítélete, ahol a gép a megnézett versben talált valamit | ítélő: a két lap javításának gazdája (claude-opus-5-6)
+# proveniencia: scope=8 hely, 16 csere | forras=konkordancia/TAHOT_kivonat.tsv a megnevezett versek szavanként | ts=2026-12-27
+hely_id	itelet
+59	a gép a változatlan וּלְקַרְנוֺת szót találja meg; az elírt מִוְבְּחוֺתֵיכֶם a versben nem áll, ott מִזְבְּחוֹתֵיכֶם van, és a vers rendje חֲרוּשָׁה עַל לוּחַ לִבָּם וּלְקַרְנוֹת
+61	a gép a vers ה névelőjét találja meg, nem szót; a cella magában álló ה betűje a címszó rövidítése helyén áll, a versben a „vétek” szava חַטָּאת, tehát ח׳
+78	a gép a változatlan טוב szót találja meg; az összetapadt רעאו a versben nem áll, ott רַע אוֹ טוֹב van, ebben a rendben
+82	a gép a változatlan רָע szót találja meg; az elírt רְגֻרְךָ a versben nem áll, ott לֹא יְגֻרְךָ רָע van, ebben a rendben
+168	a gép a változatlan שְׁמוֹ szót találja meg; a ונו a versben nem áll, a szótár „stb.” jele (וגו׳) romlott el, a vers rendje וְנִקְרָא שְׁמוֹ
+194	a gép a változatlan שְׁמוֹ szót találja meg; az összetapadt חָבוּלי a versben nem áll, ott הָבוּ לַיהוָה כְּבוֹד שְׁמוֹ van, ebben a rendben
+203	a gép a יָדִי szó ragját találja meg, nem szót; a rövidítés a címszóé (ענה), a versben לַעֲנוֹת … וַיֹּאמֶר áll, tehát ע׳
+UJ/H0127/5-geres	a két szó változatlan, csak a rövidítés jele kerül a szó elejéről a végére; a versben מִן הָאֲדָמָה áll, ennek a rövidítése מִן־הָא׳

@@ -210,6 +210,20 @@ class OszTabla:
     egyverses: Tuple[Szo, ...]
     par: Optional[Szo]                   # szópárnál a formula másik szava
 
+    @property
+    def aranyos(self):
+        """(hány sor „Mit mutat” cellája ad Septuaginta-arányt, hány nem): az oszlop magyarázata csak azt ígérheti, amit a
+        tábla ad (DT-F241dnm, #25). Az utaló sor aránya annál a sornál áll, amelyre utal."""
+        igen = sum(1 for s in self.sorok if any(
+            (m.lxx is not None and m.lxx.fajta is LxxFajta.ALAPVONAL) or m.utalas is not None
+            or (m.egyesites is not None and m.egyesites.szazalekok) for m in s.mondatok))
+        return igen, len(self.sorok) - igen
+
+    @property
+    def mind_elteres(self):
+        """Igaz, ha a Septuaginta egyik sorban sem ad minden versben ugyanazt a szót vagy szócsaládot."""
+        return all(any(m.lxx is not None and m.lxx.fajta is LxxFajta.ELTERES for m in s.mondatok) for s in self.sorok)
+
 
 @dataclasses.dataclass(frozen=True)
 class UszVulgata:
@@ -269,6 +283,8 @@ class UszTabla:
     # a szó nélküli hordozó minden újszövetségi helye, a tematikusé is, a sorok rendjében (DT1028, F241r: ha nem
     # tematikus kapcsolat is van köztük, a bevezető `s9.usz.bevezeto.szo_nelkul`)
     szo_nelkul: Tuple[Igehely, ...] = ()
+    mag_elso: int = 0                    # a lánc magjának fejezetei: az ószövetségi tábla versei ebből valók
+    mag_utolso: int = 0
 
 
 @dataclasses.dataclass(frozen=True)
@@ -653,7 +669,8 @@ def _usz(f, motivum, osz_tabla):
     szopar = osz_tabla is not None and osz_tabla.szopar
     return UszTabla(szopar=szopar, mag_hely=None if szopar or osz_tabla is None else osz_tabla.mag_hely,
                     tematikus=tematikus, sorok=tuple(sorok), egyezo=egyezo, peshitta=ht_be.b73_peshitta(f.b),
-                    szo_nelkul=szo_nelkul)
+                    szo_nelkul=szo_nelkul, mag_elso=osz_tabla.mag_elso if osz_tabla is not None else 0,
+                    mag_utolso=osz_tabla.mag_utolso if osz_tabla is not None else 0)
 
 
 _RAG_EGYES = {1: 'ben', 2: 'ben', 3: 'ban', 4: 'ben', 5: 'ben', 6: 'ban', 7: 'ben', 8: 'ban', 9: 'ben'}

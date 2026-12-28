@@ -283,15 +283,69 @@ class Jovahagyas(_Alap):
         javitasok = {s['datum'] for s in _tabla('adat/lap_javitasok.tsv')
                      if s['id'] == HAMART and s['jovahagyta'] == 'felhasználó' and s['datum']}
         self.assertEqual([d.strftime('%Y.%m.%d') for d in adatok.javitasok], sorted(javitasok))
-        # a dátumok tartománya az adatból (azonos hónapban: `ÉÉÉÉ.HH.NN–NN`); a 2026-11-24-i F240.9 sor óta 2026.11.11–24
-        elso, utolso = adatok.javitasok[0], adatok.javitasok[-1]
-        if (elso.year, elso.month) == (utolso.year, utolso.month):
-            vart = elso.strftime('%Y.%m.%d') + ('' if elso == utolso else '–' + utolso.strftime('%d'))
-            self.assertIn('döntött az ellenőrzés során jelzett helyekről (%s). |' % vart, self.lap)   # kolofon.szerkesztoi
-        else:
-            self.assertIn(elso.strftime('%Y.%m.%d'), self.lap)
-            self.assertIn(utolso.strftime('%Y.%m.%d'), self.lap)
+        # a szerkesztői sor (munka módban) nem mond teljes átnézést (DT-F241dns)
+        self.assertEqual(_szerkesztoi_cella(self.lap), SOR_B % _naplo_datum(HAMART))   # kolofon.szerkesztoi.atnezes_nelkul
         self.assertIn('| Kiadás | %d |' % adatok.kiadasok[-1].szam, self.lap)
+
+
+SOR_A = 'A teljes szócikket a szerkesztő átnézte (2026.12.28); az ellenőrzés során jelzett helyekről ő döntött (%s).'
+SOR_B = 'Az ellenőrzés során jelzett helyekről a szerkesztő döntött (%s).'
+
+
+def _szerkesztoi_cella(lap):
+    """A Kolofon „Szerkesztői átnézés és javítás” sorának értékcellája (pontosan egy ilyen sor áll)."""
+    sorok = [s for s in lap.split('\n') if s.startswith('| Szerkesztői átnézés és javítás | ')]
+    assert len(sorok) == 1, sorok
+    return sorok[0].split(' | ', 1)[1][:-len(' |')]
+
+
+def _datum_alak(datumok):
+    """A dátum vagy dátumtartomány várt alakja `ÉÉÉÉ.HH.NN` alakú, rendezett dátumokból."""
+    elso, utolso = datumok[0], datumok[-1]
+    if elso == utolso:
+        return elso
+    return elso + '–' + (utolso[-2:] if elso[:7] == utolso[:7] else utolso)
+
+
+def _naplo_datum(azonosito):
+    return _datum_alak(sorted({s['datum'] for s in _tabla('adat/lap_javitasok.tsv')
+                               if s['id'] == azonosito and s['jovahagyta'] == 'felhasználó' and s['datum']}))
+
+
+class _SzerkesztoiSor:
+    """DT-F241dns: a teljes átnézést csak a kiadás módú, igazolt átnézéssel bíró lap mondja."""
+
+    def _kiadasban(self, **valtozas):
+        alap = dict(kiadas=True, jovahagyas=datetime.date(2026, 12, 28), frissesseg=jovahagyas_be.Jovahagyas(
+            jovahagyas_be.Frissesseg.FRISS, 'a' * 40, '2026.12.28', 'a' * 40))
+        alap.update(valtozas)
+        return _lap(self.korny, dataclasses.replace(self.modell, **alap))
+
+    def test_munka_modban(self):
+        self.assertEqual(_szerkesztoi_cella(self.lap), SOR_B % _naplo_datum(self.AZONOSITO))
+        self.assertNotIn('teljes szócikket a szerkesztő átnézte', self.lap)
+
+    def test_kiadas_modban_friss_atnezessel(self):
+        self.assertEqual(_szerkesztoi_cella(self._kiadasban()), SOR_A % _naplo_datum(self.AZONOSITO))
+
+    def test_kiadas_modban_jovahagyas_nelkul(self):
+        lap = self._kiadasban(jovahagyas=None)
+        self.assertEqual(_szerkesztoi_cella(lap), SOR_B % _naplo_datum(self.AZONOSITO))
+        self.assertNotIn('teljes szócikket a szerkesztő átnézte', lap)
+
+    def test_datumalakok(self):
+        for datumok in (('2026.12.09',), ('2026.12.09', '2026.12.20'), ('2026.12.09', '2027.03.01')):
+            javitasok = tuple(datetime.date(*map(int, d.split('.'))) for d in datumok)
+            m = dataclasses.replace(self.modell, javitasok=javitasok)
+            self.assertEqual(_szerkesztoi_cella(_lap(self.korny, m)), SOR_B % _datum_alak(datumok))
+
+
+class SzerkesztoiSorHamart(_SzerkesztoiSor, _Alap):
+    pass
+
+
+class SzerkesztoiSorIstentiszt(_SzerkesztoiSor, _Alap):
+    AZONOSITO = ISTENTISZT
 
 
 class _HamisGit:

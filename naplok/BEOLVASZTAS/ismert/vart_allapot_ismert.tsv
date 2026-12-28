@@ -1,0 +1,37 @@
+# A táblák lenyomata a nyolcadik beírás után (allapot.py `meres`; `#` sorok és ts= dátumok nélkül): az `ismert_szotar` új lépés, a `jeloles` a VART_ALLAPOT.tsv sorai HELYETT
+# proveniencia: scope=eldobható klón: szaraz_futas.sh lépései (a … okok minden lépésen 17/17 egyezéssel) + a nyolcadik beírás | forras=naplok/BEOLVASZTAS/foproba/allapot.py | ts=2026-12-27
+lepes	tabla	sor	sha1	eltero
+ismert_szotar	konkordancia/LSJ_teljes.tsv	5522	f523db433be7a31059ec9742e88a83b9276d0525	nem
+ismert_szotar	adat/lsj_forras_javitas.tsv	1024	129581e04f34b492eeb62dc3e4f0c4d3ebc83781	nem
+ismert_szotar	adat/kulso/lxx_bridge.tsv	3301	2102fb6d51f4f9f06e6504eafc5b62240ad50dbb	nem
+ismert_szotar	konkordancia/Karoli_kereszthivatkozasok.tsv	23979	51cac7b0ab10d585dcf147acfde7391031e52540	nem
+ismert_szotar	konkordancia/Karoli_versmegfeleltetes.tsv	23204	50d7b01e2bfa218bb9cd2315323cddd46d749ccd	nem
+ismert_szotar	konkordancia/Karoli_versmegfeleltetes_javitas.tsv	0	d8ce12a3b75b0e2aafa5f7db59427d290fef56de	nem
+ismert_szotar	adat/forditasok.tsv	53340	7cd22788ed4afbced76bf12a6ecede9a1a579c59	igen
+ismert_szotar	adat/thayer_szakaszok.tsv	17220	fe8cfdfc31f2a381357a928c988e3b0ea43fd9d5	nem
+ismert_szotar	adat/thayer_vers_jelentes.tsv	64679	7363d04db444e0ac1de9cc276ffda7d51116a67a	nem
+ismert_szotar	adat/bdb_szakaszok.tsv	36621	25212ab023cb82525db9f3a818972ebcf9d240f6	igen
+ismert_szotar	adat/bdb_szakasz_hu.tsv	36621	c3e1f75211965864d6ce71a36f8ca016a20649d6	igen
+ismert_szotar	adat/bdb_vers_jelentes.tsv	162054	c925bd589f39a7ee248ff930e390f64b488e84c0	igen
+ismert_szotar	adat/szotar_hu_javitas.tsv	226	52da0836bc0ffacafe95ace345a44bb0b5b1ab89	nem
+ismert_szotar	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c	nem
+ismert_szotar	adat/szotar_szakasz_cimke.tsv	63	3c0c87c1139478923c92a86d3fb520ef78b50966	igen
+ismert_szotar	adat/lapgen_sablonok.tsv	1193	537410e7609275e8cea812940900fe8d0b634b49	nem
+ismert_szotar	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520	nem
+jeloles	konkordancia/LSJ_teljes.tsv	5522	f523db433be7a31059ec9742e88a83b9276d0525	nem
+jeloles	adat/lsj_forras_javitas.tsv	1024	129581e04f34b492eeb62dc3e4f0c4d3ebc83781	nem
+jeloles	adat/kulso/lxx_bridge.tsv	3301	2102fb6d51f4f9f06e6504eafc5b62240ad50dbb	nem
+jeloles	konkordancia/Karoli_kereszthivatkozasok.tsv	23979	51cac7b0ab10d585dcf147acfde7391031e52540	nem
+jeloles	konkordancia/Karoli_versmegfeleltetes.tsv	23204	50d7b01e2bfa218bb9cd2315323cddd46d749ccd	nem
+jeloles	konkordancia/Karoli_versmegfeleltetes_javitas.tsv	0	d8ce12a3b75b0e2aafa5f7db59427d290fef56de	nem
+jeloles	adat/forditasok.tsv	53340	7cd22788ed4afbced76bf12a6ecede9a1a579c59	igen
+jeloles	adat/thayer_szakaszok.tsv	17220	fe8cfdfc31f2a381357a928c988e3b0ea43fd9d5	nem
+jeloles	adat/thayer_vers_jelentes.tsv	64679	7363d04db444e0ac1de9cc276ffda7d51116a67a	nem
+jeloles	adat/bdb_szakaszok.tsv	36621	2e3bff909a677f8d5d4448b8811900c7d1a62205	igen
+jeloles	adat/bdb_szakasz_hu.tsv	36621	8366054eea686651aac4f2635f34ba0c7813436d	igen
+jeloles	adat/bdb_vers_jelentes.tsv	162054	38b957fd3df5faf4bac24792bb7d76537b99b2f1	igen
+jeloles	adat/szotar_hu_javitas.tsv	226	9e62e4efc3c5077a67931f536361725afe4a4a73	nem
+jeloles	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c	nem
+jeloles	adat/szotar_szakasz_cimke.tsv	63	3c0c87c1139478923c92a86d3fb520ef78b50966	igen
+jeloles	adat/lapgen_sablonok.tsv	1193	537410e7609275e8cea812940900fe8d0b634b49	nem
+jeloles	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520	nem

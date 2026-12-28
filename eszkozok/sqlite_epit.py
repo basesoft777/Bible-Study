@@ -168,7 +168,9 @@ KONKORDANCIA_ALTALANOS = [
 # (etym_cel -> oshl_id) feloldasa a szo-lapon oshl_id-n keres.
 ALTALANOS_TOVABBI_INDEX = {'oshl_lexikalis_index': ['oshl_id'],
                            # F241-K45: az olvasó Strong + vers szerint keres (a teszt_tervor teljes-olvasás kapuja)
-                           'vers_szabaly_pont': ['strong', 'karoli_vers']}
+                           'vers_szabaly_pont': ['strong', 'karoli_vers'],
+                           # F241 KI23.9: az olvasó minden szócikknél Strong szerint olvassa a gondozott BDB-szöveget
+                           'bdb_szakaszok': ['strong']}
 
 # adat/ tabla, amelynek SAJAT licencek.tsv-sora van (nem projekt_adat); a tobbi adat/ tabla projekt_adat
 ADAT_LICENC = {'morf_kulcs_heber': ['morf_kulcs_heber'], 'morf_nyelv_aramai': ['morf_nyelv_aramai'],

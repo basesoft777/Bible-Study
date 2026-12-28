@@ -7,9 +7,15 @@ import dataclasses
 from typing import Tuple
 
 from lapgen import bemenet
+from lapgen.bemenet import dontes as dontes_be
+from lapgen.bemenet import motivum as motivum_be
+from lapgen.bemenet import vizsgalt as vizsgalt_be
+from lapgen.bemenet.konyvek import b63_konyvek
+from lapgen.ertekek import Dontes
 from lapgen.szamitas import vizsgalat
+from lapgen.szamitas.kereszthiv import IndokResz, indok_resz
 from lapgen.szamitas.vizsgalat import Vizsgalat
-from lapgen.szoveg import Igehely, Lathato
+from lapgen.szoveg import Igehely, Lathato, proza
 
 
 @dataclasses.dataclass(frozen=True)
@@ -20,11 +26,21 @@ class KonyvSor:
 
 
 @dataclasses.dataclass(frozen=True)
+class MellekletIndok:
+    """A döntésnapló egy vagy több azonos indokú sorának indoka. Egyenként elutasított versnél a `helyek` a sorok igehelye;
+    csoportos sornál a csoport első verse, a `versszam` a csoporté."""
+    helyek: Tuple[Igehely, ...]
+    versszam: int
+    indok: Tuple[IndokResz, ...]
+
+
+@dataclasses.dataclass(frozen=True)
 class MellekletOk:
     ok: Lathato
     leiras: Lathato
     versszam: int
     konyvek: Tuple[KonyvSor, ...]
+    indokok: Tuple['MellekletIndok', ...] = ()   # a sorok saját indoka, ahol a közös októl eltér (DT-F241dnm)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -46,10 +62,51 @@ def szamit(korny):
     v = vizsgalat.szamit(korny)
     karoli = bemenet.b07_karoli(korny.b)
 
-    def okok(csoportok):
-        return tuple(MellekletOk(o.ok, o.leiras, o.versszam, _konyvenkent(o.versek, karoli)) for o in csoportok)
+    csoportos, egyenkent = _indokok(korny, v)
 
-    return Melleklet(vizsgalat=v, csoport=okok(v.csoport_okok), egyen=okok(v.egyen_okok))
+    def okok(csoportok, indokok):
+        return tuple(MellekletOk(o.ok, o.leiras, o.versszam, _konyvenkent(o.versek, karoli),
+                                 tuple(indokok.get(o.ok, ()))) for o in csoportok)
+
+    return Melleklet(vizsgalat=v, csoport=okok(v.csoport_okok, csoportos), egyen=okok(v.egyen_okok, egyenkent))
+
+
+def _indokok(korny, v):
+    """({ok: a csoportos sorok indokai}, {ok: az egyenként elutasított sorok indokai}) a kiírt helyük kánoni
+    rendjében (a csoportos soré a csoport első verse, DT-F241dnu, 4.); az az indok marad ki, amely csak a
+    közös okot (címkét vagy leírást) ismétli. Az azonos szövegű egyenkénti indok egyszer áll, a helyei felsorolásával."""
+    b = korny.b
+    konyvek = b63_konyvek(b)
+    rovid = motivum_be.rovid_jelentes(b)
+    egyedi, elso = dict(v.csoport_egyedi), dict(v.csoport_elso)
+    ok_versei = {o.ok: frozenset(o.versek) for o in v.egyen_okok}
+    csoportos, egyen = {}, {}
+    sorok = [s for s in vizsgalt_be.vizsgalt_sorok(b, korny.motivum)
+             if s.dontes is Dontes.ELUTASITVA and s.sajat_indok]
+
+    def kiirt(s):
+        return elso.get(s.igehely, s.igehely) if s.jeloles.csoport_versszam is not None else s.igehely
+
+    for s in sorted(sorok, key=lambda s: konyvek.kanoni_kulcs(kiirt(s))):
+        szoveg = s.lapra[0]
+        kulcs = proza(s.ok.cimke)
+        indok = tuple(indok_resz(b, rovid, d) for d in s.indok)
+        if s.jeloles.csoport_versszam is not None:
+            csoportos.setdefault(kulcs, []).append(MellekletIndok(
+                (konyvek.lap_igehely(kiirt(s)),), egyedi[s.igehely], indok))
+            continue
+        hely = konyvek.lap_igehely(s.igehely)
+        if not frozenset(korny_versek(b, hely)) & ok_versei.get(kulcs, frozenset()):
+            continue   # a vers más oknál vagy a motívumnál áll
+        egyen.setdefault(kulcs, {}).setdefault(szoveg, ([], indok))[0].append(hely)
+    return csoportos, {ok: [MellekletIndok(tuple(dict.fromkeys(helyek)), len(helyek), indok)
+                            for helyek, indok in lista.values()] for ok, lista in egyen.items()}
+
+
+def korny_versek(b, hely):
+    """Az igehely versei a lap könyvalakjával (a tartomány kibontva)."""
+    konyvek = b63_konyvek(b)
+    return tuple(konyvek.lap_igehely(dontes_be.vers_igehely(x)) for x in dontes_be.tartomany_versei(hely.kod))
 
 
 def kapu(modell):

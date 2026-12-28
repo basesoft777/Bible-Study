@@ -1,0 +1,68 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	itelet	szo_a_versben	illik_a_jelentespontba	sorrend_jo	mas_jelolt	indok
+1	igazolt	Βαρναβᾶ	igen	igen	0	Barnabás küldött; a 11:25 csak TR/Byz, az a megelőző (Rec.) tétel lehet
+2	igazolt	ἐπέθηκέν	igen	igen	0	πηλὸν ἐπέθηκεν ἐπὶ τοὺς ὀφθαλμούς: pontosan τί ἐπί τί
+3	igazolt	ἔχω	igen	igen	0	ἔχω σοί τι εἰπεῖν az ÚSZ-ben csak itt; a sorrendet a főnévi igenevek adják
+4	igazolt	κλαίοντες	igen	igen	0	tárgyatlan; 18:15 után az egyetlen hely a fejezetben
+5	igazolt	γεγεννημένος	igen	igen	0	ὁ γεγεννημένος ἐκ τοῦ πνεύματος, 3:6 után az egyetlen
+6	nem_eldontheto	θυσίαν	igen	igen	1 (Zsid 10:11)	προσενέγκας θυσίαν illik, de a 10:11 προσφέρων θυσίας ugyanúgy; a kiürült zárójel nem dönt
+7	igazolt	λίθον	igen	igen	0	kis kő, egyes szám; a 4:3 a kiürült zárójel tétele lehet
+8	igazolt	ἔτη	igen	igen	0	τεσσεράκοντα ἔτη, tárgyeset, meddig?; 3:9–10 után az egyetlen
+9	igazolt	οἰκοδομεῖ	igen	igen	0	ἑαυτὸν és ἐκκλησίαν οἰκοδομεῖ: személy tárgyesettel, átvitt értelemben
+10	igazolt	ἐθαύμασαν	igen	igen	0	tárgy nélkül áll; Mt 9:8 és 15:31 között az egyetlen
+11	igazolt	Τεκνία	igen	igen	0	megszólítás; 3:7 és 4:4 között az egyetlen
+12	igazolt	ἵππος	igen	igen	0	ἵππος χλωρός; a 6:5-öt a „4ff” már lefedi
+13	igazolt	ἔχοντά	igen	igen	0	ἔχοντά τι λαλῆσαί σοι; λαλῆσαι ἔχω mellett csak itt (Ján 8:26 λαλεῖν)
+14	igazolt	ἦν	igen	igen	0	ἦν προάγων az ÚSZ-ben csak itt
+15	igazolt	ἡ	igen	igen	0	ἡ ἐμὴ διδαχή az ÚSZ-ben csak itt
+16	igazolt	ἀπαγγείλατε	igen	igen	0	személy részes esete (τοῖς ἀδελφοῖς); 28:9 a Rec. tétel, 28:11 máshol idézve
+17	igazolt	ἀποδώσει	igen	igen	0	rosszért megfizet; a 4:8 csak a megelőző, elírtnak látszó „4:1” helyén állhat
+18	igazolt	ἀνήχθημεν	igen	igen	0	tengerre szállás; a 21:1 a kiürült zárójel tétele lehet
+19	igazolt	ἠγέρθη	igen	igen	0	szenvedő, ἐκ νεκρῶν nélkül; Ján 2:22 és 21:14 ἐκ νεκρῶν-nal áll
+20	igazolt	ἐθαύμασαν	igen	igen	0	tárgy nélkül; 2:18, 2:33, 4:22 περί/ἐπί szerkezetű
+21	igazolt	ἱμάτια	igen	igen	2 (Mk 15:24; Luk 23:34)	ruhák elosztása; a vessző azonos fejezetre utal, ott csak ez van
+22	igazolt	ὁμοιωθήσεται	igen	igen	4 (Mt 13:24; Mt 18:23; Mt 22:2; Mt 25:1)	szenvedő, részes esettel; a vessző azonos fejezetre utal, 7:24 párja
+23	igazolt	ἀπόληται	igen	igen	0	örök veszendőség, szemben az örök élettel; 10:28 előtt csak ez ilyen értelmű
+24	igazolt	νύκτας	igen	igen	0	τρεῖς νύκτας az ÚSZ-ben csak itt
+25	igazolt	ταχὺ	igen	igen	0	ἔρχομαί σοι ταχύ; 2:5 (Rec.) és 3:11 között az egyetlen
+26	igazolt	παρεστηκὼς	igen	igen	0	ὁ παρεστηκώς; a 15:35 a megelőző, változatjegyzetes tétel lehet
+27	igazolt	ἀπήγγειλαν	igen	igen	0	τοῖς λοιποῖς részes eset; a 16:10 az elírtnak látszó „16:1” helye
+28	igazolt	σφραγῖδας	igen	igen	0	ἀνοῖξαι τὰς σφραγῖδας; 5:5 és 6:1 között az egyetlen
+29	igazolt	Ἰούδας	igen	igen	0	az áruló Júdás; 18:2ff után az egyetlen
+30	igazolt	ἦν	igen	igen	0	ἦν συγκαθήμενος az ÚSZ-ben csak itt
+31	igazolt	σημεῖα	igen	igen	0	γίνεσθαι διὰ τοῦ ὀνόματος; a 4:16 a kiürült zárójel tétele lehet
+32	igazolt	Ἰορδάνην	igen	igen	0	a folyó; a 3:6-ot a „5ff” lefedi, 4:15 előtt az egyetlen
+33	igazolt	συγχάρητέ	igen	igen	0	συγχάρητέ μοι, személy részes esete; 15:6 párja
+34	igazolt	λαμπρὸν	igen	igen	0	βύσσινον λαμπρόν az ÚSZ-ben csak itt
+35	igazolt	συντελείᾳ	igen	igen	0	ἐν τῇ συντελείᾳ τοῦ αἰῶνος; 13:40 és 24:3 között az egyetlen
+36	igazolt	ἰδοὺ	igen	igen	5 (Luk 5:12; Luk 5:18; Luk 7:12; Luk 7:37; Luk 8:41)	καὶ ἰδού új személlyel; a vessző azonos fejezetre utal, ott elbeszélésben csak ez van
+37	igazolt	βάλωσιν	igen	igen	0	λίθους βάλωσιν ἐπ᾽ αὐτόν; 8:7 mellett az egyetlen
+38	igazolt	πληγαῖς	igen	igen	0	Isten csapásai; 9:18 és 11:6 között az egyetlen
+39	igazolt	οὐρανοῖς	igen	igen	0	τοῦ πατρός μου τοῦ ἐν οὐρανοῖς; a 18:18 nem ilyen szerkezet
+40	nem_eldontheto	τε	igen	igen	2 (ApCsel 21:30; ApCsel 21:31)	mondatkapcsoló τε, de 21:30 és (kritikai szövegben) 21:31 ugyanúgy illik
+41	igazolt	ὁ	igen	igen	0	ὁ λόγος ὁ σός az ÚSZ-ben csak itt
+42	igazolt	ὅταν	igen	igen	1 (1Kor 16:2)	ὅταν … τότε; a 16:2-ben ἵνα μή után, más fejezet, gyengébb
+43	igazolt	κακὰ	igen	igen	0	ποιήσωμεν τὰ κακά; τὰ κακά ποιεῖν az ÚSZ-ben csak itt
+44	igazolt	ὅλην	igen	igen	0	διετίαν ὅλην az ÚSZ-ben csak itt
+45	igazolt	ἐρήμῳ	igen	igen	1 (Luk 13:35)	ἐν ἐρήμῳ τόπῳ; a 13:35 csak TR/Byz, házról szól, más fejezet
+46	igazolt	ὅλη	igen	igen	0	ὅλη συγχύννεται Ἰερουσαλήμ, névelőtlen; az ÚSZ-ben csak itt
+47	igazolt	ὅλην	igen	igen	0	ὅλην τὴν Συρίαν az ÚSZ-ben csak itt
+48	igazolt	ἐτήρουν	igen	igen	0	ἐτήρουν τὴν φυλακήν: dolog a tárgy, tulajdonképpeni őrzés
+49	nem_eldontheto	ἀπελθόντες	igen	igen	1 (Mk 6:36)	ἀπελθόντες ἀγοράσωμεν illik, de 6:36 ἀπελθόντες … ἀγοράσωσιν ugyanúgy
+50	nem_eldontheto	ἔθνει	igen	igen	1 (ApCsel 24:17)	egyes szám, zsidó nép; a 24:17 τὸ ἔθνος μου ugyanúgy illik
+51	igazolt	παραγενόμενος	igen	igen	0	önállóan, bővítmény nélkül; 10:32 és 11:23 között az egyetlen
+52	nem_eldontheto	Λάζαρε	igen	igen	3 (Ján 11:5; Ján 11:11; Ján 11:14)	ugyanaz a Lázár, de 11:5, 11:11 és 11:14 ugyanúgy illik
+53	igazolt	αἵματος	igen	igen	0	τοῦ αἵματος τοῦ κυρίου az ÚSZ-ben csak itt
+54	igazolt	βύσσινον	igen	igen	0	περιβεβλημένη βύσσινον; 18:12 és 19:8 között az egyetlen
+55	igazolt	τε	igen	igen	1 (ApCsel 23:28)	κτήνη τε παραστῆσαι a parancs részét fűzi; 23:28 új mondat, 23:35 csak TR/Byz
+56	igazolt	ὅμοιαι	igen	igen	0	ὅμοιαι ὄφεσιν, alakra, részes esettel; 9:10 és 11:1 között az egyetlen
+57	igazolt	ὀλίγης	igen	igen	0	στάσεως … οὐκ ὀλίγης az ÚSZ-ben csak itt
+58	igazolt	πετεινὰ	igen	igen	0	τὰ πετεινὰ τοῦ οὐρανοῦ; 4:4 és Luk 8:5 között az egyetlen
+59	igazolt	ἔσχατος	igen	igen	0	ὁ πρῶτος καὶ ὁ ἔσχατος; 1:11 és 2:8 között az egyetlen
+60	igazolt	ἀρθήσεται	igen	igen	0	ἀρθήσεται ἀπ᾽ αὐτοῦ; a 4:15 a kiürült zárójel tétele lehet
+61	igazolt	ἐν	igen	igen	0	αὔξει … ἐν κυρίῳ az ÚSZ-ben csak itt
+62	igazolt	κατηγοροῦντες	igen	igen	0	κατηγοροῦντες αὐτοῦ, bíró előtt; a 23:14 κατ᾽ αὐτοῦ szerkezetű
+63	igazolt	μεγιστᾶνες	igen	igen	0	οἱ μεγιστᾶνες τῆς γῆς az ÚSZ-ben csak itt
+64	igazolt	τε	igen	igen	1 (ApCsel 28:2)	ἐκέλευσέν τε mondatot fűz; 27:29 után a fejezetben az egyetlen
+65	igazolt	ὅτε	igen	igen	1 (Luk 15:30)	ὅτε ἐγένετο, kijelentő aoristos; a 6:3 a kiürült zárójel tétele lehet
+66	nem_eldontheto	ἔθνη	igen	igen	5 (Mt 10:5; Mt 10:18; Mt 12:18; Mt 12:21; Mt 20:19)	pogányok értelmében illik, de sok más máté-hely ugyanígy; a szakasz nem dönt

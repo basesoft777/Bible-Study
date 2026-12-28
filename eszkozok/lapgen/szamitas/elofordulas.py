@@ -227,8 +227,10 @@ def _ubs_dntg(igehely, strongok, usz_versek, f):
     return UbsCella(UbsForras.DNTG, tuple(tokenek))
 
 
-def _ubs_dbh(igehely, strongok, versek, f):
-    """Ószövetségi sor: szavanként az UBS héber szótár jelentései, a Károli-vers masszoréta megfelelőjén."""
+def _ubs_dbh(igehely, strongok, versek, f, karoli_szo=None, kiirt_alak=False):
+    """Ószövetségi sor: szavanként az UBS héber szótár jelentései, a Károli-vers masszoréta megfelelőjén. `kiirt_alak`: a
+    cella a szó ragozott alakját is kiírja (`_alakok`): a versben többször álló szónál a jelentés ezé az előfordulásé, nem a
+    vers másik szaváé (DT-F241dnm, #5: az 1Móz 4:26-ban a „nevezé annak nevét Énósnak” igéjéé)."""
     tokenek = []
     for strong in strongok:
         if not strong.heber:
@@ -239,7 +241,8 @@ def _ubs_dbh(igehely, strongok, versek, f):
             if mt is None:
                 okok.append(UbsOk(ok, None))
                 continue
-            lexidek = f.dbh.lexidek(strong.kod, mt.kod)
+            elofordulas = f.kiejtes.elofordulas_sorszam(versek, vers, strong, karoli_szo or None) if kiirt_alak else None
+            lexidek = f.dbh.lexidek(strong.kod, mt.kod, elofordulas)
             if not lexidek:
                 okok.append(UbsOk(DbhOk.NINCS_HIVATKOZAS, mt))
             for lexid in lexidek:
@@ -264,7 +267,7 @@ def _ubs_cella(sor, versek, f):
     usz_versek = ubs.usz_versek(sor.igehely, f.konyvek)
     if usz_versek is not None:
         return _ubs_dntg(sor.igehely, mutatott, usz_versek, f)
-    return _ubs_dbh(sor.igehely, mutatott, versek, f)
+    return _ubs_dbh(sor.igehely, mutatott, versek, f, sor.karoli_szo, kiirt_alak=True)
 
 
 class _UbsForrasok:
@@ -277,6 +280,7 @@ class _UbsForrasok:
         self.dntg = ubs.b32_ubs_dntg(b)
         self.dbh = ubs.b33_ubs_dbh(b)
         self.versmegfeleltetes = ubs.b34_versmegfeleltetes(b)
+        self.kiejtes = szavak.kiejtes(b)
 
 
 def ubs_cellak(b, sorok):
@@ -284,6 +288,16 @@ def ubs_cellak(b, sorok):
     Szótári háttér versenkénti pontja ebből számol, nem a kiírt cella szövegéből."""
     f = _UbsForrasok(b)
     return tuple((sor, _ubs_cella(sor, f.karoli.versek(sor.igehely), f)) for sor in sorok)
+
+
+def ubs_szo_tokenek(b, sor, strong):
+    """Egy szó UBS-jelentései a sor versein, akkor is, ha a sor kulcsszava más (F241-KI23.26: a κατάρα a Gal 3:13-ban, az אָרַר az
+    1Móz 3:17-ben): görög szó az újszövetségi sorban az UBS görög, héber szó az ószövetségiben a héber szótárából."""
+    f = b.egyszer('ubs_szo_forrasok', lambda: _UbsForrasok(b))      # soronként hívódik, a bemenetek egyszer épülnek (GK-31)
+    versek = ubs.usz_versek(sor.igehely, f.konyvek)
+    if strong.heber:
+        return _ubs_dbh(sor.igehely, (strong,), f.karoli.versek(sor.igehely), f).tokenek if versek is None else ()
+    return _ubs_dntg(sor.igehely, (strong,), versek, f).tokenek if versek is not None else ()
 
 
 def _sor(sor, f):

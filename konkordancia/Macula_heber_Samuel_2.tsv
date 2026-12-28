@@ -6112,7 +6112,7 @@ o100110140011	2SA 11:14!1	2Sám 11:14	identitas	rendben	וַ	וְ		2050b	javasla
 o100110140012	2SA 11:14!1	2Sám 11:14	identitas	rendben	יְהִ֣י	הָיָה	H1961	1961	igen	Vqw3ms	verb	it.was	ἐγένετο	G1096	ἐγένετο	
 o100110140021	2SA 11:14!2	2Sám 11:14	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o100110140021ה	2SA 11:14!2	2Sám 11:14	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o100110140022	2SA 11:14!2	2Sám 11:14	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o100110140022	2SA 11:14!2	2Sám 11:14	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o100110140031	2SA 11:14!3	2Sám 11:14	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o100110140032	2SA 11:14!3	2Sám 11:14	identitas	rendben	יִּכְתֹּ֥ב	כָּתַב	H3789	3789	igen	Vqw3ms	verb	he.wrote	ἔγραψεν	G1125	ἔγραψεν	
 o100110140041	2SA 11:14!4	2Sám 11:14	identitas	rendben	דָּוִ֛ד	דָּוִד	H1732	1732	igen	Np	noun	David	δαυιδ	G1138	δαυιδ	
@@ -7363,7 +7363,7 @@ o100130040051	2SA 13:4!5	2Sám 13:4	identitas	rendben	כָּ֣כָה	כָּכָ�
 o100130040061	2SA 13:4!6	2Sám 13:4	identitas	rendben	דַּ֤ל	דַּל	H1800	1800	igen	Aamsa	adjective	weak	ἀσθενής	G0772	ἀσθενής	
 o100130040091	2SA 13:4!9	2Sám 13:4	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o100130040091ה	2SA 13:4!9	2Sám 13:4	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o100130040092	2SA 13:4!9	2Sám 13:4	identitas	rendben	בֹּ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o100130040092	2SA 13:4!9	2Sám 13:4	identitas	rendben	בֹּ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o100130040101	2SA 13:4!10	2Sám 13:4	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o100130040101ה	2SA 13:4!10	2Sám 13:4	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
 o100130040102	2SA 13:4!10	2Sám 13:4	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωί	G4404	πρωί	

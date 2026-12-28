@@ -1,0 +1,4 @@
+# HEBER-SORREND-MAGYAR-ATRENDEZ (F241-KI23.9): a teljes mai populáció (2) a 17 tiltott csere és az olvasói összevetés javításai után; az ítéletek a 2026-12-23-i mérésből (friss Opus-olvasó, claude-opus-5-6), a két cella azóta nem változott; ts=2026-12-24
+lap	sor	csoport	itelet	reteg	bizonyitek
+adat/bdb_szakasz_hu.tsv	H3789|sz7 #14	HEBER-SORREND-MAGYAR-ATRENDEZ	ÁLPOZITÍV	forras	Két külön hely, álpár: a magyar „׳כ ל követi” = כתב + ל elöljáró (sz7), az angolban ugyanott „׳כ followed by ל”; az angol ל׳ כ׳ az sz5-ben a לֻחֹת כְּתֻבִים rövidítése.
+adat/bdb_szakasz_hu.tsv	H5048|sz6 #19	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Az azonos helyet hasonlítva (5Móz 31:11) az angolban ma נגד (כל) ישׂראל áll, ez a versek sorrendje; a gépi pár angol fele a 2Móz 34:10-ből való, az mindkét nyelven jó. A Sefariában a zárójeles כל a נגד elé csúszott, de a נגד ott is megelőzi az ישׂראל-t. A Józs 8:35-ben נֶגֶד כָּל קְהַל יִשְׂרָאֵל áll.

@@ -1,0 +1,59 @@
+# A szálak kódcommitjai a lépésükhöz sorolva; a lépés cherry-pickkel, ebben a sorrendben veszi át. `szal`: melyik ágé (bemenetek.tsv). A `foltsor`, az `olvaso` és a `lapgatak` ág minden commitja itt áll; a teljességet a `foproba.py fejek` méri
+lepes	mikor	szal	commit	targy
+elo	naplok	foltsor	c73ef5cd6	F241-KI23.26: az A szál (cb1f5a418) naplómappája: listák, foltok, jelentések
+a	elotte	foltsor	3e1dfb34b	F241-KI23.26: az A szál kódja és tesztje: az ág közvetlen kódja és a tíz folt, adat nélkül
+elo	naplok	foltsor	0096ca590	F241-KI23.26: a B szál (b72d64789) naplómappája: listák, foltok, jelentések
+b	elotte	foltsor	51af3cc50	F241-KI23.26: a B szál kódja a beírás előtt: az ág közvetlen kódja és a 15. előfolt, adat nélkül
+b	utana	foltsor	67cc6e6d2	F241-KI23.26: a B szál kódja a beírás után: a 01–18. folt kód- és tesztrésze, adat nélkül
+elo	naplok	foltsor	b35af43ee	F241-KI23.26: a C szál (381f9bd0e) naplómappája: lista, foltok, jelentés
+c	elotte	foltsor	68d88491b	F241-KI23.26: a C szál kódja és tesztje: három folt kódrésze, két kézi feloldás, adat nélkül
+elo	naplok	foltsor	8796b2d26	F241-KI23.26: a KI23.7 szál (142d2655b) naplómappája: négy lista, foltok, jelentés
+jel	atvaltas	foltsor	d0066aeed	F241-KI23.26: a KI23.7 kódja 1.: a héber versszám-átváltás foltja (D80), adat nélkül
+jel	utana	foltsor	ddb269c6d	F241-KI23.26: a KI23.7 kódja 2.: címke-, olvasó-, jel- és kiesésfoltok a tesztjükkel, adat nélkül
+elo	naplok	foltsor	2b8a8cf02	F241-KI23.26: az adat-okok (KI16.7, 4af5f7465) naplómappája és döntéssorai
+elo	naplok	foltsor	40e89413b	F241-KI23.26: a jelölés (KI23.21, 7b2d6000a) naplómappái és döntéssorai
+adatok	elotte	foltsor	66a094634	F241-KI23.26: az adat-okok (KI16.7) egyetlen tesztfoltja: az ÚSZ-ONOMA mondat várt szövege
+jeloles	elotte	foltsor	3858e1fce	F241-KI23.26: a jelölés (KI23.21) kódja és tesztje, adat nélkül
+elo	naplok	foltsor	0d4f8e3b0	F241-KI23.26: a próza (KI16.8, f8d33a9df) naplómappája
+adatok	elotte	foltsor	72a520e5a	F241-KI23.26: két kapitányi kódsor teszttel: a D94 megjegyzés számai és a H2555 1Krón 12:17 helye
+elo	naplok	foltsor	dfb38b497	F241-KI23.26: az A szál jelentésében a „Nyitott kérdés: nincs” két sora magában áll
+elo	naplok	foltsor	733a5fcb7	F241-KI23.26: az A vezérszkriptje a már felrakott foltsoron is fut (--foltok-fent), teszttel
+elo	naplok	foltsor	75e64f179	F241-KI23.26: a száraz előkészítés eszközei: illesztő, száraz futás, újrabélyegző, levezető, a KI24.2 maradéka
+jel	tesztfolt	foltsor	a721d3c9c	F241-KI23.26: a KI23.7 után elavult 12 várt érték tesztfoltja, a cseresorokból levezetve
+elo	naplok	foltsor	fe7147a75	F241-KI23.26: a 12 várt érték levezetése a cserelistából, soronkénti bizonyítékkal
+elo	naplok	foltsor	d0083df30	F241-KI23.26: az illesztő harmadik szabálya (soros csere, H0558) teszttel; a várt értékek lépése a száraz futásban
+jel	tesztfolt	foltsor	009593331	F241-KI23.26: a KI23.7 várt értékeinek tesztfoltja: a visszavont H6307-jel a naplózott javítások közt is
+jel	nev_engedely	foltsor	ac81cf40f	F241-KI23.26: név szerinti engedély öt hamis magyar „[…]” jel törléséhez (H6307-fajta): kód, lista, teszt, a nyitott lista négy sora; adat nélkül
+adatok	utana	foltsor	68ff11189	F241-KI23.26: az adat-okok (KI16.7) után elavuló két várt érték: a Jób 14:23 és az 1Kir 19:26 javítva
+elo	naplok	foltsor	926fd3a30	F241-KI23.26: a főpróba foltsora: nyolc feloldás, a várt értékek bizonyítéka, a KI24.2 maradéka, lépésenkénti lenyomat
+elo	naplok	foltsor	87adcb3b0	F241-KI23.26: az átvételi sorrend próbája a foltsor jelentésében
+elo	naplok	foltsor	c268bbaf7	F241-KI23.26: az adat-okok (KI16.7) naplómappája a végleges b282db156 fejre (a 4af5f7465 helyett)
+elo	naplok	foltsor	4df0aad64	F241-KI23.26: az adat-mérő (ki16_szamlalo/adat.py és tesztje) vissza a main változatára (E56 F6)
+elo	naplok	foltsor	cdf8fd7c4	F241-KI23.26: a lapmérő kapu nulla-mércéje vissza két lapra (D112): kód, teszt, séma, az E56 leírása
+elo	naplok	foltsor	e55469b24	F241-KI23.26: a foltsor kiegészítésének öt döntése helyőrzővel
+elo	naplok	foltsor	f0c8c0786	F241-KI23.26: a foltsor kiegészítése: az adat-okok, a Károli-háló és a jelölés újramérve a jelek utáni állapotról
+elo	naplok	foltsor	56e1f6dfe	F241-KI23.26: a D112 döntéssora a szerkesztő szó szerinti mondatával (K6 kapu)
+elo	naplok	foltsor	b06dc7f35	F241-KI23.26: a köztes kapu két új, döntést kérő lelete a foltsorban (E56 F6 a gyűjtőág felé, kiosztott helyőrző)
+elo	naplok	foltsor	6485141de	F241-KI23.26: a Károli-háló listájában a kiosztott helyőrző helyén a végleges szám (DT564), 34 sor
+elo	naplok	foltsor	d70873699	F241-KI16.8: a próza-előkészítés döntésfájlja az ágon (a #1349 ágáról, változatlanul)
+elo	naplok	foltsor	d5c4dc465	F241-KI23.26: három kapitányi döntés helyőrzővel: E56 F6, helyőrzők, az 50. szabály kivételtáblája
+elo	naplok	foltsor	51571f1af	F241-KI23.26: a foltsor zárása: a jel-kivételtábla foltja, a kódsor és a lenyomatok az új listával újramérve
+elo	naplok	foltsor	73149d5a8	F241-KI23.26: a foltsor jelentésében a push előtti kapu 13 lelete okkal; az ág nincs pusholva
+elo	naplok	olvaso	63ed8f5e1	F241-KI23.26: az olvasói BDB-kapu jelzésenként mér, szövegpár-ujjlenyomattal; 709 megítélt sor, teszttel
+elo	naplok	olvaso	f5036b9fc	F241-KI23.26: javaslat a H8104 Qal 1.b csonka magyarjára, nincs beírva; a menet jelentése
+elo	naplok	lapgatak	41374795d	F241-KI23.26: a lapgenerálást megállító helyek okai és foltjai (TEREMT-001 taglista, ALVIL-001 olvasói alak és kiemelés)
+elo	naplok	lapgatak	95f70f640	F241-KI23.26: javaslat a 4.9 héber soraira: a más kulcsszó sorában álló szó UBS-jelentése (szerkesztői jóváhagyásra vár)
+elo	naplok	lapgatak	320d429d8	F241-KI23.26: a jelentésben a más ágon álló döntés-helyőrző helyett a döntés szövege (E26)
+jeloles	elotte	olvaso	529ff7994	F241-KI23.26: az „infinitivus előtt” jelentéspont, nem ragozási sor (H9004), teszttel
+ismert	utana	foltsor	205414ddc	F241-KI23.26: a H8104/6 két elavult várt alakja az ismert lista után (teszt_bont)
+jeloles	elotte	foltsor	0295e3f12	F241-KI23.26: a jelölés öröklési javítása (H1323, H5920, H0834/31) és a folytatássor mondata, teszttel
+elo	naplok	foltsor	5769854c8	F241-KI23.26: a számkiosztás nem írja át a beolvasztás láncainak rögzített .tsv fájljait, teszttel
+elo	naplok	foltsor	26ec52691	F241-KI23.26: E34: az idézet a zárójelben megnevezett igehely Károli-versével vetendő össze, teszttel
+elo	naplok	foltsor	987e2509b	F241-KI23.26: E49: a bdb_jp_kezi.tsv név szerint engedett, a mai tartalmához kötve; új vagy módosult sor HIBA, teszttel
+elo	naplok	foltsor	a47797058	F241-KI23.26: a jelölés jelentésében a javítósorok szakasza (E49)
+b	utana	foltsor	2e4129a65	F241-KI23.26: új okszámláló: LSJ-PERSEUS-ATIRAS (a Perseus-LSJ rosszul kiegészített, kötőjeles alakjai) a teljes LSJ-adaton, teszttel
+jel	nev_engedely	foltsor	dbf05a735	F241-KI23.26: a név szerinti engedély összevetése a döntésszámtól független (a számkiosztás a listát átírja, a lánc naplóját nem), teszttel
+elo	naplok	foltsor	432dc6736	F241-KI23.26: E34: megnevezett hely csak a versszámot tartalmazó hivatkozás, teszttel
+jel	nev_engedely	foltsor	39d66f583	F241-KI23.26: a név szerinti engedély listája a számkiosztás kihagyó jelével (E26); új lenyomat
+adatok	utana	foltsor	023478eb0	F241-KI23.26: F282: a csoportot kimondó sor többes száma nem hibahely; a csoport nélküli továbbra is az, teszttel
+c	elotte	foltsor	8fdffbd25	F241-KI23.26: F232: két BDB-jelölési mintahely a javított igehelyek után (H3615 1Móz 43:2, H3051 Dán 7:6)

@@ -11,6 +11,7 @@ from lapgen.szoveg import cim_horgony
 
 AZONOSITO = 'dontesi_ut'
 ERTELMEZES, MODSZERTAN = 'ertelmezes', 'modszertan'
+TEMATIKUS_TIPUS = 'kereses_tematikus'
 ALPONT_TARGY, ALPONT_FORRASOK, ALPONT_KIESETT, ALPONT_MARADT, ALPONT_HATAR = 1, 2, 3, 4, 5
 FEJLEC_FORRASOK = ('d12.fejlec.kereses', 'd12.fejlec.vers', 'd12.fejlec.mit')
 FEJLEC_KIESETT = ('d13.fejlec.lepes', 'd13.fejlec.vers', 'd13.fejlec.miert')
@@ -51,7 +52,22 @@ def _targy(iro, ny, szakasz, targy):
         elemek.append(ny.s('d11.elem.gorog', n=targy.gorog))
     if targy.szoparok:
         elemek.append(ny.s('d11.elem.szopar', n=targy.szoparok))
+    # a keresett, de nem lánc-szavak (B65, `kereses_tematikus`; kulcs: a motívum): csak annak a lapján, amelynek van sora
+    kod = targy.motivum.kod if targy.motivum is not None else None
+    if kod is not None and ny.nevtabla.van(TEMATIKUS_TIPUS, kod):
+        _bekezdes(iro, ny.s('d11.targy.tematikus', elemek=tuple(elemek), tematikus=ny.nev(TEMATIKUS_TIPUS, kod),
+                            forrasok=ALPONT_FORRASOK, **hatar))
+        return
     _bekezdes(iro, ny.s('d11.targy', elemek=tuple(elemek), forrasok=ALPONT_FORRASOK, **hatar))
+
+
+def _halo_leiras(ny, modell, kereses):
+    """A keresés „Mit nézett” cellája: a névtábla leírása; ha a szótári keresés nem a motívum minden szavára futott, a
+    keresett szavakat nevezi meg (DT-F241dnm, #27)."""
+    if not kereses.strongok:
+        return ny.s('ertek.nev', n=ny.nev('halo_leiras', kereses.kulcs))
+    return ny.s('d12.szotar.mit.ket_ige' if modell.szotar_igek else 'd12.szotar.mit.szavak',
+                szavak=tuple(_szo(ny, szo) for szo in modell.szotar_szavak))
 
 
 def _forrasok(iro, ny, szakasz, modell, keret):
@@ -61,13 +77,18 @@ def _forrasok(iro, ny, szakasz, modell, keret):
         szavak = tuple(ny.s('d12.szo.jelentessel', szo=_szo(ny, szo), jelentes=szo.jelentes)
                        if szo.jelentes is not None else _szo(ny, szo) for szo in modell.szavak)
         _bekezdes(iro, ny.s('d12.szavak', szavak=szavak))
+    if modell.kulon_szavak:   # a jelöltet adó külön szókeresések (DT-F241dnm, ismert 2)
+        _bekezdes(iro, ny.s('d12.szavak.kulon', szavak=tuple(_szo(ny, szo) for szo in modell.kulon_szavak)))
+    if modell.lxx_kulon:      # a Septuaginta külön keresése, amely az alábbi táblában nem szerepel (DT-F241dnz)
+        _bekezdes(iro, ny.s('d12.lxx.kulon', n=len(modell.lxx_kulon)))
     iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC_FORRASOK))
     iro.tabla_elvalaszto(len(FEJLEC_FORRASOK))
     for kereses in (v.keresesek or ()):
         iro.tabla_sor((ny.s('ertek.nev', n=ny.nev('halo', kereses.kulcs)), ny.s('d1.szam', n=kereses.versszam),
-                       ny.s('ertek.nev', n=ny.nev('halo_leiras', kereses.kulcs))))
+                       _halo_leiras(ny, modell, kereses)))
     if v.ajanlas:
-        iro.tabla_sor((ny.s('d12.ajanlas.nev'), ny.s('d1.szam', n=v.ajanlas), ny.s('d12.ajanlas.mit')))
+        iro.tabla_sor((ny.s('d12.ajanlas.nev'), ny.s('d1.szam', n=v.ajanlas),
+                       ny.s('d12.ajanlas.mit.vizsgalt' if modell.ajanlas_vizsgaltrol else 'd12.ajanlas.mit')))
     iro.tabla_sor((ny.s('d12.osszesen.nev'), ny.s('d1.szam.kiemelt', n=v.osszes), ny.s('d12.osszesen.mit')))
     iro.ures()
     if v.keresesek is not None:
@@ -75,9 +96,10 @@ def _forrasok(iro, ny, szakasz, modell, keret):
                             horgony=cim_horgony(ny.s('kz.forrassorok.cim'))))
 
 
-def _melleklet_horgony(ny, ok):
-    """Az ok címsorának horgonya a mellékletben: ugyanabból a címből, amelyet a melléklet kiír."""
-    return cim_horgony(ny.s('kz.ok_cim', ok=ok.ok, n=ok.versszam))
+def _melleklet_horgony(ny, ok, vizsgalat=None):
+    """Az ok címsorának horgonya a mellékletben: ugyanabból a címből, amelyet a melléklet kiír. Az egyenként elbírált ok
+    címe a vizsgálat csoportos okaitól is függ (`vizsgalat`); csoportosan kizárt oknál None."""
+    return cim_horgony(K.melleklet_ok_cim(ny, ok, vizsgalat))
 
 
 def _bent_miert(ny, v):
@@ -103,8 +125,8 @@ def _kiesett(iro, ny, szakasz, modell, keret):
     iro.tabla_sor((ny.s('d13.egyen.nev'), ny.s('d1.szam.kiemelt', n=v.egyen),
                    ny.s('d13.egyen.miert', okok=len(v.egyen_okok))))
     iro.tabla_sor((ny.s('d13.bent.nev'), ny.s('d1.szam.kiemelt', n=v.bent), _bent_miert(ny, v)))
-    if v.nyitva:
-        iro.tabla_sor((ny.s('d13.nyitva.nev'), ny.s('d1.szam.kiemelt', n=v.nyitva), ny.s('jel.nincs')))
+    if v.nyitva or v.dontetlen:
+        iro.tabla_sor((ny.s('d13.nyitva.nev'), ny.s('d1.szam.kiemelt', n=v.nyitva + v.dontetlen), ny.s('jel.nincs')))
     iro.ures()
     # Az összeadó mondat (d13.osszeadas) elmaradt: a tábla sorai ugyanazt adják, a döntésre váró sor is (Z13 O20).
     # Okonként egy blokk, a fejlécben a csoportos és az egyenkénti bontással; az ok leírása csak a 3. szakasz
@@ -112,7 +134,7 @@ def _kiesett(iro, ny, szakasz, modell, keret):
     blokkok = _ok_blokkok(v)
     for nev, cs, e in blokkok:
         iro.sor(ny.s('d13.ok.blokk', ok=nev, fej=_ok_fej(ny, cs, e),
-                     torzs=_csoport_torzs(ny, cs, keret) + _egyen_torzs(ny, e, keret)))
+                     torzs=_csoport_torzs(ny, cs, keret) + _egyen_torzs(ny, v, e, keret)))
     if blokkok:
         iro.ures()
 
@@ -146,10 +168,11 @@ def _csoport_torzs(ny, ok, keret):
     return ((ny.s('d13.peldak', peldak=peldak),) if peldak else ()) + (melleklet,)
 
 
-def _egyen_torzs(ny, ok, keret):
+def _egyen_torzs(ny, v, ok, keret):
     if ok is None:
         return ()
-    return (ny.s('d13.egyen.torzs', versek=ok.versek, motivum=keret.motivum, horgony=_melleklet_horgony(ny, ok)),)
+    return (ny.s('d13.egyen.torzs', versek=ok.versek, motivum=keret.motivum,
+                 horgony=_melleklet_horgony(ny, ok, v)),)
 
 
 def _csoport_nev(ny, csoport):

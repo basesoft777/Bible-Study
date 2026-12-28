@@ -9,12 +9,20 @@ import dataclasses
 from typing import Optional, Tuple
 
 from lapgen import bemenet
+from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak
-from lapgen.ertekek import HordozoFajta, KerdesRes, MaradtFajta, Megbizhatosag
+from lapgen.bemenet import vizsgalt as vizsgalt_be
+from lapgen.ertekek import HordozoFajta, JelolesFajta, KerdesRes, MaradtFajta, Megbizhatosag
+from lapgen.szamitas import lxx as lxx_sz
 from lapgen.szamitas import vizsgalat
+from lapgen.szamitas.kereszthiv import ajanlas_miert
 from lapgen.szamitas.vizsgalat import Vizsgalat, html_ben
-from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, Strong, idezet, proza
+from lapgen.szoveg import Horgony, Igehely, Kulcs, Lathato, MotivumId, Strong, idezet, proza
+
+_SZOKERESES = (JelolesFajta.SZO, JelolesFajta.SZOCSALAD, JelolesFajta.SZOPAR, JelolesFajta.SZO_TSK, JelolesFajta.ROKON)
+
+_LXX_HALOK = ('lxx_tobblet', 'lxx_hid')   # a Septuaginta keresései a jelölés hálói közt (`bemenet.vizsgalt._HALOK`)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -24,6 +32,7 @@ class Targy:
     heber: int
     gorog: int
     szoparok: int
+    motivum: Optional[MotivumId] = None   # a tematikus keresőszavak névtábla-kulcsa (`kereses_tematikus`)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -75,6 +84,11 @@ class DontesiUt:
     maradt: Tuple[MaradtCsoport, ...]
     hataresetek: Tuple[Hatareset, ...]
     kerdesek: Tuple[Tuple[KerdesRes, Lathato], ...]   # (a tárgyaló szakasz: ertelmezes / modszertan, a cím)
+    kulon_szavak: Tuple[LancSzo, ...] = ()   # a külön szókeresések szavai, amelyek nem a motívum szavai (DT-F241dnm)
+    ajanlas_vizsgaltrol: bool = False   # van-e kereszthivatkozás nem a motívum igehelyéről, hanem vizsgált versről (#7)
+    szotar_szavak: Tuple[LancSzo, ...] = ()  # a szótári keresés szavai, ha eltérnek az 1.2 listájától (#27)
+    lxx_kulon: Tuple[Igehely, ...] = ()  # a Septuaginta külön keresésének versei, amelyeket a tábla keresései nem hoznak
+    szotar_igek: bool = False           # a szótári keresésből épp a szópáros formula neve hiányzik: a két ige maradt
 
 
 def _opcionalis(kezi):
@@ -96,7 +110,7 @@ def szamit(korny):
     def lancszo(strong):
         if strong not in lancszavak:
             szo = kiejtes.szotari(strong, versek)
-            magyar = jelentes.magyar(strong)
+            magyar = jelentes.magyar(strong, versek)
             lancszavak[strong] = LancSzo(
                 strong=strong,
                 alak=idezet(html_ben(szo.alak)) if szo is not None else None,
@@ -142,11 +156,44 @@ def szamit(korny):
             genezis=genezis, oszovetseg=len(tagok) - genezis - ujszov, ujszovetseg=ujszov,
             kapcsolat=tagok[0].hordozo))
 
+    # a külön szókeresések: a vizsgált helyeket jelölő szavak közül, amelyek nem a motívum szavai (ismert 2)
+    vizsgalt = vizsgalt_be.vizsgalt_sorok(b, motivum)
+    sajat = set(lanc)   # a mérce az 1.2 „A motívum szavai” sorában kiírt szavak (DT-F241dno, 5.)
+    # a teljesség-mérés szókeresése a motívum minden sorának Strong-számára fut, a hordozó elemen kívüliekre is
+    kulon = [st for st in dict.fromkeys(st for s in sorok for st in s.strongok) if st not in sajat]
+    for s in vizsgalt:
+        if s.jeloles.fajta in _SZOKERESES:
+            kulon.extend(st for st in s.jeloles.strongok if st not in sajat and st not in kulon)
+    # a teljesség-mérésnek a tábla keresésein kívüli versei: a csoport szava külön keresett szó, a Septuaginta keresése külön
+    # mondat (DT-F241dnz)
+    halok = {s.igehely: s.jeloles.halok for s in vizsgalt if s.jeloles.fajta is JelolesFajta.TELJESSEG}
+    lxx_kulon = []
+    for hely, kint, szo in v.fedetlen:
+        if szo is not None:
+            if szo not in sajat and szo not in kulon:
+                kulon.append(szo)
+        elif any(h.ertek in _LXX_HALOK for h in halok.get(hely, ())):
+            lxx_kulon.extend(vers for vers in kint if vers not in lxx_kulon)
+    kulon.sort(key=lambda strong: (not strong.heber, strong.kod))
+    ajanlas_vizsgaltrol = any(
+        vers not in v.bent_kodok
+        for s in vizsgalt if s.jeloles.fajta is JelolesFajta.AJANLAS
+        for hely in ajanlas_miert(s.jeloles.ajanlas, b, s.igehely).forrasok
+        for vers in dontes_be.tartomany_versei(hely.kod))
+    szotar = next((k.strongok for k in v.keresesek or () if k.strongok), ())
+    nev = lxx_sz.formula_neve_sorokbol(sorok)
+
     return DontesiUt(
         vizsgalat=v,
+        kulon_szavak=tuple(lancszo(strong) for strong in kulon), ajanlas_vizsgaltrol=ajanlas_vizsgaltrol,
+        lxx_kulon=tuple(lxx_kulon),
+        szotar_szavak=tuple(lancszo(strong) for strong in szotar),
+        szotar_igek=nev is not None and len(szotar) == 2
+        and set(szotar) == {st for s in sorok for st in s.strongok} - {nev},
         targy=Targy(heber=sum(1 for strong in lanc if strong.heber),
                     gorog=sum(1 for strong in lanc if not strong.heber),
-                    szoparok=sum(1 for c in maradt if c.fajta is MaradtFajta.NEVES_SZOPAR or len(c.szavak) > 1)),
+                    szoparok=sum(1 for c in maradt if c.fajta is MaradtFajta.NEVES_SZOPAR or len(c.szavak) > 1),
+                    motivum=motivum),
         szavak=tuple(lancszo(strong) for strong in lanc),
         maradt=tuple(maradt),
         hataresetek=tuple(Hatareset(s.igehely, s.igehely.horgony(), s.megbizhatosag_kulcs) for s in sorok

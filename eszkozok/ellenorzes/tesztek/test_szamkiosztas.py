@@ -157,6 +157,26 @@ class SzamkiosztasTeszt(unittest.TestCase):
             with open(os.path.join(gy, 'crlf.md'), 'rb') as f:
                 self.assertEqual(f.read(), b'DT7\r\nmasodik DT6\r\n')
 
+    def test_beolvasztas_tsv_valtozatlan(self):
+        # a beolvaszto csak bovithetonek, ill. hash-sel rogzitettnek veszi oket: a csere megallitana
+        with _Gyoker() as gy:
+            tart = b'tabla\tDT-F40a\n'
+            marad = ('naplok/BEOLVASZTAS/ki23_7j/naplo.tsv',
+                     'naplok/BEOLVASZTAS/bdb_pr/listak/x.tsv')
+            cserel = ('naplok/BEOLVASZTAS/bdb_pr/JELENTES.md', 'naplok/masik/x.tsv',
+                      'naplok/BEOLVASZTAS/dontes_terkep.tsv')
+            for rel in marad + cserel:
+                os.makedirs(os.path.dirname(os.path.join(gy, rel)), exist_ok=True)
+                with open(os.path.join(gy, rel), 'wb') as f:
+                    f.write(tart)
+            h, _, _ = SK.terv(gy)
+            SK.alkalmaz(gy, h, ir=True)
+            for rel in marad:
+                with open(os.path.join(gy, rel), 'rb') as f:
+                    self.assertEqual(f.read(), tart, rel)
+            for rel in cserel:
+                self.assertEqual(_olvas(gy, rel), 'tabla\tDT7\n', rel)
+
     def test_py_fajl_nincs_a_bejarasban(self):
         # F296 (orkesztrator-dontes): a helyorzonevek ujrahasznosulnak (DT-F241z tobbszor kapott szamot), a .py-beli regi
         # hivatkozast a bot csendben idegen dontesre irna at; a .py bejarasa nyitott tetel (N-F296a), addig a bot nem nyul hozza
@@ -531,6 +551,31 @@ class E26HelyorzoUtkozesTeszt(E26Teszt):
         # #904: a PR hozzaadott soraban a `DT-F0a` sehol nincs definialva
         t = self._agak({'licenc.md': 'DT-F0a dontese szerint\n'}, {'x.md': 'x\n'})
         self.assertTrue(any('nincs definíciója' in x.reszlet for x in t), t)
+
+    # DT-F241dmm 3.: a `naplok/BEOLVASZTAS/<lanc>/` .tsv-i rogzitett adatok, a szamkiosztas kihagyja oket (DT1294)
+    KIOSZTVA = {'adat/szamkiosztas_naplo.tsv': 'helyorzo\tvegleges\tdatum\tforras\nDT-F0a\tDT4\t2026-12-28\tx\n'}
+
+    def test_rogzitett_beolvasztasi_adat_kiosztott_helyorzoje_rendben(self):
+        for ut in ('naplok/BEOLVASZTAS/lanc/naplo.tsv', 'naplok/BEOLVASZTAS/lanc/csere/lanc.tsv'):
+            self.assertEqual(self._agak({ut: 'a\tDT-F0a\n'}, self.KIOSZTVA), [], ut)
+
+    def test_rogzitett_beolvasztasi_adat_ismeretlen_helyorzoje_hiba(self):
+        t = self._agak({'naplok/BEOLVASZTAS/lanc/naplo.tsv': 'a\tDT-F0a\tDT-F0b\n'}, self.KIOSZTVA)
+        self.assertEqual(len(t), 1, t)
+        self.assertIn('DT-F0b helyőrzőre, amelynek nincs definíciója', t[0].reszlet)
+        # a kiosztast a main naploja mondja meg, nem az ag sajat sora
+        t = self._agak({'naplok/BEOLVASZTAS/lanc/naplo.tsv': 'a\tDT-F0a\n', **self.KIOSZTVA}, {'x.md': 'x\n'})
+        self.assertTrue(any('nincs definíciója' in x.reszlet for x in t), t)
+
+    def test_kiosztott_helyorzo_mas_fajlban_tovabbra_hiba(self):
+        for ut in ('naplok/BEOLVASZTAS/terkep.tsv', 'naplok/BEOLVASZTAS/lanc/OLVASAS.md', 'naplok/x/naplo.tsv',
+                   'adat/x.tsv'):
+            t = self._agak({ut: 'a\tDT-F0a\n'}, self.KIOSZTVA)
+            self.assertTrue(any('már kiosztotta: DT4' in x.reszlet for x in t), (ut, t))
+
+    def test_rogzitett_beolvasztasi_adat_masik_pr_helyorzoje_hiba(self):
+        t = self._agak({'naplok/BEOLVASZTAS/lanc/naplo.tsv': 'a\tDT-F0a\n'}, self.KIOSZTVA, mas_prok={898: ['DT-F0a']})
+        self.assertTrue(any('#898 nyitott PR' in x.reszlet for x in t), t)
 
 
 class KiosztasUtkozesTeszt(unittest.TestCase):

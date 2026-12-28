@@ -1,0 +1,88 @@
+azon	valasz	biztos	masik_is_jo	indok
+O3001	2	igen	nem	Ézs 30:28 szórendje: עד צואר יחצה.
+O3002	2	igen	nem	Ez 39:11 szórendje: מקום שם קבר בישראל.
+O3003	1	igen	nem	Ige + elöljáró; 1Kir 13:1: עמד על המזבח.
+O3004	2	igen	nem	Zsolt 95:6: נברכה לפני יהוה; a לפני után áll az istennév.
+O3005	2	igen	nem	1Móz 41:32: נכון הדבר מעם האלהים.
+O3006	1	igen	nem	2Sám 11:11: חייך וחי נפשך.
+O3007	2	igen	nem	Zsolt 31:11: כלו ביגון חיי.
+O3008	2	igen	nem	3Móz 10:1: אש זרה; a jelző a főnév után áll.
+O3009	2	igen	nem	Jer 49:19: ומי בחור אליה אפקד.
+O3010	1	igen	nem	1Kir 3:11: ימים רבים; a jelző a főnév után áll.
+O3011	1	igen	nem	Zsolt 68:17: ההר חמד אלהים לשבתו.
+O3012	2	igen	nem	Ézs 53:9: על לא חמס עשה.
+O3013	1	nem	nem	Jer 5:9: לא תתנקם נפשי; a tagadószó az ige előtt áll, a versben elöl álló ב itt vonzatjelölésként a végére kerülhetett.
+O3014	1	igen	nem	4Móz 34:11: ומחה על כתף, a וגו׳ csak a végén állhat.
+O3015	1	igen	nem	Bír 13:12: מה יהיה משפט הנער; a kérdőszó áll elöl.
+O3016	2	igen	nem	1Móz 17:14: ונכרתה הנפש ההוא מעמיה.
+O3017	1	igen	nem	Zsolt 139:7: אנה אלך מרוחך.
+O3018	1	igen	nem	Zsolt 111:9: צוה לעולם בריתו.
+O3019	2	igen	nem	Jer 17:2: על גבעות הגבהות.
+O3020	2	igen	nem	Birtokos szerkezet: בית י׳; 2Krón 24:7: פרצו את בית האלהים.
+O3021	1	igen	nem	Ézs 62:10: הרימו נס על העמים.
+O3022	1	igen	nem	1Krón 29:29: על דברי שמואל.
+O3023	1	igen	nem	2Krón 8:8: ויעלם שלמה למס.
+O3024	1	igen	nem	Ézs 28:1: ראש גיא שמנים.
+O3025	2	igen	nem	1Móz 42:1: כי יש שבר במצרים.
+O3026	2	igen	nem	Zsolt 36:7: צדקתך כהררי אל.
+O3027	1	igen	nem	Préd 6:2: ואיננו חסר לנפשו מכל, a וג׳ a végén áll.
+O3028	1	igen	nem	Jer 31:12: במרום ציון.
+O3029	1	igen	nem	Ige + vonzat, birtokos szerkezet: שמע בקול י׳; vö. 5Móz 4:30.
+O3030	2	igen	nem	2Kir 24:1: נבכדנאצר מלך בבל.
+O3031	2	igen	nem	Zsolt 35:8: לא ידע; a tagadószó az ige előtt áll.
+O3032	2	igen	nem	2Krón 8:16: עד היום מוסד בית יהוה.
+O3033	1	igen	nem	Szótári ige + tárgy + elöljáró: נשא חרפה על; Zsolt 69:8-ban is az ige előzi meg a tárgyat.
+O3034	1	igen	nem	Hós 14:7: ויהי כזית הודו.
+O3035	1	igen	nem	Jób 34:27: אשר על כן.
+O3036	2	igen	nem	1Sám 15:1: על ישראל; az elöljáró elöl áll.
+O3037	1	igen	nem	2Móz 32:24: למי זהב התפרקו.
+O3038	1	igen	nem	5Móz 33:7: עזר מצריו egybetartozik; a י׳ az „especially of” kiegészítője, ezért elöl áll.
+O3039	1	igen	nem	Jer 36:22: האח לפניו מבערת.
+O3040	1	igen	nem	Zak 11:8: ותקצר נפשי בהם וגם נפשם בחלה בי.
+O3041	1	igen	nem	2Móz 34:14: לאל אחר; a jelző a főnév után áll.
+O3042	2	igen	nem	2Kir 3:21: מכל חגר חגרה ומעלה.
+O3043	1	igen	nem	Ézs 44:24: רקע הארץ.
+O3044	1	igen	nem	A לפני után kell az istennév: לי׳, לפני י׳; vö. 3Móz 3:7 לפני יהוה.
+O3045	2	igen	nem	3Móz 2:4: סלת חלות מצת בלולת בשמן.
+O3046	2	igen	nem	1Móz 6:16: אל אמה תכלנה מלמעלה.
+O3047	1	igen	nem	Józs 15:63: בני יהודה; birtokos szerkezet.
+O3048	2	igen	nem	Jer 7:4: היכל יהוה המה.
+O3049	egyik_sem	igen	nem	A helyes sorrend נטה לב אחרי volna; Bír 9:3: ויט לבם אחרי אבימלך, az elöljáró nem állhat elöl.
+O3050	1	igen	nem	1Kir 1:35: ואתו צויתי להיות נגיד על; a szótári alakban az ige kerül előre, a többi a versé.
+O3051	2	igen	nem	Ez 7:26: ובקשו חזון מנביא.
+O3052	1	nem	nem	Szótári ige + tárgy + elöljáró; Zsolt 22:14-ben (פצו עלי פיהם) az על a tárgy előtt áll, de az ige ott is elöl van.
+O3053	1	igen	nem	1Móz 18:25: והיה כצדיק כרשע.
+O3054	2	igen	nem	1Sám 30:17: מהנשף ועד הערב למחרתם.
+O3055	1	igen	nem	Zsolt 115:7: לא יהגו בגרונם.
+O3056	1	igen	nem	1Móz 20:13: אל כל המקום אשר נבוא שמה אמרי לי, a וג׳ a végén áll.
+O3057	1	igen	nem	2Móz 16:29: שבו איש תחתיו.
+O3058	2	igen	nem	Jób 32:7: ורב שנים; birtokos szerkezet.
+O3059	2	igen	nem	Siral 4:8: חשך משחור תארם.
+O3060	2	igen	nem	2Móz 1:11: ערי מסכנות; birtokos szerkezet.
+O3061	1	igen	nem	1Móz 25:16 és 3Móz 23:2: אלה הם.
+O3062	2	igen	nem	1Kir 11:33: לעשתרת אלהי צדנין לכמוש אלהי מואב.
+O3063	1	igen	nem	1Móz 10:11: רחבת עיר.
+O3064	2	igen	nem	Bír 13:23: לו חפץ יהוה להמיתנו לא לקח.
+O3065	1	igen	nem	1Móz 40:10: הבשילו אשכלתיה ענבים.
+O3066	1	igen	nem	4Móz 31:26: ראשי אבות העדה.
+O3067	2	igen	nem	2Krón 3:3: ואלה הוסד שלמה לבנות, a וגו׳ a végén áll.
+O3068	2	igen	nem	2Sám 5:23: ובאת להם ממול בכאים.
+O3069	2	igen	nem	2Móz 20:2: אנכי יהוה.
+O3070	1	igen	nem	Szótári ige + tárgy: קנה מוסר; Péld 23:23-ban is a קנה áll előbb.
+O3071	1	igen	nem	Jób 38:30: כאבן מים יתחבאו.
+O3072	1	igen	nem	Jób 26:3: ותושיה לרב הודעת.
+O3073	2	igen	nem	1Móz 21:34: ימים רבים; a jelző a főnév után áll.
+O3074	1	igen	nem	A föníciai felirat szórendje ige + alany (יסגרנם אלנם), és a latin fordítás (ne tradant eos dii) is ezt követi.
+O3075	2	igen	nem	3Móz 10:1: אש זרה; a jelző a főnév után áll.
+O3076	2	igen	nem	1Krón 11:23: איש מדה; birtokos szerkezet.
+O3077	1	igen	nem	Jób 27:2: ושדי המר נפשי.
+O3078	1	igen	nem	Jób 37:6: וגשם מטר וגשם מטרות עזו.
+O3079	2	igen	nem	1Móz 15:2: ובן משק ביתי הוא דמשק אליעזר.
+O3080	1	igen	nem	Zsolt 56:9: שימה דמעתי בנאדך.
+O3081	1	igen	nem	Dán 2:10: כל מלך … לא שאל, kihagyással idézve.
+O3082	1	igen	nem	5Móz 24:10: כי תשה ברעך משאת מאומה.
+O3083	2	igen	nem	Zsolt 16:4: אשא … על שפתי; az elöljáró a főnév előtt áll.
+O3084	1	igen	nem	5Móz 12:9: לא באתם עד עתה … אל הנחלה, kihagyással idézve.
+O3085	2	igen	nem	Eszt 5:9: שמח וטוב לב.
+O3086	2	igen	nem	Ez 48:1: פאת קדים הים.
+O3087	1	igen	nem	1Móz 50:3: כי כן ימלאו ימי החנטים.

@@ -143,6 +143,22 @@ class Rontott(unittest.TestCase):
                                'áll; (a) ')) + jegyzet
         self.assertIn('V7', szabalyok(rossz_szam))
 
+    def test_v7_jegyzetjel_a_pont_utan(self):
+        """DT-F241dmm 2.: a jegyzetjel a mondat pontja után áll („… is ez a szó áll. (a)”), a mondathoz tartozik; a sávtól
+        eltérő mondatot, a rossz számot, a hiányzó és a más sorhoz tartozó jegyzetet a V7 így is jelzi."""
+        jegyzet = '\n(a) Ez a szokásos fordítás, ezért itt nem jelez különleges szóválasztást.\n(b) Más jegyzet.\n'
+        alap = 'Septuaginta: a vizsgált verseken kívüli %d versből %d versben (%d%%) is ez a szó áll.%s'
+        for jel in (' (a)', ' (b) (a)', ' (a) Egy versben más szó.'):
+            self.assertNotIn('V7', szabalyok(tabla(sor(alap % (197, 188, 95, jel))) + jegyzet), jel)
+        for nn, x, p, jel in ((56, 26, 46, ' (a)'),        # a sáv nem a jegyzeté
+                              (197, 188, 96, ' (a)'),      # a szám nem egyezik
+                              (197, 188, 95, ''),          # nincs jel
+                              (197, 188, 95, ' (b)'),      # más jegyzet jele
+                              (197, 188, 95, ' (c)'),      # nem létező jegyzet
+                              (197, 188, 95, ' Egy versben más szó. (a)')):   # a jel a következő mondaté
+            self.assertIn('V7', szabalyok(tabla(sor(alap % (nn, x, p, jel))) + jegyzet), (nn, x, p, jel))
+        self.assertIn('V7', szabalyok(tabla(sor(alap % (197, 188, 95, ' (a)')))))     # a jegyzet szövege hiányzik
+
     def test_v5_uj_lap_ritka_alapvonallal(self):
         """F270: az új lap félkövér ritka sora alapvonallal áll, nem V5-találat."""
         self.assertNotIn('V5', szabalyok(tabla(sor('**Septuaginta: a vizsgált verseken kívüli 50 versből csak 10 '

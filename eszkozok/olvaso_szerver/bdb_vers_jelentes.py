@@ -6,7 +6,7 @@ csomópontjai szerint), okkóddal. A szabályok a DT-F99a döntése szerint (fel
   (1) a nem bibliai mű és a `^`-hoz tapadt kommentár-hely okkóddal kiszűrve (`szurt=1`, Károli-vers nélkül); a közeli sigla és a többértelmű
       könyvalak a táblában marad, `bizonytalan` jelöléssel (okkód); a nemi tanú („noun masculine^Gen 1:27”) bibliai hivatkozás;
   (2) MT → Károli: a Macula `karoli` oszlopa (konkordancia/Macula_heber_*.tsv), az F85-ben elvetett régiókban (naplok/F85_macula_elvetve.tsv)
-      az azonos kulcs; a Károli-versmegfeleltetés MT-osztályú soraival ellenőrizve, ellentmondásnál `atkulcsolt_bizonytalan`;
+      az azonos kulcs; a Károli-versmegfeleltetés (D80) a mérvadó: ahol mást mond, az ő verse áll (`*_verstabla`, `verstabla_szerint`);
   (3) a Károliban vagy az MT-ben nem létező vers a táblában marad, üres Károli-verssel és okkóddal, kitöltés nélkül;
   (4) egyfejezetes könyv fejezetszám nélkül („Obad 8”) az 1. fejezetre oldódik.
 
@@ -18,7 +18,9 @@ Használat (a repó gyökeréből):
 Azonos bemenettel és --ts-sel bájtra azonos. I/O: split('\\t') / '\\t'.join (csv modul nélkül).
 """
 import argparse
+import bisect
 import collections
+import difflib
 import hashlib
 import os
 import re
@@ -34,6 +36,7 @@ REPO = os.path.dirname(os.path.dirname(D))
 sys.path.insert(0, D)
 sys.path.insert(0, os.path.join(REPO, 'eszkozok'))
 
+import bdb_folytatas as FOLY  # noqa: E402
 import bdb_szelet as B  # noqa: E402
 import bdb_sefaria_tanu as ST  # noqa: E402
 
@@ -62,7 +65,9 @@ EZS3.update({'Ézs 3:%d' % v: 'Ézs 3:%d' % (v + 1) for v in range(1, 27)})
 # F103 (DT-F103a (A), orkesztrátori döntés, 2026-11-09): a használati csoport két új oszlopban (`csoport`: „+<n>”, a jelentésponton belüli
 # sorszám; `csoport_jel`: a bevezető kulcsa vagy a zárójeles jelölő), az `utvonal` és a többi oszlop változatlan
 FEJ = ['strong', 'bdb_id', 'sorszam', 'poz', 'nyers', 'konyv_feloldas', 'mt_vers', 'karoli_vers', 'vers_feloldas', 'szakasz', 'resz',
-       'utvonal', 'okkod', 'szurt', 'csoport', 'csoport_jel', 'proveniencia', 'bizonyossag']
+       'utvonal', 'okkod', 'szurt', 'csoport', 'csoport_jel', 'proveniencia', 'bizonyossag',
+       # F241-KI23.9: a szócikk stabil kulcsa: annak a 2.30-sornak a `sorszam`-a, amelyben a hivatkozás áll (üres: nincs illesztés)
+       'szakasz_sorszam']
 SZURENDO = {'nem_bibliai'}
 # DT-F99k (felhasználó, 2026-10-15): a sigla melletti (tapadt, közeli vagy listás) hivatkozás akkor szűrődik, ha a TAHOT szerint a vers
 # NEM tartalmazza a szócikk Strong-számát; ha tartalmazza, bibliai hivatkozás marad, okkód `sigla_igazolt`. A TAHOT `Igehely` kulcsa a
@@ -85,10 +90,26 @@ FORRAS_HIBA = {
     ('H1802', 521): 'Exod 2:6 — a דָּלָה a 2Móz 2:16, 19-ben áll (számhiba a forrásban; TAHOT)',
     ('H7804', 535): 'Dan 3:13 — a שֵׁיזִב suffixumos alakja a Dán 3:15-ben áll (számhiba a forrásban; TAHOT)',
 }
-# DT381 (a) (felhasználó, 2026-10-28): a `bdb_forras_javitas.tsv` (2.31) `hivatkozas_kezi` sorai a forrás létező, de hibás versét
-# javítják: a Strong `elofordulas`-adik olyan hivatkozása, amelynek fejezet:verse a `forras_alak`, a `javitott_alak` versére oldódik
-# (a `nyers` a forrás alakja marad), okkód `forras_javitas`. A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
-JAVITAS = os.path.join(REPO, 'adat', 'bdb_forras_javitas.tsv')
+# DT381 (a) (felhasználó, 2026-10-28): ahol a forrás létező, de hibás verset idéz, a gondozott szakasztábla (`adat/bdb_szakaszok.tsv`)
+# már a javított verset hordozza (`eredet` tartalmazza: `hivatkozas_kezi`); a TSV-szöveg (`BDB_teljes_unabridged`) a hibásat. A sor
+# `nyers` mezője a forrás alakja marad, a könyv/fejezet/vers a táblából, okkód `forras_javitas` (`tabla_hivatkozas_javit`).
+# A FORRAS_HIBA (fent) a hibát csak rögzíti, ez javít.
+JAVITOTT_OSZTALY = 'hivatkozas_kezi'
+# F241-KI23.7 (D80, a szerkesztő, 2026-12-23): az MT → Károli számot a versmegfeleltetés dönti el (`verstabla_szerint`), a Macula
+# `karoli` oszlopa csak ott, ahol a tábla hallgat. Név szerinti kivételek: a BDB itt a lovak és öszvérek versét idézi (Neh 7:68, az
+# Ezsd 2:66 párja), amely a maszoréta szövegben nincs meg, ezért a szám már a Károlié (naplok/BEOLVASZTAS/versszam/jeloletlen_31.tsv,
+# `nem_javitando`). Kulcs: (Strong, mt_vers); érték: a táblában álló példahelyek száma (H6505 kétszer).
+KAROLI_SZAMU_HELY = {('H0705', 'Neh 7:68'): 1, ('H5483', 'Neh 7:68'): 1, ('H6505', 'Neh 7:68'): 2, ('H7651', 'Neh 7:68'): 1,
+                 # a BDB itt az angol számot írja: „compare Eccl 5:1 (followed by אֶל)” = az Isten házához menni, MT 4:17, Károli 5:1
+                 # (TAHOT: H1980 a Károli 5:1-ben áll, az 5:2-ben nem; vak olvasó, naplok/BEOLVASZTAS/bdb_jel/vak/)
+                 ('H1980', 'Préd 5:1'): 1,
+                 # F241-KI23.26: a BDB itt is a Károlival egyező számot írja (a Sefaria is 12:17); a חָמָס a TAHOT-ban, a „gonoszság” a
+                 # Károliban a 12:17-ben áll (naplok/KI16_7_ELOKESZITES/FOPROBA_BEIRAS.md, „Nyitva” 2.)
+                 ('H2555', '1Krón 12:17'): 1}
+# Név szerint nyitott szám (a 70 sor olvasása, naplok/BEOLVASZTAS/bdb_jel/OLVASAS_70_JELENTES.md): a szótár száma hibás vagy
+# tartalmilag nem eldönthető, ezért a sor nem kap átváltást, amíg a forrás nincs javítva. H0269: a javítás a szakaszszövegben
+# megvan, de ez a sor a javítatlan szócikkszövegből jön. Kulcs és érték, mint fent.
+NYITOTT_SZAM = {('H0269', 'Én 5:12'): 1, ('H3823', 'Én 5:6'): 1, ('H4671', 'Hós 13:8'): 1, ('H8382', 'Én 5:2'): 1}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -120,11 +141,9 @@ JELENTESPONT_KEZI = {
     ('H7585', 2807): ('', '', '-/2/b', 'DictBDB H7585: „… Ezek 31:15-16, 17; 32:21, 27 b. righteous shall not be aban-doned, ׳לשׁ '
                                        'Psa 16:10 (|| שַׁחַת q. v. …)” — a „b.” a sor közepén, félkövér nélkül, „27” után áll (a '
                                        'sorbelső fej szabálya írásjelet vár), a hely a 2.b-ben'),
-    # F182 (2. fázis, 6. tétel; DT-F182f): a HAMART-001 lapján álló kétes pont (`ketes:jp_tanu_elter`), a forrással igazolva
-    ('H7451', 3531): ('', '', '-/10/c', 'DictBDB H7451 (BDB8032, 10. erkölcsileg rossz): „c. of thoughts, יֵצֶר Gen 6:5; 8:21 (J), '
-                                        'הָרָע הַלֵּב Jer 3:17 …” — a hely a 10.c-ben; a szeletelő mint tanú más pontot adott, '
-                                        'a forrás szövege a táblát igazolja'),
 }
+# A forrással kézzel igazolt jelentéspont (F241-KI23.7): adat, nem kód (adat/bdb_jp_kezi.tsv, SEMA 2.29.2).
+JP_KEZI_TABLA = os.path.join(REPO, 'adat', 'bdb_jp_kezi.tsv')
 HB_SZO = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f][\u0590-\u05ff\ufb1d-\ufb4f\u05be]*')
 
 
@@ -208,15 +227,21 @@ def torzs_fejek(szoveg, aram=False):
     return ki
 
 
-def _zarojel_folytatas(elozo, szoveg):
-    """A bekezdés az előző sor zárójeles mondatának folytatása („… (compare Hithpa. … </p><p>Qal Imperfect above) 2Kin”)."""
+def _folytatas(sor, elozo, logikai):
+    """A bekezdés az előző szakasz folytatása-e („… (compare Hithpa. … </p><p>Qal Imperfect above) 2Kin”): a közös szabály
+    (`eszkozok/bdb_folytatas.py`; F241-KI23.21) a `folytatas` jel és a szövegbeli bizonyíték szerint. `elozo`: az előző sor, `logikai`:
+    az előző logikai szakasz szövege. Amíg a táblában nincs `folytatas` oszlop, a régi, helyi zárójel-szabály él."""
+    if FOLY.OSZLOP in sor:
+        return FOLY.folytatas_e(sor) or bool(FOLY.bizonyitek(logikai, sor))
+    szoveg = sor['szoveg']
     return elozo.count('(') > elozo.count(')') or (')' in szoveg and ('(' not in szoveg or szoveg.index(')') < szoveg.index('(')))
 
 
 _HIVATKOZAS = re.compile(r'\d+:\d+|(?:Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|[12]Sam|[12]Kin|[12]Chr|Ezra|Neh|Est|Job|Psa|Prov|Eccl|Song|Isa|Jer|Lam|Ezek|Dan|Hosea|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal)\s+\d')
 
 
-_EGYES_JEL = re.compile(r'(?<=[\s,;א-ת])(1)\.?\s+(?=[a-z֐-׿])')
+# a szó előre összetett שׁ/שׂ-sel is kezdődhet (F241-KI23.7: a „׳שׁ” → „שׁ׳” csere után a H8206 1. jelentése a fejbe esett volna)
+_EGYES_JEL = re.compile(r'(?<=[\s,;א-ת])(1)\.?\s+(?=[a-z֐-׿\ufb1d-\ufb4f])')
 
 
 def osszegzo_sorok(sorok):
@@ -270,12 +295,15 @@ class TablaPont:
 
     def __init__(self, sorok, en_hossz=None):
         self.en_hossz = en_hossz               # F240 L5: az angol szócikk hossza (a várt táblapozícióhoz)
-        self.darabok, self.fejek = [], []      # (kezdet, vég, sor, szakasz) ; (abszolút eltolás, útvonal, szakasz, rész)
+        if any(FOLY.folytatas_e(x) for x in sorok):
+            sorok = FOLY.utvonal_oroklo(sorok)     # a `folytatas` jelű sor a logikai szakasza útvonalán (F241-KI23.21)
+        self.darabok, self.fejek = [], []      # (kezdet, a 2.30 sorának `sorszam`-a) ; (abszolút eltolás, útvonal, szakasz, rész)
         p, alcim, fo = 0, '', ''
         szoveg = []
         self.javitott = collections.Counter()   # a javítások alkalmazásainak száma (a teszt rögzíti)
         osszegzo = osszegzo_sorok(sorok) if 'osszegzo' in TABLA_JAVITASOK else set()
         aram = any(x['utvonal'].split('/')[0].split('.')[0] in _ARAMI for x in sorok)
+        logikai = ''                           # az előző logikai szakasz szövege
         eff, ovr, elozo = 'fej', None, ''     # az előző sor tényleges útvonala; (régi törzs, új törzs); az előző sor szövege
         egyes = None                           # (4) a fej sorában álló, külön sorra nem bontott 1. jelentés: (abszolút eltolás, szakasz, rész)
         for i, x in enumerate(sorok):
@@ -312,7 +340,7 @@ class TablaPont:
                 r0 = ut.split('/')[0]
                 ut = 'fej' if r0 in ('-', '') else r0 + '/-/-'
                 self.javitott['osszegzo'] += 1
-            if 'torzsfej' in TABLA_JAVITASOK and x['jelolo'] == 'bekezdes' and not _zarojel_folytatas(elozo, x['szoveg']):
+            if 'torzsfej' in TABLA_JAVITASOK and x['jelolo'] == 'bekezdes' and not _folytatas(x, elozo, logikai):
                 # (1) a bekezdés elején álló, fel nem ismert törzsfej
                 for o, n in torzs_fejek(x['szoveg'], aram)[:1]:
                     if o == 0 and n != eff.split('/')[0].split('.')[0]:
@@ -348,7 +376,9 @@ class TablaPont:
                         aktualis = n
                         ut = n + '/-/-'
                         self.javitott['torzsfej'] += 1
+            self.darabok.append((kezd, x.get('sorszam', '')))
             eff = ut
+            logikai = FOLY.osszefuz((logikai if FOLY.folytatas_e(x) else '', t))
             elozo = x['szoveg']
             szoveg.append(t)
             p += len(t)
@@ -359,7 +389,7 @@ class TablaPont:
 
     def keres(self, h):
         """-> (abszolút pozíció, illeszkedett-e)."""
-        nyers = h['nyers'].strip().lstrip(', ').strip()
+        nyers = (h.get('nyers_tabla') or h['nyers']).strip().lstrip(', ').strip()
         if not nyers:
             return self.utolso, False
         if h['konyv_mod'] == 'folytatas' and self.utolso is not None and ':' not in nyers:
@@ -405,6 +435,13 @@ class TablaPont:
         self.utolso = k
         return k, True
 
+    def sor_sorszam(self, poz):
+        """A 2.30 annak a sorának a `sorszam`-a, amelyben a táblaszöveg `poz` pozíciója áll; '' pozíció vagy sor nélkül."""
+        if poz is None:
+            return ''
+        i = bisect.bisect_right([d[0] for d in self.darabok], poz) - 1
+        return self.darabok[i][1] if i >= 0 else ''
+
     def pont(self, poz):
         """-> (szakasz, rész, útvonal, határ-közeli-e) a pozíción."""
         if poz is None:
@@ -445,30 +482,50 @@ def tanu_elter(tabla, szelet):
     return x[:n] != y[:n]
 
 
-def kezi_hivatkozas_javitasok():
-    """{strong: [(forras_alak, elofordulas, javitott_alak)]} a 2.31 `hivatkozas_kezi` soraiból."""
-    ki = collections.defaultdict(list)
-    for d in tsv_sorok(JAVITAS):
-        if d['hiba'] == 'hivatkozas_kezi':
-            ki[d['strong']].append((d['forras_alak'], int(d['elofordulas']), d['javitott_alak']))
-    return ki
-
-
-def hivatkozas_javit(strong, hiv, javitasok):
-    """A `hivatkozas_kezi` javítások alkalmazása a Strong hivatkozásaira; hiányzó illesztésnél megáll."""
-    for forras_alak, k, javitott in javitasok:
-        # F202.4: csak a forrásban szó szerint álló alak számít (a 2.31 `elofordulas`-a is a nézet-szöveg szó szerinti
-        # előfordulásait számolja); a „…10:24-25, 26” folytatás („, 26” → 10:26) nem a „10:26” forrás-alak előfordulása
-        talalt = [i for i, h in enumerate(hiv) if h['konyv'] and '%d:%d' % (h['c'], h['v']) == forras_alak
-                  and re.search(r'(?<![\d:])' + re.escape(forras_alak) + r'(?![\d:])', h['nyers'])]
-        if len(talalt) < k:
-            raise SystemExit('HIBA: a 2.31 hivatkozas_kezi sora nem illeszthető: %s %s (%d. előfordulás)' % (strong, forras_alak, k))
-        # F202.4 (N102): a javított alak könyvet is hordozhat („1Kir 12:20”; a forrás könyvnév-hibája), különben csak fejezet:vers
-        m = re.match(r'^(?:(\S+) )?(\d+):(\d+)$', javitott)
-        uj = {'c': int(m.group(2)), 'v': int(m.group(3)), 'forras_javitas': True}
-        if m.group(1):
-            uj['konyv'] = m.group(1)
-        hiv[talalt[k - 1]] = dict(hiv[talalt[k - 1]], **uj)
+def tabla_hivatkozas_javit(hiv, sorok):
+    """Az angol TSV-szöveg hivatkozásai (`hiv`) a gondozott szakasztábla (`sorok`) versére: a tábla szövegének hivatkozásai a
+    TSV-ével sorrendben illesztve (fejezet:vers kulccsal); ahol a párosított hivatkozás verse (könyv,
+    fejezet, vers) eltér, a tábla verse áll (az `eredet`-től függetlenül; a `nyers` a forrás alakja marad). A párosított
+    tábla-hivatkozás eltérő nyers alakja `nyers_tabla` mezőben megy tovább: a `TablaPont.keres` azt keresi a táblában. Az `eredet`
+    csak jelöl: a `forras_javitas` okkód a `hivatkozas_kezi` osztályú sor annak a hivatkozásának jár, amelynek a fejezete, verse
+    vagy kiírt könyve ténylegesen eltér, valamint a róla öröklő könyv nélküli helyeknek; az örökölt könyv eltérése javított
+    előzmény nélkül nem jelöl."""
+    darabok, hatarok, p = [], [], 0
+    for x in sorted(sorok, key=lambda x: int(x['sorszam'])):
+        t = B.lapit(' '.join(y for y in (x.get('jel') or '', x.get('szoveg') or '') if y))
+        if not t:
+            continue
+        p += 1 if darabok else 0
+        hatarok.append((p, p + len(t), JAVITOTT_OSZTALY in (x.get('eredet') or '')))
+        darabok.append(t)
+        p += len(t)
+    tabla = B.hivatkozasok(' '.join(darabok))
+    kezdetek = [h[0] for h in hatarok]
+    kezi = lambda h: hatarok[max(0, bisect.bisect_right(kezdetek, h['poz']) - 1)][2]
+    op = difflib.SequenceMatcher(None, [(h['c'], h['v']) for h in hiv], [(h['c'], h['v']) for h in tabla], autojunk=False).get_opcodes()
+    par = {i: j for tag, i1, i2, j1, j2 in op if tag in ('equal', 'replace') and i2 - i1 == j2 - j1
+           for i, j in zip(range(i1, i2), range(j1, j2))}
+    hiv = list(hiv)
+    javitott_lanc = False          # a legutóbbi kiírt könyvű hivatkozás javított-e (a róla öröklő hely verse vele együtt javul)
+    for i, r in enumerate(hiv):
+        kiirt = r.get('konyv_mod') == 'kiirt'
+        if kiirt:
+            javitott_lanc = False
+        if i not in par:
+            continue
+        t = tabla[par[i]]
+        if t['nyers'] != r['nyers']:
+            r = hiv[i] = dict(r, nyers_tabla=t['nyers'])
+        if not t['konyv'] or (t['konyv'], t['c'], t['v']) == (r['konyv'], r['c'], r['v']):
+            continue
+        # sajtóhiba-jelölés: a saját fejezet:vers vagy kiírt könyv hibás, vagy a könyv egy javított hivatkozásról öröklődik
+        mas_konyv = t['konyv'] != r['konyv']
+        javitott = (kezi(t) and ((t['c'], t['v']) != (r['c'], r['v'])
+                                 or (mas_konyv and kiirt and t.get('konyv_mod') == 'kiirt'))) \
+            or (mas_konyv and not kiirt and javitott_lanc)
+        if javitott and kiirt:
+            javitott_lanc = True
+        hiv[i] = dict(r, c=t['c'], v=t['v'], konyv=t['konyv'], **({'forras_javitas': True} if javitott else {}))
     return hiv
 
 
@@ -490,7 +547,8 @@ def fajlok_hash(utak):
 
 # ELLENOR_F99 4.: a kód-hash a tábla előállításában részt vevő minden kódot fed
 KOD_FAJLOK = [os.path.join(D, 'bdb_szelet.py'), os.path.abspath(__file__), os.path.join(REPO, 'eszkozok', 'bdb_konyv_javit.py'),
-              os.path.join(REPO, 'eszkozok', 'normalizal.py'), os.path.join(D, 'bdb_sefaria_tanu.py')]
+              os.path.join(REPO, 'eszkozok', 'normalizal.py'), os.path.join(D, 'bdb_sefaria_tanu.py'),
+              os.path.join(REPO, 'eszkozok', 'bdb_folytatas.py')]
 
 
 def macula_fajlok():
@@ -526,13 +584,15 @@ def betolt():
     for d in tsv_sorok(OSHL_INDEX):
         if d['strong'] != '—' and d['bdb_id'] != '—' and d['bdb_id'] not in bdb_id[d['strong']]:
             bdb_id[d['strong']].append(d['bdb_id'])
-    vm_karoli, vm_mt = set(), {}
+    vm_karoli, vm_mt = set(), VersTabla()
     for d in tsv_sorok(KAROLI):
         vm_karoli.add(d['Igehely'])
     for d in tsv_sorok(VERSMEGF):
         if d['igehely_mt']:
             k = d['igehely_karoli'].rsplit(' ', 1)[0]
             vm_mt['%s %s' % (k, d['igehely_mt'])] = d['igehely_karoli']
+        elif 'NYITOTT' not in d['megjegyzes']:
+            vm_mt.azonos.add(d['igehely_karoli'])
     elvetett = set()
     for d in tsv_sorok(F85_ELVETVE):
         elvetett.add((d['konyv'], int(d['fejezet'])))
@@ -553,6 +613,30 @@ def betolt():
 # A Károli-szöveg (Karoli_1908.tsv) és a versmegfeleltetés a Siralmakat „Sir”-nek írja, a könyvalak-tábla (LEK) „JSir”-nek: a Károli-vers
 # a Karoli_1908 kulcsa (link a szerverre), az MT-vers a LEK alakja.
 KAROLI_KONYV = {'JSir': 'Sir'}
+
+
+class VersTabla(dict):
+    """{MT-vers: Károli-vers} a versmegfeleltetés kitöltött soraiból; `azonos`: az üres `igehely_mt`-jű, vagyis azonos számú versek
+    (a nyitott sor — Neh 7:68 — nélkül)."""
+
+    def __init__(self):
+        super().__init__()
+        self.azonos = set()
+
+
+def verstabla_szerint(vm_mt, vm_karoli, mt, kar, vmod, kieg):
+    """(karoli_vers, vers_feloldas, okkod_kieg) a versmegfeleltetés szerint, ha az mást mond, mint a `kar`; egyezésnél és ahol a tábla
+    hallgat (pl. a két MT-verset fedő Károli-vers második fele), a bemenet változatlan."""
+    if vmod == 'nem_letezo_vers':
+        return kar, vmod, kieg
+    konyv, cv = mt.rsplit(' ', 1)
+    kulcs = '%s %s' % (KAROLI_KONYV.get(konyv, konyv), cv)
+    cel = vm_mt.get(kulcs) or (kulcs if kulcs in vm_mt.azonos else '')
+    if not cel or cel == kar or cel not in vm_karoli:
+        return kar, vmod, kieg
+    kieg = ','.join(x for x in kieg.split(',') if x and x not in ('nincs_karoli', 'karoli_vers_nem_letezik', 'tobb_karoli_vers',
+                                                                  'karoli_tahot'))
+    return cel, 'azonos_verstabla' if cel == kulcs else 'atkulcsolt_verstabla', kieg
 
 
 def mt_karoli(K, versek, mt2k, vm_karoli, vm_mt, elvetett, konyv, c, v):
@@ -614,10 +698,13 @@ def general(ts, strongok=None, sefaria_tanu=None):
     versek, _, mt2k = K.macula_betolt()
     osz = set(K.OSZ)
     modhash = '+'.join(fajl_hash(u) for u in KOD_FAJLOK)
-    javitasok = kezi_hivatkozas_javitasok()
     tabla = tabla_betolt()
     sorok = []
     hasznalt_kulcs = set()
+    jp_kezi = dict(JELENTESPONT_KEZI)
+    for d in tsv_sorok(JP_KEZI_TABLA):
+        jp_kezi[(d['strong'], int(d['poz']))] = (d['szakasz'], d['resz'], d['utvonal'], d['indok'])
+    lovak, nyitott_szam = collections.Counter(), collections.Counter()
     for strong in sorted(strongok if strongok is not None else en):
         szoveg = en[strong]
         r = B.szeletel(szoveg, lem.get(strong, ''))
@@ -630,7 +717,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
         # DT-F99g (felhasználó, 2026-10-15): a kód-hash csak a fájl fejlécében áll; a sor a forrásra és a generátorra hivatkozik
         prov = 'scope=%s | forras=bdb_vers_jelentes.py (fejléc) | ts=%s' % (strong, ts)
         tp = TablaPont(tabla.get(strong, []), len(szoveg))
-        for n, h in enumerate(hivatkozas_javit(strong, B.hivatkozasok(szoveg), javitasok.get(strong, [])), 1):
+        for n, h in enumerate(tabla_hivatkozas_javit(B.hivatkozasok(szoveg), tabla.get(strong, [])), 1):
             # a szeletelő pontja: csak tanú (P2), a döntés a tábláé (DT-F185a)
             t_cimke, t_ut = B.jelentespont(h['poz'], savok, szsav)
             t_szak, t_resz = B.szakasz_bont(t_cimke)
@@ -640,6 +727,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
             tp.tavol = False
             tpoz, illeszt = tp.keres(h)
             szak, resz, ut, hatar = tp.pont(tpoz)
+            szakasz_sorszam = tp.sor_sorszam(tpoz) if illeszt else ''
             if not tabla.get(strong):
                 # a Strong nincs a 2.30-ban: nincs tábla-pont (explicit hiány), a sor `ketes`
                 szak, resz, ut, illeszt = '', '', 'fej', False
@@ -652,7 +740,7 @@ def general(ts, strongok=None, sefaria_tanu=None):
                 ketes.append('jp_hatar')
             elif getattr(tp, 'tavol', False):
                 ketes.append('jp_tavol')
-            kezi = JELENTESPONT_KEZI.get((strong, h['poz']))
+            kezi = jp_kezi.get((strong, h['poz']))
             hasznalt_kulcs.add((strong, h['poz']))
             if kezi:
                 szak, resz, ut = kezi[:3]
@@ -719,6 +807,17 @@ def general(ts, strongok=None, sefaria_tanu=None):
                         if azon in vm_karoli and n_st in tahot.get(azon, ()):
                             kar, vmod = azon, 'azonos_tahot'
                             kieg = ','.join(['karoli_tahot'] + [x for x in kieg.split(',') if x and x not in ('nincs_karoli', 'karoli_vers_nem_letezik')])
+                    if (strong, mt) in KAROLI_SZAMU_HELY:
+                        lovak[(strong, mt)] += 1
+                        azon = '%s %d:%d' % (KAROLI_KONYV.get(h['konyv'], h['konyv']), h['c'], h['v'])
+                        if kar != azon:         # a Macula `karoli` oszlopa itt is átváltana (H2555: 12:16): a BDB száma a Károlié
+                            if azon not in vm_karoli or n_st not in tahot.get(azon, ()):
+                                raise SystemExit('HIBA: KAROLI_SZAMU_HELY: %s %s: a TAHOT a Károli-versben nem hordozza a szót' % (strong, mt))
+                            kar, vmod, kieg = azon, 'azonos_tahot', 'karoli_tahot'
+                    elif (strong, mt) in NYITOTT_SZAM:
+                        nyitott_szam[(strong, mt)] += 1
+                    else:
+                        kar, vmod, kieg = verstabla_szerint(vm_mt, vm_karoli, mt, kar, vmod, kieg)
                     if kieg:
                         ok = ok + ',' + kieg if ok else kieg
                 else:
@@ -742,10 +841,14 @@ def general(ts, strongok=None, sefaria_tanu=None):
                     ketes = ['jp_tanu_sefaria']
             sorok.append([strong, ','.join(bdb_id.get(strong, [])), str(n), str(h['poz']), h['nyers'], kmod, mt, kar, vmod,
                           szak, resz, ut, ok, '1' if szurt else '0', cs[3].rsplit('/', 1)[1] if cs else '', cs[5] if cs else '', prov,
-                          ('ketes:' + ketes[0]) if ketes else 'biztos'])
-    hianyzo = sorted((set(FORRAS_HIBA) | set(JELENTESPONT_KEZI)) - hasznalt_kulcs)
+                          ('ketes:' + ketes[0]) if ketes else 'biztos', szakasz_sorszam])
+    hianyzo = sorted((set(FORRAS_HIBA) | set(jp_kezi)) - hasznalt_kulcs)
     if strongok is None and hianyzo:
         raise SystemExit('HIBA: kézi (Strong, poz) kulcs sor nélkül (a TSV-szöveg pozíciója elcsúszott?): %s' % hianyzo)
+    if strongok is None and dict(lovak) != KAROLI_SZAMU_HELY:
+        raise SystemExit('HIBA: a KAROLI_SZAMU_HELY példahelyei nem a várt számban állnak a táblában: %s' % dict(lovak))
+    if strongok is None and dict(nyitott_szam) != NYITOTT_SZAM:
+        raise SystemExit('HIBA: a NYITOTT_SZAM sorai nem a várt számban állnak a táblában: %s' % dict(nyitott_szam))
     return sorok, modhash
 
 
@@ -754,10 +857,10 @@ def kiir(sorok, modhash, ts, sefaria_tanu=False):
            '# forras: konkordancia/BDB_teljes_unabridged.tsv@%s + Macula_heber_*.tsv (%d fájl)@%s (MT-versek, MT→Károli) + '
            'Karoli_versmegfeleltetes.tsv@%s + Karoli_1908.tsv@%s (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@%s + naplok/F85_esetlista.tsv@%s '
            '(DT173) + OSHL_lexikalis_index.tsv@%s (bdb_id) + Strong_szotar.tsv@%s (lemma) + TAHOT_kivonat.tsv@%s (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + '
-           'adat/bdb_forras_javitas.tsv@%s (a hivatkozas_kezi sorok, DT381 (a)) + adat/bdb_szakaszok.tsv@%s (a jelentéspont forrása: a szakasztábla, F185); '
-           'kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py@%s (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2)'
+           'adat/bdb_szakaszok.tsv@%s (a jelentéspont forrása: a szakasztábla, F185; a hivatkozas_kezi eredetű sorok verse, DT381 (a)); '
+           'kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py+bdb_folytatas.py@%s (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2)'
            % (fajl_hash(BDB_EN), len(macula_fajlok()), fajlok_hash(macula_fajlok()), fajl_hash(VERSMEGF), fajl_hash(KAROLI), fajl_hash(F85_ELVETVE),
-              fajl_hash(F85_ESETLISTA), fajl_hash(OSHL_INDEX), fajl_hash(STRONG_SZOTAR), fajl_hash(TAHOT), fajl_hash(JAVITAS), fajl_hash(SZAKASZOK), modhash)
+              fajl_hash(F85_ESETLISTA), fajl_hash(OSHL_INDEX), fajl_hash(STRONG_SZOTAR), fajl_hash(TAHOT), fajl_hash(SZAKASZOK), modhash)
            + ((' + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@%s (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)'
                % fajl_hash(SEFARIA_TABLA)) if sefaria_tanu else ''),
            '\t'.join(FEJ)]

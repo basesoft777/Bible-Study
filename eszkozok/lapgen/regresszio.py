@@ -48,6 +48,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from lapgen.dontetlen import dontes_nelkul, hivatkozas, hivatkozott_tagok   # noqa: E402
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
@@ -75,6 +78,13 @@ NEM_FAJL = '-'
 # megváltozik, a lap szövege változik, és azt a szakasz-diff méri. A referencia-táblában ezért B51-sor nem áll, és
 # az olvasási napló B51-sorai nem vetődnek össze.
 HASH_OR_KIVETEL = frozenset({'B51'})
+# Ismert, név szerint megadott megszűnés (F241 KI23.9): a javítótábla tartalma beolvadt az utódjába, ezért a fájl
+# hiánya munka módban FIGYELMEZTETÉS, nem HIBA. (b_id, megszűnt útvonal) -> az utód útvonala. Csak akkor érvényes, ha a
+# jegyzék (`adat/lapgen_bemenetek.tsv`) már nem sorolja fel a megszűnt fájlt, az utódnak ugyanazzal a kóddal sora van a
+# referencia-táblában, és az utód fájljában a fejlécen túl adatsor áll; minden más hiány mindkét módban HIBA. Kiadási
+# módban ez is HIBA: a referencia-tábla sora a hash-sorok lezáró frissítésekor törlendő, és vele az itteni tétel is.
+MEGSZUNT_BEMENET = {('B17', 'adat/bdb_forras_javitas.tsv'): 'adat/bdb_szakaszok.tsv'}
+JEGYZEK_TSV = 'adat/lapgen_bemenetek.tsv'
 # A hash-őr módja (F0.76; a nyersjel-kapu munka/kiadás mintájára, D43): a központi kapcsolótáblából jön
 # (`adat/kapu_modok.tsv`, `kapcsolo` = `hash_or`; `figyelmeztet` = munka mód, `bukik` = kiadási mód), nem a kódból. A
 # hiányzó tábla vagy sor kiadási mód (a biztonságos alap). Munka módban a megváltozott bemenet FIGYELMEZTETÉS (kiírt
@@ -157,6 +167,36 @@ def kapu_mod(kapcsolo=HASH_OR_KAPCSOLO, gyoker=GYOKER):
     return KAPU_MOD_ALAK[talalt[0]['mod']]
 
 
+def _jegyzek_utvonalai(gyoker):
+    """A jegyzék `utvonal` oszlopának útvonalai (`;`-vel tagolva); hiányzó vagy ismeretlen fejű jegyzéknél None."""
+    ut = os.path.join(gyoker, *JEGYZEK_TSV.split('/'))
+    if not os.path.isfile(ut):
+        return None
+    sorok = [s.split('\t') for s in _olvas(ut).decode('utf-8').split('\n') if s and not s.startswith('#')]
+    if not sorok or 'utvonal' not in sorok[0]:
+        return None
+    i = sorok[0].index('utvonal')
+    return {u.strip() for s in sorok[1:] if len(s) > i for u in s[i].split(';') if u.strip()}
+
+
+def _van_adatsora(utvonal):
+    """Igaz, ha a tábla létezik, és a `#`-sorokon, az üres sorokon és a fejlécen túl legalább egy adatsora van."""
+    if not os.path.isfile(utvonal):
+        return False
+    return len([s for s in _olvas(utvonal).split(b'\n') if s.strip() and not s.startswith(b'#')]) > 1
+
+
+def megszunt_utod(sor, sorok, gyoker=GYOKER):
+    """A hiányzó bemenet utódja, ha a megszűnése ismert (`MEGSZUNT_BEMENET`) és teljes; különben None (a hiány HIBA)."""
+    utod = MEGSZUNT_BEMENET.get((sor['b_id'], sor['utvonal']))
+    if utod is None or not any((s['b_id'], s['utvonal']) == (sor['b_id'], utod) for s in sorok):
+        return None
+    jegyzek = _jegyzek_utvonalai(gyoker)
+    if jegyzek is None or sor['utvonal'] in jegyzek or utod not in jegyzek:
+        return None
+    return utod if _van_adatsora(os.path.join(gyoker, *utod.split('/'))) else None
+
+
 def hash_or(gyoker=GYOKER, mod=None):
     """A referencia és a mérce bemeneteinek hash-ellenőrzése. Kiadási módban eltérésnél MerceHiba a fájlok
     listájával; munka módban az eltérés nem hiba (l. `hash_or_reszletes`). Visszaadja az egyező sorok számát."""
@@ -166,7 +206,8 @@ def hash_or(gyoker=GYOKER, mod=None):
 def hash_or_reszletes(gyoker=GYOKER, mod=None):
     """(egyező sorok száma, [(b_id, útvonal, ok)] a megváltozott bemenetekről). `mod`: `MOD_MUNKA` / `MOD_KIADAS`;
     elhagyva a `kapu_mod` (a `adat/kapu_modok.tsv` `hash_or` sora). Kiadási módban a megváltozott bemenet MerceHiba; munka módban a lista
-    nem üres, és a hívó figyelmeztet. A hiányzó fájl és a kivétel-sor mindkét módban hiba."""
+    nem üres, és a hívó figyelmeztet. A hiányzó fájl és a kivétel-sor mindkét módban hiba; az ismert megszűnés
+    (`MEGSZUNT_BEMENET`) munka módban figyelmeztetés."""
     mod = kapu_mod(HASH_OR_KAPCSOLO, gyoker) if mod is None else mod
     if mod not in (MOD_MUNKA, MOD_KIADAS):
         raise MerceHiba('ismeretlen hash-őr mód: %r' % (mod,))
@@ -178,7 +219,14 @@ def hash_or_reszletes(gyoker=GYOKER, mod=None):
                             % (sor['b_id'], sor['utvonal']))
         teljes = os.path.join(gyoker, *sor['utvonal'].split('/'))
         if not os.path.isfile(teljes):
-            elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
+            utod = megszunt_utod(sor, sorok, gyoker)
+            if utod is None:
+                elteres.append('%s %s (hiányzik)' % (sor['b_id'], sor['utvonal']))
+            elif mod == MOD_MUNKA:
+                megvaltozott.append((sor['b_id'], sor['utvonal'], 'megszűnt, beolvadt: %s' % utod))
+            else:
+                elteres.append('%s %s (megszűnt, beolvadt: %s; a referencia-sor törlendő)'
+                               % (sor['b_id'], sor['utvonal'], utod))
             continue
         if hashlib.sha256(_olvas(teljes)).hexdigest() != sor['sha256']:
             if mod == MOD_MUNKA:
@@ -482,6 +530,7 @@ def reszletes_szoveg(eredmeny):
 ELOFORDULAS_TSV = 'adat/elofordulasok.tsv'
 JELOLT_TSV = 'adat/jeloltek.tsv'
 BLOKK_TSV = 'naplok/F123_teljesseg_%s_blokkok.tsv'
+MERES_TSV = 'naplok/F123_teljesseg_%s.tsv'
 KONYV_TSV = 'konkordancia/Konyv_normalizalo_tabla.tsv'
 TAHOT_TSV = 'konkordancia/TAHOT_kivonat.tsv'
 TSK_TSV = 'konkordancia/TSK_kereszthivatkozasok.tsv'
@@ -501,7 +550,9 @@ SABLON_TSV = 'adat/lapgen_sablonok.tsv'
 _LXX_TAG = (('egyező', 's5.osszesites.eset.egyezo'), ('ugyanaz a szócsalád', 's5.osszesites.eset.szocsalad'),
             ('eltérő', 's5.osszesites.eset.eltero'), ('pár nélkül', 's5.osszesites.eset.nincs_par'),
             ('LXX-minusz', 's5.osszesites.eset.minusz'))
-_LXX_KULON = (('függőben', 's5.osszesites.fuggoben'), ('számozás miatt', 's5.osszesites.szamozas'))
+_LXX_KULON = (('függőben', 's5.osszesites.fuggoben'), ('számozás miatt', 's5.osszesites.szamozas'),
+              ('szó nélküli vers', 's5.osszesites.nincs_szo'),
+              ('szó nélküli vers', 's5.osszesites.nincs_szo.egy_szo'))
 # az 1.3 tábla sorai (a Z16 óta az összeadó mondat helyett, Z13 O20): név → a sablon kulcsa; a „Döntésre vár” sor
 # csak nem nulla értékkel áll (a hiányzó sor 0)
 _DONTESI_UT_SOR = (('megvizsgált', 'd13.osszes.nev'), ('csoport', 'd13.csoport.nev'), ('egyen', 'd13.egyen.nev'),
@@ -572,8 +623,7 @@ def _lxx_osszesites(gyoker, szoveg):
     egyutt = re.search(_sablon_minta(gyoker, 's5.osszesites.fuggoben_szamozas', f=1, s=1), szoveg)
     if egyutt:
         ertek['függőben'], ertek['számozás miatt'] = int(egyutt.group('f')), int(egyutt.group('s'))
-        return ertek
-    for nev, kulcs in _LXX_KULON:
+    for nev, kulcs in _LXX_KULON[2:] if egyutt else _LXX_KULON:
         m3 = re.search(_sablon_minta(gyoker, kulcs, n=1), szoveg)
         if m3:
             ertek[nev] = int(m3.group('n'))
@@ -611,7 +661,8 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
     is álló vers az előbb álló csoportnál; az egyenként elbírált vers, ha a motívumhoz tartozik, nem számít."""
     jeloltek = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
                 if r['id'] == motivum and r.get('jelolt_tipus') == 'elofordulas'
-                and r['dontes'] in ('elutasítva', 'nyitva')]
+                and r['dontes'] in ('elutasítva', 'nyitva')
+                and ' | elvetett_utalas=' not in r['forras_kereses']]   # igazolatlan utalás: nem vizsgált hely
     blokk_ut = os.path.join(gyoker, BLOKK_TSV % motivum)
     lista = _tabla_sorai(blokk_ut) if os.path.isfile(blokk_ut) else []
     kulon = {r['igehely'] for r in jeloltek
@@ -641,6 +692,12 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
         else:
             csoport += uj
     nyitva += sum(1 for d in egyen.values() if 'nyitva' in d)
+    meres_ut = os.path.join(gyoker, MERES_TSV % motivum)
+    meres = {r['igehely'] for r in _tabla_sorai(meres_ut)} if os.path.isfile(meres_ut) else None
+    mind = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
+            if r['id'] == motivum and r.get('jelolt_tipus') == 'elofordulas']
+    tagok = hivatkozott_tagok(lista, (hivatkozas(r['forras_kereses']) for r in mind))
+    nyitva += len(dontes_nelkul(meres, [r['igehely'] for r in mind] + list(bent), tagok, _versek))
     return csoport, sum(1 for d in egyen.values() if 'nyitva' not in d), nyitva
 
 

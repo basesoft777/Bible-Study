@@ -1,0 +1,712 @@
+# A zarolista.py --bdb-olvaso ismert, megítélt jelzései lépésenként, jelzésenként egy sor; HIBA nem lehet a listán. ujjlenyomat = sha1(strong, nyelv, jelzes, régi bekezdés, új bekezdés; 0-bájttal elválasztva) első 16 jegye | scope=a teljes BDB, 8090 szócikk | forras=próbamenet: c 5839129d9→cfdcaf754 (ítélet: naplok/BEOLVASZTAS/bdb_igehely/zaro/osszevet_itelet.tsv, szavanként), jel cfdcaf754→49ba30dd3, adatok 49ba30dd3→aad3cc9d7, jeloles aad3cc9d7→138cde487 (ítélet: naplok/BEOLVASZTAS/olvasojelek/JELENTES.md); a jeloles H8034 74-es és H8104 32-es sora a nyolcadik lista beírása után mérve (naplok/BEOLVASZTAS/foproba/OSSZEILLESZTES.md) | ts=2026-12-27
+lepes	strong	nyelv	jelzes	itelet	indok	ujjlenyomat
+c	H0082	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	be98c7eae752eeea
+c	H0082	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	c203bd1ab1cbc313
+c	H0410	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	cf2d4a042095f06f
+c	H0410	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	48872cc43caca712
+c	H0410	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	48872cc43caca712
+c	H0410	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	a2f0b1eb42e43de7
+c	H0410	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	263ad73279835f19
+c	H0410	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	45ab6823c7e41811
+c	H0413	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	70a286b927d12744
+c	H0413	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	dc78114e969b37b6
+c	H0413	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv); az új bekezdésben 2Móz 24:1 helyett a helyes 4Móz 24:1	d4042a1dba8c2bd6
+c	H0518	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	f43b21de2d824438
+c	H0518	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	71ec54d136ee483a
+c	H0518	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	21d717eedc7e1b3f
+c	H0560	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	aec8a16635b0cf1e
+c	H0560	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	e1ed226c0b642f76
+c	H0589	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	a80098fb11ab0a2d
+c	H0589	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	3af126d0b4920268
+c	H0595	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	074db8807d19e004
+c	H0595	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	213b1383dfabc8cc
+c	H0758	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	b61f15e89fb51d0a
+c	H0842	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	7014f48173a1b423
+c	H0842	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	98abaa3f09fa261e
+c	H0842	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	735fa354e02e1e95
+c	H0842	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	2ecf3219ae0cf1e1
+c	H0854	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	3b4eb280ce6fb366
+c	H0854	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	63c50ef28cdf6f16
+c	H1690	hu	elveszett hivatkozás: 2	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	e2cc046c0d672eb6
+c	H1690	teljes	elveszett hivatkozás: 2	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	17ca0ab12ffc084c
+c	H1931	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	20176a79344d893b
+c	H1945	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	abca1afcd407882c
+c	H1945	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	734cc6622124d265
+c	H1961	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	8685529b01bd42ca
+c	H1980	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	c93f04057523a445
+c	H1984	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	46f2940b09cf460a
+c	H2416	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	90375e13c8573874
+c	H2416	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	2bb9d75208189b38
+c	H2416	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	3377aa7abced34e0
+c	H2896	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	dc8333474ae1890b
+c	H2896	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	428d6a214c59bed6
+c	H2896	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	e9c9235b29c6e49f
+c	H2908	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	19ba1937712be6ae
+c	H2908	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	aba06b8e15711845
+c	H2940	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	d28b1f45a466c11c
+c	H2940	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	c1d4cfd23b47990a
+c	H2940	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	7e4a361a8cad87b3
+c	H3045	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	b9af93c4d4f3bc1c
+c	H3434	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	9521f37ee315def0
+c	H3434	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	72abf9572cfe93aa
+c	H3588	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	a11884b532a192ad
+c	H3605	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	b2bdb987347d2982
+c	H3651	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	41a4c2dd4fa985bf
+c	H3651	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	b30c05c40caea016
+c	H3651	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	1e93c4b96177ca6a
+c	H3701	en	elveszett hivatkozás: 2	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	62004961e6d8999d
+c	H3701	hu	elveszett hivatkozás: 2	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	bc8bd2ce02a638e2
+c	H3701	teljes	elveszett hivatkozás: 2	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	674cd4e7b3fc47f1
+c	H3985	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	bc24e6126ed3ae7e
+c	H3985	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	381c19973c6a565b
+c	H3985	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	b24f0386fa5b45c4
+c	H4428	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	4e0d6bc39cd79c90
+c	H4428	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	b40351acf57aee7d
+c	H4428	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	2ceae60eb7dab012
+c	H4605	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	1d16082c4113737e
+c	H4803	en	elveszett hivatkozás: 1	VÁRT	elírt hivatkozás javítva (zaro/osszevet_itelet.tsv)	b1c10addcd82863a
+c	H4803	hu	elveszett hivatkozás: 1	VÁRT	elírt hivatkozás javítva (zaro/osszevet_itelet.tsv)	b1d9f95819fb9fe1
+c	H4803	teljes	elveszett hivatkozás: 1	VÁRT	elírt hivatkozás javítva (zaro/osszevet_itelet.tsv)	68e552a0e0f15bc6
+c	H5057	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	ed8a62c929462c3c
+c	H5057	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	2edbdcc7fbc29261
+c	H5307	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	9648fffb95d9386a
+c	H5307	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	1f81867d56e7a68d
+c	H5414	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	fe84dbf1e92548c1
+c	H5704	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	017031634e7ff220
+c	H5750	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	002cd6925992973c
+c	H5920	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	67f306b9aad906f9
+c	H5920	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	c46fd1a211378ff4
+c	H5920	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	831c79968909ac59
+c	H5973	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	3b8051990f198acf
+c	H6256	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	4170340a454ad086
+c	H6256	hu	elveszett hivatkozás: 2	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	c422f7f1ebc96649
+c	H6256	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	4b4132c928e0fd5c
+c	H6601	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	6c2e84b79864f4c6
+c	H6601	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	573c8c7aa2caf9cb
+c	H6635	en	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	100c0269b975b288
+c	H6635	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	296d0c47812a1511
+c	H6635	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	454ae1af2491bad3
+c	H7126	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	28af76c1107666dc
+c	H7126	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	4cbd58b611e5688b
+c	H7126	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	2d2d1a3ff533d099
+c	H7210	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	37b5555e1b23d250
+c	H7210	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	104b3573f7c4c117
+c	H7210	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	a604c7df9dbf4491
+c	H7307	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	e33094a518b0fc02
+c	H7342	hu	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	5d8024c575a2f04d
+c	H7342	teljes	elveszett hivatkozás: 1	VÁRT	héber versszámozásra váltás (zaro/osszevet_itelet.tsv)	85e07efaa1f36a0c
+c	H7451	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	79321f463be982bf
+c	H7489	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	575fa808a11b0d37
+c	H7651	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	276725f0de4cbb1b
+c	H7651	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	6f3cea91df873f2e
+c	H7760	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	3921675411c6e934
+c	H9000	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	6bd11ac41fedcb28
+c	H9000	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	30585b6c850554b8
+c	H9000	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	0c9573e4f9568a8f
+c	H9004	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	d2cb4e7aa5fd9f37
+c	H9004	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	56c274c81b129568
+jel	H0098	hu	több […]	VÁRT	kiesésjel	c8a31709cee8a33f
+jel	H0098	teljes	több […]	VÁRT	kiesésjel	b922481ede10f3e5
+jel	H0226	teljes	több […]	VÁRT	kiesésjel	1b44bfc4e64b2d34
+jel	H0354	hu	több […]	VÁRT	kiesésjel	525289f9d5c8f390
+jel	H0354	teljes	több […]	VÁRT	kiesésjel	5a29a37eee5d3530
+jel	H0369	en	több […]	VÁRT	kiesésjel	fd49bf50dda32ab8
+jel	H0400	hu	több […]	VÁRT	kiesésjel	49f624145971d257
+jel	H0400	teljes	több […]	VÁRT	kiesésjel	96ed7fe12312888a
+jel	H0421	teljes	több […]	VÁRT	kiesésjel	a3745226bb38173d
+jel	H0518	hu	több […]	VÁRT	kiesésjel	ff77286248b10b93
+jel	H0518	teljes	több […]	VÁRT	kiesésjel	bbb8e98124847d06
+jel	H0595	hu	több […]	VÁRT	kiesésjel	10f1850cd56210d1
+jel	H0595	teljes	több […]	VÁRT	kiesésjel	d7437d0ca2e1b197
+jel	H0646	hu	több […]	VÁRT	kiesésjel	20a75a808fc9e28d
+jel	H0646	teljes	több […]	VÁRT	kiesésjel	75aca5db394d7a6c
+jel	H0657	hu	több […]	VÁRT	kiesésjel	8b3b297852ef1247
+jel	H0657	teljes	több […]	VÁRT	kiesésjel	8ecdaf1ef9da5cee
+jel	H0669	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	b9a1785dc0bff232
+jel	H0686	hu	több […]	VÁRT	kiesésjel	9cc0990e89123044
+jel	H0686	teljes	több […]	VÁRT	kiesésjel	10629f1a53334567
+jel	H0734	teljes	több […]	VÁRT	kiesésjel	96a51c5aa5299703
+jel	H0776	teljes	több […]	VÁRT	kiesésjel	b8416dcfc8b906d6
+jel	H0784	hu	több […]	VÁRT	kiesésjel	15c698598f63ad66
+jel	H0784	teljes	több […]	VÁRT	kiesésjel	4a622319fa4c54c3
+jel	H0834	en	több […]	VÁRT	kiesésjel	ad3d51eb7c6b3764
+jel	H0834	en	több […]	VÁRT	kiesésjel	51645eb247dba40a
+jel	H0834	hu	több […]	VÁRT	kiesésjel	6ea0c57e476d54aa
+jel	H0834	hu	több […]	VÁRT	kiesésjel	36c6e2449963ced2
+jel	H0834	teljes	több […]	VÁRT	kiesésjel; a 27. pontban 4:6, a téves 5Móz 4:6 kivéve	016cd6565acdbccc
+jel	H0859	hu	több […]	VÁRT	kiesésjel	2342eaa4784f6f3d
+jel	H0859	teljes	több […]	VÁRT	kiesésjel	58917d407b96f87a
+jel	H0860	hu	több […]	VÁRT	kiesésjel	bb8e76ee9dda430f
+jel	H0860	teljes	több […]	VÁRT	kiesésjel	c18e28b862d31cd4
+jel	H0905	hu	több […]	VÁRT	kiesésjel	64703b028ed6eee5
+jel	H0905	hu	elveszett hivatkozás: 2	VÁRT	hamis versszám-megjegyzés törlődött	d49b6d1f52c51f71
+jel	H0905	teljes	több […]	VÁRT	kiesésjel	24e8645634c84daf
+jel	H0992	hu	több […]	VÁRT	kiesésjel	8fa036c85aa0fce8
+jel	H0992	teljes	több […]	VÁRT	kiesésjel	f872cad8b716e94e
+jel	H0996	en	több […]	VÁRT	kiesésjel	a21cce4d63adb774
+jel	H0996	hu	több […]	VÁRT	kiesésjel	acb6433743bb418f
+jel	H1121	hu	több […]	VÁRT	kiesésjel	35524f47a394488d
+jel	H1121	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	5c9d9ab801e88b21
+jel	H1121	teljes	több […]	VÁRT	kiesésjel	1beea7e8e8a28ca7
+jel	H1254	hu	több […]	VÁRT	kiesésjel	1cf62333f6630645
+jel	H1254	teljes	több […]	VÁRT	kiesésjel	32f567ab26d0cb09
+jel	H1300	teljes	több […]	VÁRT	kiesésjel	6612b69432ed5707
+jel	H1314	hu	több […]	VÁRT	kiesésjel	d717e64a23aa0e67
+jel	H1314	teljes	több […]	VÁRT	kiesésjel	4b45d2420a2eb069
+jel	H1409	teljes	több […]	VÁRT	kiesésjel	215ae2d4f7edcdc9
+jel	H1413	hu	több […]	VÁRT	kiesésjel	cc31f7b9ec2c3b4b
+jel	H1413	teljes	több […]	VÁRT	kiesésjel	3574a18ecd492a8d
+jel	H1471	hu	több […]	VÁRT	kiesésjel	cca51411b0c45e2a
+jel	H1471	teljes	több […]	VÁRT	kiesésjel	6629bbe91ff15a06
+jel	H1494	hu	több […]	VÁRT	kiesésjel	a50af13eebadf329
+jel	H1494	teljes	több […]	VÁRT	kiesésjel	12e74e9c51e700ae
+jel	H1551	en	több […]	VÁRT	kiesésjel	a6fd5fcc107f9b6a
+jel	H1600	teljes	több […]	VÁRT	kiesésjel	cbddc92351e8b405
+jel	H1618	hu	több […]	VÁRT	kiesésjel	8f6cf7be4b91201d
+jel	H1618	teljes	több […]	VÁRT	kiesésjel	61ea481ad0d0eb62
+jel	H1690	hu	több […]	VÁRT	kiesésjel	fde5ef6abfdd235d
+jel	H1690	teljes	több […]	VÁRT	kiesésjel	1e495fe255166c64
+jel	H1706	hu	több […]	VÁRT	kiesésjel	a9657e87a3fbeb36
+jel	H1706	teljes	több […]	VÁRT	kiesésjel	ff2e8cf1a0a5a8d3
+jel	H1750	hu	több […]	VÁRT	kiesésjel	fe2275334f670cf6
+jel	H1750	teljes	több […]	VÁRT	kiesésjel	7fddbde7502f6aba
+jel	H1755	hu	több […]	VÁRT	kiesésjel	7223e1b1a2798ece
+jel	H1755	hu	több […]	VÁRT	kiesésjel	9ab051be58db2eeb
+jel	H1755	teljes	több […]	VÁRT	kiesésjel	8ada12b2114254b7
+jel	H1811	hu	több […]	VÁRT	kiesésjel	c4261eb58e3b6c6c
+jel	H1811	teljes	több […]	VÁRT	kiesésjel	00125e52f49df152
+jel	H1830	hu	több […]	VÁRT	kiesésjel	378a32e0ec68a0d3
+jel	H1830	teljes	több […]	VÁRT	kiesésjel	73ebe53cd0751351
+jel	H1963	hu	több […]	VÁRT	kiesésjel	eeb9815caf1aa9e4
+jel	H1963	teljes	több […]	VÁRT	kiesésjel	fb1ea9f38cfe6836
+jel	H1992	hu	több […]	VÁRT	kiesésjel	2a2d674387494161
+jel	H2008	hu	több […]	VÁRT	kiesésjel	af5ebd9a0d7349d4
+jel	H2008	teljes	több […]	VÁRT	kiesésjel	9168ae7e3d3efb8d
+jel	H2070	hu	több […]	VÁRT	kiesésjel	78bdc34153187b02
+jel	H2070	teljes	több […]	VÁRT	kiesésjel	493cec9049682a0e
+jel	H2091	hu	több […]	VÁRT	kiesésjel	5aa569af911a942a
+jel	H2091	teljes	több […]	VÁRT	kiesésjel	68c1ad996db339b8
+jel	H2142	hu	több […]	VÁRT	kiesésjel	9291e9e03f79a02a
+jel	H2142	teljes	több […]	VÁRT	kiesésjel	19106816e4daf505
+jel	H2151	en	több […]	VÁRT	kiesésjel	5c65d12f968c15ab
+jel	H2151	hu	több […]	VÁRT	kiesésjel	35dc205d6e63cb10
+jel	H2151	hu	több […]	VÁRT	kiesésjel	3f3e43bf6276e020
+jel	H2151	teljes	több […]	VÁRT	kiesésjel	426f9e90542d6cf0
+jel	H2245	hu	több […]	VÁRT	kiesésjel	0f56ba422babbed4
+jel	H2245	teljes	több […]	VÁRT	kiesésjel	3a674023fd0618f7
+jel	H2254	hu	több […]	VÁRT	kiesésjel	1af99a72146eb999
+jel	H2254	teljes	több […]	VÁRT	kiesésjel	c574170981691edc
+jel	H2344	teljes	több […]	VÁRT	kiesésjel	b4c1783992e2b6cb
+jel	H2362	hu	több […]	VÁRT	kiesésjel	2c7f3c0286d616de
+jel	H2362	teljes	több […]	VÁRT	kiesésjel	ae7d65e139ae6f2f
+jel	H2461	hu	több […]	VÁRT	kiesésjel	6957055d7b76d6d7
+jel	H2461	teljes	több […]	VÁRT	kiesésjel	9e675eb4fa1a7336
+jel	H2522	en	több […]	VÁRT	kiesésjel	e6dd39fb72288322
+jel	H2526	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	6e638b9743c496d4
+jel	H2568	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	41b6921654e5fe73
+jel	H2603	hu	több […]	VÁRT	kiesésjel	6f1f52bb3a5ca962
+jel	H2603	teljes	több […]	VÁRT	kiesésjel	513f3bdaa0314b1e
+jel	H2616	hu	több […]	VÁRT	kiesésjel	a34d643f8fcacb80
+jel	H2616	hu	több […]	VÁRT	kiesésjel	8a4f321ac6378278
+jel	H2616	teljes	több […]	VÁRT	kiesésjel	9390f04da56f1a85
+jel	H2630	hu	több […]	VÁRT	kiesésjel	fc8a7ff7a6f0f1b6
+jel	H2630	teljes	több […]	VÁRT	kiesésjel	a572fdc7a5abec45
+jel	H2637	hu	több […]	VÁRT	kiesésjel	ff9164cf750dc4be
+jel	H2637	teljes	több […]	VÁRT	kiesésjel	e25e9de45d7eb01e
+jel	H2687	teljes	több […]	VÁRT	kiesésjel	1f5eba53090f1e05
+jel	H2719	hu	több […]	VÁRT	kiesésjel	206826f8552f99d5
+jel	H2719	teljes	több […]	VÁRT	kiesésjel	0c541bff13688051
+jel	H2856	hu	több […]	VÁRT	kiesésjel	e2ddc6d9841b3863
+jel	H2856	teljes	több […]	VÁRT	kiesésjel	70dfc98e66edf56c
+jel	H2914	teljes	több […]	VÁRT	kiesésjel	2faddbca43b28270
+jel	H2933	hu	több […]	VÁRT	kiesésjel	61468b33266ed843
+jel	H2933	teljes	több […]	VÁRT	kiesésjel	83253756ff80ac98
+jel	H3034	en	több […]	VÁRT	kiesésjel	e8e292c1806d2a2d
+jel	H3034	hu	több […]	VÁRT	kiesésjel	bbee709f686952d4
+jel	H3034	teljes	több […]	VÁRT	kiesésjel	8b252f8cd7c6bf4b
+jel	H3205	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	cf5d1b27394c599c
+jel	H3205	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	ae53a86cc3a2c86f
+jel	H3243	hu	több […]	VÁRT	kiesésjel	956ba20c3efa5cb8
+jel	H3243	teljes	több […]	VÁRT	kiesésjel	f4a9b6886a29cb33
+jel	H3266	hu	több […]	VÁRT	kiesésjel	a9d1246352b9a2d6
+jel	H3266	teljes	több […]	VÁRT	kiesésjel	d5ce0cb7a76a7723
+jel	H3344	hu	több […]	VÁRT	kiesésjel	0ed9854491963366
+jel	H3344	teljes	több […]	VÁRT	kiesésjel	af0a5089bb1d2431
+jel	H3365	hu	több […]	VÁRT	kiesésjel	053d851e69416f1f
+jel	H3365	teljes	több […]	VÁRT	kiesésjel	5faf27bac2cfc617
+jel	H3462	hu	több […]	VÁRT	kiesésjel	512adaf2dd7d3baf
+jel	H3462	teljes	több […]	VÁRT	kiesésjel	df5dc61e5b9ff618
+jel	H3467	en	több […]	VÁRT	kiesésjel	5e0b47f95084c564
+jel	H3467	hu	több […]	VÁRT	kiesésjel	4e2d3785db932727
+jel	H3467	teljes	több […]	VÁRT	kiesésjel	85b87db5022604f8
+jel	H3588	hu	több […]	VÁRT	kiesésjel	7c9d5470e55a1652
+jel	H3588	teljes	több […]	VÁRT	kiesésjel	8cae46ac35449c46
+jel	H3595	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	d47bafdaf422cd99
+jel	H3653	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	3c3d874bcf8c3c44
+jel	H3653	teljes	több […]	VÁRT	kiesésjel	5423e157de5ef1d5
+jel	H3654	hu	több […]	VÁRT	kiesésjel	0e5c48ec5b7299fd
+jel	H3654	teljes	több […]	VÁRT	kiesésjel	1ae9b97a3ae7d20a
+jel	H3701	hu	több […]	VÁRT	kiesésjel	9d102dcaa23a2fd7
+jel	H3701	teljes	több […]	VÁRT	kiesésjel	2f12f69b9ab8f86b
+jel	H3808	hu	több […]	VÁRT	kiesésjel	b17ca21eeedefda1
+jel	H3808	teljes	több […]	VÁRT	kiesésjel	fc59c2b7a1b60a8e
+jel	H3843	hu	több […]	VÁRT	kiesésjel	ea33c0196e8bc5ce
+jel	H3843	teljes	több […]	VÁRT	kiesésjel	0535d4731f073253
+jel	H3897	hu	több […]	VÁRT	kiesésjel	9f446ec013a5a0fd
+jel	H3897	teljes	több […]	VÁRT	kiesésjel	623e4c04563569cc
+jel	H3899	hu	több […]	VÁRT	kiesésjel	4b0e36bd52b477ef
+jel	H3899	teljes	több […]	VÁRT	kiesésjel	82c1e9cf11cfccaa
+jel	H3950	hu	több […]	VÁRT	kiesésjel	d1f2723a7546b322
+jel	H3950	teljes	több […]	VÁRT	kiesésjel	6b03c76d4f1d2d62
+jel	H3971	teljes	több […]	VÁRT	kiesésjel	ee65e20ddffda30c
+jel	H4043	teljes	több […]	VÁRT	kiesésjel	433f920f355f94fc
+jel	H4196	hu	elveszett hivatkozás: 2	VÁRT	hamis versszám-megjegyzés törlődött	9eba11ef3e3fc55b
+jel	H4229	hu	több […]	VÁRT	kiesésjel	cbcd098c92b032d0
+jel	H4229	teljes	több […]	VÁRT	kiesésjel	3904d54bacdcbebf
+jel	H4279	hu	több […]	VÁRT	kiesésjel	e484f1c75146cb00
+jel	H4279	teljes	több […]	VÁRT	kiesésjel	5ce813e7d9516e4d
+jel	H4353	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	f4e896c9e4d52049
+jel	H4479	en	több […]	VÁRT	kiesésjel	8efacb0a92f2b7fd
+jel	H4519	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	359ad03e14407640
+jel	H4519	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	9034867dfb029e68
+jel	H4530	hu	több […]	VÁRT	kiesésjel	e9ca2c6adbb89143
+jel	H4530	teljes	több […]	VÁRT	kiesésjel	5a7a5735a7adbe72
+jel	H4834	hu	több […]	VÁRT	kiesésjel	78b13d3c46924030
+jel	H4834	teljes	több […]	VÁRT	kiesésjel	8de7f7860e448b46
+jel	H5125	hu	több […]	VÁRT	kiesésjel	6a4ef7d4b3662604
+jel	H5125	teljes	több […]	VÁRT	kiesésjel	20a4fd95d9cb4cc9
+jel	H5341	hu	több […]	VÁRT	kiesésjel	ba834322f6c9629f
+jel	H5341	teljes	több […]	VÁRT	kiesésjel	b36b7a40b73b458f
+jel	H5387	hu	elveszett hivatkozás: 9	VÁRT	alaksor a helyére került	b6474abc73a6bd2a
+jel	H5400	hu	több […]	VÁRT	kiesésjel	b0d72214c88fce99
+jel	H5400	teljes	több […]	VÁRT	kiesésjel	41754774f7d781ff
+jel	H5466	hu	több […]	VÁRT	kiesésjel	f3a6e770fc343a2e
+jel	H5466	teljes	több […]	VÁRT	kiesésjel	48feb1a653495f62
+jel	H5473	hu	több […]	VÁRT	kiesésjel	67e97125e070116b
+jel	H5473	teljes	több […]	VÁRT	kiesésjel	ce27e44cf24fa0e0
+jel	H5704	en	több […]	VÁRT	kiesésjel	e2d0451fb8c8fe5f
+jel	H5737	hu	több […]	VÁRT	kiesésjel	02a51e37beab9109
+jel	H5737	teljes	több […]	VÁRT	kiesésjel	3517cfc1d1fd7a3a
+jel	H5774	hu	több […]	VÁRT	kiesésjel	ff985ef1e7eacbe3
+jel	H5774	teljes	több […]	VÁRT	kiesésjel	27f4154f658412c8
+jel	H5973	hu	több […]	VÁRT	kiesésjel	90ea19c633a47e8d
+jel	H5973	teljes	több […]	VÁRT	kiesésjel	e4756909a8364226
+jel	H6017	hu	több […]	VÁRT	kiesésjel	6cd961ef89665948
+jel	H6017	teljes	több […]	VÁRT	kiesésjel	30d1267940c8aab8
+jel	H6280	hu	több […]	VÁRT	kiesésjel	2755b99bb6c26747
+jel	H6280	teljes	több […]	VÁRT	kiesésjel	8977b65ad25ebed1
+jel	H6285	teljes	több […]	VÁRT	kiesésjel	0e93ce6860046b25
+jel	H6310	en	több […]	VÁRT	kiesésjel	a24109672a1c6e70
+jel	H6310	hu	több […]	VÁRT	kiesésjel	6562f03113a3e793
+jel	H6398	hu	több […]	VÁRT	kiesésjel	e93f45195a054805
+jel	H6398	teljes	több […]	VÁRT	kiesésjel	556a70b0f65e6329
+jel	H6584	hu	több […]	VÁRT	kiesésjel	69f176a0d7b03192
+jel	H6584	teljes	több […]	VÁRT	kiesésjel	6df004cae3879bff
+jel	H6589	hu	több […]	VÁRT	kiesésjel	100a6c79a479a09d
+jel	H6589	teljes	több […]	VÁRT	kiesésjel	48e95987d3b1b4d1
+jel	H6620	hu	több […]	VÁRT	kiesésjel	2e430ae536bf74d8
+jel	H6620	teljes	több […]	VÁRT	kiesésjel	a5ab79f085c57e38
+jel	H6622	hu	több […]	VÁRT	kiesésjel	9346b3766f4ebc55
+jel	H6622	teljes	több […]	VÁRT	kiesésjel	acd24de6ea27bea6
+jel	H6633	hu	több […]	VÁRT	kiesésjel	42bfe6d22394490e
+jel	H6633	teljes	több […]	VÁRT	kiesésjel	5acb6aedd13da3b9
+jel	H6658	hu	több […]	VÁRT	kiesésjel	bdc733b17319ba04
+jel	H6658	teljes	több […]	VÁRT	kiesésjel	1d7ca3f76d9785b8
+jel	H6705	hu	több […]	VÁRT	kiesésjel	4e2783d269fdd5b0
+jel	H6705	teljes	több […]	VÁRT	kiesésjel	cc91264e692bffa6
+jel	H6749	hu	több […]	VÁRT	kiesésjel	c9e77307ec5a6876
+jel	H6749	teljes	több […]	VÁRT	kiesésjel	3374a409847d68d2
+jel	H6775	hu	több […]	VÁRT	kiesésjel	f263d2cd97772740
+jel	H6775	teljes	több […]	VÁRT	kiesésjel	95c51d49dccd2f00
+jel	H6798	hu	több […]	VÁRT	kiesésjel	f0970db45511ab0b
+jel	H6798	teljes	több […]	VÁRT	kiesésjel	712d5097e1495b0c
+jel	H6808	hu	több […]	VÁRT	kiesésjel	6e234c341cfb840f
+jel	H6808	teljes	több […]	VÁRT	kiesésjel	4c40e55c310626f9
+jel	H6912	hu	több […]	VÁRT	kiesésjel	006af245b9e8f0ae
+jel	H6912	teljes	több […]	VÁRT	kiesésjel	12ebad9df0e04d2d
+jel	H6953	hu	több […]	VÁRT	kiesésjel	c19c780ed252f448
+jel	H6953	teljes	több […]	VÁRT	kiesésjel	db49a8191981cee1
+jel	H7069	hu	több […]	VÁRT	kiesésjel	313218320a78d7a2
+jel	H7069	teljes	több […]	VÁRT	kiesésjel	af7aefd6fe60f5c5
+jel	H7126	hu	több […]	VÁRT	kiesésjel	02fad5e733b0e0ed
+jel	H7126	hu	több […]	VÁRT	kiesésjel	c205a96df65cc63e
+jel	H7126	teljes	több […]	VÁRT	kiesésjel	0b9e69f55588ba76
+jel	H7139	teljes	több […]	VÁRT	kiesésjel	a69100326ce76d81
+jel	H7304	hu	több […]	VÁRT	kiesésjel	9fafa1259202b030
+jel	H7304	teljes	több […]	VÁRT	kiesésjel	6fc468a5fd182c0a
+jel	H7401	hu	több […]	VÁRT	kiesésjel	1b782af7a86e2b9c
+jel	H7401	teljes	több […]	VÁRT	kiesésjel	d47542f9f9ac88ff
+jel	H7477	hu	több […]	VÁRT	kiesésjel	d5660af8c5b986a2
+jel	H7477	teljes	több […]	VÁRT	kiesésjel	49683556d5d0fb6c
+jel	H7646	hu	több […]	VÁRT	kiesésjel	dd37f1ef4f80f00a
+jel	H7760	en	több […]	VÁRT	kiesésjel	9ff20035e50d94ad
+jel	H7791	hu	több […]	VÁRT	kiesésjel	cb9474e6cd1da81c
+jel	H7791	teljes	több […]	VÁRT	kiesésjel	c394d983f55d1848
+jel	H8034	hu	több […]	VÁRT	kiesésjel	951f38fb361770f8
+jel	H8034	teljes	több […]	VÁRT	kiesésjel	dea995107f54d321
+jel	H8085	hu	több […]	VÁRT	kiesésjel	ef43a917432dcf5c
+jel	H8085	teljes	több […]	VÁRT	kiesésjel	c73d69520f9f7a64
+jel	H8130	hu	több […]	VÁRT	kiesésjel	9451808394521769
+jel	H8130	teljes	több […]	VÁRT	kiesésjel	948e3448dc9e40c3
+jel	H8247	hu	több […]	VÁRT	kiesésjel	ff75459167652221
+jel	H8247	teljes	több […]	VÁRT	kiesésjel	83e978261378a920
+jel	H8401	hu	több […]	VÁRT	kiesésjel	a62d28a1cd66eecc
+jel	H8401	teljes	több […]	VÁRT	kiesésjel	38d18db80f0beb69
+jel	H9005	hu	elveszett hivatkozás: 1	VÁRT	hamis versszám-megjegyzés törlődött	559c2e266f978970
+adatok	H0127	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	רֶמֶס → רֶמֶשׂ; TAHOT 1Móz 1:25	fbac666f7f65ec88
+adatok	H0127	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	רֶמֶס → רֶמֶשׂ; TAHOT 1Móz 1:25	cfe51b65502a2d54
+adatok	H0127	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	רֶמֶס → רֶמֶשׂ; TAHOT 1Móz 1:25	d7db976472fd4e34
+jeloles	H0001	hu	elveszett hivatkozás: 36	VÁRT	angol ismétlés tűnt el	a30db756ac088d88
+jeloles	H0123	hu	elveszett hivatkozás: 8	VÁRT	a szöveg a saját pontjához került	ea8f75556e42a0aa
+jeloles	H0256	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a fejrészbe került, a kártya nem írja ki; kiadás után javítandó	721da0a0921a535e
+jeloles	H0310	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	b914bfe8822736f3
+jeloles	H0349	hu	elveszett hivatkozás: 20	VÁRT	angol ismétlés tűnt el	05025d60b7faed6c
+jeloles	H0349	hu	elveszett hivatkozás: 9	VÁRT	angol ismétlés tűnt el	6215e8ae682e1bda
+jeloles	H0349	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	9a137b42709c83dc
+jeloles	H0369	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	8ccb93f2ca098530
+jeloles	H0389	hu	elveszett hivatkozás: 10	VÁRT	angol ismétlés tűnt el	a831faf0d9b5e7a5
+jeloles	H0413	hu	elveszett hivatkozás: 48	VÁRT	angol ismétlés tűnt el	bf32f1975e1c74a1
+jeloles	H0518	hu	elveszett hivatkozás: 61	VÁRT	angol ismétlés tűnt el	9dac23f4e33aebfe
+jeloles	H0559	hu	elveszett hivatkozás: 47	VÁRT	a szöveg a fejrészbe került, a kártya nem írja ki; kiadás után javítandó	32168b88ba7cf0f4
+jeloles	H0559	hu	elveszett hivatkozás: 137	VÁRT	a szöveg a fejrészbe került, a kártya nem írja ki; kiadás után javítandó	62eba6c72d41002b
+jeloles	H0560	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	19af2811c9b37666
+jeloles	H0595	hu	elveszett hivatkozás: 42	VÁRT	angol ismétlés tűnt el	1ecddbfb6177b1d9
+jeloles	H0622	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	7c7176c545ecc2cc
+jeloles	H0622	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	28aeb40c6851299a
+jeloles	H0622	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	f1bc8c775f727218
+jeloles	H0669	hu	elveszett hivatkozás: 4	VÁRT	a szöveg a saját pontjához került	478efffb9ccf119f
+jeloles	H0669	hu	elveszett hivatkozás: 4	VÁRT	a szöveg a saját pontjához került	e6b444881436cef2
+jeloles	H0681	hu	elveszett hivatkozás: 19	VÁRT	angol ismétlés tűnt el	9a2d99543f4c8767
+jeloles	H0727	hu	elveszett hivatkozás: 14	VÁRT	a szöveg a saját pontjához került	c61ea380cc1ac294
+jeloles	H0804	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	07de254514186c30
+jeloles	H0834	hu	elveszett hivatkozás: 1	VÁRT	a szöveg a saját pontjához került	e5172a0e26903a83
+jeloles	H0859	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	e425fb92eba8017e
+jeloles	H0935	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	9173bcd5eb7720a7
+jeloles	H0996	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	4441db92a4ead74b
+jeloles	H0996	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	c5e03dd1c8b9e65e
+jeloles	H1121	hu	több […]	ESZKÖZHIBA	rossz bekezdéspár	a18392b3ecd7570c
+jeloles	H1121	hu	elveszett hivatkozás: 28	VÁRT	a szöveg a saját pontjához került	da087079fcc6de1d
+jeloles	H1157	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	a6e456b5f8a16171
+jeloles	H1323	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	ed0b964e21bda488
+jeloles	H1323	hu	elveszett hivatkozás: 141	VÁRT	a szöveg a saját pontjához került	f84a7f7d7830b348
+jeloles	H1323	hu	elveszett hivatkozás: 9	VÁRT	a szöveg a saját pontjához került	8578de8615598dde
+jeloles	H1323	hu	elveszett hivatkozás: 37	VÁRT	a szöveg a saját pontjához került	7be3fadd93490edb
+jeloles	H1471	hu	elveszett hivatkozás: 11	VÁRT	a szöveg a saját pontjához került	98301cc945314847
+jeloles	H1471	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	beb3eca4ede4913e
+jeloles	H1696	hu	elveszett hivatkozás: 10	VÁRT	angol ismétlés tűnt el	8f81fa8dbd8f7900
+jeloles	H1696	hu	elveszett hivatkozás: 26	VÁRT	angol ismétlés tűnt el	984ad54950efebb8
+jeloles	H1696	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	6a0c7e75150109d9
+jeloles	H1732	hu	elveszett hivatkozás: 55	VÁRT	angol ismétlés tűnt el	230166f5aaf7906d
+jeloles	H1755	hu	elveszett hivatkozás: 18	VÁRT	angol ismétlés tűnt el	033282794a30090f
+jeloles	H1768	hu	elveszett hivatkozás: 24	VÁRT	angol ismétlés tűnt el	c4db9c8b62d92856
+jeloles	H1835	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	79a85c2da363943e
+jeloles	H1961	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	8506ebc6b789de4c
+jeloles	H1961	hu	elveszett hivatkozás: 33	VÁRT	angol ismétlés tűnt el	66985276232b8295
+jeloles	H1961	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	462bd13c0a9bb94a
+jeloles	H1992	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	3160c2d857d46c0f
+jeloles	H1992	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	babf0611132e6d71
+jeloles	H1995	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	57081f8bd4a9416b
+jeloles	H2009	hu	elveszett hivatkozás: 23	VÁRT	a szöveg a saját pontjához került	f7d13c573548125d
+jeloles	H2022	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	f353e987689a42c4
+jeloles	H2063	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	d796aa1eb6d99543
+jeloles	H2077	hu	elveszett hivatkozás: 12	VÁRT	a szöveg a saját pontjához került	7739c0816b56bf8b
+jeloles	H2145	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	ad590ac6058e2660
+jeloles	H2199	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	3d104c5d886cad87
+jeloles	H2199	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	131e9d2d25af973e
+jeloles	H2320	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	1db93fa737ad5890
+jeloles	H2351	hu	elveszett hivatkozás: 24	VÁRT	a szöveg a saját pontjához került	25607b33bd757dc3
+jeloles	H2403	hu	elveszett hivatkozás: 10	VÁRT	angol ismétlés tűnt el	fe357036675ff1f2
+jeloles	H2428	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	f2cc1452613e436a
+jeloles	H2428	hu	elveszett hivatkozás: 21	VÁRT	angol ismétlés tűnt el	65755b0acc2635af
+jeloles	H2490	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	85f730440cd0f517
+jeloles	H2505	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	5f92294812db500a
+jeloles	H2534	hu	elveszett hivatkozás: 6	VÁRT	a szöveg a saját pontjához került	c3faaf04e41b6196
+jeloles	H2603	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	225e4d6f0e1c20f6
+jeloles	H2603	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	5ecbd90f2c9ad780
+jeloles	H2691	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	d7cf65b22da43159
+jeloles	H2691	hu	elveszett hivatkozás: 9	VÁRT	angol ismétlés tűnt el	6ff24e23b25e28bd
+jeloles	H2706	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	462428d7a9fef411
+jeloles	H2896	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	97f6fef608588e6b
+jeloles	H2896	hu	elveszett hivatkozás: 38	VÁRT	angol ismétlés tűnt el	fc758e6ba97f8bea
+jeloles	H2896	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	5f12f336133c5218
+jeloles	H2896	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	c7800de6121def96
+jeloles	H2896	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	b711e2b28979afcf
+jeloles	H3001	hu	elveszett hivatkozás: 18	VÁRT	angol ismétlés tűnt el	fa20f7c1bbca0362
+jeloles	H3045	hu	elveszett hivatkozás: 30	VÁRT	angol ismétlés tűnt el	af60cb5d0c93167c
+jeloles	H3045	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	02f418ea84da655e
+jeloles	H3045	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	fde81405b8d8f569
+jeloles	H3045	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	66fe45c09f7adc8a
+jeloles	H3045	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	4878a134cd77d7c6
+jeloles	H3045	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	38b387b9bb6230f4
+jeloles	H3045	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	335af11b603afc2e
+jeloles	H3063	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	2e95da8352af0ed3
+jeloles	H3064	hu	elveszett hivatkozás: 40	VÁRT	angol ismétlés tűnt el	df7a31d6d47415cb
+jeloles	H3162	hu	elveszett hivatkozás: 16	VÁRT	angol ismétlés tűnt el	a457ebc76bd4449c
+jeloles	H3190	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	ec3b5ef8b60ce781
+jeloles	H3201	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	35ea386518eed521
+jeloles	H3205	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	617a10a21e356d7b
+jeloles	H3282	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	3dfa1b0f01cc8e9e
+jeloles	H3290	hu	elveszett hivatkozás: 4	VÁRT	a szöveg a saját pontjához került	13766e84ebfb51f8
+jeloles	H3290	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	77e0cddcbf5dbb49
+jeloles	H3290	hu	elveszett hivatkozás: 25	VÁRT	angol ismétlés tűnt el	c9573cef1b6cd307
+jeloles	H3318	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	fc66771935bbe330
+jeloles	H3318	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	56ae2198f007f936
+jeloles	H3318	hu	elveszett hivatkozás: 22	VÁRT	angol ismétlés tűnt el	c6735be80fddbef4
+jeloles	H3318	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	898b1166749d3675
+jeloles	H3318	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	4865ed31c94609df
+jeloles	H3327	hu	elveszett hivatkozás: 12	VÁRT	a szöveg a saját pontjához került	47d3da53bd58b860
+jeloles	H3379	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	1797723518750fd2
+jeloles	H3381	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	e6e573bc826347a2
+jeloles	H3389	hu	elveszett hivatkozás: 36	VÁRT	angol ismétlés tűnt el	f48b91b1e861a423
+jeloles	H3405	hu	elveszett hivatkozás: 35	VÁRT	angol ismétlés tűnt el	3d0f9440c0490a45
+jeloles	H3426	hu	elveszett hivatkozás: 29	VÁRT	angol ismétlés tűnt el	a46bf033df89502c
+jeloles	H3513	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	f177045b7e4e8f63
+jeloles	H3513	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	fe04ba33a4e7b703
+jeloles	H3548	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	c5daeb788d57b112
+jeloles	H3548	hu	elveszett hivatkozás: 32	VÁRT	angol ismétlés tűnt el	53ca8bd3af0fd315
+jeloles	H3559	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	0495087c41751525
+jeloles	H3581	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	c5ae7e2e008b4c48
+jeloles	H3615	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	d276d7e1118f2c9e
+jeloles	H3651	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	b20600f4c17deb5b
+jeloles	H3667	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	886f6818d39c5592
+jeloles	H3667	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	9a2b6a67bbec29c1
+jeloles	H3669	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	065733d48e732115
+jeloles	H3669	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	07501df9024df9e0
+jeloles	H3678	hu	elveszett hivatkozás: 12	VÁRT	angol ismétlés tűnt el	0fcffa461a42d016
+jeloles	H3680	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	02be8b9f2e70bfb9
+jeloles	H3782	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	98946f704c575849
+jeloles	H3782	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	55f4fefb5cc64fb1
+jeloles	H3820	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	443957ec7125b797
+jeloles	H3844	hu	elveszett hivatkozás: 69	VÁRT	angol ismétlés tűnt el	2030889b0f766d1a
+jeloles	H3885	hu	elveszett hivatkozás: 9	VÁRT	a szöveg a saját pontjához került	0f9040265aa03e12
+jeloles	H3885	hu	elveszett hivatkozás: 8	VÁRT	angol ismétlés tűnt el	4ec38e15e6edc4cb
+jeloles	H3899	hu	elveszett hivatkozás: 46	VÁRT	a szöveg a saját pontjához került	e40a69d9ef83b2ae
+jeloles	H3915	hu	elveszett hivatkozás: 11	VÁRT	a szöveg a saját pontjához került	2c7ae4aaff8879b0
+jeloles	H3956	hu	elveszett hivatkozás: 37	VÁRT	angol ismétlés tűnt el	31a10f254aa29976
+jeloles	H4069	hu	elveszett hivatkozás: 24	VÁRT	angol ismétlés tűnt el	26d91410c40f635d
+jeloles	H4100	hu	elveszett hivatkozás: 32	VÁRT	angol ismétlés tűnt el	7c9de57fe3601977
+jeloles	H4100	hu	elveszett hivatkozás: 40	VÁRT	angol ismétlés tűnt el	798bdc027a55c20b
+jeloles	H4100	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	3c0ca4cbebf3e8e2
+jeloles	H4100	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	ad0986b9d754abf7
+jeloles	H4100	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	b62a7a6577cc1313
+jeloles	H4124	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	6f99768a953b5f16
+jeloles	H4150	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	79d08bf1fd5f2739
+jeloles	H4150	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	f3e579f7a58fe2d4
+jeloles	H4150	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	b1f3dc29d5c41725
+jeloles	H4191	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	4166dbf31402fdf4
+jeloles	H4196	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	19eb708c13cbbd42
+jeloles	H4196	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	ddcc6b56b9ce2da9
+jeloles	H4294	hu	elveszett hivatkozás: 12	VÁRT	a szöveg a saját pontjához került	547b94d786c82220
+jeloles	H4310	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	0d441b74e905adec
+jeloles	H4390	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	9e31c15fb11d62e5
+jeloles	H4390	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	86acf06a0450fd7d
+jeloles	H4390	hu	elveszett hivatkozás: 22	VÁRT	angol ismétlés tűnt el	03ee2fa6ab0d184e
+jeloles	H4481	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	0e19a6295b777880
+jeloles	H4481	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	59d9ed530f807a87
+jeloles	H4481	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	9119ddc05e317a3d
+jeloles	H4616	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	251d53203aa6b941
+jeloles	H4616	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	5244a3f84e336c39
+jeloles	H4714	hu	elveszett hivatkozás: 6	VÁRT	a szöveg a saját pontjához került	4460f9d5cc507d92
+jeloles	H4714	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	bb8f6b1de9a4773b
+jeloles	H4735	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	879c8d725f684882
+jeloles	H4758	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	6c3958cee248a8da
+jeloles	H4931	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	07c5abb2d4efed67
+jeloles	H4941	hu	elveszett hivatkozás: 11	VÁRT	a szöveg a saját pontjához került	f431c1e8470d6580
+jeloles	H5002	hu	elveszett hivatkozás: 55	VÁRT	angol ismétlés tűnt el	1370769ffaf5c364
+jeloles	H5019	hu	elveszett hivatkozás: 8	VÁRT	a szöveg a saját pontjához került	f4aa8658a163af5d
+jeloles	H5048	hu	elveszett hivatkozás: 3	VÁRT	a szöveg a saját pontjához került	00b9a8d05929f3b9
+jeloles	H5048	hu	elveszett hivatkozás: 22	VÁRT	angol ismétlés tűnt el	ce9610a181e74284
+jeloles	H5060	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	3b879ed35701561f
+jeloles	H5117	en	elveszett hivatkozás: 15	VÁRT	magyar szöveg lépett az angol helyére	0392aa58deca7c8f
+jeloles	H5117	hu	elveszett hivatkozás: 30	VÁRT	a szöveg a saját pontjához került	11df05eaaf4c66cd
+jeloles	H5158	hu	elveszett hivatkozás: 50	VÁRT	angol ismétlés tűnt el	5e6dc81e737107f9
+jeloles	H5158	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	e160849d45931100
+jeloles	H5162	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	e95596acd0b2ea88
+jeloles	H5193	hu	elveszett hivatkozás: 1	VÁRT	a szöveg a saját pontjához került	9ccdf09461a49c8f
+jeloles	H5221	hu	elveszett hivatkozás: 10	VÁRT	angol ismétlés tűnt el	1f881f1f4cabdaf5
+jeloles	H5265	hu	elveszett hivatkozás: 25	VÁRT	angol ismétlés tűnt el	b7b0768eb1cc8efe
+jeloles	H5315	hu	elveszett hivatkozás: 25	VÁRT	a szöveg a saját pontjához került	c85759e4a7acd9b1
+jeloles	H5414	hu	elveszett hivatkozás: 18	VÁRT	angol ismétlés tűnt el	8bc84f570856d804
+jeloles	H5414	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	f9c54bbb32f38d7d
+jeloles	H5414	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	a6863248e8d93548
+jeloles	H5414	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	6213c59422d46ddd
+jeloles	H5437	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	1935e218d3cf10dc
+jeloles	H5437	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	5c0e8068f5023d21
+jeloles	H5439	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	a706bc57d31d7cd3
+jeloles	H5439	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	c87f94e6739b82ff
+jeloles	H5439	hu	elveszett hivatkozás: 18	VÁRT	angol ismétlés tűnt el	934c55b92b2538a2
+jeloles	H5439	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	4c90771b6d90be94
+jeloles	H5439	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	a81e0c2060ef48f4
+jeloles	H5439	hu	elveszett hivatkozás: 16	VÁRT	angol ismétlés tűnt el	2348e3225f2a7b50
+jeloles	H5608	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	d15d9bc733a05f33
+jeloles	H5647	hu	elveszett hivatkozás: 12	VÁRT	angol ismétlés tűnt el	91c3be74ea2d1249
+jeloles	H5647	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	9605ee991acfd577
+jeloles	H5647	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	c81c696789ba6291
+jeloles	H5647	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	9c87cc841665a515
+jeloles	H5656	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	56e7f35d267e6fad
+jeloles	H5676	hu	elveszett hivatkozás: 56	VÁRT	angol ismétlés tűnt el	6f92efe770b6533b
+jeloles	H5704	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	dd54e644c866958a
+jeloles	H5704	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	8a84fb4334c18c26
+jeloles	H5704	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	22b6004bdfdecdc7
+jeloles	H5704	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	2dae0cd705696118
+jeloles	H5704	hu	elveszett hivatkozás: 39	VÁRT	angol ismétlés tűnt el	76baa90920bbd028
+jeloles	H5704	hu	elveszett hivatkozás: 20	VÁRT	angol ismétlés tűnt el	a600914e45133fcd
+jeloles	H5715	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	802d8eb21d270a2a
+jeloles	H5750	hu	elveszett hivatkozás: 17	VÁRT	a szöveg a saját pontjához került	a55b2915ec0dc151
+jeloles	H5750	hu	elveszett hivatkozás: 58	VÁRT	angol ismétlés tűnt el	44b74c6387ff0e4c
+jeloles	H5771	hu	elveszett hivatkozás: 10	VÁRT	angol ismétlés tűnt el	dd66d693f25a0649
+jeloles	H5771	hu	elveszett hivatkozás: 49	VÁRT	angol ismétlés tűnt el	a05dca0c7099c902
+jeloles	H5775	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	b161d27bd90215d1
+jeloles	H5782	hu	elveszett hivatkozás: 23	VÁRT	angol ismétlés tűnt el	8a6a702517dc56b5
+jeloles	H5795	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	738365e667f01304
+jeloles	H5800	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	748be2e3302c94da
+jeloles	H5800	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	390ae2cf3980675a
+jeloles	H5800	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	ac387ce23795adf2
+jeloles	H5826	hu	elveszett hivatkozás: 51	VÁRT	angol ismétlés tűnt el	d1ed7baa686cd0c3
+jeloles	H5922	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	99b094cb6d3913b0
+jeloles	H5922	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	cad4ef763c5a4764
+jeloles	H5922	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	4a63f9a62b31ec27
+jeloles	H5922	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	7b6c7b17d1299d5b
+jeloles	H5930	hu	elveszett hivatkozás: 173	VÁRT	angol ismétlés tűnt el	b1b2eab31607370b
+jeloles	H5973	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	6650667311b574b3
+jeloles	H5973	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	fbb933fd536d6a2f
+jeloles	H5973	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	f2e2251169e40479
+jeloles	H5975	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	cb83e33b497e03da
+jeloles	H5982	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	bbc629f152bed286
+jeloles	H6106	hu	elveszett hivatkozás: 18	VÁRT	angol ismétlés tűnt el	9a673b0d47343195
+jeloles	H6153	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	6fc54e24b78be548
+jeloles	H6235	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	f9030b3ae2fafc0f
+jeloles	H6256	hu	elveszett hivatkozás: 35	VÁRT	angol ismétlés tűnt el	3dced5b0792d98d6
+jeloles	H6258	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	b46f45f83f99f34c
+jeloles	H6258	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	bd584324f3a995f3
+jeloles	H6258	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	72c100a185f6333f
+jeloles	H6299	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	949b598ef6727ba1
+jeloles	H6310	hu	elveszett hivatkozás: 8	VÁRT	a szöveg a saját pontjához került	020ced1da37ee87e
+jeloles	H6310	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	49bf80177e0eec9c
+jeloles	H6310	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	7083574fadaa87c3
+jeloles	H6310	hu	elveszett hivatkozás: 21	VÁRT	angol ismétlés tűnt el	859f14a365ea6bd4
+jeloles	H6440	hu	elveszett hivatkozás: 9	VÁRT	a szöveg a saját pontjához került	8918d9cdf5afd13e
+jeloles	H6440	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	84dc70057c3cdd57
+jeloles	H6440	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	d2964b529200974e
+jeloles	H6440	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	f0287951912c9cf6
+jeloles	H6440	hu	elveszett hivatkozás: 43	VÁRT	angol ismétlés tűnt el	6ff4ee7052d4aae4
+jeloles	H6440	hu	elveszett hivatkozás: 9	VÁRT	angol ismétlés tűnt el	df4a955f79302739
+jeloles	H6440	hu	elveszett hivatkozás: 35	VÁRT	angol ismétlés tűnt el	1c1ad29edacb03ef
+jeloles	H6440	hu	elveszett hivatkozás: 28	VÁRT	angol ismétlés tűnt el	659cc6d8d386d178
+jeloles	H6440	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	cccfe51a99cd2c08
+jeloles	H6485	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	0c8c8f902b032b4d
+jeloles	H6499	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	e0f07ce3df151e14
+jeloles	H6605	hu	elveszett hivatkozás: 60	VÁRT	angol ismétlés tűnt el	dc08dae9e00af8c4
+jeloles	H6697	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	1cc57cee6fbae314
+jeloles	H6908	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	74fd2aaea787370c
+jeloles	H6908	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	19c9fd3eafb6b278
+jeloles	H6912	hu	elveszett hivatkozás: 9	VÁRT	angol ismétlés tűnt el	dcbbb8604a8e9b81
+jeloles	H6918	hu	elveszett hivatkozás: 8	VÁRT	angol ismétlés tűnt el	899e2721b3ef7e5b
+jeloles	H6918	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	3b667cb23974243a
+jeloles	H6963	hu	elveszett hivatkozás: 13	VÁRT	a szöveg a saját pontjához került	c34628cc72050ae4
+jeloles	H6963	hu	elveszett hivatkozás: 1	VÁRT	a szöveg a saját pontjához került	76d6b448a48ac99c
+jeloles	H6963	hu	elveszett hivatkozás: 1	VÁRT	a szöveg a saját pontjához került	429b27c1a1130361
+jeloles	H6965	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	34164f3661aaf42b
+jeloles	H6965	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	5fb574ac38c2586d
+jeloles	H6999	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	fdf2160a0395d440
+jeloles	H7097	hu	elveszett hivatkozás: 23	VÁRT	angol ismétlés tűnt el	872e00f635b4e025
+jeloles	H7121	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	270967ff5a211ddd
+jeloles	H7126	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	34ca20c1059bac81
+jeloles	H7126	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	ac60e69562a4c99a
+jeloles	H7126	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	00b31895c232768c
+jeloles	H7130	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	47307e13bc9a9c7c
+jeloles	H7138	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	6d6759cf06cae0fa
+jeloles	H7161	hu	elveszett hivatkozás: 16	VÁRT	angol ismétlés tűnt el	57273c71a880cd0d
+jeloles	H7198	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	28a3bb246e72d356
+jeloles	H7235	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	4e25389126acfcaa
+jeloles	H7235	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	f1dc775b7b4670f7
+jeloles	H7235	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	030e0e855e372063
+jeloles	H7235	hu	elveszett hivatkozás: 20	VÁRT	angol ismétlés tűnt el	17498f8406df58f7
+jeloles	H7235	hu	tanúsított héber alak helyett tanúsítatlan	ESZKÖZHIBA	rossz bekezdéspár	597de2bf00f2582a
+jeloles	H7235	hu	elveszett hivatkozás: 30	VÁRT	angol ismétlés tűnt el	7f279826c169b10c
+jeloles	H7235	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	5a59a2e94b86e788
+jeloles	H7235	hu	elveszett hivatkozás: 8	VÁRT	a szöveg a saját pontjához került	05b2d5381f1bf2c7
+jeloles	H7272	hu	elveszett hivatkozás: 30	VÁRT	angol ismétlés tűnt el	17bfc7358196c31b
+jeloles	H7272	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	00bafa9b06fad093
+jeloles	H7291	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	0466b764e95b905e
+jeloles	H7307	hu	elveszett hivatkozás: 18	VÁRT	a szöveg a saját pontjához került	df39883c7ce36dd7
+jeloles	H7307	hu	elveszett hivatkozás: 12	VÁRT	angol ismétlés tűnt el	638ab525c1791e17
+jeloles	H7307	hu	elveszett hivatkozás: 8	VÁRT	angol ismétlés tűnt el	15f6135592b1b6fc
+jeloles	H7311	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	8cf639dc11c92f5b
+jeloles	H7311	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	efa6c037515852d3
+jeloles	H7311	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	e1ea280f76abac17
+jeloles	H7350	hu	elveszett hivatkozás: 6	VÁRT	a szöveg a saját pontjához került	db4fcffc2c9a3a01
+jeloles	H7350	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	057d508280267675
+jeloles	H7378	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	2ee66c130a014106
+jeloles	H7379	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	dd70e44e8bdb3022
+jeloles	H7393	hu	elveszett hivatkozás: 7	VÁRT	a szöveg a saját pontjához került	4b3b3804556fda61
+jeloles	H7451	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	de301a356f04c22b
+jeloles	H7451	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	a859a11f9ffe5088
+jeloles	H7462	hu	elveszett hivatkozás: 8	VÁRT	angol ismétlés tűnt el	9507224a9c245119
+jeloles	H7462	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	4a6c9f8df7099ee1
+jeloles	H7489	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	a816a4cd4bf73d52
+jeloles	H7489	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	dba9197b44465da2
+jeloles	H7592	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	6ff4eb137dfa0685
+jeloles	H7592	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	9872e24e2c1b1370
+jeloles	H7604	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	91757f20c2ede10b
+jeloles	H7604	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	e709732e91cca5fc
+jeloles	H7637	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	15b5faa7b55f388f
+jeloles	H7646	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	58fe03e4e6897c2d
+jeloles	H7650	hu	elveszett hivatkozás: 35	VÁRT	a szöveg a saját pontjához került	0f98b164a434d59d
+jeloles	H7650	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	cf9041ed45a4b674
+jeloles	H7650	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	063cd46b3fc07f79
+jeloles	H7650	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	fc37078f5bd9be81
+jeloles	H7665	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	9cefe89252d5f7b7
+jeloles	H7704	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	b1260fb6f2c9fc9b
+jeloles	H7760	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	f94f790477ea7941
+jeloles	H7760	hu	elveszett hivatkozás: 1	VÁRT	a szöveg a saját pontjához került	4423e3f5c0558c4c
+jeloles	H7782	hu	elveszett hivatkozás: 44	VÁRT	a szöveg a saját pontjához került	eae1ece1cc37c8b8
+jeloles	H7843	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	e11dd2592162271c
+jeloles	H7891	hu	elveszett hivatkozás: 9	VÁRT	angol ismétlés tűnt el	f111e09e76b5bc91
+jeloles	H7927	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	4d151ed57651f105
+jeloles	H7931	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	24884fe289448ea4
+jeloles	H7979	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	0bd4777efeb20536
+jeloles	H7992	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	b0c372f7147656fb
+jeloles	H8033	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	6ba4468425c3a3b1
+jeloles	H8034	hu	elveszett hivatkozás: 74	VÁRT	angol ismétlés tűnt el	b58b0c7a740c2b32
+jeloles	H8085	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	cd5161892b36b304
+jeloles	H8085	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	126d203f20f6d211
+jeloles	H8085	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	a2fddbc309e65cfb
+jeloles	H8104	hu	elveszett hivatkozás: 8	VÁRT	angol ismétlés tűnt el	64dbeed9bafd958e
+jeloles	H8104	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	ad1e5fcd7cb7f951
+jeloles	H8104	hu	elveszett hivatkozás: 32	VÁRT	angol ismétlés tűnt el (a H8104 pótlása után)	66f7d382102cd89d
+jeloles	H8121	hu	elveszett hivatkozás: 6	VÁRT	a szöveg a saját pontjához került	56a84ca3d3793e79
+jeloles	H8121	hu	elveszett hivatkozás: 32	VÁRT	angol ismétlés tűnt el	5e6eb99c47eab47f
+jeloles	H8121	hu	elveszett hivatkozás: 6	VÁRT	angol ismétlés tűnt el	998e71426cd380f3
+jeloles	H8141	hu	elveszett hivatkozás: 44	VÁRT	angol ismétlés tűnt el	400c919f9338ea11
+jeloles	H8145	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	fdf0d7939b72a4c5
+jeloles	H8147	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	1381c07e2ad03161
+jeloles	H8147	hu	elveszett hivatkozás: 12	VÁRT	angol ismétlés tűnt el	c00d4ca725926157
+jeloles	H8179	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	c749babce1ce31cf
+jeloles	H8179	hu	elveszett hivatkozás: 17	VÁRT	angol ismétlés tűnt el	1263534ca730bdbf
+jeloles	H8199	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	7f083ec78636fe88
+jeloles	H8269	hu	elveszett hivatkozás: 22	VÁRT	angol ismétlés tűnt el	50c34c390800e412
+jeloles	H8478	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	524f2414dbc53f83
+jeloles	H8478	hu	elveszett hivatkozás: 23	VÁRT	angol ismétlés tűnt el	5eb33180e5362bf7
+jeloles	H8478	hu	elveszett hivatkozás: 13	VÁRT	angol ismétlés tűnt el	fbb2808c75e9b694
+jeloles	H8478	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	5fb801d8947a2da8
+jeloles	H8478	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	0345d40bfde13f68
+jeloles	H8478	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	99dbc6b24fc61efe
+jeloles	H8552	hu	elveszett hivatkozás: 1	VÁRT	angol ismétlés tűnt el	2e4d8ef95b497d9b
+jeloles	H9003	hu	elveszett hivatkozás: 10	VÁRT	a szöveg a saját pontjához került	a673117daa277198
+jeloles	H9003	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	a6695954b3f00ac1
+jeloles	H9003	hu	elveszett hivatkozás: 11	VÁRT	angol ismétlés tűnt el	7bf37f169fde1ce6
+jeloles	H9003	hu	elveszett hivatkozás: 5	VÁRT	angol ismétlés tűnt el	18c5f5eadd9fdfaf
+jeloles	H9004	hu	elveszett hivatkozás: 30	VÁRT	angol ismétlés tűnt el, a szöveg a saját pontjához került; a tagolás él	71bc578c542569a7
+jeloles	H9004	hu	elveszett hivatkozás: 84	VÁRT	angol ismétlés tűnt el, a szöveg a saját pontjához került; a tagolás él	7cfcb6bdb580d360
+jeloles	H9005	hu	elveszett hivatkozás: 7	VÁRT	angol ismétlés tűnt el	6a21f82cc0db1f6b
+jeloles	H9005	hu	elveszett hivatkozás: 34	VÁRT	angol ismétlés tűnt el	019febc86b0e1378
+jeloles	H9005	hu	elveszett hivatkozás: 21	VÁRT	angol ismétlés tűnt el	a2ac1b35a5ef3288
+jeloles	H9005	hu	elveszett hivatkozás: 71	VÁRT	angol ismétlés tűnt el	9aff84cbbf3b8a3b
+jeloles	H9005	hu	elveszett hivatkozás: 85	VÁRT	angol ismétlés tűnt el	07df1d9250cfc33f
+jeloles	H9005	hu	elveszett hivatkozás: 96	VÁRT	angol ismétlés tűnt el	aedd9b53d0d74996
+jeloles	H9005	hu	elveszett hivatkozás: 52	VÁRT	angol ismétlés tűnt el	482029a20eabe356
+jeloles	H9005	hu	elveszett hivatkozás: 60	VÁRT	angol ismétlés tűnt el	c6353240163ff110
+jeloles	H9005	hu	elveszett hivatkozás: 63	VÁRT	angol ismétlés tűnt el	42942b7dd969b47c
+jeloles	H9009	hu	elveszett hivatkozás: 2	VÁRT	angol ismétlés tűnt el	6b4c9540b47d445d
+jeloles	H9009	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	a9143e5e08cfcce9

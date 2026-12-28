@@ -52,6 +52,18 @@ def nows(s):
     return re.sub(r'\s+', '', s)
 
 
+def generalt():
+    """A bontó mai kimenete Strong szerint. A tárolt szakasztáblába javítások olvadtak (F241-KI23.4), a nyers
+    forrással való egyezés ezért a generált kimeneten mérődik."""
+    if 'gen' not in _CACHE:
+        st = collections.OrderedDict()
+        for sor in bont.general('2026-10-25')[0]:
+            r = dict(zip(bont.FEJLEC, sor))
+            st.setdefault(r['strong'], []).append(r)
+        _CACHE['gen'] = st
+    return _CACHE['gen']
+
+
 class Kulcs(unittest.TestCase):
     def test_pad(self):
         self.assertEqual(kulcs.strong_pad('G12'), 'G0012')
@@ -335,7 +347,7 @@ class Tabla(unittest.TestCase):
         # egyező illesztésnél a sorok (jel + szoveg) összefűzése = a TSV szövege, és soronként = a bekezdés sima szövege
         a = adatok()
         egyezik = 0
-        for sp, sorok in a['st'].items():
+        for sp, sorok in generalt().items():
             if sorok[0]['illesztes'] != 'egyezik':
                 continue
             egyezik += 1
@@ -394,50 +406,74 @@ class Javitas(unittest.TestCase):
     def test_tizenot_lyuk_javitva(self):
         j = self.jav()
         self.assertEqual(len(j), 15)
-        self.assertEqual({r['allapot'] for r in j}, {'javitva'})
-        self.assertEqual(sum(int(r['hossz']) for r in j), 2715)  # M1: 2 715 karakter szóközök nélkül
+        self.assertEqual({r['allapot'] for r in j}, {'beolvasztva'})
+        # M1: 2 715 karakter szóközök nélkül; a „<” jel mögötti szöveggel és két címszónévvel 3 084 (DT-F241dmi)
+        self.assertEqual(sum(int(r['hossz']) for r in j), 3084)
         self.assertIn('G4151', {r['strong'] for r in j})
         for r in j:
             self.assertRegex(r['proveniencia'], r'^scope=%s \| forras=thayer_jelolt/forras_javit\.py \(fejléc\) \| ts=\d{4}-\d\d-\d\d$'
                              % r['strong'])
 
     def test_tabla_nyers_hatar_pontos(self):
-        # a szakasztábla nyers marad: a javitassal Strong sorainak összefűzése = a TSV szövege (szóközök nélkül)
+        # a bontó szakaszai nyersek: a javitassal Strong sorainak összefűzése = a TSV szövege (szóközök nélkül)
         a = adatok()
         n = 0
-        for sp, sorok in a['st'].items():
+        for sp, sorok in generalt().items():
             if sorok[0]['illesztes'] != 'javitassal':
                 continue
             n += 1
             self.assertEqual(nows(''.join(r['jel'] + r['szoveg'] for r in sorok)), nows(a['tsv'][sp]), sp)
         self.assertEqual(n, 15)
 
-    def test_nezet_a_lexikon_szovege(self):
-        # a javított nézet soronként = a lexikonbekezdés címkék nélküli szövege (szóközök nélkül)
-        import thayer_bemenet as TB
+    def test_beszuras_a_lexikon_szovege(self):
+        # a beolvasztott beszúrás a lexikonbekezdés címkék nélküli szövegéből való (szóközök nélkül)
         a = adatok()
         for r in self.jav():
-            sp = r['strong']
-            nezet = TB.szakaszok(sp)
-            plain = [x['plain'] for x in bont.szerkezet(a['lex'][sp][1])]
-            self.assertEqual([nows(x['szoveg']) for x in nezet], [nows(p) for p in plain], sp)
-            self.assertIn(r['javitott_alak'], nezet[int(r['sorszam']) - 1]['szoveg'])
+            plain = bont.szerkezet(a['lex'][r['strong']][1])[int(r['sorszam']) - 1]['plain']
+            self.assertIn(nows(r['javitott_alak']), nows(plain), r['strong'])
+
+    def test_csupasz_kacsacsor_mogotti_szoveg_megmarad(self):
+        # F241-KI23.26 (DT-F241dmi): a címkét nem nyitó „<” mögött sima szöveg áll; a valódi címke és a többi címszó-hivatkozás továbbra is kiesik
+        self.assertEqual(bont.sima('(<ref0>πρωι</ref0>< (cf. Iota)) (Attic <ref0>πρώ</ref0>, B. D. <TOPIC:Rain>), <b>x</b>'),
+                         '(πρωι (cf. Iota)) (Attic πρώ, B. D. Rain), x')
+        self.assertEqual(bont.sima('Additions to <ERROR/BIBLE:): <ref0>a</ref0>'), 'Additions to ): a')
+        self.assertEqual(bont.sima('B. D. <TOPIC:Rain>) <ERROR/BIBLE:Matt. 4:40> <b>x</b>'), 'B. D. ) x')
+
+    def test_beolvasztott_beszuras_nem_kettozodik(self):
+        # F241-KI23.4: a beszúrás a szakasztábla szövegében áll, a nézet nem szúrhatja be még egyszer
+        import thayer_bemenet as TB
+        for r in self.jav():
+            sz = TB.szakaszok(r['strong'])[int(r['sorszam']) - 1]['szoveg']
+            self.assertEqual(sz.count(r['javitott_alak'].strip()), 1, r['strong'])
+
+    def test_beolvasztva_sor_nem_szur_be(self):
+        import tempfile
+        import thayer_bemenet as TB
+        with tempfile.TemporaryDirectory() as tmp:
+            j = os.path.join(tmp, 'j.tsv')
+            with open(j, 'w', encoding='utf-8', newline='') as f:
+                f.write('strong\tsorszam\tsor_poz\tjavitott_alak\telotte\tallapot\nG0086\t2\t1\t X\tb\tbeolvasztva\n')
+            t = os.path.join(tmp, 't.tsv')
+            with open(t, 'w', encoding='utf-8', newline='') as f:
+                f.write('strong\tsorszam\tutvonal\tjel\tszoveg\tillesztes\nG0086\t2\t-/1/-\t1.\tb X\tjavitassal\n')
+            self.assertEqual(TB.szakaszok('G0086', t, j)[0]['szoveg'], '1. b X')
 
     def test_g4151(self):
         import thayer_bemenet as TB
         self.assertTrue(TB.szakaszok('G4151')[5]['szoveg'].endswith('1Co 14:15, 1Co 14:16.'))
-        self.assertNotIn('1Co 14:16.', adatok()['st']['G4151'][5]['szoveg'])
+        self.assertNotIn('1Co 14:16.', generalt()['G4151'][5]['szoveg'])    # a nyers bontásban nincs
 
     def test_rossz_elotte_hibat_dob(self):
         import thayer_bemenet as TB
         r = {'strong': 'G4151', 'sorszam': '6', 'illesztes': 'javitassal', 'szoveg': 'x' * 5000}
         with self.assertRaises(ValueError):
-            TB.javitott_szoveg(r, TB.javitas_olvas())
+            TB.javitott_szoveg(r, {('G4151', '6'): (10, 'y', 'nincs ilyen')})
 
     def test_javitas_nelkul_reszleges(self):
-        # javítótábla nélkül a bontó a 15 Strongot `reszleges`-nek írja (a régi viselkedés)
+        # javítótábla nélkül a bontó a 15 Strongot `reszleges`-nek írja (a régi viselkedés), és a G2671-et (a TSV-je név szerint
+        # javított, `forras_javit.TSV_JAVITVA`)
         _, stat, _ = bont.general('2026-10-25', jav_ut=None)
-        self.assertEqual((stat['reszleges'], stat['javitassal']), (15, 0))
+        self.assertEqual((stat['reszleges'], stat['javitassal']), (16, 0))
 
     def test_crlf_bemenet(self):
         # a CRLF-es tábla és javítótábla (Windows, autocrlf) ugyanazt adja, mint az LF-es: a '\r' nem kerül a kulcsba
@@ -467,10 +503,18 @@ class Javitas(unittest.TestCase):
 
 
 class Determinizmus(unittest.TestCase):
-    def test_ellenoriz(self):
-        r = subprocess.run([sys.executable, os.path.join(ITT, 'bont.py'), '--ellenoriz'],
-                           capture_output=True, text=True, encoding='utf-8')
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    def test_determinisztikus(self):
+        # a tárolt táblába javítások olvadtak (F241-KI23.4): nem az, hanem két futás egyezik
+        a, b = bont.general('2026-10-25')[0], bont.general('2026-10-25')[0]
+        self.assertEqual(a, b)
+
+    def test_nem_irja_felul_a_beolvasztott_tablat(self):
+        with open(TABLA, 'rb') as f:
+            elotte = f.read()
+        r = subprocess.run([sys.executable, os.path.join(ITT, 'bont.py')], capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        with open(TABLA, 'rb') as f:
+            self.assertEqual(f.read(), elotte)
 
 
 if __name__ == '__main__':

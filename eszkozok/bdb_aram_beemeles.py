@@ -147,6 +147,11 @@ def ellenoriz(alias, potlas, kimarad, fo_kulcsok):
     return hibak
 
 
+def nem_f72_sorok(szoveg):
+    """Az alias-tábla nem e szkript által írt sorai (a fejléccel együtt), változatlanul."""
+    return [l for l in szoveg.split('\n')[:-1] if MARKER not in l.split('\t')[-1]]
+
+
 def alias_sorok_szoveg(alias, ts):
     prov = PROV_SABLON % ts
     return [('\t'.join([a['s'], a['tabla'], a['bid'], 'aram', a['cim'], '%.3f' % a['h'], prov]) + '\n') for a in alias]
@@ -208,6 +213,18 @@ def m2(ts):
         raise SystemExit('megállok: ' + '; '.join(hibak))
     if len(alias) != 164 or len(potlas) != 6:
         raise SystemExit('megállok: a várt 164 alias / 6 pótlás helyett %d / %d' % (len(alias), len(potlas)))
+    # az alias-tábla ellenőrzése minden írás előtt
+    with open(B.ALIAS, 'rb') as f:
+        al = f.read()
+    if CR in al or not al.endswith(NL):
+        raise SystemExit('CRLF vagy hiányzó záró újsor: alias-tábla')
+    nl = NL.decode()
+    regi = nem_f72_sorok(al.decode('utf-8'))
+    regi_bajt = (nl.join(regi) + nl).encode('utf-8')
+    r = subprocess.run(['git', 'show', 'origin/main:konkordancia/BDB_strong_alias.tsv'], capture_output=True, cwd=B.GYOKER)
+    # mindkét oldalon a saját sorok nélkül: a beolvadás óta az origin/main táblája is tartalmazza őket
+    if r.returncode == 0 and regi != nem_f72_sorok(r.stdout.decode('utf-8')):
+        raise SystemExit('megállok: a nem-F72 alias-sorok nem azonosak az origin/main tartalmával')
     # fő tábla: a 6 sor a végén; ha már ott áll, nem írunk újra
     uj_fo = ''.join(potlas_sorok_szoveg(potlas)).encode('utf-8')
     with open(B.TABLA, 'rb') as f:
@@ -223,17 +240,6 @@ def m2(ts):
         with open(B.TABLA, 'wb') as f:
             f.write(fo + uj_fo)
     # alias-tábla: a saját korábbi sorok (MARKER a proveniencián) újraépítése; a többi bájtra azonos
-    with open(B.ALIAS, 'rb') as f:
-        al = f.read()
-    if CR in al or not al.endswith(NL):
-        raise SystemExit('CRLF vagy hiányzó záró újsor: alias-tábla')
-    nl, tab = NL.decode(), TAB.decode()
-    sorok = al.decode('utf-8').split(nl)[:-1]
-    regi = [l for l in sorok if MARKER not in l.split(tab)[-1]]
-    regi_bajt = (nl.join(regi) + nl).encode('utf-8')
-    r = subprocess.run(['git', 'show', 'origin/main:konkordancia/BDB_strong_alias.tsv'], capture_output=True, cwd=B.GYOKER)
-    if r.returncode == 0 and regi_bajt != r.stdout:
-        raise SystemExit('megállok: a nem-F72 alias-sorok nem azonosak az origin/main tartalmával')
     utana = regi_bajt + ''.join(alias_sorok_szoveg(alias, ts)).encode('utf-8')
     with open(B.ALIAS, 'wb') as f:
         f.write(utana)

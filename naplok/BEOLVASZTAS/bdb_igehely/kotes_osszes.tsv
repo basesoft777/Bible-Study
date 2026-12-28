@@ -1,0 +1,1113 @@
+# proveniencia: scope=a BDB összetapadt és elcsúszott kötésű héber szavai (kötés-, rafe- és csere-lista) | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/bdb_szakasz_hu.tsv@672d195535bf + adat/forditasok.tsv@10107ce484ff + naplok/BEOLVASZTAS/bdb_pr/nyitott_kotesek.tsv@01087e0eca0c + naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv@2965434390aa + naplok/BEOLVASZTAS/bdb_pr/nyitott_cserek.tsv@658a8d1b8829 | ts=2026-12-24
+# csak a KOT csoport (két tanú) írható; a többi név szerint nyitott. A sefaria_idezet csak az egyező szavak.
+nyelv	strong	sorszam	hanyadik	mai	uj	dontes	csoport	sefaria_fajl	sefaria_idezet	vers_hely	vers_idezet	magyar_allapot	forraslista
+angol	H0039	2	1	אבמעתֿתר		a mai jó, valódi rafe	MAI_JO	5736da4300e2f76e851e354f2a01a064.json	אבמעתֿתר			par	rafe:1
+magyar	H0039	2/szakasz_hu	1	אבמעתֿתר		a mai jó, valódi rafe	MAI_JO	5736da4300e2f76e851e354f2a01a064.json	אבמעתֿתר			magyar_sor	rafe:205,magyar_par:2
+magyar	H0039	sz2/forditas_hu	1	אבמעתֿתר		a mai jó, valódi rafe	MAI_JO	5736da4300e2f76e851e354f2a01a064.json	אבמעתֿתר			magyar_sor	rafe:206,magyar_par:2
+angol	H0045	2	1	אביבֿעל		nincs tanú	NYITOTT					par	kotesek:195
+magyar	H0045	2/szakasz_hu	1	אביבֿעל		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H0045	sz2/forditas_hu	1	אביבֿעל		nincs tanú	NYITOTT					magyar_sor	kotesek:308,magyar_par:2
+angol	H0127	5	0	(עָפָר מִן־הָא׳);		nincs tanú	NYITOTT						cserek:bdb_pr-00266
+magyar	H0127	teljes/forditas_hu	0	(עָפָר מִן־הָא׳);		nincs tanú	NYITOTT					magyar_sor	cserek:bdb_pr-38674
+angol	H0171	2	1	אהלעתֿתר		a mai jó, valódi rafe	MAI_JO	fcd903ccb7eba48b997c871de70bfd27.json	אהלעתֿתר			par	rafe:2
+magyar	H0171	2/szakasz_hu	1	אהלעתֿתר		a mai jó, valódi rafe	MAI_JO	fcd903ccb7eba48b997c871de70bfd27.json	אהלעתֿתר			magyar_sor	rafe:207,magyar_par:2
+magyar	H0171	sz2/forditas_hu	1	אהלעתֿתר		a mai jó, valódi rafe	MAI_JO	fcd903ccb7eba48b997c871de70bfd27.json	אהלעתֿתר			magyar_sor	rafe:208,magyar_par:2
+angol	H0220	2	1	כלבֿהמה	כל־בהמה	két tanú	KOT	43636003af510aac685ad2c317876d4f.json	כל־בהמה	2Krón 32:28	לְכָל בְּהֵמָ֣ה	par	kotesek:196,cserek:bdb_pr-00483
+magyar	H0220	2/szakasz_hu	1	כלבֿהמה	כל־בהמה	két tanú	KOT	43636003af510aac685ad2c317876d4f.json	כל־בהמה	2Krón 32:28	לְכָל בְּהֵמָ֣ה	magyar_sor	magyar_par:2
+magyar	H0220	sz2/forditas_hu	1	כלבֿהמה	כל־בהמה	két tanú	KOT	43636003af510aac685ad2c317876d4f.json	כל־בהמה	2Krón 32:28	לְכָל בְּהֵמָ֣ה	magyar_sor	kotesek:321,cserek:bdb_pr-63708,magyar_par:2
+angol	H0251	3	1	אחֿיהו		nincs tanú	NYITOTT					par	rafe:3
+magyar	H0251	3/szakasz_hu	1	אחֿיהו		nincs tanú	NYITOTT					magyar_sor	rafe:209,magyar_par:3
+magyar	H0251	teljes/forditas_hu	1	אחֿיהו		nincs tanú	NYITOTT					magyar_sor	rafe:210,magyar_par:3
+angol	H0269	2	1	אחֿתאמהו		nincs tanú	NYITOTT					par	rafe:4
+magyar	H0269	2/szakasz_hu	1	אחֿתאמהו		nincs tanú	NYITOTT					magyar_sor	rafe:211,magyar_par:2
+magyar	H0269	teljes/forditas_hu	1	אחֿתאמהו		nincs tanú	NYITOTT					magyar_sor	rafe:212,magyar_par:2
+angol	H0270	2	1	אחֿדֿ		nincs tanú	NYITOTT					par	kotesek:1
+magyar	H0270	2/szakasz_hu	1	אחֿדֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H0270	teljes/forditas_hu	1	אחֿדֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:122,magyar_par:2
+angol	H0309	2	1	אחֿחֿר		nincs tanú	NYITOTT					par	kotesek:2
+angol	H0309	2	1	אחֿר		nincs tanú	NYITOTT					par	rafe:5
+magyar	H0309	2/szakasz_hu	1	אחֿחֿר		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H0309	2/szakasz_hu	1	אחֿר		nincs tanú	NYITOTT					magyar_sor	rafe:213,magyar_par:2
+magyar	H0309	sz2/forditas_hu	1	אחֿחֿר		nincs tanú	NYITOTT					magyar_sor	kotesek:148,magyar_par:2
+magyar	H0309	sz2/forditas_hu	1	אחֿר		nincs tanú	NYITOTT					magyar_sor	rafe:214,magyar_par:2
+angol	H0312	2	1	אאחֿר		nincs tanú	NYITOTT					par	rafe:6
+magyar	H0312	2/szakasz_hu	1	אאחֿר		nincs tanú	NYITOTT					magyar_sor	rafe:215,magyar_par:2
+magyar	H0312	teljes/forditas_hu	1	אאחֿר		nincs tanú	NYITOTT					magyar_sor	rafe:216,magyar_par:2
+angol	H0352	6	1	אֵלֵיהֵמָֿה		nincs tanú	NYITOTT					par	rafe:7
+magyar	H0352	6/szakasz_hu	1	אֵלֵיהֵמָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:217,magyar_par:6
+magyar	H0352	sz6/forditas_hu	1	אֵלֵיהֵמָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:218,magyar_par:6
+magyar	H0352	teljes/forditas_hu	1	אֵלֵיהֵמָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:219
+angol	H0401	2	1	וְאֻכָֿל		nincs tanú	NYITOTT					par	rafe:8
+magyar	H0401	2/szakasz_hu	1	וְאֻכָֿל		nincs tanú	NYITOTT					magyar_sor	rafe:220,magyar_par:2
+magyar	H0401	sz2/forditas_hu	1	וְאֻכָֿל		nincs tanú	NYITOTT					magyar_sor	rafe:221,magyar_par:2
+angol	H0477	2	1	יתֿעאל		a mai jó, valódi rafe	MAI_JO	e6aa276a803d42bffc097998268c1740.json	יתֿעאל			par	rafe:9
+magyar	H0477	2/szakasz_hu	1	יתֿעאל		a mai jó, valódi rafe	MAI_JO	e6aa276a803d42bffc097998268c1740.json	יתֿעאל			magyar_sor	rafe:222,magyar_par:2
+magyar	H0477	teljes/forditas_hu	1	יתֿעאל		a mai jó, valódi rafe	MAI_JO	e6aa276a803d42bffc097998268c1740.json	יתֿעאל			magyar_sor	rafe:223,magyar_par:2
+angol	H0582	5	1	׳כִּיאֿ		nincs tanú	NYITOTT					par	rafe:10
+magyar	H0582	5/szakasz_hu	1	׳כִּיאֿ		nincs tanú	NYITOTT					magyar_sor	rafe:224,magyar_par:5
+magyar	H0582	teljes/forditas_hu	1	׳כִּיאֿ		nincs tanú	NYITOTT					magyar_sor	rafe:225,magyar_par:5
+angol	H0643	2	1	אַפַּדְֿנוֺ		nincs tanú	NYITOTT					par	rafe:11
+magyar	H0643	2/szakasz_hu	1	אַפַּדְֿנוֺ		nincs tanú	NYITOTT					magyar_sor	rafe:226,magyar_par:2
+magyar	H0643	sz2/forditas_hu	1	אַפַּדְֿנוֺ		nincs tanú	NYITOTT					magyar_sor	rafe:227,magyar_par:2
+magyar	H0682	sz7/forditas_hu	1	אֶלאַָֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:159
+angol	H0754	2	1	אַרְכָֿה		nincs tanú	NYITOTT					par	rafe:12
+magyar	H0754	2/szakasz_hu	1	אַרְכָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:228,magyar_par:2
+magyar	H0754	sz2/forditas_hu	1	אַרְכָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:229,magyar_par:2
+angol	H0802	2	1	אנתֿת		a mai jó, valódi rafe	MAI_JO	0853691f80c2df6c7d48e0872ab9cf8c.json	אנתֿת			par	rafe:13
+magyar	H0802	2/szakasz_hu	1	אנתֿת		a mai jó, valódi rafe	MAI_JO	0853691f80c2df6c7d48e0872ab9cf8c.json	אנתֿת			magyar_sor	rafe:230,magyar_par:2
+magyar	H0802	teljes/forditas_hu	1	אנתֿת		a mai jó, valódi rafe	MAI_JO	0853691f80c2df6c7d48e0872ab9cf8c.json	אנתֿת			magyar_sor	rafe:231,magyar_par:2
+angol	H0815	2	1	אתֿל		a mai jó, valódi rafe	MAI_JO	5103d6d20305e38d19addcdd59527175.json	אתֿל			par	rafe:14
+magyar	H0815	2/szakasz_hu	1	אתֿל		a mai jó, valódi rafe	MAI_JO	5103d6d20305e38d19addcdd59527175.json	אתֿל			magyar_sor	rafe:232,magyar_par:2
+magyar	H0815	sz2/forditas_hu	1	אתֿל		a mai jó, valódi rafe	MAI_JO	5103d6d20305e38d19addcdd59527175.json	אתֿל			magyar_sor	rafe:233,magyar_par:2
+angol	H0828	2	1	רַבסָֿרִיסִים		nincs tanú	NYITOTT					par	kotesek:197,cserek:bdb_pr-02390
+magyar	H0828	2/szakasz_hu	1	רַבסָֿרִיסִים		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H0828	sz2/forditas_hu	1	רַבסָֿרִיסִים		nincs tanú	NYITOTT					magyar_sor	kotesek:313,cserek:bdb_pr-62594,magyar_par:2
+angol	H0834	19	1	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	אֶת־אֲשֶׁר־לוֹ	1Móz 32:24	אֶת אֲשֶׁר לוֹ	par	rafe:15
+angol	H0834	19	1	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	מִכָּל־אֲשֶׁר־לָ֑ךְ	1Móz 14:23	מִכָּל אֲשֶׁר לָ֑ךְ	par	rafe:16
+angol	H0834	66	1	שֶׁלמִֿצְוֺת		nincs tanú	NYITOTT					par	kotesek:4
+angol	H0834	66	1	שׁלאֿהרן		nincs tanú	NYITOTT					par	kotesek:3
+angol	H0834	66	1	שׁלמֿלכות		nincs tanú	NYITOTT					par	kotesek:5
+magyar	H0834	19/szakasz_hu	1	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	אֶת־אֲשֶׁר־לוֹ	1Móz 32:24	אֶת אֲשֶׁר לוֹ	magyar_sor	rafe:234,magyar_par:19
+magyar	H0834	19/szakasz_hu	1	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	מִכָּל־אֲשֶׁר־לָ֑ךְ	1Móz 14:23	מִכָּל אֲשֶׁר לָ֑ךְ	magyar_sor	rafe:235,magyar_par:19
+magyar	H0834	66/szakasz_hu	1	שֶׁלמִֿצְוֺת		nincs tanú	NYITOTT					magyar_sor	magyar_par:66
+magyar	H0834	66/szakasz_hu	1	שׁלאֿהרן		nincs tanú	NYITOTT					magyar_sor	magyar_par:66
+magyar	H0834	66/szakasz_hu	1	שׁלמֿלכות		nincs tanú	NYITOTT					magyar_sor	magyar_par:66
+magyar	H0834	sz19/forditas_hu	1	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	אֶת־אֲשֶׁר־לוֹ	1Móz 32:24	אֶת אֲשֶׁר לוֹ	magyar_sor	rafe:236,magyar_par:19
+magyar	H0834	sz19/forditas_hu	1	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	מִכָּל־אֲשֶׁר־לָ֑ךְ	1Móz 14:23	מִכָּל אֲשֶׁר לָ֑ךְ	magyar_sor	rafe:237,magyar_par:19
+magyar	H0834	sz66/forditas_hu	1	שֶׁלמִֿצְוֺת		nincs tanú	NYITOTT					magyar_sor	kotesek:127,magyar_par:66
+magyar	H0834	sz66/forditas_hu	1	שׁלאֿהרן		nincs tanú	NYITOTT					magyar_sor	kotesek:126,magyar_par:66
+magyar	H0834	sz66/forditas_hu	1	שׁלמֿלכות		nincs tanú	NYITOTT					magyar_sor	kotesek:128,magyar_par:66
+magyar	H0834	teljes/forditas_hu	1	אֶתאֲֿשֶׁרלֿוֺ	אֶת־אֲשֶׁר־לוֺ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	אֶת־אֲשֶׁר־לוֹ	1Móz 32:24	אֶת אֲשֶׁר לוֹ	magyar_sor	rafe:238
+magyar	H0834	teljes/forditas_hu	1	מִכָּלאֲֿשֶׁרלְֿךָ	מִכָּל־אֲשֶׁר־לְךָ	két tanú	KOT	36346ba16f93ffc3df0f0978f5cc01e1.json	מִכָּל־אֲשֶׁר־לָ֑ךְ	1Móz 14:23	מִכָּל אֲשֶׁר לָ֑ךְ	magyar_sor	rafe:239
+magyar	H0834	teljes/forditas_hu	1	שֶׁלמִֿצְוֺת		nincs tanú	NYITOTT					magyar_sor	kotesek:91
+magyar	H0834	teljes/forditas_hu	1	שׁלאֿהרן		nincs tanú	NYITOTT					magyar_sor	kotesek:90
+magyar	H0834	teljes/forditas_hu	1	שׁלמֿלכות		nincs tanú	NYITOTT					magyar_sor	kotesek:92
+angol	H0874	4	1	עַלֿ		nincs tanú	NYITOTT					par	kotesek:6
+angol	H0874	4	2	עַלֿ		nincs tanú	NYITOTT					par	kotesek:7
+magyar	H0874	4/szakasz_hu	1	עַלֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H0874	4/szakasz_hu	2	עַלֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H0874	sz4/forditas_hu	1	עַלֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:168,magyar_par:4
+magyar	H0874	sz4/forditas_hu	2	עַלֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:169,magyar_par:4
+magyar	H0926	sz6/forditas_hu	1	אַלתְּֿבַהֵל	אַל־תְּבַהֵל	csak Sefaria	NYITOTT	216076e1552f90f7b70047c79ef5341b.json	אַל־תְּבַהֵל			magyar_sor	kotesek:278,cserek:bdb_pr-51330
+angol	H0935	5	1	וצֿאם		nincs tanú	NYITOTT					par	rafe:17
+magyar	H0935	5/szakasz_hu	1	וצֿאם		nincs tanú	NYITOTT					magyar_sor	rafe:240,magyar_par:5
+magyar	H0935	teljes/forditas_hu	1	וצֿאם		nincs tanú	NYITOTT					magyar_sor	rafe:241,magyar_par:5
+angol	H1004	5	1	בְּרִיתיֿ		nincs tanú	NYITOTT					par	kotesek:8
+angol	H1004	5	1	הַמְֿבַשְּׁלִים		nincs tanú	NYITOTT					par	rafe:18
+magyar	H1004	5/szakasz_hu	1	בְּרִיתיֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:5
+magyar	H1004	5/szakasz_hu	1	הַמְֿבַשְּׁלִים		nincs tanú	NYITOTT					magyar_sor	rafe:242,magyar_par:5
+magyar	H1004	sz5/forditas_hu	1	בְּרִיתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:132,magyar_par:5
+magyar	H1004	sz5/forditas_hu	1	הַמְֿבַשְּׁלִים		nincs tanú	NYITOTT					magyar_sor	rafe:243,magyar_par:5
+magyar	H1004	teljes/forditas_hu	1	בְּרִיתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:97
+magyar	H1004	teljes/forditas_hu	1	הַמְֿבַשְּׁלִים		nincs tanú	NYITOTT					magyar_sor	rafe:244
+angol	H1008	3	1	אֶלֿ		nincs tanú	NYITOTT					par	rafe:19
+magyar	H1008	3/szakasz_hu	1	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:245,magyar_par:3
+magyar	H1008	teljes/forditas_hu	1	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:246,magyar_par:3
+angol	H1009	2	1	ַארְבֵֿאל		nincs tanú	NYITOTT					par	rafe:20
+magyar	H1009	2/szakasz_hu	1	ַארְבֵֿאל		nincs tanú	NYITOTT					magyar_sor	rafe:247,magyar_par:2
+magyar	H1009	sz2/forditas_hu	1	ַארְבֵֿאל		nincs tanú	NYITOTT					magyar_sor	rafe:248,magyar_par:2
+angol	H1012	2	1	וְאֶתהַֿיַּרְדֵּן	וְאֶת הַיַּרְדֵּן	csak vers	NYITOTT			Bír 7:24	וְאֶת הַיַּרְדֵּ֑ן	par	kotesek:198,cserek:bdb_pr-03346
+magyar	H1012	2/szakasz_hu	1	וְאֶתהַֿיַּרְדֵּן	וְאֶת הַיַּרְדֵּן	csak vers	NYITOTT			Bír 7:24	וְאֶת הַיַּרְדֵּ֑ן	magyar_sor	magyar_par:2
+magyar	H1012	sz2/forditas_hu	1	וְאֶתהַֿיַּרְדֵּן	וְאֶת הַיַּרְדֵּן	csak vers	NYITOTT			Bír 7:24	וְאֶת הַיַּרְדֵּ֑ן	magyar_sor	kotesek:301,cserek:bdb_pr-60372,magyar_par:2
+angol	H1026	3	1	׳בֵּיתהָֽֿע		nincs tanú	NYITOTT					par	kotesek:9
+magyar	H1026	3/szakasz_hu	1	׳בֵּיתהָֽֿע		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H1026	sz3/forditas_hu	1	׳בֵּיתהָֽֿע		nincs tanú	NYITOTT					magyar_sor	kotesek:160,magyar_par:3
+angol	H1121	14	1	הַמְֿקֻדָּשׁ		nincs tanú	NYITOTT					par	rafe:21
+magyar	H1121	14/szakasz_hu	1	הַמְֿקֻדָּשׁ		nincs tanú	NYITOTT					magyar_sor	rafe:249,magyar_par:14
+magyar	H1121	teljes/forditas_hu	1	הַמְֿקֻדָּשׁ		nincs tanú	NYITOTT					magyar_sor	rafe:250,magyar_par:14
+angol	H1132	2	1	בֶּןזֿוֺהֵת		nincs tanú	NYITOTT					par	kotesek:10
+angol	H1132	2	1	וּבֶןוֿוֺהֵת		nincs tanú	NYITOTT					par	kotesek:11
+magyar	H1132	2/szakasz_hu	1	בֶּןזֿוֺהֵת		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H1132	2/szakasz_hu	1	וּבֶןוֿוֺהֵת		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H1132	sz2/forditas_hu	1	בֶּןזֿוֺהֵת		nincs tanú	NYITOTT					magyar_sor	kotesek:174,magyar_par:2
+magyar	H1132	sz2/forditas_hu	1	וּבֶןוֿוֺהֵת		nincs tanú	NYITOTT					magyar_sor	kotesek:175,magyar_par:2
+angol	H1211	2	1	וְאֵתהַֿשּׁוּמִים	וְאֵת הַשּׁוּמִים	csak vers	NYITOTT			4Móz 11:5	וְאֶת הַשּׁוּמִֽים	par	kotesek:200,cserek:bdb_pr-04011
+angol	H1211	2	1	וְאֶתהֶֿחָצִיר	וְאֶת הֶחָצִיר	csak vers	NYITOTT			4Móz 11:5	וְאֶת הֶחָצִ֥יר	par	kotesek:201,cserek:bdb_pr-04011
+angol	H1211	2	1	׳וְאֶתהַֿבּ		nincs tanú	NYITOTT					par	kotesek:199,cserek:bdb_pr-04011
+magyar	H1211	2/szakasz_hu	1	וְאֵתהַֿשּׁוּמִים	וְאֵת הַשּׁוּמִים	csak vers	NYITOTT			4Móz 11:5	וְאֶת הַשּׁוּמִֽים	magyar_sor	magyar_par:2
+magyar	H1211	2/szakasz_hu	1	וְאֶתהֶֿחָצִיר	וְאֶת הֶחָצִיר	csak vers	NYITOTT			4Móz 11:5	וְאֶת הֶחָצִ֥יר	magyar_sor	magyar_par:2
+magyar	H1211	2/szakasz_hu	1	׳וְאֶתהַֿבּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H1211	sz2/forditas_hu	1	וְאֵתהַֿשּׁוּמִים	וְאֵת הַשּׁוּמִים	csak vers	NYITOTT			4Móz 11:5	וְאֶת הַשּׁוּמִֽים	magyar_sor	kotesek:318,cserek:bdb_pr-63257,magyar_par:2
+magyar	H1211	sz2/forditas_hu	1	וְאֶתהֶֿחָצִיר	וְאֶת הֶחָצִיר	csak vers	NYITOTT			4Móz 11:5	וְאֶת הֶחָצִ֥יר	magyar_sor	kotesek:319,cserek:bdb_pr-63257,magyar_par:2
+magyar	H1211	sz2/forditas_hu	1	׳וְאֶתהַֿבּ		nincs tanú	NYITOTT					magyar_sor	kotesek:317,cserek:bdb_pr-63257,magyar_par:2
+angol	H1237	4	1	׳עַלמְּֿבֵי		nincs tanú	NYITOTT					par	kotesek:12
+magyar	H1237	4/szakasz_hu	1	׳עַלמְּֿבֵי		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H1237	sz4/forditas_hu	1	׳עַלמְּֿבֵי		nincs tanú	NYITOTT					magyar_sor	kotesek:146,magyar_par:4
+angol	H1272	4	1	אֶתהַֿבְּרִיחַלִ֗֗֗בְרֹחַ		nincs tanú	NYITOTT					par	kotesek:13
+magyar	H1272	4/szakasz_hu	1	אֶתהַֿבְּרִיחַלִ֗֗֗בְרֹחַ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H1272	teljes/forditas_hu	1	אֶתהַֿבְּרִיחַלִ֗֗֗בְרֹחַ		nincs tanú	NYITOTT					magyar_sor	kotesek:123,magyar_par:4
+angol	H1303	2	1	וְאֶתהַֿבּ		nincs tanú	NYITOTT					par	kotesek:14
+angol	H1303	2	1	וְאֶתקֿוֺצֵי	וְאֶת קוֺצֵי	csak vers	NYITOTT			Bír 8:16	וְאֶת קוֹצֵ֥י	par	kotesek:202,cserek:bdb_pr-04333
+magyar	H1303	2/szakasz_hu	1	וְאֶתהַֿבּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H1303	2/szakasz_hu	1	וְאֶתקֿוֺצֵי	וְאֶת קוֺצֵי	csak vers	NYITOTT			Bír 8:16	וְאֶת קוֹצֵ֥י	magyar_sor	magyar_par:2
+magyar	H1303	sz2/forditas_hu	1	וְאֶתהַֿבּ		nincs tanú	NYITOTT					magyar_sor	kotesek:176,magyar_par:2
+magyar	H1303	sz2/forditas_hu	1	וְאֶתקֿוֺצֵי	וְאֶת קוֺצֵי	csak vers	NYITOTT			Bír 8:16	וְאֶת קוֹצֵ֥י	magyar_sor	kotesek:309,cserek:bdb_pr-61816,magyar_par:2
+angol	H1323	14	1	ב׳צֿ׳	ב׳־צ׳	csak Sefaria	NYITOTT	1a77bd0796ab531d48bea595906bb25f.json	ב׳ צ׳			par	rafe:22
+angol	H1323	14	2	ב׳צֿ׳	ב׳־צ׳	csak Sefaria	NYITOTT	1a77bd0796ab531d48bea595906bb25f.json	ב׳־צ׳			par	rafe:23
+magyar	H1323	14/szakasz_hu	1	ב׳צֿ׳	ב׳־צ׳	csak Sefaria	NYITOTT	1a77bd0796ab531d48bea595906bb25f.json	ב׳ צ׳			magyar_sor	rafe:251,magyar_par:14
+magyar	H1323	14/szakasz_hu	2	ב׳צֿ׳	ב׳־צ׳	csak Sefaria	NYITOTT	1a77bd0796ab531d48bea595906bb25f.json	ב׳־צ׳			magyar_sor	rafe:252,magyar_par:14
+magyar	H1323	teljes/forditas_hu	1	ב׳צֿ׳	ב׳־צ׳	csak Sefaria	NYITOTT	1a77bd0796ab531d48bea595906bb25f.json	ב׳ צ׳			magyar_sor	rafe:253,magyar_par:14
+magyar	H1323	teljes/forditas_hu	2	ב׳צֿ׳	ב׳־צ׳	csak Sefaria	NYITOTT	1a77bd0796ab531d48bea595906bb25f.json	ב׳־צ׳			magyar_sor	rafe:254,magyar_par:14
+angol	H1472	2	1	גְּוִיֹּתֵיהֶ֑נָֿה		nincs tanú	NYITOTT					par	rafe:24
+magyar	H1472	2/szakasz_hu	1	גְּוִיֹּתֵיהֶ֑נָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:255,magyar_par:2
+magyar	H1472	sz2/forditas_hu	1	גְּוִיֹּתֵיהֶ֑נָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:256,magyar_par:2
+angol	H1516	7	1	צְפַ֖תָֿה		a mai jó, valódi rafe	MAI_JO	1de91a10ee1911cbe5812d1b9c2043b8.json	צְפַ֖תָֿה			par	rafe:25
+magyar	H1516	7/szakasz_hu	1	צְפַ֖תָֿה		a mai jó, valódi rafe	MAI_JO	1de91a10ee1911cbe5812d1b9c2043b8.json	צְפַ֖תָֿה			magyar_sor	rafe:257,magyar_par:7
+magyar	H1516	teljes/forditas_hu	1	צְפַ֖תָֿה		a mai jó, valódi rafe	MAI_JO	1de91a10ee1911cbe5812d1b9c2043b8.json	צְפַ֖תָֿה			magyar_sor	rafe:258,magyar_par:7
+angol	H1656	2	1	גֻּשְֿׁמָהּ		nincs tanú	NYITOTT					par	rafe:26
+magyar	H1656	2/szakasz_hu	1	גֻּשְֿׁמָהּ		nincs tanú	NYITOTT					magyar_sor	rafe:259,magyar_par:2
+magyar	H1656	sz2/forditas_hu	1	גֻּשְֿׁמָהּ		nincs tanú	NYITOTT					magyar_sor	rafe:260,magyar_par:2
+angol	H1768	20	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	csak Sefaria	NYITOTT	37eb562928d87513956fedb01caac646.json	כָּל־קֳבֵל			par	kotesek:203
+magyar	H1768	20/szakasz_hu	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	csak Sefaria	NYITOTT	37eb562928d87513956fedb01caac646.json	כָּל־קֳבֵל			magyar_sor	magyar_par:20
+magyar	H1768	teljes/forditas_hu	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	két tanú	KOT	37eb562928d87513956fedb01caac646.json	כָּל־קֳבֵל	Dán 2:40	כָּל קֳבֵ֗ל	magyar_sor	kotesek:274,magyar_par:20
+angol	H1822	2	1	כְּדֻמָֿה		nincs tanú	NYITOTT					par	rafe:27
+magyar	H1822	2/szakasz_hu	1	כְּדֻמָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:261,magyar_par:2
+magyar	H1822	sz2/forditas_hu	1	כְּדֻמָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:262,magyar_par:2
+angol	H1842	2	1	דַּנָֿה		nincs tanú	NYITOTT					par	rafe:28
+magyar	H1842	2/szakasz_hu	1	דַּנָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:263,magyar_par:2
+magyar	H1842	sz2/forditas_hu	1	דַּנָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:264,magyar_par:2
+angol	H1877	2	1	דתֿא		a mai jó, valódi rafe	MAI_JO	fa65efd276c098783d6ab75a3ec2ff10.json	דתֿא			par	rafe:29
+magyar	H1877	2/szakasz_hu	1	דתֿא		a mai jó, valódi rafe	MAI_JO	fa65efd276c098783d6ab75a3ec2ff10.json	דתֿא			magyar_sor	rafe:265,magyar_par:2
+magyar	H1877	sz2/forditas_hu	1	דתֿא		a mai jó, valódi rafe	MAI_JO	fa65efd276c098783d6ab75a3ec2ff10.json	דתֿא			magyar_sor	rafe:266,magyar_par:2
+angol	H1878	4	1	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	két tanú	KOT	864880872439862199257f75942f47a1.json	יְדַשְּׁנֶה־סֶּֽלָה	Zsolt 20:4	יְדַשְּׁנֶ֣ה סֶֽלָה	par	kotesek:204
+magyar	H1878	4/szakasz_hu	1	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	két tanú	KOT	864880872439862199257f75942f47a1.json	יְדַשְּׁנֶה־סֶּֽלָה	Zsolt 20:4	יְדַשְּׁנֶ֣ה סֶֽלָה	magyar_sor	magyar_par:4
+magyar	H1878	sz4/forditas_hu	1	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	két tanú	KOT	864880872439862199257f75942f47a1.json	יְדַשְּׁנֶה־סֶּֽלָה	Zsolt 20:4	יְדַשְּׁנֶ֣ה סֶֽלָה	magyar_sor	kotesek:297,magyar_par:4
+angol	H1888	3	1	הֵאכְּֿ		nincs tanú	NYITOTT					par	rafe:30
+angol	H1888	3	2	הֵאכְּֿ		nincs tanú	NYITOTT					par	rafe:30
+magyar	H1888	3/szakasz_hu	1	הֵאכְּֿ		nincs tanú	NYITOTT					magyar_sor	rafe:267,magyar_par:3
+magyar	H1888	3/szakasz_hu	2	הֵאכְּֿ		nincs tanú	NYITOTT					magyar_sor	rafe:267,magyar_par:3
+magyar	H1888	sz3/forditas_hu	1	הֵאכְּֿ		nincs tanú	NYITOTT					magyar_sor	rafe:268,magyar_par:3
+magyar	H1888	sz3/forditas_hu	2	הֵאכְּֿ		nincs tanú	NYITOTT					magyar_sor	rafe:268,magyar_par:3
+angol	H1916	2	1	בְּרִיתיֿ		nincs tanú	NYITOTT					par	kotesek:15
+magyar	H1916	2/szakasz_hu	1	בְּרִיתיֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H1916	sz2/forditas_hu	1	בְּרִיתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:161,magyar_par:2
+angol	H1930	2	1	חוֺהֿוֺ		nincs tanú	NYITOTT					par	rafe:31
+magyar	H1930	2/szakasz_hu	1	חוֺהֿוֺ		nincs tanú	NYITOTT					magyar_sor	rafe:269,magyar_par:2
+magyar	H1930	sz2/forditas_hu	1	חוֺהֿוֺ		nincs tanú	NYITOTT					magyar_sor	rafe:270,magyar_par:2
+angol	H1933	3	1	הֱוֵאאָֿ֑רֶץ	הֱוֵא אָ֑רֶץ	csak vers	NYITOTT			Jób 37:6	הֱוֵ֫א אָ֥רֶץ	par	kotesek:16
+magyar	H1933	3/szakasz_hu	1	הֱוֵאאָֿ֑רֶץ	הֱוֵא אָ֑רֶץ	csak vers	NYITOTT			Jób 37:6	הֱוֵ֫א אָ֥רֶץ	magyar_sor	magyar_par:3
+magyar	H1933	sz3/forditas_hu	1	הֱוֵאאָֿ֑רֶץ	הֱוֵא אָ֑רֶץ	csak vers	NYITOTT			Jób 37:6	הֱוֵ֫א אָ֥רֶץ	magyar_sor	kotesek:162,magyar_par:3
+angol	H1948	3	1	הַלֲלוּיָהֿ		nincs tanú	NYITOTT					par	kotesek:17
+magyar	H1948	3/szakasz_hu	1	הַלֲלוּיָהֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H1948	sz3/forditas_hu	1	הַלֲלוּיָהֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:185,magyar_par:3
+angol	H1961	17	1	לָהֶםחָקעֿוֺלָם	לָהֶם חָק־עוֺלָם	csak Sefaria	NYITOTT	51712e46eab411749513a2530036bffb.json	לָהֶם חָק־עוֹלָם			par	kotesek:205
+angol	H1961	30	1	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	két tanú	KOT	51712e46eab411749513a2530036bffb.json	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	Neh 10:39	וְהָיָ֨ה הַכֹּהֵ֧ן בֶּֽן אַהֲרֹ֛ן	par	kotesek:206
+magyar	H1961	17/szakasz_hu	1	לָהֶםחָקעֿוֺלָם	לָהֶם חָק־עוֺלָם	csak Sefaria	NYITOTT	51712e46eab411749513a2530036bffb.json	לָהֶם חָק־עוֹלָם			magyar_sor	magyar_par:17
+magyar	H1961	30/szakasz_hu	1	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	két tanú	KOT	51712e46eab411749513a2530036bffb.json	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	Neh 10:39	וְהָיָ֨ה הַכֹּהֵ֧ן בֶּֽן אַהֲרֹ֛ן	magyar_sor	magyar_par:30
+magyar	H1961	teljes/forditas_hu	1	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	két tanú	KOT	51712e46eab411749513a2530036bffb.json	וְהָיָה הַכֹּהֵן בֶּן־אַהֲרֹן	Neh 10:39	וְהָיָ֨ה הַכֹּהֵ֧ן בֶּֽן אַהֲרֹ֛ן	magyar_sor	kotesek:267,magyar_par:30
+magyar	H1961	teljes/forditas_hu	1	לָהֶםחָקעֿוֺלָם	לָהֶם חָק־עוֺלָם	csak Sefaria	NYITOTT	51712e46eab411749513a2530036bffb.json	לָהֶם חָק־עוֹלָם			magyar_sor	kotesek:266,magyar_par:17
+angol	H1980	15	1	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	két tanú	KOT	40bd59c291df309f27e9930b0659517e.json	לֶךְ־לְךָ אֶל	1Móz 22:2	וְלֶךְ לְךָ֔ אֶל	par	kotesek:18
+angol	H1980	21	0	בִּי וַיֵּלֶךְ		nincs tanú	NYITOTT						kotesek:19
+angol	H1980	44	1	לְַכַּֿנְפֵי		nincs tanú	NYITOTT					par	rafe:32
+angol	H1980	46	1	הַמְֿהַלְּכִים		nincs tanú	NYITOTT					par	rafe:33
+magyar	H1980	15/szakasz_hu	1	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	két tanú	KOT	40bd59c291df309f27e9930b0659517e.json	לֶךְ־לְךָ אֶל	1Móz 22:2	וְלֶךְ לְךָ֔ אֶל	magyar_sor	magyar_par:15
+magyar	H1980	44/szakasz_hu	1	לְַכַּֿנְפֵי		nincs tanú	NYITOTT					magyar_sor	rafe:271,magyar_par:44
+magyar	H1980	46/szakasz_hu	1	הַמְֿהַלְּכִים		nincs tanú	NYITOTT					magyar_sor	rafe:272,magyar_par:46
+magyar	H1980	sz15/forditas_hu	1	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	két tanú	KOT	40bd59c291df309f27e9930b0659517e.json	לֶךְ־לְךָ אֶל	1Móz 22:2	וְלֶךְ לְךָ֔ אֶל	magyar_sor	kotesek:133,magyar_par:15
+magyar	H1980	sz21/forditas_hu	0	בִּי וַיֵּלֶךְ		nincs tanú	NYITOTT					magyar_sor	kotesek:134
+magyar	H1980	sz44/forditas_hu	1	לְַכַּֿנְפֵי		nincs tanú	NYITOTT					magyar_sor	rafe:273,magyar_par:44
+magyar	H1980	sz46/forditas_hu	1	הַמְֿהַלְּכִים		nincs tanú	NYITOTT					magyar_sor	rafe:274,magyar_par:46
+magyar	H1980	teljes/forditas_hu	0	בִּי וַיֵּלֶךְ		nincs tanú	NYITOTT					magyar_sor	kotesek:99
+magyar	H1980	teljes/forditas_hu	1	הַמְֿהַלְּכִים		nincs tanú	NYITOTT					magyar_sor	rafe:275
+magyar	H1980	teljes/forditas_hu	1	לְַכַּֿנְפֵי		nincs tanú	NYITOTT					magyar_sor	rafe:276
+magyar	H1980	teljes/forditas_hu	1	לֶךְלְֿךָאֶל	לֶךְ־לְךָ אֶל	két tanú	KOT	40bd59c291df309f27e9930b0659517e.json	לֶךְ־לְךָ אֶל	1Móz 22:2	וְלֶךְ לְךָ֔ אֶל	magyar_sor	kotesek:98
+angol	H1984	13	1	׳אֶתיֿ		nincs tanú	NYITOTT					par	kotesek:20
+magyar	H1984	13/szakasz_hu	1	׳אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:13
+magyar	H1984	sz13/forditas_hu	1	׳אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:141,magyar_par:13
+magyar	H1984	teljes/forditas_hu	1	׳אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:112
+angol	H2000	5	1	בְּכָלצָֿרָה	בְּכָל צָרָה	csak vers	NYITOTT			2Krón 15:6	בְּכָל צָרָֽה	par	kotesek:207,cserek:bdb_pr-07916
+magyar	H2000	5/szakasz_hu	1	בְּכָלצָֿרָה	בְּכָל צָרָה	csak vers	NYITOTT			2Krón 15:6	בְּכָל צָרָֽה	magyar_sor	magyar_par:5
+magyar	H2000	sz5/forditas_hu	1	בְּכָלצָֿרָה	בְּכָל צָרָה	csak vers	NYITOTT			2Krón 15:6	בְּכָל צָרָֽה	magyar_sor	kotesek:294,cserek:bdb_pr-57680,magyar_par:5
+angol	H2022	2	1	הוֺרֵיעָֿד	הוֺרֵי עָד	két tanú	KOT	1414676930ce9708d8669a82ee76118c.json	הוֹרַי עַד	1Móz 49:26	הוֹרַ֔י עַֽד	par	kotesek:194
+angol	H2022	5	1	אָלֿ		nincs tanú	NYITOTT					par	rafe:34
+angol	H2022	5	2	׳הַריֿ		nincs tanú	NYITOTT					par	kotesek:21
+magyar	H2022	2/szakasz_hu	1	הוֺרֵיעָֿד	הוֺרֵי עָד	két tanú	KOT	1414676930ce9708d8669a82ee76118c.json	הוֹרַי עַד	1Móz 49:26	הוֹרַ֔י עַֽד	magyar_sor	magyar_par:2
+magyar	H2022	5/szakasz_hu	1	אָלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:277,magyar_par:5
+magyar	H2022	5/szakasz_hu	2	׳הַריֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:5
+magyar	H2022	teljes/forditas_hu	1	אָלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:278,magyar_par:5
+magyar	H2022	teljes/forditas_hu	1	הוֺרֵיעָֿד	הוֺרֵי עָד	két tanú	KOT	1414676930ce9708d8669a82ee76118c.json	הוֹרַי עַד	1Móz 49:26	הוֹרַ֔י עַֽד	magyar_sor	kotesek:193,magyar_par:2
+magyar	H2022	teljes/forditas_hu	2	׳הַריֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:105,magyar_par:5
+angol	H2027	2	1	אַבְדָֿ֑ן		a mai jó, valódi rafe	MAI_JO	ea0f222dfc5e8900954876ef2a9da97f.json	אַבְדָֿ֑ן			par	kotesek:208
+magyar	H2027	2/szakasz_hu	1	אַבְדָֿ֑ן		a mai jó, valódi rafe	MAI_JO	ea0f222dfc5e8900954876ef2a9da97f.json	אַבְדָֿ֑ן			magyar_sor	magyar_par:2
+magyar	H2027	sz2/forditas_hu	1	אַבְדָֿ֑ן		a mai jó, valódi rafe	MAI_JO	ea0f222dfc5e8900954876ef2a9da97f.json	אַבְדָֿ֑ן			magyar_sor	kotesek:300,magyar_par:2
+angol	H2038	2	1	וְהִשְׁלַכְתֶּנָֿה		nincs tanú	NYITOTT					par	kotesek:209,rafe:35
+magyar	H2038	2/szakasz_hu	1	וְהִשְׁלַכְתֶּנָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:279,magyar_par:2
+magyar	H2038	sz2/forditas_hu	1	וְהִשְׁלַכְתֶּנָֿה		nincs tanú	NYITOTT					magyar_sor	kotesek:316,rafe:280,magyar_par:2
+angol	H2049	2	1	הֲתֻלִֿים		nincs tanú	NYITOTT					par	rafe:36
+magyar	H2049	2/szakasz_hu	1	הֲתֻלִֿים		nincs tanú	NYITOTT					magyar_sor	rafe:281,magyar_par:2
+magyar	H2049	sz2/forditas_hu	1	הֲתֻלִֿים		nincs tanú	NYITOTT					magyar_sor	rafe:282,magyar_par:2
+angol	H2063	10	1	אֶתכָּֿלאֲֿשֶׁר	אֶת כָּל אֲשֶׁר	csak vers	NYITOTT			1Sám 25:21	אֶֽת כָּל אֲשֶׁ֤ר	alak_nincs	kotesek:22,kotesek:210
+angol	H2063	18	1	מִיזֹֿאת	מִי זֹאת	csak vers	NYITOTT			Én 3:6	מִ֣י זֹ֗את	par	kotesek:211,cserek:bdb_pr-08329
+angol	H2063	19	0	מַהזֶּֿה		a mai szövegben nem áll	NYITOTT						kotesek:212
+angol	H2063	21	1	לָמָּהזֶּֿה	לָמָּה זֶּה	csak vers	NYITOTT			1Móz 18:13	לָ֣מָּה זֶּה֩	par	kotesek:213,cserek:bdb_pr-08338
+angol	H2063	29	1	בְּכָלזֹֿאת	בְּכָל זֹאת	csak vers	NYITOTT			Ézs 5:25	בְּכָל זֹאת֙	par	kotesek:214,cserek:bdb_pr-08351
+angol	H2063	7	1	דֿת		nincs tanú	NYITOTT					par	rafe:37
+angol	H2063	7	2	דֿ		nincs tanú	NYITOTT					par	rafe:37
+magyar	H2063	18/szakasz_hu	1	מִיזֹֿאת	מִי זֹאת	csak vers	NYITOTT			Én 3:6	מִ֣י זֹ֗את	magyar_sor	magyar_par:18
+magyar	H2063	21/szakasz_hu	1	לָמָּהזֶּֿה	לָמָּה זֶּה	csak vers	NYITOTT			1Móz 18:13	לָ֣מָּה זֶּה֩	magyar_sor	magyar_par:21
+magyar	H2063	29/szakasz_hu	1	בְּכָלזֹֿאת	בְּכָל זֹאת	csak vers	NYITOTT			Ézs 5:25	בְּכָל זֹאת֙	magyar_sor	magyar_par:29
+magyar	H2063	7/szakasz_hu	1	דֿת		nincs tanú	NYITOTT					magyar_sor	rafe:283,magyar_par:7
+magyar	H2063	7/szakasz_hu	2	דֿ		nincs tanú	NYITOTT					magyar_sor	rafe:283,magyar_par:7
+magyar	H2063	teljes/forditas_hu	0	מַהזֶּֿה		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:271
+magyar	H2063	teljes/forditas_hu	1	בְּכָלזֹֿאת	בְּכָל זֹאת	csak vers	NYITOTT			Ézs 5:25	בְּכָל זֹאת֙	magyar_sor	kotesek:273,cserek:bdb_pr-42932,magyar_par:29
+magyar	H2063	teljes/forditas_hu	1	דֿת		nincs tanú	NYITOTT					magyar_sor	rafe:284,magyar_par:7
+magyar	H2063	teljes/forditas_hu	1	לָמָּהזֶּֿה	לָמָּה זֶּה	csak vers	NYITOTT			1Móz 18:13	לָ֣מָּה זֶּה֩	magyar_sor	kotesek:272,cserek:bdb_pr-42919,magyar_par:21
+magyar	H2063	teljes/forditas_hu	1	מִיזֹֿאת	מִי זֹאת	csak vers	NYITOTT			Én 3:6	מִ֣י זֹ֗את	magyar_sor	kotesek:270,cserek:bdb_pr-42912,magyar_par:18
+magyar	H2063	teljes/forditas_hu	2	דֿ		nincs tanú	NYITOTT					magyar_sor	rafe:284,magyar_par:7
+angol	H2098	6	1	רֶשֶׁתשֿזוּ		nincs tanú	NYITOTT					par	rafe:38
+magyar	H2098	6/szakasz_hu	1	רֶשֶׁתשֿזוּ		nincs tanú	NYITOTT					magyar_sor	rafe:285,magyar_par:6
+magyar	H2098	sz6/forditas_hu	1	רֶשֶׁתשֿזוּ		nincs tanú	NYITOTT					magyar_sor	rafe:286,magyar_par:6
+angol	H2119	2	1	זחֿל		nincs tanú	NYITOTT					par	rafe:39
+magyar	H2119	2/szakasz_hu	1	זחֿל		nincs tanú	NYITOTT					magyar_sor	rafe:287,magyar_par:2
+magyar	H2119	sz2/forditas_hu	1	זחֿל		nincs tanú	NYITOTT					magyar_sor	rafe:288,magyar_par:2
+angol	H2142	2	1	ידֿכראל		a mai jó, valódi rafe	MAI_JO	665949775d32326a2e16b472ff8a0587.json	ידֿכראל			par	rafe:40
+magyar	H2142	2/szakasz_hu	1	ידֿכראל		a mai jó, valódi rafe	MAI_JO	665949775d32326a2e16b472ff8a0587.json	ידֿכראל			magyar_sor	rafe:289,magyar_par:2
+magyar	H2142	teljes/forditas_hu	1	ידֿכראל		a mai jó, valódi rafe	MAI_JO	665949775d32326a2e16b472ff8a0587.json	ידֿכראל			magyar_sor	rafe:290,magyar_par:2
+angol	H2145	6	1	אנתֿים		a mai jó, valódi rafe	MAI_JO	a8700018c671e7f59a7d05e141208464.json	אנתֿים			par	kotesek:215
+magyar	H2145	6/szakasz_hu	1	אנתֿים		a mai jó, valódi rafe	MAI_JO	a8700018c671e7f59a7d05e141208464.json	אנתֿים			magyar_sor	magyar_par:6
+magyar	H2145	teljes/forditas_hu	1	אנתֿים		a mai jó, valódi rafe	MAI_JO	a8700018c671e7f59a7d05e141208464.json	אנתֿים			magyar_sor	kotesek:277,magyar_par:6
+angol	H2148	2	1	ידֿכראל		a mai jó, valódi rafe	MAI_JO	1a8838f12fe4016c4a86c50d420271c8.json	ידֿכראל			par	rafe:41
+magyar	H2148	2/szakasz_hu	1	ידֿכראל		a mai jó, valódi rafe	MAI_JO	1a8838f12fe4016c4a86c50d420271c8.json	ידֿכראל			magyar_sor	rafe:291,magyar_par:2
+magyar	H2148	sz2/forditas_hu	1	ידֿכראל		a mai jó, valódi rafe	MAI_JO	1a8838f12fe4016c4a86c50d420271c8.json	ידֿכראל			magyar_sor	rafe:292,magyar_par:2
+angol	H2154	2	1	זִמַּתְכֶ֫נָֿה		nincs tanú	NYITOTT					par	rafe:42
+magyar	H2154	2/szakasz_hu	1	זִמַּתְכֶ֫נָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:293,magyar_par:2
+magyar	H2154	sz2/forditas_hu	1	זִמַּתְכֶ֫נָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:294,magyar_par:2
+angol	H2172	5	1	׳שְׂאוּזֿ		nincs tanú	NYITOTT					par	rafe:43
+magyar	H2172	5/szakasz_hu	1	׳שְׂאוּזֿ		nincs tanú	NYITOTT					magyar_sor	rafe:295,magyar_par:5
+magyar	H2172	sz5/forditas_hu	1	׳שְׂאוּזֿ		nincs tanú	NYITOTT					magyar_sor	rafe:296,magyar_par:5
+angol	H2232	12	1	ואתבֿ		nincs tanú	NYITOTT					par	rafe:44
+magyar	H2232	12/szakasz_hu	1	ואתבֿ		nincs tanú	NYITOTT					magyar_sor	rafe:297,magyar_par:12
+magyar	H2232	sz12/forditas_hu	1	ואתבֿ		nincs tanú	NYITOTT					magyar_sor	rafe:298,magyar_par:12
+angol	H2266	15	1	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	két tanú	KOT	181083b9fa67aa5fa1ab58db61cef0d4.json	שֶׁח׳־לָהּ	Zsolt 122:3	שֶׁחֻבְּרָה לָּ֥הּ	par	rafe:45
+magyar	H2266	15/szakasz_hu	1	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	két tanú	KOT	181083b9fa67aa5fa1ab58db61cef0d4.json	שֶׁח׳־לָהּ	Zsolt 122:3	שֶׁחֻבְּרָה לָּ֥הּ	magyar_sor	rafe:299,magyar_par:15
+magyar	H2266	sz15/forditas_hu	1	שֶׁח׳לָֿהּ	שֶׁח׳־לָהּ	két tanú	KOT	181083b9fa67aa5fa1ab58db61cef0d4.json	שֶׁח׳־לָהּ	Zsolt 122:3	שֶׁחֻבְּרָה לָּ֥הּ	magyar_sor	rafe:300,magyar_par:15
+angol	H2274	2	1	עִםאַֿנְשֵׁיאשֵׁירֶֿשַׁע		nincs tanú	NYITOTT					par	kotesek:23,kotesek:216
+magyar	H2274	2/szakasz_hu	1	עִםאַֿנְשֵׁיאשֵׁירֶֿשַׁע		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H2274	sz2/forditas_hu	1	עִםאַֿנְשֵׁיאשֵׁירֶֿשַׁע		nincs tanú	NYITOTT					magyar_sor	kotesek:182,kotesek:314,magyar_par:2
+angol	H2366	3	1	חֻשִֿׁם		nincs tanú	NYITOTT					par	rafe:46
+magyar	H2366	3/szakasz_hu	1	חֻשִֿׁם		nincs tanú	NYITOTT					magyar_sor	rafe:301,magyar_par:3
+magyar	H2366	sz3/forditas_hu	1	חֻשִֿׁם		nincs tanú	NYITOTT					magyar_sor	rafe:302,magyar_par:3
+angol	H2367	2	1	חֻשָֿׁם		nincs tanú	NYITOTT					par	rafe:48
+angol	H2367	2	2	חֻשָֿׁם		nincs tanú	NYITOTT					par	rafe:47
+magyar	H2367	2/szakasz_hu	1	חֻשָֿׁם		nincs tanú	NYITOTT					magyar_sor	rafe:304,magyar_par:2
+magyar	H2367	2/szakasz_hu	2	חֻשָֿׁם		nincs tanú	NYITOTT					magyar_sor	rafe:303,magyar_par:2
+magyar	H2367	sz2/forditas_hu	1	חֻשָֿׁם		nincs tanú	NYITOTT					magyar_sor	rafe:306,magyar_par:2
+magyar	H2367	sz2/forditas_hu	2	חֻשָֿׁם		nincs tanú	NYITOTT					magyar_sor	rafe:305,magyar_par:2
+angol	H2398	2	1	החֿטא		nincs tanú	NYITOTT					par	rafe:49
+angol	H2398	2	2	חֿטא		nincs tanú	NYITOTT					par	rafe:49
+magyar	H2398	2/szakasz_hu	1	החֿטא		nincs tanú	NYITOTT					magyar_sor	rafe:307,magyar_par:2
+magyar	H2398	2/szakasz_hu	2	חֿטא		nincs tanú	NYITOTT					magyar_sor	rafe:307,magyar_par:2
+magyar	H2398	sz2/forditas_hu	1	החֿטא		nincs tanú	NYITOTT					magyar_sor	rafe:308,magyar_par:2
+magyar	H2398	sz2/forditas_hu	2	חֿטא		nincs tanú	NYITOTT					magyar_sor	rafe:308,magyar_par:2
+magyar	H2398	teljes/forditas_hu	1	החֿטא		nincs tanú	NYITOTT					magyar_sor	rafe:309
+magyar	H2398	teljes/forditas_hu	2	חֿטא		nincs tanú	NYITOTT					magyar_sor	rafe:309
+angol	H2405	2	1	מַרְבַֿדִּים		a mai jó, valódi rafe	MAI_JO	24dab904633602beb3f5bc1cede1ca90.json	מַרְבַֿדִּים			par	rafe:50
+magyar	H2405	2/szakasz_hu	1	מַרְבַֿדִּים		a mai jó, valódi rafe	MAI_JO	24dab904633602beb3f5bc1cede1ca90.json	מַרְבַֿדִּים			magyar_sor	rafe:310,magyar_par:2
+magyar	H2405	sz2/forditas_hu	1	מַרְבַֿדִּים		a mai jó, valódi rafe	MAI_JO	24dab904633602beb3f5bc1cede1ca90.json	מַרְבַֿדִּים			magyar_sor	rafe:311,magyar_par:2
+angol	H2490	29	1	הַמְֿחֻלָּל		nincs tanú	NYITOTT					par	rafe:51
+magyar	H2490	29/szakasz_hu	1	הַמְֿחֻלָּל		nincs tanú	NYITOTT					magyar_sor	rafe:312,magyar_par:29
+magyar	H2490	teljes/forditas_hu	1	הַמְֿחֻלָּל		nincs tanú	NYITOTT					magyar_sor	rafe:313,magyar_par:29
+angol	H2561	2	1	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	két tanú	KOT	a4cde4d749ef8dcc24907d63603d2624.json	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	5Móz 32:14	וְדַם עֵנָ֖ב תִּשְׁתֶּה חָֽמֶר	par	kotesek:24
+magyar	H2561	2/szakasz_hu	1	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	két tanú	KOT	a4cde4d749ef8dcc24907d63603d2624.json	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	5Móz 32:14	וְדַם עֵנָ֖ב תִּשְׁתֶּה חָֽמֶר	magyar_sor	magyar_par:2
+magyar	H2561	sz2/forditas_hu	1	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	két tanú	KOT	a4cde4d749ef8dcc24907d63603d2624.json	וְדַם־עֵנָב תִּשְׁתֶּה־חָ֑מֶר	5Móz 32:14	וְדַם עֵנָ֖ב תִּשְׁתֶּה חָֽמֶר	magyar_sor	kotesek:190,magyar_par:2
+angol	H2691	9	1	חצֿר		nincs tanú	NYITOTT					par	kotesek:25
+magyar	H2691	9/szakasz_hu	1	חצֿר		nincs tanú	NYITOTT					magyar_sor	magyar_par:9
+magyar	H2691	teljes/forditas_hu	1	חצֿר		nincs tanú	NYITOTT					magyar_sor	kotesek:111,magyar_par:9
+angol	H2695	2	1	חצֿר		nincs tanú	NYITOTT					par	kotesek:26
+magyar	H2695	2/szakasz_hu	1	חצֿר		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H2695	sz2/forditas_hu	1	חצֿר		nincs tanú	NYITOTT					magyar_sor	kotesek:177,magyar_par:2
+angol	H2696	2	1	חצֿרן		nincs tanú	NYITOTT					par	rafe:52
+magyar	H2696	2/szakasz_hu	1	חצֿרן		nincs tanú	NYITOTT					magyar_sor	rafe:314,magyar_par:2
+magyar	H2696	sz2/forditas_hu	1	חצֿרן		nincs tanú	NYITOTT					magyar_sor	rafe:315,magyar_par:2
+angol	H2700	2	1	חצֿרמות		nincs tanú	NYITOTT					par	rafe:53
+angol	H2700	2	1	חצֿרמת		nincs tanú	NYITOTT					par	rafe:53
+magyar	H2700	2/szakasz_hu	1	חצֿרמות		nincs tanú	NYITOTT					magyar_sor	rafe:316,magyar_par:2
+magyar	H2700	2/szakasz_hu	1	חצֿרמת		nincs tanú	NYITOTT					magyar_sor	rafe:316,magyar_par:2
+magyar	H2700	sz2/forditas_hu	1	חצֿרמות		nincs tanú	NYITOTT					magyar_sor	rafe:317,magyar_par:2
+magyar	H2700	sz2/forditas_hu	1	חצֿרמת		nincs tanú	NYITOTT					magyar_sor	rafe:317,magyar_par:2
+angol	H2710	3	1	חֲקֻקִֿים		nincs tanú	NYITOTT					par	rafe:54
+magyar	H2710	3/szakasz_hu	1	חֲקֻקִֿים		nincs tanú	NYITOTT					magyar_sor	rafe:318,magyar_par:3
+magyar	H2710	sz3/forditas_hu	1	חֲקֻקִֿים		nincs tanú	NYITOTT					magyar_sor	rafe:319,magyar_par:3
+angol	H2712	3	1	חֻקֹֿ֑קָה		nincs tanú	NYITOTT					par	rafe:56
+angol	H2712	3	1	חֻקֹֿק		nincs tanú	NYITOTT					par	rafe:55
+magyar	H2712	3/szakasz_hu	1	חֻקֹֿ֑קָה		nincs tanú	NYITOTT					magyar_sor	rafe:321,magyar_par:3
+magyar	H2712	3/szakasz_hu	1	חֻקֹֿק		nincs tanú	NYITOTT					magyar_sor	rafe:320,magyar_par:3
+magyar	H2712	sz3/forditas_hu	1	חֻקֹֿ֑קָה		nincs tanú	NYITOTT					magyar_sor	rafe:323,magyar_par:3
+magyar	H2712	sz3/forditas_hu	1	חֻקֹֿק		nincs tanú	NYITOTT					magyar_sor	rafe:322,magyar_par:3
+angol	H2776	2	1	וּבְשַׁעַלְבִֿים		a mai jó, valódi rafe	MAI_JO	fa878bcdb5c6803a139336e20c94c56a.json	וּבְשַׁעַלְבִֿים			par	kotesek:217,rafe:57
+magyar	H2776	2/szakasz_hu	1	וּבְשַׁעַלְבִֿים		a mai jó, valódi rafe	MAI_JO	fa878bcdb5c6803a139336e20c94c56a.json	וּבְשַׁעַלְבִֿים			magyar_sor	rafe:324,magyar_par:2
+magyar	H2776	sz2/forditas_hu	1	וּבְשַׁעַלְבִֿים		a mai jó, valódi rafe	MAI_JO	fa878bcdb5c6803a139336e20c94c56a.json	וּבְשַׁעַלְבִֿים			magyar_sor	kotesek:310,rafe:325,magyar_par:2
+angol	H2873	3	1	לִטְבֿוֺחַ		a mai jó, valódi rafe	MAI_JO	104863de7229bc328719ca62bc288b8a.json	לִטְבֿוֹחַ			par	rafe:58
+angol	H2873	4	1	לִטְבֿ֑וֺחַ		a mai jó, valódi rafe	MAI_JO	104863de7229bc328719ca62bc288b8a.json	לִטְבֿוֹחַ			par	rafe:59
+magyar	H2873	3/szakasz_hu	1	לִטְבֿוֺחַ		a mai jó, valódi rafe	MAI_JO	104863de7229bc328719ca62bc288b8a.json	לִטְבֿוֹחַ			magyar_sor	rafe:326,magyar_par:3
+magyar	H2873	4/szakasz_hu	1	לִטְבֿ֑וֺחַ		a mai jó, valódi rafe	MAI_JO	104863de7229bc328719ca62bc288b8a.json	לִטְבֿוֹחַ			magyar_sor	rafe:327,magyar_par:4
+magyar	H2873	sz3/forditas_hu	1	לִטְבֿוֺחַ		a mai jó, valódi rafe	MAI_JO	104863de7229bc328719ca62bc288b8a.json	לִטְבֿוֹחַ			magyar_sor	rafe:328,magyar_par:3
+magyar	H2873	sz4/forditas_hu	1	לִטְבֿ֑וֺחַ		a mai jó, valódi rafe	MAI_JO	104863de7229bc328719ca62bc288b8a.json	לִטְבֿוֹחַ			magyar_sor	rafe:329,magyar_par:4
+angol	H2904	5	1	יֻטָֿ֑ל		nincs tanú	NYITOTT					par	rafe:60
+angol	H2904	6	1	יֻטָֿ֑ל		nincs tanú	NYITOTT					par	rafe:61
+magyar	H2904	5/szakasz_hu	1	יֻטָֿ֑ל		nincs tanú	NYITOTT					magyar_sor	rafe:330,magyar_par:5
+magyar	H2904	6/szakasz_hu	1	יֻטָֿ֑ל		nincs tanú	NYITOTT					magyar_sor	rafe:331,magyar_par:6
+magyar	H2904	sz5/forditas_hu	1	יֻטָֿ֑ל		nincs tanú	NYITOTT					magyar_sor	rafe:332,magyar_par:5
+magyar	H2904	sz6/forditas_hu	1	יֻטָֿ֑ל		nincs tanú	NYITOTT					magyar_sor	rafe:333,magyar_par:6
+angol	H2973	5	0	חֶרֶב אֶל־הַבַּדִּים		nincs tanú	NYITOTT						cserek:bdb_pr-12392
+magyar	H2973	sz5/forditas_hu	0	חֶרֶב אֶל־הַבַּדִּים		nincs tanú	NYITOTT					magyar_sor	cserek:bdb_pr-60556
+angol	H3014	3	1	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	két tanú	KOT	017b8ca199437e667bdcf8c62f683110.json	מִן־הַמְֿסִלָּה	2Sám 20:13	מִן הַֽמְסִלָּ֑ה	par	rafe:62
+angol	H3014	3	2	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	két tanú	KOT	017b8ca199437e667bdcf8c62f683110.json	מִן־הַמְֿסִלָּה	2Sám 20:12	מִן הַֽמְסִלָּ֤ה	par	rafe:63
+magyar	H3014	3/szakasz_hu	1	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	két tanú	KOT	017b8ca199437e667bdcf8c62f683110.json	מִן־הַמְֿסִלָּה	2Sám 20:13	מִן הַֽמְסִלָּ֑ה	magyar_sor	rafe:334,magyar_par:3
+magyar	H3014	3/szakasz_hu	2	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	két tanú	KOT	017b8ca199437e667bdcf8c62f683110.json	מִן־הַמְֿסִלָּה	2Sám 20:12	מִן הַֽמְסִלָּ֤ה	magyar_sor	rafe:335,magyar_par:3
+magyar	H3014	sz3/forditas_hu	1	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	két tanú	KOT	017b8ca199437e667bdcf8c62f683110.json	מִן־הַמְֿסִלָּה	2Sám 20:13	מִן הַֽמְסִלָּ֑ה	magyar_sor	rafe:336,magyar_par:3
+magyar	H3014	sz3/forditas_hu	2	מִן־הַמְֿסִלָּה	מִן־הַמְסִלָּה	két tanú	KOT	017b8ca199437e667bdcf8c62f683110.json	מִן־הַמְֿסִלָּה	2Sám 20:12	מִן הַֽמְסִלָּ֤ה	magyar_sor	rafe:337,magyar_par:3
+angol	H3018	4	1	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	két tanú	KOT	b32c9a4ddcc362be101a845281b04fab.json	כל־אשׁר־לוֹ	Zsolt 109:11	לְכָל אֲשֶׁר ל֑וֹ	par	rafe:64
+magyar	H3018	4/szakasz_hu	1	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	két tanú	KOT	b32c9a4ddcc362be101a845281b04fab.json	כל־אשׁר־לוֹ	Zsolt 109:11	לְכָל אֲשֶׁר ל֑וֹ	magyar_sor	rafe:338,magyar_par:4
+magyar	H3018	sz4/forditas_hu	1	כלאֿשׁרלֿוֺ	כל־אשׁר־לוֺ	két tanú	KOT	b32c9a4ddcc362be101a845281b04fab.json	כל־אשׁר־לוֹ	Zsolt 109:11	לְכָל אֲשֶׁר ל֑וֹ	magyar_sor	rafe:339,magyar_par:4
+angol	H3021	4	1	לֹאהֿוּנַּתלָֿ֑נוּ		nincs tanú	NYITOTT					par	kotesek:27
+magyar	H3021	4/szakasz_hu	1	לֹאהֿוּנַּתלָֿ֑נוּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H3021	sz4/forditas_hu	1	לֹאהֿוּנַּתלָֿ֑נוּ		nincs tanú	NYITOTT					magyar_sor	kotesek:144,magyar_par:4
+angol	H3026	2	1	גַּלעֵֿד		nincs tanú	NYITOTT					par	rafe:65
+magyar	H3026	2/szakasz_hu	1	גַּלעֵֿד		nincs tanú	NYITOTT					magyar_sor	rafe:340,magyar_par:2
+magyar	H3026	sz2/forditas_hu	1	גַּלעֵֿד		nincs tanú	NYITOTT					magyar_sor	rafe:341,magyar_par:2
+angol	H3034	4	1	אֶלֿ		nincs tanú	NYITOTT					par	kotesek:28
+magyar	H3034	4/szakasz_hu	1	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H3034	teljes/forditas_hu	1	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:117,magyar_par:4
+angol	H3068	4	1	יְהוֺֿ		nincs tanú	NYITOTT					par	kotesek:29
+angol	H3068	4	1	יָֿהוּ		nincs tanú	NYITOTT					par	kotesek:29
+magyar	H3068	4/szakasz_hu	1	יְהוֺֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H3068	4/szakasz_hu	1	יָֿהוּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H3068	sz4/forditas_hu	1	יְהוֺֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:125,magyar_par:4
+magyar	H3068	sz4/forditas_hu	1	יָֿהוּ		nincs tanú	NYITOTT					magyar_sor	kotesek:125,magyar_par:4
+magyar	H3068	teljes/forditas_hu	1	יְהוֺֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:88
+magyar	H3068	teljes/forditas_hu	1	יָֿהוּ		nincs tanú	NYITOTT					magyar_sor	kotesek:88
+angol	H3108	2	1	ידֿכראל		nincs tanú	NYITOTT					par	rafe:66
+magyar	H3108	2/szakasz_hu	1	ידֿכראל		nincs tanú	NYITOTT					magyar_sor	rafe:342,magyar_par:2
+magyar	H3108	sz2/forditas_hu	1	ידֿכראל		nincs tanú	NYITOTT					magyar_sor	rafe:343,magyar_par:2
+angol	H3135	2	1	אלעֿותֿ		nincs tanú	NYITOTT					par	kotesek:30
+magyar	H3135	2/szakasz_hu	1	אלעֿותֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H3135	sz2/forditas_hu	1	אלעֿותֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:178,magyar_par:2
+angol	H3157	2	1	אלדֿרא		a mai jó, valódi rafe	MAI_JO	a3d7395dfc765e13d87b9ec833c0d0c5.json	אלדֿרא			par	rafe:67
+magyar	H3157	2/szakasz_hu	1	אלדֿרא		a mai jó, valódi rafe	MAI_JO	a3d7395dfc765e13d87b9ec833c0d0c5.json	אלדֿרא			magyar_sor	rafe:344,magyar_par:2
+magyar	H3157	sz2/forditas_hu	1	אלדֿרא		a mai jó, valódi rafe	MAI_JO	a3d7395dfc765e13d87b9ec833c0d0c5.json	אלדֿרא			magyar_sor	rafe:345,magyar_par:2
+angol	H3225	9	1	מִןהַֿדָּבָריָ֗֗֗מִין		nincs tanú	NYITOTT					par	kotesek:31
+magyar	H3225	9/szakasz_hu	1	מִןהַֿדָּבָריָ֗֗֗מִין		nincs tanú	NYITOTT					magyar_sor	magyar_par:9
+magyar	H3225	teljes/forditas_hu	1	מִןהַֿדָּבָריָ֗֗֗מִין		nincs tanú	NYITOTT					magyar_sor	kotesek:113,magyar_par:9
+angol	H3254	9	1	אֶתיֿהוהמִ֗֗֗כֹּל		nincs tanú	NYITOTT					par	kotesek:32
+angol	H3254	9	1	כלאֿשׁרהֿיה	כל־אשׁר־היה	két tanú	KOT	12ccaec47673a9d521db38a8ed26b495.json	כל־אשׁר־היה	Préd 1:16	כָּל אֲשֶׁר הָיָ֥ה	par	rafe:68
+magyar	H3254	9/szakasz_hu	1	אֶתיֿהוהמִ֗֗֗כֹּל		nincs tanú	NYITOTT					magyar_sor	magyar_par:9
+magyar	H3254	9/szakasz_hu	1	כלאֿשׁרהֿיה	כל־אשׁר־היה	két tanú	KOT	12ccaec47673a9d521db38a8ed26b495.json	כל־אשׁר־היה	Préd 1:16	כָּל אֲשֶׁר הָיָ֥ה	magyar_sor	rafe:346,magyar_par:9
+magyar	H3254	sz9/forditas_hu	1	אֶתיֿהוהמִ֗֗֗כֹּל		nincs tanú	NYITOTT					magyar_sor	kotesek:140,magyar_par:9
+magyar	H3254	sz9/forditas_hu	1	כלאֿשׁרהֿיה	כל־אשׁר־היה	két tanú	KOT	12ccaec47673a9d521db38a8ed26b495.json	כל־אשׁר־היה	Préd 1:16	כָּל אֲשֶׁר הָיָ֥ה	magyar_sor	rafe:347,magyar_par:9
+magyar	H3254	teljes/forditas_hu	1	אֶתיֿהוהמִ֗֗֗כֹּל		nincs tanú	NYITOTT					magyar_sor	kotesek:110
+magyar	H3254	teljes/forditas_hu	1	כלאֿשׁרהֿיה	כל־אשׁר־היה	két tanú	KOT	12ccaec47673a9d521db38a8ed26b495.json	כל־אשׁר־היה	Préd 1:16	כָּל אֲשֶׁר הָיָ֥ה	magyar_sor	rafe:348
+angol	H3270	4	1	מעדֿר		nincs tanú	NYITOTT					par	kotesek:33
+magyar	H3270	4/szakasz_hu	1	מעדֿר		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H3270	sz4/forditas_hu	1	מעדֿר		nincs tanú	NYITOTT					magyar_sor	kotesek:154,magyar_par:4
+angol	H3290	4	1	יַעֲקֹבאֵֿל		nincs tanú	NYITOTT					par	kotesek:34
+magyar	H3290	teljes/forditas_hu	1	יַעֲקֹבאֵֿל		nincs tanú	NYITOTT					magyar_sor	kotesek:108,magyar_par:4
+angol	H3381	30	1	לִטְבֿוֺחַ		a mai jó, valódi rafe	MAI_JO	3053e30edd98111c6cc4d941d2f676a1.json	לִטְבֿוֹחַ			par	rafe:69
+magyar	H3381	30/szakasz_hu	1	לִטְבֿוֺחַ		a mai jó, valódi rafe	MAI_JO	3053e30edd98111c6cc4d941d2f676a1.json	לִטְבֿוֹחַ			magyar_sor	rafe:349,magyar_par:30
+magyar	H3381	teljes/forditas_hu	1	לִטְבֿוֺחַ		a mai jó, valódi rafe	MAI_JO	3053e30edd98111c6cc4d941d2f676a1.json	לִטְבֿוֹחַ			magyar_sor	rafe:350,magyar_par:30
+angol	H3411	2	1	יַרְכָֿתוֺ		a mai jó, valódi rafe	MAI_JO	00911f5c70d96cc33d25180d5f4ed6ea.json	יַרְכָֿתוֹ			par	rafe:70
+magyar	H3411	2/szakasz_hu	1	יַרְכָֿתוֺ		a mai jó, valódi rafe	MAI_JO	00911f5c70d96cc33d25180d5f4ed6ea.json	יַרְכָֿתוֹ			magyar_sor	rafe:351,magyar_par:2
+magyar	H3411	sz2/forditas_hu	1	יַרְכָֿתוֺ		a mai jó, valódi rafe	MAI_JO	00911f5c70d96cc33d25180d5f4ed6ea.json	יַרְכָֿתוֹ			magyar_sor	rafe:352,magyar_par:2
+angol	H3423	15	1	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	két tanú	KOT	011b7b9afcaec3de3d6268633951bf04.json	וַיֹּרֶשׁ אֶת־הָהָר	Bír 1:19	וַיֹּ֖רֶשׁ אֶת הָהָ֑ר	par	kotesek:218
+magyar	H3423	15/szakasz_hu	1	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	két tanú	KOT	011b7b9afcaec3de3d6268633951bf04.json	וַיֹּרֶשׁ אֶת־הָהָר	Bír 1:19	וַיֹּ֖רֶשׁ אֶת הָהָ֑ר	magyar_sor	magyar_par:15
+magyar	H3423	sz15/forditas_hu	1	וַיֹּרֶשׁאֶתהָֿהָר	וַיֹּרֶשׁ אֶת־הָהָר	két tanú	KOT	011b7b9afcaec3de3d6268633951bf04.json	וַיֹּרֶשׁ אֶת־הָהָר	Bír 1:19	וַיֹּ֖רֶשׁ אֶת הָהָ֑ר	magyar_sor	kotesek:284,magyar_par:15
+angol	H3426	7	1	אםיֿשׁךנֿא	אם־ישׁך־נא	két tanú	KOT	0cb1ca5b289eb9043082e9864f2a89a5.json	אם־ישׁך־נא	1Móz 24:42	אִם יֶשְׁךָ נָּא֙	par	rafe:71
+magyar	H3426	7/szakasz_hu	1	אםיֿשׁךנֿא	אם־ישׁך־נא	két tanú	KOT	0cb1ca5b289eb9043082e9864f2a89a5.json	אם־ישׁך־נא	1Móz 24:42	אִם יֶשְׁךָ נָּא֙	magyar_sor	rafe:353,magyar_par:7
+magyar	H3426	teljes/forditas_hu	1	אםיֿשׁךנֿא	אם־ישׁך־נא	két tanú	KOT	0cb1ca5b289eb9043082e9864f2a89a5.json	אם־ישׁך־נא	1Móz 24:42	אִם יֶשְׁךָ נָּא֙	magyar_sor	rafe:354,magyar_par:7
+angol	H3467	3	1	אליתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	אליתֿע			par	rafe:72
+angol	H3467	3	1	יתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	יתֿע			par	rafe:73
+angol	H3467	3	1	יתֿעאל		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	יתֿעאל			par	rafe:74
+angol	H3467	3	1	עמיתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	עמיתֿע			par	rafe:74
+magyar	H3467	3/szakasz_hu	1	אליתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	אליתֿע			magyar_sor	rafe:355,magyar_par:3
+magyar	H3467	3/szakasz_hu	1	יתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	יתֿע			magyar_sor	rafe:356,magyar_par:3
+magyar	H3467	3/szakasz_hu	1	יתֿעאל		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	יתֿעאל			magyar_sor	rafe:357,magyar_par:3
+magyar	H3467	3/szakasz_hu	1	עמיתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	עמיתֿע			magyar_sor	rafe:357,magyar_par:3
+magyar	H3467	teljes/forditas_hu	1	אליתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	אליתֿע			magyar_sor	rafe:358,magyar_par:3
+magyar	H3467	teljes/forditas_hu	1	יתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	יתֿע			magyar_sor	rafe:359,magyar_par:3
+magyar	H3467	teljes/forditas_hu	1	יתֿעאל		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	יתֿעאל			magyar_sor	rafe:360,magyar_par:3
+magyar	H3467	teljes/forditas_hu	1	עמיתֿע		a mai jó, valódi rafe	MAI_JO	4a0483aa2d94c54e874bf89ceefa9ede.json	עמיתֿע			magyar_sor	rafe:360,magyar_par:3
+angol	H3474	2	1	הותֿר		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	הותֿר			par	rafe:75
+angol	H3474	2	1	יתֿרן		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	יתֿרן			par	rafe:76
+angol	H3474	2	2	ותֿר		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	ותֿר			par	rafe:75
+magyar	H3474	2/szakasz_hu	1	הותֿר		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	הותֿר			magyar_sor	rafe:361,magyar_par:2
+magyar	H3474	2/szakasz_hu	1	יתֿרן		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	יתֿרן			magyar_sor	rafe:362,magyar_par:2
+magyar	H3474	2/szakasz_hu	2	ותֿר		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	ותֿר			magyar_sor	rafe:361,magyar_par:2
+magyar	H3474	sz2/forditas_hu	1	הותֿר		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	הותֿר			magyar_sor	rafe:363,magyar_par:2
+magyar	H3474	sz2/forditas_hu	1	יתֿרן		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	יתֿרן			magyar_sor	rafe:364,magyar_par:2
+magyar	H3474	sz2/forditas_hu	2	ותֿר		a mai jó, valódi rafe	MAI_JO	131d1159c2a20eeb3891b737585c7149.json	ותֿר			magyar_sor	rafe:363,magyar_par:2
+angol	H3539	2	1	כַּדְכֹֿד		a mai jó, valódi rafe	MAI_JO	1d7ad173455e6c78f9c3ad87e6b70294.json	כַּדְכֹד			par	rafe:77
+magyar	H3539	2/szakasz_hu	1	כַּדְכֹֿד		a mai jó, valódi rafe	MAI_JO	1d7ad173455e6c78f9c3ad87e6b70294.json	כַּדְכֹד			magyar_sor	rafe:365,magyar_par:2
+magyar	H3539	sz2/forditas_hu	1	כַּדְכֹֿד		a mai jó, valódi rafe	MAI_JO	1d7ad173455e6c78f9c3ad87e6b70294.json	כַּדְכֹד			magyar_sor	rafe:366,magyar_par:2
+angol	H3559	21	1	אֶתיֿ		nincs tanú	NYITOTT					par	kotesek:35
+angol	H3559	23	1	וְהֻכַֿן		a mai jó, valódi rafe	MAI_JO	3e3a346a049b79880b17c28d89adb19c.json	וְהָכֵן			par	rafe:78
+magyar	H3559	21/szakasz_hu	1	אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:21
+magyar	H3559	23/szakasz_hu	1	וְהֻכַֿן		a mai jó, valódi rafe	MAI_JO	3e3a346a049b79880b17c28d89adb19c.json	וְהָכֵן			magyar_sor	rafe:367,magyar_par:23
+magyar	H3559	teljes/forditas_hu	1	אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:109,magyar_par:21
+magyar	H3559	teljes/forditas_hu	1	וְהֻכַֿן		a mai jó, valódi rafe	MAI_JO	3e3a346a049b79880b17c28d89adb19c.json	וְהָכֵן			magyar_sor	rafe:368,magyar_par:23
+angol	H3569	2	1	כֻּשִֿׁים		nincs tanú	NYITOTT					par	rafe:79
+angol	H3569	6	1	כֻּשִֿׁים		nincs tanú	NYITOTT					par	rafe:80
+magyar	H3569	2/szakasz_hu	1	כֻּשִֿׁים		nincs tanú	NYITOTT					magyar_sor	rafe:369,magyar_par:2
+magyar	H3569	6/szakasz_hu	1	כֻּשִֿׁים		nincs tanú	NYITOTT					magyar_sor	rafe:370,magyar_par:6
+magyar	H3569	sz2/forditas_hu	1	כֻּשִֿׁים		nincs tanú	NYITOTT					magyar_sor	rafe:371,magyar_par:2
+magyar	H3569	sz6/forditas_hu	1	כֻּשִֿׁים		nincs tanú	NYITOTT					magyar_sor	rafe:372,magyar_par:6
+angol	H3588	23	1	אִםֿ		nincs tanú	NYITOTT					par	kotesek:36
+angol	H3588	30	1	אִםהֵֿבֵיאתָ		nincs tanú	NYITOTT					par	kotesek:37
+magyar	H3588	23/szakasz_hu	1	אִםֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:23
+magyar	H3588	30/szakasz_hu	1	אִםהֵֿבֵיאתָ		nincs tanú	NYITOTT					magyar_sor	magyar_par:30
+magyar	H3588	sz23/forditas_hu	1	אִםֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:130,magyar_par:23
+magyar	H3588	sz30/forditas_hu	1	אִםהֵֿבֵיאתָ		nincs tanú	NYITOTT					magyar_sor	kotesek:131,magyar_par:30
+magyar	H3588	teljes/forditas_hu	1	אִםֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:95
+magyar	H3588	teljes/forditas_hu	1	אִםהֵֿבֵיאתָ		nincs tanú	NYITOTT					magyar_sor	kotesek:96
+angol	H3605	15	1	כָּלֿ		nincs tanú	NYITOTT					par	rafe:81
+angol	H3605	6	1	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	két tanú	KOT	0ead8390f60a344bb55d45f90806b52e.json	אֶל־כָּל־אֲשֶׁר	Józs 1:16	וְאֶֽל כָּל אֲשֶׁ֥ר	par	kotesek:38,kotesek:219
+magyar	H3605	15/szakasz_hu	1	כָּלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:373,magyar_par:15
+magyar	H3605	6/szakasz_hu	1	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	két tanú	KOT	0ead8390f60a344bb55d45f90806b52e.json	אֶל־כָּל־אֲשֶׁר	Józs 1:16	וְאֶֽל כָּל אֲשֶׁ֥ר	magyar_sor	magyar_par:6
+magyar	H3605	sz15/forditas_hu	1	כָּלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:374,magyar_par:15
+magyar	H3605	sz6/forditas_hu	1	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	két tanú	KOT	0ead8390f60a344bb55d45f90806b52e.json	אֶל־כָּל־אֲשֶׁר	Józs 1:16	וְאֶֽל כָּל אֲשֶׁ֥ר	magyar_sor	kotesek:129,kotesek:279,magyar_par:6
+magyar	H3605	teljes/forditas_hu	1	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּל־אֲשֶׁר	két tanú	KOT	0ead8390f60a344bb55d45f90806b52e.json	אֶל־כָּל־אֲשֶׁר	Józs 1:16	וְאֶֽל כָּל אֲשֶׁ֥ר	magyar_sor	kotesek:89
+magyar	H3605	teljes/forditas_hu	2	כָּלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:375
+angol	H3611	3	1	׳יֶחֱרַץכֿ		nincs tanú	NYITOTT					par	rafe:82
+magyar	H3611	3/szakasz_hu	1	׳יֶחֱרַץכֿ		nincs tanú	NYITOTT					magyar_sor	rafe:376,magyar_par:3
+magyar	H3611	sz3/forditas_hu	1	׳יֶחֱרַץכֿ		nincs tanú	NYITOTT					magyar_sor	rafe:377,magyar_par:3
+angol	H3615	22	1	סְעִפֶֿיהָ		a mai jó, valódi rafe	MAI_JO	158397840bc062f6c9ea9af38ce14ed5.json	סְעִפֶֿיהָ			par	rafe:83
+magyar	H3615	22/szakasz_hu	1	סְעִפֶֿיהָ		a mai jó, valódi rafe	MAI_JO	158397840bc062f6c9ea9af38ce14ed5.json	סְעִפֶֿיהָ			magyar_sor	rafe:378,magyar_par:22
+magyar	H3615	teljes/forditas_hu	1	סְעִפֶֿיהָ		a mai jó, valódi rafe	MAI_JO	158397840bc062f6c9ea9af38ce14ed5.json	סְעִפֶֿיהָ			magyar_sor	rafe:379,magyar_par:22
+angol	H3651	10	1	כִּיכֵֿןוַיִּרְאוּ		nincs tanú	NYITOTT					par	kotesek:39
+angol	H3651	22	1	יֵאָמַ֔רעלכֿן		nincs tanú	NYITOTT					par	rafe:84
+angol	H3651	24	1	וְכֵןכְּֿ		nincs tanú	NYITOTT					par	rafe:85
+magyar	H3651	10/szakasz_hu	1	כִּיכֵֿןוַיִּרְאוּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:10
+magyar	H3651	22/szakasz_hu	1	יֵאָמַ֔רעלכֿן		nincs tanú	NYITOTT					magyar_sor	rafe:380,magyar_par:22
+magyar	H3651	23/szakasz_hu	1	וְכֵןכְּֿ		nincs tanú	NYITOTT					magyar_sor	rafe:381
+magyar	H3651	teljes/forditas_hu	1	וְכֵןכְּֿ		nincs tanú	NYITOTT					magyar_sor	rafe:382,magyar_par:24
+magyar	H3651	teljes/forditas_hu	1	יֵאָמַ֔רעלכֿן		nincs tanú	NYITOTT					magyar_sor	rafe:383,magyar_par:22
+magyar	H3651	teljes/forditas_hu	1	כִּיכֵֿןוַיִּרְאוּ		nincs tanú	NYITOTT					magyar_sor	kotesek:103,magyar_par:10
+angol	H3669	5	1	׳מֶלֶךְעֲֿרָדהַכּ		nincs tanú	NYITOTT					par	kotesek:40
+magyar	H3669	teljes/forditas_hu	1	׳מֶלֶךְעֲֿרָדהַכּ		nincs tanú	NYITOTT					magyar_sor	kotesek:121,magyar_par:5
+angol	H3671	2	1	כַּנְפָֿא		a mai jó, valódi rafe	MAI_JO	47f222fc3f36aa621ac153129651da58.json	כַּנְפָֿא			par	rafe:86
+magyar	H3671	2/szakasz_hu	1	כַּנְפָֿא		a mai jó, valódi rafe	MAI_JO	47f222fc3f36aa621ac153129651da58.json	כַּנְפָֿא			magyar_sor	rafe:384,magyar_par:2
+magyar	H3671	teljes/forditas_hu	1	כַּנְפָֿא		a mai jó, valódi rafe	MAI_JO	47f222fc3f36aa621ac153129651da58.json	כַּנְפָֿא			magyar_sor	rafe:385,magyar_par:2
+angol	H3672	2	1	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					par	rafe:88
+angol	H3672	2	2	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					par	rafe:87
+angol	H3672	4	1	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					par	rafe:89
+magyar	H3672	2/szakasz_hu	1	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:387,magyar_par:2
+magyar	H3672	2/szakasz_hu	2	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:386,magyar_par:2
+magyar	H3672	4/szakasz_hu	1	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:388,magyar_par:4
+magyar	H3672	sz2/forditas_hu	1	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:390,magyar_par:2
+magyar	H3672	sz2/forditas_hu	2	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:389,magyar_par:2
+magyar	H3672	sz4/forditas_hu	1	ִכּנְַֿרוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:391,magyar_par:4
+angol	H3678	7	1	עַֿ		nincs tanú	NYITOTT					par	rafe:90
+angol	H3678	7	1	׳עַלכֿ		nincs tanú	NYITOTT					par	rafe:91
+magyar	H3678	7/szakasz_hu	1	עַֿ		nincs tanú	NYITOTT					magyar_sor	rafe:392,magyar_par:7
+magyar	H3678	7/szakasz_hu	1	׳עַלכֿ		nincs tanú	NYITOTT					magyar_sor	rafe:393,magyar_par:7
+magyar	H3678	teljes/forditas_hu	1	עַֿ		nincs tanú	NYITOTT					magyar_sor	rafe:394,magyar_par:7
+magyar	H3678	teljes/forditas_hu	1	׳עַלכֿ		nincs tanú	NYITOTT					magyar_sor	rafe:395,magyar_par:7
+angol	H3722	12	1	עלשֿׁגגתוֺ	על שׁגגתוֺ	csak vers	NYITOTT			3Móz 5:18	עַ֣ל שִׁגְגָת֧וֹ	par	kotesek:220,cserek:bdb_pr-16266
+angol	H3722	17	1	לָכֶםאִםיְֿכֻפַּר		nincs tanú	NYITOTT					par	kotesek:221
+angol	H3722	19	1	אִםֿ		nincs tanú	NYITOTT					par	kotesek:41
+magyar	H3722	12/szakasz_hu	1	עלשֿׁגגתוֺ	על שׁגגתוֺ	csak vers	NYITOTT			3Móz 5:18	עַ֣ל שִׁגְגָת֧וֹ	magyar_sor	magyar_par:12
+magyar	H3722	17/szakasz_hu	1	לָכֶםאִםיְֿכֻפַּר		nincs tanú	NYITOTT					magyar_sor	magyar_par:17
+magyar	H3722	19/szakasz_hu	1	אִםֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:19
+magyar	H3722	sz12/forditas_hu	1	עלשֿׁגגתוֺ	על שׁגגתוֺ	csak vers	NYITOTT			3Móz 5:18	עַ֣ל שִׁגְגָת֧וֹ	magyar_sor	kotesek:286,cserek:bdb_pr-54351,magyar_par:12
+magyar	H3722	sz17/forditas_hu	1	לָכֶםאִםיְֿכֻפַּר		nincs tanú	NYITOTT					magyar_sor	kotesek:287,magyar_par:17
+magyar	H3722	sz19/forditas_hu	1	אִםֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:142,magyar_par:19
+magyar	H3722	teljes/forditas_hu	1	אִםֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:118
+magyar	H3722	teljes/forditas_hu	1	עלשֿׁגגתוֺ	על שׁגגתוֺ	csak vers	NYITOTT			3Móz 5:18	עַ֣ל שִׁגְגָת֧וֹ	magyar_sor	cserek:bdb_pr-48331
+angol	H3733	2	1	בְּכַרהַֿגָּמָל	בְּכַר הַגָּמָל	csak vers	NYITOTT			1Móz 31:34	בְּכַ֥ר הַגָּמָ֖ל	par	kotesek:222,cserek:bdb_pr-16333
+magyar	H3733	2/szakasz_hu	1	בְּכַרהַֿגָּמָל	בְּכַר הַגָּמָל	csak vers	NYITOTT			1Móz 31:34	בְּכַ֥ר הַגָּמָ֖ל	magyar_sor	magyar_par:2
+magyar	H3733	sz2/forditas_hu	1	בְּכַרהַֿגָּמָל	בְּכַר הַגָּמָל	csak vers	NYITOTT			1Móz 31:34	בְּכַ֥ר הַגָּמָ֖ל	magyar_sor	kotesek:292,cserek:bdb_pr-57352,magyar_par:2
+angol	H3742	3	0	וַיִּרְכַּב עַל־כְּרוּב		nincs tanú	NYITOTT						cserek:bdb_pr-16359
+magyar	H3742	sz3/forditas_hu	0	וַיִּרְכַּב עַל־כְּרוּב		nincs tanú	NYITOTT					magyar_sor	cserek:bdb_pr-54423
+magyar	H3742	teljes/forditas_hu	0	וַיִּרְכַּב עַל־כְּרוּב		nincs tanú	NYITOTT					magyar_sor	cserek:bdb_pr-48645
+angol	H3789	7	1	אֶלֿׅ		nincs tanú	NYITOTT					par	rafe:92
+magyar	H3789	7/szakasz_hu	1	אֶלֿׅ		nincs tanú	NYITOTT					magyar_sor	magyar_par:7
+magyar	H3789	sz7/forditas_hu	1	אֶלֿׅ		nincs tanú	NYITOTT					magyar_sor	magyar_par:7
+magyar	H3789	sz8/forditas_hu	1	אֶתהָֿאָרֶץ	אֶת־הָאָרֶץ	két tanú	KOT	72d6513df25942c7fdc25fb3f7af8a65.json	אֶת־הָאָרֶץ	Bír 18:9	אֶת הָאָ֔רֶץ	magyar_sor	kotesek:285,cserek:bdb_pr-53997
+angol	H3864	2	1	לֻבִֿים		a mai jó, valódi rafe	MAI_JO	eb84e97e3d3634447c140b212978bbb5.json	לֻבִֿים			par	kotesek:223
+angol	H3864	3	1	כֻּשִֿׁים		nincs tanú	NYITOTT					par	rafe:93
+magyar	H3864	2/szakasz_hu	1	לֻבִֿים		a mai jó, valódi rafe	MAI_JO	eb84e97e3d3634447c140b212978bbb5.json	לֻבִֿים			magyar_sor	magyar_par:2
+magyar	H3864	3/szakasz_hu	1	כֻּשִֿׁים		nincs tanú	NYITOTT					magyar_sor	rafe:396,magyar_par:3
+magyar	H3864	sz2/forditas_hu	1	לֻבִֿים		a mai jó, valódi rafe	MAI_JO	eb84e97e3d3634447c140b212978bbb5.json	לֻבִֿים			magyar_sor	kotesek:302,magyar_par:2
+magyar	H3864	sz3/forditas_hu	1	כֻּשִֿׁים		nincs tanú	NYITOTT					magyar_sor	rafe:397,magyar_par:3
+angol	H3894	2	1	וּלְחֻמֿם		nincs tanú	NYITOTT					par	rafe:94
+magyar	H3894	2/szakasz_hu	1	וּלְחֻמֿם		nincs tanú	NYITOTT					magyar_sor	rafe:398,magyar_par:2
+magyar	H3894	sz2/forditas_hu	1	וּלְחֻמֿם		nincs tanú	NYITOTT					magyar_sor	rafe:399,magyar_par:2
+angol	H3947	30	1	לְֻקָֿחָהֿ		nincs tanú	NYITOTT					par	rafe:95
+angol	H3947	8	1	׳כִּילֿ		nincs tanú	NYITOTT					par	rafe:96
+magyar	H3947	30/szakasz_hu	1	לְֻקָֿחָהֿ		nincs tanú	NYITOTT					magyar_sor	rafe:400,magyar_par:30
+magyar	H3947	8/szakasz_hu	1	׳כִּילֿ		nincs tanú	NYITOTT					magyar_sor	rafe:401,magyar_par:8
+magyar	H3947	sz30/forditas_hu	1	לְֻקָֿחָהֿ		nincs tanú	NYITOTT					magyar_sor	rafe:402,magyar_par:30
+magyar	H3947	sz8/forditas_hu	1	׳כִּילֿ		nincs tanú	NYITOTT					magyar_sor	rafe:403,magyar_par:8
+magyar	H3947	teljes/forditas_hu	1	לְֻקָֿחָהֿ		nincs tanú	NYITOTT					magyar_sor	rafe:404
+magyar	H3947	teljes/forditas_hu	1	׳כִּילֿ		nincs tanú	NYITOTT					magyar_sor	rafe:405
+angol	H3952	4	1	הַמְֿלַקְקִים		nincs tanú	NYITOTT					par	rafe:97
+magyar	H3952	4/szakasz_hu	1	הַמְֿלַקְקִים		nincs tanú	NYITOTT					magyar_sor	rafe:406,magyar_par:4
+magyar	H3952	sz4/forditas_hu	1	הַמְֿלַקְקִים		nincs tanú	NYITOTT					magyar_sor	rafe:407,magyar_par:4
+angol	H3963	2	1	׳חֹמֶרשְֿׂעֹרִים	׳חֹמֶר שְׂעֹרִים	csak vers	NYITOTT			Hós 3:2	וְחֹ֥מֶר שְׂעֹרִ֖ים	par	kotesek:224,cserek:bdb_pr-17520
+magyar	H3963	2/szakasz_hu	1	׳חֹמֶרשְֿׂעֹרִים	׳חֹמֶר שְׂעֹרִים	csak vers	NYITOTT			Hós 3:2	וְחֹ֥מֶר שְׂעֹרִ֖ים	magyar_sor	magyar_par:2
+magyar	H3963	sz2/forditas_hu	1	׳חֹמֶרשְֿׂעֹרִים	׳חֹמֶר שְׂעֹרִים	csak vers	NYITOTT			Hós 3:2	וְחֹ֥מֶר שְׂעֹרִ֖ים	magyar_sor	kotesek:320,cserek:bdb_pr-63289,magyar_par:2
+angol	H3966	6	1	׳עַדמֿ		nincs tanú	NYITOTT					par	rafe:98
+magyar	H3966	6/szakasz_hu	1	׳עַדמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:408,magyar_par:6
+magyar	H3966	teljes/forditas_hu	1	׳עַדמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:409,magyar_par:6
+angol	H4018	2	1	הִמְֿבַשְּׁלִים		nincs tanú	NYITOTT					par	rafe:99
+magyar	H4018	2/szakasz_hu	1	הִמְֿבַשְּׁלִים		nincs tanú	NYITOTT					magyar_sor	rafe:410,magyar_par:2
+magyar	H4018	sz2/forditas_hu	1	הִמְֿבַשְּׁלִים		nincs tanú	NYITOTT					magyar_sor	rafe:411,magyar_par:2
+angol	H4065	2	1	מַשְֿׂאוֺת		nincs tanú	NYITOTT					par	rafe:100
+magyar	H4065	2/szakasz_hu	1	מַשְֿׂאוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:412,magyar_par:2
+magyar	H4065	sz2/forditas_hu	1	מַשְֿׂאוֺת		nincs tanú	NYITOTT					magyar_sor	rafe:413,magyar_par:2
+angol	H4098	2	1	מְדֻשָֿׁה		nincs tanú	NYITOTT					par	kotesek:42
+angol	H4098	2	1	מְדֻשָֿׁתִי		nincs tanú	NYITOTT					par	rafe:101
+magyar	H4098	2/szakasz_hu	1	מְדֻשָֿׁה		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H4098	2/szakasz_hu	1	מְדֻשָֿׁתִי		nincs tanú	NYITOTT					magyar_sor	rafe:414,magyar_par:2
+magyar	H4098	sz2/forditas_hu	1	מְדֻשָֿׁה		nincs tanú	NYITOTT					magyar_sor	kotesek:188,magyar_par:2
+magyar	H4098	sz2/forditas_hu	1	מְדֻשָֿׁתִי		nincs tanú	NYITOTT					magyar_sor	rafe:415,magyar_par:2
+angol	H4136	9	1	אלמֿול	אל־מול	két tanú	KOT	6b5b8b5b010fe3372c9cf5e7a4d80649.json	אֶל־מוּל	Józs 8:33	אֶל מ֣וּל	alak_nincs	kotesek:225,cserek:bdb_pr-18120
+angol	H4136	9	1	וְאַליִֿרְעוּ	וְאַל־יִרְעוּ	csak Sefaria	NYITOTT	6b5b8b5b010fe3372c9cf5e7a4d80649.json	וְאַל־יִרְעוּ			alak_nincs	kotesek:226,cserek:bdb_pr-18120
+angol	H4166	3	1	בְּמֻעַֿקְתּוֺ		nincs tanú	NYITOTT					par	rafe:102
+magyar	H4166	3/szakasz_hu	1	בְּמֻעַֿקְתּוֺ		nincs tanú	NYITOTT					magyar_sor	rafe:416,magyar_par:3
+magyar	H4166	sz3/forditas_hu	1	בְּמֻעַֿקְתּוֺ		nincs tanú	NYITOTT					magyar_sor	rafe:417,magyar_par:3
+angol	H4196	2	1	מדֿבח		a mai jó, valódi rafe	MAI_JO	fcd4bb3014806816f306924c88058962.json	מדֿבח			par	rafe:103
+magyar	H4196	2/szakasz_hu	1	מדֿבח		a mai jó, valódi rafe	MAI_JO	fcd4bb3014806816f306924c88058962.json	מדֿבח			magyar_sor	rafe:418,magyar_par:2
+magyar	H4196	teljes/forditas_hu	1	מדֿבח		a mai jó, valódi rafe	MAI_JO	fcd4bb3014806816f306924c88058962.json	מדֿבח			magyar_sor	rafe:419,magyar_par:2
+angol	H4210	2	1	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:104
+angol	H4210	2	1	לַמְֿנַצֵּחַמַ֗֗֗שְׂכִּיל		nincs tanú	NYITOTT					par	rafe:110
+angol	H4210	2	1	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	két tanú	KOT	a8b783559b6000e0e5778cda259c7a68.json	לַמְֿנַצֵּחַ לבני־קרח	Zsolt 85:1	לַמְנַצֵּ֬חַ לִבְנֵי קֹ֬רַח	par	rafe:111
+angol	H4210	2	1	׳לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:112
+angol	H4210	2	1	׳לַמְֿנַצֵּחַמ֗֗֗		nincs tanú	NYITOTT					par	rafe:113
+angol	H4210	2	3	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:107
+angol	H4210	2	4	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:108
+angol	H4210	2	6	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:106
+angol	H4210	2	8	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:105
+angol	H4210	2	9	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					par	rafe:109
+magyar	H4210	2/szakasz_hu	1	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:420,magyar_par:2
+magyar	H4210	2/szakasz_hu	1	לַמְֿנַצֵּחַמַ֗֗֗שְׂכִּיל		nincs tanú	NYITOTT					magyar_sor	rafe:426,magyar_par:2
+magyar	H4210	2/szakasz_hu	1	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	két tanú	KOT	a8b783559b6000e0e5778cda259c7a68.json	לַמְֿנַצֵּחַ לבני־קרח	Zsolt 85:1	לַמְנַצֵּ֬חַ לִבְנֵי קֹ֬רַח	magyar_sor	rafe:427,magyar_par:2
+magyar	H4210	2/szakasz_hu	1	׳לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:428,magyar_par:2
+magyar	H4210	2/szakasz_hu	1	׳לַמְֿנַצֵּחַמ֗֗֗		nincs tanú	NYITOTT					magyar_sor	rafe:429,magyar_par:2
+magyar	H4210	2/szakasz_hu	3	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:424,magyar_par:2
+magyar	H4210	2/szakasz_hu	4	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:425,magyar_par:2
+magyar	H4210	2/szakasz_hu	6	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:423,magyar_par:2
+magyar	H4210	2/szakasz_hu	8	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:421,magyar_par:2
+magyar	H4210	2/szakasz_hu	9	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:422,magyar_par:2
+magyar	H4210	teljes/forditas_hu	1	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:430,magyar_par:2
+magyar	H4210	teljes/forditas_hu	1	לַמְֿנַצֵּחַמַ֗֗֗שְׂכִּיל		nincs tanú	NYITOTT					magyar_sor	rafe:436,magyar_par:2
+magyar	H4210	teljes/forditas_hu	1	למנצחל֗֗֗בניקֿרח	למנצח ל֗֗֗בני־קרח	két tanú	KOT	a8b783559b6000e0e5778cda259c7a68.json	לַמְֿנַצֵּחַ לבני־קרח	Zsolt 85:1	לַמְנַצֵּ֬חַ לִבְנֵי קֹ֬רַח	magyar_sor	rafe:437,magyar_par:2
+magyar	H4210	teljes/forditas_hu	1	׳לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:438,magyar_par:2
+magyar	H4210	teljes/forditas_hu	1	׳לַמְֿנַצֵּחַמ֗֗֗		nincs tanú	NYITOTT					magyar_sor	rafe:439,magyar_par:2
+magyar	H4210	teljes/forditas_hu	3	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:434,magyar_par:2
+magyar	H4210	teljes/forditas_hu	4	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:435,magyar_par:2
+magyar	H4210	teljes/forditas_hu	6	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:433,magyar_par:2
+magyar	H4210	teljes/forditas_hu	8	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:431,magyar_par:2
+magyar	H4210	teljes/forditas_hu	9	לַמְֿנַצֵּחַ		nincs tanú	NYITOTT					magyar_sor	rafe:432,magyar_par:2
+angol	H4217	7	1	עַדמִֿזְ		nincs tanú	NYITOTT					par	kotesek:43
+magyar	H4217	7/szakasz_hu	1	עַדמִֿזְ		nincs tanú	NYITOTT					magyar_sor	magyar_par:7
+magyar	H4217	sz7/forditas_hu	1	עַדמִֿזְ		nincs tanú	NYITOTT					magyar_sor	kotesek:143,magyar_par:7
+magyar	H4217	teljes/forditas_hu	1	עַדמִֿזְ		nincs tanú	NYITOTT					magyar_sor	kotesek:120
+angol	H4238	3	1	חדֿית		nincs tanú	NYITOTT					par	rafe:114
+magyar	H4238	3/szakasz_hu	1	חדֿית		nincs tanú	NYITOTT					magyar_sor	rafe:440,magyar_par:3
+magyar	H4238	sz3/forditas_hu	1	חדֿית		nincs tanú	NYITOTT					magyar_sor	rafe:441,magyar_par:3
+angol	H4261	2	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					par	rafe:115
+magyar	H4261	2/szakasz_hu	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					magyar_sor	rafe:442,magyar_par:2
+magyar	H4261	sz2/forditas_hu	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					magyar_sor	rafe:443,magyar_par:2
+angol	H4272	2	1	מחֿץֿ		nincs tanú	NYITOTT					par	rafe:116
+magyar	H4272	2/szakasz_hu	1	מחֿץֿ		nincs tanú	NYITOTT					magyar_sor	rafe:444,magyar_par:2
+magyar	H4272	sz2/forditas_hu	1	מחֿץֿ		nincs tanú	NYITOTT					magyar_sor	rafe:445,magyar_par:2
+angol	H4277	4	1	מחֿר		nincs tanú	NYITOTT					par	rafe:117
+magyar	H4277	4/szakasz_hu	1	מחֿר		nincs tanú	NYITOTT					magyar_sor	rafe:446,magyar_par:4
+magyar	H4277	sz4/forditas_hu	1	מחֿר		nincs tanú	NYITOTT					magyar_sor	rafe:447,magyar_par:4
+angol	H4290	2	1	אִםבַּֿמּ׳	אִם בַּמּ׳	csak vers	NYITOTT			2Móz 22:1	אִם בַּמַּחְתֶּ֛רֶת	par	kotesek:44,kotesek:227
+magyar	H4290	2/szakasz_hu	1	אִםבַּֿמּ׳	אִם בַּמּ׳	csak vers	NYITOTT			2Móz 22:1	אִם בַּמַּחְתֶּ֛רֶת	magyar_sor	magyar_par:2
+magyar	H4290	sz2/forditas_hu	1	אִםבַּֿמּ׳	אִם בַּמּ׳	csak vers	NYITOTT			2Móz 22:1	אִם בַּמַּחְתֶּ֛רֶת	magyar_sor	kotesek:179,kotesek:311,magyar_par:2
+angol	H4329	2	1	מוּסַחהַֿשַּׁכָּת		nincs tanú	NYITOTT					par	rafe:118
+magyar	H4329	2/szakasz_hu	1	מוּסַחהַֿשַּׁכָּת		nincs tanú	NYITOTT					magyar_sor	rafe:448,magyar_par:2
+magyar	H4329	sz2/forditas_hu	1	מוּסַחהַֿשַּׁכָּת		nincs tanú	NYITOTT					magyar_sor	rafe:449,magyar_par:2
+angol	H4365	3	1	עַלפְּֿנֵימּמַיִם		nincs tanú	NYITOTT					par	kotesek:45
+magyar	H4365	3/szakasz_hu	1	עַלפְּֿנֵימּמַיִם		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H4365	sz3/forditas_hu	1	עַלפְּֿנֵימּמַיִם		nincs tanú	NYITOTT					magyar_sor	kotesek:170,magyar_par:3
+angol	H4379	2	1	מִכְרֵדהמֶֿלַךְ		nincs tanú	NYITOTT					par	rafe:119
+magyar	H4379	2/szakasz_hu	1	מִכְרֵדהמֶֿלַךְ		nincs tanú	NYITOTT					magyar_sor	rafe:450,magyar_par:2
+magyar	H4379	sz2/forditas_hu	1	מִכְרֵדהמֶֿלַךְ		nincs tanú	NYITOTT					magyar_sor	rafe:451,magyar_par:2
+angol	H4427	3	1	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	két tanú	KOT	596735702af1203256c12ebdaf46ffaa.json	בְּכֹל אֲשֶׁר־תְּאַוֶּה	2Sám 3:21	בְּכֹ֥ל אֲשֶׁר תְּאַוֶּ֖ה	par	rafe:120
+magyar	H4427	3/szakasz_hu	1	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	két tanú	KOT	596735702af1203256c12ebdaf46ffaa.json	בְּכֹל אֲשֶׁר־תְּאַוֶּה	2Sám 3:21	בְּכֹ֥ל אֲשֶׁר תְּאַוֶּ֖ה	magyar_sor	rafe:452,magyar_par:3
+magyar	H4427	teljes/forditas_hu	1	בְּכֹלאֲשֶׁרתְּֿאַוֶּה	בְּכֹל אֲשֶׁר־תְּאַוֶּה	két tanú	KOT	596735702af1203256c12ebdaf46ffaa.json	בְּכֹל אֲשֶׁר־תְּאַוֶּה	2Sám 3:21	בְּכֹ֥ל אֲשֶׁר תְּאַוֶּ֖ה	magyar_sor	rafe:453,magyar_par:3
+angol	H4458	2	1	עַלהַֿמ		nincs tanú	NYITOTT					par	kotesek:46
+magyar	H4458	2/szakasz_hu	1	עַלהַֿמ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H4458	sz2/forditas_hu	1	עַלהַֿמ		nincs tanú	NYITOTT					magyar_sor	kotesek:183,magyar_par:2
+angol	H4471	9	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					par	rafe:121
+magyar	H4471	9/szakasz_hu	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					magyar_sor	rafe:454,magyar_par:9
+magyar	H4471	sz9/forditas_hu	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					magyar_sor	rafe:455,magyar_par:9
+angol	H4477	2	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					par	rafe:122
+magyar	H4477	2/szakasz_hu	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					magyar_sor	rafe:456,magyar_par:2
+magyar	H4477	sz2/forditas_hu	1	מַמְתַֿקִּים		nincs tanú	NYITOTT					magyar_sor	rafe:457,magyar_par:2
+angol	H4480	28	1	וְעַדבֶּֿן		nincs tanú	NYITOTT					par	kotesek:48
+angol	H4480	32	1	גםֿ		nincs tanú	NYITOTT					par	kotesek:49
+angol	H4480	33	1	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	csak vers	NYITOTT			1Móz 37:3	מִכָּל בָּנָ֔יו	par	kotesek:229,cserek:bdb_pr-19537
+angol	H4480	39	0	חָלִילָהלִֿי		a mai szövegben nem áll	NYITOTT						kotesek:230
+angol	H4480	39	1	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	csak vers	NYITOTT			Zsolt 49:15	מִזְּבֻ֥ל לֽוֹ	par	kotesek:231,cserek:bdb_pr-19585
+angol	H4480	8	1	אתֿ		nincs tanú	NYITOTT					par	kotesek:47
+angol	H4480	9	0	מכלהֿעמים		a mai szövegben nem áll	NYITOTT						kotesek:228
+magyar	H4480	28/szakasz_hu	1	וְעַדבֶּֿן		nincs tanú	NYITOTT					magyar_sor	magyar_par:28
+magyar	H4480	32/szakasz_hu	1	גםֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:32
+magyar	H4480	33/szakasz_hu	1	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	csak vers	NYITOTT			1Móz 37:3	מִכָּל בָּנָ֔יו	magyar_sor	magyar_par:33
+magyar	H4480	39/szakasz_hu	1	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	csak vers	NYITOTT			Zsolt 49:15	מִזְּבֻ֥ל לֽוֹ	magyar_sor	magyar_par:39
+magyar	H4480	8/szakasz_hu	1	אתֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:8
+magyar	H4480	sz28/forditas_hu	1	וְעַדבֶּֿן		nincs tanú	NYITOTT					magyar_sor	kotesek:136,magyar_par:28
+magyar	H4480	sz32/forditas_hu	1	גםֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:137,magyar_par:32
+magyar	H4480	sz33/forditas_hu	1	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	csak vers	NYITOTT			1Móz 37:3	מִכָּל בָּנָ֔יו	magyar_sor	kotesek:281,cserek:bdb_pr-53023,magyar_par:33
+magyar	H4480	sz39/forditas_hu	0	חָלִילָהלִֿי		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:282
+magyar	H4480	sz39/forditas_hu	1	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	csak vers	NYITOTT			Zsolt 49:15	מִזְּבֻ֥ל לֽוֹ	magyar_sor	kotesek:283,cserek:bdb_pr-53047,magyar_par:39
+magyar	H4480	sz8/forditas_hu	1	אתֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:135,magyar_par:8
+magyar	H4480	sz9/forditas_hu	0	מכלהֿעמים		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:280
+magyar	H4480	teljes/forditas_hu	1	אתֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:100
+magyar	H4480	teljes/forditas_hu	1	גםֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:102
+magyar	H4480	teljes/forditas_hu	1	וְעַדבֶּֿן		nincs tanú	NYITOTT					magyar_sor	kotesek:101
+magyar	H4480	teljes/forditas_hu	1	מִזְּבֻללֿוֺ	מִזְּבֻל לוֺ	csak vers	NYITOTT			Zsolt 49:15	מִזְּבֻ֥ל לֽוֹ	magyar_sor	cserek:bdb_pr-41579
+magyar	H4480	teljes/forditas_hu	1	מִכָּלבָּֿנָיו	מִכָּל בָּנָיו	csak vers	NYITOTT			1Móz 37:3	מִכָּל בָּנָ֔יו	magyar_sor	cserek:bdb_pr-41556
+angol	H4519	5	1	הַמְֿ׳		nincs tanú	NYITOTT					par	rafe:123
+angol	H4519	5	2	הַמְֿ׳		nincs tanú	NYITOTT					par	rafe:123
+magyar	H4519	5/szakasz_hu	1	הַמְֿ׳		nincs tanú	NYITOTT					magyar_sor	rafe:458,magyar_par:5
+magyar	H4519	5/szakasz_hu	2	הַמְֿ׳		nincs tanú	NYITOTT					magyar_sor	rafe:458,magyar_par:5
+magyar	H4519	teljes/forditas_hu	1	הַמְֿ׳		nincs tanú	NYITOTT					magyar_sor	rafe:459,magyar_par:5
+magyar	H4519	teljes/forditas_hu	2	הַמְֿ׳		nincs tanú	NYITOTT					magyar_sor	rafe:459,magyar_par:5
+angol	H4520	2	1	הַמְֿ׳		nincs tanú	NYITOTT					par	rafe:124
+magyar	H4520	2/szakasz_hu	1	הַמְֿ׳		nincs tanú	NYITOTT					magyar_sor	rafe:460,magyar_par:2
+magyar	H4520	sz2/forditas_hu	1	הַמְֿ׳		nincs tanú	NYITOTT					magyar_sor	rafe:461,magyar_par:2
+angol	H4540	2	1	מְסֻכָֿה		nincs tanú	NYITOTT					par	rafe:125
+angol	H4540	2	1	מְסֻכָֿתָ֑ךָ		nincs tanú	NYITOTT					par	rafe:126
+magyar	H4540	2/szakasz_hu	1	מְסֻכָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:462,magyar_par:2
+magyar	H4540	2/szakasz_hu	1	מְסֻכָֿתָ֑ךָ		nincs tanú	NYITOTT					magyar_sor	rafe:463,magyar_par:2
+magyar	H4540	sz2/forditas_hu	1	מְסֻכָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:464,magyar_par:2
+magyar	H4540	sz2/forditas_hu	1	מְסֻכָֿתָ֑ךָ		nincs tanú	NYITOTT					magyar_sor	rafe:465,magyar_par:2
+angol	H4714	5	1	׳יָםמֿ		nincs tanú	NYITOTT					par	rafe:127
+magyar	H4714	5/szakasz_hu	1	׳יָםמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:466,magyar_par:5
+magyar	H4714	teljes/forditas_hu	1	׳יָםמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:467,magyar_par:5
+angol	H4727	2	1	מִקַּחשֹֿׁחַד	מִקַּח שֹׁחַד	csak vers	NYITOTT			2Krón 19:7	וּמִקַּח שֹֽׁחַד	par	rafe:128
+magyar	H4727	2/szakasz_hu	1	מִקַּחשֹֿׁחַד	מִקַּח שֹׁחַד	csak vers	NYITOTT			2Krón 19:7	וּמִקַּח שֹֽׁחַד	magyar_sor	rafe:468,magyar_par:2
+magyar	H4727	sz2/forditas_hu	1	מִקַּחשֹֿׁחַד	מִקַּח שֹׁחַד	csak vers	NYITOTT			2Krón 19:7	וּמִקַּח שֹֽׁחַד	magyar_sor	rafe:469,magyar_par:2
+angol	H4758	5	1	׳לֹאמֿ		nincs tanú	NYITOTT					par	rafe:129
+magyar	H4758	5/szakasz_hu	1	׳לֹאמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:470,magyar_par:5
+magyar	H4758	teljes/forditas_hu	1	׳לֹאמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:471,magyar_par:5
+angol	H4800	2	1	מֶרְחֲבֵיאֶֿרֶץ	מֶרְחֲבֵי אֶרֶץ	csak vers	NYITOTT			Hab 1:6	לְמֶרְחֲבֵי אֶ֔רֶץ	par	rafe:130
+magyar	H4800	2/szakasz_hu	1	מֶרְחֲבֵיאֶֿרֶץ	מֶרְחֲבֵי אֶרֶץ	csak vers	NYITOTT			Hab 1:6	לְמֶרְחֲבֵי אֶ֔רֶץ	magyar_sor	rafe:472,magyar_par:2
+magyar	H4800	sz2/forditas_hu	1	מֶרְחֲבֵיאֶֿרֶץ	מֶרְחֲבֵי אֶרֶץ	csak vers	NYITOTT			Hab 1:6	לְמֶרְחֲבֵי אֶ֔רֶץ	magyar_sor	rafe:473,magyar_par:2
+angol	H4803	12	1	מְרִיבַֿ֫עַל		nincs tanú	NYITOTT					par	kotesek:51
+angol	H4803	12	1	מְרִיבבַּֿ֫עַל		nincs tanú	NYITOTT					par	kotesek:50
+magyar	H4803	12/szakasz_hu	1	מְרִיבַֿ֫עַל		nincs tanú	NYITOTT					magyar_sor	magyar_par:12
+magyar	H4803	12/szakasz_hu	1	מְרִיבבַּֿ֫עַל		nincs tanú	NYITOTT					magyar_sor	magyar_par:12
+magyar	H4803	sz12/forditas_hu	1	מְרִיבַֿ֫עַל		nincs tanú	NYITOTT					magyar_sor	kotesek:152,magyar_par:12
+magyar	H4803	sz12/forditas_hu	1	מְרִיבבַּֿ֫עַל		nincs tanú	NYITOTT					magyar_sor	kotesek:151,magyar_par:12
+angol	H4839	2	0	וְאֶתהַֿמָּרָק		a mai szövegben nem áll	NYITOTT						kotesek:232
+magyar	H4839	sz2/forditas_hu	0	וְאֶתהַֿמָּרָק		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:304
+angol	H4856	2	1	מִקַּחשֹֿׁחַד	מִקַּח שֹׁחַד	csak vers	NYITOTT			2Krón 19:7	וּמִקַּח שֹֽׁחַד	par	rafe:131
+magyar	H4856	2/szakasz_hu	1	מִקַּחשֹֿׁחַד	מִקַּח שֹׁחַד	csak vers	NYITOTT			2Krón 19:7	וּמִקַּח שֹֽׁחַד	magyar_sor	rafe:474,magyar_par:2
+magyar	H4856	sz2/forditas_hu	1	מִקַּחשֹֿׁחַד	מִקַּח שֹׁחַד	csak vers	NYITOTT			2Krón 19:7	וּמִקַּח שֹֽׁחַד	magyar_sor	rafe:475,magyar_par:2
+angol	H4868	2	1	עַלשְֿׁבִיתָהּ		nincs tanú	NYITOTT					par	kotesek:53
+angol	H4868	2	1	עַלשִֿׁבְתָּהּ		nincs tanú	NYITOTT					par	kotesek:52
+magyar	H4868	2/szakasz_hu	1	עַלשְֿׁבִיתָהּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H4868	2/szakasz_hu	1	עַלשִֿׁבְתָּהּ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H4868	sz2/forditas_hu	1	עַלשְֿׁבִיתָהּ		nincs tanú	NYITOTT					magyar_sor	kotesek:192,magyar_par:2
+magyar	H4868	sz2/forditas_hu	1	עַלשִֿׁבְתָּהּ		nincs tanú	NYITOTT					magyar_sor	kotesek:191,magyar_par:2
+angol	H4872	2	1	׳אֶתמֿ		nincs tanú	NYITOTT					par	rafe:132
+magyar	H4872	2/szakasz_hu	1	׳אֶתמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:476,magyar_par:2
+magyar	H4872	teljes/forditas_hu	1	׳אֶתמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:477,magyar_par:2
+angol	H4915	3	1	עַדיָֿםמָשְׁלוֺמִיָּם		nincs tanú	NYITOTT					par	kotesek:54
+magyar	H4915	3/szakasz_hu	1	עַדיָֿםמָשְׁלוֺמִיָּם		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H4915	sz3/forditas_hu	1	עַדיָֿםמָשְׁלוֺמִיָּם		nincs tanú	NYITOTT					magyar_sor	kotesek:180,magyar_par:3
+angol	H4916	5	1	׳בְּכָלמֿ		nincs tanú	NYITOTT					par	rafe:133
+magyar	H4916	5/szakasz_hu	1	׳בְּכָלמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:478,magyar_par:5
+magyar	H4916	sz5/forditas_hu	1	׳בְּכָלמֿ		nincs tanú	NYITOTT					magyar_sor	rafe:479,magyar_par:5
+angol	H4931	7	1	׳עַלמֿ		nincs tanú	NYITOTT					par	kotesek:55
+magyar	H4931	teljes/forditas_hu	1	׳עַלמֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:119,magyar_par:7
+angol	H4950	3	1	מִשְׁקַעמַֿיִם	מִשְׁקַע מַיִם	csak vers	NYITOTT			Ez 34:18	וּמִשְׁקַע מַ֣יִם	par	rafe:134
+magyar	H4950	3/szakasz_hu	1	מִשְׁקַעמַֿיִם	מִשְׁקַע מַיִם	csak vers	NYITOTT			Ez 34:18	וּמִשְׁקַע מַ֣יִם	magyar_sor	rafe:480,magyar_par:3
+magyar	H4950	sz3/forditas_hu	1	מִשְׁקַעמַֿיִם	מִשְׁקַע מַיִם	csak vers	NYITOTT			Ez 34:18	וּמִשְׁקַע מַ֣יִם	magyar_sor	rafe:481,magyar_par:3
+angol	H5006	9	1	אינֿצם		nincs tanú	NYITOTT					par	kotesek:56
+magyar	H5006	9/szakasz_hu	1	אינֿצם		nincs tanú	NYITOTT					magyar_sor	magyar_par:9
+magyar	H5006	sz9/forditas_hu	1	אינֿצם		nincs tanú	NYITOTT					magyar_sor	kotesek:145,magyar_par:9
+angol	H5021	2	1	נְבוּשַׁזְבַֿן		nincs tanú	NYITOTT					par	rafe:135
+magyar	H5021	2/szakasz_hu	1	נְבוּשַׁזְבַֿן		nincs tanú	NYITOTT					magyar_sor	rafe:482,magyar_par:2
+magyar	H5021	sz2/forditas_hu	1	נְבוּשַׁזְבַֿן		nincs tanú	NYITOTT					magyar_sor	rafe:483,magyar_par:2
+angol	H5060	15	1	אֶלֿ		nincs tanú	NYITOTT					par	rafe:136
+magyar	H5060	15/szakasz_hu	1	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:484,magyar_par:15
+magyar	H5060	teljes/forditas_hu	4	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	rafe:485,magyar_par:15
+angol	H5066	8	1	אֶלהַֿמִּוְבֵּךְַ		nincs tanú	NYITOTT					par	kotesek:57
+magyar	H5066	8/szakasz_hu	1	אֶלהַֿמִּוְבֵּךְַ		nincs tanú	NYITOTT					magyar_sor	magyar_par:8
+magyar	H5066	teljes/forditas_hu	1	אֶלהַֿמִּוְבֵּךְַ		nincs tanú	NYITOTT					magyar_sor	kotesek:115,magyar_par:8
+magyar	H5066	teljes/forditas_hu	1	אֶתֿ		a mai jó, valódi rafe	MAI_JO	65e0380edb5d480db2017f4c6b18a76e.json	אֶת			magyar_sor	kotesek:114
+magyar	H5066	teljes/forditas_hu	4	אֶלֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:114
+angol	H5074	10	1	מֻנָֿד		nincs tanú	NYITOTT					par	rafe:137
+magyar	H5074	10/szakasz_hu	1	מֻנָֿד		nincs tanú	NYITOTT					magyar_sor	rafe:486,magyar_par:10
+magyar	H5074	sz10/forditas_hu	1	מֻנָֿד		nincs tanú	NYITOTT					magyar_sor	rafe:487,magyar_par:10
+angol	H5077	5	1	הַמְֿנַדִּים		nincs tanú	NYITOTT					par	rafe:138
+magyar	H5077	5/szakasz_hu	1	הַמְֿנַדִּים		nincs tanú	NYITOTT					magyar_sor	rafe:488,magyar_par:5
+magyar	H5077	sz5/forditas_hu	1	הַמְֿנַדִּים		nincs tanú	NYITOTT					magyar_sor	rafe:489,magyar_par:5
+angol	H5084	2	0	חַרְבּוֺ אֶל־נְדָנָהּ׃		nincs tanú	NYITOTT						cserek:bdb_pr-21928
+magyar	H5084	sz2/forditas_hu	0	חַרְבּוֺ אֶל־נְדָנָהּ׃		nincs tanú	NYITOTT					magyar_sor	cserek:bdb_pr-63290
+angol	H5110	13	1	מֻנָֿד		nincs tanú	NYITOTT					par	rafe:139
+magyar	H5110	13/szakasz_hu	1	מֻנָֿד		nincs tanú	NYITOTT					magyar_sor	rafe:490,magyar_par:13
+magyar	H5110	sz13/forditas_hu	1	מֻנָֿד		nincs tanú	NYITOTT					magyar_sor	rafe:491,magyar_par:13
+angol	H5144	2	1	נדֿר		a mai jó, valódi rafe	MAI_JO	364995f84ae7a7242d63724cd883e259.json	נדֿר			par	rafe:140
+angol	H5144	4	1	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	két tanú	KOT	364995f84ae7a7242d63724cd883e259.json	אֶת־בְּנֵי־יִשׂ׳	3Móz 15:31	אֶת בְּנֵי יִשְׂרָאֵ֖ל	par	kotesek:58
+magyar	H5144	2/szakasz_hu	1	נדֿר		a mai jó, valódi rafe	MAI_JO	364995f84ae7a7242d63724cd883e259.json	נדֿר			magyar_sor	rafe:492,magyar_par:2
+magyar	H5144	4/szakasz_hu	1	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	két tanú	KOT	364995f84ae7a7242d63724cd883e259.json	אֶת־בְּנֵי־יִשׂ׳	3Móz 15:31	אֶת בְּנֵי יִשְׂרָאֵ֖ל	magyar_sor	magyar_par:4
+magyar	H5144	sz2/forditas_hu	1	נדֿר		a mai jó, valódi rafe	MAI_JO	364995f84ae7a7242d63724cd883e259.json	נדֿר			magyar_sor	rafe:493,magyar_par:2
+magyar	H5144	sz4/forditas_hu	1	אֶתבְּֿנֵייִֿשׂ׳	אֶת־בְּנֵי־יִשׂ׳	két tanú	KOT	364995f84ae7a7242d63724cd883e259.json	אֶת־בְּנֵי־יִשׂ׳	3Móz 15:31	אֶת בְּנֵי יִשְׂרָאֵ֖ל	magyar_sor	kotesek:158,magyar_par:4
+angol	H5155	2	1	אֶלהַֿנְּחָלֹת		nincs tanú	NYITOTT					par	kotesek:60
+angol	H5155	2	1	אֶלהַֿנֹּחֶלֶת		nincs tanú	NYITOTT					par	kotesek:59
+magyar	H5155	2/szakasz_hu	1	אֶלהַֿנְּחָלֹת		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H5155	2/szakasz_hu	1	אֶלהַֿנֹּחֶלֶת		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H5155	sz2/forditas_hu	1	אֶלהַֿנְּחָלֹת		nincs tanú	NYITOTT					magyar_sor	kotesek:187,magyar_par:2
+magyar	H5155	sz2/forditas_hu	1	אֶלהַֿנֹּחֶלֶת		nincs tanú	NYITOTT					magyar_sor	kotesek:186,magyar_par:2
+angol	H5203	4	1	פָלהָֿאָרֶץ		nincs tanú	NYITOTT					par	rafe:141
+magyar	H5203	4/szakasz_hu	1	פָלהָֿאָרֶץ		nincs tanú	NYITOTT					magyar_sor	rafe:494,magyar_par:4
+magyar	H5203	sz4/forditas_hu	1	פָלהָֿאָרֶץ		nincs tanú	NYITOTT					magyar_sor	rafe:495,magyar_par:4
+angol	H5226	8	1	אלנֿ		nincs tanú	NYITOTT					par	rafe:142
+magyar	H5226	8/szakasz_hu	1	אלנֿ		nincs tanú	NYITOTT					magyar_sor	rafe:496,magyar_par:8
+magyar	H5226	sz8/forditas_hu	1	אלנֿ		nincs tanú	NYITOTT					magyar_sor	rafe:497,magyar_par:8
+angol	H5296	2	1	׳מְּתִילהַֿנּ		nincs tanú	NYITOTT					par	rafe:143
+magyar	H5296	2/szakasz_hu	1	׳מְּתִילהַֿנּ		nincs tanú	NYITOTT					magyar_sor	rafe:498,magyar_par:2
+magyar	H5296	sz2/forditas_hu	1	׳מְּתִילהַֿנּ		nincs tanú	NYITOTT					magyar_sor	rafe:499,magyar_par:2
+magyar	H5377	sz5/forditas_hu	1	אַליַֿשִּׁאֲךָ	אַל־יַשִּׁאֲךָ	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	אַל־יַשִּׁאֲךָ	2Kir 19:10	אַל יַשִּׁאֲךָ֣	magyar_sor	kotesek:293,cserek:bdb_pr-57396
+angol	H5378	6	1	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	וְלֹא־נָשׁוּ־בִי	Jer 15:10	וְלֹא נָֽשׁוּ בִ֖י	par	rafe:144
+angol	H5378	6	1	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	לֹא־נָשִׁיתִי	Jer 15:10	לֹֽא נָשִׁ֥יתִי	par	rafe:144
+magyar	H5378	6/szakasz_hu	1	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	וְלֹא־נָשׁוּ־בִי	Jer 15:10	וְלֹא נָֽשׁוּ בִ֖י	magyar_sor	rafe:500,magyar_par:6
+magyar	H5378	6/szakasz_hu	1	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	לֹא־נָשִׁיתִי	Jer 15:10	לֹֽא נָשִׁ֥יתִי	magyar_sor	rafe:500,magyar_par:6
+magyar	H5378	sz6/forditas_hu	1	וְלֹאנָֿשׁוּבִֿי	וְלֹא־נָשׁוּ־בִי	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	וְלֹא־נָשׁוּ־בִי	Jer 15:10	וְלֹא נָֽשׁוּ בִ֖י	magyar_sor	rafe:501,magyar_par:6
+magyar	H5378	sz6/forditas_hu	1	לֹאנָֿשִׁיתִי	לֹא־נָשִׁיתִי	két tanú	KOT	481e1ebc34800cfb550bb43edf391a72.json	לֹא־נָשִׁיתִי	Jer 15:10	לֹֽא נָשִׁ֥יתִי	magyar_sor	rafe:501,magyar_par:6
+angol	H5422	3	1	וַתִּתְֿצוּ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	וַתִּתְֿצוּ			par	rafe:145
+angol	H5422	3	1	לִנְתֹֿץ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	לִנְתֹֿץ			par	rafe:146
+angol	H5422	3	1	לִנְתֿוֺץ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	לִנְתֿוֹץ			par	rafe:147
+magyar	H5422	3/szakasz_hu	1	וַתִּתְֿצוּ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	וַתִּתְֿצוּ			magyar_sor	rafe:502,magyar_par:3
+magyar	H5422	3/szakasz_hu	1	לִנְתֹֿץ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	לִנְתֹֿץ			magyar_sor	rafe:503,magyar_par:3
+magyar	H5422	3/szakasz_hu	1	לִנְתֿוֺץ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	לִנְתֿוֹץ			magyar_sor	rafe:504,magyar_par:3
+magyar	H5422	sz3/forditas_hu	1	וַתִּתְֿצוּ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	וַתִּתְֿצוּ			magyar_sor	rafe:505,magyar_par:3
+magyar	H5422	sz3/forditas_hu	1	לִנְתֹֿץ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	לִנְתֹֿץ			magyar_sor	rafe:506,magyar_par:3
+magyar	H5422	sz3/forditas_hu	1	לִנְתֿוֺץ		a mai jó, valódi rafe	MAI_JO	755bfa7d94d6a4dadd15164fd4898dc8.json	לִנְתֿוֹץ			magyar_sor	rafe:507,magyar_par:3
+angol	H5428	3	1	לִנְתֿוֺשׁ		a mai jó, valódi rafe	MAI_JO	43f0077caf43335cd9480be380801252.json	לִנְתֿוֹשׁ			par	rafe:148,rafe:149
+angol	H5428	3	2	לִנְתֿוֺשׁ		a mai jó, valódi rafe	MAI_JO	43f0077caf43335cd9480be380801252.json	לִנְתֿוֹשׁ			par	rafe:148
+magyar	H5428	3/szakasz_hu	1	לִנְתֿוֺשׁ		a mai jó, valódi rafe	MAI_JO	43f0077caf43335cd9480be380801252.json	לִנְתֿוֹשׁ			magyar_sor	rafe:508,rafe:509,magyar_par:3
+magyar	H5428	3/szakasz_hu	2	לִנְתֿוֺשׁ		a mai jó, valódi rafe	MAI_JO	43f0077caf43335cd9480be380801252.json	לִנְתֿוֹשׁ			magyar_sor	rafe:508,magyar_par:3
+magyar	H5428	sz3/forditas_hu	1	לִנְתֿוֺשׁ		a mai jó, valódi rafe	MAI_JO	43f0077caf43335cd9480be380801252.json	לִנְתֿוֹשׁ			magyar_sor	rafe:510,rafe:511,magyar_par:3
+magyar	H5428	sz3/forditas_hu	2	לִנְתֿוֺשׁ		a mai jó, valódi rafe	MAI_JO	43f0077caf43335cd9480be380801252.json	לִנְתֿוֹשׁ			magyar_sor	rafe:510,magyar_par:3
+angol	H5480	3	1	וָאֲסֻכֵֿךְ		a mai jó, valódi rafe	MAI_JO	326f7eaf314b1d9f06915597686ae5b8.json	וָאֲסֻכֵֿךְ			par	rafe:150
+magyar	H5480	3/szakasz_hu	1	וָאֲסֻכֵֿךְ		a mai jó, valódi rafe	MAI_JO	326f7eaf314b1d9f06915597686ae5b8.json	וָאֲסֻכֵֿךְ			magyar_sor	rafe:512,magyar_par:3
+magyar	H5480	sz3/forditas_hu	1	וָאֲסֻכֵֿךְ		a mai jó, valódi rafe	MAI_JO	326f7eaf314b1d9f06915597686ae5b8.json	וָאֲסֻכֵֿךְ			magyar_sor	rafe:513,magyar_par:3
+angol	H5509	4	1	סִגִֿים		a mai jó, valódi rafe	MAI_JO	cee7f2e10022759846d2e449f3804984.json	סִגִּים			par	rafe:151
+magyar	H5509	4/szakasz_hu	1	סִגִֿים		a mai jó, valódi rafe	MAI_JO	cee7f2e10022759846d2e449f3804984.json	סִגִּים			magyar_sor	rafe:514,magyar_par:4
+magyar	H5509	sz4/forditas_hu	1	סִגִֿים		a mai jó, valódi rafe	MAI_JO	cee7f2e10022759846d2e449f3804984.json	סִגִּים			magyar_sor	rafe:515,magyar_par:4
+angol	H5576	3	1	קִרְיַתסַֿנָּה		nincs tanú	NYITOTT					par	kotesek:61
+magyar	H5576	3/szakasz_hu	1	קִרְיַתסַֿנָּה		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H5576	sz3/forditas_hu	1	קִרְיַתסַֿנָּה		nincs tanú	NYITOTT					magyar_sor	kotesek:155,magyar_par:3
+angol	H5578	2	1	חֲצַרסֿוּסִים	חֲצַר סוּסִים	csak vers	NYITOTT			1Krón 4:31	וּבַחֲצַ֣ר סוּסִ֔ים	par	kotesek:62
+magyar	H5578	2/szakasz_hu	1	חֲצַרסֿוּסִים	חֲצַר סוּסִים	csak vers	NYITOTT			1Krón 4:31	וּבַחֲצַ֣ר סוּסִ֔ים	magyar_sor	magyar_par:2
+magyar	H5578	sz2/forditas_hu	1	חֲצַרסֿוּסִים	חֲצַר סוּסִים	csak vers	NYITOTT			1Krón 4:31	וּבַחֲצַ֣ר סוּסִ֔ים	magyar_sor	kotesek:189,magyar_par:2
+angol	H5585	5	1	וּבִסְעִפֵֿי		a mai jó, valódi rafe	MAI_JO	aacc7cb2eb69a46b2967a91c35df6730.json	וּבִסְעִפֵֿי			par	rafe:152
+angol	H5585	6	1	סְעִפֵֿי		a mai jó, valódi rafe	MAI_JO	aacc7cb2eb69a46b2967a91c35df6730.json	סְעִפֵֿי			par	rafe:153
+magyar	H5585	5/szakasz_hu	1	וּבִסְעִפֵֿי		a mai jó, valódi rafe	MAI_JO	aacc7cb2eb69a46b2967a91c35df6730.json	וּבִסְעִפֵֿי			magyar_sor	rafe:516,magyar_par:5
+magyar	H5585	6/szakasz_hu	1	סְעִפֵֿי		a mai jó, valódi rafe	MAI_JO	aacc7cb2eb69a46b2967a91c35df6730.json	סְעִפֵֿי			magyar_sor	rafe:517,magyar_par:6
+magyar	H5585	sz5/forditas_hu	1	וּבִסְעִפֵֿי		a mai jó, valódi rafe	MAI_JO	aacc7cb2eb69a46b2967a91c35df6730.json	וּבִסְעִפֵֿי			magyar_sor	rafe:518,magyar_par:5
+magyar	H5585	sz6/forditas_hu	1	סְעִפֵֿי		a mai jó, valódi rafe	MAI_JO	aacc7cb2eb69a46b2967a91c35df6730.json	סְעִפֵֿי			magyar_sor	rafe:519,magyar_par:6
+angol	H5623	2	1	סַרְגֿוֺן		nincs tanú	NYITOTT					par	rafe:154
+magyar	H5623	2/szakasz_hu	1	סַרְגֿוֺן		nincs tanú	NYITOTT					magyar_sor	rafe:520,magyar_par:2
+magyar	H5623	sz2/forditas_hu	1	סַרְגֿוֺן		nincs tanú	NYITOTT					magyar_sor	rafe:521,magyar_par:2
+angol	H5648	3	1	עַבְדֵֿת		a mai jó, valódi rafe	MAI_JO	0d8553816aee4b2986705d3b5a092a61.json	עֲבַ֑דְתְּ			par	rafe:155
+magyar	H5648	3/szakasz_hu	1	עַבְדֵֿת		a mai jó, valódi rafe	MAI_JO	0d8553816aee4b2986705d3b5a092a61.json	עֲבַ֑דְתְּ			magyar_sor	rafe:522,magyar_par:3
+magyar	H5648	sz3/forditas_hu	1	עַבְדֵֿת		a mai jó, valódi rafe	MAI_JO	0d8553816aee4b2986705d3b5a092a61.json	עֲבַ֑דְתְּ			magyar_sor	rafe:523,magyar_par:3
+angol	H5676	7	1	׳אֶלעֿ		nincs tanú	NYITOTT					par	rafe:156
+magyar	H5676	7/szakasz_hu	1	׳אֶלעֿ		nincs tanú	NYITOTT					magyar_sor	rafe:524,magyar_par:7
+magyar	H5676	teljes/forditas_hu	1	׳אֶלעֿ		nincs tanú	NYITOTT					magyar_sor	rafe:525,magyar_par:7
+angol	H5728	2	1	עֲדֶ֫נָֿה		nincs tanú	NYITOTT					par	rafe:157
+angol	H5728	3	1	עַלהֵֿן		nincs tanú	NYITOTT					par	rafe:158
+magyar	H5728	2/szakasz_hu	1	עֲדֶ֫נָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:526,magyar_par:2
+magyar	H5728	3/szakasz_hu	1	עַלהֵֿן		nincs tanú	NYITOTT					magyar_sor	rafe:527,magyar_par:3
+magyar	H5728	sz2/forditas_hu	1	עֲדֶ֫נָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:528,magyar_par:2
+magyar	H5728	sz3/forditas_hu	1	עַלהֵֿן		nincs tanú	NYITOTT					magyar_sor	rafe:529,magyar_par:3
+angol	H5746	3	1	תְּעֻגֶנָֿה		nincs tanú	NYITOTT					par	rafe:159
+magyar	H5746	3/szakasz_hu	1	תְּעֻגֶנָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:530,magyar_par:3
+magyar	H5746	sz3/forditas_hu	1	תְּעֻגֶנָֿה		nincs tanú	NYITOTT					magyar_sor	rafe:531,magyar_par:3
+angol	H5799	2	1	עזזאֿל		nincs tanú	NYITOTT					par	kotesek:63
+magyar	H5799	2/szakasz_hu	1	עזזאֿל		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H5799	sz2/forditas_hu	1	עזזאֿל		nincs tanú	NYITOTT					magyar_sor	kotesek:165,magyar_par:2
+angol	H5800	32	1	עדֿב		a mai jó, valódi rafe	MAI_JO	0f146753b23460d3c72be0c3bfa9e4ff.json	עדֿב			par	rafe:160
+magyar	H5800	32/szakasz_hu	1	עדֿב		a mai jó, valódi rafe	MAI_JO	0f146753b23460d3c72be0c3bfa9e4ff.json	עדֿב			magyar_sor	rafe:532,magyar_par:32
+magyar	H5800	teljes/forditas_hu	1	עדֿב		a mai jó, valódi rafe	MAI_JO	0f146753b23460d3c72be0c3bfa9e4ff.json	עדֿב			magyar_sor	rafe:533,magyar_par:32
+angol	H5848	5	1	יַ׳שִֿׁית	יַ׳ שִׁית	csak vers	NYITOTT			Zsolt 73:6	יַעֲטָף שִׁ֝֗ית	par	kotesek:64
+magyar	H5848	5/szakasz_hu	1	יַ׳שִֿׁית	יַ׳ שִׁית	csak vers	NYITOTT			Zsolt 73:6	יַעֲטָף שִׁ֝֗ית	magyar_sor	magyar_par:5
+magyar	H5848	sz5/forditas_hu	1	יַ׳שִֿׁית	יַ׳ שִׁית	csak vers	NYITOTT			Zsolt 73:6	יַעֲטָף שִׁ֝֗ית	magyar_sor	kotesek:149,magyar_par:5
+angol	H5920	13	1	אֶתיֿ		nincs tanú	NYITOTT					par	kotesek:65
+angol	H5920	16	1	כָלעֿבּנֵיאָֿדָם		nincs tanú	NYITOTT					par	kotesek:66
+magyar	H5920	13/szakasz_hu	1	אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:13
+magyar	H5920	16/szakasz_hu	1	כָלעֿבּנֵיאָֿדָם		nincs tanú	NYITOTT					magyar_sor	magyar_par:16
+magyar	H5920	sz13/forditas_hu	1	אֶתיֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:166,magyar_par:13
+magyar	H5920	sz16/forditas_hu	1	כָלעֿבּנֵיאָֿדָם		nincs tanú	NYITOTT					magyar_sor	kotesek:167,magyar_par:16
+angol	H5966	3	1	בֻדָֿ֑ם		nincs tanú	NYITOTT					par	rafe:161
+magyar	H5966	3/szakasz_hu	1	בֻדָֿ֑ם		nincs tanú	NYITOTT					magyar_sor	rafe:534,magyar_par:3
+magyar	H5966	sz3/forditas_hu	1	בֻדָֿ֑ם		nincs tanú	NYITOTT					magyar_sor	rafe:535,magyar_par:3
+angol	H6086	5	1	סֲבָחעֵֿץ		nincs tanú	NYITOTT					par	rafe:162
+magyar	H6086	5/szakasz_hu	1	סֲבָחעֵֿץ		nincs tanú	NYITOTT					magyar_sor	rafe:536,magyar_par:5
+magyar	H6086	sz5/forditas_hu	1	סֲבָחעֵֿץ		nincs tanú	NYITOTT					magyar_sor	rafe:537,magyar_par:5
+magyar	H6086	teljes/forditas_hu	1	סֲבָחעֵֿץ		nincs tanú	NYITOTT					magyar_sor	rafe:538
+angol	H6094	2	1	עַצְּבַתלֵֿב	עַצְּבַת לֵב	csak vers	NYITOTT			Péld 15:13	וּבְעַצְּבַת לֵ֝ב	par	kotesek:67
+magyar	H6094	2/szakasz_hu	1	עַצְּבַתלֵֿב	עַצְּבַת לֵב	csak vers	NYITOTT			Péld 15:13	וּבְעַצְּבַת לֵ֝ב	magyar_sor	magyar_par:2
+magyar	H6094	sz2/forditas_hu	1	עַצְּבַתלֵֿב	עַצְּבַת לֵב	csak vers	NYITOTT			Péld 15:13	וּבְעַצְּבַת לֵ֝ב	magyar_sor	kotesek:163,magyar_par:2
+angol	H6095	4	1	עצֿם		nincs tanú	NYITOTT					par	rafe:163
+magyar	H6095	4/szakasz_hu	1	עצֿם		nincs tanú	NYITOTT					magyar_sor	rafe:539,magyar_par:4
+magyar	H6095	sz4/forditas_hu	1	עצֿם		nincs tanú	NYITOTT					magyar_sor	rafe:540,magyar_par:4
+angol	H6253	2	1	עתֿתר		a mai jó, valódi rafe	MAI_JO	ade8a417e673bb3d5ba511f0555b8fb5.json	עתֿתר			par	kotesek:233
+angol	H6253	2	2	עתֿתר		a mai jó, valódi rafe	MAI_JO	ade8a417e673bb3d5ba511f0555b8fb5.json	עתֿתר			par	kotesek:233
+magyar	H6253	2/szakasz_hu	1	עתֿתר		a mai jó, valódi rafe	MAI_JO	ade8a417e673bb3d5ba511f0555b8fb5.json	עתֿתר			magyar_sor	magyar_par:2
+magyar	H6253	2/szakasz_hu	2	עתֿתר		a mai jó, valódi rafe	MAI_JO	ade8a417e673bb3d5ba511f0555b8fb5.json	עתֿתר			magyar_sor	magyar_par:2
+magyar	H6253	sz2/forditas_hu	1	עתֿתר		a mai jó, valódi rafe	MAI_JO	ade8a417e673bb3d5ba511f0555b8fb5.json	עתֿתר			magyar_sor	kotesek:305,magyar_par:2
+magyar	H6253	sz2/forditas_hu	2	עתֿתר		a mai jó, valódi rafe	MAI_JO	ade8a417e673bb3d5ba511f0555b8fb5.json	עתֿתר			magyar_sor	kotesek:305,magyar_par:2
+angol	H6258	4	1	עַתָּהכְּֿיָדֶ֑ךָ		nincs tanú	NYITOTT					par	rafe:164
+magyar	H6258	4/szakasz_hu	1	עַתָּהכְּֿיָדֶ֑ךָ		nincs tanú	NYITOTT					magyar_sor	rafe:541,magyar_par:4
+magyar	H6258	teljes/forditas_hu	1	עַתָּהכְּֿיָדֶ֑ךָ		nincs tanú	NYITOTT					magyar_sor	rafe:542,magyar_par:4
+angol	H6307	2	0	מַּדַּןאֲֿרָם		a mai szövegben nem áll	NYITOTT						kotesek:234
+magyar	H6307	sz2/forditas_hu	0	מַּדַּןאֲֿרָם		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:298
+angol	H6364	2	1	פִּיבֶֿ֫סֶת	פִּי בֶ֫סֶת	csak vers	NYITOTT			Ez 30:17	וּפִי בֶ֖סֶת	par	kotesek:68
+magyar	H6364	2/szakasz_hu	1	פִּיבֶֿ֫סֶת	פִּי בֶ֫סֶת	csak vers	NYITOTT			Ez 30:17	וּפִי בֶ֖סֶת	magyar_sor	magyar_par:2
+magyar	H6364	sz2/forditas_hu	1	פִּיבֶֿ֫סֶת	פִּי בֶ֫סֶת	csak vers	NYITOTT			Ez 30:17	וּפִי בֶ֖סֶת	magyar_sor	kotesek:181,magyar_par:2
+angol	H6435	4	1	הִשָׁמֶרלְֿךָ	הִשָׁמֶר לְךָ	csak vers	NYITOTT			1Móz 24:6	הִשָּׁ֣מֶר לְךָ֔	par	kotesek:235,cserek:bdb_pr-28853
+magyar	H6435	4/szakasz_hu	1	הִשָׁמֶרלְֿךָ	הִשָׁמֶר לְךָ	csak vers	NYITOTT			1Móz 24:6	הִשָּׁ֣מֶר לְךָ֔	magyar_sor	magyar_par:4
+magyar	H6435	teljes/forditas_hu	1	הִשָׁמֶרלְֿךָ	הִשָׁמֶר לְךָ	csak vers	NYITOTT			1Móz 24:6	הִשָּׁ֣מֶר לְךָ֔	magyar_sor	kotesek:276,cserek:bdb_pr-47580,magyar_par:4
+angol	H6440	43	1	׳אֶתפֿ		nincs tanú	NYITOTT					par	rafe:165
+angol	H6440	71	1	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	két tanú	KOT	577dcdf130f0b97decaf9e7ed74f8a6d.json	פֶּרֶץ עַל־פְּנֵי־פֶרֵץ	Jób 16:14	פֶ֭רֶץ עַל פְּנֵי פָ֑רֶץ	par	rafe:166
+magyar	H6440	43/szakasz_hu	1	׳אֶתפֿ		nincs tanú	NYITOTT					magyar_sor	rafe:543,magyar_par:43
+magyar	H6440	71/szakasz_hu	1	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	két tanú	KOT	577dcdf130f0b97decaf9e7ed74f8a6d.json	פֶּרֶץ עַל־פְּנֵי־פֶרֵץ	Jób 16:14	פֶ֭רֶץ עַל פְּנֵי פָ֑רֶץ	magyar_sor	rafe:544,magyar_par:71
+magyar	H6440	teljes/forditas_hu	1	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ	פֶּרֶץ עַל־פְּנֵי־פֶרֶץ	két tanú	KOT	577dcdf130f0b97decaf9e7ed74f8a6d.json	פֶּרֶץ עַל־פְּנֵי־פֶרֵץ	Jób 16:14	פֶ֭רֶץ עַל פְּנֵי פָ֑רֶץ	magyar_sor	rafe:545,magyar_par:71
+magyar	H6440	teljes/forditas_hu	1	׳אֶתפֿ		nincs tanú	NYITOTT					magyar_sor	rafe:546,magyar_par:43
+angol	H6465	3	1	פעֿר		nincs tanú	NYITOTT					par	rafe:167
+magyar	H6465	3/szakasz_hu	1	פעֿר		nincs tanú	NYITOTT					magyar_sor	rafe:547,magyar_par:3
+magyar	H6465	sz3/forditas_hu	1	פעֿר		nincs tanú	NYITOTT					magyar_sor	rafe:548,magyar_par:3
+angol	H6499	2	1	ב׳בֿ׳	ב׳־ב׳	csak Sefaria	NYITOTT	e8d0693e9b8c72197a1c35c02a991895.json	ב׳־ב׳			par	rafe:168
+angol	H6499	2	2	ב׳בֿ׳	ב׳־ב׳	csak Sefaria	NYITOTT	e8d0693e9b8c72197a1c35c02a991895.json	ב׳־ב׳			par	rafe:169
+magyar	H6499	2/szakasz_hu	1	ב׳בֿ׳	ב׳־ב׳	csak Sefaria	NYITOTT	e8d0693e9b8c72197a1c35c02a991895.json	ב׳־ב׳			magyar_sor	rafe:549,magyar_par:2
+magyar	H6499	2/szakasz_hu	2	ב׳בֿ׳	ב׳־ב׳	csak Sefaria	NYITOTT	e8d0693e9b8c72197a1c35c02a991895.json	ב׳־ב׳			magyar_sor	rafe:550,magyar_par:2
+magyar	H6499	teljes/forditas_hu	1	ב׳בֿ׳	ב׳־ב׳	csak Sefaria	NYITOTT	e8d0693e9b8c72197a1c35c02a991895.json	ב׳־ב׳			magyar_sor	rafe:551,magyar_par:2
+magyar	H6499	teljes/forditas_hu	2	ב׳בֿ׳	ב׳־ב׳	csak Sefaria	NYITOTT	e8d0693e9b8c72197a1c35c02a991895.json	ב׳־ב׳			magyar_sor	rafe:552,magyar_par:2
+angol	H6598	2	1	פַּתבַּֿג	פַּת בַּג	csak vers	NYITOTT			Dán 1:5	מִפַּת בַּ֤ג	par	rafe:171
+angol	H6598	2	1	פַּתבָּֿג	פַּת בָּג	csak vers	NYITOTT			Dán 1:5	מִפַּת בַּ֤ג	par	rafe:170
+angol	H6598	2	1	פַּתבָּֿגָם		nincs tanú	NYITOTT					par	rafe:172
+magyar	H6598	2/szakasz_hu	1	פַּתבַּֿג	פַּת בַּג	csak vers	NYITOTT			Dán 1:5	מִפַּת בַּ֤ג	magyar_sor	rafe:554,magyar_par:2
+magyar	H6598	2/szakasz_hu	1	פַּתבָּֿג	פַּת בָּג	csak vers	NYITOTT			Dán 1:5	מִפַּת בַּ֤ג	magyar_sor	rafe:553,magyar_par:2
+magyar	H6598	2/szakasz_hu	1	פַּתבָּֿגָם		nincs tanú	NYITOTT					magyar_sor	rafe:555,magyar_par:2
+magyar	H6598	sz2/forditas_hu	1	פַּתבַּֿג	פַּת בַּג	csak vers	NYITOTT			Dán 1:5	מִפַּת בַּ֤ג	magyar_sor	rafe:557,magyar_par:2
+magyar	H6598	sz2/forditas_hu	1	פַּתבָּֿג	פַּת בָּג	csak vers	NYITOTT			Dán 1:5	מִפַּת בַּ֤ג	magyar_sor	rafe:556,magyar_par:2
+magyar	H6598	sz2/forditas_hu	1	פַּתבָּֿגָם		nincs tanú	NYITOTT					magyar_sor	rafe:558,magyar_par:2
+angol	H6612	4	1	דְַמָֿתַי		nincs tanú	NYITOTT					par	rafe:173
+magyar	H6612	4/szakasz_hu	1	דְַמָֿתַי		nincs tanú	NYITOTT					magyar_sor	rafe:559,magyar_par:4
+magyar	H6612	sz4/forditas_hu	1	דְַמָֿתַי		nincs tanú	NYITOTT					magyar_sor	rafe:560,magyar_par:4
+angol	H6631	4	0	וְכָלצֶֿאֱצָאֶ֑יהָ		a mai szövegben nem áll	NYITOTT						kotesek:236
+magyar	H6631	sz4/forditas_hu	0	וְכָלצֶֿאֱצָאֶ֑יהָ		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:299
+angol	H6806	4	0	מִסְפַּר־צְעָדַי Job		nincs tanú	NYITOTT						cserek:bdb_pr-31177
+angol	H6817	12	1	אֶליֿ		nincs tanú	NYITOTT					par	rafe:174
+angol	H6817	12	1	׳וַיַּצְעֵקאֶתהָֿעָם	׳וַיַּצְעֵק אֶת־הָעָם	csak Sefaria	NYITOTT	8ecd84b95a62e47d577640622f4555c8.json	וַיַּצְעֵק אֶת־הָעָם			par	rafe:174
+magyar	H6817	12/szakasz_hu	1	אֶליֿ		nincs tanú	NYITOTT					magyar_sor	rafe:561,magyar_par:12
+magyar	H6817	12/szakasz_hu	1	׳וַיַּצְעֵקאֶתהָֿעָם	׳וַיַּצְעֵק אֶת־הָעָם	csak Sefaria	NYITOTT	8ecd84b95a62e47d577640622f4555c8.json	וַיַּצְעֵק אֶת־הָעָם			magyar_sor	rafe:561,magyar_par:12
+magyar	H6817	sz12/forditas_hu	1	אֶליֿ		nincs tanú	NYITOTT					magyar_sor	rafe:562,magyar_par:12
+magyar	H6817	sz12/forditas_hu	1	׳וַיַּצְעֵקאֶתהָֿעָם	׳וַיַּצְעֵק אֶת־הָעָם	csak Sefaria	NYITOTT	8ecd84b95a62e47d577640622f4555c8.json	וַיַּצְעֵק אֶת־הָעָם			magyar_sor	rafe:562,magyar_par:12
+angol	H6833	4	1	׳כָּלצֿ		nincs tanú	NYITOTT					par	rafe:175
+magyar	H6833	4/szakasz_hu	1	׳כָּלצֿ		nincs tanú	NYITOTT					magyar_sor	rafe:563,magyar_par:4
+magyar	H6833	sz4/forditas_hu	1	׳כָּלצֿ		nincs tanú	NYITOTT					magyar_sor	rafe:564,magyar_par:4
+angol	H6903	12	1	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	két tanú	KOT	c156cdcb9a9e6116b17d39c52a2a561a.json	כָּל־קֳבֵל	Dán 3:22	כָּל קֳבֵ֣ל	par	kotesek:238
+angol	H6903	9	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	csak Sefaria	NYITOTT	c156cdcb9a9e6116b17d39c52a2a561a.json	כָּל־קֳבֵל			par	kotesek:237
+magyar	H6903	12/szakasz_hu	1	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	két tanú	KOT	c156cdcb9a9e6116b17d39c52a2a561a.json	כָּל־קֳבֵל	Dán 3:22	כָּל קֳבֵ֣ל	magyar_sor	magyar_par:12
+magyar	H6903	9/szakasz_hu	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	csak Sefaria	NYITOTT	c156cdcb9a9e6116b17d39c52a2a561a.json	כָּל־קֳבֵל			magyar_sor	magyar_par:9
+magyar	H6903	sz12/forditas_hu	1	׳כָּלקֳֿבֵל	׳כָּל־קֳבֵל	két tanú	KOT	c156cdcb9a9e6116b17d39c52a2a561a.json	כָּל־קֳבֵל	Dán 3:22	כָּל קֳבֵ֣ל	magyar_sor	kotesek:290,magyar_par:12
+magyar	H6903	sz9/forditas_hu	1	כָּלקֳֿבֵל	כָּל־קֳבֵל	csak Sefaria	NYITOTT	c156cdcb9a9e6116b17d39c52a2a561a.json	כָּל־קֳבֵל			magyar_sor	kotesek:289,magyar_par:9
+angol	H6936	2	1	וְעַדקֿ		nincs tanú	NYITOTT					par	rafe:176
+magyar	H6936	2/szakasz_hu	1	וְעַדקֿ		nincs tanú	NYITOTT					magyar_sor	rafe:565,magyar_par:2
+magyar	H6936	sz2/forditas_hu	1	וְעַדקֿ		nincs tanú	NYITOTT					magyar_sor	rafe:566,magyar_par:2
+angol	H6965	53	1	הָקִיםאֹֿתְךָל֗֗֗וֺ		nincs tanú	NYITOTT					par	kotesek:69
+angol	H6965	76	0	בְּכָלהַֿמָּקוֺם		a mai szövegben nem áll	NYITOTT						kotesek:239
+magyar	H6965	53/szakasz_hu	1	הָקִיםאֹֿתְךָל֗֗֗וֺ		nincs tanú	NYITOTT					magyar_sor	magyar_par:53
+magyar	H6965	teljes/forditas_hu	0	בְּכָלהַֿמָּקוֺם		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:269
+magyar	H6965	teljes/forditas_hu	1	הָקִיםאֹֿתְךָל֗֗֗וֺ		nincs tanú	NYITOTT					magyar_sor	kotesek:104,magyar_par:53
+angol	H7069	6	1	הַרוֶֿה		nincs tanú	NYITOTT					par	rafe:177
+magyar	H7069	6/szakasz_hu	1	הַרוֶֿה		nincs tanú	NYITOTT					magyar_sor	rafe:567,magyar_par:6
+magyar	H7069	teljes/forditas_hu	1	הַרוֶֿה		nincs tanú	NYITOTT					magyar_sor	rafe:568,magyar_par:6
+angol	H7097	4	1	וְעַרקָֿצֵהוּ		nincs tanú	NYITOTT					par	rafe:178
+magyar	H7097	3/szakasz_hu	1	וְעַרקָֿצֵהוּ		nincs tanú	NYITOTT					magyar_sor	rafe:569
+magyar	H7097	teljes/forditas_hu	1	וְעַרקָֿצֵהוּ		nincs tanú	NYITOTT					magyar_sor	rafe:570,magyar_par:4
+angol	H7105	5	1	קְ׳חֿ׳	קְ׳־ח׳	csak Sefaria	NYITOTT	0438e42ec7d5bb5380c8b141eb6dedb4.json	קְ׳־ח׳			par	rafe:179
+magyar	H7105	5/szakasz_hu	1	קְ׳חֿ׳	קְ׳־ח׳	csak Sefaria	NYITOTT	0438e42ec7d5bb5380c8b141eb6dedb4.json	קְ׳־ח׳			magyar_sor	rafe:571,magyar_par:5
+magyar	H7105	sz5/forditas_hu	1	קְ׳חֿ׳	קְ׳־ח׳	csak Sefaria	NYITOTT	0438e42ec7d5bb5380c8b141eb6dedb4.json	קְ׳־ח׳			magyar_sor	rafe:572,magyar_par:5
+angol	H7130	14	1	כָּלקְֿרָבַי	כָּל קְרָבַי	csak vers	NYITOTT			Zsolt 103:1	וְכָל קְ֝רָבַ֗י	par	kotesek:240,cserek:bdb_pr-32268
+magyar	H7130	14/szakasz_hu	1	כָּלקְֿרָבַי	כָּל קְרָבַי	csak vers	NYITOTT			Zsolt 103:1	וְכָל קְ֝רָבַ֗י	magyar_sor	magyar_par:14
+magyar	H7130	teljes/forditas_hu	1	כָּלקְֿרָבַי	כָּל קְרָבַי	csak vers	NYITOTT			Zsolt 103:1	וְכָל קְ֝רָבַ֗י	magyar_sor	kotesek:275,cserek:bdb_pr-45776,magyar_par:14
+magyar	H7131	sz3/forditas_hu	1	אֶלדָּֿוִד		nincs tanú	NYITOTT					magyar_sor	kotesek:296,cserek:bdb_pr-58197
+angol	H7138	13	1	אֵירמֿוֺאָב		nincs tanú	NYITOTT					par	rafe:180
+magyar	H7138	13/szakasz_hu	1	אֵירמֿוֺאָב		nincs tanú	NYITOTT					magyar_sor	rafe:573,magyar_par:13
+magyar	H7138	teljes/forditas_hu	1	אֵירמֿוֺאָב		nincs tanú	NYITOTT					magyar_sor	rafe:574,magyar_par:13
+angol	H7157	3	1	קִרְיַתסַֿנָּה		nincs tanú	NYITOTT					par	kotesek:70
+magyar	H7157	3/szakasz_hu	1	קִרְיַתסַֿנָּה		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H7157	sz3/forditas_hu	1	קִרְיַתסַֿנָּה		nincs tanú	NYITOTT					magyar_sor	kotesek:124,magyar_par:3
+angol	H7186	6	1	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	két tanú	KOT	04528eea1c0c4e08c4f5c1d751fe4e05.json	עַם־קְשֵׁה־עֹרֶף	2Móz 32:9	עַם קְשֵׁה עֹ֖רֶף	par	rafe:181
+magyar	H7186	6/szakasz_hu	1	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	két tanú	KOT	04528eea1c0c4e08c4f5c1d751fe4e05.json	עַם־קְשֵׁה־עֹרֶף	2Móz 32:9	עַם קְשֵׁה עֹ֖רֶף	magyar_sor	rafe:575,magyar_par:6
+magyar	H7186	sz6/forditas_hu	1	עַםקְֿשֵׁהעֹֿרֶף	עַם־קְשֵׁה־עֹרֶף	két tanú	KOT	04528eea1c0c4e08c4f5c1d751fe4e05.json	עַם־קְשֵׁה־עֹרֶף	2Móz 32:9	עַם קְשֵׁה עֹ֖רֶף	magyar_sor	rafe:576,magyar_par:6
+angol	H7219	3	1	עִנְּכֵירֿוֺשׁ		nincs tanú	NYITOTT					par	rafe:182
+magyar	H7219	3/szakasz_hu	1	עִנְּכֵירֿוֺשׁ		nincs tanú	NYITOTT					magyar_sor	rafe:577,magyar_par:3
+magyar	H7219	sz3/forditas_hu	1	עִנְּכֵירֿוֺשׁ		nincs tanú	NYITOTT					magyar_sor	rafe:578,magyar_par:3
+angol	H7227	2	1	רָבֿ		a mai jó, valódi rafe	MAI_JO	48b2ea549b179a34fe5d20631dcb50ac.json	רָ֑ב			par	kotesek:71
+angol	H7227	7	1	רַבחֶֿעֲלִיָּה		nincs tanú	NYITOTT					par	kotesek:72
+magyar	H7227	2/szakasz_hu	1	רָבֿ		a mai jó, valódi rafe	MAI_JO	48b2ea549b179a34fe5d20631dcb50ac.json	רָ֑ב			magyar_sor	magyar_par:2
+magyar	H7227	7/szakasz_hu	1	רַבחֶֿעֲלִיָּה		nincs tanú	NYITOTT					magyar_sor	magyar_par:7
+magyar	H7227	sz2/forditas_hu	1	רָבֿ		a mai jó, valódi rafe	MAI_JO	48b2ea549b179a34fe5d20631dcb50ac.json	רָ֑ב			magyar_sor	kotesek:138,magyar_par:2
+magyar	H7227	sz7/forditas_hu	1	רַבחֶֿעֲלִיָּה		nincs tanú	NYITOTT					magyar_sor	kotesek:139,magyar_par:7
+magyar	H7227	teljes/forditas_hu	1	רַבחֶֿעֲלִיָּה		nincs tanú	NYITOTT					magyar_sor	kotesek:107
+magyar	H7227	teljes/forditas_hu	1	רָבֿ		a mai jó, valódi rafe	MAI_JO	48b2ea549b179a34fe5d20631dcb50ac.json	רָ֑ב			magyar_sor	kotesek:106
+angol	H7257	2	1	מרבצֿן		nincs tanú	NYITOTT					par	kotesek:241
+magyar	H7257	2/szakasz_hu	1	מרבצֿן		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H7257	sz2/forditas_hu	1	מרבצֿן		nincs tanú	NYITOTT					magyar_sor	kotesek:288,magyar_par:2
+angol	H7354	4	1	רחֿם		nincs tanú	NYITOTT					par	rafe:183
+magyar	H7354	4/szakasz_hu	1	רחֿם		nincs tanú	NYITOTT					magyar_sor	rafe:579,magyar_par:4
+magyar	H7354	sz4/forditas_hu	1	רחֿם		nincs tanú	NYITOTT					magyar_sor	rafe:580,magyar_par:4
+angol	H7407	2	1	רֻכְסֵיאִֿישׁ	רֻכְסֵי אִישׁ	csak vers	NYITOTT			Zsolt 31:21	מֵֽרֻכְסֵ֫י אִ֥ישׁ	par	rafe:184
+magyar	H7407	2/szakasz_hu	1	רֻכְסֵיאִֿישׁ	רֻכְסֵי אִישׁ	csak vers	NYITOTT			Zsolt 31:21	מֵֽרֻכְסֵ֫י אִ֥ישׁ	magyar_sor	rafe:581,magyar_par:2
+magyar	H7407	sz2/forditas_hu	1	רֻכְסֵיאִֿישׁ	רֻכְסֵי אִישׁ	csak vers	NYITOTT			Zsolt 31:21	מֵֽרֻכְסֵ֫י אִ֥ישׁ	magyar_sor	rafe:582,magyar_par:2
+angol	H7418	6	1	בַּעֲלַתבְּֿאֵר	בַּעֲלַת בְּאֵר	csak vers	NYITOTT			Józs 19:8	בַּֽעֲלַ֥ת בְּאֵ֖ר	par	kotesek:242,cserek:bdb_pr-33496
+magyar	H7418	6/szakasz_hu	1	בַּעֲלַתבְּֿאֵר	בַּעֲלַת בְּאֵר	csak vers	NYITOTT			Józs 19:8	בַּֽעֲלַ֥ת בְּאֵ֖ר	magyar_sor	magyar_par:6
+magyar	H7418	sz6/forditas_hu	1	בַּעֲלַתבְּֿאֵר	בַּעֲלַת בְּאֵר	csak vers	NYITOTT			Józs 19:8	בַּֽעֲלַ֥ת בְּאֵ֖ר	magyar_sor	kotesek:291,cserek:bdb_pr-56437,magyar_par:6
+angol	H7484	3	1	רעֿמה		nincs tanú	NYITOTT					par	rafe:185
+magyar	H7484	3/szakasz_hu	1	רעֿמה		nincs tanú	NYITOTT					magyar_sor	rafe:583,magyar_par:3
+magyar	H7484	sz3/forditas_hu	1	רעֿמה		nincs tanú	NYITOTT					magyar_sor	rafe:584,magyar_par:3
+angol	H7521	2	1	רצֿו		nincs tanú	NYITOTT					par	rafe:186
+angol	H7521	2	1	רצֿים		nincs tanú	NYITOTT					par	rafe:187
+magyar	H7521	2/szakasz_hu	1	רצֿו		nincs tanú	NYITOTT					magyar_sor	rafe:585,magyar_par:2
+magyar	H7521	2/szakasz_hu	1	רצֿים		nincs tanú	NYITOTT					magyar_sor	rafe:586,magyar_par:2
+magyar	H7521	sz2/forditas_hu	1	רצֿו		nincs tanú	NYITOTT					magyar_sor	rafe:587,magyar_par:2
+magyar	H7521	sz2/forditas_hu	1	רצֿים		nincs tanú	NYITOTT					magyar_sor	rafe:588,magyar_par:2
+angol	H7534	6	1	לֹאתָֿהֵ֫נָּה		nincs tanú	NYITOTT					par	kotesek:73
+magyar	H7534	6/szakasz_hu	1	לֹאתָֿהֵ֫נָּה		nincs tanú	NYITOTT					magyar_sor	magyar_par:6
+magyar	H7534	sz6/forditas_hu	1	לֹאתָֿהֵ֫נָּה		nincs tanú	NYITOTT					magyar_sor	kotesek:171,magyar_par:6
+angol	H7589	2	1	׳בְּכָלשָֽֿׁאטְךָ	׳בְּכָל שָֽׁאטְךָ	csak vers	NYITOTT			Ez 25:6	בְּכָל שָֽׁאטְךָ֙	par	kotesek:243,cserek:bdb_pr-34202
+magyar	H7589	2/szakasz_hu	1	׳בְּכָלשָֽֿׁאטְךָ	׳בְּכָל שָֽׁאטְךָ	csak vers	NYITOTT			Ez 25:6	בְּכָל שָֽׁאטְךָ֙	magyar_sor	magyar_par:2
+magyar	H7589	sz2/forditas_hu	1	׳בְּכָלשָֽֿׁאטְךָ	׳בְּכָל שָֽׁאטְךָ	csak vers	NYITOTT			Ez 25:6	בְּכָל שָֽׁאטְךָ֙	magyar_sor	kotesek:306,cserek:bdb_pr-61636,magyar_par:2
+angol	H7602	7	1	לְַעֲֿפַר־אֶרֶץ		nincs tanú	NYITOTT					alak_nincs	kotesek:74
+magyar	H7602	sz7/forditas_hu	1	לְַעֲֿפַראֶֿרֶץ		nincs tanú	NYITOTT					magyar_sor	kotesek:153,kotesek:295,cserek:bdb_pr-57825
+angol	H7604	8	1	דְַבִּֿלְתִּי		nincs tanú	NYITOTT					par	rafe:188
+magyar	H7604	8/szakasz_hu	1	דְַבִּֿלְתִּי		nincs tanú	NYITOTT					magyar_sor	rafe:589,magyar_par:8
+magyar	H7604	teljes/forditas_hu	1	דְַבִּֿלְתִּי		nincs tanú	NYITOTT					magyar_sor	rafe:590,magyar_par:8
+angol	H7646	23	1	לְבָלחַֿי		nincs tanú	NYITOTT					par	rafe:189
+magyar	H7646	23/szakasz_hu	1	לְבָלחַֿי		nincs tanú	NYITOTT					magyar_sor	rafe:591,magyar_par:23
+magyar	H7646	teljes/forditas_hu	1	לְבָלחַֿי		nincs tanú	NYITOTT					magyar_sor	rafe:592,magyar_par:23
+angol	H7655	4	0	עַלדִּֿי		a mai szövegben nem áll	NYITOTT						kotesek:244
+magyar	H7689	sz2/forditas_hu	1	שַׂגִּיאכֹֿח	שַׂגִּיא־כֹח	csak Sefaria	NYITOTT	021166855c066dbed28ffacf899d10a6.json	שַׂגִּיא־כֹחַ			magyar_sor	kotesek:312,cserek:bdb_pr-62501
+angol	H7698	2	1	׳כָּלטֿ		nincs tanú	NYITOTT					par	rafe:190
+magyar	H7698	2/szakasz_hu	1	׳כָּלטֿ		nincs tanú	NYITOTT					magyar_sor	rafe:593,magyar_par:2
+magyar	H7698	sz2/forditas_hu	1	׳כָּלטֿ		nincs tanú	NYITOTT					magyar_sor	rafe:594,magyar_par:2
+angol	H7704	15	1	לְַפְּֿנֵי		nincs tanú	NYITOTT					par	rafe:191
+magyar	H7704	15/szakasz_hu	1	לְַפְּֿנֵי		nincs tanú	NYITOTT					magyar_sor	rafe:595,magyar_par:15
+magyar	H7704	teljes/forditas_hu	1	לְַפְּֿנֵי		nincs tanú	NYITOTT					magyar_sor	rafe:596,magyar_par:15
+angol	H7714	3	1	סדתֿ		nincs tanú	NYITOTT					par	rafe:192
+angol	H7714	3	1	סתֿ		nincs tanú	NYITOTT					par	rafe:192
+magyar	H7714	3/szakasz_hu	1	סדתֿ		nincs tanú	NYITOTT					magyar_sor	rafe:597,magyar_par:3
+magyar	H7714	3/szakasz_hu	1	סתֿ		nincs tanú	NYITOTT					magyar_sor	rafe:597,magyar_par:3
+magyar	H7714	sz3/forditas_hu	1	סדתֿ		nincs tanú	NYITOTT					magyar_sor	rafe:598,magyar_par:3
+magyar	H7714	sz3/forditas_hu	1	סתֿ		nincs tanú	NYITOTT					magyar_sor	rafe:598,magyar_par:3
+angol	H7725	2	1	התֿב		a mai jó, valódi rafe	MAI_JO	01bcebb0c8427e52bc3fbf7b0d203e8b.json	התֿב			par	rafe:193
+angol	H7725	2	1	תֿיב		nincs tanú	NYITOTT					par	rafe:193
+magyar	H7725	2/szakasz_hu	1	התֿב		a mai jó, valódi rafe	MAI_JO	01bcebb0c8427e52bc3fbf7b0d203e8b.json	התֿב			magyar_sor	rafe:599,magyar_par:2
+magyar	H7725	2/szakasz_hu	1	תֿיב		nincs tanú	NYITOTT					magyar_sor	rafe:599,magyar_par:2
+magyar	H7725	sz2/forditas_hu	1	התֿב		a mai jó, valódi rafe	MAI_JO	01bcebb0c8427e52bc3fbf7b0d203e8b.json	התֿב			magyar_sor	rafe:600,magyar_par:2
+magyar	H7725	sz2/forditas_hu	1	תֿיב		nincs tanú	NYITOTT					magyar_sor	rafe:600,magyar_par:2
+magyar	H7725	teljes/forditas_hu	1	התֿב		a mai jó, valódi rafe	MAI_JO	01bcebb0c8427e52bc3fbf7b0d203e8b.json	התֿב			magyar_sor	rafe:601
+magyar	H7725	teljes/forditas_hu	1	תֿיב		nincs tanú	NYITOTT					magyar_sor	rafe:601
+angol	H7737	4	1	פֶּןתִּֿשְׁוֶהלֿוֺ	פֶּן־תִּשְׁוֶה־לוֺ	két tanú	KOT	06fea9e42f35f68c3911f9c362b0ef09.json	פֶּן־תִּשְׁוֶה־לוֹ	Péld 26:4	פֶּֽן תִּשְׁוֶה לּ֥וֹ	alak_nincs	rafe:194
+angol	H7807	2	1	שַׁחעֵֿינַיִם		nincs tanú	NYITOTT					par	kotesek:75
+magyar	H7807	2/szakasz_hu	1	שַׁחעֵֿינַיִם	שַׁח עֵינַיִם	csak vers	NYITOTT			Jób 22:29	וְשַׁ֖ח עֵינַ֣יִם	magyar_sor	magyar_par:2
+magyar	H7807	sz2/forditas_hu	1	שַׁחעֵֿינַיִם	שַׁח עֵינַיִם	csak vers	NYITOTT			Jób 22:29	וְשַׁ֖ח עֵינַ֣יִם	magyar_sor	kotesek:184,magyar_par:2
+angol	H7903	3	1	׳בְּכָלבְּֿהֵמָה	׳בְּכָל בְּהֵמָה	csak vers	NYITOTT			3Móz 18:23	וּבְכָל בְּהֵמָ֛ה	alak_nincs	kotesek:245,cserek:bdb_pr-35284
+angol	H7937	4	1	בָּלהָֿרֶץ		nincs tanú	NYITOTT					par	kotesek:76
+magyar	H7937	4/szakasz_hu	1	בָּלהָֿרֶץ		nincs tanú	NYITOTT					magyar_sor	magyar_par:4
+magyar	H7937	sz4/forditas_hu	1	בָּלהָֿרֶץ		nincs tanú	NYITOTT					magyar_sor	kotesek:147,magyar_par:4
+angol	H7944	2	1	לְַהַֿשַּׁל		nincs tanú	NYITOTT					par	kotesek:246
+magyar	H7944	2/szakasz_hu	1	לְַהַֿשַּׁל		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H7944	sz2/forditas_hu	1	לְַהַֿשַּׁל		nincs tanú	NYITOTT					magyar_sor	kotesek:315,magyar_par:2
+angol	H7948	2	1	׳עַלהַֿשְּׁ		nincs tanú	NYITOTT					par	kotesek:77
+magyar	H7948	2/szakasz_hu	1	׳עַלהַֿשְּׁ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H7948	sz2/forditas_hu	1	׳עַלהַֿשְּׁ		nincs tanú	NYITOTT					magyar_sor	kotesek:172,magyar_par:2
+angol	H7980	5	1	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	két tanú	KOT	4f2d6cb4c3104d7a01d5695fb40bdabd.json	אַל־תַּשְׁלֶט־בִּי	Zsolt 119:133	וְֽאַל תַּשְׁלֶט בִּ֥י	par	rafe:195
+magyar	H7980	5/szakasz_hu	1	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	két tanú	KOT	4f2d6cb4c3104d7a01d5695fb40bdabd.json	אַל־תַּשְׁלֶט־בִּי	Zsolt 119:133	וְֽאַל תַּשְׁלֶט בִּ֥י	magyar_sor	rafe:602,magyar_par:5
+magyar	H7980	sz5/forditas_hu	1	אַלתַּֿשְׁלֶטבִּֿי	אַל־תַּשְׁלֶט־בִּי	két tanú	KOT	4f2d6cb4c3104d7a01d5695fb40bdabd.json	אַל־תַּשְׁלֶט־בִּי	Zsolt 119:133	וְֽאַל תַּשְׁלֶט בִּ֥י	magyar_sor	rafe:603,magyar_par:5
+angol	H8045	6	0	מֵעַל־פְּנֵי הָאֲדָמָה),		nincs tanú	NYITOTT						cserek:bdb_pr-35752
+magyar	H8045	teljes/forditas_hu	0	מֵעַל־פְּנֵי הָאֲדָמָה),		nincs tanú	NYITOTT					magyar_sor	cserek:bdb_pr-48746
+angol	H8089	2	1	בְּכָלהַֿמְּדִינוֺת	בְּכָל הַמְּדִינוֺת	csak vers	NYITOTT			Eszt 9:4	בְּכָל הַמְּדִינ֑וֹת	par	kotesek:247,cserek:bdb_pr-35948
+magyar	H8089	2/szakasz_hu	1	בְּכָלהַֿמְּדִינוֺת	בְּכָל הַמְּדִינוֺת	csak vers	NYITOTT			Eszt 9:4	בְּכָל הַמְּדִינ֑וֹת	magyar_sor	magyar_par:2
+magyar	H8089	sz2/forditas_hu	1	בְּכָלהַֿמְּדִינוֺת	בְּכָל הַמְּדִינוֺת	csak vers	NYITOTT			Eszt 9:4	בְּכָל הַמְּדִינ֑וֹת	magyar_sor	kotesek:303,cserek:bdb_pr-61042,magyar_par:2
+angol	H8147	4	1	מִשְּׁתֵֿי		a mai jó, valódi rafe	MAI_JO	585d35a0f9fe9275ae9e329d270634d8.json	מִשְּׁתֵֿי			par	rafe:196
+magyar	H8147	2/szakasz_hu	1	מִשְּׁתֵֿי		a mai jó, valódi rafe	MAI_JO	585d35a0f9fe9275ae9e329d270634d8.json	מִשְּׁתֵֿי			magyar_sor	rafe:604
+magyar	H8147	teljes/forditas_hu	1	מִשְּׁתֵֿי		a mai jó, valódi rafe	MAI_JO	585d35a0f9fe9275ae9e329d270634d8.json	מִשְּׁתֵֿי			magyar_sor	rafe:605,magyar_par:4
+angol	H8210	10	1	עַלֿ		nincs tanú	NYITOTT					par	kotesek:78
+magyar	H8210	10/szakasz_hu	1	עַלֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:10
+magyar	H8210	teljes/forditas_hu	2	עַלֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:116,magyar_par:10
+angol	H8245	4	1	לְַעָֿרֵיהֶם		nincs tanú	NYITOTT					par	rafe:197
+magyar	H8245	4/szakasz_hu	1	לְַעָֿרֵיהֶם		nincs tanú	NYITOTT					magyar_sor	rafe:606,magyar_par:4
+magyar	H8245	sz4/forditas_hu	1	לְַעָֿרֵיהֶם		nincs tanú	NYITOTT					magyar_sor	rafe:607,magyar_par:4
+angol	H8269	12	1	׳יֿ׳צֿ׳שׂ		nincs tanú	NYITOTT					par	rafe:198
+magyar	H8269	12/szakasz_hu	1	׳יֿ׳צֿ׳שׂ		nincs tanú	NYITOTT					magyar_sor	rafe:608,magyar_par:12
+magyar	H8269	teljes/forditas_hu	1	׳יֿ׳צֿ׳שׂ		nincs tanú	NYITOTT					magyar_sor	rafe:609,magyar_par:12
+angol	H8274	3	1	שַׁרְבּֿיט		nincs tanú	NYITOTT					par	rafe:199
+magyar	H8274	3/szakasz_hu	1	שַׁרְבּֿיט		nincs tanú	NYITOTT					magyar_sor	rafe:610,magyar_par:3
+magyar	H8274	sz3/forditas_hu	1	שַׁרְבּֿיט		nincs tanú	NYITOTT					magyar_sor	rafe:611,magyar_par:3
+angol	H8275	2	1	שַׁרְבִֿיט		nincs tanú	NYITOTT					par	rafe:200
+magyar	H8275	2/szakasz_hu	1	שַׁרְבִֿיט		nincs tanú	NYITOTT					magyar_sor	rafe:612,magyar_par:2
+magyar	H8275	sz2/forditas_hu	1	שַׁרְבִֿיט		nincs tanú	NYITOTT					magyar_sor	rafe:613,magyar_par:2
+angol	H8313	5	1	עַעֵָֿצִים		nincs tanú	NYITOTT					par	rafe:201
+magyar	H8313	5/szakasz_hu	1	עַעֵָֿצִים		nincs tanú	NYITOTT					magyar_sor	rafe:614,magyar_par:5
+magyar	H8313	teljes/forditas_hu	1	עַעֵָֿצִים		nincs tanú	NYITOTT					magyar_sor	rafe:615,magyar_par:5
+angol	H8317	5	1	עַל־הָּרֶָּֿץ		nincs tanú	NYITOTT					par	rafe:202
+magyar	H8317	5/szakasz_hu	1	עַל־הָּרֶָּֿץ		nincs tanú	NYITOTT					magyar_sor	rafe:616,magyar_par:5
+magyar	H8317	sz5/forditas_hu	1	עַל־הָּרֶָּֿץ		nincs tanú	NYITOTT					magyar_sor	rafe:617,magyar_par:5
+angol	H8389	2	1	׳פְרִיתֿ		nincs tanú	NYITOTT					par	kotesek:79
+magyar	H8389	2/szakasz_hu	1	׳פְרִיתֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H8389	sz2/forditas_hu	1	׳פְרִיתֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:150,magyar_par:2
+angol	H8415	5	1	׳אֶלתֿ		nincs tanú	NYITOTT					alak_nincs	kotesek:80
+magyar	H8415	teljes/forditas_hu	1	׳אֶלתֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:87
+angol	H8463	3	1	פחֿטאת		nincs tanú	NYITOTT					par	rafe:203
+magyar	H8463	3/szakasz_hu	1	פחֿטאת		nincs tanú	NYITOTT					magyar_sor	rafe:618,magyar_par:3
+magyar	H8463	sz3/forditas_hu	1	פחֿטאת		nincs tanú	NYITOTT					magyar_sor	rafe:619,magyar_par:3
+angol	H8484	2	1	וּמִןֿ		nincs tanú	NYITOTT					par	kotesek:81
+magyar	H8484	2/szakasz_hu	1	וּמִןֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H8484	sz2/forditas_hu	1	וּמִןֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:157,magyar_par:2
+angol	H8503	3	1	עִםהֿשֶׁךְ		nincs tanú	NYITOTT					par	kotesek:82
+angol	H8503	3	1	׳עַדתֿ		nincs tanú	NYITOTT					par	kotesek:82
+magyar	H8503	3/szakasz_hu	1	עִםהֿשֶׁךְ		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H8503	3/szakasz_hu	1	׳עַדתֿ		nincs tanú	NYITOTT					magyar_sor	magyar_par:3
+magyar	H8503	sz3/forditas_hu	1	עִםהֿשֶׁךְ		nincs tanú	NYITOTT					magyar_sor	kotesek:164,magyar_par:3
+magyar	H8503	sz3/forditas_hu	1	׳עַדתֿ		nincs tanú	NYITOTT					magyar_sor	kotesek:164,magyar_par:3
+angol	H8542	2	1	אֶתהַֿיּ		nincs tanú	NYITOTT					par	rafe:204
+magyar	H8542	2/szakasz_hu	1	אֶתהַֿיּ		nincs tanú	NYITOTT					magyar_sor	rafe:620,magyar_par:2
+magyar	H8542	sz2/forditas_hu	1	אֶתהַֿיּ		nincs tanú	NYITOTT					magyar_sor	rafe:621,magyar_par:2
+angol	H8593	5	1	אֶלתַּֿרְעֵךְ		nincs tanú	NYITOTT					par	kotesek:83
+magyar	H8593	5/szakasz_hu	1	אֶלתַּֿרְעֵךְ		nincs tanú	NYITOTT					magyar_sor	magyar_par:5
+magyar	H8593	sz5/forditas_hu	1	אֶלתַּֿרְעֵךְ		nincs tanú	NYITOTT					magyar_sor	kotesek:156,magyar_par:5
+angol	H8669	2	1	אֶלאִֿישֵׁח		nincs tanú	NYITOTT					par	kotesek:84,kotesek:248
+magyar	H8669	2/szakasz_hu	1	אֶלאִֿישֵׁח		nincs tanú	NYITOTT					magyar_sor	magyar_par:2
+magyar	H8669	sz2/forditas_hu	1	אֶלאִֿישֵׁח		nincs tanú	NYITOTT					magyar_sor	kotesek:173,kotesek:307,magyar_par:2
+angol	H9003	44	1	בְּכָלזֿאת	בְּכָל זאת	csak vers	NYITOTT			Ézs 5:25	בְּכָל זֹאת֙	par	kotesek:249,cserek:bdb_pr-37904
+magyar	H9003	44/szakasz_hu	1	בְּכָלזֿאת	בְּכָל זאת	csak vers	NYITOTT			Ézs 5:25	בְּכָל זֹאת֙	magyar_sor	magyar_par:44
+magyar	H9003	teljes/forditas_hu	1	בְּכָלזֿאת	בְּכָל זאת	csak vers	NYITOTT			Ézs 5:25	בְּכָל זֹאת֙	magyar_sor	kotesek:258,cserek:bdb_pr-39395,magyar_par:44
+angol	H9004	17	1	אתמֿרימיו	את מרימיו	csak vers	NYITOTT			Ézs 10:15	וְאֶת מְרִימָ֔יו	par	kotesek:250,cserek:bdb_pr-37957
+magyar	H9004	teljes/forditas_hu	1	אתמֿרימיו	את מרימיו	csak vers	NYITOTT			Ézs 10:15	וְאֶת מְרִימָ֔יו	magyar_sor	kotesek:268,cserek:bdb_pr-40094,magyar_par:17
+angol	H9005	29	1	למהרשֿׁללחֿשׁבֿז	למהר שׁלל חשׁ בז	csak vers	NYITOTT			Ézs 8:1	לְמַהֵ֥ר שָׁלָ֖ל חָ֥שׁ בַּֽז	par	kotesek:85
+angol	H9005	34	1	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	csak vers	NYITOTT			Péld 13:13	יֵחָ֣בֶל ל֑וֹ	par	kotesek:252,cserek:bdb_pr-38081
+angol	H9005	34	1	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	csak vers	NYITOTT			2Móz 12:16	לְכָל נֶ֔פֶשׁ	par	kotesek:251,cserek:bdb_pr-38079
+angol	H9005	36	0	כָּלטָֿמֵא		a mai szövegben nem áll	NYITOTT						kotesek:253
+angol	H9005	37	1	כָּלכָּֿתוכ		nincs tanú	NYITOTT					par	kotesek:86
+angol	H9005	42	1	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר לְךָ	csak vers	NYITOTT			1Móz 24:6	הִשָּׁ֣מֶר לְךָ֔	par	kotesek:255,cserek:bdb_pr-38170
+angol	H9005	42	1	וַתָּבֶןלָֿהּ	וַתָּבֶן לָהּ	csak vers	NYITOTT			Jób 13:1	וַתָּ֥בֶן לָֽהּ	par	kotesek:254,cserek:bdb_pr-38149
+angol	H9005	44	0	לְכָלאַֿוַּת		a mai szövegben nem áll	NYITOTT						kotesek:256
+angol	H9005	44	1	לְכָלחֶֿפְצוֺ	לְכָל חֶפְצוֺ	csak vers	NYITOTT			1Kir 9:11	לְכָל חֶפְצ֑וֹ	par	kotesek:257,cserek:bdb_pr-38182
+magyar	H9005	29/szakasz_hu	1	למהרשֿׁללחֿשׁבֿז	למהר שׁלל חשׁ בז	csak vers	NYITOTT			Ézs 8:1	לְמַהֵ֥ר שָׁלָ֖ל חָ֥שׁ בַּֽז	magyar_sor	magyar_par:29
+magyar	H9005	34/szakasz_hu	1	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	csak vers	NYITOTT			Péld 13:13	יֵחָ֣בֶל ל֑וֹ	magyar_sor	magyar_par:34
+magyar	H9005	34/szakasz_hu	1	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	csak vers	NYITOTT			2Móz 12:16	לְכָל נֶ֔פֶשׁ	magyar_sor	magyar_par:34
+magyar	H9005	37/szakasz_hu	1	כָּלכָּֿתוכ		nincs tanú	NYITOTT					magyar_sor	magyar_par:37
+magyar	H9005	teljes/forditas_hu	0	כָּלטָֿמֵא		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:261
+magyar	H9005	teljes/forditas_hu	0	לְכָלאַֿוַּת		a mai szövegben nem áll	NYITOTT					magyar_sor	kotesek:264
+magyar	H9005	teljes/forditas_hu	1	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר לְךָ	csak vers	NYITOTT			1Móz 24:6	הִשָּׁ֣מֶר לְךָ֔	magyar_sor	kotesek:263,cserek:bdb_pr-39693,magyar_par:42
+magyar	H9005	teljes/forditas_hu	1	וַתָּבֶןלָֿהּ	וַתָּבֶן לָהּ	csak vers	NYITOTT			Jób 13:1	וַתָּ֥בֶן לָֽהּ	magyar_sor	kotesek:262,cserek:bdb_pr-39672,magyar_par:42
+magyar	H9005	teljes/forditas_hu	1	יֵחָבֶללֿוֺ	יֵחָבֶל לוֺ	csak vers	NYITOTT			Péld 13:13	יֵחָ֣בֶל ל֑וֹ	magyar_sor	kotesek:260,cserek:bdb_pr-39607,magyar_par:34
+magyar	H9005	teljes/forditas_hu	1	כָּלכָּֿתוכ		nincs tanú	NYITOTT					magyar_sor	kotesek:94,magyar_par:37
+magyar	H9005	teljes/forditas_hu	1	לְכָלחֶֿפְצוֺ	לְכָל חֶפְצוֺ	csak vers	NYITOTT			1Kir 9:11	לְכָל חֶפְצ֑וֹ	magyar_sor	kotesek:265,cserek:bdb_pr-39706,magyar_par:44
+magyar	H9005	teljes/forditas_hu	1	לְכָלנֶֿפֶשׁ	לְכָל נֶפֶשׁ	csak vers	NYITOTT			2Móz 12:16	לְכָל נֶ֔פֶשׁ	magyar_sor	kotesek:259,cserek:bdb_pr-39605,magyar_par:34
+magyar	H9005	teljes/forditas_hu	1	למהרשֿׁללחֿשׁבֿז	למהר שׁלל חשׁ בז	csak vers	NYITOTT			Ézs 8:1	לְמַהֵ֥ר שָׁלָ֖ל חָ֥שׁ בַּֽז	magyar_sor	kotesek:93,magyar_par:29

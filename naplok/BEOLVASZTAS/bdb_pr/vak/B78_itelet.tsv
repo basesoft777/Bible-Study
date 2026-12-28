@@ -1,0 +1,92 @@
+vak_azon	A	B	jobb	bizonyitek
+B78-001	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-002	hibas	hibas	egyforma	a sor zsoltárhelyek közt áll, a מֶלֶךְ szóhoz Zsolt 45:14 illik; 1Kir 45:14 nincs, Ez 45:14 nem királyról szól
+B78-003	hibas	jo	B	Sefaria פְּלֹנִי: 1 Ch 11:27; 27:10 read הַפַּלְטִי
+B78-004	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-005	jo	hibas	A	a záró zárójel az A-ban megvan, a B-ben helyén pont-jel áll
+B78-006	hibas	jo	B	Sefaria עַיִן: Palm. עינא, itt nincs kieső szó; az A kettős írásjelű (,;)
+B78-007	jo	hibas	A	Sefaria שְׁנַיִם: + בָּהּ Zc 13:8; a könyv Zak, a 3:18 vers (13:8 helyett) a kérdezett alakon kívüli hiba
+B78-008	hibas	jo	B	Jer 3:20 מֵרֵעָהּ (Sefaria בגד); Jer 3:30 nincs
+B78-009	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: יְתֵיב, ܝܺܬܶܒ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-010	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: יְלִיד, יְלֵיד, ܝܺܠܶܕ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-011	hibas	jo	B	Sefaria שָׂפָה: נָשָׂא עַל־שׂ׳ ψ 16:4; a könyv Zsolt, a 16:14 versszám az alakon kívüli hiba
+B78-012	jo	hibas	A	Sefaria: וַיֹּרִאוּ, הַמּוֹרִאִים; but Mas; a B kettős írásjelű (,;)
+B78-013	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-014	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: חַרְסָא, ܚܶܪܣܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-015	hibas	hibas	A	Sefaria לְ: לאהליו(ך), a (ך) mindkét alakban a magyar „meg” szóhoz tapadt; az A zárójele legalább zárt
+B78-016	jo	jo	egyforma	Sefaria: AlbrZAW xvi (1896), 62; ugyanaz a hivatkozás feloldva, ill. a nyomtatott rövidítéssel
+B78-017	hibas	jo	B	Sefaria חָרֵב: הַנְשַׁמּוֹת, הַנֶּהֱרָסוֹת; opp.; nincs kieső szó, az A kettős írásjelű (,;)
+B78-018	hibas	jo	B	Sefaria: מַתַּנְיָה(וּ) v. נתן
+B78-019	jo	hibas	A	Sefaria לְ: (יָמִים) לְקֵץ שָׁנִים
+B78-020	hibas	hibas	B	Sefaria: עֲדָיָה(וּ); a B zárójele zárt, de a ו-ból a surek pontja hiányzik
+B78-021	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-022	hibas	hibas	egyforma	Sefaria פָּנֶה: 1 K 11:7 (…), 17:3, 5; a hely 1Kir 17:3 (עַל־פְּנֵי הַיַּרְדֵּן), sem Zak, sem 4Móz
+B78-023	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-024	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: לַיִת, לֵית, ܠܰܝܺܬ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-025	hibas	hibas	egyforma	Sefaria מֶלֶךְ: cf. 1 Sa 15:26; a könyv 1Sám, sem Préd, sem 1Kir
+B78-026	jo	hibas	A	Sefaria הלל: Pr 12:8; a könyv Péld, a 12:18 versszám az alakon kívüli hiba
+B78-027	jo	hibas	A	felsorolás vége, nincs kieső szó; a B kettős írásjelű (,;)
+B78-028	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-029	hibas	jo	B	a B-ben a (Frä^l.c.) zárójele zárt, az A-ban nyitva marad
+B78-030	hibas	jo	B	az „ua.” a כְּפִיר, amely héber számozással Náh 2:14-ben áll (וּכְפִירַיִךְ); 2:13 a גֹּרֹתָיו helye
+B78-031	hibas	jo	B	Sefaria: NH שָׂטָן, סָטָן; nincs kieső szó, az A kettős írásjelű (,;)
+B78-032	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: דְּחַל ܕܚܶܠ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-033	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-034	jo	hibas	A	a mondatban nincs kieső szó; a B kettős írásjelű (,;)
+B78-035	hibas	hibas	egyforma	a כתועפות ראם helye 4Móz 23:22 (24:8); 2Kir 23:22 más tárgyú, Dán 23:22 nincs
+B78-036	hibas	jo	B	Sefaria אֹרַח: crooked (by-) paths; az A zárójele nyitva marad
+B78-037	jo	hibas	A	felsorolás, nincs kieső szó; a B kettős írásjelű (,;)
+B78-038	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: שְׁרָא, ܫܪܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-039	jo	hibas	A	Sefaria ישׁב: Je … 33:10; 34:22; a könyv Jer, a 34:23 versszám az alakon kívüli hiba
+B78-040	hibas	jo	B	Sefaria פֶּתַח: פ׳ הָעִיר 1 K 17:10; a könyv 1Kir, a 17:20 versszám az alakon kívüli hiba
+B78-041	hibas	jo	B	Sefaria: יִשְׁמַעְיָה(וּ) v. שׁמע, a B zárójele zárt
+B78-042	hibas	jo	B	Sefaria לְ: (מָה) מִי אֵלֶּה לְךָ
+B78-043	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: זְרַע, ܙܪܰܥ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-044	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: כַּמּוֹנָא, ܟܰܡܘܽܢܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-045	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: הֵא (q.v.), ܗܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-046	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: חֲתַם, ܚܬܰܡ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-047	hibas	jo	B	felsorolás, nincs kieső szó; az A kettős írásjelű (,;)
+B78-048	hibas	hibas	A	3Móz 8:7 (‖ חגר); az A zárójele zárt, de a nyitó zárójel a ‖ mögé került
+B78-049	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: חָפְנִי, חוּפְנָא, ܚܽܘܦܢܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-050	hibas	jo	B	Sefaria סֹלֶת: cstr. ס׳ Ex 29:2; a könyv 2Móz, a 29:9 versszám az alakon kívüli hiba
+B78-051	hibas	jo	B	2Sám 15:18 הַגִּתִּים, a kíséret felsorolása; 1Sám 15:18 Amálekről szól
+B78-052	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: Aramaic ܬܘܢ, ܬܳܢ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-053	hibas	jo	B	Sefaria בְּ: Lv 5:22; Nu 13:19; Je 5:17 (בָהֵנָּה)
+B78-054	jo	hibas	A	Sefaria לקח: Gn 6:21; 12:19; 16:21; 45:19 (a 16:21 ott is így áll, valószínűleg 14:21 volna)
+B78-055	jo	hibas	A	Sefaria מוּת: Dt 13:6; 17:6; halálbüntetés, 5Móz 17:6; 18:20; 22:22
+B78-056	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: שְׁנַא, שַׁתָּא, ܫܢܳܐ, ܫܰܢ݈ܬܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-057	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: צְוַח, ܨܘܰܚ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-058	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: גְּמַר, ܓܡܰܪ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-059	jo	hibas	A	Jób 17:13 רִפַּדְתִּי egyes szám 1. személy, a heverő megvetéséről; a B „déli oldala” az „s.” (singular) félrefordítása
+B78-060	jo	jo	egyforma	Sefaria: 21 ff. OCWhitehouseHast. DB Cosmogony; ugyanaz a hivatkozás rövidítve, ill. feloldva
+B78-061	jo	jo	egyforma	Sefaria: 62 Köii. 2. 167 Ency. Bib. Deep; ugyanaz a hivatkozás feloldva, ill. rövidítve
+B78-062	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-063	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-064	jo	hibas	A	a szír jelölve van ([…]), itt nincs kieső szó; a B vesszője fölös
+B78-065	hibas	jo	B	nincs kieső szóra utaló hely; az A kettős írásjelű (,;)
+B78-066	hibas	jo	B	Zsolt 144:6 בָּרָק; felsorolás vége, az A kettős írásjelű (,;)
+B78-067	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-068	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: מְכַךְ, ܡܰܟ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-069	hibas	jo	B	2Kir 4:43 מָה אֶתֵּן זֶה לִפְנֵי מֵאָה אִישׁ
+B78-070	jo	hibas	A	felsorolás, nincs kieső szó; a B kettős írásjelű (,;)
+B78-071	jo	hibas	A	Jób 22:29 וְשַׁח עֵינַיִם; Jób 22:39 nincs
+B78-072	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-073	hibas	jo	B	1Móz 41:47 לִקְמָצִים
+B78-074	jo	hibas	A	Sefaria: עִדָּה … (א) v. עדד, az A zárójele zárt
+B78-075	hibas	jo	B	Sefaria לְ: (עֶרֶב) לִפְנוֹת (הַ)בֹּקֶר
+B78-076	hibas	hibas	A	szabeus חֿרפ(ן); az A zárójele zárt, de a (ן) a szó elé szakadt
+B78-077	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: תְּבַר, ܬܒܰܪ:); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-078	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: גְּנַב, ܓܢܰܒ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-079	hibas	jo	B	1Krón 24:12 לְיָקִים
+B78-080	hibas	jo	B	felsorolás, nincs kieső szó; az A kettős írásjelű (,;)
+B78-081	jo	hibas	A	Sefaria קרא: Est 3:12; 4:11(×2); 8:9; a B „vers);” maradéka kettőzés
+B78-082	hibas	hibas	B	Sefaria שׁמע: (לַמֶּלֶךְ) כַּדְּבָרִים הָאֵלֶּה (Neh 6:7); a B zárójele zárt, de ךְ helyett ח
+B78-083	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: שׁוֹטָא, ܫܰܘܛܳܐ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-084	jo	hibas	A	Sefaria מָרֵא: Old Aramaic Nab. Palm. מר(א)
+B78-085	nem_dontheto	nem_dontheto	nem_dontheto	Sefaria שׂוּם: לְמוֹ 40:4, 40, upon; Jób 40:40 nincs, de a „40” a másik digitális szövegben is áll, a nyomtatott alak képe nélkül nem dönthető el
+B78-086	jo	hibas	A	2Kir 7:9 יוֹם בְּשֹׂרָה
+B78-087	hibas	jo	B	felsorolás, a szír jelölve van; az A kettős írásjelű (,;)
+B78-088	hibas	hibas	egyforma	a mondatban egy szír szó kiesett (Sefaria: בַּכֵּר, ܒܰܟܰܪ;); egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-089	hibas	hibas	B	Sefaria זָהָב: 1 Ch 28. 29, azaz két fejezet; a B a két számot őrzi, de versnek írja (28:29 nincs), az A 28:19 egyetlen hamis hely
+B78-090	hibas	hibas	egyforma	az arámi szó után a lógó vessző kieső (szír) szóra mutat, a nyomtatott szócikk szövege itt nincs a tanúban; egyik alak sem jelöli „[…]”-tal, csak írásjelben térnek el
+B78-091	hibas	jo	B	Sefaria: שְׂרָיָה(וּ) v. שׂרה, a B zárójele zárt

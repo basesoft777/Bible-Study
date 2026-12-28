@@ -81,7 +81,7 @@ class Modell(unittest.TestCase):
                              (mv.bent, mv.csoport, mv.egyen, mv.nyitva, mv.osszes), azonosito)
         v = modell('HAMART-001').vizsgalat
         self.assertEqual((v.osszes, v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.ajanlas),
-                         (1840, 56, 49, 1542, 242, 0, 99))
+                         (1886, 56, 49, 1586, 244, 0, 99))   # F241-KI23.26: az új mérés; a Károli-szólista bővítése (DT-F241dmj, dmn)
 
     def test_gk09_a_kapu_a_modellen_megfogja_az_elterest(self):
         """GK-09: a kapu a modellen fut: hiányzó hely vagy hibás megoszlás KapuHiba, a kiírt szöveg nélkül."""
@@ -210,6 +210,9 @@ class Lap(unittest.TestCase):
             # a mai jóváhagyott d11.targy alak (zárójel nélkül, új mondat a mutatóval)
             self.assertIn('[Mi tartozik ide, és mi nem](#%s)' % KRITERIUM_HORGONY.kod, mondat)
             self.assertIn('A keresés %s terjedt ki' % varhato[azonosito], mondat)
+            # a tematikus keresőszavak csak ott, ahol a névtáblában soruk van (F241-KI23.26, 5. pont)
+            self.assertEqual('terjedt ki, továbbá három tematikus szóra: a gonoszság, a gyász és az eskü-átok szavára.' in mondat,
+                             azonosito == 'HAMART-001')
             self.assertIn('A szavakat az 1.2., a kizárás okait az 1.3., a megmaradt helyeket az 1.4. pont', mondat)
             modell = kozos.lap_keszit(azonosito)   # a számok a modellből: a lánc szavai és a csoportok
             self.assertTrue(modell.nezetek)

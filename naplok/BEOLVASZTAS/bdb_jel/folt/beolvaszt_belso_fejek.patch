@@ -1,0 +1,14 @@
+--- a/eszkozok/beolvaszto/beolvaszt.py
++++ b/eszkozok/beolvaszto/beolvaszt.py
+@@ -1518,9 +1518,9 @@
+         return ki
+ 
+     def fej_lep(self, sor):
+-        """A `lep` után: az átemelt lánc `szoveg`-írását követő `belso_fejek` származtatott cellacseréje (még nem alkalmazva),
++        """A `lep` után: bármely lánc `szoveg`-írását követő `belso_fejek` származtatott cellacseréje (még nem alkalmazva),
+         vagy None, ha a pozíciók nem mozdulnak, vagy géppel nem követhetők."""
+-        if (sor['lanc'], sor['tabla'], sor['mezo']) != (ATEMELT.LANC, ATEMELT.SZAKASZOK, 'szoveg'):
++        if (sor['tabla'], sor['mezo']) != (ATEMELT.SZAKASZOK, 'szoveg'):
+             return None
+         t = self.tablak.tabla(sor['tabla'])
+         if ATEMELT.FEJ_KOVETES not in t.oszlop:

@@ -1,0 +1,10 @@
+# A 4.9 többi „nem rendel jelentést” helye: ahol a szó a saját sorában áll, de a cella üres (a folt/05 nem érinti)
+# proveniencia: scope=mind a kilenc motívum | forras=ua., mint hamis_helyek_49.tsv | ts=2026-12-27
+lap	igehely	strong	szo	ok_a_lapgenben	mit_ad_az_UBS	a_mondat
+TEREMT-001	Jób 38:16	H8415	תְּהוֹם	szamozas_elteres:-	igen (H8415, UBS_DBH_referenciak.tsv)	hamis, más okból
+TEREMT-001	Jób 38:30	H8415	תְּהוֹם	szamozas_elteres:-	igen (H8415, UBS_DBH_referenciak.tsv)	hamis, más okból
+ALVIL-001	Ézs 7:11	H7585	שְׁאוֹל	nincs_hivatkozas:Ézs 7:11	nincs hivatkozás	igaz
+HODIT-001	1Krón 20:6	H7497	רָפָה	nincs_hivatkozas:1Krón 20:6	nincs hivatkozás	igaz
+HODIT-001	1Krón 20:8	H7497	רָפָה	nincs_hivatkozas:1Krón 20:8	nincs hivatkozás	igaz
+MENNY-001	Jób 38:7	H0430	אֱלֹהִים	szamozas_elteres:-	igen (UBS_DBH_referenciak.tsv)	hamis, más okból
+MENNY-001	Jób 38:7	H1121	בֵּן	szamozas_elteres:-	igen (UBS_DBH_referenciak.tsv)	hamis, más okból
