@@ -96,7 +96,7 @@ class Vedelem(unittest.TestCase):
         munka = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, munka, ignore_errors=True)
         f = m.Futas(argparse.Namespace(**dict(dict(munka=munka, proba=proba, modell='próba', iro='próba', csak_iras=False, sor_nelkul=True,
-                                                      probaitelet=False, pr_cim=None), **mas)))
+                                                      probaitelet=False, pr_cim=None, db=None), **mas)))
         for l, fz in allapot:
             f.rogzit(l, fz, 0)
         return f
@@ -338,6 +338,7 @@ class Vedelem(unittest.TestCase):
             with self.assertRaisesRegex(m.Allj, 'nincs lezárva: proza'):
                 f.kitol()
             f.rogzit('proza', 'zaras', 0)
+            self.sema_kesz(f)
             with self.assertRaisesRegex(m.Allj, 'kapu: kód 1'):
                 f.kitol()
             self.assertEqual(tavoli(), b'')
@@ -345,6 +346,113 @@ class Vedelem(unittest.TestCase):
             self.git('commit', '-q', '-a', '-m', 'zöld kapu')
             f.kitol()
         self.assertIn(f.fej().encode(), tavoli())
+
+    # ------------------------------------------------------------------ séma: az olvasó tárolt sémája a lánc végén
+    SEMA_FAJLOK = ['eszkozok/olvaso_szerver/teszt_adat/pardes_meretek.tsv', 'eszkozok/olvaso_szerver/teszt_adat/pardes_sema.sql']
+
+    def sema_kesz(self, f):
+        """A `sema` sor és a hozzá tartozó, repón kívüli adatbázisfájl."""
+        db = os.path.join(f.m, 'pardes_veg.db')
+        open(db, 'w').close()
+        f.jel('sema_db', db)
+        f.rogzit('sema', 'zaras', 0)
+        return db
+
+    def sema_repo(self, lepesek=None, **mas):
+        """Kis repó a három külső parancs helyettesével; a hívásokat (név, argumentumok, PARDES_DB) a munkamappa naplójába írják."""
+        eleje = ('import os, sys\n'
+                 'def naplo(nev, db=True):\n'
+                 '    with open(os.environ["PROBA_NAPLO"], "a") as f:\n'
+                 '        f.write("\\t".join([nev, " ".join(sys.argv[1:]), os.environ.get("PARDES_DB", "-") if db else "-"]) + "\\n")\n')
+        self.ir('eszkozok/sqlite_epit.py', eleje + 'naplo("epit", False)\nopen(sys.argv[sys.argv.index("--kimenet") + 1], "w").close()\n')
+        self.ir('eszkozok/db_friss_or.py', eleje + 'naplo("friss")\n')
+        self.ir('eszkozok/olvaso_szerver/teszt_tervor.py', eleje + 'naplo("tervor")\n'
+                'if "--sema-ment" in sys.argv:\n'
+                '    os.makedirs("eszkozok/olvaso_szerver/teszt_adat", exist_ok=True)\n'
+                '    for x in ("pardes_sema.sql", "pardes_meretek.tsv"):\n'
+                '        open("eszkozok/olvaso_szerver/teszt_adat/" + x, "w").write("uj\\n")\n'
+                '    if os.environ.get("PROBA_IDEGEN"):\n'
+                '        open("idegen.txt", "w").write("x")\n')
+        self.repo()
+        m = self.modul('foproba')
+        with contextlib.redirect_stdout(io.StringIO()):
+            f = self.futas(m, *[(l, 'zaras') for l in (m.LEPESEK if lepesek is None else lepesek)], **mas)
+        f.hely = lambda _gb: None
+        f.env['PROBA_NAPLO'] = os.path.join(f.m, 'hivasok.tsv')
+        return m, f
+
+    def hivasok(self, f):
+        if not os.path.exists(f.env['PROBA_NAPLO']):
+            return []
+        with open(f.env['PROBA_NAPLO'], encoding='utf-8') as g:
+            return [tuple(x.split('\t')) for x in g.read().splitlines()]
+
+    def test_sema_hianyos_lanc(self):
+        m, f = self.sema_repo(lepesek=('elo', 'a'))
+        with self.assertRaisesRegex(m.Allj, 'nincs lezárva: b, c'):
+            f.sema()
+        self.assertEqual(self.hivasok(f), [])
+
+    def test_sema_rendes_ut(self):
+        m, f = self.sema_repo()
+        elotte, db = f.fej(), os.path.join(f.m, 'pardes_veg.db')
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            for fz in m.FAZISOK[:-1]:                       # az utolsó lépés teljes, mint éles láncban
+                f.rogzit('proza', fz, 0)
+            f.sema()
+        self.assertEqual(self.hivasok(f), [('epit', '--mod teljes --kimenet ' + db, '-'), ('tervor', '--sema-ment', db),
+                                           ('friss', '', db), ('tervor', '', db)])
+        self.assertEqual(sorted(f.git('diff', '--name-only', elotte, 'HEAD').split()), self.SEMA_FAJLOK)
+        self.assertEqual([(r['lepes'], r['fazis'], r['fej']) for r in f.allapot()][-1], ('sema', 'zaras', f.fej()))
+        self.assertIn('SÉMA KÉSZ: %s, adatbázis: %s' % (f.fej()[:9], db), ki.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            f.sema()                                        # az újrahívás nem csinál semmit
+            self.assertEqual(m.lepes(f, 'proza', None), 0)  # a `sema` sor a lépéseket nem rontja el
+        self.assertEqual((len(self.hivasok(f)), len(f.allapot())), (4, len(m.LEPESEK) + len(m.FAZISOK)))
+        self.assertIn('SÉMA KÉSZ', ki.getvalue())
+
+    def test_sema_idegen_fajl(self):
+        m, f = self.sema_repo()
+        elotte = f.fej()
+        self.ir('idegen.txt', 'x\n')
+        with self.assertRaisesRegex(m.Allj, 'idegen'):
+            f.sema()
+        self.assertEqual(self.hivasok(f), [])
+        os.remove(self.ut('idegen.txt'))
+        f.env['PROBA_IDEGEN'] = '1'                         # a parancs ír a várt két fájlon kívül
+        with self.assertRaisesRegex(m.Allj, 'nem várt fájl.*idegen'), contextlib.redirect_stdout(io.StringIO()):
+            f.sema()
+        self.assertEqual((f.fej(), len(f.allapot())), (elotte, len(m.LEPESEK)))
+
+    def test_sema_regi_adatbazis(self):
+        m, f = self.sema_repo()
+        db = os.path.join(f.m, 'pardes_veg.db')
+        with open(db, 'w') as g:
+            g.write('regi')
+        f.jel('sema_db', db)
+        f.jel('sema_db_fej', '0' * 40)
+        with self.assertRaisesRegex(m.Allj, 'mozgasd el'):
+            f.sema()
+        with open(db) as g:
+            self.assertEqual(g.read(), 'regi')
+        self.assertEqual((self.hivasok(f), len(f.allapot())), ([], len(m.LEPESEK)))
+
+    def test_sema_nelkul_nincs_kitol_es_olvaso(self):
+        self.ir('eszkozok/push_elott.py', 'pass\n')
+        m, f = self.sema_repo(proba=False)
+        tav = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tav, ignore_errors=True)
+        subprocess.run(['git', 'init', '-q', '--bare', tav], check=True, capture_output=True)
+        self.git('remote', 'add', 'origin', tav)
+        self.git('checkout', '-q', '-b', f.b['ag'])
+        db = os.path.join(f.m, 'pardes_veg.db')
+        open(db, 'w').close()
+        f.jel('sema_db', db)                                # az adatbázis megvan, csak a `sema` sor hiányzik
+        m.fejek = lambda _f: None
+        for hivas in (f.kitol, lambda: m.olvaso(f, f.m)):
+            with self.assertRaisesRegex(m.Allj, 'foproba.py sema'), contextlib.redirect_stdout(io.StringIO()):
+                hivas()
+        self.assertEqual(subprocess.run(['git', '-C', tav, 'for-each-ref'], capture_output=True).stdout, b'')
 
 
 if __name__ == '__main__':

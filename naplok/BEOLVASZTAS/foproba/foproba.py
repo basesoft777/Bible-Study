@@ -7,6 +7,7 @@
     python naplok/BEOLVASZTAS/foproba/foproba.py lepes L  --munka MAPPA [--meddig FÁZIS]   az L lépés következő fázisaitól folytatja
     python naplok/BEOLVASZTAS/foproba/foproba.py javit L  --munka MAPPA           a javitasok.tsv jóváhagyott, név szerinti tételei két fázis közt
     python naplok/BEOLVASZTAS/foproba/foproba.py vissza   --munka MAPPA           a félbemaradt fázis nyomának visszavétele
+    python naplok/BEOLVASZTAS/foproba/foproba.py sema     --munka MAPPA [--db ÚT]        a lezárt lánc után: az olvasó tárolt sémája a végállapotból; a kitol és az olvaso előfeltétele
     python naplok/BEOLVASZTAS/foproba/foproba.py kitol    --munka MAPPA [--pr-cim CÍM]     a lezárt lánc után: a push előtti teljes kapu, és zöld kapunál push
     python naplok/BEOLVASZTAS/foproba/foproba.py olvaso   --munka MAPPA --lapok LAPMAPPA   indítható-e az olvasás (OLVASAS.md 1. pont)
 
@@ -937,18 +938,65 @@ class Futas:
         os.replace(ut + '.uj', ut)
         print('  mentve: %s (%.0f MB, fej: %s); push nincs, az a teljes lánc után: `kitol`' % (ut, os.path.getsize(ut) / 2 ** 20, self.fej()[:9]))
 
-    def kitol(self):
-        """A teljes lánc utáni egyetlen push: minden lépés lezárva, tiszta fa, zöld teljes kapu (push_elott.py). Piros kapunál nincs push."""
-        a, self.lepes = self.allapot(), 'kitol'
+    def teljes_lanc(self):
+        """Az állapot, ha minden lépés lezárva és a fa tiszta."""
+        a = self.allapot()
         hiany = [l for l in LEPESEK if not any(r['lepes'] == l and r['fazis'] == 'zaras' for r in a)]
         if hiany:
             raise Allj('a lánc nem teljes, nincs lezárva: ' + ', '.join(hiany))
         self.tiszta()
+        return a
+
+    def sema_kell(self, a):
+        if not any(r['lepes'] == 'sema' and r['fazis'] == 'zaras' for r in a):
+            raise Allj('az olvasó tárolt sémája nincs frissítve a lánc végállapotából: előbb `foproba.py sema --munka %s`' % self.m)
+
+    def sema(self):
+        """A lezárt lánc végén az olvasó tárolt sémája és táblaméretei a főpróba végállapotából (új adatbázis a repón kívül)."""
+        a, self.lepes = self.teljes_lanc(), 'sema'
+        if self.git('merge-base', '--is-ancestor', a[-1]['fej'], 'HEAD', hiba=False) is None:
+            raise Allj('a fa feje nem az utoljára rögzített fej (%s) leszármazottja' % a[-1]['fej'][:9])
+        db = os.path.abspath(self.a.db or os.path.join(self.m, 'pardes_veg.db'))
+        if os.path.normcase(os.path.realpath(db)).startswith(os.path.normcase(os.path.realpath(GY)) + os.sep):
+            raise Allj('a --db a repón kívül legyen: ' + db)
+        fej = self.fej()
+        kesz = [r for r in a if r['lepes'] == 'sema' and r['fazis'] == 'zaras']
+        if kesz and kesz[-1]['fej'] == fej and self.jel_vagy('sema_db') == db and os.path.isfile(db):
+            print('SÉMA KÉSZ: %s, adatbázis: %s' % (fej[:9], db))
+            return
+        if not os.environ.get('PARDES_SOR_TARTVA') and not self.a.sor_nelkul:
+            raise Allj('nehéz fázis: a gépsoron át indítsd (FUTOLAP.md 3. pont)')
+        self.hely(2)
+        t = time.time()
+        with open(os.path.join(self.m, 'fazis_kezdet'), 'w') as g:
+            g.write(fej)
+        if not os.path.exists(db):
+            self.py('sqlite_epit', 'eszkozok/sqlite_epit.py', '--mod', 'teljes', '--kimenet', db)
+            self.jel('sema_db_fej', fej)
+            self.jel('sema_db', db)
+        elif (self.jel_vagy('sema_db_fej'), self.jel_vagy('sema_db')) != (fej, db):
+            raise Allj('az adatbázis nem a mostani fejből (%s) épült: %s; mozgasd el a régit, vagy adj másik --db utat (törölni nem szabad)' % (fej[:9], db))
+        env = {'PARDES_DB': db}
+        self.py('sema_ment', 'eszkozok/olvaso_szerver/teszt_tervor.py', '--sema-ment', env=env)
+        self.commit_ha_van('F241-KI23.26: az olvasó tárolt sémája és táblaméretei a főpróba végállapotából',
+                           ('eszkozok/olvaso_szerver/teszt_adat/pardes_sema.sql', 'eszkozok/olvaso_szerver/teszt_adat/pardes_meretek.tsv'))
+        self.py('db_friss', 'eszkozok/db_friss_or.py', env=env)
+        self.py('tervor_teszt', 'eszkozok/olvaso_szerver/teszt_tervor.py', env=env)
+        self.rogzit('sema', 'zaras', time.time() - t)
+        print('SÉMA KÉSZ: %s, adatbázis: %s' % (self.fej()[:9], db))
+
+    def kitol(self):
+        """A teljes lánc utáni egyetlen push: minden lépés lezárva, tiszta fa, zöld teljes kapu (push_elott.py). Piros kapunál nincs push."""
+        a, self.lepes = self.teljes_lanc(), 'kitol'
+        self.sema_kell(a)
         ag = (self.git('symbolic-ref', '--short', 'HEAD', hiba=False) or '').strip()
         if self.a.proba or ag != self.b['ag'] or self.git('merge-base', '--is-ancestor', a[-1]['fej'], 'HEAD', hiba=False) is None:
             raise Allj('kitolni csak a főpróba ágát lehet (%s), a lezárt lánc végéről; ez: „%s”' % (self.b['ag'], ag))
         fej = self.fej()
-        self.py('kapu', 'eszkozok/push_elott.py', '--teljes', *(['--pr-cim', self.a.pr_cim] if self.a.pr_cim else []))
+        db = self.jel_vagy('sema_db')
+        if not os.path.isfile(db):
+            raise Allj('a séma adatbázisa nincs meg (%s): előbb `foproba.py sema --munka %s`' % (db, self.m))
+        self.py('kapu', 'eszkozok/push_elott.py', '--teljes', *(['--pr-cim', self.a.pr_cim] if self.a.pr_cim else []), env={'PARDES_DB': db})
         self.tiszta()
         if self.fej() != fej:
             raise Allj('a kapu alatt a fej elmozdult')
@@ -1109,7 +1157,7 @@ def lepes(f, l, meddig):
     i = LEPESEK.index(l)
     if i and not any(r['lepes'] == LEPESEK[i - 1] and r['fazis'] == 'zaras' for r in a):
         raise Allj('az előző lépés (%s) nincs lezárva' % LEPESEK[i - 1])
-    if any(LEPESEK.index(r['lepes']) > i for r in a):
+    if any(r['lepes'] in LEPESEK and LEPESEK.index(r['lepes']) > i for r in a):       # a `sema` sor nem lépés
         raise Allj('egy későbbi lépés már elindult')
     f.lepes = l
     itelt = f.lancok() if 'minta' in kesz and 'minoseg' not in kesz and l != 'elo' else ()
@@ -1191,6 +1239,7 @@ def olvaso(f, mappa):
     hiany = [l for l in LEPESEK if not any(r['lepes'] == l and r['fazis'] == 'zaras' for r in a)]
     if hiany:
         raise Allj('nem végleges lap: nincs lezárva: %s' % ', '.join(hiany))
+    f.sema_kell(a)
     for l in LEPESEK:                   # minden fájl az utolsó, őt író lépés jegyzékével mérve
         for r in tsv(itt('jegyzek/%s.tsv' % l)):
             if not any(r['ut'] == x['ut'] for k in LEPESEK[LEPESEK.index(l) + 1:] for x in tsv(itt('jegyzek/%s.tsv' % k))):
@@ -1217,10 +1266,11 @@ def olvaso(f, mappa):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('mod', choices=('allapot', 'fejek', 'lepes', 'javit', 'vissza', 'kitol', 'olvaso'))
+    p.add_argument('mod', choices=('allapot', 'fejek', 'lepes', 'javit', 'vissza', 'sema', 'kitol', 'olvaso'))
     p.add_argument('lepes', nargs='?', choices=LEPESEK)
     p.add_argument('--munka', required=True)
     p.add_argument('--meddig', choices=FAZISOK)
+    p.add_argument('--db', help='(sema) az épülő adatbázis útja a repón kívül (alap: MAPPA/pardes_veg.db)')
     p.add_argument('--lapok', help='(olvaso) a lap_hibaszam.py --generalj mappája')
     p.add_argument('--modell', default='Claude Opus 5.6', help='a futtató tényleges modellje (a commitok Co-Authored-By sora)')
     p.add_argument('--iro', default='claude-opus-5-6', help='a beírás írója a vak mintában; az ítélő nem lehet azonos vele')
@@ -1236,6 +1286,8 @@ def main():
         p.error('a --csak-iras és a --probaitelet csak eldobható klónon (--proba) adható')
     if (a.mod == 'olvaso') != bool(a.lapok):
         p.error('az `olvaso` módhoz kell a --lapok')
+    if a.db and a.mod != 'sema':
+        p.error('a --db csak a `sema` módban adható')
     os.makedirs(os.path.abspath(a.munka), exist_ok=True)
     f = None
     try:
@@ -1250,6 +1302,8 @@ def main():
             javit(f, a.lepes)
         elif a.mod == 'vissza':
             vissza(f)
+        elif a.mod == 'sema':
+            f.sema()
         elif a.mod == 'kitol':
             f.kitol()
         elif a.mod == 'olvaso':

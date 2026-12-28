@@ -100,7 +100,7 @@ IDO_TABLA
 ## 5. Fájlok
 | Fájl | Mi |
 |---|---|
-| `foproba.py` | a vezérszkript; `allapot`, `fejek`, `lepes`, `javit`, `vissza`, `kitol`, `olvaso` |
+| `foproba.py` | a vezérszkript; `allapot`, `fejek`, `lepes`, `javit`, `vissza`, `sema`, `kitol`, `olvaso` |
 | `szaraz_menet.sh` | a teljes száraz menet egy hívásban, eldobható klónon |
 | `beallitas.tsv`, `bemenetek.tsv`, `listak.tsv` | a dátum és a hívási pont; a rögzített fejek, és ahol a `folt` mező kitöltött, a fejre kerülő folt; a listák, amelyeket bájtra összevet, a várt sorszámukkal |
 | `vart.tsv` | a beírások várt számai és záró sorai, egy helyen, a fejjel, amelyből jönnek; a kódban nincs beégetett szám |
@@ -117,7 +117,7 @@ IDO_TABLA
 
 ## 6. Nyitott
 1. **A 4.9 szakasz héber sorai: elfogadva** (a szerkesztő, 2026-12-27: „Igen, kerüljön be”). A folt a `proza` lépésben, a nyolcadik lista foltjai után jön; kapcsolója a `beallitas.tsv` `heber_49` sora. Várt eredmény: a HAMART-001 lapján pontosan nyolc mondat változik (`lapgatak/hamis_helyek_49.tsv`), a másik három lapon semmi.
-2. **A push előtti kapu és a mentés.** Köztes push nincs: a félig beírt adaton a kapu szükségszerűen piros, és megkerülni tilos. Minden lépés zárása a teljes láncot egy git bundle-ba menti (`$M/mentes.bundle`, az előzőt váltja; mellette az `allapot.tsv`). Folytatás elveszett munkafánál: `git fetch $M/mentes.bundle HEAD`, új munkafa a `FETCH_HEAD`-ről a `claude/f241-foproba` ágon, ugyanaz a `lepes` hívás. Push egyszer, a teljes lánc és a zárómérés után: `foproba.py kitol --munka $M --pr-cim "<a PR címe>"`; ez a teljes kaput futtatja, és piros kapunál nem tol ki.
+2. **A push előtti kapu és a mentés.** A `proza` lezárása után a `foproba.py sema` kötelező (a gépsoron át): felépíti a végállapot olvasó-adatbázisát, és commitolja a tárolt sémát; nélküle a `kitol` és az `olvaso` megáll. Köztes push nincs: a félig beírt adaton a kapu szükségszerűen piros, és megkerülni tilos. Minden lépés zárása a teljes láncot egy git bundle-ba menti (`$M/mentes.bundle`, az előzőt váltja; mellette az `allapot.tsv`). Folytatás elveszett munkafánál: `git fetch $M/mentes.bundle HEAD`, új munkafa a `FETCH_HEAD`-ről a `claude/f241-foproba` ágon, ugyanaz a `lepes` hívás. Push egyszer, a teljes lánc és a zárómérés után: `foproba.py kitol --munka $M --pr-cim "<a PR címe>"`; ez a teljes kaput futtatja, és piros kapunál nem tol ki.
 3. **Amit a száraz menet ad:** a JEL_OLV, ADAT_NEGY, ADAT_OLV, IDO_TABLA jel itt, a VEG_PAROK a `MINOSEGOR.md`-ben. A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő.
 4. **A végleges alak egyben még nem futott végig.** Ami az összeillesztett bemenettel futott: `OSSZEILLESZTES.md`.
 5. **A foltsor és az olvasói kapu ága** (`73149d5a8`, `f5036b9fc`) csak a VPS repójában áll, mert a kapu a beírt adat nélkül piros. A főpróbának elég, hogy a commitok ugyanabban a repóban vannak; a VPS-en a két helyi ág nem törölhető a főpróba végéig.

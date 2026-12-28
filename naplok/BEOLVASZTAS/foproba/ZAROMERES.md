@@ -32,11 +32,11 @@ A gépsor három helyet ad; két **kizárólagos** futás egymás után megy, ak
 A mai `~/pardes/pardes.db` 12-14-i, a séma azóta változott; nélküle az olvasó tesztjei régi adaton futnak. A főpróbáé külön fájl, a közöset nem írja felül:
 
 ```
-cd $FA && $SOR --leiras "F241 zaromeres: adatbazis" -- $PY eszkozok/sqlite_epit.py --mod teljes --kimenet $KI/pardes_veg.db
+cd $FA && $SOR --leiras "F241 zaromeres: adatbazis es sema" -- $PY naplok/BEOLVASZTAS/foproba/foproba.py sema --munka <MUNKA> --db $KI/pardes_veg.db
 export PARDES_DB=$KI/pardes_veg.db
 $PY eszkozok/db_friss_or.py; echo kod=$?
 ```
-Ha a kapu séma-eltérést jelez: `$PY eszkozok/olvaso_szerver/teszt_tervor.py --sema-ment`, a két generált fájl commitja (a jel-szál 6. pontja előre jelezte), és a `VEG` újra. Az induló állapot adatbázisa ugyanígy, `$KI/indulo` fájából, `$KI/pardes_indulo.db` névvel.
+A `sema` mód a két generált sémafájlt is commitolja; a `VEG` ezért utána rögzítendő. Az induló állapot adatbázisa ugyanígy, `$KI/indulo` fájából, `$KI/pardes_indulo.db` névvel.
 
 ## 3. Teljes kapu
 ```
