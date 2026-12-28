@@ -1,0 +1,13 @@
+# F241 főpróba, b lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: eb2764c6d15ea6b7574eaebcbb2f2a42286c5fd1 | ts=2026-12-27
+meres	allapot	eredmeny	mp
+forras_javit	jó	kód 0; azonos: /home/biblialex/.pardes/f241_atvetel/proba2/klon/adat/thayer_forras_javitas.tsv	30
+kapu_versszam	jó	kód 0; kapu_versszam: rendben	3
+kivett_javitosorok	jó	kód 0; bent maradt Thayer-javítósor (a lapgen nem alkalmazza): 0	17
+lenyomat	jó	kód 0; b: 28 tábla, eltérő 0	1
+negy.thayer	jó	kód 1; NÉGY SZÁM thayer: SÉRÜL; angol 517/656; `-` 2758: a hely a másik nyelvben nem jelenik meg (2), szövegcsere, a másik nyelv szövege más (2752), törlés: a megmaradt hivatkozás a másik nyelvben nem azonos	172
+olvaso	jó	kód 0; romlott hely: 0	20
+utomeres.thayer	jó	kód 0; RENDBEN	97
+utomeres_archivum_nelkul.thayer	jó	kód 0; RENDBEN	99
+vers_jelentes	jó	kód 0; azonos: /home/biblialex/.pardes/f241_atvetel/proba2/klon/adat/thayer_vers_jelentes.tsv	24
+versszam_tabla	jó	kód 0; azonos: /home/biblialex/.pardes/f241_atvetel/proba2/klon/adat/thayer_versszam_atvaltas.tsv	27
+visszajatszas.thayer	jó	kód 0; EGYEZIK: 1 napló, 3727 sor, 2532 változott cella	6
