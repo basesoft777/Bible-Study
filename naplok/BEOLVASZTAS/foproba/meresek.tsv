@@ -27,7 +27,7 @@ jel	negy.ki23_7k	naplok/BEOLVASZTAS/foproba/negy.py ki23_7k	nem	174/174.*119/119
 jel	negy.nev_engedely	naplok/BEOLVASZTAS/foproba/negy.py nev_engedely	igen	NÉGY SZÁM nev_engedely: OK;.*magyar 5/5.*olvasó 5/5
 jel	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jel --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 jel	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes jel4	igen	eltérő 0
-adatok	negy.ki16_7	naplok/BEOLVASZTAS/foproba/negy.py ki16_7	nem	NÉGY SZÁM ki16_7:
+adatok	negy.ki16_7	naplok/BEOLVASZTAS/foproba/negy.py ki16_7	igen	NÉGY SZÁM ki16_7: OK;.*angol 26/26.*magyar 28/28.*5/5.*olvasó 44/44
 adatok	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py adatok --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 adatok	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes okok	igen	eltérő 0
 ismert	negy.ismert_szotar	naplok/BEOLVASZTAS/foproba/negy.py ismert_szotar	igen	NÉGY SZÁM ismert_szotar: OK;.*angol 16/16.*magyar 16/16.*4/4.*25/25.*TBESG.*1/1

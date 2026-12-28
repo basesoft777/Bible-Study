@@ -73,9 +73,8 @@ Eldobható klónon, a beírt állapoton mérve; az érték a futás napjától f
 | `jel` | `ki23_7j:M5=18-dbdcc849` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 387 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
 | `jel` | `ki23_7k:M5=2-e712ba57` | a jellista két helye (H5704/5, H6605/3) a „[…]” jel mellett; betűsort a 293 csere sem változtat |
 | `ismert` | `ismert_szotar:M1=1-dd893833` | a H8034/9 hivatkozása Ézs 56:5 helyett a helyes Ézs 56:6 |
-VEG_PAROK
 
-**Az `adatok`, az `ismert`, a `jeloles` és a `proza` lépésnek nincs sora, mert ott a minőségőrnek még nincs mérése:** a két régi lépés beírt állapotán a `rogzit` futásának a próbákból nincs nyoma (helye a fenti VEG_PAROK), a nyolcadik lista valós beírásán pedig még nem futott (a lap-fele a `proza` lépésben ír egy mért táblát, a `kapcsolatok.tsv`-t). A hiány tehát nem azt jelenti, hogy nem lesz pár. A száraz menet `rogzit` hívása a meg nem nevezett bukást kész párként írja ki, és a `szaraz_menet.sh` a `munka/parok_uj.tsv`-be gyűjti (a lánc próbaértékkel megy tovább; ez nem jóváhagyás); az új sor indokkal, `-` jóváhagyással kerül az `elfogadas.tsv`-be. Az `a`–`jel` hat párját is a kapitány hagyja jóvá, a száraz menet után.
+**Az `adatok`, a `jeloles` és a `proza` lépésnek nincs sora, mert mérten nincs párja:** a teljes száraz menet `rogzit` hívása mind a kilenc lépésen lefutott (2026-12-27/28), és a jegyzéken kívül egyetlen párt írt ki (`munka/parok_uj.tsv`: `ismert_szotar:M1`), azt a kapitány azóta jóváhagyta. Ha a főpróba `rogzit` hívása meg nem nevezett bukást ír ki, a menet megáll; az új sor indokkal, `-` jóváhagyással kerül az `elfogadas.tsv`-be, és a kapitány dönt.
 
 Ami nem elfogadással, hanem naplósorral záródik: a B hat fej-címkéje, az átváltás 233 sorából a más lánc által nem fedettek, a kézi szakaszcím, a jelölés újragenerált sorai (`kieg_ir.py`). A szkript csak a megnevezett táblában ír naplósort, és más naplózatlan változásnál megáll.
 

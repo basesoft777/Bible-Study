@@ -2,7 +2,7 @@
 
 Egyetlen író, a VPS-en, a `claude/f241-foproba` ágon. A menetet a `foproba.py` viszi; ez a lap azt mondja meg, mit kell kiadni, mit kell látni, és mikor kell megállni.
 
-**Állapot, 2026-12-27:** minden kész bemenet ezen az ágon áll össze (`OSSZEILLESZTES.md`); a teljes száraz menet még nem futott.
+**Állapot, 2026-12-28:** minden bemenet ezen az ágon áll össze (`OSSZEILLESZTES.md`). A teljes száraz menet mind a kilenc lépésen végigment (2026-12-27, 16:41 – 12-28, 01:40; próbaértékkel, ítélet nélkül). Az utána készült javításokkal külön próba méri a lépéseket, a végleges alak egyben a főpróbában fut először.
 
 ## 1. Mielőtt elindul
 | Feltétel | Hol |
@@ -10,8 +10,8 @@ Egyetlen író, a VPS-en, a `claude/f241-foproba` ágon. A menetet a `foproba.py
 | a foltsor-ág (`claude/f241-foproba-elokeszites`) kész, egy ellenőr átnézte; a fejét a `bemenetek.tsv`, minden commitját a `kodcommitok.tsv` sorolja; ugyanígy az olvasói kapu és a lapgátak ága | `foproba.py fejek`: szálanként „besorolatlan 0” |
 | egyetlen `ISMERT_…` vagy `VART_…` helyőrző sem maradt | a 6. pont szerint; az éles menet az első fázisban név szerint megáll |
 | az `elo` kilenc örökölt minőségőr-párja jóváhagyva | kész (kapitány, 2026-12-27): `elfogadas.tsv`, `jovahagyta` |
-| az `a`, `b`, `c`, `jel` lépés hat saját párja jóváhagyva | nyitva: a kapitány a teljes száraz menet után; a nyolcadik beírás előttiek, ezért az értéküket az nem írja át, de a menetnek újra ezt kell mérnie |
-| az `adatok`, az `ismert`, a `jeloles` és a `proza` párja | **ma nincs soruk, mert e négy lépésen a minőségőr még nem futott** (nem azért, mert nincs mit elfogadni). Ha a `rogzit` a száraz menetben meg nem nevezett bukást ír ki, a kiírt pár új sor, indokkal, a kapitány elé |
+| az `a`, `b`, `c`, `jel` lépés hat saját párja jóváhagyva | kész (kapitány, 2026-12-27 és 12-28): `elfogadas.tsv`, `jovahagyta`; a menetnek újra ezt az értéket kell mérnie |
+| az `adatok`, az `ismert`, a `jeloles` és a `proza` párja | kész: a száraz menet egyetlen párt mért, `ismert_szotar:M1`, jóváhagyva. Az `adatok`, a `jeloles` és a `proza` lépésnek **mérten nincs párja**, ezért nincs soruk. Ha a `rogzit` mégis meg nem nevezett bukást ír ki, a menet megáll: a kiírt pár új sor, indokkal, a kapitány elé |
 | a 4.9 szakasz héber sorairól a szerkesztő döntött | kész (2026-12-27): `beallitas.tsv`, `heber_49` |
 | a dátum rögzítve: **2026-12-27** | `beallitas.tsv`, `ts`; ez az egyetlen hely, a menet közben nem írható át |
 | a zárt sorok hash-számolója (`olvasott_frissit.py`) és a H7235 foltja a foltsor-ágról átvéve | `beallitas.tsv`: `zart_hash` (a hívási pont), `h7235` (jóváhagyva) |
@@ -67,17 +67,27 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | `a` | `cb1f5a418`, hat lista | `tobbi/proba_beiras.py --foltok-fent --ir` | LSJ 249, kiürítés 0 (a lánc kimarad, kapitányi döntés, 2026-12-27), LXX 89, híd 2, kereszthivatkozás 13 732, versmegfeleltetés 436 törölt sor | 4 napló; a két sorműveleté `teszt_sornaplo.py` | 249/249; 89/89; 2/2; 13 732/13 732 | romlott hely 0 |
 | `b` | `b72d64789`, 3414 sor | jegyzéksor; `beolvaszt.py --lanc thayer`; 11 adatfolt | 3414 csere, 2532 cella | `thayer` | 517/656; 3316/3316; 3238/3285; 3275/3414 | romlott hely 0 |
 | `c` | `381f9bd0e` és a kivétel foltja, 10 055 sor | tiltólista; `--lanc bdb_igehely`; `hu_illeszt.py`; javítósorok; `bdb_vers_jelentes.py` | 10 055 csere, 7807 cella | `bdb_igehely`, `bdb_pr` | 6050/6065; 6051/6065; 1049/1056; 8672/8852 | saját: 0; beépített: 50 ismert jelzés, új 0 |
-| `jel` | `142d2655b`, négy lista; a név szerinti engedély kódja: `ac81cf40f` (a `claude/f241-foproba-nevengedely` helyi ágon, fej `8fdffbd25`; a VPS-en áll, nincs kitolva) | átváltás; címketábla; H6307; `ki23_7`, `ki23_7h`, `ki23_7j`, `ki23_7k`, `nev_engedely`; `regi_hash.py` | 233 táblasor; 4 + 2 + 17 387 + 293 + 5 csere | 7 napló | 2/2 mind; 1/1 és 0/1; 8132/8173, 9158/9214, 12 645/13 321; 174/174, 119/119, 131/133 | JEL_OLV |
-| `adatok` | `6485141de` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
+| `jel` | `142d2655b`, négy lista; a név szerinti engedély kódja: `ac81cf40f` (a `claude/f241-foproba-nevengedely` helyi ágon, fej `8fdffbd25`; a VPS-en áll, nincs kitolva) | átváltás; címketábla; H6307; `ki23_7`, `ki23_7h`, `ki23_7j`, `ki23_7k`, `nev_engedely`; `regi_hash.py` | 233 táblasor; 4 + 2 + 17 387 + 293 + 5 csere | 7 napló | 2/2 mind; 1/1 és 0/1; 8132/8173, 9158/9214, 12 645/13 321; 174/174, 119/119, 131/133 | 248 ismert jelzés, új 0 |
+| `adatok` | `6485141de` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | 26/26; 28/28; 5/5; 44/44 | 3 ismert jelzés, új 0 |
 | `ismert` | `31fa0105a` és az összeillesztés foltja | `--lanc ismert_szotar`; `ismert/beir_ismert.py --lepes ismert_szotar` | 27 csere, 10 cella; 2 soros csere | `ismert_szotar` és a közös cellát író naplók | 16/16; 16/16; 4/4; 25/25; TBESG-cella 1/1 | új 0 |
-| `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; H7235-folt; a séma mondata; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **minden napló** (13 és az `ismert_szotar`) | – | 354 ismert jelzés, új 0 |
+| `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; H7235-folt; a séma mondata; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **minden napló** (13 és az `ismert_szotar`) | – | 350 ismert jelzés, új 0 (a javított jelöléssel számítva; a száraz menetben, a javítás előtt 354) |
 | `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap` és két foltja (kód, teszt), utánuk az egyes számú „kapcsolódó szócikk:” sablonsora és a kapcsolat-teszt várt értéke; újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; a lap-fél: 29 csere, 15 új sor, 1 mondat, 1 új fájl | – | – | `teszt_resek.py` |
 
-**Mért idők** (VPS, eldobható klón, más futások mellett; másodperc):
+**Mért idők** (a teljes száraz menet, VPS, eldobható klón, más futások mellett; másodperc; az ítélő ideje nincs benne):
 
 | Lépés | Beírás | Mérés | Minta | Rögzítés | Vak minta, sor |
 |---|---|---|---|---|---|
-IDO_TABLA
+| `elo` | 254 | – | – | 233 | – |
+| `a` | 377 | 168 | 171 | 231 | 691 |
+| `b` | 260 | 163 | 172 | 234 | 314 |
+| `c` | 326 | 834 | 500 | 571 | 729 |
+| `jel` | 2391 | 3147 | 1203 | 1272 | 500 |
+| `adatok` | 300 | 2336 | 1219 | 1270 | 101 |
+| `ismert` | 341 | 2100 | 1214 | 2542 | 67 |
+| `jeloles` | 153 | 3031 | 1213 | 1270 | 150 |
+| `proza` | 158 | 14 | 1230 | 1284 | 1 |
+
+Az `ismert` rögzítése kétszer futott, mert a párja akkor még nem volt jóváhagyva; az `a` mintájában a kimaradt `lsj_uritett` 150 sora is benne van; a `jel` mintájához a `nev_engedely` 24 sora jön.
 
 ### Ami az egyes lépésekben más
 - **`elo`:** itt jön át a jelzésenként mérő olvasói kapu is (`63ed8f5e1`, a `c` lépés már ezt használja), a H8104 egy várt jelzésével, és a várt lenyomatok futólapon mért sorai (`vart_allapot_futolap.tsv`). A minőségőr örökölt alapja, majd a szálak naplómappái és egy második alap, elfogadás nélkül (`MINOSEGOR.md` 3.). Adatot nem ír.
@@ -118,8 +128,8 @@ IDO_TABLA
 ## 6. Nyitott
 1. **A 4.9 szakasz héber sorai: elfogadva** (a szerkesztő, 2026-12-27: „Igen, kerüljön be”). A folt a `proza` lépésben, a nyolcadik lista foltjai után jön; kapcsolója a `beallitas.tsv` `heber_49` sora. Várt eredmény: a HAMART-001 lapján pontosan nyolc mondat változik (`lapgatak/hamis_helyek_49.tsv`), a másik három lapon semmi.
 2. **A push előtti kapu és a mentés.** A `proza` lezárása után a `foproba.py sema` kötelező (a gépsoron át): felépíti a végállapot olvasó-adatbázisát, és commitolja a tárolt sémát; nélküle a `kitol` és az `olvaso` megáll. Ha a `sema` után javító commit kerül a fára, a `sema` új `--db` úttal újra futtatandó: az elavult sémát a gép nem veszi észre. Köztes push nincs: a félig beírt adaton a kapu szükségszerűen piros, és megkerülni tilos. Minden lépés zárása a teljes láncot egy git bundle-ba menti (`$M/mentes.bundle`, az előzőt váltja; mellette az `allapot.tsv`). Folytatás elveszett munkafánál: `git fetch $M/mentes.bundle HEAD`, új munkafa a `FETCH_HEAD`-ről a `claude/f241-foproba` ágon, ugyanaz a `lepes` hívás. Push egyszer, a teljes lánc és a zárómérés után: `foproba.py kitol --munka $M --pr-cim "<a PR címe>"`; ez a teljes kaput futtatja, és piros kapunál nem tol ki.
-3. **Amit a száraz menet ad:** a JEL_OLV, ADAT_NEGY, ADAT_OLV, IDO_TABLA jel itt, a VEG_PAROK a `MINOSEGOR.md`-ben. A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő.
-4. **A végleges alak egyben még nem futott végig.** Ami az összeillesztett bemenettel futott: `OSSZEILLESZTES.md`.
+3. **A száraz menet értékei beírva** (a 4. pont táblái, `MINOSEGOR.md` 4.). A `vart.tsv` minden sora a mellette álló fejtől függ: a fej változásakor újramérendő.
+4. **Ami valódi beírással a főpróbában fut először:** a `proza` lépés két új utófoltja, a `sema` valódi adatbázissal, a `kitol`, és a `javitosor_ok.tsv` számított lenyomatai együtt. Eltérésnél a menet megáll; nem várt szám: KÉRDÉS a kapitánynak.
 5. **A foltsor és az olvasói kapu ága** (a `claude/f241-foproba-nevengedely`, benne a `73149d5a8`, illetve az olvasói kapu ága, `f5036b9fc`) csak a VPS repójában áll, mert a kapu a beírt adat nélkül piros. A főpróbának elég, hogy a commitok ugyanabban a repóban vannak; a VPS-en a két helyi ág nem törölhető a főpróba végéig.
 
 **Lezárva, 2026-12-27:** a `teszt_resek.py` foltja kész (`utofolt/proza_teszt_resek.patch`): az `f8d33a9df` és a `99f624faf` adatán a próza beírása után nélküle 1 bukás, vele 16 / 16 zöld; a `jegyzekbeli` állítás nem gyengült, a két nem jegyzékbeli naplófájlt név szerint várja. A beírók független ellenőre 8 leletet adott, hat javítva (az 1., 2., 5., 6., 7. tétel és a proza-lépés idegen fájlja), bukó próbával (`teszt_beirok.py`); a 3. és a 4. tétel és a 6.-ból a lenyomat bővítése elvetve, a 8. tisztázva (kapitányi döntés).
