@@ -16,6 +16,11 @@ blokkfüggvényen belül számolja, és nincs önálló függvénye, ott a kapu 
 jelölve (`SAJAT_SZAMOLAS`); ezek kiemelése a generátorba külön tétel (N-F196a), mert a `lexikon_general.py`-t ez a
 menet nem írja.
 
+Három helyen a lap (lapgen) szabálya a mérőé is (DT-F241dmp): a döntésnaplóból kimarad az, amit a
+`kereszthiv.jelolt_kimarad` a lapról is elhagy; a 4.13 szócsaládszáma csak a motívum szavaiból áll
+(`szotari_karoli`, szűrt megfelelők); a melléklet tagonkénti összevetése mindkét oldalon adat-alakú könyvnevet vet
+össze (B63: `JSir` = `Sir`). A lap kész számait a mérő nem veszi át, az összegeket maga számolja az adatból.
+
 A lap hiányzó mondata nem hiba: a kapu csak azt méri, ami a lapon áll. Az egyező és az eltérő állítás egyaránt
 listázódik; a nem mérhető állítás (az adat nem számolható) „nem mérhető” jelölést kap, nem egyezést.
 
@@ -31,10 +36,12 @@ CLI:
 
 import argparse
 import collections
+import contextlib
 import io
 import os
 import re
 import sys
+import types
 
 ESZKOZOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ESZKOZOK not in sys.path:
@@ -103,6 +110,48 @@ class Adat(object):
         else:
             LG.LEMMA_VALTOZAT.clear()
         self._cache = {}
+
+    # -- a lapgen közös szabályai (DT-F241dmp) ------------------------------------
+    def _bemenet(self):
+        if '_b' not in self._cache:
+            from lapgen.bemenet.jegyzek import Bemenet
+            self._cache['_b'] = Bemenet(GYOKER)
+        return self._cache['_b']
+
+    def adat_kod(self, igehely):
+        """Az igehely adat-alakja (B63): a lap `JSir 2:8` alakja és az adat `Sir 2:8` alakja ugyanaz a vers."""
+        from lapgen.bemenet.konyvek import b63_konyvek
+        return b63_konyvek(self._bemenet()).adat_kod(igehely)
+
+    @contextlib.contextmanager
+    def _szurt_jeloltek(self):
+        """A blokk idejére a generátor függvényei a lapéval azonos döntésnaplót látják: a motívum
+        `kereszthiv.jelolt_kimarad` szerinti sorai kimaradnak. Utána a generátor tárai visszaállnak."""
+        from lapgen.bemenet import kereszthiv as KH
+        LG = self.LG
+        if '_jel' not in self._cache:
+            b = self._bemenet()
+            self._cache['_jel'] = [r for r in LG.jeloltek_sorok() if r['id'] != self.mid or not KH.jelolt_kimarad(
+                b, r.get('forras_kereses') or '', r['igehely'])]
+        regi, regi_csoport = LG._jeloltek_cache, LG._csoport_egyedi_cache.pop(self.mid, None)
+        LG._jeloltek_cache = self._cache['_jel']
+        try:
+            yield
+        finally:
+            LG._jeloltek_cache = regi
+            LG._csoport_egyedi_cache.pop(self.mid, None)
+            if regi_csoport is not None:
+                LG._csoport_egyedi_cache[self.mid] = regi_csoport
+
+    def _motivum_csaladok(self):
+        """A 4.13 szócsaládjai: a sorok Károli-szavai közül csak a motívum szavai (`motivum_szavai`, F270)."""
+        from lapgen import bemenet
+        from lapgen.szamitas import szotari_karoli as SK
+        from lapgen.szoveg import MotivumId
+        b = self._bemenet()
+        sorok = bemenet.b03_elofordulasok(b, MotivumId(self.mid))
+        sz = SK._Szamolo(types.SimpleNamespace(b=b, sorok=sorok))
+        return sz.szocsalad(sz.megfelelok(sorok, szuro=True))
 
     # -- a kulcsok -----------------------------------------------------------
     def ertek(self, kulcs):
@@ -215,7 +264,7 @@ class Adat(object):
         if kulcs == 'k13_n':
             return sum(1 for r in s if r.get('karoli_szo'))
         if kulcs == 'k13_szo_csalad':
-            return len(SZK.szocsalad(SZK.karoli_megfelelok(s)))
+            return len(self._motivum_csaladok())
         if kulcs == 'k13_szo':
             return len(SZK.karoli_megfelelok(s))
         if kulcs == 'k13_keves':
@@ -239,16 +288,22 @@ class Adat(object):
     # -- a generátor függvényei, egyszer hívva -------------------------------------
     def _dontesi(self):
         if '_d' not in self._cache:
-            self._cache['_d'] = _olvasoi_kulcsok(self.LG.dontesi_ut_adat(self.m, self.sorai), ('csoport_ok', 'egyen_ok'))
+            with self._szurt_jeloltek():
+                d = self.LG.dontesi_ut_adat(self.m, self.sorai)
+            self._cache['_d'] = _olvasoi_kulcsok(d, ('csoport_ok', 'egyen_ok'))
         return self._cache['_d']
 
     def _kizart_sorok(self):
-        return [r for r in self.LG.jeloltek_sorok() if r['id'] == self.mid and r.get('dontes') in ('elutasítva', 'nyitva')]
+        with self._szurt_jeloltek():
+            sorok = self.LG.jeloltek_sorok()
+        return [r for r in sorok if r['id'] == self.mid and r.get('dontes') in ('elutasítva', 'nyitva')]
 
     def _vizsgalt(self):
         if '_v' not in self._cache:
-            cs_n = self.LG.csoport_n(self.mid) if self.uj else None
-            self._cache['_v'] = self.SZKZ.vizsgalt_versek(self._kizart_sorok(), csoport_n=cs_n)
+            sorok = self._kizart_sorok()
+            with self._szurt_jeloltek():
+                cs_n = self.LG.csoport_n(self.mid) if self.uj else None
+                self._cache['_v'] = self.SZKZ.vizsgalt_versek(sorok, csoport_n=cs_n)
         return self._cache['_v']
 
     def _kapcs(self):
@@ -275,7 +330,9 @@ class Adat(object):
 
     def _melleklet(self):
         if '_mell' not in self._cache:
-            self._cache['_mell'] = _olvasoi_kulcsok(self.LG.kizarasok_adat(self.m, self.sorai), ('csoport', 'egyen'))
+            with self._szurt_jeloltek():
+                d = self.LG.kizarasok_adat(self.m, self.sorai)
+            self._cache['_mell'] = _olvasoi_kulcsok(d, ('csoport', 'egyen'))
         return self._cache['_mell']
 
 
@@ -541,13 +598,13 @@ def _melleklet_listak(lat, adat):
         e = [_osszevet(adat, 'MELL_LISTA', 'a melléklet felsorolt versei [%s]' % ok, 'melleklet', sor, len(versek),
                        ('mell_ok', (tipus, ok)))]
         try:
-            vart = set(adat._melleklet()[tipus].get(ok, []))
-            kulonbseg = len(set(versek) ^ vart)
-            if kulonbseg:
+            vart = {adat.adat_kod(v) for v in adat._melleklet()[tipus].get(ok, [])}
+            lapon = {adat.adat_kod(v) for v in versek}
+            if lapon ^ vart:
                 e.append(Eredmeny('MELL_LISTA_TAG', 'a melléklet felsorolt versei, tagonként [%s]' % ok, 'melleklet',
-                                  sor, len(set(versek) - vart), 0, ELTER,
+                                  sor, len(lapon - vart), 0, ELTER,
                                   '%d vers csak a mellékletben, %d csak az adatban'
-                                  % (len(set(versek) - vart), len(vart - set(versek)))))
+                                  % (len(lapon - vart), len(vart - lapon))))
         except Exception as ex:  # noqa: BLE001
             e.append(Eredmeny('MELL_LISTA_TAG', 'a melléklet felsorolt versei, tagonként [%s]' % ok, 'melleklet', sor,
                               len(versek), None, NEM_MERHETO, str(ex)))
