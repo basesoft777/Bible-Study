@@ -7132,6 +7132,10 @@ UJ_CIMCSERE = [
     ('## 8. Irodalom és idézés', '## 12. Irodalom és idézés'),
 ]
 
+# az új generátor lapján más címen álló rés (DT-F241dmo 3., K4): {a mai cím (`lapgen_sablonok.tsv`): a `res_forras.tsv` fejléce};
+# csak a visszaolvasáshoz (`regi_szerkezetre`), a régi generátor kimenetét nem érinti
+UJ_RES_CIMEK = {'### Miért fontos ez a szótári adat': '### Miért fontos ez a lelet'}
+
 # a generált szövegek szakaszhivatkozásai (a régi szám -> az új); csak ezek a fordulatok, a szótárak saját
 # „N. szakasz”-a (BDB, Thayer) érintetlen
 UJ_SZOVEGCSERE = [
@@ -7195,6 +7199,7 @@ def regi_szerkezetre(szoveg):
         k = re.compile(r'(?m)^## ').search(szoveg, h.end())
         szoveg = szoveg[:h.start()] + (szoveg[k.start():] if k else '')
     vissza = {uj: regi for regi, uj in UJ_CIMCSERE}
+    vissza.update(UJ_RES_CIMEK)
     ki = []
     for sor in szoveg.split('\n'):
         alap = sor.rstrip()
