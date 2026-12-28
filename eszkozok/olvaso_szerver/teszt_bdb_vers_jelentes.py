@@ -642,7 +642,7 @@ class CsoportOszlop(unittest.TestCase):
     # F241 (DT-F241kf): a 6 kézi hivatkozás-javítás (H3063, H4480, H5186, H5930, H7725, H8319) a tábla verseit és az okkódot változtatja: új érték
     # F241-KI23.7: az átváltás új értéke. A régi érték a folt előtti alapon is elavult volt (a teszt ott is bukott); a
     # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
-    REGI_OSZLOPOK_SHA256 = '88fd0d07f40a86fd1886e58481c12060990c9b47f1d4d114498c1df831c77c85'
+    REGI_OSZLOPOK_SHA256 = '4005f2722163854f68f645a1973bab99d1a7b37131eece6fe0af4d32265ad528'
 
     @classmethod
     def setUpClass(cls):
