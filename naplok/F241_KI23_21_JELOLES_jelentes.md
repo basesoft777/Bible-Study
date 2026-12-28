@@ -107,6 +107,16 @@ A K4 táblasora nincs beírva, mert az `adat/` tábláit nem írom: `naplok/F241
 
 A korábbi futások két hibát találtak a saját kódomban (a belső fej utáni útvonal: H7650, H7426, H0559); mindkettő javítva.
 
+## Javítósorok a beírásban (2026-12-28)
+
+**Hibajavítás (ok):** 21; folt (kézi sor/kivétel): 3
+
+- A javítás az okán, a beolvasztás listáiból áll be: az `LSJ-PERSEUS-ATIRAS` számlálója 276-ról 255-re megy. A maradék 255 találatból a menet saját ítélete szerint 181 valódi, 74 álpozitív; független mérés még nincs. Az ok `nyitott`.
+- A 15 módosult LSJ-javítósor ehhez az okhoz kötött. Két régi B78-sor (H0558/2, H7235) új kulcsot kapott, a meglévő `BDB-ZAROJEL` okhoz kötve; új hibát nem javítanak.
+- A 3 a kapu mérte kézi (`manual`) sorok száma a két régi sorral együtt (`folt_kapu.py`, `kezi_db`); új kivételsor nincs.
+
+`scope=a főpróba végállapota (száraz menet), 99f624faf..HEAD | forras=eszkozok/folt_kapu.py vizsgalat; eszkozok/folt_szamlalo.py --ok LSJ-PERSEUS-ATIRAS | ts=2026-12-28`
+
 ## Zárás
 
 **`push_elott.py --lepes E2-E39`:** az E9 és az E37 jelzése javítva, utána helyben nem futott újra. **Az E56 piros marad:** a lapszintű hibaszám mérése régi (`a5e02be`), a kapu pedig a lapkód változása miatt újramérést kér. Az újramérés lapgenerálás, és az `adat/lap_hibaszam.tsv`-t írja, ezért nem végeztem el; döntést kér, hogy a beírás utánra maradjon-e.
