@@ -70,7 +70,7 @@ Eldobható klónon, a beírt állapoton mérve; az érték a futás napjától f
 | `b` | `thayer:M3=84221/95678` | görög arány 88,0299% → 88,0255%: a 15 beszúrás 90 szavából 75 ismert alak |
 | `c` | `bdb_igehely:M5=5890-865e7376` | szórendsorok, amelyekre a Macula egy versen belül nem ad szomszédpárt; a tanú a Sefaria-BDB és az idézett vers; a Macula ellen szóló 179 pár egyenként átnézve, mind jó |
 | `jel` | `ki23_7:M5=3-b1143e29` | H3334/4, a két tanús kivételcsere három táblában |
-| `jel` | `ki23_7j:M5=18-04bc359e` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 424 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
+| `jel` | `ki23_7j:M5=18-04bc359e` | a jel új helye miatt a mérő más szópárt lát; szórend nem változik: a 17 387 csere egyike sem változtat betűsort (mind megmérve). Nyolc szó, 2–3 táblában: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (a kivételcsere) |
 | `jel` | `ki23_7k:M5=2-e712ba57` | a jellista két helye (H5704/5, H6605/3) a „[…]” jel mellett; betűsort a 293 csere sem változtat |
 VEG_PAROK
 

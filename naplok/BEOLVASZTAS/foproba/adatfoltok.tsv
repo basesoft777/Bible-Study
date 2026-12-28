@@ -35,5 +35,5 @@ proza	ismert_lap	naplok/BEOLVASZTAS/ismert/folt/02_tesztek.patch	eszkozok/lapgen
 proza	heber_49	naplok/BEOLVASZTAS/lapgatak/folt/05_proza_49_heber_JAVASLAT.patch	eszkozok/lapgen/szamitas/elofordulas.py eszkozok/lapgen/szamitas/szocikkek.py eszkozok/lapgen/tesztek/teszt_f270_f.py
 elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/a_uritett_kimarad.patch	naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.tsv naplok/BEOLVASZTAS/tobbi/lsj_potszoveg_csere.tsv naplok/BEOLVASZTAS/tobbi/lsj_zaras.tsv naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py naplok/BEOLVASZTAS/tobbi/proba_beiras.py naplok/BEOLVASZTAS/tobbi/teszt_proba_beiras.py
 elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/c_igehely_kivetel.patch	naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv naplok/BEOLVASZTAS/bdb_igehely/regi_proba_meres.tsv naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv
-elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/jel_ujrakeszitett.patch	naplok/BEOLVASZTAS/bdb_jel/csere/rovidites_jel.tsv
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/jel_ujrakeszitett.patch	naplok/BEOLVASZTAS/bdb_jel/csere/rovidites_jel.tsv naplok/BEOLVASZTAS/bdb_jel/jahve_kivetel.tsv naplok/BEOLVASZTAS/bdb_jel/jelek.py naplok/BEOLVASZTAS/bdb_jel/jel_csere.py
 jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/jeloles_sema_lsj.patch	adat/SEMA.md

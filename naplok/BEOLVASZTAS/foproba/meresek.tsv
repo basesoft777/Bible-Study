@@ -22,7 +22,7 @@ c	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py c --elotte {elotte}	igen	�
 c	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes c	igen	eltérő 0
 jel	negy.ki23_7	naplok/BEOLVASZTAS/foproba/negy.py ki23_7	igen	NÉGY SZÁM ki23_7: OK;.*2/2
 jel	negy.ki23_7h	naplok/BEOLVASZTAS/foproba/negy.py ki23_7h	nem	1/1.*1/1.*0/0.*0/1
-jel	negy.ki23_7j	naplok/BEOLVASZTAS/foproba/negy.py ki23_7j	nem	8149/8190.*9178/9234.*0/0.*12668/13345
+jel	negy.ki23_7j	naplok/BEOLVASZTAS/foproba/negy.py ki23_7j	nem	8132/8173.*9158/9214.*0/0.*12645/13321
 jel	negy.ki23_7k	naplok/BEOLVASZTAS/foproba/negy.py ki23_7k	nem	174/174.*119/119.*0/0.*131/133
 jel	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jel --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
 jel	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes jel4	igen	eltérő 0
