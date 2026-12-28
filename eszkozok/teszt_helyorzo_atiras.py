@@ -142,6 +142,20 @@ class AtiroTeszt(_Repo):
         self.assertEqual(HA.atir(gy, csere, sorok, ir=True), {'naplok/x.md': 1})
         self.assertEqual(_olvas(gy, 'naplok/x.md'), 'a DT100 dontes es N200 tetel\n')
 
+    def test_beolvasztas_tsv_nem_irodik_at(self):
+        gy = self._repo()
+        marad = ('naplok/BEOLVASZTAS/ki23_7j/naplo.tsv', 'naplok/BEOLVASZTAS/bdb_pr/listak/x.tsv')
+        cserel = ('naplok/BEOLVASZTAS/bdb_pr/JELENTES.md', 'naplok/masik/x.tsv', 'naplok/BEOLVASZTAS/dontes_terkep.tsv')
+        for nev in marad + cserel:
+            self._agon(gy, nev, 'DT-F77a\n')
+        csere, _k, sorok = HA.terv(gy, 'main', 'HEAD', None)
+        self.assertEqual(sorted(sorok), sorted(cserel))
+        HA.atir(gy, csere, sorok, ir=True)
+        for nev in marad:
+            self.assertEqual(_olvas(gy, nev), 'DT-F77a\n', nev)
+        for nev in cserel:
+            self.assertEqual(_olvas(gy, nev), 'DT100\n', nev)
+
     def test_main_regi_sora_nem_valtozik(self):
         gy = self._repo()
         _ir(gy, 'naplok/regi.md', 'regi sor: DT-F77a\n', 'wb')
