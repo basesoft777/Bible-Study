@@ -161,6 +161,7 @@ d1.szam	{n}	n:szam(ezres)	1	blokk_dontesi_ut	-
 d1.szam.kiemelt	**{n}**	n:szam(ezres)	1	blokk_dontesi_ut	-
 fej.hatar.cim	Mi tartozik ide, és mi nem	-	fej	a mai lap eleji meghatározás címe; a `fej` szakasz (S8) és a rá mutató hivatkozások közös szövege (DT872)	-
 d11.targy	A keresés tárgyát [{cim}](#{horgony}) határozza meg. A keresés {elemek|, | és } terjedt ki. A szavakat {szakasz|a}.{forrasok}., a kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont ismerteti.	cim:lathato, horgony:horgony, elemek:lista(lathato), szakasz:szam, forrasok:szam, kiesett:szam, maradt:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+d11.targy.tematikus	A keresés tárgyát [{cim}](#{horgony}) határozza meg. A keresés {elemek|, | és } terjedt ki, továbbá {tematikus}. A szavakat {szakasz|a}.{forrasok}., a kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont ismerteti.	cim:lathato, horgony:horgony, elemek:lista(lathato), tematikus:nev(kereses_tematikus), szakasz:szam, forrasok:szam, kiesett:szam, maradt:szam	1	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 5. pont; DT-F241isma, a kapitány továbbította)
 d11.targy.szavak_nelkul	A keresés tárgyát [{cim}](#{horgony}) határozza meg. A kizárás okait {szakasz|a}.{kiesett}., a megmaradt helyeket {szakasz|a}.{maradt}. pont ismerteti.	cim:lathato, horgony:horgony, szakasz:szam, kiesett:szam, maradt:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d11.elem.heber	{n} héber szóra	n:szam	1	uj (DT872)	var
 d11.elem.gorog	{n} görög szóra	n:szam	1	uj (DT872)	var
@@ -280,6 +281,8 @@ s4.jelentes.nincs	Itt nem szerepel magyar rövid jelentés.	-	4.1	uj	a szerkeszt
 s4.p3.bevezeto.heber	A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszámai következnek. A szócikkek szövegét ez a szócikk nem idézi, csak a számukat adja meg. Felhasználási feltétel: {licenc}.	licenc:lathato	4.3	uj	var
 s4.p3.bevezeto.gorog	A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a teljes szócikkek a hivatkozásoknál olvashatók. Felhasználási feltétel: {licenc}.	licenc:lathato	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p3.sor	**{szo}** — {reszek| · } · [szó-lap](/szo/{strong})	szo:lathato, reszek:lista(lathato), strong:strong	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p3.sor.cikkek	**{szo}** — kapcsolódó szócikkek: {reszek| · } · [szó-lap](/szo/{strong})	szo:lathato, reszek:lista(lathato), strong:strong	4.3	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 15. pont; DT-F241isma, a kapitány továbbította)
+s4.p3.sor.cikkek.egy	**{szo}** — kapcsolódó szócikk: {resz} · [szó-lap](/szo/{strong})	szo:lathato, resz:lathato, strong:strong	4.3	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), 2026-12-28 (F241-KI23.26, 22. pont)
 s4.p3.cim	*{cim}*	cim:lathato	4.3	_gerinc_tw	-
 s4.p3.cim.var	*{cim}* *(magyar fordítása itt még nem szerepel)*	cim:lathato	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p3.cim.felulvizsgalat	*{cim}* *(a magyar fordítás itt még nem végleges)*	cim:lathato	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -452,7 +455,7 @@ s4.p8.eredet.lsj.szurt	Az LSJ megjegyzést fűz hozzá, de abból az eredet nem 
 s4.p8.eredet.egyezik	a szótárak ugyanazt a szót adják meg	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p8.eredet.elter	a szótárak más-más szót adnak meg	-	4.8	uj	a szerkesztő, 2026-12-05 („mehet”; az integrátor közvetítésével; F263, DT1045)
 s4.p2.bevezeto.heber	A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	-	4.2	OLVASOI_SZEREP[2]	-
-s4.p2.bevezeto.dolt.heber	*A BDB szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a nyelvtani alakokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p2.bevezeto.dolt.heber	*A BDB szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a szócikk magyar fordítása következik: a motívum helyeihez tartozó jelentések teljes szövege, a többiből csak az első szavak („…”); a teljes szócikk a szó-lapon olvasható. A motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	-	4.2	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 1. pont; DT-F241isma, a kapitány továbbította)
 s4.p2.cim.heber	{strong} — {szo} · BDB-szótár	strong:strong, szo:lathato	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.rend.heber	**A jelentések rendje a BDB szerint**	-	4.2	bdb_olvasoi_reteg	-
 s4.p2.olv.szocikk	- *{nev}*	nev:lathato	4.2	bdb_olvasoi_reteg	-
@@ -489,11 +492,11 @@ s4.p2.pont.tagolatlan	a szócikk egésze — {glossza}	glossza:lathato	4.2	bdb_o
 s4.p2.pont.tagolatlan.ures	a szócikk egésze	-	4.2	bdb_olvasoi_reteg	-
 s4.p2.pont.csak_alakkent	a szótár csak alakként idézi	-	4.2	CSAK_ALAKKENT	-
 s4.p2.pont.bizonytalan	{pont} *(lehetséges jelentés: {okok|; })*	pont:lathato, okok:lista(lathato)	4.2	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
-s4.p2.app.cim	A teljes szótári szócikk	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p2.app.cim	A szótári szócikk	-	4.2	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 1. pont; DT-F241isma, a kapitány továbbította)
 s4.p2.app.fejcim.eleje	**A BDB-szótár {szam}. szócikke · 	szam:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fejcim.vege	** *({strong}: {i}. szócikk a {n} közül)*	strong:strong, i:szam, n:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fejcim.arami.eleje	**A BDB-szótár {szam}. szócikke · 	szam:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
-s4.p2.app.fejcim.arami.vege	 · arámi** *({strong}: {i}. szócikk a {n} közül)*	strong:strong, i:szam, n:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p2.app.fejcim.arami.vege	 · arámi** *(a szó {i}. szócikke a {n} közül)*	i:szam, n:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fejcim.ures	**A BDB-szótár {szam}. szócikke** *({strong}: {i}. szócikk a {n} közül)*	szam:szam, strong:strong, i:szam, n:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fejcim.ures.arami	**A BDB-szótár {szam}. arámi szócikke** *({strong}: {i}. szócikk a {n} közül)*	szam:szam, strong:strong, i:szam, n:szam	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.app.fej.eleje	**A szócikk nyelvi bevezetője.** 	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -544,7 +547,7 @@ s4.p2.bizonytalan.forras_hiba	a BDB nyomtatott igehelye hibás	-	4.2	bdb_vj_szab
 s4.p2.bizonytalan.atkulcsolt_bizonytalan	a héber és a Károli-versszámozás megfeleltetése bizonytalan	-	4.2	bdb_vj_szabaly.vj_bizonytalan	-
 s4.p2.bizonytalan.ketes_pont	a vershez tartozó szótári jelentés bizonytalan	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.bevezeto.gorog	A szó jelentéseinek teljes rendje a fő szótárban (Thayer). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.	-	4.2	OLVASOI_SZEREP[2]	-
-s4.p2.bevezeto.dolt.gorog	*A Thayer-szótár szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a teljes szócikk magyar fordítása olvasható, a görög alakokkal, a klasszikus párhuzamokkal és az igehelyekkel; a motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	-	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s4.p2.bevezeto.dolt.gorog	*A Thayer-szótár szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott nem rendelhető hozzá szótári jelentés. Utánuk a szócikk magyar fordítása következik: a motívum helyeihez tartozó jelentések teljes szövege, a többiből csak az első szavak („…”); a teljes szócikk a szó-lapon olvasható. A motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*	-	4.2	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 1. pont; DT-F241isma, a kapitány továbbította)
 s4.p2.cim.gorog	{strong} — {szo} · Thayer-szótár	strong:strong, szo:lathato	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.rend.gorog	**A jelentések rendje a Thayer szerint**	-	4.2	bdb_olvasoi_reteg (F187)	-
 s4.p2.olv.fej_eleje.felkover	- **A szócikk eleje** — {glossza}	glossza:lathato	4.2	bdb_olvasoi_reteg (F187); nevelo_le	-
@@ -577,7 +580,7 @@ s5.hid.par.ures	A görög Ószövetség és az Újszövetség lehetséges közö
 s5.hid.egyezo	{n} versben ugyanazt a szót használja, mint az Újszövetség	n:szam	5	olvasoi_kovetkeztetes.lxx_hid	-
 s5.hid.szocsalad	{n} versben ugyanannak a szócsaládnak egy másik tagját	n:szam	5	olvasoi_kovetkeztetes.lxx_hid	-
 s5.hid.eltero	{n} versben mást	n:szam	5	olvasoi_kovetkeztetes.lxx_hid	-
-s5.hid.nincs_par.tobbi	A többi szóhoz a motívum újszövetségi helyein nem társul azonos szó ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+s5.hid.nincs_par.tobbi	A többi szó görög megfelelője nem tartozik az itt vizsgált újszövetségi szavak közé ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 3. pont; DT-F241isma, a kapitány továbbította)
 s5.hid.nincs_par.mind	A motívum héber szavaihoz az újszövetségi helyein nem társul azonos szó ({n} vers).	n:szam	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.hid.fuggoben	Ez a szócikk {n} vers görög megfelelőjét nem állapítja meg.	n:szam	5	uj	var
 s5.hid.szamozas	A versszámozás eltérése miatt {n} verset ez a szócikk nem párosít.	n:szam	5	uj	var
@@ -610,7 +613,7 @@ s5.gorog.minusz	nincs megfelelő szó a görög fordításban	-	5	uj	a szerkeszt
 s5.itelet.egyezo	egyező	-	5	lxx_osszevetes / blokk_lxx	-
 s5.itelet.szocsalad	ugyanaz a szócsalád	-	5	LXX_UJ_CIMKE	-
 s5.itelet.eltero	eltérő	-	5	lxx_osszevetes / blokk_lxx	-
-s5.itelet.nincs_par	nincs újszövetségi pár	-	5	LXX_UJ_CIMKE	-
+s5.itelet.nincs_par	nem az itt vizsgált újszövetségi szavak egyike	-	5	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 3. pont; DT-F241isma, a kapitány továbbította)
 s5.itelet.minusz	nincs megfelelő szó a görög fordításban	-	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.itelet.fuggoben	A megfelelő nincs megállapítva.	-	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s5.itelet.szamozas	A versszámozás eltérése miatt nincs párosítva.	-	5	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -625,10 +628,10 @@ s4.p6.gorog	A motívum görög szavai — {szavak|, | és } — az ószövetség
 s4.p6.gorog.egy	A motívum görög szava, {szo}, az ószövetségi helyek {n} verséből {e} versben áll a Septuaginta szövegében is; további {c} versben ugyanannak a szócsaládnak egy másik tagja áll.	szo:lathato, n:szam, e:szam, c:szam	4.6	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 s4.p6.gorog.csalad_nelkul	A motívum görög szavai — {szavak|, | és } — az ószövetségi helyek {n} verséből {e} versben állnak a Septuaginta szövegében is.	szavak:lista(lathato), n:szam, e:szam	4.6	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
 s4.p6.gorog.egy.csalad_nelkul	A motívum görög szava, {szo}, az ószövetségi helyek {n} verséből {e} versben áll a Septuaginta szövegében is.	szo:lathato, n:szam, e:szam	4.6	uj	szerkesztői döntés (az integrátor), 2026-11-30 (D34; 218c 1. gyökér)
-s4.p6.szo.nincs_par	{nev} a motívum {n} ószövetségi versében áll; az itt vizsgált újszövetségi szavak között nincs párja, ezért egyezés nem várható. A görög fordításban {reszek|; }.	nev:lathato, n:szam, reszek:lista(lathato)	4.6	uj	a szerkesztő, 2026-12-21 („igen, mindhárom mehet”; F241-KI16.7 ÚSZ-ONOMA, a kapitány továbbította)
-s4.p6.szo.nincs_par.helyek	{nev} a motívum {h} helyén, {n} ószövetségi versében áll; az itt vizsgált újszövetségi szavak között nincs párja, ezért egyezés nem várható. A görög fordításban {reszek|; }.	nev:lathato, h:szam, n:szam, reszek:lista(lathato)	4.6	uj	a szerkesztő, 2026-12-21 („igen, mindhárom mehet”; F241-KI16.7 ÚSZ-ONOMA, a kapitány továbbította)
-s4.p6.szo.nincs_par.ures	{nev} a motívum {n} ószövetségi versében áll; az itt vizsgált újszövetségi szavak között nincs párja. Ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, n:szam	4.6	uj	a szerkesztő, 2026-12-21 („igen, mindhárom mehet”; F241-KI16.7 ÚSZ-ONOMA, a kapitány továbbította)
-s4.p6.szo.nincs_par.ures.helyek	{nev} a motívum {h} helyén, {n} ószövetségi versében áll; az itt vizsgált újszövetségi szavak között nincs párja. Ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, h:szam, n:szam	4.6	uj	a szerkesztő, 2026-12-21 („igen, mindhárom mehet”; F241-KI16.7 ÚSZ-ONOMA, a kapitány továbbította)
+s4.p6.szo.nincs_par	{nev} a motívum {n} ószövetségi versében áll; a görög fordítás alapján az itt vizsgált újszövetségi szavak között nem mutatható ki párja. A görög fordításban {reszek|; }.	nev:lathato, n:szam, reszek:lista(lathato)	4.6	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 4. pont; DT-F241isma, a kapitány továbbította)
+s4.p6.szo.nincs_par.helyek	{nev} a motívum {h} helyén, {n} ószövetségi versében áll; a görög fordítás alapján az itt vizsgált újszövetségi szavak között nem mutatható ki párja. A görög fordításban {reszek|; }.	nev:lathato, h:szam, n:szam, reszek:lista(lathato)	4.6	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 4. pont; DT-F241isma, a kapitány továbbította)
+s4.p6.szo.nincs_par.ures	{nev} a motívum {n} ószövetségi versében áll; a görög fordítás alapján az itt vizsgált újszövetségi szavak között nem mutatható ki párja. Ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, n:szam	4.6	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 4. pont; DT-F241isma, a kapitány továbbította)
+s4.p6.szo.nincs_par.ures.helyek	{nev} a motívum {h} helyén, {n} ószövetségi versében áll; a görög fordítás alapján az itt vizsgált újszövetségi szavak között nem mutatható ki párja. Ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, h:szam, n:szam	4.6	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 4. pont; DT-F241isma, a kapitány továbbította)
 s4.p6.szo	{nev} a motívum {n} ószövetségi versében áll; a görög fordításban {reszek|; }.	nev:lathato, n:szam, reszek:lista(lathato)	4.6	olvasoi_kovetkeztetes.lxx_szo_uj	-
 s4.p6.szo.helyek	{nev} a motívum {h} helyén, {n} ószövetségi versében áll; a görög fordításban {reszek|; }.	nev:lathato, h:szam, n:szam, reszek:lista(lathato)	4.6	F241-D23 (M1)	szerkesztői döntés (a szerkesztő, 2026-12-13: „Elfogadod a D23-gazda mind a 9 javaslatát (M1–M5, K1–K4) - elfogadva”; DT1185, az integrátoron át)
 s4.p6.szo.ures	{nev} a motívum {n} ószövetségi versében áll; ezek görög fordítását ez a szócikk nem ismerteti.	nev:lathato, n:szam	4.6	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
@@ -1159,7 +1162,7 @@ s5.osszesites.esetek	Összesen: {elemek|, | és } eset.	elemek:lista(lathato)	5	
 s5.osszesites.eset.egyezo	{n} egyező	n:szam	5	uj	var
 s5.osszesites.eset.szocsalad	{n} azonos szócsaládba tartozó	n:szam	5	uj	var
 s5.osszesites.eset.eltero	{n} eltérő	n:szam	5	uj	var
-s5.osszesites.eset.nincs_par	{n} eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő	n:szam	5	uj	var
+s5.osszesites.eset.nincs_par	{n} eset, ahol a görög szó nem tartozik az itt vizsgált újszövetségi szavak közé	n:szam	5	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 3. pont; DT-F241isma, a kapitány továbbította)
 s5.osszesites.eset.minusz	{n} görög megfelelő nélküli	n:szam	5	uj	var
 s5.osszesites.fuggoben	A megfelelő {n} esetben nincs megállapítva.	n:szam	5	uj	var
 s5.osszesites.szamozas	A versszámozás eltérése miatt {n} esetben nincs párosítás.	n:szam	5	uj	var

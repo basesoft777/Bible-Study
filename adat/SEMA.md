@@ -1130,6 +1130,8 @@ Olvasás/írás: `split('	')` / `'	'.join()` (a `csv` modul tilos, l. CLAUDE.md)
 | `strong` | `er`: a token TAHOT-Strongja; `hu`: a partnerek TAHOT-Strongjai `+`-szal fűzve (üres, ha nincs partner) |
 | `bizonyossag`, `forras` | mint a `parok` táblában; token-szinten `magas`, ha a két modell ugyanazt a partnerhalmazt (vagy ugyanazt a betoldás/fordítatlan döntést) adta |
 
+**Kézi javítás (F241-KI23.26).** Egy vers téves vagy hiányzó párja a `f22/valaszok/sonnet/<könyv>_javito.jsonl` javító fájlban javul (a `modell` mezője kimondja, hogy kézi), és az újraépítés veszi át; a kész táblába közvetlenül írni tilos.
+
 **Gépi ellenőrzés** (`egyesit.py --ellenoriz`): minden token pontosan egyszer szerepel a `szavak` táblában; a
 `strong` minden értéke a TAHOT-ból levezethető; a `parok` és `szavak` szó-alakjai a forrásból. **Átnézési sor:**
 `naplok/F22_<könyv>_atnezes.tsv` (a `kezi` versek, linkek nélkül). A tábla `egyesit.py`-val újraépíthető, a két
@@ -1813,6 +1815,8 @@ Olvasás `split('\t')`.
 
 Kulcs: `id` + `forras` + `tema_id`. A `kivalasztott` és a `kizart` sor a mai jelöltek közé tartozik (különben a döntés elavult;
 teszt: `eszkozok/teszt_szerep_nave.py`). Állapot (2026-11-04): 71 sor — ISTENTISZT-001 22 (4 tiltott, 8 kivalasztott, 10 kizart); ALVIL-001 37 (3 tiltott, 4 kivalasztott, 30 kizart); ANTROP-001 12 (0 tiltott, 4 kivalasztott, 8 kizart) (DT677).
+
+**Altétel kizárása (F241-KI23.26).** A `tema_id` `NAVE-<szám>|<angol altétel>` alakban egy altétel sorára is szólhat, `kizart` döntéssel: az altétel sora a lapon kimarad, a téma, a versszáma és a többi altétel nem változik. Olvassa: `eszkozok/lapgen/szamitas/szotari_nave.py`.
 
 ### 2.42 `nave_tema_hu.tsv` — a Nave-témák és -altételek magyar neve (ISTENTISZT-001 arany lap, 2026-10-29)
 
@@ -2584,6 +2588,8 @@ nem névtábla-elem: kézi próza, a cellakezdő alakja az adatban a végleges a
 **A 12. szakasz forrásnevei (S8c, DT901).** A lista a számozott szakaszok olvasásaiból áll, fájlonként (a kulcs a fájl útvonala, ahogy a jegyzék (2.66) `utvonal` mezőjében áll, a globbal és az `<ID>` helyőrzővel együtt). Szótárfájlnál két sor kell: az `irod_szotar` a szótár teljes neve (a sor neve; az azonos nevű fájlok egy sorba vonódnak), az `irod_szotar_forras` a fájl neve névelővel (a sor zárójelében); adatfájlnál egy: az `irod_adat` a listaelem-alak (névelő nélkül, nagy kezdőbetűvel; az azonos nevű fájlok egy sorba vonódnak). Az `irod_kulso` a generátor által nem olvasott, de az adatsorokban megnevezett külső forrás neve (kulcs: a visszhang-tábla vagy a tanútábla `forras` értéke). **Kapu:** a listázandó fájlnak pontosan egy neve legyen (szótárként vagy adatforrásként); híján a generálás megáll. A Kolofon forrástáblájában (S8d) a szótárfájl a `kolofon_szotar` nevét kapja (a fájl neve névelő nélkül, nagy kezdőbetűvel; kulcsa ugyanaz az útvonal), az adatfájl az `irod_adat`, a külső forrás az `irod_kulso` nevét; az azonos nevű fájlok egy sorba vonódnak, a sorok a név szerinti rendben. **Kapu:** a szótárfájlnak `kolofon_szotar` neve is kell legyen.
 
 **A Kolofon nevei (S8d, DT911).** A `kiadasi_adat` a lap idézési adatainak egyetlen helye (T8; DT911 1.): `szerzo`, `lexikon_cim`, `kanonikus_alap` (a webcím alapja: a szócikk állandó címe `<alap>/<ID>`, a kiadásé `<alap>/<ID>/<kiadás>`), `nyilt_mag_doi`, `karoli_strong_doi`; a „Hogyan idézd” bekezdés és a forrássorok DOI-ja innen jön, sablonszövegben nem áll. A névcsere (N220) ezeknek a soroknak a cseréje. Az `azonossag_tipus` a `motivumok.tsv` `azonossag_tipusa` értékének neve a Kolofon táblacellájában (a lap eleji olvasói mondat az `azonossag` típus).
+
+**A `kereses_tematikus` típus (F241-KI23.26).** Azok a keresett szavak, amelyek nem a motívum lánc-szavai, egy mondatrészben, ahogy az 1.1 pont mondatában állnak („három tematikus szóra: …”); a `kulcs` a motívum. Csak annak a motívumnak kell sor, amelynek a szókeresése ilyen szót is nézett (a mérés forrássora a `motivumok/[ID].md`-ben); sor híján az 1.1 mondata változatlan (`d11.targy`, ill. `d11.targy.tematikus`).
 
 **A kézi rések forrásnevei (S8b).** A rés kézi forrássorában („*Proveniencia: … | forras=… | …*”) nevezett adatfájl a jegyzéken (2.66) át a `forras` típus nevét kapja (kulcs: a B-azonosító). A `kezi_forrasfajl` a generátor által nem olvasott, de a szerző lekérdezésében nevezett fájl neve (kulcs: a fájl útvonala, ahogy a forrássorban áll). Sor híján a generálás megáll.
 

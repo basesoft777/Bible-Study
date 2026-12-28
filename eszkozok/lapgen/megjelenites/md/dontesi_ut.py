@@ -11,6 +11,7 @@ from lapgen.szoveg import cim_horgony
 
 AZONOSITO = 'dontesi_ut'
 ERTELMEZES, MODSZERTAN = 'ertelmezes', 'modszertan'
+TEMATIKUS_TIPUS = 'kereses_tematikus'
 ALPONT_TARGY, ALPONT_FORRASOK, ALPONT_KIESETT, ALPONT_MARADT, ALPONT_HATAR = 1, 2, 3, 4, 5
 FEJLEC_FORRASOK = ('d12.fejlec.kereses', 'd12.fejlec.vers', 'd12.fejlec.mit')
 FEJLEC_KIESETT = ('d13.fejlec.lepes', 'd13.fejlec.vers', 'd13.fejlec.miert')
@@ -51,6 +52,12 @@ def _targy(iro, ny, szakasz, targy):
         elemek.append(ny.s('d11.elem.gorog', n=targy.gorog))
     if targy.szoparok:
         elemek.append(ny.s('d11.elem.szopar', n=targy.szoparok))
+    # a keresett, de nem lánc-szavak (B65, `kereses_tematikus`; kulcs: a motívum): csak annak a lapján, amelynek van sora
+    kod = targy.motivum.kod if targy.motivum is not None else None
+    if kod is not None and ny.nevtabla.van(TEMATIKUS_TIPUS, kod):
+        _bekezdes(iro, ny.s('d11.targy.tematikus', elemek=tuple(elemek), tematikus=ny.nev(TEMATIKUS_TIPUS, kod),
+                            forrasok=ALPONT_FORRASOK, **hatar))
+        return
     _bekezdes(iro, ny.s('d11.targy', elemek=tuple(elemek), forrasok=ALPONT_FORRASOK, **hatar))
 
 

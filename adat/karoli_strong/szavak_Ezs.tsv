@@ -1,4 +1,4 @@
-# proveniencia: scope=manual | forras=f22/valaszok/sonnet/Ezs.jsonl, f22/versmegfeleltetes.tsv, f22/versmegfeleltetes_kezi.tsv, f22/versosszevonas.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/Karoli_1908.tsv | ts=manual (csak Sonnet, DT-F22c: nincs C futásnapló; az API (Batch)-futásnak nincs lekérdezés-időbélyege) | modell-kimenet, javaslat: nem lekérdezés-eredmény; minden link `alacsony` (egy modell, nincs egyezés); a strong a TAHOT-ból, modell nem írja | előállítás: eszkozok/karoli_strong/egyesit.py
+# proveniencia: scope=manual | forras=f22/valaszok/sonnet/Ezs.jsonl, f22/valaszok/sonnet/Ezs_javito.jsonl, f22/versmegfeleltetes.tsv, f22/versmegfeleltetes_kezi.tsv, f22/versosszevonas.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/Karoli_1908.tsv | ts=manual (csak Sonnet, DT-F22c: nincs C futásnapló; az API (Batch)-futásnak nincs lekérdezés-időbélyege) | modell-kimenet, javaslat: nem lekérdezés-eredmény; minden link `alacsony` (egy modell, nincs egyezés); a strong a TAHOT-ból, modell nem írja | előállítás: eszkozok/karoli_strong/egyesit.py
 vers	oldal	sorszam	szo	allapot	partner_sorszam	strong	bizonyossag	forras
 Ézs 1:1	hu	1	Ésaiásnak	parositva	2	H3470	alacsony	S
 Ézs 1:1	hu	2	Ámós	parositva	4	H0531	alacsony	S
@@ -32512,7 +32512,7 @@ vers	oldal	sorszam	szo	allapot	partner_sorszam	strong	bizonyossag	forras
 Ézs 43:22	hu	3	sem	parositva	2	H3808	alacsony	S
 Ézs 43:22	hu	4	engem	parositva	4	H9030	alacsony	S
 Ézs 43:22	hu	5	hívtál	parositva	5	H7121	alacsony	S
-Ézs 43:22	hu	6	segítségül	betoldas			alacsony	S
+Ézs 43:22	hu	6	segítségül	parositva	5	H7121	alacsony	S
 Ézs 43:22	hu	7	Jákób	parositva	6	H3290	alacsony	S
 Ézs 43:22	hu	8	hanem	parositva	7	H3588	alacsony	S
 Ézs 43:22	hu	9	megfáradtál	parositva	8	H3021	alacsony	S
@@ -32523,7 +32523,7 @@ vers	oldal	sorszam	szo	allapot	partner_sorszam	strong	bizonyossag	forras
 Ézs 43:22	er	2	לֹא	parositva	3	H3808	alacsony	S
 Ézs 43:22	er	3	אֹתִ֥	forditatlan		H0853	alacsony	S
 Ézs 43:22	er	4	י	parositva	4	H9030	alacsony	S
-Ézs 43:22	er	5	קָרָ֖אתָ	parositva	5	H7121	alacsony	S
+Ézs 43:22	er	5	קָרָ֖אתָ	parositva	5,6	H7121	alacsony	S
 Ézs 43:22	er	6	יַֽעֲקֹ֑ב	parositva	7	H3290	alacsony	S
 Ézs 43:22	er	7	כִּֽי	parositva	8	H3588	alacsony	S
 Ézs 43:22	er	8	יָגַ֥עְתָּ	parositva	9	H3021	alacsony	S

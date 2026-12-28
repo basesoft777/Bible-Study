@@ -782,6 +782,8 @@ def _fejcim_keretek(szam, arami, strong_kod, i, n, van_cimszo):
     vege_regi = '** *(a %s %d. BDB-szócikke a %d-ből)*' % (strong_kod, i, n)
     vege = '** *(%s: %d. szócikk a %d közül)*' % (strong_kod, i, n)
     if van_cimszo:
+        if arami:       # az arámi szócikk Strong-száma más lehet (F241-KI23.26): a mondat nem nevezi meg
+            vege = '** *(a szó %d. szócikke a %d közül)*' % (i, n)
         return [K.Keret('**BDB%d · ' % szam, '**A BDB-szótár %d. szócikke · ' % szam),
                 K.Keret(utana + vege_regi, utana + vege)]
     return [K.Keret('**BDB%d%s%s' % (szam, utana, vege_regi),

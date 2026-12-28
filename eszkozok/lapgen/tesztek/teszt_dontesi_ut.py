@@ -210,6 +210,9 @@ class Lap(unittest.TestCase):
             # a mai jóváhagyott d11.targy alak (zárójel nélkül, új mondat a mutatóval)
             self.assertIn('[Mi tartozik ide, és mi nem](#%s)' % KRITERIUM_HORGONY.kod, mondat)
             self.assertIn('A keresés %s terjedt ki' % varhato[azonosito], mondat)
+            # a tematikus keresőszavak csak ott, ahol a névtáblában soruk van (F241-KI23.26, 5. pont)
+            self.assertEqual('terjedt ki, továbbá három tematikus szóra: a gonoszság, a gyász és az eskü-átok szavára.' in mondat,
+                             azonosito == 'HAMART-001')
             self.assertIn('A szavakat az 1.2., a kizárás okait az 1.3., a megmaradt helyeket az 1.4. pont', mondat)
             modell = kozos.lap_keszit(azonosito)   # a számok a modellből: a lánc szavai és a csoportok
             self.assertTrue(modell.nezetek)

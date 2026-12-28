@@ -286,6 +286,13 @@ def ubs_cellak(b, sorok):
     return tuple((sor, _ubs_cella(sor, f.karoli.versek(sor.igehely), f)) for sor in sorok)
 
 
+def ubs_gorog_tokenek(b, sor, strong):
+    """Egy görög szó UBS-jelentései a sor versein, akkor is, ha a sor kulcsszava más (F241-KI23.26: a κατάρα a Gal 3:13-ban)."""
+    f = _UbsForrasok(b)
+    versek = ubs.usz_versek(sor.igehely, f.konyvek)
+    return _ubs_dntg(sor.igehely, (strong,), versek, f).tokenek if versek is not None else ()
+
+
 def _sor(sor, f):
     versek = f.karoli.versek(sor.igehely)
     mutatott = (sor.sajat_szo,) if sor.sajat_szo is not None else sor.strongok

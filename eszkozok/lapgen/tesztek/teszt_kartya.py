@@ -146,6 +146,24 @@ class SzegmentaltIdezet(unittest.TestCase):
         self.assertEqual((resz, csonk), ('bűn állapota, a bűn vétke 1Móz 18:20', K.CSONK_SZOKOZZEL))
         self.assertIn(resz, '2. a bűn állapota, a bűn vétke 1Móz 18:20; 50:17')
 
+    def test_a_vazlatsor_szo_kozben_nem_vag(self):
+        """F241-KI23.26: a H7121 Niph'al alaksora a „נִקְרֵאתִי” közben vágott, és a csonka szó átírása „nikrét” lett."""
+        szoveg = "a" * 40 + ' ' + 'b' * 45 + ' נִקְרֵאתִי Eszt 4:11 és máshol'
+        resz, csonk = K.elso_tagmondat(szoveg, csonkit_jel=True)
+        self.assertEqual((resz, csonk), ("a" * 40 + ' ' + 'b' * 45, K.CSONK_TAPADT))
+        hatar = 'c' * 44 + ' ' + 'd' * 45                       # pont 90 jel, utána szóköz: a teljes szó marad
+        self.assertEqual(K.elso_tagmondat(hatar + ' vége', csonkit_jel=True), (hatar, K.CSONK_TAPADT))
+        self.assertEqual(K.elso_tagmondat('e' * 95, csonkit_jel=True), ('e' * 90, K.CSONK_TAPADT))    # szóköz nélkül a régi vágás
+        self.assertEqual(K.elso_tagmondat('f' * 60 + ', ' + 'g' * 40, csonkit_jel=True)[0], 'f' * 60)
+
+    def test_mas_igetorzs(self):
+        """1Móz 6:12 (F241-KI23.26): a Niph'al és a Hiph'il 2 más igetörzs; a fej, a tagolatlan és a más szócikk nem."""
+        h2 = ('BDB8615', "Hiph'il/2/-")
+        self.assertTrue(K.mas_igetorzs(('BDB8615', "Niph'al/-/-"), h2))
+        for sor_k in (('BDB8615', "Hiph'il/1/-"), ('BDB8615', "Hiph'il.A/1/-"), ('BDB8615', 'fej'), ('BDB8615', '-/1/-'),
+                      ('BDB1', "Niph'al/-/-")):
+            self.assertFalse(K.mas_igetorzs(sor_k, h2), sor_k)
+
     def test_a_belso_szamlalo_az_irajellel_torlodik(self):
         bek = K.Bekezdes([K.Keret(K.FEJ_KERET), _jelolt('H7451. ra \' I. רַע‎_226 melléknév')])
         bek.kesz = True
@@ -364,7 +382,7 @@ class Arnyekmondat(unittest.TestCase):
             ar = '.arami' if arami else ''
             k = KL._fejcim_keretek(7, arami, 'H0001', 1, 2, True)
             self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim%s.eleje' % ar, szam=7))
-            self.assertEqual(k[1].kesz, s('s4.p2.app.fejcim%s.vege' % ar, strong=st, i=1, n=2))
+            self.assertEqual(k[1].kesz, s('s4.p2.app.fejcim%s.vege' % ar, i=1, n=2, **({} if arami else {'strong': st})))
             k = KL._fejcim_keretek(7, arami, 'H0001', 1, 2, False)
             self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim.ures' + ar, szam=7, strong=st, i=1, n=2))
 
