@@ -30,7 +30,7 @@ import beolvaszt as B  # noqa: E402
 
 ORZO = 'eszkozok/teszt_sdbh_nev.py'
 NAPLO = 'naplok/BEOLVASZTAS/sdbh_nev/naplo.tsv'
-CELLAK_SHA1 = '63ea955769878f3b20646b475b3248e798f41393'
+CELLAK_SHA1 = '5318d64d75a3624665178ab4a2f3d34a30185d67'
 KULCS_OSZLOPOK = ('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo')
 
 
