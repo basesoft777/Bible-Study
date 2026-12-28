@@ -149,7 +149,7 @@ A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az 
 
 ## Név szerinti engedély: a Thayer kiesett szövege (DT-F241dmi)
 
-A név szerinti engedély (`ENGEDELY_LISTAK`; DT-F241dkz) egy listája a `nev_engedely/thayer_potlas.tsv`: a szakasztáblából és a fordításából kiesett szöveg pótlása. Az egyetlen tanú a szócikk nyers szövege, `THAYER_LEXIKON::<Strong>::igazol::<idézet>` (`konkordancia/lexikonok_nyers/Thayer.lexicon`, `atemelt_thayer.lexikon_szoveg`); máshol nem számít, és a Thayer-szakaszon (`szoveg`) és a `modell` mezőn más tanú nem áll. A gép soronként méri:
+A név szerinti engedély (`ENGEDELY_LISTAK`; DT1291) egy listája a `nev_engedely/thayer_potlas.tsv`: a szakasztáblából és a fordításából kiesett szöveg pótlása. Az egyetlen tanú a szócikk nyers szövege, `THAYER_LEXIKON::<Strong>::igazol::<idézet>` (`konkordancia/lexikonok_nyers/Thayer.lexicon`, `atemelt_thayer.lexikon_szoveg`); máshol nem számít, és a Thayer-szakaszon (`szoveg`) és a `modell` mezőn más tanú nem áll. A gép soronként méri:
 
 - a csere csak pótol: a `regi` minden jele sorrendben megmarad az `uj`-ban;
 - angol sor (`thayer_szakaszok.tsv`): az `uj` betűre a lexikon szövege, szóközök nélkül mérve;
