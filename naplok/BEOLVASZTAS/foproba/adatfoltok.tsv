@@ -41,3 +41,5 @@ elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/olvaso_ismert.patch	naplok/BEOLVAS
 b	utana	naplok/BEOLVASZTAS/foproba/utofolt/ok_lsj_atiras.patch	adat/hibaokok.tsv adat/javitosor_ok.tsv
 jel	jel_utan	naplok/BEOLVASZTAS/foproba/utofolt/ok_h0558.patch	adat/javitosor_ok.tsv
 jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/ok_h7235.patch	adat/javitosor_ok.tsv
+proza	ismert_lap	naplok/BEOLVASZTAS/foproba/utofolt/proza_egy_szocikk.patch	adat/lapgen_sablonok.tsv eszkozok/lapgen/megjelenites/md/szocikkek.py eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
+proza	ismert_lap	naplok/BEOLVASZTAS/foproba/utofolt/proza_teszt_kapcsolatok.patch	eszkozok/lapgen/tesztek/teszt_kapcsolatok.py

@@ -71,7 +71,7 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | `adatok` | `6485141de` | `--lanc ki16_7`; `beir_karoli_halo.py`; `beir_1355.py` | 47 csere, 22 cella; Károli-háló 89 + 54 − 5 sor; #1355: 28 csere, 3 új sor | `ki16_7` és a közös cellát író naplók | ADAT_NEGY | ADAT_OLV |
 | `ismert` | `31fa0105a` és az összeillesztés foltja | `--lanc ismert_szotar`; `ismert/beir_ismert.py --lepes ismert_szotar` | 27 csere, 10 cella; 2 soros csere | `ismert_szotar` és a közös cellát író naplók | 16/16; 16/16; 4/4; 25/25; TBESG-cella 1/1 | új 0 |
 | `jeloles` | `7b2d6000a` | `olvasott_frissit.py`; `folytatas_jelolt.py ujraszamol`; H7235-folt; a séma mondata; `regi_hash.py` | 710 jel; K1, K2, határkapu, öt szakasz rendben | **minden napló** (13 és az `ismert_szotar`) | – | 354 ismert jelzés, új 0 |
-| `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap` és két foltja (kód, teszt); újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; a lap-fél: 29 csere, 15 új sor, 1 mondat, 1 új fájl | – | – | `teszt_resek.py` |
+| `proza` | `f8d33a9df` | `beir_proza.py`; a `teszt_resek.py` foltja; `ismert/beir_ismert.py --lepes ismert_lap` és két foltja (kód, teszt), utánuk az egyes számú „kapcsolódó szócikk:” sablonsora és a kapcsolat-teszt várt értéke; újraolvasás; `zaras.py --ir` | 18 mondat, 15 forrássor, 3 bekezdés, 3 névtáblasor; a lap-fél: 29 csere, 15 új sor, 1 mondat, 1 új fájl | – | – | `teszt_resek.py` |
 
 **Mért idők** (VPS, eldobható klón, más futások mellett; másodperc):
 
@@ -105,7 +105,7 @@ IDO_TABLA
 | `beallitas.tsv`, `bemenetek.tsv`, `listak.tsv` | a dátum és a hívási pont; a rögzített fejek, és ahol a `folt` mező kitöltött, a fejre kerülő folt; a listák, amelyeket bájtra összevet, a várt sorszámukkal |
 | `vart.tsv` | a beírások várt számai és záró sorai, egy helyen, a fejjel, amelyből jönnek; a kódban nincs beégetett szám |
 | `javitasok.tsv` | a két fázis közti javítások, tételenként, jóváhagyva (`javit`) |
-| `kodcommitok.tsv`, `adatfoltok.tsv` | a szálak commitjai lépésre osztva; a foltok adatrésze; `utofolt/`: a foltok, amelyek a foltsor-ágon nincsenek (séma-mondat, `teszt_resek.py`, DT749, a H8104 várt jelzése, a nyolcadik lista bővítése, a TEREMT-másolat mérése) |
+| `kodcommitok.tsv`, `adatfoltok.tsv` | a szálak commitjai lépésre osztva; a foltok adatrésze; `utofolt/`: a foltok, amelyek a foltsor-ágon nincsenek (séma-mondat, `teszt_resek.py`, DT749, a H8104 várt jelzése, a nyolcadik lista bővítése, a TEREMT-másolat mérése, az egyelemű szócikklista sablonsora, a `teszt_kapcsolatok.py`) |
 | `vart_allapot_futolap.tsv` | a táblalenyomat az összeillesztett bemenettel mérve, ahol a foltsor-ágétól eltér; új mért tábla a TEREMT-lista másolata; az `elo` a `VART_ALLAPOT.tsv`-be fűzi |
 | `lancok.tsv`, `meresek.tsv` | az utómérendő naplók, a mintát kérő láncok; a négy szám és az összevetések, várt eredménnyel |
 | `elfogadas.tsv`, `elteres_elfogadva.tsv` | a kapitány jóváhagyásai |
