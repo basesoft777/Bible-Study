@@ -1554,7 +1554,8 @@ class TestF104BdbJeloles(unittest.TestCase):
         self.assertNotIn('bdb-itt', b)
         self.assertNotIn('bdb-vonatkozhat', b)
         # idézet nélküli versnél jelentéspont nem kap jelölést; az igetörzs a dobozban szövegesen áll, jelölés nélkül (DT914)
-        b = self.blokk('/r/szo/H3615?ig=1Moz/6/16')
+        # H3615 1Móz 43:2: a BDB nem idézi (a korábbi minta, 1Móz 6:16, F241-KI23.26 óta idézett: a nyomtatott „16:16” javítva „6:16”-ra)
+        b = self.blokk('/r/szo/H3615?ig=1Moz/43/2')
         self.assertIn('A BDB ezt a verset nem idézi;', b)
         self.assertNotRegex(b, r'<li [^>]*class="szk-(?:jel|alpont) bdb-')
         self.assertNotIn('igehely bdb-', b)
@@ -1562,7 +1563,8 @@ class TestF104BdbJeloles(unittest.TestCase):
 
     def test_gyenge_kulonbozik_az_erostol(self):
         """DT914 (DT-F231c): kétes besorolásnál nincs jelentéspont-jelölés (a „vonatkozhat” kivezetve), a doboz ezt kimondja."""
-        gy = self.blokk('/r/szo/H1802?ig=2Moz/2/6')            # forras_hiba: a BDB nyomtatott igehelye hibás (F99 M049)
+        # forras_hiba: a BDB nyomtatott igehelye hibás (a korábbi minta, H1802 2Móz 2:6, F241-KI23.26 óta javítva 2:16-ra)
+        gy = self.blokk('/r/szo/H3051?ig=Dan/7/6')
         self.assertNotRegex(gy, r'<li id="[^"]+" data-jel="[^"]*" class="szk-(?:jel|alpont) bdb-')
         self.assertNotIn('>vonatkozhat</span>', gy)
         self.assertIn('a jelentéspont gépi besorolása kétes', gy)
