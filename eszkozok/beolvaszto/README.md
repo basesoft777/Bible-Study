@@ -33,7 +33,7 @@ Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejléc
 
 Oszlopok: `tabla, kulcs, mezo, elofordulas, regi, uj, ok, tanuk, indok, proveniencia`; a végén elhagyható a `cella_hash` (elavulás-őr, lent) és a figyelmen kívül hagyott `okkod` oszlop, ebben a sorrendben, ezért az `--elutasitott` fájl javítás után közvetlenül beadható (ha a bemenetben volt `cella_hash`, a kimenetben is áll). A sor hash-e a `cella_hash` értéke, ennek híján a `proveniencia` `cella_sha1=<40 hexa>` tagja (a KI23.10 listái így hordozzák); ha a kettő eltér vagy az alak hibás, az hiba, a proveniencia pedig változatlanul megy a naplóba.
 
-- `kulcs`: `oszlop=érték|oszlop=érték`, pontosan egy sorra illik. A `adat/forditasok.tsv` kulcsában kell a `szotar=BDB` vagy `szotar=Thayer`.
+- `kulcs`: `oszlop=érték|oszlop=érték`, pontosan egy sorra illik. A `adat/forditasok.tsv` kulcsában kell a `szotar=BDB`, `szotar=Thayer` vagy `szotar=TBESG` (a görög rövid jelentés; a család a STEPBible-é, ezért a TAHOT és a TAGNT nem tanú rá).
 - `elofordulas`: `k/n`; a `regi` a cella akkori szövegében pontosan n-szer áll (átfedőn számolva), a k-adik cserélődik.
 - Üres `regi`, `regi == uj`, tab és sortörés tilos; üres `uj` (törlés) szabad. A cserék sorban, egymásra épülnek.
 - Ami már élő sor bármelyik lánc naplójában (azonos tábla, kulcs, mező, `regi`, `uj`), új beadásban megáll („már be van írva”), írás nélkül (az alaki sor kivétel, lent). Azonos szöveg több előfordulása egy fájlban adható be, később csak hosszabb környezettel. Visszavonás után a csere újra beadható. Az `--elutasitott` fájlból a javítás után csak egyszer kell beadni.

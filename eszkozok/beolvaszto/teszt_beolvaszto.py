@@ -1069,6 +1069,14 @@ def test_u5_alaki_es_tartalmi_egy_cellaban():
             _hiba_varhato(lambda: B.visszajatssz(allapot, [sor]), 'alaki szabály eredménye')
 
 
+def test_n_forditasok_csaladja():
+    """F241-KI23.26: a TBESG cellája írható, a STEPBible családjával; más szótár továbbra is hiba."""
+    for szotar, vart in (('BDB', 'bdb'), ('Thayer', 'thayer'), ('TBESG', 'stepbible')):
+        assert B.tabla_csalad('adat/forditasok.tsv', 'szotar=%s|strong=G1093' % szotar) == vart, szotar
+    for kulcs in ('szotar=TBESH|strong=H1', 'strong=G1093'):
+        _hiba_varhato(lambda: B.tabla_csalad('adat/forditasok.tsv', kulcs), 'kulcsában')
+
+
 def test_n_mappa_ut():
     with ideiglenes_repo() as g:
         # BDB-szócikk alakú tartalom: a szótárszűrő átengedné, csak az út ellenőrzése állíthatja meg
