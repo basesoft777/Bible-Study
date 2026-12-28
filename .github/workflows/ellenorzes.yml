@@ -673,3 +673,5 @@ jobs:
         run: python eszkozok/teszt_lap_hibaszam.py
       - name: F241 ideiglenes hely teszt
         run: python eszkozok/teszt_ideiglenes_hely.py
+      - name: F241 bizonyítékos szövegcsere teszt
+        run: python eszkozok/teszt_szoveg_csere.py
