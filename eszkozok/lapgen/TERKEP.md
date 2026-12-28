@@ -4,7 +4,7 @@
 
 **Munkamegosztás** (DT1064 (3), DT1067; a szerkesztő, 2026-12-06: „Igen, írd be”): a generátor kódját a tervező gazda tervezi és ellenőrzi, a kódot az ő terve szerint olcsó alágens írja; más session vagy alágens a generátor kódjához csak a gazda tervlépése szerint nyúl (`adat/terv_lepesek.tsv`, `naplok/F241_IRANYITAS.md`), saját tervet nem kezd.
 
-174 modul (ebből 73 teszt); 1237 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1202. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
+174 modul (ebből 73 teszt); 1238 sablonkulcs, ebből a kódban konstansként vagy előtaggal elérve 1203. Jelölés: `ny` nyilvános nevek, `imp` belső importok, `kulcs` sablonkulcs-csoport (db), `→sz` a kulcsok `szakasz` mezője. Az `md/` = `megjelenites/md/`.
 
 ## Lapszakaszok (szakaszok.py rendje, bekotes.py)
 
@@ -227,7 +227,7 @@
 - **md/kizart** — a „3. Kizárt és vizsgált helyek” szakasz (S9a).
   ny: miert_csoportos(), miert(), jegyzet(), indok_cella(), olvasoi(), megjelenit() · imp: ertekek, konfig, md/dontesi_ut, md/iro, md/kereszthiv, md/keret, md/szocikkek, szakaszok, szamitas/kizart, szoveg · kulcs: cim(3), d12(1), e2(1), fej(1), jel(1), k3(59), k3.forras.honnan.*, s4(1), s6(7), szam(1) · →sz 1, 2, 3, 4, 6, 6 Minősítés, fej, keret
 - **md/kolofon** — a Kolofon (S8d).
-  ny: megjelenit() · imp: md/idezes, md/iro, md/keret, szakaszok, szamitas/kolofon · kulcs: cim(2), cim.*, fej(1), kolofon(63), kolofon.megjeloles.cimke.*, kolofon.megjeloles.folytatas.*, kolofon.mezo.* · →sz Kolofon, Kolofon,, fej, keret
+  ny: megjelenit() · imp: md/idezes, md/iro, md/keret, szakaszok, szamitas/kolofon · kulcs: cim(2), cim.*, fej(1), kolofon(64), kolofon.megjeloles.cimke.*, kolofon.megjeloles.folytatas.*, kolofon.mezo.* · →sz Kolofon, Kolofon,, fej, keret
 - **md/lxx** — az „5. LXX-fordítói döntések” szakasz (S4).
   ny: szamnev(), jelzo(), hid_bekezdes(), nincs_gorog_mondat(), magyarazat(), megjelenit(), osszesites(), rovid_mondat(), szavankent_all(), hid() · imp: md/keret, md/szocikkek, szamitas/hatastortenet, szamitas/lxx, szoveg · kulcs: d12(2), jel(1), s4(30), s5(52), s5.itelet.*, s5.jelzo.*, s5.osszesites.eset.*, szam(1), szamnev.* · →sz 1, 4.6, 5, keret
 - **md/resek** — a kézi rések (S8b): a 4. szakasz „Miért fontos ez a lelet” rése, a 10. Értelmezés és a 11. Módszertan.
@@ -323,7 +323,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `k3.olvasoi`(2): md/kizart:megjelenit,olvasoi
 - `k3.szo`(3): md/kizart:_szo
 - `kivonat.olvasoi`(1): md/eleje:megjelenit_kivonat
-- `kolofon.cim`(2), `kolofon.lektor`(2), `kolofon.mezo`(16), `kolofon.modell`(1), `kolofon.nincs_kiadva`(1), `kolofon.nincs_rogzitve`(1), `kolofon.statusz`(1), `kolofon.szerkesztoi`(1), `kolofon.tabla`(2): md/kolofon:_tabla
+- `kolofon.cim`(2), `kolofon.lektor`(2), `kolofon.mezo`(16), `kolofon.modell`(1), `kolofon.nincs_kiadva`(1), `kolofon.nincs_rogzitve`(1), `kolofon.statusz`(1), `kolofon.tabla`(2): md/kolofon:_tabla
 - `kolofon.datum`(3): md/kolofon:_datumok,_valtozasjegyzek
 - `kolofon.ertek`(6): md/kolofon:_forrastabla,_tabla,_valtozasjegyzek
 - `kolofon.forras`(4): md/kolofon:_forrastabla
@@ -333,6 +333,7 @@ A teszteket nem számolja. `(modul)`: modulszintű konstans (pl. kulcstábla). H
 - `kolofon.lista`(1): md/kolofon:_licencek,_szakaszok
 - `kolofon.megjeloles`(17): md/kolofon:_megjelolesek
 - `kolofon.modszer`(1), `kolofon.olvasoi`(1): md/kolofon:megjelenit
+- `kolofon.szerkesztoi`(2): md/kolofon:_szerkesztoi
 - `kolofon.ures`(1): md/kolofon:_ertek,_tabla
 - `kolofon.valtozas`(5): md/kolofon:_valtozasjegyzek
 - `kz.bevezeto`(1), `kz.cim`(3), `kz.forras`(2), `kz.osszeadas`(1): md/kizarasok:megjelenit

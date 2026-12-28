@@ -1088,7 +1088,8 @@ kolofon.statusz	{kiadas}. kiadás ({datum})	kiadas:szam, datum:datum(pont)	Kolof
 kolofon.datum	{datum}	datum:datum(pont)	Kolofon	_datum_tartomany	-
 kolofon.datum.tartomany	{elso}–{nap}	elso:datum(pont), nap:datum(nap)	Kolofon	_datum_tartomany	-
 kolofon.datum.tartomany.hosszu	{elso}–{utolso}	elso:datum(pont), utolso:datum(pont)	Kolofon	_datum_tartomany	-
-kolofon.szerkesztoi	A teljes szócikket a szerkesztő átnézte, és döntött az ellenőrzés során jelzett helyekről ({datum}).	datum:lathato	Kolofon	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+kolofon.szerkesztoi	A teljes szócikket a szerkesztő átnézte ({atnezes}); az ellenőrzés során jelzett helyekről ő döntött ({datum}).	atnezes:datum(pont), datum:lathato	Kolofon	uj	szerkesztői döntés (az integrátor, 2026-12-28; DT-F241dns)
+kolofon.szerkesztoi.atnezes_nelkul	Az ellenőrzés során jelzett helyekről a szerkesztő döntött ({datum}).	datum:lathato	Kolofon	uj	szerkesztői döntés (az integrátor, 2026-12-28; DT-F241dns)
 kolofon.lektor	{db} jelzett hely ({datum})	db:szam, datum:datum(pont)	Kolofon	kolofon_lektor_uj	-
 kolofon.lektor.datum_nelkul	{db} jelzett hely	db:szam	Kolofon	kolofon_lektor_uj	-
 kolofon.valtozas.cim	**Változásjegyzék**	-	Kolofon	kolofon_kiadas_sorok	-

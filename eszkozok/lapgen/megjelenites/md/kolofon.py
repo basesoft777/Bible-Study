@@ -110,8 +110,7 @@ def _tabla(iro, ny, m, keret):
         iro.tabla_sor((ny.s(cimke), ertek))
     # a szerkesztői sor áll elöl, utána a modell-lektoré (a felhasználó, 2026-11-12: „de ember hagyja jóvá és változtat”)
     if m.javitasok:
-        iro.tabla_sor((ny.s('kolofon.mezo.szerkesztoi'),
-                       ny.s('kolofon.szerkesztoi', datum=_datumok(ny, m.javitasok))))
+        iro.tabla_sor((ny.s('kolofon.mezo.szerkesztoi'), _szerkesztoi(ny, m)))
     if m.lektor is not None:
         cimke = ny.s('kolofon.mezo.lektor', modell=m.lektor.modell)
         if m.lektor.datum is not None:
@@ -120,6 +119,16 @@ def _tabla(iro, ny, m, keret):
             ertek = ny.s('kolofon.lektor.datum_nelkul', db=m.lektor.db)
         iro.tabla_sor((cimke, ertek))
     iro.ures()
+
+
+def _szerkesztoi(ny, m):
+    """A szerkesztői sor mondata (DT-F241dns). Azt, hogy a szerkesztő a teljes szócikket átnézte, csak kiadás módban
+    mondja: ott a `jovahagyas` a frissességi kapu (GK-27) által igazolt átnézés dátuma, munka módban egy korábbi
+    változaté."""
+    datum = _datumok(ny, m.javitasok)
+    if m.kiadas and m.jovahagyas is not None:
+        return ny.s('kolofon.szerkesztoi', atnezes=m.jovahagyas, datum=datum)
+    return ny.s('kolofon.szerkesztoi.atnezes_nelkul', datum=datum)
 
 
 def _valtozasjegyzek(iro, ny, m):
