@@ -6,6 +6,7 @@ szakszó-lista egy helyen áll (a lap minta-ellenőrzése is innen olvas). A B56
 A kereszthivatkozásból vizsgált sorok a 3. és a 6. szakaszban ugyanazok a döntésnapló-sorok (a 3. szakasz ezért csak
 hivatkozik a 6. táblájára, D15 (2)).
 """
+import sys
 import unittest
 from unittest import mock
 
@@ -20,6 +21,9 @@ from lapgen.bemenet import vizsgalt as vizsgalt_be
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.ertekek import Dontes, VizsgaltCsoport
 from lapgen.szoveg import MotivumId
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 
 _MOTIVUM = 'PROBA-001'
 _INDOK = 'Név nélküli hívás, a fölérendelt fogalomhoz tartozik.'
