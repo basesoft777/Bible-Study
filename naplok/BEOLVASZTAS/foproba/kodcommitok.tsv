@@ -23,6 +23,7 @@ jel	tesztfolt	foltsor	a721d3c9c	F241-KI23.26: a KI23.7 után elavult 12 várt é
 elo	naplok	foltsor	fe7147a75	F241-KI23.26: a 12 várt érték levezetése a cserelistából, soronkénti bizonyítékkal
 elo	naplok	foltsor	d0083df30	F241-KI23.26: az illesztő harmadik szabálya (soros csere, H0558) teszttel; a várt értékek lépése a száraz futásban
 jel	tesztfolt	foltsor	009593331	F241-KI23.26: a KI23.7 várt értékeinek tesztfoltja: a visszavont H6307-jel a naplózott javítások közt is
+jel	nev_engedely	foltsor	ac81cf40f	F241-KI23.26: név szerinti engedély öt hamis magyar „[…]” jel törléséhez (H6307-fajta): kód, lista, teszt, a nyitott lista négy sora; adat nélkül
 adatok	utana	foltsor	68ff11189	F241-KI23.26: az adat-okok (KI16.7) után elavuló két várt érték: a Jób 14:23 és az 1Kir 19:26 javítva
 elo	naplok	foltsor	926fd3a30	F241-KI23.26: a főpróba foltsora: nyolc feloldás, a várt értékek bizonyítéka, a KI24.2 maradéka, lépésenkénti lenyomat
 elo	naplok	foltsor	87adcb3b0	F241-KI23.26: az átvételi sorrend próbája a foltsor jelentésében

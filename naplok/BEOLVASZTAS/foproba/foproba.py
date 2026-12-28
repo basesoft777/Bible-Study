@@ -504,6 +504,12 @@ class Futas:
                 self.py('vart_levezet', REL + '/vart_levezet.py', '--elott', elott, '--rafe-ir')
                 self.commit('F241-KI23.7: a nyitott rafe-lista a jellista után')
                 self.kod('tesztfolt')
+        # 4. a név szerint engedélyezett cserék (DT-F241dkz): a lista az engedély és a cserefájl is, a lenyomatát a beolvaszt.py rögzíti
+        self.kod('nev_engedely')
+        self.beolvaszt('eszkozok/beolvaszto/nev_engedely/hu_hamis_jel.tsv', 'nev_engedely', self.szam('nev_engedely'))
+        self.commit('F241-KI23.26: a név szerint engedélyezett cserék: %s csere, 0 elutasított' % self.szam('nev_engedely'))
+        self.bdb_tablak('nev_engedely')
+        self.commit_ha_van('F241-KI23.26: generált táblák a név szerinti engedélyek után')
         self.py('regi_hash', J + '/regi_hash.py', '--gyoker', '.')
         self.kieg_ir('atvaltas', kezdet, '--tabla', 'adat/bdb_vers_jelentes.tsv', '--tabla', 'adat/szotar_szakasz_cimke.tsv',
                      '--tabla', 'adat/bdb_jp_kezi.tsv', '--tabla', 'adat/szotar_hu_javitas.tsv', '--elveszett', J + '/atvaltas_tabla.tsv',
