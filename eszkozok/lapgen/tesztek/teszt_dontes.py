@@ -67,10 +67,13 @@ class Szamok(unittest.TestCase):
         # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27). A 30. ok: a versben más szó áll (Zsolt 14:3, 53:4; DT-F241dmj).
         # A 31–33. ok (DT-F241dmr): hat vers a fáradság-toposz indoka helyett saját indokot kap – Isten haragja (Jób 21:17,
         # Zsolt 90:7, 90:9), az emberi élet rövidsége vagy keserűsége (Jób 14:1, Préd 5:17), a föld szava talajként (Jób 5:6).
-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 33))
-        gyasz = {'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
+        # 8 csoport-ok (DT-F241dnm): a szövetséges nép hűtlensége (11 vers), a szócsalád más használata (4 zsoltárfelirat) és a
+        # tövis szava a bogáncs nélkül (7 vers) csoportos sort is kapott; a végösszeg és a két részösszeg változatlan.
+        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (8, 33))
+        # a Jer 4:28 a megnevezett bűn nélküliek között áll („mert szólottam, határoztam”; DT-F241dnm, #10)
+        gyasz = {'Jer 4:28', 'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
         self.assertEqual(sorted([x.kod for x in o.versek] for o in v.egyen_okok if gyasz & {x.kod for x in o.versek}),
-                         [['Hós 10:5'], ['Jer 12:11', 'Ámós 1:2'], ['Jer 14:2', 'Jóel 1:10']])
+                         [['Hós 10:5'], ['Jer 12:11', 'Ámós 1:2'], ['Jer 4:28', 'Jer 14:2', 'Jóel 1:10']])
 
     def test_gk09_a_kapu_a_modellen_fut(self):
         """GK-09: a számegyezés-kapu a lapmodell számait veti össze: az elrontott modell BUKÁS, kiírt szöveg

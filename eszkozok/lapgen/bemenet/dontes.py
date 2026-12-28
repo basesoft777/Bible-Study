@@ -226,7 +226,9 @@ def b05_teljesseg(b, motivum, mai_strongok):
         m = _SZOTAR_SCOPE_RX.search(forrassor[halo])
         return tuple(Strong(s) for s in m.group(1).split('+')) if halo == _SZOTAR_HALO and m else ()
 
-    fajlok = [(b_id, os.path.basename(ut)) for b_id in _MERES_FORRASOK for ut in b._utvonalak(b_id)]
+    # jegyzéksor nélküli forrásnál a mérés sora forrásnév nélkül áll a mellékletben
+    fajlok = [(b_id, os.path.basename(ut)) for b_id in _MERES_FORRASOK if b_id in b.jegyzek_azonositok()
+              for ut in b._utvonalak(b_id)]
 
     def forrasok(halo):
         return tuple(b.kulcs('B05', 'forras', b_id) for b_id in dict.fromkeys(
