@@ -33,7 +33,7 @@ index 43c61a2df..c5faae839 100644
  
  def _domen(iro, ny, szakasz, resz, keret):
 diff --git a/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
-index dbcaf8445..b6a4e50a6 100644
+index dbcaf8445..d114129a4 100644
 --- a/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
 +++ b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
 @@ -5,10 +5,12 @@ Futtatás: python eszkozok/lapgen/tesztek/futtat.py f241_ki23_26_ismert
@@ -49,15 +49,14 @@ index dbcaf8445..b6a4e50a6 100644
  from lapgen.szamitas import dontesi_ut, lxx, szotari_nave
  from lapgen.szamitas import szocikkek as SZ
  from lapgen.szoveg import MotivumId, kiiras
-@@ -84,6 +86,32 @@ class Ismert(unittest.TestCase):
+@@ -84,6 +86,31 @@ class Ismert(unittest.TestCase):
          self.assertIn('— kapcsolódó szócikkek: {reszek', self.ny.s.sor('s4.p3.sor.cikkek').mondat)
          self.assertNotIn('kapcsolódó szócikkek', self.ny.s.sor('s4.p3.sor').mondat)
  
 +    def test_22_egyetlen_szocikknel_egyes_szam(self):
 +        """0 szócikkcím: `s4.p3.sor`; 1: `s4.p3.sor.cikkek.egy` (a cím és a TWOT-szám egy mezőben); 2: `s4.p3.sor.cikkek`."""
 +        ny, sorok = self.ny, []
-+        alap = next(s for r in SZ.szamit(self._korny(HAMART)).nyelvek for p in r.szakaszok for s in getattr(p, 'teologiai', ())
-+                    if s.cimek and s.twot)
++        alap = next(s for r in SZ.szamit(self._korny(HAMART)).nyelvek for s in r.teologiai if s.cimek and s.twot)
 +        cim = alap.cimek[0]
 +
 +        class Iro:
