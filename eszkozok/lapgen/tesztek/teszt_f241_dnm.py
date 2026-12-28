@@ -97,8 +97,8 @@ class Bemenet(unittest.TestCase):
         g = gerinc_be.gerinc(b())
         for strong in ('H7121', 'H8034'):
             self.assertGreaterEqual(g.token_szam('1Móz 4:26', strong), 2)
-            self.assertFalse(g.pelda_ketes_szo('1Móz 4:26', strong))
-            self.assertTrue(g.pelda_ketes_szo('1Kir 18:24', strong))
+            self.assertFalse(kartya_be.pelda_ketes_szo(g, '1Móz 4:26', strong))
+            self.assertTrue(kartya_be.pelda_ketes_szo(g, '1Kir 18:24', strong))
         # a kivétel alapja a szótár szövege: közvetlenül az idézet előtt a formula áll (a mássalhangzók szerint)
         with open(kozos.GYOKER + '/konkordancia/BDB_teljes_unabridged.tsv', encoding='utf-8') as f:
             szocikk = {s.split('\t')[0]: s for s in f if s.startswith(('H7121\t', 'H8034\t'))}
@@ -265,10 +265,8 @@ class Hatastortenet(unittest.TestCase):
         self.assertIn('ókori keresztény és rabbinikus értelmezések', '\n'.join(szakasz(HAM, 'hatastortenet')))
 
     def test_4_az_oszlopfej_es_a_hianyzo_kor(self):
-        self.assertIn('| Hely | Tanú · hagyomány · a szerző kora (a halálozás százada) |',
+        self.assertIn('| Hely | Tanú · hagyomány · kor (a felhasznált tanúindex évszáma szerint) |',
                       '\n'.join(szakasz(IST, 'hatastortenet')))
-        ny = bemenet.nyelv(b())
-        self.assertEqual(ny.s('s9.tanu.kor.nincs'), ny.s('s9.tanu.kor.nincs'))
         self.assertEqual(kozos.sablon_mondat('s9.tanu.kor.nincs'), 'nincs adat')
 
 
@@ -300,7 +298,7 @@ class Melleklet(unittest.TestCase):
         for vers in ('1Móz 16:5', '1Móz 49:5', 'Hab 2:8', 'Hab 2:17'):
             self.assertTrue(indok(HAM, vers))
         # a csoportos sor (5Móz 12:5) magyarázata: a szenvedő ige a görög fordításé, a héberben a kárá nem áll
-        self.assertTrue(any(s.startswith('A csoport kizárásának indoka: ') and 'a héber szövegben' in s
+        self.assertTrue(any(re.match(r'- \d+ vers, köztük az 5Móz 12:5: ', s) and 'a héber szövegben' in s
                             for s in szakasz(IST, 'kizarasok_melleklet')))
 
     def test_a_vegosszeg_valtozatlan(self):

@@ -21,6 +21,7 @@ import unicodedata
 import bdb_rovidites
 import bdb_vj_szabaly
 
+from lapgen import konfig
 from lapgen.bemenet import bdb_jelek as bdb_jelek_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet.jegyzek import BemenetHiba
@@ -1039,6 +1040,12 @@ def mas_igetorzs(sor_k, kut_k):
     return sor_k[0] == kut_k[0] and a != b and a[:1].isupper() and b[:1].isupper()
 
 
+def pelda_ketes_szo(g, vers, strong_kod):
+    """Igaz, ha a szó a versben többször áll, és a szótár idézete nem mondja meg, melyikre gondol; a kifejezéssel
+    azonosított idézet (`konfig.KIFEJEZES_PELDAHELYEK`) nem ilyen. A 2. tábla és a 4.2 kártya közös szabálya."""
+    return g.token_szam(vers, strong_kod) >= 2 and (strong_kod, vers) not in konfig.KIFEJEZES_PELDAHELYEK
+
+
 def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
     """A BDB-kártya pontjai a versekre (a motívum versei a szó soraiból, a sorok rendjében) és a szerkesztői
     jelentésszámokra (`kut_kulcsok`). `fa`: a `kartya_fa` eredménye.
@@ -1075,7 +1082,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
 
     for vers in dict.fromkeys(versek):
         sorok = g.vers_sorok(strong_kod, vers)
-        tobb_token = bool(sorok) and g.pelda_ketes_szo(vers, strong_kod)
+        tobb_token = bool(sorok) and pelda_ketes_szo(g, vers, strong_kod)
         kut_k = None
         if tobb_token and kut_versek.get(vers):
             kut_k = g.kutatoi_szakasz('BDB', strong_kod, kut_versek[vers])

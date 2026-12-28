@@ -933,7 +933,7 @@ s9.tanu.db	A motívum {h} helyén {n} értelmező tanú szerepel.	h:szam, n:szam
 s9.tanu.db.ismetlodo	A táblázat a motívum {h} helyéhez {s} tanút sorol fel, {n} értelmezőtől.	h:szam, s:szam, n:szam	9	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 s9.tanu.nincs	A vizsgált helyekhez ez a szócikk nem közöl értelmező tanút.	-	9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s9.tanu.fejlec.hely	Hely	-	9	blokk_hatas_tanuk	-
-s9.tanu.fejlec.tanu	Tanú · hagyomány · a szerző kora (a halálozás százada)	-	9	blokk_hatas_tanuk	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), 2026-12-28 (DT-F241dnm, #4)
+s9.tanu.fejlec.tanu	Tanú · hagyomány · kor (a felhasznált tanúindex évszáma szerint)	-	9	blokk_hatas_tanuk	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), 2026-12-28 (DT-F241dnm, #4)
 s9.tanu.fejlec.mit	Mit lát	-	9	blokk_hatas_tanuk	-
 s9.tanu.fejlec.forras	Forrás	-	9	blokk_hatas_tanuk	-
 s9.tanu.helyek	{helyek|, }	helyek:lista(lathato)	9	uj	szerkesztői döntés (az integrátor, 2026-12-01; D55 15., Z13 O104)

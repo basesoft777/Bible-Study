@@ -20,7 +20,6 @@ import bdb_tagolas
 import szotari_glossza
 from thayer_jelolt import thayer_bemenet
 
-from lapgen import konfig
 from lapgen.bemenet import frissesseg, ubs
 from lapgen.bemenet.jegyzek import BemenetHiba
 from lapgen.bemenet.kartya import idezo_pontok, ketes_pont
@@ -476,11 +475,6 @@ class Gerinc:
 
     def token_szam(self, vers, strong):
         return self._tahot.token_szam(vers, strong)
-
-    def pelda_ketes_szo(self, vers, strong):
-        """Igaz, ha a szó a versben többször áll, és a szótár idézete nem mondja meg, melyikre gondol; a kifejezéssel
-        azonosított idézet (`konfig.KIFEJEZES_PELDAHELYEK`) nem ilyen."""
-        return self.token_szam(vers, strong) >= 2 and (strong, vers) not in konfig.KIFEJEZES_PELDAHELYEK
 
     # --- megjelenő szöveg: címke, jel, glossza ---------------------------------------------------------------
 

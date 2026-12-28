@@ -2324,7 +2324,7 @@ nem a lap sora: a lapra csak e tábla ellenőrzött sora kerül (CLAUDE.md 2. sz
 | `hagyomany` | `gorog` \| `latin` \| `szir` \| `rabbinikus`; helyenként hagyományonként legfeljebb egy ellenőrzött sor |
 | `tanu` | a szerző (magyar névalak, ahol van) vagy a rabbinikus mű |
 | `mu` | a mű címe (a forrás alakjában); szerkesztői döntéssel olvasói (magyar) alakban is állhat (D44 (2), P5), ekkor a `proveniencia` és az `ellenorzes` a forrás alakjára szól. Latin cím, ha Clavis-szám (CPL, CPG) igazolja, a számmal és a forrás-URL-lel a `proveniencia` toldásában; különben a forrás alakja (DT1143, a szerkesztő: „Latin, különben eredeti”). A `tanu_kinyer.py` újrafuttatása a kézzel javított címet a forrás alakjára írná vissza. |
-| `kor` | a forrás szerinti kor (`N. sz.`; a HCF éve zárójelben); a forrás nélkül üres — emlékezetből nem tölthető |
+| `kor` | a felhasznált tanúindex évszáma szerinti század (`N. sz.`; a HCF éve zárójelben), így ugyanaz a szerző egy századot kap; hogy az év a szerző életének melyik adata, a repó nem mondja meg (DT-F241dnm #4); ahol a repó évet nem ad, üres, a lapon „nincs adat” — emlékezetből nem tölthető |
 | `kapcsolat` | egy mondat, **saját szavakkal, idézet nélkül**: mit lát a tanú; a `gepi` sornál a lánc magversei |
 | `forras` | `hcf` (HistoricalChristianFaith metaadat + a helyi szöveg olvasása) \| `sefaria` (Sefaria-szöveg olvasása) \| `glossa` (a Glossa Ordinaria jegyzete, `konkordancia/Glossa_Ordinaria.tsv`) \| `chain_lineage` (tényadat) |
 | `forras_url` | a forrás helye (a `chain_lineage` sornál a lekérdezés JSON-végpontja) |

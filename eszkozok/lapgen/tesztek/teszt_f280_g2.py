@@ -40,8 +40,8 @@ def sorok(iro):
 
 
 def keret(pontok):
-    """Álkeret: a `(nyelv, pont) -> lapon álló szám` térkép; a szakaszsorszám mindenhol 9 (a Hatástörténet)."""
-    return types.SimpleNamespace(ny=_NY, pontok=pontok, rend=types.SimpleNamespace(sorszam=lambda az: 9))
+    """Álkeret: a `(nyelv, pont) -> lapon álló szám` térkép; a szakaszsorszám mindenhol 5 (a Septuaginta-szakasz)."""
+    return types.SimpleNamespace(ny=_NY, pontok=pontok, rend=types.SimpleNamespace(sorszam=lambda az: 5))
 
 
 KERET_MIND = keret({(H, 1): 1, (H, 2): 2, (H, 6): 5, (H, 8): 7, (G, 1): 1, (G, 2): 2, (KOZOS, 9): 9})

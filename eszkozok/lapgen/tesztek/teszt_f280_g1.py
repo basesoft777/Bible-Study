@@ -322,7 +322,8 @@ class NyelviResz(unittest.TestCase):
     """1.4: a 4. szakasz nyelvi részének bevezetője: egy szó és több szó."""
 
     def _bevezeto(self, nyelv, szavak):
-        resz = types.SimpleNamespace(nyelv=types.SimpleNamespace(value=nyelv), szavak=szavak, pontok=())
+        resz = types.SimpleNamespace(nyelv=types.SimpleNamespace(value=nyelv), szavak=szavak, pontok=(),
+                                     tematikus_szo=False, hianyzo=())
         iro = Lapiro()
         with mock.patch.object(SM, 'szo_iras', lambda ny, szo: P(szo)), \
                 mock.patch.object(SM, '_nyelvi_szamok', lambda keret, ny_: (1, 7)):
