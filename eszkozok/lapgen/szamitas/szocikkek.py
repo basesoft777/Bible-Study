@@ -442,7 +442,8 @@ def _domen(f, strong):
 
 def _versenkenti(f, nyelv, sajat):
     """A versenkénti jelentés számai a 2. tábla UBS-cellájának modelljéből: a szó a nyelve szövetségének soraiban
-    számít (héber szó az ószövetségi, görög az újszövetségi sorokban)."""
+    számít (héber szó az ószövetségi, görög az újszövetségi sorokban). Ahol a szó más kulcsszó sorában áll, a sor cellája
+    nem róla szól: a jelentését ugyanaz a szótár adja, a sor verseire (`ubs_szo_tokenek`; F241-KI23.26)."""
     heber = nyelv is Nyelv.HEBER
     cellak = [(sor, cella) for sor, cella in f.ubs_cellak()
               if f.konyvek.ujszovetsegi(sor.igehely.konyv) != heber]
@@ -455,8 +456,10 @@ def _versenkenti(f, nyelv, sajat):
             if not f.szo_soron(sor, strong):
                 continue
             helyek += 1
-            # a más szó sorában álló görög szó a saját jelentését kapja: a „nem rendel jelentést” különben hamis volna
-            tokenek = cella.tokenek if heber or strong in sor.strongok else elofordulas_sz.ubs_gorog_tokenek(f.b, sor, strong)
+            # a más szó sorában álló szó a saját jelentését kapja: a „nem rendel jelentést” különben hamis volna
+            tokenek = cella.tokenek
+            if not any(t.strong == strong for t in tokenek):
+                tokenek = elofordulas_sz.ubs_szo_tokenek(f.b, sor, strong)
             jelentesek = [g for t in tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
             if not jelentesek:
                 continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)

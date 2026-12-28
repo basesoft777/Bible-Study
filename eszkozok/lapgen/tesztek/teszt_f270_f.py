@@ -8,6 +8,7 @@ Futtatás: python eszkozok/lapgen/tesztek/futtat.py f270_f
 import sys
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
 import kozos  # noqa: F401  (az útvonalat állítja be)
 from lapgen import bemenet, fo
@@ -81,6 +82,26 @@ class B_ValodiAdat(unittest.TestCase):
         v = SZ._versenkenti(f, SZ.Nyelv.GOROG, tuple(s for s in SZ.motivum_szavai(f.sorok) if not s.heber))
         s = next(s for s in v.szavak if s.szo.strong.kod == 'G2671')
         self.assertEqual((s.helyek, s.egy + s.tobb), (2, 2))     # mindkét helyhez van jelentés (UBS_DNTG): egy sem „nem rendel”
+
+    def test_a_mas_kulcsszo_soraban_allo_heber_szo_jelentese(self):
+        """F241-KI23.26: az אָרַר az 1Móz 3:17-ben és 5:29-ben más kulcsszó sorában áll; az UBS mindkettőhöz ad jelentést, ezért egyik
+        héber szónál sem áll „a szótár nem rendel jelentést”. A 2. tábla cellája (a sor kulcsszaváé) változatlan."""
+        f = SZ.forrasok(self.b, MotivumId('HAMART-001'))
+        heber = tuple(s for s in SZ.motivum_szavai(f.sorok) if s.heber)
+        v = SZ._versenkenti(f, SZ.Nyelv.HEBER, heber)
+        self.assertEqual({s.szo.strong.kod: s.helyek - s.egy - s.tobb for s in v.szavak}, {s.kod: 0 for s in heber})
+        arar = next(s for s in v.szavak if s.szo.strong.kod == 'H0779')
+        self.assertEqual((arar.helyek, arar.egy, arar.tobb), (6, 6, 0))
+        for sor, cella in f.ubs_cellak():
+            if sor.igehely.kod in ('1Móz 3:17', '1Móz 5:29'):
+                self.assertNotIn('H0779', [t.strong.kod for t in cella.tokenek])
+
+    def test_ahol_az_ubs_nem_ad_jelentest_a_mondat_marad(self):
+        """A valódi hiány („nem rendel jelentést”) számít tovább: üres UBS-válasznál a hely nem kerül az egy jelentésűek közé."""
+        f = SZ.forrasok(self.b, MotivumId('HAMART-001'))
+        with mock.patch.object(SZ.elofordulas_sz, 'ubs_szo_tokenek', lambda b, sor, strong: ()):
+            v = SZ._versenkenti(f, SZ.Nyelv.HEBER, (Strong('H0779'),))
+        self.assertEqual((v.szavak[0].helyek, v.szavak[0].egy, v.szavak[0].tobb), (6, 4, 0))
 
     def test_teremt_szo_valtozatlan(self):
         f = SZ.forrasok(self.b, MotivumId('TEREMT-001'))
