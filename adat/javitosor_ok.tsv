@@ -42,6 +42,8 @@ adat/sece_homonim_alsor.tsv	G5590|H2416	SECE-HOMONIM-ALSOR
 adat/szotar_hu_javitas.tsv	BDB|H4197|2|(Frä^l.c., vö.	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H7723|3|vö. נשׂא 1b	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H4955|2|mint az (fűszerek) égetései; vö. √	BDB-ZAROJEL
+adat/szotar_hu_javitas.tsv	BDB|H7235|21|(מְאֹדׅ	BDB-ZAROJEL
+adat/szotar_hu_javitas.tsv	BDB|H0558|2|ַצְיָ֫הוּ, tulajdonnév, hímnemű (י׳ volt	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H3063|11|Jóel 4:30	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7760|7|40:4; Jób 40:40,	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
@@ -59,6 +61,21 @@ adat/sece_homonim_alsor.tsv	G0979|H2416	sece_homonim
 adat/sece_homonim_alsor.tsv	G1199|H6781	sece_homonim
 adat/sece_homonim_alsor.tsv	G1234|H3885	sece_homonim
 adat/sece_homonim_alsor.tsv	G1349|H2742	sece_homonim
+adat/lsj_forras_javitas.tsv	G0657|perseus_csere|a)pota/ssw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G1735|perseus_csere|e)nde/xomai	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G1920|perseus_csere|e)pigi/gnomai	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G1921|perseus_csere|e)pigignw/skw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G2060|perseus_csere|*(ermh=s	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G2607|perseus_csere|katagignw/skw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G2695|perseus_csere|katasfa/zw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G2734|perseus_csere|katoptri/zw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G3829|perseus_csere|pandoxei=on	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G4266|perseus_csere|progi/gnomai	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G4267|perseus_csere|progignw/skw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G5493|perseus_csere|xeima/rroos	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G0211|perseus_szulo|a)la/bastos	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G0631|perseus_csere|a)poma/ssw	LSJ-PERSEUS-ATIRAS
+adat/lsj_forras_javitas.tsv	G0948|perseus_csere|bdelu/ssomai	LSJ-PERSEUS-ATIRAS
 adat/sece_homonim_alsor.tsv	G1484|H6635	sece_homonim
 adat/sece_homonim_alsor.tsv	G1587|H2717	sece_homonim
 adat/sece_homonim_alsor.tsv	G1587|H6658	sece_homonim
