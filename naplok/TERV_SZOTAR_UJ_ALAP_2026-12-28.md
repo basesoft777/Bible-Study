@@ -102,7 +102,7 @@ Feltevés: 2,5 karakter egy token, a kimenet a bemenet tizede, kb. 1100 kérés.
 | P3 | gépi tanú-összevetés minden elemre | felhő; a Sefaria-rész VPS | opus/medium | P1 | minden hivatkozás és héber alak állapotot kap; találati arány és pontosság mérve |
 | P4 | Batch-olvasó: eszköz, token-számlálás, vizsga, egy teljes Haiku-olvasás | eszköz: felhő; futás: VPS | sonnet/medium | P1, P2 | modellenként és osztályonként találati arány, téves jelzés, mért ár |
 | P5 | értékelés a 4. pont táblája szerint, és a második szakasz terve | Tervező | fable | P3, P4 | a jelentés első sora a mért szám |
-| P6 | a Thayer forrásjelöltjeinek függetlenségi és használhatósági próbája (13. pont) | VPS | sonnet/medium | a letöltés engedélye | jelöltenként mért függetlenség és visszakeresési arány |
+| P6 | a Thayer két felhasználható forrásjelöltjének bekötése jelzőként, és a gépi felismerés összevetése a szkennelt oldallal 100 helyen (13. pont) | helyi gép (a letöltött anyag ott áll) | sonnet/medium | P1 | jelzéstábla minden Thayer-szakaszra; a 100 helyből hány egyezik a nyomtatott alakkal |
 
 A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a találati arány mérése miatt a KU28.2-re is vár. A KU28.5 `fable/high` értékét a kapitány igazítja, ha a tábla kapuja nem ismeri.
 
@@ -119,12 +119,12 @@ A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a 
 2. **Jóváhagyod-e a próba 15 USD-s Batch-keretét**, beküldés előtti token-számlálással és kemény plafonnal?
 3. **Az API-kredit igénylése** (fiókművelet, a te lépésed), ha még nincs meg.
 4. **A küszöbök** (70%, 90%, 80%, 50%): elfogadod, vagy más számot adsz.
-5. **Letölthető-e próbára a Thayer három forrásjelöltje** (13. pont)? Az egyiknek nincs megadott licence; a szöveg a VPS-en, a repón kívül maradna, a repóba csak kulcs és ítélet kerülne. **Eldöntve** (a szerkesztő, 2026-12-28, szó szerint: „Letölthető próbára a Thayer három forrásjelöltje”): letölthető, próbára; a próba indítása ettől még külön szavadra vár.
+5. **Letölthető-e próbára a Thayer három forrásjelöltje** (13. pont)? Az egyiknek nincs megadott licence; a szöveg a repón kívül maradna, a repóba csak kulcs és ítélet kerülne. **Eldöntve** (a szerkesztő, 2026-12-28, szó szerint: „Letölthető próbára a Thayer három forrásjelöltje”), és a próba a szavadra le is futott (13. pont).
 
 ## 10. Hol a leggyengébb ez a terv
 - Az ismert hibák készlete csak a már megtalált hibákat tartalmazza; az ismeretlen fajtákra a találati arány nem mérhető. Ezt a szökési arány és a két különböző modell enyhíti.
 - A Sefaria ugyanannak a műnek a szövege: a mű saját tévedését nem fogja meg.
-- A Thayerhez nincs teljes, kézzel ellenőrzött független tanú. Két gépi felismerésű szöveg egyezése jelzőt adhat, de a mai szabály szerint szkennelt szöveg nem tanú (D56); addig ott a bibliai szöveg és az olvasó marad (13. pont).
+- A Thayerhez nincs teljes, kézzel ellenőrzött független tanú. A mért próba szerint egy gépi felismerésű teljes szöveg és a Wikisource részleges átirata jelzőnek felhasználható (13. pont), de tanúnak a mai szabály szerint egyik sem számít (D56); a javítás bizonyítéka ott a bibliai szöveg és az olvasó marad.
 - A tokenbecslés feltevés; a héber és a görög szöveg több tokent kérhet.
 - A felbontó a zajos cellákon elbukhat; ami nem bontható, sima szövegként marad, és a száma kiíródik.
 - A beírás ára (beolvasztó, kapuk, CI) nem csökken ebben a szakaszban.
@@ -162,6 +162,21 @@ A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a 
 | Abbott-Smith (TEI), Grimm latin Clavisa, Cremer | más mű, illetve a forrásmű | közvetett tanú | a hivatkozásokra használható, a szövegre nem |
 
 - **Ugyanaz a vonal, mint a miénk** (a korábbi, 2026-12-22-i keresés szerint): BibleHub, Every-Promise. A Blue Letter Bible kitölti a hiányokat, de a gépi lekérést tiltja.
-- **Javasolt próba (KU28.6):** (1) hordozza-e a jelölt a mi ismert hibáinkat: 30 hiányhely, a 13 hamis versszám, a G2671 hibája; (2) független-e egymástól a két gépi felismerés: 50 ritka elírás; (3) használhatóság: 100 ép hivatkozás és görög szó visszakeresése TAGNT-bíróval, 98%-os küszöbbel.
+- **A próba lefutott** a szerkesztő szavára („egy alágens most nézze meg a falhasználhatóságát”); a teljes jelentés: `naplok/THAYER_FORRAS_PROBA_2026-12-28.md`. Mérő: claude-sonnet-5-6 alágens; független ellenőrzés nem volt. A letöltött anyag a repón kívül áll.
+
+| Mérés | A: jyves23-code | B: nigelmsipa | C: Wikisource (kb. G0900-ig) |
+|---|---|---|---|
+| címszó megvan a teljes állományból | 4528 / 5426 | 5358 / 5426 | 885 / 5426 |
+| 30 hiányhelyünkből a jelöltben ép | 17 | 29 | 29 |
+| 50 ép hivatkozásból megvan | 38 | 50 | 47 |
+| 50 görög alakból megvan, ékezet nélkül | 35 | 44 | 46 |
+| licenc | a Thayer-fájlra nincs megadva | CC0 a README szerint | a mérő nem kérte le |
+
+- **A B és a C felhasználható jelzőnek** kiesett tartalomra és hivatkozásra: a B a teljes tartományban, a C kb. a G0900-ig, ott görög, héber és szír alakra is. **Az A csak korlátozottan:** 898 címszó nem található benne, és a görög sokszor latin betűkre esett szét.
+- **Az A és a B nem ugyanabból a felismerésből való:** az A 3719 eltéréséből a B 43 helyen (1,2%) hibás ugyanúgy.
+- **A mi ismert hibáinkat egyik jelölt sem hordozza:** a hamis „:1” és „:2” versszámok helyén (105 gyanús hely, 10-es minta) mindenütt a „2 Macc.” áll.
+- **A 29 épnek talált hiányhelyből kb. 23-ban valódi kiesett tartalom áll;** kb. 6-ban a nyomtatott alakban sincs mit pótolni (kézi ítélet, `manual`).
+- **Korlátok:** a B ellenőrizetlen gépi felismerés, mind a 6134 rekordja átnézésre váróként van jelölve, és a Strong-azonosítói csak 3456 címszónál egyeznek; javításra és önálló bírónak nem való. A B és a C szövege nagyon hasonló, ezért a kettő egyezése nem számít két független szavazatnak. A számok a mi szövegünkhöz mérnek, nem nyomtatott példányhoz; görög alakra a 98%-os küszöb így nem volt elérhető.
+- **A KU28.6 új tartalma:** a B és a C bekötése jelzőként a gépi összevetésbe, és a B összevetése a szkennelt oldallal 100 helyen.
 - **Amit ez adhat:** két, egymástól független gépi felismerés egyezése erős jelző. Tanúnak a mai szabály szerint egyik sem számít, mert szkennelt szöveg (D56); ehhez szabálydöntés kellene, a próba számai után.
 - **Nem igazolt:** az új jelölt forrása, teljessége és licence; a megnézett három helyet az alágens összefoglaló eszközön át olvasta, beírás előtt újraolvasandó. A StudyLight és a CCEL nem volt elérhető; a HathiTrust és a Google Books nem lett megnézve. A 2026-12-22-i keresés jegyzete a repón kívül áll.
