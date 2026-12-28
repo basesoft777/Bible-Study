@@ -52,6 +52,14 @@ URES_TABLAK = {
 def thayer_sor(strong, sorszam, poz, indok='x'):
     return '\t'.join([strong, sorszam, 'h', poz, '1', 'a', 'b', 'c', '1', 'kesz', indok, 'manual'])
 
+# Az `adat/bdb_jp_kezi.tsv` mai tartalma (fejléc és az egy adatsor).
+JP_KEZI = 'adat/bdb_jp_kezi.tsv'
+JP_FEJ = ('strong\tpoz\tszakasz\tresz\tutvonal\tindok\tproveniencia')
+JP_SOR = ('H7451\t3531\t\t\t-/10/c\tDictBDB H7451 (BDB8032, 10. erkölcsileg rossz): „c. of thoughts, יֵצֶר Gen 6:5; '
+          '8:21 (J), הָרָע הַלֵּב Jer 3:17 …” — a hely a 10.c-ben; a szeletelő mint tanú más pontot adott, a fo'
+          'rrás szövege a táblát igazolja\tscope=manual | forras=F182 (2. fázis, 6. tétel; DT749), a kódbeli kiv'
+          'ételből áthelyezve (F241-KI23.7) | ts=2026-12-24')
+
 
 class FoltKapuTeszt(unittest.TestCase):
     def setUp(self):
@@ -269,6 +277,25 @@ class FoltKapuTeszt(unittest.TestCase):
                 self.assertEqual([x[0] for x in h], [ut], h)
                 self.assertIn('befagyasztva', h[0][2])
                 os.remove(os.path.join(self.root, *ut.split('/')))
+
+    def test_nevesitett_tabla_a_rogzitett_tartalommal_atmegy(self):
+        self.ir(JP_KEZI, '# komment\n%s\n%s\n' % (JP_FEJ, JP_SOR))
+        self.assertEqual(self.fut(), [])
+
+    def test_nevesitett_tabla_elteresei_buknak(self):
+        self.ir(JP_KEZI, '%s\n%s\n%s\n' % (JP_FEJ, JP_SOR, JP_SOR.replace('H7451', 'H0001')))
+        h = self.fut()
+        self.assertEqual([x[0] for x in h], [JP_KEZI], h)
+        self.assertIn('ujjlenyomat', h[0][2])
+        self.ir(JP_KEZI, '%s\n%s\n' % (JP_FEJ, JP_SOR))
+        self.alap = self.commit('alap-jp')
+        for tartalom in ('%s\n%s\n' % (JP_FEJ, JP_SOR.replace('3531', '3532')), '%s\n' % JP_FEJ,
+                         '%s\n%s\n%s\n' % (JP_FEJ, JP_SOR, JP_SOR)):
+            with self.subTest(tartalom=tartalom[-20:]):
+                self.ir(JP_KEZI, tartalom)
+                self.assertEqual([x[0] for x in self.fut()], [JP_KEZI])
+        os.remove(os.path.join(self.root, *JP_KEZI.split('/')))
+        self.assertEqual(self.fut(), [])
 
     def test_nem_javitotabla_atmegy(self):
         for ut in ('adat/masik.tsv', 'adat/javitosor_naplo.tsv', 'adat/kezirat.tsv', 'eszkozok/tesztek/a_javitas.tsv'):

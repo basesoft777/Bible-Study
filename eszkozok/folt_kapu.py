@@ -95,6 +95,11 @@ FAGYASZTOTT_LISTAK = ('KEZI', 'KEZI_HIVATKOZAS', 'KEZI_SZOVEG', 'KEZI_HEBER_SORR
 FAGYASZTOTT_KONYVTARAK = ('adat/', 'konkordancia/', 'eszkozok/', 'f22/')
 FAGYASZTOTT_TABLA_RX = re.compile(r'(?:^|_)(?:javitas(?:ok)?|kezi)(?:[_.]|$)[^/]*$', re.IGNORECASE)
 FAGYASZTOTT_KIT = ('.tsv', '.csv', '.json', '.jsonl', '.txt')
+# Név szerint engedett tábla a befagyasztott leltárban: út -> (indok, az adatsorok ujjlenyomata a fejléccel, `#` sorok nélkül).
+# A tartalma csak a rögzített lehet: minden eltérés HIBA.
+NEVESITETT_ENGEDELY = {
+    'adat/bdb_jp_kezi.tsv': ('a DT749 kézzel igazolt jelentéspontja, BDB-idézettel (a kapitány döntése, 2026-12-28)', '706077c107ae'),
+}
 FAGYASZTOTT_KOD_RX = re.compile(r'^_?(?:[A-Z0-9_]*_)?(?:JAVITAS(?:OK)?|KEZI)(?:_[A-Z0-9_]*)?$')
 FAGYASZTOTT_KOD_KIHAGY_RX = re.compile(r'_(?:OSZLOPOK|FEJLEC|FEJ|MEZOK|RX|UT|TIPUS|TIPUSOK|ALLAPOT|ALLAPOTOK|CIMKE|MAPPAK)$')   # séma- és útállandó, nem javítás
 # A „meglévő sor módosítása” (KI16-K 3.) a javítást hordozó mezőkre számít; a kísérő mezők (indok, proveniencia, dátum,
@@ -604,7 +609,7 @@ def fagyasztas_vizsgalat(root, alap, fej):
     for ut in valtozott_fajlok(root, alap, fej):
         teszt = os.path.basename(ut).startswith(('teszt_', 'test_')) or '/tesztek/' in ut
         if _javitotabla_e(ut):
-            if fajl_refnel(root, alap, ut) is None and fajl_refnel(root, fej, ut) is not None:
+            if ut not in NEVESITETT_ENGEDELY and fajl_refnel(root, alap, ut) is None and fajl_refnel(root, fej, ut) is not None:
                 hibak.append((ut, 0, 'új javítótábla; a leltár befagyasztva -- ' + miert))
         elif ut.startswith('eszkozok/') and ut.endswith('.py') and not teszt:
             uj = fajl_refnel(root, fej, ut)
@@ -620,6 +625,15 @@ def fagyasztas_vizsgalat(root, alap, fej):
                 for (nev, k), n in sorted(kezi_kod_sorai(uj).items(), key=lambda x: x[1]):
                     if (nev, k) not in regi_sorok:
                         hibak.append((ut, n, 'új vagy módosult sor a %s kézi listában; a lista befagyasztva -- %s' % (nev, miert)))
+    for ut, (_indok, rogzitett) in sorted(NEVESITETT_ENGEDELY.items()):
+        szoveg = fajl_refnel(root, fej, ut)
+        if szoveg is None:
+            continue
+        sorok = [x for x in szoveg.replace('\r\n', '\n').split('\n') if x and not x.startswith('#')]
+        mert = hashlib.sha1('\n'.join(sorok).encode('utf-8')).hexdigest()[:12]
+        if mert != rogzitett:
+            hibak.append((ut, 0, 'a név szerint engedett tábla tartalma eltér a rögzítettől (ujjlenyomat: %s, a rögzített: %s); '
+                          'a leltár befagyasztva -- %s' % (mert, rogzitett, miert)))
     sajat = 'eszkozok/folt_kapu.py'
     regi_leltar = _leltar_kodbol(fajl_refnel(root, alap, sajat))
     uj_kod = fajl_refnel(root, fej, sajat)
