@@ -1683,6 +1683,7 @@ def _vh_cellak(t):
 # alakú, a sávmondat a cellában vagy a tábla alatti jegyzetben („(a) Ez a szokásos fordítás, …”) áll
 VH_JEGYZET_RX = re.compile(r'^\(([a-z])\)\s+(.+)$')
 VH_JEGYZETJEL_RX = re.compile(r'\(([a-z])\)')
+VH_JEGYZETJEL_ELOL_RX = re.compile(r'((?:\([a-z]\)(?:\s+|$))+)(.*)$', re.S)
 VH_UJ_SAVOK = ((80, 'szokásos fordítás'), (40, 'gyakori, de nem kizárólagos'), (0, 'szokásostól eltérő'))
 
 
@@ -1693,6 +1694,20 @@ def _vh_jegyzetek(sorok):
         m = VH_JEGYZET_RX.match(s.szoveg.strip()) if s.fajta != 'tabla' else None
         if m:
             ki.setdefault(s.alszakasz, {})[m.group(1)] = m.group(2)
+    return ki
+
+
+def _vh_mondatok(cella):
+    """A cella mondatai. A mondat pontja után álló jegyzetjel („… is ez a szó áll. (a)”) az előtte álló mondathoz tartozik
+    (DT-F241dmm 2.); a jel utáni szöveg új mondat."""
+    ki = []
+    for resz in re.split(r'(?<=\.)\s+', cella):
+        m = VH_JEGYZETJEL_ELOL_RX.match(resz) if ki else None
+        if m:
+            ki[-1] += ' ' + m.group(1).strip()
+            resz = m.group(2)
+        if resz:
+            ki.append(resz)
     return ki
 
 
@@ -1742,7 +1757,7 @@ def ell_visszhang(sorok):
                     mondatok.setdefault(kulcs, []).append(s.n)
             # V7: a LXX alapvonal-mondata a sávja szerinti: ≥ 80% „szokásos”, 40–80% „gyakori, de nem kizárólagos”,
             # < 40% kiemelt „más szót választ”
-            for mondat in re.split(r'(?<=\.)\s+', mit.replace('**', '')):
+            for mondat in _vh_mondatok(mit.replace('**', '')):
                 uj = 'vizsgált verseken kívül' in mondat
                 pcts = [int(x) for x in re.findall(r'(\d+)%', mondat)] if ('láncon kívül' in mondat or uj) else []
                 if not pcts:
