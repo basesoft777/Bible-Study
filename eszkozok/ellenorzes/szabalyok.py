@@ -3284,7 +3284,8 @@ SZABALYOK_FUGGVENYEI['E33'] = e33_tanulmany_regiszterbe_kerul
 # tartalmaz „saját fordítás” (illetve „szó szerint:” / „ford.:”) jelolest. A zarojel utani
 # glossza (`(„...”)`) nem versidezet. Az `igehely` tartomany minden versenek szoveget
 # egybevetve nezi. Ha a zaro idezojel utan zarojel nyilik, es az elso tetele (az elso `;` vagy `vö.`
-# elott) versszamot is tartalmazo, feloldhato igehely, az idezet annak a Karoli-szovegevel (es csak azzal) vetendo ossze.
+# elott) versszamot is tartalmazo, feloldhato igehely, az idezet annak a Karoli-szovegevel (es csak azzal) vetendo ossze
+# (a kozos fuggveny: `olvasoi_kapu.idezet_forrasa`, az olvasoi kapu IDEZET szabalya is ezt hivja).
 # Szint: HIBA a kiadott motivumokon (`adat/kiadasok.tsv` `id`-i), FIGYELMEZTETES (a
 # diff-minosites nelkul, JELENTES a futtatoban --teljes modban) a tobbin: a regi, ki nem
 # adott lapok helyei az uj cikk menetenek bemenete, nem teszik pirossa a main-t.
@@ -3295,9 +3296,6 @@ E34_KIADASOK = 'adat/kiadasok.tsv'
 E34_KAROLI = 'konkordancia/Karoli_1908.tsv'
 E34_JELOLES = re.compile(r'saját fordítás|sajat forditas|szó szerint:|ford\.\s*:', re.I)
 E34_MIN_SZO = 3
-_E34_KAROLI_CACHE = {}
-# A záró idézőjel utáni zárójel első tétele (az első `;`, `vö.` vagy `)` előtt).
-E34_HIVATKOZAS = re.compile(r' *\(([^();]*?) *(?:;|\)|vö\.)')
 
 
 def _e34_kapu():
@@ -3308,47 +3306,6 @@ def _e34_kapu():
         _sys.path.insert(0, eszkozok)
     import olvasoi_kapu as OK
     return OK
-
-
-def _e34_lekerdez():
-    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    if eszkozok not in sys.path:
-        sys.path.insert(0, eszkozok)
-    import lekerdez as L
-    return L
-
-
-def _e34_karoli(L):
-    """{konyv: [(fejezet, vers, szoveg), ...]} a Karoli_1908.tsv-bol (split('\t'), nem csv)."""
-    ut = os.path.join(ROOT, *E34_KAROLI.split('/'))
-    kulcs = (ut, os.path.getmtime(ut))
-    if kulcs in _E34_KAROLI_CACHE:
-        return _E34_KAROLI_CACHE[kulcs]
-    konyvek = {}
-    with open(ut, 'r', encoding='utf-8') as f:
-        next(f, None)
-        for sor in f:
-            mezok = sor.rstrip('\n').split('\t')
-            if len(mezok) < 2:
-                continue
-            try:
-                konyv, fej, vers = L.parse_igehely(mezok[0])
-            except ValueError:
-                continue
-            konyvek.setdefault(konyv, []).append((fej, vers, mezok[1]))
-    _E34_KAROLI_CACHE.clear()
-    _E34_KAROLI_CACHE[kulcs] = konyvek
-    return konyvek
-
-
-def _e34_vers_szoveg(L, karoli, igehely):
-    """Az igehely (vers vagy tartomany) Karoli-versei egybefuzve; ures, ha nem oldhato fel."""
-    try:
-        rng = L.parse_range(igehely)
-    except ValueError:
-        return ''
-    konyv = rng[1]
-    return ' '.join(sz for fej, vers, sz in karoli.get(konyv, []) if L.in_range(rng, konyv, fej, vers))
 
 
 def _e34_kiadott():
@@ -3366,8 +3323,6 @@ def e34_karoli_idezet(fajlok=None):
     if not os.path.exists(ut) or not os.path.exists(os.path.join(ROOT, *E34_KAROLI.split('/'))):
         return talalatok
     OK = _e34_kapu()
-    L = _e34_lekerdez()
-    karoli = _e34_karoli(L)
     kiadott = _e34_kiadott()
     for sorszam, d in dict_sorok_sorszammal(ut):
         szoveg = d.get('kapcsolodas', '')
@@ -3375,7 +3330,7 @@ def e34_karoli_idezet(fajlok=None):
             continue
         if E34_JELOLES.search(szoveg):
             continue
-        sajat = OK.normal_szoveg(_e34_vers_szoveg(L, karoli, d.get('igehely', '')))
+        sajat = OK.normal_szoveg(OK.karoli_vers_szoveg(d.get('igehely', ''), ROOT))
         szint = 'HIBA' if d.get('id', '') in kiadott else 'FIGYELMEZTETES'
         for m in OK.IDEZET_RX.finditer(szoveg):
             if m.group(1):  # zarojeles glossza egy heber szo utan: nem versidezet
@@ -3383,11 +3338,7 @@ def e34_karoli_idezet(fajlok=None):
             idez = m.group(2) or m.group(3)
             if len(OK.normal_szoveg(idez).split()) < E34_MIN_SZO:
                 continue
-            z = E34_HIVATKOZAS.match(szoveg, m.end())
-            hely = z.group(1).strip() if z else ''
-            vers = OK.normal_szoveg(_e34_vers_szoveg(L, karoli, hely)) if ':' in hely else ''    # a puszta fejezet nem idézet-forrás
-            if not vers:    # nincs vagy a Károliban nem található megnevezett vers: a sor saját verse
-                hely, vers = d.get('igehely', ''), sajat
+            hely, vers = OK.idezet_forrasa(szoveg, m.end(), d.get('igehely', ''), sajat, ROOT)
             if not vers or OK.karoli_egyezik(idez, vers):
                 continue
             talalatok.append(Talalat(

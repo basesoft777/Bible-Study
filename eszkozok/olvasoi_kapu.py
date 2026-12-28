@@ -544,7 +544,36 @@ def alcimek(sorok):
     return ki
 
 
+# a lap saját pontja: „4.H2. pontja” (a `#### 4.H2.` című pont), tartományban is: „4.G1–4.G7. pontjában”
+PONT_KOD_RX = re.compile(r'(?:(\d+\.[A-Z])(\d+)\.?\s*[–-]\s*)?(\d+\.[A-Z])$')
+
+
+def pont_cimek(sorok):
+    """{'4.H2': 'Részletes szócikk', ...}: a lap betűjeles pontjainak címei."""
+    ki = {}
+    for s in sorok:
+        if s.fajta == 'cim':
+            m = re.match(r'#{3,6}\s+(\d+\.[A-Z]\d+)\.\s*(.*)', s.szoveg.strip())
+            if m:
+                ki.setdefault(m.group(1), m.group(2))
+    return ki
+
+
+def pont_kodok(elotte, szam):
+    """A „N. pont” előtti szövegből a hivatkozott saját pont(ok) kódja, tartománynál mindegyik; [] ha nem betűjeles."""
+    m = PONT_KOD_RX.search(elotte)
+    if not m:
+        return []
+    tol_elo, tol, elo = m.groups()
+    if tol is None:
+        return [elo + szam]
+    if tol_elo == elo and int(tol) < int(szam):
+        return [elo + str(k) for k in range(int(tol), int(szam) + 1)]
+    return [tol_elo + tol, elo + szam]
+
+
 def ell_pont(sorok):
+    pontok = pont_cimek(sorok)
     cimek = szakasz_cimek(sorok)
     alc = alcimek(sorok)
     ki = []
@@ -554,6 +583,17 @@ def ell_pont(sorok):
             continue
         for m in rx.finditer(s.szoveg):
             szam, nev = m.group(1), m.group(2)
+            kodok = pont_kodok(s.szoveg[:m.start()], szam)
+            if kodok:   # a lap saját pontja: csak akkor nem találat, ha a cél címként tényleg ott van
+                hianyzo = [k for k in kodok if k not in pontok]
+                if hianyzo:
+                    ki.append(talalat('PONT', BUKAS, s.n, kornyezet(s.szoveg, m),
+                                      '„%s. pont”: a lapon nincs %s. pont' % (kodok[-1], ', '.join(hianyzo))))
+                elif nev and nev.lower() not in pontok[kodok[-1]].lower():
+                    ki.append(talalat('PONT', BUKAS, s.n, kornyezet(s.szoveg, m),
+                                      '„%s. pont, %s”: a lap %s. pontja „%s”' % (kodok[-1], nev, kodok[-1],
+                                                                                 pontok[kodok[-1]])))
+                continue
             if (s.szakasz, szam) in alc and not nev:
                 continue  # a szakasz saját számozott alpontja (pl. a Szótári háttér „2. pont”-ja)
             if szam not in cimek:
@@ -1189,6 +1229,55 @@ def illeszt(q, v, qi, vi, kihagy, keret):
     return qi > 0 and kihagy < keret and illeszt(q, v, qi, vi + 1, kihagy + 1, keret)
 
 
+# a mondat maga nevezi meg az idézet helyét: „…” (Ézs 24:18; vö. …): a záró idézőjel utáni zárójel első tétele
+MEGNEVEZETT_RX = re.compile(r' *\(([^();]*?) *(?:;|\)|vö\.)')
+KAROLI_TABLA = 'konkordancia/Karoli_1908.tsv'
+_KAROLI_CACHE = {}
+
+
+def karoli_konyvek(gyoker=None):
+    """{könyv: [(fejezet, vers, szöveg), ...]} a Károli-táblából (split('\t'), nem csv)."""
+    import lekerdez as L
+    ut = os.path.join(gyoker or GYOKER, *KAROLI_TABLA.split('/'))
+    kulcs = (ut, os.path.getmtime(ut))
+    if kulcs not in _KAROLI_CACHE:
+        konyvek_ = {}
+        with open(ut, 'r', encoding='utf-8') as f:
+            next(f, None)
+            for sor in f:
+                mezok = sor.rstrip('\n').split('\t')
+                if len(mezok) < 2:
+                    continue
+                try:
+                    konyv, fej, vers = L.parse_igehely(mezok[0])
+                except ValueError:
+                    continue
+                konyvek_.setdefault(konyv, []).append((fej, vers, mezok[1]))
+        _KAROLI_CACHE.clear()
+        _KAROLI_CACHE[kulcs] = konyvek_
+    return _KAROLI_CACHE[kulcs]
+
+
+def karoli_vers_szoveg(igehely, gyoker=None):
+    """Az igehely (vers vagy tartomány) Károli-versei egybefűzve; üres, ha nem oldható fel. Az E34 is ezt hívja."""
+    import lekerdez as L
+    try:
+        rng = L.parse_range(igehely)
+    except ValueError:
+        return ''
+    konyv = rng[1]
+    return ' '.join(sz for fej, vers, sz in karoli_konyvek(gyoker).get(konyv, []) if L.in_range(rng, konyv, fej, vers))
+
+
+def idezet_forrasa(szoveg, veg, hely, vers, gyoker=None):
+    """(igehely, normalizált Károli-szöveg), amellyel a `veg`-nél záruló idézet összevetendő: a zárójelben megnevezett
+    vers, ha van és feloldható (puszta fejezet nem); különben a kapott `hely` és `vers`. Az E34 is ezt hívja."""
+    m = MEGNEVEZETT_RX.match(szoveg, veg)
+    nev = m.group(1).strip().replace('–', '-') if m else ''
+    nevezett = normal_szoveg(karoli_vers_szoveg(nev, gyoker)) if ':' in nev else ''
+    return (nev, nevezett) if nevezett else (hely, vers)
+
+
 def ell_idezet(sorok):
     ki = []
     for ige, _, karoli, proza in blokkok_1a(sorok):
@@ -1204,12 +1293,14 @@ def ell_idezet(sorok):
                 idez = m.group(2) or m.group(3)
                 if len(normal_szoveg(idez).split()) < 3:
                     continue
-                if karoli_egyezik(idez, kn):
+                hely, vers = idezet_forrasa(s.szoveg, m.end(), '', kn)
+                if karoli_egyezik(idez, vers):
                     continue
                 if re.search(r'saját fordítás|sajat forditas|szó szerint:|ford\.\s*:', s.szoveg, re.I):
                     continue
-                ki.append(talalat('IDEZET', BUKAS, s.n, '%s: „%s”' % (ige, idez),
-                                  'az idézet nem a fölötte álló Károli-vers szövege, és nincs „saját fordítás” jelölés'))
+                uzenet = ('az idézet nem a megnevezett versben (%s) álló Károli-szöveg, és nincs „saját fordítás” jelölés' % hely if hely
+                          else 'az idézet nem a fölötte álló Károli-vers szövege, és nincs „saját fordítás” jelölés')
+                ki.append(talalat('IDEZET', BUKAS, s.n, '%s: „%s”' % (ige, idez), uzenet))
     return ki
 
 
