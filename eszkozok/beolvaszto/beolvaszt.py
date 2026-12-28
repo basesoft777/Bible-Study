@@ -58,6 +58,7 @@ import atemelt_thayer as THAYER  # noqa: E402
 if os.path.dirname(ITT) not in sys.path:
     sys.path.append(os.path.dirname(ITT))
 import bdb_folytatas as FOLYTATAS  # noqa: E402
+import szamkiosztas as SZAMKIOSZTAS  # noqa: E402
 
 GYOKER = os.path.dirname(os.path.dirname(ITT))
 JEGYZEK_UT = 'eszkozok/beolvaszto/tanuk.tsv'
@@ -3382,9 +3383,29 @@ def idegen_hatasok(gyoker, naplo_ut, alap, nevek):
     return ki
 
 
-def _osszefesulheto(kezdet, sorozatok, cel):
+def szamfeloldas(gyoker):
+    """{helyőrző: végleges szám} a számkiosztás naplójából; hiányzó fájlnál üres. A két különböző végleges számmal álló
+    helyőrző nem oldható fel (kimarad)."""
+    b = fajl_bajtok(os.path.join(gyoker, *SZAMKIOSZTAS.NAPLO_FAJL.split('/')))
+    szamok = collections.defaultdict(set)
+    for sor in (b or b'').decode('utf-8').split('\n')[1:]:
+        m = sor.rstrip('\r').split('\t')
+        if len(m) >= 2 and m[0] and m[1]:
+            szamok[m[0]].add(m[1])
+    return {h: min(v) for h, v in szamok.items() if len(v) == 1}
+
+
+def feloldott(szoveg, terkep):
+    """A `szoveg`, benne a `terkep` teljes (határos) helyőrzői a végleges számra cserélve (DT-F241dog)."""
+    for minta in SZAMKIOSZTAS.HELYORZO.values():
+        szoveg = minta.sub(lambda m: terkep.get(m.group(0), m.group(0)), szoveg)
+    return szoveg
+
+
+def _osszefesulheto(kezdet, sorozatok, cel, terkep=None):
     """Van-e a láncok sorainak láncon belül sorrendtartó összefésülése, amely a `kezdet`-ből, minden lépésben illeszkedve,
-    pontosan a `cel`-t adja. Lépésenkénti állapothalmaz (egy lánc esetén lineáris)."""
+    pontosan a `cel`-t adja. Lépésenkénti állapothalmaz (egy lánc esetén lineáris). Az összefésülés a nyers szövegeken fut;
+    a `terkep` csak a végállapotot oldja fel (a pozíciók a feloldott szövegen elcsúsznának)."""
     allapotok = {((0,) * len(sorozatok), kezdet)}
     for _ in range(sum(map(len, sorozatok))):
         kovetkezo = set()
@@ -3397,7 +3418,8 @@ def _osszefesulheto(kezdet, sorozatok, cel):
                 if p <= len(szoveg) and szoveg[p:p + len(regi)] == regi:
                     kovetkezo.add((poz[:k] + (poz[k] + 1,) + poz[k + 1:], szoveg[:p] + s['uj'] + szoveg[p + len(regi):]))
         allapotok = kovetkezo
-    return any(szoveg == cel for _poz, szoveg in allapotok)
+    vegek = {szoveg for _poz, szoveg in allapotok}
+    return cel in vegek or bool(terkep) and any(feloldott(v, terkep) == cel for v in vegek)
 
 
 def varhato_tablak(tiszta, kapott, idegen, nevek):
@@ -3406,11 +3428,12 @@ def varhato_tablak(tiszta, kapott, idegen, nevek):
     if not idegen:
         return tiszta
     ki = Tablak(tiszta.gyoker, lambda rel: tiszta.tabla(rel).bajtok())
+    terkep = szamfeloldas(tiszta.gyoker)
     for (tabla, i, mezo), hatasok in idegen.items():
         if tabla not in nevek or i >= min(len(kapott.tabla(tabla).sorok), len(tiszta.tabla(tabla).sorok)):
             continue                                                    # a tábla-összevetés úgyis megáll
         cel = kapott.tabla(tabla).cella(i, mezo)
-        if not _osszefesulheto(tiszta.tabla(tabla).cella(i, mezo), [h.sorok for h in hatasok], cel):
+        if not _osszefesulheto(tiszta.tabla(tabla).cella(i, mezo), [h.sorok for h in hatasok], cel, terkep):
             raise Hiba('%s: %s %s: a munkafa cellája nem áll elő az idegen láncok soraiból (%s); lehetséges ok: kézi '
                        'átírás, vagy párhuzamos ágakon írt azonos cella (ilyenkor a javítás új láncnévvel adandó be)'
                        % (tabla, hatasok[0].sorok[0]['kulcs'], mezo,
