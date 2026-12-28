@@ -127,6 +127,15 @@ KI237 = (
      '(שׂ׳), , ;', '(׳שׂ), , ;', True, 'rovidites_jel.tsv 17001'),
     ('angol', 'H6307', '3', 'Arabic […]',
      'of Arabic geography), see', 'Arabic […]', False, 'h6307_visszavonas.md: bdb_pr-28193'),
+    # a név szerinti engedéllyel törölt hamis magyar „[…]” jelek; az új alak a lista `uj` mezője
+    ('magyar', 'H1639', '5', 'arab […]',
+     'arab lenyel', 'arab […] lenyel', False, 'beolvaszto/nev_engedely/hu_hamis_jel.tsv (DT-F241dkz)'),
+    ('magyar', 'H4985', '6', 'szír […]',
+     'szír fent', 'szír […] fent', False, 'beolvaszto/nev_engedely/hu_hamis_jel.tsv (DT-F241dkz)'),
+    ('magyar', 'H7549', '2', 'szír […]',
+     'szír alább', 'szír […] alább', False, 'beolvaszto/nev_engedely/hu_hamis_jel.tsv (DT-F241dkz)'),
+    ('magyar', 'H8288', '2', 'arab […]',
+     'arab fent', 'arab […] fent', False, 'beolvaszto/nev_engedely/hu_hamis_jel.tsv (DT-F241dkz)'),
 )
 ATIRT = KI235 + KI237
 

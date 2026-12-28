@@ -33,6 +33,7 @@ import datetime
 import glob
 import difflib
 import hashlib
+import html
 import itertools
 import json
 import os
@@ -148,7 +149,7 @@ OKKODOK = ('tanu_nelkul', 'egytanus', 'nincs_szerkesztett', 'ellentmondo', 'tanu
            'regi_proba_nem_eldontheto',
            'mert_hatokor', 'mert_nincs_meres', 'mert_vak', 'mert_arany_alacsony', 'mert_arany', 'mert_jel',
            'atemelt_nincs_rogzitve', 'atemelt_uj_csere', 'atemelt_hatokor', 'atemelt_osztaly', 'atemelt_igazolas',
-           'atemelt_szel', 'kieses_jel')
+           'atemelt_szel', 'kieses_jel', 'nev_engedely')
 # DT-F241kibdca: a kiesett arab, szír vagy etióp szó helyére „[…]” egyetlen tanúval (Sefaria) csak a zárt lista sorain mehet be.
 # A listát a `naplok/BEOLVASZTAS/bdb_jel/kieses_csere.py` írja (a lenyomatát kiírja); eltérő tartalom megállítja a futást.
 KIESES_LISTA_UT = 'naplok/BEOLVASZTAS/bdb_jel/csere/kieses_egytanu.tsv'
@@ -158,6 +159,21 @@ KIESES_MEZOK = (('adat/bdb_szakaszok.tsv', 'szoveg'), ('adat/forditasok.tsv', 'f
 _KIESES_HELY_RX = re.compile(r'elofordulas=(\d+/\d+) \| cella_sha1=([0-9a-f]{40})')
 _KIESES_IRAS_RX = re.compile('[\u0600-\u06ff\u0700-\u074f\u0750-\u077f\u1200-\u137f]')
 _KIESES_SZO_RX = re.compile('(?:[^\\W_]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670\u0711\u0730-\u074a])+')
+# DT-F241dkz: név szerinti engedély. Egy lista = egy Csere-TSV (`CSERE_OSZLOPOK` + `CSERE_ZARO` eleje), amely egyben a beírandó
+# cserefájl; csak a rögzített lenyomatú lista sorára áll, és csak betűre azonos sorra (`ENGEDELY_AZONOSSAG`). A sornak egyetlen
+# tanúja van; a kapu az idézetet visszakeresi, és a csere tartalmát hozzáméri (`engedely_itelet`, `engedely_hely_baj`).
+# Új lista: új sor ide, a kapitány vagy a szerkesztő döntésszámával a lista `indok` mezőiben. Eltérő tartalom megállítja a futást.
+ENGEDELY_LISTAK = (
+    ('eszkozok/beolvaszto/nev_engedely/hu_hamis_jel.tsv', '0dc3c70d0d6f23a9e34760255aaef418be9a5252'),
+)
+ENGEDELY_AZONOSSAG = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia')
+ENGEDELY_MEZOK = (('adat/bdb_szakaszok.tsv', 'szoveg'), ('adat/forditasok.tsv', 'forditas_hu'))
+# A DictBDB.json maga a szakasztábla nyers forrása, és az arab, szír, etióp szavakat jel nélkül elhagyja: magában nem bizonyítja,
+# hogy nem esett ki szó. Ezért csak jel törléséhez, csak Sefaria-szócikk híján, és csak ezen a kapcsolón át számít.
+DICT_BDB, DICT_BDB_UT = 'DICT_BDB', 'konkordancia/lexikonok_nyers/DictBDB.json'
+ENGEDELY_NYELV = {'Arabic': 'arab', 'Syriac': 'szír', 'Ethiopic': 'etióp'}
+_ENGEDELY_PAR_RX = re.compile(r'angol_par=„([^”]+)”')
+_ENGEDELY_DONTES_RX = re.compile(r'\bDT(?:-F)?\d+[a-z]*\b')
 _PROV_RX = re.compile(r'^(?:manual\b|scope=)')
 _LANC_RX = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 _ELOF_RX = re.compile(r'(\d+)/(\d+)')
@@ -605,6 +621,43 @@ class Jegyzek:
                 self._kieses = frozenset(tuple(r[o] for o in KIESES_OSZLOPOK)
                                          for r in tsv_sorok(bajtok, KIESES_OSZLOPOK, KIESES_LISTA_UT))
         return self._kieses
+
+    def engedely_sorok(self):
+        """A rögzített engedélylisták (`ENGEDELY_LISTAK`) sorai az azonosító mezőikkel; hiányzó fájl: nincs engedély."""
+        if not hasattr(self, '_engedely'):
+            self._engedely = set()
+            for ut, vart in ENGEDELY_LISTAK:
+                bajtok = fajl_bajtok(os.path.join(self.gyoker, *ut.split('/')))
+                if bajtok is None:
+                    continue
+                mert = engedely_lenyomat(bajtok)
+                if mert != vart:
+                    raise Hiba('%s: az engedélylista tartalma eltér a rögzítettől (mért: %s)' % (ut, mert))
+                self._engedely |= {tuple(r[o] for o in ENGEDELY_AZONOSSAG)
+                                   for r in tsv_sorok(bajtok, CSERE_OSZLOPOK, ut, CSERE_ZARO)}
+        return self._engedely
+
+    def dict_bdb(self, strong):
+        """A `DictBDB.json` egy szócikkének szövege címkék, HTML-kódok és irányjelek nélkül; hiányzó szócikk: ''."""
+        if not hasattr(self, '_dict_bdb'):
+            bajtok = fajl_bajtok(os.path.join(self.gyoker, *DICT_BDB_UT.split('/')))
+            self._dict_bdb = {x['top']: x['def'] for x in json.loads(bajtok.decode('utf-8'))} if bajtok else {}
+        return re.sub('[\u200e\u200f]', '', html.unescape(_CIMKE_RX.sub('', self._dict_bdb.get(strong, ''))))
+
+    def sefaria_szocikk(self, strong):
+        """Igaz, ha az archívumban van BDB-szócikk ehhez a Stronghoz (`strong_numbers`); archívum nélkül Hiba."""
+        if not hasattr(self, '_sefaria_strongok'):
+            fajlok = glob.glob(os.path.join(glob.escape(self.mappa_ut(ARCHIVUM_TANU)), '*.json'))
+            if not fajlok:
+                raise Hiba('nincs Sefaria-archívum: nem mérhető, hogy a szónak nincs-e ott szócikke')
+            mezo, ertekek, _m = mappa_szuro(self.tanuk[ARCHIVUM_TANU]['idezet_oszlopok'])
+            self._sefaria_strongok = set()
+            for f in fajlok:
+                adat = json.loads(fajl_bajtok(f).decode('utf-8'))
+                for x in adat if isinstance(adat, list) else [adat]:
+                    if isinstance(x, dict) and x.get(mezo) in ertekek:
+                        self._sefaria_strongok |= {int(n) for s in x.get('strong_numbers') or () for n in re.findall(r'\d+', str(s))}
+        return int(re.sub(r'\D', '', strong)) in self._sefaria_strongok
 
     def archivum_nelkul(self):
         """Az utómérés CI-módja: hiányzó Sefaria-archívumnál az idézetet nem keresi vissza, csak a fájlnevet méri a követett
@@ -1061,6 +1114,95 @@ def kieses_hely_baj(sor, idezet, szoveg, p):
     return None
 
 
+def engedely_lenyomat(bajtok):
+    """Az engedélylista lenyomata a `#` sorok és a döntésszám nélkül: a számkiosztás a main-en a helyőrzőt (`DT-F…`) a
+    végleges számra írja át a listában és a naplóban is, ettől a lista ugyanaz marad."""
+    sorok = [x for x in _lf(bajtok).decode('utf-8').split('\n') if x and not x.startswith('#')]
+    return hashlib.sha1(_ENGEDELY_DONTES_RX.sub('DT', '\n'.join(sorok)).encode('utf-8')).hexdigest()
+
+
+def engedely_tetel(sor, jegyzek):
+    """A sor egyetlen tanútétele, ha a sor betűre azonosan áll egy rögzített engedélylistán (DT-F241dkz); különben None. A
+    naplósorra is áll: az előfordulást és a cella-hash-t a `proveniencia` hordozza."""
+    if (sor['tabla'], sor['mezo']) not in ENGEDELY_MEZOK or \
+            tuple(sor.get(o) for o in ENGEDELY_AZONOSSAG) not in jegyzek.engedely_sorok():
+        return None
+    hely, tetelek = _KIESES_HELY_RX.search(sor['proveniencia']), tanu_bont(sor['tanuk'])
+    if not hely or not tetelek or len(tetelek) != 1:
+        return None
+    if (sor.get('elofordulas') or hely[1]) != hely[1] or (sor.get('cella_hash') or hely[2]) != hely[2]:
+        return None
+    return tetelek[0]
+
+
+def _egysegek(szoveg):
+    """A héber szavak (pontozással, NFC) sorban; az arab, szír, etióp szó és a „[…]” egyaránt egy-egy `[…]`."""
+    ki = []
+    for m in re.finditer(r'\[…\]|' + _KIESES_SZO_RX.pattern, unicodedata.normalize('NFD', szoveg)):
+        if m[0] == '[…]' or _KIESES_IRAS_RX.match(m[0]):
+            ki.append('[…]')
+        elif re.search('[\u05d0-\u05ea]', m[0]):
+            ki.append(unicodedata.normalize('NFC', m[0]))
+    return ki
+
+
+def jeltorles(regi, uj):
+    """Igaz, ha a csere csak „[…]” jelet (és a melletti szóközt) vesz ki."""
+    return csak_jelet_szur(uj, regi)
+
+
+def engedely_itelet(sor, tetel, jegyzek):
+    """(elfogadva, ok) a listás sorra: az idézet megvan a tanúban, és a benne álló héber szavak meg idegen írású szavak sora
+    pontosan az `uj` alaké. Jel törlésénél az idézet a nyelvnevet is mutatja, tehát ép, folytonos mondat."""
+    nev, hely, itelet, idezet = tetel
+    if itelet != 'igazol' or nev not in (ARCHIVUM_TANU, DICT_BDB):
+        return False, 'nev_engedely: a tanú csak igazoló %s vagy %s lehet' % (ARCHIVUM_TANU, DICT_BDB)
+    if not _ENGEDELY_DONTES_RX.search(sor['indok']):
+        return False, 'nev_engedely: az `indok`-ban nincs döntésszám'
+    torol = jeltorles(sor['regi'], sor['uj'])
+    if nev == DICT_BDB:
+        strong = kulcs_bont(sor['kulcs']).get('strong')
+        if not torol or hely != strong:
+            return False, 'nev_engedely: a %s csak a saját szócikkében, jel törléséhez tanú' % DICT_BDB
+        if len(_norm(idezet)) < 2 or _norm(idezet) not in _norm(jegyzek.dict_bdb(strong)):
+            return False, 'idezet_nincs_meg: %s %s' % (nev, hely)
+    elif not jegyzek.idezet_megvan(nev, hely, idezet):
+        return False, 'idezet_nincs_meg: %s %s' % (nev, hely)
+    if _egysegek(sor['uj']) != _egysegek(idezet):
+        return False, 'nev_engedely: az új alak szósora (%s) nem az idézeté (%s)' % (
+            ' '.join(_egysegek(sor['uj'])) or '-', ' '.join(_egysegek(idezet)) or '-')
+    if torol:
+        nyelv = [n for n in ENGEDELY_NYELV if re.search(r'\b%s\b' % n, idezet)]
+        if len(nyelv) != 1 or not re.search(r'\b%s\b[^\w]*\w' % nyelv[0], idezet):
+            return False, 'nev_engedely: az idézet nem mutatja a nyelvnevet és a folytatását'
+        if not re.search(r'\b(?:%s|%s)' % (ENGEDELY_NYELV[nyelv[0]], nyelv[0]), sor['regi']):
+            return False, 'nev_engedely: a jel nem a(z) %s nyelvnév mellett áll' % nyelv[0]
+    elif not _egysegek(sor['uj']):
+        return False, 'nev_engedely: a csere nem jelet töröl, és héber szót vagy jelet sem ír'
+    return True, 'rendben'
+
+
+def engedely_hely_baj(sor, tetel, allapot, jegyzek):
+    """A beíráskori, az állapottól függő próba, vagy None. DictBDB-tanúnál a szónak nincs Sefaria-szócikke. A magyar jel
+    törlésénél az angol pár (`angol_par=„…”` az `indok`-ban) a mai angol szakaszban pontosan egyszer, jel nélkül áll, és
+    ugyanazt a nyelvnevet mutatja, mint az idézet."""
+    k = kulcs_bont(sor['kulcs'])
+    if tetel[0] == DICT_BDB and jegyzek.sefaria_szocikk(k['strong']):
+        return 'nev_engedely: a(z) %s szónak van Sefaria-szócikke, a %s ott nem elég' % (k['strong'], DICT_BDB)
+    if sor['tabla'] != FORDITASOK or not jeltorles(sor['regi'], sor['uj']):
+        return None
+    par, sz = _ENGEDELY_PAR_RX.findall(sor['indok']), re.fullmatch('teljes|sz([0-9]+)', k.get('jelentes_szam', ''))
+    if len(par) != 1 or not sz:
+        return 'nev_engedely: a magyar jel törléséhez `sz<n>` vagy `teljes` cella és egyetlen `angol_par=„…”` kell'
+    t = allapot.tablak.tabla(ATEMELT.SZAKASZOK)
+    hely = dict(strong=k['strong'], **({'sorszam': sz[1]} if sz[1] else {}))         # `teljes`: a szó minden szakasza együtt
+    angol = [t.cella(i, 'szoveg') for i in t.keres_mind(hely)]
+    nyelv = [n for n in ENGEDELY_NYELV if n in tetel[3]]
+    if sum(x.count(par[0]) for x in angol) != 1 or '[…]' in par[0] or nyelv != [n for n in ENGEDELY_NYELV if n in par[0]]:
+        return 'nev_engedely: az angol pár nem áll jel nélkül, egyszer a mai angol szakaszban: %s' % par[0]
+    return None
+
+
 def tanu_itelet(sor, jegyzek, gyoker):
     """(elfogadva, ok-szöveg). Az ok-szöveg első szava az okkód (`OKKODOK`), elfogadásnál 'rendben'."""
     if (sor['tabla'], sor['mezo']) == (LSJ_TABLA, LSJ_MEZO):
@@ -1083,6 +1225,9 @@ def tanu_itelet(sor, jegyzek, gyoker):
     tetelek = tanu_bont(mezo)
     if tetelek is None:
         return False, 'alak_hibas: %s' % mezo[:80]
+    nevre = engedely_tetel(sor, jegyzek)
+    if nevre:                           # név szerinti engedély: egy tanú elég, de a cserét a gép az idézethez méri
+        return engedely_itelet(sor, nevre, jegyzek)
     for nev, _h, _i, _q in tetelek:
         if jegyzek.tetel_tanuja(nev)[0] is None:
             return False, 'tanu_ismeretlen: %s' % nev
@@ -2393,7 +2538,8 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
             atemelt = r['tanuk'].startswith(ATEMELT.JEL)
             # a listás kiesésjelnél semmi nem tűnik el (a kapu méri), ezért a régi alak próbájának nincs tárgya
             listas = kieses_tetel(r, jegyzek)
-            baj = None if atemelt or listas else proba_bont(r, jegyzek)[0]
+            nevre = engedely_tetel(r, jegyzek)      # a régi alakról a döntés szól
+            baj = None if atemelt or listas or nevre else proba_bont(r, jegyzek)[0]
             if baj:
                 elutasitott.append((r, baj))
                 continue
@@ -2424,6 +2570,8 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
                 continue
             listas = kieses_tetel(r, jegyzek) if kapu else None
             baj = listas and kieses_hely_baj(r, listas[3], szoveg, pozik[k - 1])
+            nevre = engedely_tetel(r, jegyzek) if kapu else None
+            baj = baj or nevre and engedely_hely_baj(r, nevre, allapot, jegyzek)
             if baj:
                 elutasitott.append((r, baj))
                 continue
@@ -2431,7 +2579,7 @@ def cserek_alkalmazasa(allapot, cserek, lanc, kezdo, jegyzek=None, kapu=True, ne
                 baj = atemelt_szel(lanc, r['tanuk'], szoveg, pozik[k - 1], r['regi'], r['uj'])
                 baj = baj and 'atemelt_szel: %s' % baj
             else:
-                baj = regi_proba_baj(r, jegyzek, szoveg, pozik[k - 1]) if kapu and not listas else None
+                baj = regi_proba_baj(r, jegyzek, szoveg, pozik[k - 1]) if kapu and not listas and not nevre else None
             if baj:
                 elutasitott.append((r, baj))
                 continue

@@ -5535,6 +5535,143 @@ def test_zc14_thayer_ures_zarojel():
         assert 'Joe %s ()' % cv in T.nyers_szocikk(GYOKER, strong), (strong, cv)
 
 
+def test_x_nev_engedely():
+    """DT-F241dkz: név szerinti engedély: csak a rögzített lista betűre azonos sora megy át, és csak ha a tanúidézet a cserét hordozza."""
+    arab = '\u0635\u064e\u063a\u064e\u0627'
+    k = kulcs('H0001', 'sz1', 'BDB')
+    ut_l = 'eszkozok/beolvaszto/nev_engedely/teszt.tsv'
+    magyar, angol = 'bdb arab […] szó magyar', 'bdb Arabic word section'
+    with ideiglenes_repo() as g:
+        _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', angol)])
+        t = B.Tabla(B.FORDITASOK, B.fajl_bajtok(os.path.join(g, *B.FORDITASOK.split('/'))))
+        t.ir(t.keres(k), 'forditas_hu', magyar)
+        with open(os.path.join(g, *B.FORDITASOK.split('/')), 'wb') as f:
+            f.write(t.bajtok())
+        _ir(g, 'sefaria/b.json', ['[{"parent_lexicon": "BDB Dictionary", "headword": "x", "strong_numbers": ["2"], "content": {"senses": '
+                                  '[{"definition": "bdb Arabic word section; cf. Arabic %s other"}]}}]' % arab])
+        _ir(g, B.DICT_BDB_UT, ['[{"top": "H0001", "def": "bdb <i>Arabic</i>&#x200E; word section"}, {"top": "H0002", "def": "x Arabic word"}]'])
+        _git(g, 'add', '-A')
+        _git(g, 'commit', '-q', '-m', 'teszt')
+        env = {'PARDES_TANU_BDB': os.path.join(g, 'sefaria')}
+        h = B.cella_hash(magyar)
+
+        def sor(regi='arab […] szó', uj='arab szó', tanu='SEFARIA_BDB::b.json::igazol::bdb Arabic word', par='bdb Arabic word',
+                dontes='DT-F241dkz', hash_=h):
+            return dict(cs(regi, uj, k=k, tanuk=tanu, cella_hash=hash_, regi_proba='-',
+                           proveniencia='scope=teszt | forras=teszt | elofordulas=1/1 | cella_sha1=%s | ts=2026-12-27' % hash_),
+                        indok='hamis jel (%s); angol_par=„%s”' % (dontes, par))
+
+        def fajl(r):
+            return csere_fajl(g, [r], oszlopok=B.CSERE_OSZLOPOK + ('regi_proba', 'cella_hash'))
+
+        def fut(r, engedve=True):
+            ut = fajl(r)
+            if engedve:             # a lista maga a cserefájl
+                with open(ut, 'rb') as f:
+                    b = f.read()
+                cel = os.path.join(g, *ut_l.split('/'))
+                os.makedirs(os.path.dirname(cel), exist_ok=True)
+                with open(cel, 'wb') as f:
+                    f.write(b)
+                B.ENGEDELY_LISTAK = ((ut_l, B.engedely_lenyomat(b)),)
+            elotte = pillanat(g)
+            kod, ki = cli(g, 'beolvaszt', ut, '--lanc', 'nev', '--ir', env=env)
+            return kod, ki, pillanat(g) == elotte
+
+        eredeti = B.ENGEDELY_LISTAK
+        dict_ = 'DICT_BDB::H0001::igazol::bdb Arabic word'
+        try:
+            B.ENGEDELY_LISTAK = ()
+            for r, vart in ((sor(), 'egytanus'), (sor(tanu=dict_), 'tanu_ismeretlen')):       # engedély nélkül semmi nem változott
+                kod, ki, all_ = fut(r, engedve=False)
+                var(kod, ki, 1)
+                assert vart + '=1' in ki and all_, ki
+            for vart, r in (
+                    ('nev_engedely', sor(uj='arab szól')),                                    # nem csak jelet töröl, héber szót sem ír
+                    ('nev_engedely', sor(tanu='SEFARIA_BDB::b.json::igazol::cf. Arabic %s other' % arab)),    # ott kiesett szó áll
+                    ('nev_engedely', sor(tanu='SEFARIA_BDB::b.json::igazol::word section')),  # nem mutatja a nyelvnevet
+                    ('nev_engedely', sor(tanu='SEFARIA_BDB::b.json::nem_dont::bdb Arabic word')),
+                    ('idezet_nincs_meg', sor(tanu='SEFARIA_BDB::b.json::igazol::bdb Arabic worm')),
+                    ('nev_engedely', sor(par='Arabic nincs ilyen')),                          # az angol pár nem így áll
+                    ('nev_engedely', sor(dontes='döntésszám nélkül')),
+                    ('nev_engedely', sor(tanu='DICT_BDB::H0002::igazol::x Arabic word')),     # idegen szócikk
+                    ('idezet_nincs_meg', sor(tanu='DICT_BDB::H0001::igazol::x Arabic word')),
+                    ('elavult', sor(hash_=B.cella_hash('mas szoveg')))):
+                kod, ki, all_ = fut(r)
+                var(kod, ki, 1)
+                assert vart + '=1' in ki and all_, '%s helyett: %s' % (vart, ki)
+            fut(sor(uj='arab szól'))                                    # a lista mást enged, mint a cserefájl
+            kod, ki, all_ = fut(sor(), engedve=False)
+            var(kod, ki, 1)
+            assert 'egytanus=1' in ki and all_, ki
+            B.ENGEDELY_LISTAK = ((ut_l, '0' * 40),)                     # átírt lista
+            kod, ki, all_ = fut(sor(), engedve=False)
+            var(kod, ki, 2)
+            assert all_, ki
+            kod, ki, _a = fut(sor(tanu=dict_))                          # DictBDB: a szónak nincs Sefaria-szócikke
+            var(kod, ki)
+            assert cella(g, B.FORDITASOK, k, 'forditas_hu') == 'bdb arab szó magyar', ki
+            kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
+            var(kod, ki)
+            B.ENGEDELY_LISTAK = ()                                      # az engedély visszavonása a beírt sort is bukássá teszi
+            kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
+            var(kod, ki, 1)
+        finally:
+            B.ENGEDELY_LISTAK = eredeti
+        _ir(g, 'sefaria/c.json', ['[{"parent_lexicon": "BDB Dictionary", "headword": "y", "strong_numbers": ["1"], "content": {}}]'])
+        j = B.Jegyzek.betolt(g)
+        regi_env = os.environ.get('PARDES_TANU_BDB')
+        os.environ['PARDES_TANU_BDB'] = env['PARDES_TANU_BDB']
+        try:                                                            # van szócikk: a DictBDB nem elég
+            baj = B.engedely_hely_baj(sor(tanu=dict_), B.tanu_bont(dict_)[0], None, j)
+            assert baj and 'Sefaria-szócikke' in baj, baj
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', angol), _sor('H0001', '2', '', 'x bdb Arabic word y')])
+            sef, all_ = B.tanu_bont(sor()['tanuk'])[0], B.Allapot(B.Tablak(g))
+            assert B.engedely_hely_baj(sor(), sef, all_, j) is None                                    # `sz1`: csak a saját szakasza számít
+            t_ = dict(sor(), kulcs=kulcs('H0001', 'teljes', 'BDB'))
+            assert 'angol pár' in B.engedely_hely_baj(t_, sef, all_, j)                                # `teljes`: két szakaszban is áll
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', 'x'), _sor('H0001', '2', '', angol)])
+            assert B.engedely_hely_baj(t_, sef, B.Allapot(B.Tablak(g)), j) is None
+        finally:
+            os.environ.pop('PARDES_TANU_BDB') if regi_env is None else os.environ.__setitem__('PARDES_TANU_BDB', regi_env)
+
+
+def test_x_nev_engedely_egytanus_helyek():
+    """A két lap egytanús helyeinek alakja: az `uj` héber szavai és jelei sorban az idézetéi (DT-F241dky)."""
+    a, b, szir = '\u05d0\u05b7\u05d1', '\u05d2\u05b8\u05d3', '\u072b\u0712'
+
+    class J:
+        def idezet_megvan(self, *_a):
+            return True
+
+    def baj(regi, uj, idezet):
+        s = {'tabla': BSZ_, 'kulcs': 'strong=H0001|sorszam=1', 'mezo': 'szoveg', 'regi': regi, 'uj': uj, 'indok': 'DT-F241dky'}
+        return B.engedely_itelet(s, ('SEFARIA_BDB', 'b.json', 'igazol', idezet), J())
+
+    assert baj('%s %s,' % (b, a), '%s, %s' % (a, b), 'x %s, %s y' % (a, b))[0]                                  # két szó rendje
+    assert not baj('%s %s,' % (b, a), '%s, %s' % (a, b), 'x %s, %s y' % (b, a))[0]                              # az idézet mást mond
+    assert not baj('%s %s,' % (b, a), '%s, %s' % (a, b), 'x %s y' % a)[0]
+    assert baj('%s, ( of)' % a, '%s, […] ([…] of)' % a, '%s, %s (assim. of %s)' % (a, szir, szir))[0]           # két kiesett szó jele
+    assert not baj('%s, ( of)' % a, '%s, […] ([…] of)' % a, '%s, %s (assim.)' % (a, szir))[0]
+    assert not baj('abc', 'abd', 'abd')[0]                                                                       # sem jel, sem héber szó
+
+
+def test_x_nev_engedely_lenyomat_szamkiosztas():
+    """A számkiosztás (DT-F… -> végleges szám) nem avultatja el a listát; bármi más igen."""
+    b = 'a\tb\nx (DT-F241dkz)\ty\n'.encode()
+    assert B.engedely_lenyomat(b) == B.engedely_lenyomat(b'# DT-F241dkz\n' + b.replace(b'DT-F241dkz', b'DT1301'))
+    assert B.engedely_lenyomat(b) != B.engedely_lenyomat(b.replace(b'x', b'z'))
+
+
+def test_x_nev_engedely_eles_lista():
+    """Az éles listák lenyomata a kódban rögzített; minden sorukban döntésszám és egyetlen tanú áll."""
+    for ut, vart in B.ENGEDELY_LISTAK:
+        b = B.fajl_bajtok(os.path.join(GYOKER, *ut.split('/')))
+        assert b is not None and B.engedely_lenyomat(b) == vart, ut
+        for r in B.tsv_sorok(b, B.CSERE_OSZLOPOK, ut, B.CSERE_ZARO):
+            assert B._ENGEDELY_DONTES_RX.search(r['indok']) and len(B.tanu_bont(r['tanuk'])) == 1, r['kulcs']
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:
