@@ -13,7 +13,7 @@ SZARAZ = '--szaraz' in sys.argv
 fa = os.path.abspath(sys.argv[1])
 H, I = 'HAMART-001', 'ISTENTISZT-001'
 # új tagok: (lap, halo, blokk, vers); az ISTENTISZT blokkfájlban a halo a mérés hálója
-UJ_TAG = [(H, 'szotar', 'H7843', v) for v in ('Zsolt 57:1', 'Zsolt 58:1', 'Zsolt 59:1')] + [
+UJ_TAG = [(H, 'szotar', 'H7843/H0516', v) for v in ('Zsolt 57:1', 'Zsolt 58:1', 'Zsolt 59:1')] + [
     (H, 'szotar', 'G5356', 'Zsolt 103:4'), (H, 'f212', 'H0056', '1Sám 16:1')] + [
     (I, 'szotar', 'qara_nev_nelkul', v) for v in
     ('5Móz 3:13', 'Jer 4:5', 'Jób 12:4', 'Jón 1:2', 'Zsolt 3:5', 'Zsolt 4:4', 'Ézs 50:2')]
@@ -45,8 +45,9 @@ EGYEDI_INDOK = ('A héberben az אָלַח (álach) áll, nem a lánc romlás-ig
 EGYEDI_KERESES = ('scan H0444 | scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H0444 '
                   '| n=3 | ts=2026-12-28T12:01Z | csatorna=cli')
 # a TAHOT zárójeles alakjának hangsúlyjele (U+05AB) a mondatban nem áll
-VART = {(H, "szotar", "H7451"): 3, (H, 'szotar', 'H2555'): 1, (H, 'szotar', 'H2403'): 20, (H, 'szotar', 'H7843'): 6,
-        (H, 'szotar', 'G5356'): 2, (H, 'f212', 'H0056'): 26,
+VART = {(H, "szotar", "H7451"): 3, (H, 'szotar', 'H2555'): 1, (H, 'szotar', 'H2403'): 19, (H, 'szotar', 'H7843'): 2,
+        (H, 'szotar', 'H7843/H0516'): 4, (H, 'strong', 'H7843/szovetseges'): 11, (H, 'f212', 'H0423'): 25,
+        (H, 'szotar', 'G5356'): 2, (H, 'f212', 'H0056'): 27,
         (I, None, 'mas_lexema'): 41, (I, None, 'qara_nev_nelkul'): 253,
         (H, 'karoli', 'átok|H7045/H7045'): 22, (H, 'karoli', 'átok|osztálytalan/H2764'): 3,
         (H, 'karoli', 'átok|osztálytalan/bizonytalan'): 13, (H, 'karoli', 'romlás|H7667'): 16,

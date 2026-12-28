@@ -1,5 +1,6 @@
 # GENERÁLT: naplok/F123_HAMART2_u1_blokkok.py | scope=naplok/F123_teljesseg_HAMART-001.tsv ELTÉRÉS-sorai × TAHOT_kivonat.tsv+TAGNT_kivonat.tsv (glossza) | forras=split('\t') | ts=2026-11-03
 # F123.HAMART3.19 (2026-11-05): kivéve az egyenként beépített 5 vers (1Móz 7:4, 7:23, Sof 1:2, 1:3 a H0127, Jer 51:25 a H7843 blokkból); a vers nem lehet egyszerre előfordulás és csoport-tag (ellenoriz.py 36.)
+# F241-KI23.26 (2026-12-28, DT-F241dnm): 26 tag másik csoportban, a megnyitott héber sor szerint: 11 vers strong/H7843 → strong/H7843/szovetseges; 9 álá-vers és a 3Móz 5:1 → f212/H0423; Ézs 24:4 → f212/H0056; 4 zsoltárfelirat szotar/H7843 → szotar/H7843/H0516
 halo	blokk	igehely	gerinc_a_versben
 nf63e	H7451	1Kir 1:52	igen
 nf63e	H7451	1Kir 2:44	igen
@@ -1134,13 +1135,11 @@ strong	H7843	2Krón 21:7	igen
 strong	H7843	2Krón 24:23	igen
 strong	H7843	2Krón 25:16	igen
 strong	H7843	2Krón 26:16	igen
-strong	H7843	2Krón 27:2	igen
 strong	H7843	2Krón 35:21	igen
 strong	H7843	2Krón 36:19	igen
 strong	H7843	2Móz 8:24	igen
 strong	H7843	2Móz 12:23	igen
 strong	H7843	2Móz 21:26	igen
-strong	H7843	2Móz 32:7	igen
 strong	H7843	2Sám 1:14	igen
 strong	H7843	2Sám 11:1	igen
 strong	H7843	2Sám 14:11	igen
@@ -1149,14 +1148,10 @@ strong	H7843	2Sám 20:20	igen
 strong	H7843	2Sám 24:16	igen
 strong	H7843	3Móz 19:27	igen
 strong	H7843	4Móz 32:15	igen
-strong	H7843	5Móz 4:16	igen
 strong	H7843	5Móz 4:31	igen
-strong	H7843	5Móz 9:12	igen
 strong	H7843	5Móz 10:10	igen
 strong	H7843	5Móz 20:19	igen
 strong	H7843	5Móz 20:20	igen
-strong	H7843	5Móz 31:29	igen
-strong	H7843	5Móz 32:5	igen
 strong	H7843	Bír 6:4	igen
 strong	H7843	Bír 6:5	igen
 strong	H7843	Bír 20:21	igen
@@ -1168,11 +1163,8 @@ strong	H7843	Dán 9:26	igen
 strong	H7843	Dán 11:17	igen
 strong	H7843	Ez 5:16	igen
 strong	H7843	Ez 9:8	igen
-strong	H7843	Ez 16:47	igen
 strong	H7843	Ez 20:17	igen
-strong	H7843	Ez 20:44	igen
 strong	H7843	Ez 22:30	igen
-strong	H7843	Ez 23:11	igen
 strong	H7843	Ez 26:4	igen
 strong	H7843	Ez 30:11	igen
 strong	H7843	Ez 43:3	igen
@@ -1182,7 +1174,6 @@ strong	H7843	Jer 2:30	igen
 strong	H7843	Jer 4:7	igen
 strong	H7843	Jer 5:10	igen
 strong	H7843	Jer 6:5	igen
-strong	H7843	Jer 6:28	igen
 strong	H7843	Jer 11:19	igen
 strong	H7843	Jer 12:10	igen
 strong	H7843	Jer 13:7	igen
@@ -1210,7 +1201,6 @@ strong	H7843	Zsolt 78:38	igen
 strong	H7843	Zsolt 78:45	igen
 strong	H7843	Zsolt 106:23	igen
 strong	H7843	Ámós 1:11	igen
-strong	H7843	Ézs 1:4	igen
 strong	H7843	Ézs 11:9	igen
 strong	H7843	Ézs 14:20	igen
 strong	H7843	Ézs 36:10	igen
@@ -1302,7 +1292,6 @@ karoli	romlás|osztálytalan/bizonytalan	Ézs 5:5	nem
 karoli	romlás|osztálytalan/bizonytalan	Ézs 7:8	nem
 karoli	romlás|osztálytalan/bizonytalan	Ézs 8:9	nem
 karoli	romlás|osztálytalan/bizonytalan	Ézs 14:25	nem
-karoli	romlás|osztálytalan/H5034	Ézs 24:4	nem
 karoli	romlás|osztálytalan/bizonytalan	Ézs 24:19	nem
 karoli	romlás|H7667	Ézs 30:13	nem
 karoli	romlás|osztálytalan/bizonytalan	Ézs 30:14	nem
@@ -1387,14 +1376,6 @@ karoli	romlás|H0006	Jer 18:7	nem
 karoli	romlás|H0006	Jer 31:28	nem
 karoli	romlás|G2692	2Tim 2:14	nem
 karoli	romlás|H4893	3Móz 22:25	nem
-karoli	átok|H0423	4Móz 5:21	nem
-karoli	átok|H0423	Dán 9:11	nem
-karoli	átok|H0423	Jer 29:18	nem
-karoli	átok|H0423	Jer 42:18	nem
-karoli	átok|H0423	Jer 44:12	nem
-karoli	átok|H0423	Neh 10:29	nem
-karoli	átok|H0423	Zak 5:3	nem
-karoli	átok|H0423	Zsolt 10:7	nem
 karoli	átok|H6895/H6895	4Móz 22:11	nem
 karoli	átok|H6895/H6895	4Móz 22:17	nem
 karoli	átok|H6895/bizonytalan	4Móz 23:8	nem
@@ -1411,7 +1392,6 @@ karoli	tövis|H7899	4Móz 33:55	nem
 karoli	romlás|H8045	5Móz 7:23	nem
 karoli	átok|osztálytalan/bizonytalan	5Móz 7:26	nem
 karoli	átok|osztálytalan/H2764	5Móz 13:17	nem
-karoli	átok|H0423	5Móz 29:20	nem
 karoli	átok|osztálytalan/bizonytalan	ApCsel 23:5	nem
 karoli	átok|osztálytalan/bizonytalan	ApCsel 23:12	nem
 karoli	átok|G0331	ApCsel 23:14	nem
@@ -1518,7 +1498,6 @@ szotar	H7043	2Móz 21:27	nem
 szotar	H2403	3Móz 4:2	nem
 szotar	H2403	3Móz 4:22	nem
 szotar	H2403	3Móz 4:27	nem
-szotar	H2403	3Móz 5:1	nem
 szotar	H2403	3Móz 6:18	nem
 szotar	H2403	3Móz 6:26	nem
 szotar	H2403	3Móz 8:16	nem
@@ -1537,10 +1516,6 @@ szotar	H2403	Zsolt 32:1	nem
 szotar	H2403	Ézs 1:18	nem
 szotar	H7843	Jer 5:26	nem
 szotar	H7843	Péld 18:9	nem
-szotar	H7843	Zsolt 75:1	nem
-szotar	H7843	Zsolt 57:1	nem
-szotar	H7843	Zsolt 58:1	nem
-szotar	H7843	Zsolt 59:1	nem
 szotar	G1944	Ján 7:49	nem
 szotar	G5356	Jón 2:7	nem
 szotar	G5356	Zsolt 103:4	nem
@@ -1570,6 +1545,7 @@ f212	H0056	Ézs 24:7	igen
 f212	H0056	Ézs 33:9	igen
 f212	H0056	Ézs 66:10	igen
 f212	H0056	1Sám 16:1	igen
+f212	H0056	Ézs 24:4	igen
 f212	H0423	1Kir 8:31	igen
 f212	H0423	1Móz 24:41	igen
 f212	H0423	1Móz 26:28	igen
@@ -1585,6 +1561,16 @@ f212	H0423	Ez 17:18	igen
 f212	H0423	Ez 17:19	igen
 f212	H0423	Jób 31:30	igen
 f212	H0423	Péld 29:24	igen
+f212	H0423	4Móz 5:21	igen
+f212	H0423	Dán 9:11	igen
+f212	H0423	Jer 29:18	igen
+f212	H0423	Jer 42:18	igen
+f212	H0423	Jer 44:12	igen
+f212	H0423	Neh 10:29	igen
+f212	H0423	Zak 5:3	igen
+f212	H0423	Zsolt 10:7	igen
+f212	H0423	5Móz 29:20	igen
+f212	H0423	3Móz 5:1	igen
 karoli	romlás|G0862/romolhatatlanság	1Pét 3:4	nem
 karoli	erőszak|G0970	ApCsel 21:35	nem
 karoli	erőszak|H6233/erőszakosság	Zsolt 119:134	nem
@@ -1594,3 +1580,18 @@ karoli	átok|H8381	Sir 3:65	nem
 karoli	romlás|H7667/megromlás	Péld 16:18	nem
 karoli	romlás|H7667/megromlás	Péld 18:12	nem
 karoli	átok|H0422	Bír 17:2	nem
+strong	H7843/szovetseges	2Krón 27:2	igen
+strong	H7843/szovetseges	2Móz 32:7	igen
+strong	H7843/szovetseges	5Móz 4:16	igen
+strong	H7843/szovetseges	5Móz 9:12	igen
+strong	H7843/szovetseges	5Móz 31:29	igen
+strong	H7843/szovetseges	5Móz 32:5	igen
+strong	H7843/szovetseges	Ez 16:47	igen
+strong	H7843/szovetseges	Ez 20:44	igen
+strong	H7843/szovetseges	Ez 23:11	igen
+strong	H7843/szovetseges	Jer 6:28	igen
+strong	H7843/szovetseges	Ézs 1:4	igen
+szotar	H7843/H0516	Zsolt 75:1	nem
+szotar	H7843/H0516	Zsolt 57:1	nem
+szotar	H7843/H0516	Zsolt 58:1	nem
+szotar	H7843/H0516	Zsolt 59:1	nem
