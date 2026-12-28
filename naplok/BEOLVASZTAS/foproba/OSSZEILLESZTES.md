@@ -88,6 +88,7 @@ A saját klónom törölve; más munkamappájához nem nyúltam.
 **Részleges kapu** (`push_elott.py --reszleges --alap a67097356`, a VPS-en, az `1d3baf040` fejen): 0 HIBA.
 
 ## 9. Nem ellenőrzött
+*(A lista a száraz menet előtti állapot. A teljes száraz menet 2026-12-28-án lezárult, értékei a `FUTOLAP.md` 4. pontjában.)*
 - A teljes száraz menet, az `a`, `b`, `c`, `jel` és `adatok` lépés írása az új kódsorral. A próba a foltsor klónjának adat-okok utáni állapotából indult (27/27 lenyomat), ahová a DT749-et kézzel írtam be.
 - A `jeloles` teljes utómérése; csak az írás, a lenyomat, az olvasói összevetés és két teszt futott.
 - A vak minta, a `rogzit` és a párok gyűjtése az `elo` lépésen túl; a `kitol` csak kis próbarepón.
