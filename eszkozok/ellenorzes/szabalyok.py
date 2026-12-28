@@ -1479,6 +1479,9 @@ def e25_dontes_atvezetes(fajlok):
 #       csak egy masik PR-ban vagy a main ki nem osztott fajlaiban all (a
 #       szamkiosztas a helyorzot az egesz repoban cseli, ezert az ilyen
 #       hivatkozas a masik definicio szamat kapna -- 2026-11-30, DT-F0a/DT978).
+# Nem uj az (a) es (b) szerint, ami a main BEFESULESEVEL kerult az agra (gyujtoagra meno PR: a base nem a main; a #1532
+# esete, DT1263/N329/N330): a viszonyitas a base es a fejbe mar befesult main-allapot (merge-base) egyutt. A main hegyen
+# allo, de be nem fesult szam tovabbra is HIBA: azt az agon kezzel irtak.
 # Kivetel: a commit-uzenetben `SZÁMKIOSZTÁS-SZÁNDÉKOS:` kezdetu sor
 # (pl. egy regi, hibas szam atszamozasa) -- mint az E5 torles-jelolese.
 # Fajlszintu (D8): HIBA, ha a PR ilyet hoz.
@@ -1543,6 +1546,18 @@ def _e26_definiciok(szoveg, minta):
         if m:
             ki.append(m.group(1))
     return ki
+
+
+def _e26_befesult_main(fo_ref, head_ref):
+    """A main fejbe mar befesult allapota(i): `git merge-base --all <main> <fej>`. Ures, ha nincs main-ref vagy a git-hivas
+    elbukik (ilyenkor csak a base a viszonyitas: a szigorubb irany)."""
+    if not fo_ref:
+        return []
+    try:
+        return subprocess.check_output(['git', 'merge-base', '--all', fo_ref, head_ref], cwd=ROOT,
+                                       stderr=subprocess.DEVNULL).decode('ascii').split()
+    except (subprocess.CalledProcessError, OSError):
+        return []
 
 
 def _e26_rossz_helyu_helyorzo_fajlok(base_ref, head_ref):
@@ -1846,17 +1861,29 @@ def e26_vegleges_szam_agon(base_ref, head_ref, commit_uzenet='', esemeny='', fo_
     def hiba(fajl, sor, reszlet):
         talalatok.append(Talalat('E26', SZINT['E26'], fajl, sor, '%s %s' % (reszlet, E26_UZENET)))
 
-    legnagyobb = {}
-    for kulcs, relut in _E26_FAJL.items():
-        base_sz = _e26_git_fajl(base_ref, relut)
-        head_sz = _e26_git_fajl(head_ref, relut)
+    def szoveg_ref(ref, kulcs):
+        sz = _e26_git_fajl(ref, _E26_FAJL[kulcs])
         if kulcs in _E26_UJ_MAPPA:      # a PR-onkenti fajlok is a fo fajl reszei
-            base_sz += '\n' + _e26_uj_szoveg(base_ref, _E26_UJ_MAPPA[kulcs])
-            head_sz += '\n' + _e26_uj_szoveg(head_ref, _E26_UJ_MAPPA[kulcs])
+            sz += '\n' + _e26_uj_szoveg(ref, _E26_UJ_MAPPA[kulcs])
+        return sz
+
+    legnagyobb = {}
+    befesult = _e26_befesult_main(fo_ref, head_ref)
+    for kulcs, relut in _E26_FAJL.items():
+        base_sz = szoveg_ref(base_ref, kulcs)
+        head_sz = szoveg_ref(head_ref, kulcs)
         base_def = set(_e26_definiciok(base_sz, _E26_VEGLEGES_DEF[kulcs]))
+        head_def = _e26_definiciok(head_sz, _E26_VEGLEGES_DEF[kulcs])
+        for ref in befesult:
+            main_sz = szoveg_ref(ref, kulcs)
+            main_def = _e26_definiciok(main_sz, _E26_VEGLEGES_DEF[kulcs])
+            # a mainrol jott, ha a fejben nem all tobbszor, mint a befesult mainben (a melle kezzel irt masodik sor HIBA)
+            base_def |= {az for az in main_def if head_def.count(az) <= main_def.count(az)}
+            base_sz += '\n' + main_sz
         if kulcs == 'N':        # F0.72: az archivalt lezart tetelek szamai a legnagyobb szam szamitasakor is szamitanak
-            base_sz += '\n' + _e26_git_fajl(base_ref, 'archivum/NYITOTT_FELADATOK_lezart.md')
-        for az in _e26_definiciok(head_sz, _E26_VEGLEGES_DEF[kulcs]):
+            for ref in [base_ref] + befesult:
+                base_sz += '\n' + _e26_git_fajl(ref, 'archivum/NYITOTT_FELADATOK_lezart.md')
+        for az in head_def:
             if az not in base_def:
                 hiba(relut, 0, 'új végleges azonosító: %s.' % az)
                 base_def.add(az)

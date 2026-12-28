@@ -25,6 +25,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 FEJ = '44b241d0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
 FEJ2 = '55c352e1bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
 MERGE = '9a81916eccccccccccccccccccccccccccccccc0'
+GYUJTO = 'claude/f241-gyujto'
 
 
 def futas(nev, concl='SUCCESS', id_='11'):
@@ -32,8 +33,8 @@ def futas(nev, concl='SUCCESS', id_='11'):
             'detailsUrl': 'https://github.com/x/y/actions/runs/%s/job/1' % id_}
 
 
-def pr(state='OPEN', draft=False, fej=FEJ, ellenorzesek=None, merge=None):
-    return {'state': state, 'isDraft': draft, 'headRefOid': fej,
+def pr(state='OPEN', draft=False, fej=FEJ, ellenorzesek=None, merge=None, alap='main'):
+    return {'state': state, 'isDraft': draft, 'headRefOid': fej, 'baseRefName': alap,
             'statusCheckRollup': [futas('ellenorzes'), futas('feladatkovetes', 'SKIPPED')]
             if ellenorzesek is None else ellenorzesek,
             'mergeCommit': {'oid': merge} if merge else None}
@@ -42,8 +43,10 @@ def pr(state='OPEN', draft=False, fej=FEJ, ellenorzesek=None, merge=None):
 class Hamis:
     """gh/git helyettes: a view-válaszok sorban jönnek, a hívásokat naplózza."""
 
-    def __init__(self, view, os_rc=0, merge_rc=0, naplo_ki=''):
+    def __init__(self, view, os_rc=0, merge_rc=0, naplo_ki='', os_ag=None):
+        # os_ag: ha adott, a fej csak ennek az ágnak őse (a többihez mérve az ősellenőrzés 1-et ad)
         self.view, self.os_rc, self.merge_rc, self.naplo_ki = list(view), os_rc, merge_rc, naplo_ki
+        self.os_ag = os_ag
         self.hivasok = []
 
     def __call__(self, args, idokorlat=300):
@@ -55,6 +58,8 @@ class Hamis:
         if args[:3] == ['gh', 'run', 'view']:
             return 0, self.naplo_ki, ''
         if args[:2] == ['git', 'merge-base']:
+            if self.os_ag:
+                return (0 if args[-1] == 'origin/' + self.os_ag else 1), '', ''
             return self.os_rc, '', ''
         return 0, 'nyers kimenet', ''
 
@@ -130,6 +135,31 @@ class Tesztek(unittest.TestCase):
         sor, kod = mk.fo(3, fut=Hamis([pr('MERGED')], os_rc=1))
         self.assertEqual(kod, 1)
         self.assertIn('nem ős', sor)
+
+    def test_gyujtoagra_meno_pr_az_alapagahoz_mer(self):
+        # a #1532 esete: a fej a gyűjtőágban ős, a mainben még nem
+        f = Hamis([pr(alap=GYUJTO), pr(alap=GYUJTO), pr('MERGED', merge=MERGE, alap=GYUJTO)], os_ag=GYUJTO)
+        sor, kod = mk.fo(1532, fut=f)
+        self.assertEqual((sor, kod), ('#1532 BENT: fej 44b241d0 ős az origin/%s-ben (merge 9a81916e)' % GYUJTO, 0))
+        self.assertIn(['git', 'fetch', 'origin', '+refs/heads/%s:refs/remotes/origin/%s' % (GYUJTO, GYUJTO)], f.hivasok)
+        f = Hamis([pr('MERGED', merge=MERGE, alap=GYUJTO)], os_ag=GYUJTO)
+        sor, kod = mk.fo(1532, fut=f)
+        self.assertEqual((sor, kod), ('#1532 BENT: fej 44b241d0 ős az origin/%s-ben (már olvasztva, merge 9a81916e)' % GYUJTO, 0))
+
+    def test_gyujtoagban_sem_os_tovabbra_nem(self):
+        # a main nem pótolja az alapágat: ha a fej csak a mainben ős, a gyűjtőágra menő PR válasza NEM
+        for view in ([pr('MERGED', alap=GYUJTO)], [pr(alap=GYUJTO)]):
+            sor, kod = mk.fo(3, nem_var=True, fut=Hamis(view, os_ag='main'))
+            self.assertEqual(kod, 1)
+            self.assertIn('nem ős az origin/%s-ben' % GYUJTO, sor)
+
+    def test_mainre_meno_pr_hivasai_valtozatlanok(self):
+        f = Hamis([pr('MERGED', merge=MERGE)], os_ag='main')
+        self.assertEqual(mk.fo(1037, fut=f)[1], 0)
+        self.assertEqual([h for h in f.hivasok if h[0] == 'git'],
+                         [['git', 'fetch', 'origin'], ['git', 'merge-base', '--is-ancestor', FEJ, 'origin/main']])
+        self.assertIn('baseRefName', f.hivasok[0][-1])
+        self.assertEqual(mk.fo(3, fut=Hamis([pr('MERGED')], os_ag=GYUJTO))[1], 1)
 
     def test_szaraz_nem_olvaszt(self):
         f = Hamis([pr()])

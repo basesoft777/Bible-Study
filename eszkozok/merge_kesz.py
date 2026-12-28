@@ -12,7 +12,8 @@ Menet:
   2. Ha nincs `--nem-var`: `gh pr checks --watch`, utána újra lekéri a fejet.
   3. Csak akkor olvaszt, ha minden ellenőrzés SUCCESS/SKIPPED/NEUTRAL és a fej azonos a várás előttivel (közben jött új commit:
      egyszer újra vár, aztán megáll). `gh pr merge --merge --match-head-commit <fej>`. `--szaraz`: nem olvaszt, csak kiírja.
-  4. `git fetch origin` + `git merge-base --is-ancestor <fej> origin/main`.
+  4. `git fetch origin` + `git merge-base --is-ancestor <fej> origin/<alapág>`; az alapág a PR tényleges alapja (`baseRefName`):
+     rendesen a `main`, gyűjtőágra menő PR-nál a gyűjtőág.
 
 Kimenet (egy sor): `#1037 BENT: fej 44b241d0 ős az origin/main-ben (merge 9a81916e)` vagy `#1035 NEM: bukott: a, b — első HIBA: …`.
 Kilépési kód: 0 bent (száraz: olvasztható), 1 nem olvasztott (piros, draft, mozgó fej), 2 hívási hiba.
@@ -54,7 +55,7 @@ def rovid(sha):
 
 def pr_lekér(n, fut):
     rc, ki, hiba = fut(['gh', 'pr', 'view', str(n), '--json',
-                        'state,isDraft,headRefOid,statusCheckRollup,mergeCommit'])
+                        'state,isDraft,headRefOid,baseRefName,statusCheckRollup,mergeCommit'])
     if rc != 0:
         raise HivasiHiba('gh pr view #%s: %s' % (n, (hiba.strip().splitlines() or ['sikertelen'])[0][:100]))
     try:
@@ -112,9 +113,16 @@ def elso_hiba(futas, fut):
     return ossz if len(ossz) <= 200 else ossz[:199] + '…'
 
 
-def os_e(fej, fut):
+def alapag(pr):
+    """A PR tényleges alapága (gyűjtőágra menő PR-nál nem a main)."""
+    return pr.get('baseRefName') or 'main'
+
+
+def os_e(fej, fut, alap='main'):
     fut(['git', 'fetch', 'origin'])
-    rc, _, _ = fut(['git', 'merge-base', '--is-ancestor', fej, 'origin/main'])
+    if alap != 'main':   # szűkített fetch-beállítású klónban a gyűjtőág követő refje magától nem frissül
+        fut(['git', 'fetch', 'origin', '+refs/heads/%s:refs/remotes/origin/%s' % (alap, alap)])
+    rc, _, _ = fut(['git', 'merge-base', '--is-ancestor', fej, 'origin/%s' % alap])
     return rc == 0
 
 
@@ -125,10 +133,11 @@ def fo(n, nem_var=False, szaraz=False, fut=fut):
     allapot = (pr.get('state') or '').upper()
     fej = pr.get('headRefOid') or ''
     if allapot == 'MERGED':
-        if os_e(fej, fut):
-            return el + 'BENT: fej %s ős az origin/main-ben (már olvasztva%s)' % (
-                rovid(fej), _merge_txt(pr, ', merge ')), 0
-        return el + 'NEM: MERGED, de a fej %s nem ős az origin/main-ben' % rovid(fej), 1
+        alap = alapag(pr)
+        if os_e(fej, fut, alap):
+            return el + 'BENT: fej %s ős az origin/%s-ben (már olvasztva%s)' % (
+                rovid(fej), alap, _merge_txt(pr, ', merge ')), 0
+        return el + 'NEM: MERGED, de a fej %s nem ős az origin/%s-ben' % (rovid(fej), alap), 1
     if allapot == 'CLOSED':
         return el + 'NEM: lezárt (CLOSED), nem olvasztom', 1
     if pr.get('isDraft'):
@@ -160,13 +169,14 @@ def fo(n, nem_var=False, szaraz=False, fut=fut):
     rc, _, hiba = fut(['gh', 'pr', 'merge', str(n), '--merge', '--match-head-commit', fej])
     if rc != 0:
         return el + 'NEM: a merge elutasítva: %s' % ((hiba.strip().splitlines() or ['?'])[0][:150]), 1
-    if os_e(fej, fut):
+    alap = alapag(pr)
+    if os_e(fej, fut, alap):
         try:
             pr2 = pr_lekér(n, fut)
         except HivasiHiba:
             pr2 = {}
-        return el + 'BENT: fej %s ős az origin/main-ben%s' % (rovid(fej), _merge_txt(pr2, ' (merge ', ')')), 0
-    return el + 'NEM: a merge lefutott, de a fej %s nem ős az origin/main-ben' % rovid(fej), 1
+        return el + 'BENT: fej %s ős az origin/%s-ben%s' % (rovid(fej), alap, _merge_txt(pr2, ' (merge ', ')')), 0
+    return el + 'NEM: a merge lefutott, de a fej %s nem ős az origin/%s-ben' % (rovid(fej), alap), 1
 
 
 def _merge_txt(pr, elo, utan=''):
