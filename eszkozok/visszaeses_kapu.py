@@ -20,6 +20,11 @@ Mindkét lap az új szerkezet szigorú szabályával mérődik (kivétel nélkü
 Használat:
     python eszkozok/visszaeses_kapu.py ID --uj UJ_LAP [--regi REGI_LAP | --regi-ref REF] [--json FAJL] [--elfogadas TSV]
 A régi lap alapból a `REF:lexikon/<ID>_TUDOMANYOS.md` (REF: `origin/main`, ha nincs, `main`).
+Névelő-térkép (DT-F241dmy 3.): a LISTA_NEVELO kategóriában a térképpel nem mentesített elem számít. Ha az új lap
+térképe a laphoz tartozik, a régi lap térkép nélküli névelői (közöttük idézetből jövők) nem adnak keretet az új lap
+nem mentesített elemeinek: a régi darabszám csak a régi lap saját térképével (`<ID>_nevelo.tsv` a lapfájl mellett,
+ill. ugyanabban a git-refben) mért érték, anélkül 0. Ha az új lap térképe hiányzik vagy nem a laphoz tartozik, a
+kapu mindkét lapot térkép nélkül, szigorúan méri, és ezt kiírja (`TÉRKÉP` sor).
 Elfogadás: az `adat/visszaeses_elfogadas.tsv` (SEMA 2.76) pontosan egyező sora (lap, kategória, régi → új) a növekedést
 átengedi; a kimenet `ELFOGADVA` sora a nézési csomagba kerül. Az elavult sort (a mérés már nem ez) `ELAVULT ELFOGADÁS` jelzi.
 Kilépési kód: 0 = egyik kategóriában sem több (az elfogadottakon túl); 1 = BUKÁS (a kategóriák listájával); 2 = hívási hiba.
@@ -41,8 +46,11 @@ GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
 
 import olvasoi_kapu as OK  # noqa: E402
+from lapgen import konfig as LK  # noqa: E402
+from lapgen import nevelo  # noqa: E402
 
 FORDITASRA_VAR = 'FORDITASRA_VAR'
+LISTA_NEVELO = 'LISTA_NEVELO '   # a kategória-kulcs eleje (azonosító és súlyosság)
 # Az elfogadási tábla (SEMA 2.76; az integrátor döntése, 2026-11-24): egy növekedés csak lapra és kategóriára szóló,
 # indokolt, döntéshez kötött sorral engedhető át, a pontos régi → új darabszámmal (a D19 okonkénti engedélyének mintája).
 # Téves szabálytalálatnál nem elfogadás jár, hanem a szabály javítása.
@@ -70,9 +78,26 @@ def kategoriak(szoveg, mentes=None):
     return ki
 
 
-def osszevet(regi_szoveg, uj_szoveg, uj_mentes=None):
-    """[(kategória, régi, új)] minden kategóriára (rendezve); a visszaesés az, ahol új > régi."""
-    regi, uj = kategoriak(regi_szoveg), kategoriak(uj_szoveg, uj_mentes)
+def terkep_a_laphoz(terkep, lap):
+    """(mentes, ok): a lap névelő-térképéből a mérő hívható alakja; ha a térkép hiányzik vagy nem a laphoz tartozik,
+    (None, az ok szövege), és a mérés szigorú."""
+    if terkep is None:
+        return None, 'nincs névelő-térkép'
+    try:
+        idegen = nevelo.terkep_idegen(terkep, lap)
+        if idegen:
+            return None, 'a névelő-térkép nem a laphoz tartozik (%d sora nincs a lapon)' % idegen
+        return nevelo.terkep_mentes(terkep, lap), ''
+    except ValueError as e:
+        return None, 'a névelő-térkép hibás: %s' % e
+
+
+def osszevet(regi_szoveg, uj_szoveg, uj_mentes=None, regi_mentes=None):
+    """[(kategória, régi, új)] minden kategóriára (rendezve); a visszaesés az, ahol új > régi. Névelő-térképpel mért új
+    lapnál (`uj_mentes`) a LISTA_NEVELO régi értéke csak a régi lap saját térképével mérve számít, anélkül 0."""
+    regi, uj = kategoriak(regi_szoveg, regi_mentes), kategoriak(uj_szoveg, uj_mentes)
+    if uj_mentes is not None and regi_mentes is None:
+        regi = {k: (0 if k.startswith(LISTA_NEVELO) else v) for k, v in regi.items()}
     return [(k, regi.get(k, 0), uj.get(k, 0)) for k in sorted(set(regi) | set(uj))]
 
 
@@ -133,14 +158,31 @@ def elavult_elfogadasok(azonosito, sorok, tabla):
     return [s for s in tabla if s['id'] == azonosito and mert.get(s['kategoria']) != (s['regi'], s['uj'])]
 
 
+def _ref_fajl(ref, utvonal):
+    p = subprocess.run(['git', 'show', '%s:%s' % (ref, utvonal)], cwd=GYOKER, capture_output=True)
+    return p.stdout.decode('utf-8') if p.returncode == 0 else None
+
+
 def regi_lap(azonosito, ref=None):
-    """A régi (kiadott) lap szövege a git-refből; None, ha nincs (új lap: nincs mihez mérni)."""
-    utvonal = 'lexikon/%s_TUDOMANYOS.md' % azonosito
+    """(szöveg, térkép) a régi (kiadott) laphoz a git-refből; (None, None), ha nincs lap (új lap: nincs mihez mérni).
+    A térkép ugyanabból a refből jön; None, ha ott nincs."""
     for r in ([ref] if ref else ['origin/main', 'main']):
-        p = subprocess.run(['git', 'show', '%s:%s' % (r, utvonal)], cwd=GYOKER, capture_output=True)
-        if p.returncode == 0:
-            return p.stdout.decode('utf-8')
-    return None
+        szoveg = _ref_fajl(r, 'lexikon/%s_TUDOMANYOS.md' % azonosito)
+        if szoveg is not None:
+            return szoveg, _ref_fajl(r, 'lexikon/' + LK.NEVELO_FAJLNEV % azonosito)
+    return None, None
+
+
+def fajl_terkep(ut):
+    """A lapfájl melletti névelő-térkép szövege; None, ha a név nem lapnév, vagy nincs térkép."""
+    konyvtar, nev = os.path.split(ut)
+    if not nev.endswith(OK.LAP_VEG):
+        return None
+    terkep = os.path.join(konyvtar, LK.NEVELO_FAJLNEV % nev[:-len(OK.LAP_VEG)])
+    if not os.path.isfile(terkep):
+        return None
+    with open(terkep, encoding='utf-8') as f:
+        return f.read()
 
 
 def main(argv=None):
@@ -159,8 +201,10 @@ def main(argv=None):
         if a.regi:
             with open(a.regi, encoding='utf-8') as f:
                 regi = f.read()
+            regi_terkep = fajl_terkep(a.regi)
         else:
-            regi = regi_lap(a.id, a.regi_ref)
+            regi, regi_terkep = regi_lap(a.id, a.regi_ref)
+        uj_terkep = fajl_terkep(a.uj)
     except OSError as e:
         print('HIBA: %s' % e, file=sys.stderr)
         return 2
@@ -172,7 +216,15 @@ def main(argv=None):
     except (OSError, ValueError) as e:
         print('HIBA: %s' % e, file=sys.stderr)
         return 2
-    sorok = osszevet(regi, uj, OK.lap_nevelo_mentes(a.uj))
+    uj_mentes, uj_ok = terkep_a_laphoz(uj_terkep, uj)
+    regi_mentes = None
+    if uj_mentes is None:
+        print('TÉRKÉP\t%s\taz új lap: %s; a mérés szigorú (térkép nélkül, mindkét lapon)' % (a.id, uj_ok))
+    else:
+        regi_mentes, regi_ok = terkep_a_laphoz(regi_terkep, regi)
+        if regi_mentes is None:
+            print('TÉRKÉP\t%s\ta régi lap: %s; a LISTA_NEVELO régi értéke 0' % (a.id, regi_ok))
+    sorok = osszevet(regi, uj, uj_mentes, regi_mentes)
     rossz = visszaesesek(sorok)
     elfogadott, maradek = szetvalaszt(a.id, rossz, tabla)
     if a.json:

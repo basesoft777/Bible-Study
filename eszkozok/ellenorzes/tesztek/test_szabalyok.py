@@ -16,6 +16,8 @@ vagy
     python eszkozok/ellenorzes/tesztek/test_szabalyok.py
 """
 
+import contextlib
+import io
 import os
 import re
 import shutil
@@ -2884,6 +2886,52 @@ class VisszaesesKapuTeszt(unittest.TestCase):
         eredeti = self.V.OK.UJ_SZERKEZET_RX
         self.V.kategoriak(self.REGI.replace('## 1. Döntési út', '## 1. Más'))
         self.assertIs(self.V.OK.UJ_SZERKEZET_RX, eredeti)
+
+    # --- a névelő-térkép (DT-F241dmy 3.) ---------------------------------------------------------------------------
+    MENTES = '- az Úr nevét\n' * 6
+    SABLON = ''.join('- a BDB-szótár %d\n' % i for i in range(5))
+
+    @staticmethod
+    def _terkep(lap):
+        """A lap „az Úr nevét” elemeit idézetként jelölő térkép."""
+        return 'sor\thely\tfajta\telem\n' + ''.join('%d\t2\tidezet\taz Úr nevét\n' % n
+                                                    for n, s in enumerate(lap.split('\n'), 1) if s == '- az Úr nevét')
+
+    def _futtat(self, regi, uj, regi_terkep=None, uj_terkep=None):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        utak = []
+        for mappa, lap, terkep in (('regi', regi, regi_terkep), ('uj', uj, uj_terkep)):
+            os.mkdir(os.path.join(d, mappa))
+            utak.append(os.path.join(d, mappa, 'X-001_TUDOMANYOS.md'))
+            for ut, sz in ((utak[-1], lap), (os.path.join(d, mappa, 'X-001_nevelo.tsv'), terkep)):
+                if sz is not None:
+                    with open(ut, 'w', encoding='utf-8', newline='\n') as f:
+                        f.write(sz)
+        ki = io.StringIO()
+        with contextlib.redirect_stdout(ki):
+            kod = self.V.main(['X-001', '--regi', utak[0], '--uj', utak[1], '--elfogadas', os.path.join(d, 'nincs.tsv')])
+        return kod, ki.getvalue()
+
+    def test_uj_sablonnevelo_nem_bujhat_a_regi_idezetek_moge(self):
+        uj = self.MENTES + self.SABLON
+        for regi_terkep in (None, self._terkep(self.MENTES)):
+            kod, ki = self._futtat(self.MENTES, uj, regi_terkep, self._terkep(uj))
+            self.assertEqual(kod, 1, ki)
+            self.assertIn('(0 → 5)', ki)
+
+    def test_csak_idezet_nevelo_rendben(self):
+        kod, ki = self._futtat(self.MENTES, self.MENTES, None, self._terkep(self.MENTES))
+        self.assertEqual(kod, 0, ki)
+
+    def test_hianyzo_vagy_idegen_terkep_szigoru_es_kiirja(self):
+        idegen = self._terkep('x\n' + self.MENTES)
+        for uj_terkep, ok in ((None, 'nincs névelő-térkép'), (idegen, 'nem a laphoz tartozik'),
+                              ('más\tfejléc\n', 'hibás')):
+            kod, ki = self._futtat(self.MENTES, self.MENTES + self.SABLON, None, uj_terkep)
+            self.assertEqual(kod, 1, ki)
+            self.assertIn(ok, ki)
+            self.assertIn('(6 → 11)', ki)
 
     # --- az elfogadási tábla (SEMA 2.76; az integrátor döntése, 2026-11-24) ---------------------------------------------
     FEJ = 'id\tkategoria\tregi\tuj\tok\tdontes_ref\tproveniencia\n'

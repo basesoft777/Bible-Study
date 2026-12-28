@@ -125,6 +125,14 @@ def terkep_mentes(terkep, lap):
     return lambda n, hol: (n, hol) in helyek
 
 
+def terkep_idegen(terkep, lap):
+    """A térkép azon sorainak száma, amelyek a lapon nem állnak (idegen vagy elavult térkép). Hibás fejléc: ValueError."""
+    mentes_e = terkep_mentes(terkep, lap)
+    return sum(1 for s in _lapsorok(terkep)
+               if s and not s.startswith('#') and s.split('\t') != list(TERKEP_OSZLOPOK)
+               and not mentes_e(int(s.split('\t')[0]), int(s.split('\t')[1])))
+
+
 def talalatok(sorok):
     """A névelős lista- és táblaelemek a kész sorokon, a mentes fajták nélkül: [(sorszám, elem)]."""
     ki = []
