@@ -8,9 +8,11 @@ import importlib.util
 import io
 import os
 import re
+import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import kozos
 from lapgen import bemenet, fo, regresszio
@@ -90,6 +92,86 @@ class Szamlalo(unittest.TestCase):
     def test_elvett_csoportdontes_szamit(self):
         self.assertEqual(self._szam([self.CSOPORTSOR]), [])
         self.assertEqual(self._szam([]), [('X-001', 'A 1:2'), ('X-001', 'A 1:3')])
+
+
+class ElvetettUtalas(unittest.TestCase):
+    """A számláló `elvetett()`-je a valódi adaton (DT-F241dna): a szűretlen döntésnaplóban a jel nélkül maradt
+    igazolatlan sor."""
+
+    JEL = ' | elvetett_utalas='
+
+    # az `elvetett()` bemenetei: egyszer másolva egy ideiglenes mini-repóba, a döntésnapló tesztenként íródik
+    BEMENETEK = ('adat/lapgen_bemenetek.tsv', 'konkordancia/Konyv_normalizalo_tabla.tsv',
+                 'konkordancia/Karoli_KH_MEK_konyvaliasok.tsv', 'konkordancia/Karoli_versmegfeleltetes.tsv',
+                 'konkordancia/TSK_kereszthivatkozasok.tsv', 'konkordancia/Karoli_kereszthivatkozasok.tsv',
+                 'konkordancia/Karoli_KH_javitott.tsv')
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            'f241_szamlalo_elvetett', os.path.join(kozos.GYOKER, 'naplok', 'F241_KI23_26_szamlalo.py'))
+        cls.modul = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.modul)
+        with open(os.path.join(kozos.GYOKER, 'adat', 'jeloltek.tsv'), encoding='utf-8', newline='') as f:
+            cls.sorok = f.read().split('\n')
+        cls.jelolt = [i for i, s in enumerate(cls.sorok) if cls.JEL in s]
+        cls.fejlec = next(s for s in cls.sorok if s and not s.startswith('#'))
+        cls.repo = tempfile.TemporaryDirectory()
+        for ut in cls.BEMENETEK:
+            cel = os.path.join(cls.repo.name, ut)
+            os.makedirs(os.path.dirname(cel), exist_ok=True)
+            shutil.copyfile(os.path.join(kozos.GYOKER, ut), cel)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.repo.cleanup()
+
+    def _fut(self, sorok=None):
+        with io.open(os.path.join(self.repo.name, 'adat', 'jeloltek.tsv'), 'w', encoding='utf-8', newline='') as f:
+            f.write('\n'.join(self.sorok if sorok is None else sorok))
+        itt = os.getcwd()
+        os.chdir(self.repo.name)
+        try:
+            return self.modul.elvetett()
+        finally:
+            os.chdir(itt)
+
+    def _jel_nelkul(self, indexek):
+        sorok = list(self.sorok)
+        for i in indexek:
+            mezok = sorok[i].split('\t')
+            mezok[2] = mezok[2].split(self.JEL)[0]
+            sorok[i] = '\t'.join(mezok)
+        return sorok
+
+    def _kulcs(self, i):
+        return tuple(self.sorok[i].split('\t')[:2])
+
+    def test_mai_adat(self):
+        self.assertEqual(self._fut(), [])
+
+    def test_egy_jel_elvetele(self):
+        i = self.jelolt[0]
+        self.assertEqual(self._fut(self._jel_nelkul([i])), [self._kulcs(i)])
+
+    def test_minden_jel_elvetele(self):
+        self.assertEqual(len(self.jelolt), 23)
+        self.assertEqual(self._fut(self._jel_nelkul(self.jelolt)), [self._kulcs(i) for i in self.jelolt])
+
+    def test_igazolt_sor_jel_nelkul_nem_jelez(self):
+        # a TSK a `Sir` adat-alakban igazolja a lapon `JSir` alakú helyet
+        sor = [s for s in self.sorok if s.startswith('TEREMT-002\tJSir 2:8\t')]
+        self.assertEqual(len(sor), 1)
+        self.assertNotIn(self.JEL, sor[0])
+        self.assertEqual(self._fut([self.fejlec] + sor), [])
+        # ugyanaz a sor igazolás nélküli forrásverssel jelez: nem azért üres, mert a sor kimarad
+        hamis = sor[0].replace('Ézs 34:11', 'Jer 4:23')
+        self.assertEqual(self._fut([self.fejlec, hamis]), [('TEREMT-002', 'JSir 2:8')])
+
+    def test_a_szuro_kikapcsolva_is_ugyanaz(self):
+        sorok = self._jel_nelkul(self.jelolt)
+        with mock.patch('lapgen.bemenet.kereszthiv.jelolt_kimarad', return_value=False):
+            self.assertEqual(len(self._fut(sorok)), 23)
 
 
 class Hivatkozas(unittest.TestCase):
