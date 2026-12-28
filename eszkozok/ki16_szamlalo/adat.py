@@ -564,16 +564,73 @@ def _futam_utan(plain, poz):
     return poz + m.start(1), m.group(1)
 
 
-def _futam_szavai(futam):
-    """A futam szavai (csontvaz): a rovidites-jeles (׳, '), szogletes zarojeles es az 1 betus token nem szo."""
+def _futam_tokenei(futam):
+    """A futam szo-tokenei: a rovidites-jeles (׳, '), szogletes zarojeles es az 1 betus token nem szo."""
     ki = []
     for tok in re.split('[ \u200e\u200f\u05be]+', futam):
         if '\u05f3' in tok or "'" in tok or '[' in tok or ']' in tok:
             continue
-        w = _heb(tok.strip('()'))
-        if len(w) >= 2:
-            ki.append(w)
+        tok = tok.strip('()')
+        if len(_heb(tok)) >= 2:
+            ki.append(tok)
     return ki
+
+
+def _futam_szavai(futam):
+    """A futam szavai (csontvaz)."""
+    return [_heb(t) for t in _futam_tokenei(futam)]
+
+
+def _pontozott(t):
+    """Heber szo betui es maganhangzo-jelei (NFD): az akcentus, a meteg es a dages elmarad (a vav dagesa marad: súrek),
+    a holam haszer a vavon (U+05BA) holamkent all."""
+    ki, betu = [], ''
+    for c in unicodedata.normalize('NFD', t):
+        if _betu(c):
+            betu = c
+        elif c == '\u05bc':
+            if betu != '\u05d5':
+                continue
+        elif c == '\u05ba':
+            c = '\u05b9'
+        elif not ('\u05b0' <= c <= '\u05bb' or c in '\u05c1\u05c2\u05c7'):
+            continue
+        ki.append(c)
+    return ''.join(ki)
+
+
+_TAHOT_PONTOZOTT = None
+_KAROLI_MT = None
+
+
+def _pontozott_halmaz(vers, n=4):
+    """Mint `_halmaz`, de a maganhangzo-jelekkel."""
+    global _TAHOT_PONTOZOTT
+    if _TAHOT_PONTOZOTT is None:
+        d = {}
+        with open(TAHOT_UT, encoding='utf-8') as f:
+            next(f)
+            for sor in f:
+                p = sor.rstrip('\n').split('\t')
+                if len(p) > 2 and _heb(p[2]):
+                    d.setdefault(p[0], []).append(_pontozott(p[2]))
+        _TAHOT_PONTOZOTT = d
+    mor = _TAHOT_PONTOZOTT.get(vers, [])
+    return {''.join(mor[i:j]) for i in range(len(mor)) for j in range(i + 1, min(i + n, len(mor)) + 1)}
+
+
+def _karoli_mt(igehely):
+    """A Karoli-igehely MT-szama (`c:v`) a versmegfeleltetesbol; ha a tabla nem ad mast, a Karoli-szam."""
+    global _KAROLI_MT
+    if _KAROLI_MT is None:
+        d = {}
+        with open(VERSMEGF, encoding='utf-8') as f:
+            for sor in f:
+                p = sor.rstrip('\n').split('\t')
+                if not sor.startswith('#') and len(p) > 2 and p[2]:
+                    d[p[0]] = p[2]
+        _KAROLI_MT = d
+    return _KAROLI_MT.get(igehely, igehely.rsplit(' ', 1)[1])
 
 
 def _l12_valtozatok(w):
@@ -635,16 +692,23 @@ def _szomszed_versek(vers):
 
 # a hivatkozas utani szerkesztoi helyesbites (D94): `[helyesen 32:28; a héber számozásban 32:29]`
 _HELYESBITES = re.compile(r'[ \u200e\u200f]*(?:\(héber számozás: \d{1,3}:\d{1,3}\) )?\[helyesen (\d{1,3}:\d{1,3})'
-                          r'(?:; a héber számozásban \d{1,3}:\d{1,3})?\]')
+                          r'(?:; a héber számozásban (\d{1,3}:\d{1,3}))?\]')
 
 
-def _helyesbitve(plain, veg, vers, ws):
-    """Igaz, ha a `veg`-ig tarto hivatkozast a lap ott helyben helyesbiti, es a megadott versben a futam minden szava all."""
+def _helyesbitve(plain, veg, vers, futam):
+    """Igaz, ha a `veg`-ig tarto hivatkozast a lap ott helyben HELYESEN helyesbiti (DT-F241dmy 4.): a kiirt Karoli-versben a
+    futam minden szava all (a pontozott szo a maganhangzoival is), es a kiirt heber szam a versmegfeleltetese."""
     m = _HELYESBITES.match(plain, veg)
     if not m:
         return False
-    return any(h is not None and all(w in h for w in ws)
-               for h in (_halmaz(v) for v in _jeloltversek(['%s %s' % (vers.rsplit(' ', 1)[0], m.group(1))])))
+    igehely = '%s %s' % (vers.rsplit(' ', 1)[0], m.group(1))
+    if m.group(2) and m.group(2) != _karoli_mt(igehely):
+        return False
+    h = _halmaz(igehely)
+    if h is None or not all(w in h for w in _futam_szavai(futam)):
+        return False
+    pontos = [p for p in map(_pontozott, _futam_tokenei(futam)) if any('\u05b0' <= c <= '\u05c7' for c in p if not _betu(c))]
+    return not pontos or set(pontos) <= _pontozott_halmaz(igehely)
 
 
 def _vers_talalatok(plain):
@@ -693,7 +757,7 @@ def _vers_talalatok(plain):
                     tavol.append(v)
             if kozel or not (0 < len(tavol) <= 3) or not _ritka(ws):
                 continue
-            if _helyesbitve(plain, e, vers, ws):
+            if _helyesbitve(plain, e, vers, szoveg):
                 continue
             ki.append(('BDB-VERSHIV', kezd, veg, ''))
     return ki

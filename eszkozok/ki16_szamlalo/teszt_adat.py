@@ -211,6 +211,15 @@ class FeltetelesMentesseg(unittest.TestCase):
                      '; máshol [helyesen 32:28; a héber számozásban 32:29]'):       # nem ehhez a hivatkozáshoz tartozik
             self.assertEqual(len(okok(self.SIMKA % megj, 'BDB-VERSHIV')), 1, megj)
 
+    def test_hamis_szamu_helyesbites_talalat(self):
+        """DT-F241dmy 4.: a kiírt magyar és héber szám is egyezzen a versmegfeleltetővel."""
+        for megj in (' [helyesen 32:28; a héber számozásban 32:99]', ' [helyesen 32:28; a héber számozásban 32:28]',
+                     ' [helyesen 32:27; a héber számozásban 32:28]', ' [helyesen 32:29; a héber számozásban 32:30]',
+                     ' [helyesen 32:30; a héber számozásban 32:31]', ' [helyesen 32:27]', ' [helyesen 32:29]',
+                     ' [helyesen 32:30]', ' [helyesen 32:99]'):
+            self.assertEqual(len(okok(self.SIMKA % megj, 'BDB-VERSHIV')), 1, megj)
+        self.assertEqual(okok(self.SIMKA % ' [helyesen 32:28]', 'BDB-VERSHIV'), [])
+
     NEV = ('### Áttekintés: a motívum szavai\n\n| Szó (kiejtés) | Alapjelentés | Görög szó | Helyek |\n|---|---|---|---|\n'
            '| שֵׁם (sém) | név | ὄνομα (onoma) · 721 vers | 16 |\n%s\n### Görög szó\n\n| ὄνομα | onoma | név |\n\n'
            '- **hív** (18) — hívni: 1Móz 4:26, ApCsel 2:21\n- **%s** (16) — 1Móz 4:26, Sof 3:9\n')
