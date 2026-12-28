@@ -36,7 +36,8 @@ UJ_SOR = [(('1Pét 3:4',), 'romlás|G0862/romolhatatlanság', 'romlás', 'a', 'r
           (('Zsolt 119:134',), 'erőszak|H6233/erőszakosság', 'erőszak', 'az', 'erőszakosság', 'héber', 'H6233', 'DT-F241dlq'),
           (('Péld 3:33', 'Péld 28:27'), 'átok|H3994', 'átok', 'az', 'átok', 'héber', 'H3994', 'DT-F241dmj'),
           (('Sir 3:65',), 'átok|H8381', 'átok', 'az', 'átok', 'héber', 'H8381', 'DT-F241dmj'),
-          (('Péld 16:18', 'Péld 18:12'), 'romlás|H7667/megromlás', 'romlás', 'a', 'megromlás', 'héber', 'H7667', 'DT-F241dmj')]
+          (('Péld 16:18', 'Péld 18:12'), 'romlás|H7667/megromlás', 'romlás', 'a', 'megromlás', 'héber', 'H7667', 'DT-F241dmj'),
+          (('Bír 17:2',), 'átok|H0422', 'átok', 'az', 'átkozódik', 'héber', 'H0422', 'DT-F241dmn')]
 # két egyenként elutasított vers (nem összesítő sor, nem blokktag; DT-F241dmj)
 EGYEDI_SOR = [('Zsolt 14:3', 'romlás'), ('Zsolt 53:4', 'romlás')]
 EGYEDI_INDOK = ('A héberben az אָלַח (álach) áll, nem a lánc romlás-igéje, a שָׁחַת (sáchat), és a vers a földről nem '
@@ -50,7 +51,8 @@ VART = {(H, "szotar", "H7451"): 3, (H, 'szotar', 'H2555'): 1, (H, 'szotar', 'H24
         (H, 'karoli', 'átok|H7045/H7045'): 22, (H, 'karoli', 'átok|osztálytalan/H2764'): 3,
         (H, 'karoli', 'átok|osztálytalan/bizonytalan'): 13, (H, 'karoli', 'romlás|H7667'): 16,
         (H, 'karoli', 'romlás|osztálytalan/bizonytalan'): 77, (H, 'karoli', 'átok|H3994'): 2,
-        (H, 'karoli', 'átok|H8381'): 1, (H, 'karoli', 'romlás|H7667/megromlás'): 2}
+        (H, 'karoli', 'átok|H8381'): 1, (H, 'karoli', 'romlás|H7667/megromlás'): 2,
+        (H, 'karoli', 'átok|H0422'): 1}
 
 
 def olvas(ut):
