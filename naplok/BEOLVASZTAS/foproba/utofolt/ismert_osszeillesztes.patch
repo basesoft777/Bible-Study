@@ -472,3 +472,13 @@ index 7d9093d..e70d980 100644
  
      def test_minden_elfogadott_pont_benne_van(self):
          s = {x['pont'] for x in B.lista(os.path.join(B.ITT, 'lap_csere.tsv'))}
+diff --git a/naplok/BEOLVASZTAS/ismert/KIADAS_UTAN.tsv b/naplok/BEOLVASZTAS/ismert/KIADAS_UTAN.tsv
+index 4a422a2bf..297471f9e 100644
+--- a/naplok/BEOLVASZTAS/ismert/KIADAS_UTAN.tsv
++++ b/naplok/BEOLVASZTAS/ismert/KIADAS_UTAN.tsv
+@@ -35,3 +35,5 @@ U4	HAMART-001	1.1: „8 héber szóra … terjedt ki”	nem eldöntött	igen	-	-
+ U5	-	adat/bdb_karoli.tsv: H7121 „segítségül” 23 → 24, a szó párjai 801 → 802	elavult szám	nem	-	-	adat/bdb_karoli.tsv (bdb_adatblokk.py --karoli-epit)	az Ézs 43:22 új párja után; a lap nem olvassa
+ U6	-	a nyílt mag angol szövegei: HAMART-001 negatív kritérium, Ef 2:1, Ef 2:3, Jel 12:16, 1Móz 25:21–24 indoka	elavult	nem	-	-	adat/nyilt_angol.tsv	elavult angol cella 287 → 290: az Ef 2:1, az Ef 2:3 és a Jel 12:16 most válik azzá, a negatív kritérium és az 1Móz 25:21–24 már az volt; az Ézs 24:5-6 bővült szövegének (kapcsolodas) nincs angol cellája; az export az elavultat üresen hagyja, angol szöveg nem készült
+ U7	-	eszkozok/ki16_szamlalo/adat.py USZ-ONOMA: a „nincs újszövetségi párja” mondatot keresi	a mérő nem talál	nem	-	-	eszkozok/ki16_szamlalo/adat.py 251. sor	a mondat már a KI16.7-tel eltűnt; a mérő bővítése külön mérő-PR
++U8	minden lap	H0559 magyar szócikke, két bekezdés	hiányos	nem mért	-	-	adat/bdb_szakasz_hu.tsv strong=H0559	a jelölés után a szöveg a szócikk fejrészébe került, a kártya nem írja ki (olvaso_ismert.tsv, jeloles)
++U9	minden lap	H0256 magyar szócikke, egy bekezdés	hiányos	nem mért	-	-	adat/bdb_szakasz_hu.tsv strong=H0256	a jelölés után a szöveg a szócikk fejrészébe került, a kártya nem írja ki (olvaso_ismert.tsv, jeloles)

@@ -37,3 +37,4 @@ elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/a_uritett_kimarad.patch	naplok/BEO
 elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/c_igehely_kivetel.patch	naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv naplok/BEOLVASZTAS/bdb_igehely/regi_proba_meres.tsv naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv
 elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/jel_ujrakeszitett.patch	naplok/BEOLVASZTAS/bdb_jel/csere/rovidites_jel.tsv naplok/BEOLVASZTAS/bdb_jel/jahve_kivetel.tsv naplok/BEOLVASZTAS/bdb_jel/jelek.py naplok/BEOLVASZTAS/bdb_jel/jel_csere.py
 jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/jeloles_sema_lsj.patch	adat/SEMA.md
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/olvaso_ismert.patch	naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
