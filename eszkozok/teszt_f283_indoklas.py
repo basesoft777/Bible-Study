@@ -12,6 +12,7 @@ Futtatás: python eszkozok/teszt_f283_indoklas.py
 import os
 import sys
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -92,7 +93,9 @@ class Kapu(unittest.TestCase):
     def _betolt(self, olvasoi_sorok):
         repo = _repo(olvasoi_sorok)
         self.addCleanup(repo.torol)
-        return OI.b76_olvasoi_indoklasok(Bemenet(repo.gyoker), MotivumId(_MOTIVUM))
+        # a mini-repóban nincs könyv- és kereszthivatkozás-tábla: a kihagyás (F241-KI23.26, teszt_kereszthiv) itt nem vizsgált
+        with mock.patch.object(kh_be, 'jelolt_kimarad', return_value=False):
+            return OI.b76_olvasoi_indoklasok(Bemenet(repo.gyoker), MotivumId(_MOTIVUM))
 
     def test_olvasoi_alak_nelkul_a_rossz_megall(self):
         oi = self._betolt([])
