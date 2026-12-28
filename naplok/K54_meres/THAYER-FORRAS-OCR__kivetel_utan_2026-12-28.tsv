@@ -1,0 +1,22 @@
+lap	sor	csoport	itelet	reteg	bizonyitek
+G3474	sz2	THAYER-FORRAS-OCR	NEM ELDÖNTHETŐ	-	adat/forditasok.tsv:41716 „Levy … a מורום címszónál”; adat/thayer_szakaszok.tsv:10768 azonos angol alak. Levy címszava és a nyomtatott Thayer nincs a repóban (מרום / מורום nem dönthető el); a számláló név szerint nyitottként viszi
+G3056	sz17	THAYER-FORRAS-OCR	NEM ELDÖNTHETŐ	-	adat/forditasok.tsv:37391 „זנות (vagy על־דבר) בלתי מלבד, Delitzsch”; adat/thayer_szakaszok.tsv:9783 azonos sorrend. Erős gyanú: az elöljáró (מלבד, בלתי) nem állhat a tárgya után. Macula szószinten: „בלתי מלבד” 0, „מלבד בלתי” 0; Delitzsch Mt 5:32 szövege nincs a repóban, második tanú nincs; naplok/BEOLVASZTAS/thayer/nyitott_nev_szerint.tsv:28 vak ítélet: nem_eldontheto
+G2476	sz6	THAYER-FORRAS-OCR	NEM ELDÖNTHETŐ	-	adat/forditasok.tsv:37793 „a Septuaginta נצב עמד קום helyett”; adat/thayer_szakaszok.tsv:7895 azonos sorrend. Vessző nélküli igefelsorolás (betűrendben áll: נ ע ק), Macula „עמד נצב/קום” nem dönt; nyomtatott Thayer nincs; nyitott_nev_szerint.tsv:22 vak ítélet: egyforma
+G5579	sz2	THAYER-FORRAS-OCR	NEM ELDÖNTHETŐ	-	adat/forditasok.tsv:42839 „a Septuaginta a כזב שקר, כחש megfelelőjeként”; adat/thayer_szakaszok.tsv:17085 azonos sorrend. Felsorolás; Macula „כזב שקר” 0, „שקר כזב” 0 (Mik 2:11 ושקר כזב folyó mondat, nem felsorolás); nyomtatott Thayer nincs; nyitott_nev_szerint.tsv:51 vak ítélet: egyforma
+G2671	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	Ismert (כְּלָלָה): adat/forditasok.tsv:8053 „a Septuaginta főként a קללה megfelelője”; javítva. A nyers angol (adat/thayer_szakaszok.tsv:8582) ma is כללה
+G2671	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	Ismert (Verfiuchung): adat/forditasok.tsv:8053 „német Verfluchung, Verwünschung”; javítva. (A G2671 „teljes” sora, forditasok.tsv:107, a régi alakot őrzi; a számláló csak az sz sorokat méri.)
+G1941	sz7	THAYER-FORRAS-OCR	NEM IGAZOLT	-	Ismert (fordított lemma): adat/forditasok.tsv:8051 „a קרא בשם יהוה”; logikai sorrend, javítva
+G1941	sz4	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:8048 „a héber פ על פ... נקרא שם... mintájára”; adat/thayer_szakaszok.tsv:6312 „פ על פ... שם נקרא...”. Gyanú, nem igazolt: a „...” két oldala fordított sorrendben maradhatott (várt: נקרא שם … פ על פ); a helyőrzős alakra bibliai tanú nincs, nyomtatott Thayer kell. Macula „נקרא שם” 2, „שם נקרא” 0 (a belső pár ma helyes)
+G1941	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:8046 „a Septuaginta nagyon gyakran a קרא fordítására”; nincs héber futam, a hiba nem áll
+G1909	sz41	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:31426 „כרת ברית על פ...”; logikai sorrend, javítva
+G5516	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:52988 „נרון קסר, azaz Νέρων Καῖσαρ”; logikai sorrend, javítva
+G4750	sz3	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:38571 „פה אל־פה דבר, 4Móz 12:8”; javítva
+G1188	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:39152 „מאצל פ-tól”, „ישב לימין פ”; javítva (adat/thayer_szakaszok.tsv:3623 angol: „פ מאצל”, „ישב פ לימין”)
+G2212	sz4	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:38169 „בקש את־נפש פ...”; logikai sorrend
+G1911	sz4	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:41080 „שלח יד אל פ...”; logikai sorrend
+G3796	sz3	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:46582 „a עת ערב helyén, 1Móz 24:11”; javítva (angol: „עבר עת”)
+G0133	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:49395 „זבח התודה, 3Móz 7:13”; javítva
+G0918	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:44995 „בר תלמי”; javítva (angol: „טלמי בר”)
+G3522	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:40767 „a צום helyén”; javítva (angol: „צון”)
+G5310	sz4	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:41778 „עֶלְיון, אֵל עֶלְיון”; hibás alak nem áll (a regiszter nem nevezi meg az eredeti szakaszszámot)
+G0603	sz2	THAYER-FORRAS-OCR	NEM IGAZOLT	-	adat/forditasok.tsv:45823 „a התחולל szó helyett”; javítva (angol: „התהולל”)
