@@ -167,10 +167,19 @@ _KIESES_SZO_RX = re.compile('(?:[^\\W_]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f
 # tanúja van; a kapu az idézetet visszakeresi, és a csere tartalmát hozzáméri (`engedely_itelet`, `engedely_hely_baj`).
 # Új lista: új sor ide, a kapitány vagy a szerkesztő döntésszámával a lista `indok` mezőiben. Eltérő tartalom megállítja a futást.
 ENGEDELY_LISTAK = (
+    ('eszkozok/beolvaszto/nev_engedely/ketlap.tsv', 'b51ae166d28548c3d79ec17dde69f68cc8dc4b47'),
     ('eszkozok/beolvaszto/nev_engedely/hu_hamis_jel.tsv', '50653bd42944a167b33acb83cb73467a01b41fb9'),
+    ('eszkozok/beolvaszto/nev_engedely/thayer_potlas.tsv', 'dd8206c623b0a49fdc8af97cfe4de1bd8c613c1d'),
 )
 ENGEDELY_AZONOSSAG = ('tabla', 'kulcs', 'mezo', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia')
-ENGEDELY_MEZOK = (('adat/bdb_szakaszok.tsv', 'szoveg'), ('adat/forditasok.tsv', 'forditas_hu'))
+ENGEDELY_MEZOK = (('adat/bdb_szakaszok.tsv', 'szoveg'), ('adat/forditasok.tsv', 'forditas_hu'),
+                  (THAYER.SZAKASZOK, 'szoveg'), ('adat/forditasok.tsv', 'modell'))
+# DT-F241dmi: a Thayer-szakaszból kiesett szöveg pótlása. A szakasztábla szövege magából a nyers `Thayer.lexicon`-ból való, más tanúja nem
+# lehet; ezért ez a tanú csak itt, a Thayer-szakaszon és a fordításán számít, és csak pótol: a régi szövegből semmi nem tűnhet el, az
+# angol új alak betűre a lexikoné, a magyar az élő angol párjához kötött, a `modell` csak a kiegészítő modell nevével bővül.
+LEXIKON_TANU = 'THAYER_LEXIKON'
+_POTLAS_MODELL_RX = re.compile(r'; claude-[a-z0-9-]+ \(kiegészítés\)')
+_POTLAS_JEL_RX = re.compile('[\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]+|[0-9]+')
 # A DictBDB.json maga a szakasztábla nyers forrása, és az arab, szír, etióp szavakat jel nélkül elhagyja: magában nem bizonyítja,
 # hogy nem esett ki szó. Ezért csak jel törléséhez, csak Sefaria-szócikk híján, és csak ezen a kapcsolón át számít.
 DICT_BDB, DICT_BDB_UT = 'DICT_BDB', 'konkordancia/lexikonok_nyers/DictBDB.json'
@@ -198,7 +207,8 @@ class Hiba(Exception):
 _TABLA_CSALADOK = (('adat', 'bdb_', 'bdb'), ('adat', 'thayer_', 'thayer'), ('konkordancia', 'SECE_', 'sece'),
                    ('konkordancia', 'LSJ_', 'perseus'), ('konkordancia', 'Karoli_', 'karoli'),
                    ('konkordancia', 'TAHOT', 'stepbible'), ('konkordancia', 'TAGNT', 'stepbible'),
-                   ('konkordancia', 'LXX_', 'lxx'), ('konkordancia', 'Macula_', 'macula'))
+                   ('konkordancia', 'LXX_', 'lxx'), ('konkordancia', 'Macula_', 'macula'),
+                   ('konkordancia', 'Thayer_', 'thayer'))
 
 
 def kulcs_bont(kulcs):
@@ -1205,10 +1215,61 @@ def jeltorles(regi, uj):
     return csak_jelet_szur(uj, regi)
 
 
+def csak_potol(regi, uj):
+    """Igaz, ha az `uj` a `regi` minden jelét sorban megtartja (szóköz nélkül mérve), és több nála."""
+    a, b = _norm(regi), _norm(uj)
+    jelek = iter(b)
+    return len(b) > len(a) and all(c in jelek for c in a)
+
+
+def potlas_itelet(sor, tetel, jegyzek):
+    """(elfogadva, ok) a Thayer-pótlás listás sorára (DT-F241dmi): az idézet a szócikk nyers szövege (`THAYER.lexikon_szoveg`)."""
+    _nev, hely, itelet, idezet = tetel
+    k = kulcs_bont(sor['kulcs'])
+    if itelet != 'igazol' or hely != k.get('strong') or tabla_csalad(sor['tabla'], sor['kulcs']) != 'thayer':
+        return False, 'nev_engedely: a %s csak a saját Thayer-szócikkében igazoló tanú' % LEXIKON_TANU
+    if not _ENGEDELY_DONTES_RX.search(sor['indok']):
+        return False, 'nev_engedely: az `indok`-ban nincs döntésszám'
+    if len(_norm(idezet)) < 2 or _norm(idezet) not in _norm(THAYER.lexikon_szoveg(jegyzek.gyoker, hely)):
+        return False, 'idezet_nincs_meg: %s %s' % (LEXIKON_TANU, hely)
+    if not csak_potol(sor['regi'], sor['uj']):
+        return False, 'nev_engedely: a pótlás a régi szövegből elvesz vagy átír'
+    if sor['mezo'] == 'modell':
+        if not (sor['uj'].startswith(sor['regi']) and _POTLAS_MODELL_RX.fullmatch(sor['uj'][len(sor['regi']):])):
+            return False, 'nev_engedely: a `modell` csak a kiegészítő modell nevével bővülhet'
+    elif sor['tabla'] == THAYER.SZAKASZOK:
+        if _norm(sor['uj']) != _norm(idezet):
+            return False, 'nev_engedely: az új angol alak nem a nyers lexikoné'
+    else:
+        uj_jelek = collections.Counter(_POTLAS_JEL_RX.findall(sor['uj'])) - collections.Counter(_POTLAS_JEL_RX.findall(sor['regi']))
+        if set(uj_jelek) - set(_POTLAS_JEL_RX.findall(idezet)):
+            return False, 'nev_engedely: a magyar pótlás száma, görög vagy héber szava nincs az idézetben'
+    return True, 'rendben'
+
+
+def potlas_hely_baj(sor, allapot):
+    """A magyar pótlás angol párja (`angol_par=„…”`) a mai angol szakaszban pontosan egyszer áll-e; angol sornál None."""
+    if sor['tabla'] != FORDITASOK:
+        return None
+    k = kulcs_bont(sor['kulcs'])
+    par, sz = _ENGEDELY_PAR_RX.findall(sor['indok']), re.fullmatch('sz([0-9]+)', k.get('jelentes_szam', ''))
+    if len(par) != 1 or not sz:
+        return 'nev_engedely: a magyar pótláshoz `sz<n>` cella és egyetlen `angol_par=„…”` kell'
+    t = allapot.tablak.tabla(THAYER.SZAKASZOK)
+    angol = [t.cella(i, 'szoveg') for i in t.keres_mind(dict(strong=k['strong'], sorszam=sz[1]))]
+    if sum(x.count(par[0]) for x in angol) != 1:
+        return 'nev_engedely: az angol pár nem áll egyszer a mai angol szakaszban: %s' % par[0]
+    return None
+
+
 def engedely_itelet(sor, tetel, jegyzek):
     """(elfogadva, ok) a listás sorra: az idézet megvan a tanúban, és a benne álló héber szavak meg idegen írású szavak sora
     pontosan az `uj` alaké. Jel törlésénél az idézet a nyelvnevet is mutatja, tehát ép, folytonos mondat."""
     nev, hely, itelet, idezet = tetel
+    if nev == LEXIKON_TANU:
+        return potlas_itelet(sor, tetel, jegyzek)
+    if sor['tabla'] == THAYER.SZAKASZOK or sor['mezo'] == 'modell':
+        return False, 'nev_engedely: a Thayer-szakasz és a `modell` tanúja csak a %s lehet' % LEXIKON_TANU
     if itelet != 'igazol' or nev not in (ARCHIVUM_TANU, DICT_BDB):
         return False, 'nev_engedely: a tanú csak igazoló %s vagy %s lehet' % (ARCHIVUM_TANU, DICT_BDB)
     if not _ENGEDELY_DONTES_RX.search(sor['indok']):
@@ -1240,6 +1301,8 @@ def engedely_hely_baj(sor, tetel, allapot, jegyzek):
     """A beíráskori, az állapottól függő próba, vagy None. DictBDB-tanúnál a szónak nincs Sefaria-szócikke. A magyar jel
     törlésénél az angol pár (`angol_par=„…”` az `indok`-ban) a mai angol szakaszban pontosan egyszer, jel nélkül áll, és
     ugyanazt a nyelvnevet mutatja, mint az idézet."""
+    if tetel[0] == LEXIKON_TANU:
+        return potlas_hely_baj(sor, allapot)
     k = kulcs_bont(sor['kulcs'])
     if tetel[0] == DICT_BDB and jegyzek.sefaria_szocikk(k['strong']):
         return 'nev_engedely: a(z) %s szónak van Sefaria-szócikke, a %s ott nem elég' % (k['strong'], DICT_BDB)

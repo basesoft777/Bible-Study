@@ -54,7 +54,7 @@ A hash a cella teljes szövegének SHA-1-e (UTF-8, normalizálás nélkül, 40 k
 
 **Kulcsoszlopot átíró csere külön fájlba való.** Ha egy fájl átír egy oszlopot (pl. Strong-szám), és egy sorának kulcsa ezt az oszlopot használja úgy, hogy az átírás előtt vagy után az átírt sorra illik, az egész fájl megáll (hiba, a sorrendtől függetlenül); a `--terv` ugyanezt a teljes mappára nézi. Ez az átíró sor saját kulcsára is áll: az átíró sort olyan oszlopokkal kell megadni, amelyeket a csere nem ír (pl. `Strong-szám` átírásánál `Szótő`), külön fájl itt nem segít. Az átírás után a többi csere a mai kulccsal, külön fájlban adandó be. **Korlát:** az átírás előtt készült, külön beadott régi listát a gép nem ismeri fel, mert a `cella_hash` a cella szövegét igazolja, a sor azonosságát nem. Kulcsoszlopot író lánc után a korábban készült listák kulcsait újra kell készíteni.
 
-Javítható táblák: `adat/bdb_*`, `adat/thayer_*`, `adat/forditasok.tsv`, `adat/kulso/lxx_bridge.tsv`, `konkordancia/{SECE_,LSJ_,Karoli_,TAHOT,TAGNT,LXX_,Macula_}*.tsv`.
+Javítható táblák: `adat/bdb_*`, `adat/thayer_*`, `adat/forditasok.tsv`, `adat/kulso/lxx_bridge.tsv`, `konkordancia/{SECE_,LSJ_,Karoli_,TAHOT,TAGNT,LXX_,Macula_,Thayer_}*.tsv`.
 
 ## Tanúk
 
@@ -146,6 +146,15 @@ Nem alaki, bár a lapgen egykori normalizálója szabályból végezte, ezért k
 - **Az árva „>” törlése**: a hiány nyoma lehet. **A héber futam megfordítása**: a szórend tartalmi.
 
 A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
+
+## Név szerinti engedély: a Thayer kiesett szövege (DT-F241dmi)
+
+A név szerinti engedély (`ENGEDELY_LISTAK`; DT-F241dkz) egy listája a `nev_engedely/thayer_potlas.tsv`: a szakasztáblából és a fordításából kiesett szöveg pótlása. Az egyetlen tanú a szócikk nyers szövege, `THAYER_LEXIKON::<Strong>::igazol::<idézet>` (`konkordancia/lexikonok_nyers/Thayer.lexicon`, `atemelt_thayer.lexikon_szoveg`); máshol nem számít, és a Thayer-szakaszon (`szoveg`) és a `modell` mezőn más tanú nem áll. A gép soronként méri:
+
+- a csere csak pótol: a `regi` minden jele sorrendben megmarad az `uj`-ban;
+- angol sor (`thayer_szakaszok.tsv`): az `uj` betűre a lexikon szövege, szóközök nélkül mérve;
+- magyar sor (`forditas_hu`): az `indok` `angol_par=„…”` szövege a mai angol szakaszban pontosan egyszer áll (az angol sor álljon előbb), és a pótolt szám, görög vagy héber szó az idézetben is megvan; a fordítás helyességét a gép nem méri;
+- `modell`: csak `; <modell> (kiegészítés)` bővítés.
 
 ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
 

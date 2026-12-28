@@ -48,6 +48,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from lapgen.dontetlen import dontes_nelkul, hivatkozas, hivatkozott_tagok   # noqa: E402
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
@@ -527,6 +530,7 @@ def reszletes_szoveg(eredmeny):
 ELOFORDULAS_TSV = 'adat/elofordulasok.tsv'
 JELOLT_TSV = 'adat/jeloltek.tsv'
 BLOKK_TSV = 'naplok/F123_teljesseg_%s_blokkok.tsv'
+MERES_TSV = 'naplok/F123_teljesseg_%s.tsv'
 KONYV_TSV = 'konkordancia/Konyv_normalizalo_tabla.tsv'
 TAHOT_TSV = 'konkordancia/TAHOT_kivonat.tsv'
 TSK_TSV = 'konkordancia/TSK_kereszthivatkozasok.tsv'
@@ -656,7 +660,8 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
     is álló vers az előbb álló csoportnál; az egyenként elbírált vers, ha a motívumhoz tartozik, nem számít."""
     jeloltek = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
                 if r['id'] == motivum and r.get('jelolt_tipus') == 'elofordulas'
-                and r['dontes'] in ('elutasítva', 'nyitva')]
+                and r['dontes'] in ('elutasítva', 'nyitva')
+                and ' | elvetett_utalas=' not in r['forras_kereses']]   # igazolatlan utalás: nem vizsgált hely
     blokk_ut = os.path.join(gyoker, BLOKK_TSV % motivum)
     lista = _tabla_sorai(blokk_ut) if os.path.isfile(blokk_ut) else []
     kulon = {r['igehely'] for r in jeloltek
@@ -686,6 +691,12 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
         else:
             csoport += uj
     nyitva += sum(1 for d in egyen.values() if 'nyitva' in d)
+    meres_ut = os.path.join(gyoker, MERES_TSV % motivum)
+    meres = {r['igehely'] for r in _tabla_sorai(meres_ut)} if os.path.isfile(meres_ut) else None
+    mind = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
+            if r['id'] == motivum and r.get('jelolt_tipus') == 'elofordulas']
+    tagok = hivatkozott_tagok(lista, (hivatkozas(r['forras_kereses']) for r in mind))
+    nyitva += len(dontes_nelkul(meres, [r['igehely'] for r in mind] + list(bent), tagok, _versek))
     return csoport, sum(1 for d in egyen.values() if 'nyitva' not in d), nyitva
 
 

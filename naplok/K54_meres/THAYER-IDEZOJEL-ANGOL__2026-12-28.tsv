@@ -1,0 +1,4 @@
+lap	sor	csoport	itelet	reteg	bizonyitek
+G1007	sz2	THAYER-IDEZOJEL-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:49942 „az 'ayin ע szigmává ς' cseréjével”; adat/thayer_szakaszok.tsv:3025: az első jel az ayin átírásjele, a második a görög betűnév vonása, nem idézőjelpár. Mellékes: az „'ayin” angol átírás (magyarul ajin), ez nem az ok hibája
+G1048	sz2	THAYER-IDEZOJEL-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:49982 „az 'ayin ע képviselője a gamma γ'”; adat/thayer_szakaszok.tsv:3130: ugyanaz (ayin átírásjele és betűvonás)
+G0012	sz2	THAYER-IDEZOJEL-ANGOL	NEM IGAZOLT	-	Ismert (F286 TEREMT-001 „'a mélység' tengere”): adat/forditasok.tsv:8060 „Innen a tengerről mint „mélységről””; javítva

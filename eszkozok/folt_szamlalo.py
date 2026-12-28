@@ -464,12 +464,41 @@ NEVALAK_RX = re.compile(r"(?<!Lex\. )(?<!Lexicon )\b(%s)\b(?!'?s? ?,? ?(?:Lexico
                         % '|'.join(NEVEK))
 
 
+# Név szerinti kivételek (DT-F241dmi; mérés: naplok/K54_meres/THAYER-NEVALAK-ANGOL__2026-12-28.tsv, 13 hely, mind álpozitív): (Strong, szakasz) ->
+# {a név a rákövetkező vagy megelőző szöveggel, ahogy a cellában áll: miért nem hiba}. Csak a pontos hely marad ki, a minta nem lazul.
+NEVALAK_KIVETEL = {
+    ('G2532', 'sz17'): {'Fritzsche, Quaest. Lucian': 'latin műcím'},
+    ('G2316', 'sz3'): {'Nagelsbach, Homer. Theol.': 'modern mű rövidített címe (Homerische Theologie)'},
+    ('G2443', 'sz10'): {'(Sophocles, mint fent)': 'E. A. Sophocles modern szótára (a visszautalás a sz9-re megy)'},
+    ('G2443', 'sz15'): {'l. Sophocles, mint fent, § 88': 'E. A. Sophocles modern szótára'},
+    ('G3756', 'sz2'): {'Sophocles, Hist. of Greek Alphab.': 'E. A. Sophocles, modern szerző'},
+    ('G2309', 'sz8'): {'Crosby, Lex. to Xenophon': 'modern szótár címe', 'in N. T. ex Diodorus Siculus': 'latin műcím'},
+    ('G2588', 'sz6'): {'Nägelsbach, Homer. Theol.': 'modern mű rövidített címe'},
+    ('G4521', 'sz6'): {'prof. Sophocles': 'E. A. Sophocles, modern szerző'},
+    ('G4893', 'sz4'): {'jud. Thucydides 8': 'latin műcím (Dionysius Halicarnassus)'},
+    ('G5288', 'sz4'): {'Index graecit. Demosthenes': 'latin műcím'},
+    ('G1967', 'sz2'): {'Bonitz, Index to Aristotle': 'modern mű címe'},
+    ('G0445', 'sz2'): {'comp. Demosthenes c. Cicero': 'latin műcím (Comparatio)'}}
+
+
+def _nevalak_kivetel(k, hu, a, b):
+    """Igaz, ha a `hu[a:b]` név a `NEVALAK_KIVETEL` egyik pontos szövegkörnyezetében áll."""
+    for alak in NEVALAK_KIVETEL.get(k, ()):
+        p = hu.find(alak)
+        while p >= 0:
+            if p <= a and b <= p + len(alak):
+                return True
+            p = hu.find(alak, p + 1)
+    return False
+
+
 def ok_thayer_nevalak_angol(gy):
     """Görög vagy zsidó szerző angol névalakja a Thayer magyar szövegében (a magyar alak helyett: Aeschylus →
     Aiszkhülosz). Nem számít a modern szótár: `Lex. <név>` cím és E. A. Sophocles szótára / „Sophocles professzor”
-    (`NEVALAK_RX`, a bizonyított álpozitív 144-es osztály)."""
+    (`NEVALAK_RX`, a bizonyított álpozitív 144-es osztály), sem a `NEVALAK_KIVETEL` név szerinti helye."""
     rx = NEVALAK_RX
-    return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+    return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)
+            if not _nevalak_kivetel(k, hu, m.start(1), m.end(1))]
 
 
 def ok_thayer_zarojel_szetes(gy):
@@ -502,31 +531,99 @@ def ok_thayer_szora(gy):
             if k not in SZORA_KIVETEL]
 
 
+# Név szerinti kivétel (DT-F241dmi; mérés: naplok/K54_meres/THAYER-IDEZOJEL-ANGOL__2026-12-28.tsv, 2 hely, mind álpozitív): az első jel az ajin
+# átírásjele, a második a görög betűnév vonása, nem idézőjelpár.
+IDEZOJEL_KIVETEL = {
+    ('G1007', 'sz2'): ("'ayin ע szigmává ς'",),
+    ('G1048', 'sz2'): ("'ayin ע képviselője a gamma γ'",)}
+
+
 def ok_thayer_idezojel_angol(gy):
-    """Az angol forrás egyszeres idézőjele a Thayer magyar szövegében („'a mélység'”), a magyar „…” helyett."""
+    """Az angol forrás egyszeres idézőjele a Thayer magyar szövegében („'a mélység'”), a magyar „…” helyett. Nem számít az
+    `IDEZOJEL_KIVETEL` két név szerinti helye."""
     rx = re.compile(r"(?<![\w’'])'[^'\n]{2,60}'(?![\w])")
-    return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+    return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)
+            if m.group(0) not in IDEZOJEL_KIVETEL.get(k, ())]
+
+
+# A nyers `Thayer.lexicon` saját címkéi, amelyekben olvasói szöveg áll (DT-F241dmi, N-F241uui): címszónév, évszám, igehely. Ha a címke után
+# a látható szöveg is ott áll (`<span class="topic">`, `<span class="date">`), a címke csak a hivatkozás célja.
+MODULCIMKE_RX = re.compile(r'<(TOPIC|DATE RANGE|ERROR/BIBLE(?:/CHAPTER VERSE)?):([^<>]+)>(?!\s*<span class="(?:topic|date)">)')
+MODULCIMKE_NEV = {'T': 'címszó', 'D': 'évszám', 'E': 'igehely'}
+_LEX_SZAKASZ = {}
+
+
+def _suru(s):
+    return re.sub(r'\s', '', s)
+
+
+def thayer_lexikon_szakaszok(gy):
+    """[(strong, 'sz<n>', nyers HTML, a mai `jel` + `szoveg`)] a szakasztábla minden sorára, a `gy` fa nyers lexikonjából (a bontó ebből a
+    repóból való). A szakasztábla és a lexikon szakaszszámának eltérése ValueError."""
+    sys.path.insert(0, os.path.join(ITT, 'eszkozok', 'thayer_jelolt'))
+    import bont
+    if gy not in _LEX_SZAKASZ:
+        ki, mai = [], thayer_angol(gy)
+        for strong, (_t, d) in bont.lexikon_beolvas(os.path.join(gy, 'konkordancia', 'lexikonok_nyers', 'Thayer.lexicon')).items():
+            for i, x in enumerate(bont.szerkezet(d), 1):
+                ki.append((strong, 'sz%d' % i, x['raw'], mai.get((strong, 'sz%d' % i), '')))
+        if {(s, n) for s, n, _r, _m in ki} != set(mai):
+            raise ValueError('a thayer_szakaszok.tsv szakaszai nem a nyers lexikonéi')
+        _LEX_SZAKASZ[gy] = ki
+    return _LEX_SZAKASZ[gy]
+
+
+def thayer_hianyzo_reszek(raw, mai):
+    """A nyers szakasz olvasható szövegéből (`bont.sima`) a mai szövegben hiányzó részek, két próbával: (1) a címkét nem nyitó „<” mögötti
+    szöveg a megelőző vagy a rákövetkező 10 jellel együtt nem áll a maiban; (2) a két teljes szöveg összevetésében legalább 4 jeles, betűt vagy
+    számot tartalmazó törlés vagy csere nyers oldala, amely a mai szövegben máshol sem áll (az áthelyezés nem hiány; a hiány helyén álló „[…]”,
+    „()” vagy „?” nem takarja el, DT-F241dmt 1.)."""
+    import difflib
+    import bont
+    nyers, ma = _suru(bont.sima(raw)), _suru(mai)
+    if nyers == ma:
+        return []
+    ki = []
+    for m in bont.CSUPASZ.finditer(raw):
+        resz = raw[m.end():].split('<', 1)[0]
+        el, ut = _suru(bont.sima(raw[:m.start()] + '<'))[-10:], _suru(bont.sima(raw[m.end() + len(resz):]))[:10]
+        f = _suru(bont.sima(resz))
+        if f and el + f not in ma and f + ut not in ma:
+            ki.append(f)
+    for muv, a1, a2, _b1, _b2 in difflib.SequenceMatcher(None, nyers, ma, autojunk=False).get_opcodes():
+        f = nyers[a1:a2]
+        if muv not in ('delete', 'replace') or len(f) < 4 or not re.search(r'\w', f) or f in ma or any(f in x for x in ki):
+            continue
+        for x in [x for x in ki if x in f]:         # az (1) próba része ugyanannak a hiánynak
+            ki.remove(x)
+        ki.append(f)
+    return ki
 
 
 def ok_thayer_tsv_szovegvesztes(gy):
-    """A `Thayer_teljes.tsv` konverziójában kiesett szöveg (`adat/thayer_forras_javitas.tsv`, SEMA 2.38), amely a szakasztábla
-    szövegében sem áll ott (szóközök nélkül mérve)."""
-    def ures(x):
-        return re.sub(r'\s', '', x)
-    sorok = tsv(os.path.join(gy, 'adat', 'thayer_forras_javitas.tsv'))
-    szakasz = {}
-    for r in tsv(os.path.join(gy, 'adat', 'thayer_szakaszok.tsv'))[1:]:
-        szakasz[r[0], r[1]] = r
-    fej = tsv(os.path.join(gy, 'adat', 'thayer_szakaszok.tsv'))[0]
-    j = fej.index('szoveg')
-    ki = []
-    for r in sorok[1:]:
-        d = dict(zip(sorok[0], r))
-        if d['allapot'] not in ('javitva', 'beolvasztva'):
-            continue
-        if ures(d['elotte'] + d['javitott_alak']) not in ures(szakasz[d['strong'], d['sorszam']][j]):
-            ki.append('%s sz%s: %s' % (d['strong'], d['sorszam'], d['javitott_alak'][:40]))
+    """A `Thayer_teljes.tsv` konverziójában kiesett szöveg (`adat/thayer_forras_javitas.tsv`, SEMA 2.38), amely a szakasztábla mai szövegében
+    sem áll ott: a teljes szakasztábla minden sora a nyers `Thayer.lexicon` szakaszával összevetve (`thayer_hianyzo_reszek`). A modul saját
+    címkéiben álló szöveg külön ok (THAYER-MODULCIMKE-SZOVEG)."""
+    return ['%s %s: %s' % (s, n, f[:40]) for s, n, raw, mai in thayer_lexikon_szakaszok(gy) for f in thayer_hianyzo_reszek(raw, mai)]
+
+
+def modulcimke_hianyok(raw, mai):
+    """[(fajta, szöveg)]: a szakasz modulcímkéiben álló, a mai szövegből hiányzó olvasói szöveg. Megvan, ha a megelőző vagy a rákövetkező 10
+    jellel együtt a mai szövegben áll."""
+    import bont
+    ma, ki = _suru(mai), []
+    for m in MODULCIMKE_RX.finditer(raw):
+        f = _suru(m.group(2))
+        el, ut = _suru(bont.sima(raw[:m.start()]))[-10:], _suru(bont.sima(raw[m.end():]))[:10]
+        if el + f not in ma and f + ut not in ma:
+            ki.append((MODULCIMKE_NEV[m.group(1)[0]], m.group(2).strip()))
     return ki
+
+
+def ok_thayer_modulcimke_szoveg(gy):
+    """A nyers `Thayer.lexicon` saját címkéiben álló olvasói szöveg (címszónév: „B. D. under the word <TOPIC:Rain>”, évszám: „Ctesias
+    (<DATE RANGE:401 B.C.>)”, igehely: „<ERROR/BIBLE:Matt. 4:40>”), amelyet a konverzió címkének vett és eldobott: a mai szakaszból hiányzik."""
+    return ['%s %s: %s %s' % (s, n, fajta, f) for s, n, raw, mai in thayer_lexikon_szakaszok(gy) for fajta, f in modulcimke_hianyok(raw, mai)]
 
 
 def ok_bdb_rovidites_nyers(gy):
@@ -988,6 +1085,7 @@ OKOK = collections.OrderedDict([
     ('THAYER-SZORA', ok_thayer_szora),
     ('THAYER-IDEZOJEL-ANGOL', ok_thayer_idezojel_angol),
     ('THAYER-TSV-SZOVEGVESZTES', ok_thayer_tsv_szovegvesztes),
+    ('THAYER-MODULCIMKE-SZOVEG', ok_thayer_modulcimke_szoveg),
     ('BDB-ROVIDITES-NYERS', ok_bdb_rovidites_nyers),
     ('LSJ-PERSEUS-ATIRAS', ok_lsj_perseus_atiras),
     ('BDB-ZAROJEL', ok_bdb_zarojel),

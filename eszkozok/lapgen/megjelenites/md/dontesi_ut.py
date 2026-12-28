@@ -110,8 +110,8 @@ def _kiesett(iro, ny, szakasz, modell, keret):
     iro.tabla_sor((ny.s('d13.egyen.nev'), ny.s('d1.szam.kiemelt', n=v.egyen),
                    ny.s('d13.egyen.miert', okok=len(v.egyen_okok))))
     iro.tabla_sor((ny.s('d13.bent.nev'), ny.s('d1.szam.kiemelt', n=v.bent), _bent_miert(ny, v)))
-    if v.nyitva:
-        iro.tabla_sor((ny.s('d13.nyitva.nev'), ny.s('d1.szam.kiemelt', n=v.nyitva), ny.s('jel.nincs')))
+    if v.nyitva or v.dontetlen:
+        iro.tabla_sor((ny.s('d13.nyitva.nev'), ny.s('d1.szam.kiemelt', n=v.nyitva + v.dontetlen), ny.s('jel.nincs')))
     iro.ures()
     # Az összeadó mondat (d13.osszeadas) elmaradt: a tábla sorai ugyanazt adják, a döntésre váró sor is (Z13 O20).
     # Okonként egy blokk, a fejlécben a csoportos és az egyenkénti bontással; az ok leírása csak a 3. szakasz

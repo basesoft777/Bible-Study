@@ -23,8 +23,11 @@ UTVONAL_KIVETEL = {
     'bemenet/jegyzek.py': {'adat/lapgen_bemenetek.tsv'},
     'regresszio.py': {'adat/kapu_modok.tsv', 'naplok/F218_referencia.tsv', 'naplok/F218_elteres_engedely.tsv',
                       # a 8.2/1 független számlálói (S9b): a regresszió a táblákat szándékosan a generátor
-                      # jegyzékén kívül, saját olvasással számolja (a mérce nem a generátor kódjával mér)
+                      # jegyzékén kívül, saját olvasással számolja (a mérce nem a generátor kódjával mér);
+                      # a döntés nélküli versek számlálója a mérésfájlt is olvassa: az olvasás független a generátortól,
+                      # a döntöttség szabálya viszont közös (`lapgen/dontetlen.py`; F241-KI23.26, DT-F241dmg, dmk)
                       'adat/elofordulasok.tsv', 'adat/jeloltek.tsv', 'naplok/F123_teljesseg_%s_blokkok.tsv',
+                      'naplok/F123_teljesseg_%s.tsv',
                       'konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv',
                       'konkordancia/TSK_kereszthivatkozasok.tsv', 'konkordancia/Karoli_versmegfeleltetes.tsv',
                       'konkordancia/Karoli_KH_javitott.tsv',

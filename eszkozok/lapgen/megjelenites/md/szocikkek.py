@@ -305,10 +305,12 @@ def _versenkent(iro, ny, szakasz, resz, keret):
     bevezeto = _versenkenti_bevezeto(ny, nyelv, v)
     if bevezeto is not None:
         K.olvasoi_bekezdes(iro, bevezeto)
-    _bekezdes(iro, ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK), oszlop=ny.s(FEJLEC_UBS),
-                        cim=ny.s(keret.rend.cim_kulcs(ELOFORDULASOK)),
-                        horgony=K.szakasz_horgony(keret, ELOFORDULASOK),
-                        forras=ny.nev('forras', 'B32' if resz.nyelv is Nyelv.GOROG else 'B33')))
+    mutato = ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK), oszlop=ny.s(FEJLEC_UBS),
+                  cim=ny.s(keret.rend.cim_kulcs(ELOFORDULASOK)), horgony=K.szakasz_horgony(keret, ELOFORDULASOK),
+                  forras=ny.nev('forras', 'B32' if resz.nyelv is Nyelv.GOROG else 'B33'))
+    if v.mashol:        # a 2. táblázat soronként egy kulcsszó jelentését adja (F241-KI23.26)
+        mutato = ny.s('s4.p9.mutato.tobbi', mutato=mutato, n=v.mashol)
+    _bekezdes(iro, mutato)
     for s in v.szavak:
         if not s.helyek:
             _bekezdes(iro, ny.s(ny.kulcs('s4.p9.sor.nincs', nyelv), szo=szo_iras(ny, s.szo), strong=s.szo.strong))

@@ -36,6 +36,59 @@ def _igehely(kod):
     return Igehely(kod)
 
 
+class CsonkoltVazlatsor(unittest.TestCase):
+    """F241-KI23.26: a hosszvágott vázlatsor nem végződhet magában álló jellel, számnévvel vagy alak nélkül maradt fejjel."""
+
+    def _vagas(self, szoveg):
+        s, cs = K.elso_tagmondat(szoveg, csonkit_jel=True)
+        self.assertEqual(cs, K.CSONK_TAPADT)
+        self.assertTrue(szoveg.find(s) >= 0, s)
+        return s
+
+    def test_a_negy_hely(self):
+        esetek = (
+            ('2 elferdíteni, megrontani, a bölcsesség tárgyesetével Ez 28:17, abszolút használatban = romlottan '
+             'cselekedni.', 'elferdíteni, megrontani, a bölcsesség tárgyesetével Ez 28:17'),
+            ('a. (korai és leggyakoribb használat) valakinek a nevét (שֵׁם) így és így nevezni, két tárgyesettel: '
+             'személyről 1Móz 3:20.', '(korai és leggyakoribb használat) valakinek a nevét (שֵׁם) így és így nevezni'),
+            ('Niph`al perfectum 3. hímnemű egyes szám נִקְרָא Jer 4:20 és máshol, 1. egyes szám נִקְרֵאתִי Eszt 4:11 stb.',
+             'Niph`al perfectum 3. hímnemű egyes szám נִקְרָא Jer 4:20 és máshol'),
+            ('Pu`al (Ezékiel és Ézs^2) perfectum 3. hímnemű egyes szám קֹרָא hívatni, alanya megnev. + személyt vagy '
+             'dolgot jelölő ל = neveztetni, Ézs 48:8.',
+             'Pu`al (Ezékiel és Ézs^2) perfectum 3. hímnemű egyes szám קֹרָא hívatni'),
+        )
+        for be, vart in esetek:
+            self.assertEqual(self._vagas(be), vart)
+
+    def test_fejezetszam_nelkul_maradt_konyvnev(self):
+        self.assertEqual(self._vagas('Pi`el perfectum 3. hímnemű egyes szám שִׁחֵת 2Móz 32:7 és máshol, suffixummal '
+                                     'שִׁחֶתְךָ Hós 13:9; 2. hímnemű egyes szám.'),
+                         'Pi`el perfectum 3. hímnemű egyes szám שִׁחֵת 2Móz 32:7 és máshol, suffixummal שִׁחֶתְךָ')
+
+    def test_ep_veg_valtozatlan(self):
+        self.assertEqual(self._vagas('d. abszolút használatban hívni, megidézni Ámós 7:4 (+ a dolgot jelölő ל), Ézs 22:12 '
+                                     '(ua.), 1Sám 3:5-6, Zak 7:13; a többi.'),
+                         'abszolút használatban hívni, megidézni Ámós 7:4 (+ a dolgot jelölő ל), Ézs 22:12 (ua.)')
+
+    def test_a_szamnev_jelentese_megmarad(self):
+        for szam in ('hét', 'öt', 'négy', 'nyolc'):
+            szoveg = 'főnév hímnemű és nőnemű %s (késői héber = bibliai héber; főniciai, pun, nabateus, palmürai)' % szam
+            self.assertEqual(self._vagas(szoveg + ' és tovább, hosszan ' + 'x' * 60), 'főnév hímnemű és nőnemű %s' % szam)
+
+    def test_fonev_elotti_szamnev_tovabbra_is_lekerul(self):
+        self.assertEqual(self._vagas('valakit így és így nevezni, mindig a teljes nevén szólítani a gyülekezetben, két '
+                                     'tárgyesettel.'),
+                         'valakit így és így nevezni, mindig a teljes nevén szólítani a gyülekezetben')
+
+    def test_logo_utaloszo_lekerul(self):
+        eleje = 'élettelen dolgokról = eltávolíttatni, az elnyomók igája, Ézs 14:25 a rudak a ládából'
+        for veg in (', vö.', ', l.', ', mint', ' (vö.'):
+            self.assertEqual(self._vagas(eleje + veg + ' 10:27 ' + 'x' * 60), eleje, veg)
+
+    def test_nem_marad_ures(self):
+        self.assertTrue(self._vagas('két ' + 'x' * 100))
+
+
 class SzegmentaltIdezet(unittest.TestCase):
     def test_a_kiemeles_jeloles_darab_az_idezet_valtozatlan(self):
         j = _jelolt('föld 1Móz 2:5, 9; 3:17, 23; 4:2')

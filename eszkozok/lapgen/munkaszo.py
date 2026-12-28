@@ -276,6 +276,16 @@ def _jegyzet_sor(szam, mondat):
         (x + len(jel), y + len(jel), f) for x, y, f in sorted(tart)), nyom)
 
 
+def _jel_elott_pont(sor, poz):
+    """A betűjel (`poz`) előtt álló mondatközi elválasztó (`;`, `,`, `:`) helyén pont: a jegyzetbe áthelyezett mondat
+    önálló, nagybetűs mondat (F241-KI23.26: „utal vissza; (b)”). Idézet jele nem változik; a hossz sem."""
+    p = len(sor.szoveg[:poz].rstrip()) - 1
+    if p < 0 or sor.szoveg[p] not in ';,:' or not any(k <= p < v and f in (Fajta.SABLON, Fajta.PROZA, JELOLES)
+                                                       for k, v, f in sor.tartomanyok):
+        return sor
+    return KeszSor(sor.szoveg[:p] + '.' + sor.szoveg[p + 1:], sor.tartomanyok, sor.nyom)
+
+
 def _tabla_javit(sorok, szo, cella):
     """Egy tábla sorai (fejléc, elválasztó, cellasorok) → (az új sorok, a jegyzetsorok)."""
     adatsorok = [i for i in range(2, len(sorok))]
@@ -306,6 +316,7 @@ def _tabla_javit(sorok, szo, cella):
                 uj[i] = _csere(uj[i], k, v, jel, JELOLES)
                 if sorok[i].szoveg[k:v].rstrip()[-1:] in (';', ',', '.'):
                     uj[i] = _utana_nagybetu(uj[i], k + len(jel))
+                uj[i] = _jel_elott_pont(uj[i], k)
     return uj, jegyzetek
 
 

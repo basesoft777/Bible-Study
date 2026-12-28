@@ -4,12 +4,15 @@ bemenetei és a kizárt versek melléklete.
 A valós adaton futó tesztek a két mintalap modelljét számolják (a modul szintjén gyorsítótárazva)."""
 import dataclasses
 import datetime
+import os
 import unittest
+from unittest import mock
 
 import kozos
 from kozos import MINTALAPOK, alap_minirepo, tsv
 from lapgen import bemenet, fo
 from lapgen.bemenet import dontes as dontes_be
+from lapgen.bemenet import kereszthiv as KB
 from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizarasok, vizsgalat
 from lapgen.szoveg import Belso, Horgony, Igehely, MotivumId, SablonHiba, SablonSor, cim_horgony, kiiras, sablon
@@ -52,15 +55,19 @@ class Szamok(unittest.TestCase):
             v = vizsgalat.kapu(melleklet(azonosito).vizsgalat)
             self.assertEqual(v.bent + v.csoport + v.egyen + v.nyitva, v.osszes, azonosito)
         v = melleklet('HAMART-001').vizsgalat
-        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1542, 242, 0, 1840))
+        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1586, 244, 0, 1886))
         # 27 egyenként-ok: az F273 M12-je új „csak tematikus párhuzam” egyenként-csoportot adott (3 vers: Jób 1:21,
         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
         # F241-K15), nem a mai kimenet másolata. 5 csoport-ok: a K3 (DT-F241zzk) a 98-as címkéről saját címkére tette a
-        # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg változatlanul 1542).
+        # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg akkor 1542; 1543 a F241-KI23.26 új mérése óta: 7 vers ki, 8 be;
+        # 1585 és 244 egyenként a Károli-szólista bővítése óta, DT-F241dmh, dmj: 42 új vers a csoportokba, a Zsolt 14:3
+        # és az 53:4 egyenként; 1586 a „átkozódik” új verse óta: Bír 17:2, DT-F241dmn).
         # 29 egyenként-ok: a „föld gyásza” öt verse egy ok helyett háromba kerül, a 242 vers nem változik. A KI16.7 kettéosztotta
         # (megnevezett bűn nélkül: Jer 14:2, Jóel 1:10; a lánc szava nélkül: Jer 12:11, Ámós 1:2), a nyolcadik beírás 8. pontja saját
-        # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27).
-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 29))
+        # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27). A 30. ok: a versben más szó áll (Zsolt 14:3, 53:4; DT-F241dmj).
+        # A 31–33. ok (DT-F241dmr): hat vers a fáradság-toposz indoka helyett saját indokot kap – Isten haragja (Jób 21:17,
+        # Zsolt 90:7, 90:9), az emberi élet rövidsége vagy keserűsége (Jób 14:1, Préd 5:17), a föld szava talajként (Jób 5:6).
+        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 33))
         gyasz = {'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
         self.assertEqual(sorted([x.kod for x in o.versek] for o in v.egyen_okok if gyasz & {x.kod for x in o.versek}),
                          [['Hós 10:5'], ['Jer 12:11', 'Ámós 1:2'], ['Jer 14:2', 'Jóel 1:10']])
@@ -101,6 +108,21 @@ class Szamok(unittest.TestCase):
             versek = [v for ok in m.csoport + m.egyen for k in ok.konyvek for v in k.versek]
             self.assertEqual(len(versek), len(set(versek)), azonosito)
             self.assertEqual(len(versek), m.vizsgalat.csoport + m.vizsgalat.egyen, azonosito)
+
+
+    def test_elvetett_utalas_verse_a_mellekletben_sincs(self):
+        """F241-KI23.26 (DT-F241dlr): amelyik verset csak igazolatlan kereszthivatkozás hozta a vizsgálatba, az a kizárt
+        versek mellékletében sem áll; a jelölt vers csak akkor maradhat, ha a teljesség-mérés csoportja is hozza."""
+        for azonosito, vart in (('HAMART-001', 0), ('ISTENTISZT-001', 14)):
+            with open(os.path.join(kozos.GYOKER, 'adat', 'jeloltek.tsv'), encoding='utf-8') as f:
+                jelolt = {s.split('\t')[1] for s in f if s.startswith(azonosito + '\t') and 'elvetett_utalas=' in s}
+            with open(os.path.join(kozos.GYOKER, 'naplok', 'F123_teljesseg_%s_blokkok.tsv' % azonosito), encoding='utf-8') as f:
+                csoport = {c for s in f for c in s.rstrip('\n').split('\t')}
+            m = melleklet(azonosito)
+            allo = {v.kod for ok in m.csoport + m.egyen for k in ok.konyvek for v in k.versek}
+            self.assertEqual(len(jelolt - csoport), vart, azonosito)
+            self.assertEqual((jelolt - csoport) & allo, set(), azonosito)
+            self.assertTrue(csoport & allo, azonosito)   # a két oldal azonos alakú: az üres metszet nem alakkülönbség
 
 
 class Pillanatkep(unittest.TestCase):
@@ -190,7 +212,9 @@ class Dontesnaplo(unittest.TestCase):
                        ('MASIK-001', 'D 1:1', 'kézi', 'elutasítva', 'más', 'elofordulas'))
         repo = alap_minirepo(jegyzek_sorok=[('B04', 'adat/j.tsv', 'jeloltek') + _J], tovabbi={'adat/j.tsv': jeloltek})
         self.addCleanup(repo.torol)
-        cs, egyedi = dontes_be.b04_jeloltek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
+        # a mini-repóban nincs kereszthivatkozás-tábla: a kihagyás (F241-KI23.26, teszt_kereszthiv) itt nem vizsgált
+        with mock.patch.object(KB, 'jelolt_kimarad', return_value=False):
+            cs, egyedi = dontes_be.b04_jeloltek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
         self.assertEqual((cs.csoport_versszam, cs.osszesito_versszam, cs.lista_oszlop, cs.lista_blokk, cs.lista_halo),
                          (3, 3, 'blokk', 'H0001', 'nf'))
         self.assertEqual((cs.dontes, cs.ajanlas, cs.indoklas.ertek),
@@ -237,7 +261,7 @@ class Megjelenites(unittest.TestCase):
                 self.assertNotIn(tiltott, szoveg, azonosito)
             self.assertIn('scope=', '\n'.join(sor.szoveg for sor in sorok), azonosito)
         szoveg = '\n'.join(lathato(sor) for sor in melleklet_lap('HAMART-001'))
-        self.assertIn('**Összesen:** 1 542 közös ok alapján kizárt + 242 egyenként elutasított = 1 784 vers.',
+        self.assertIn('**Összesen:** 1 586 közös ok alapján kizárt + 244 egyenként elutasított = 1 830 vers.',
                       szoveg)
         self.assertIn('## Csoportosan kizárt versek, okonként', szoveg)
 

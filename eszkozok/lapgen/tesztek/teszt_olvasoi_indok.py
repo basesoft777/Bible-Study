@@ -7,6 +7,7 @@ A kereszthivatkozásból vizsgált sorok a 3. és a 6. szakaszban ugyanazok a d�
 hivatkozik a 6. táblájára, D15 (2)).
 """
 import unittest
+from unittest import mock
 
 import kozos
 from kozos import alap_minirepo, tsv
@@ -53,7 +54,9 @@ class Tabla(unittest.TestCase):
         repo = _repo(olvasoi_sorok, b56_sorok)
         self.addCleanup(repo.torol)
         b = Bemenet(repo.gyoker)
-        return b, OI.b76_olvasoi_indoklasok(b, MotivumId(_MOTIVUM))
+        # a mini-repóban nincs könyv- és kereszthivatkozás-tábla: a kihagyás (F241-KI23.26, teszt_kereszthiv) itt nem vizsgált
+        with mock.patch.object(kh_be, 'jelolt_kimarad', return_value=False):
+            return b, OI.b76_olvasoi_indoklasok(b, MotivumId(_MOTIVUM))
 
     def test_az_olvasoi_alak_all_a_lapon(self):
         _b, oi = self._betolt([_sor('Név nélküli hívás, a tágabb körbe tartozik.')])

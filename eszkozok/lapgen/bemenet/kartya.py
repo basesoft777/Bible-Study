@@ -123,10 +123,65 @@ def szotari_hivatkozasok(szoveg):
 CSONK_SZOKOZZEL, CSONK_TAPADT = ' …', '…'       # árnyék: s4.p2.jel.csonk, s4.p2.jel.csonk.tapadt, s4.p2.glossza.csonk
 
 
+# A csonkolt vázlatsor lógó vége (F241-KI23.26): magában álló jel, névelő, kötőszó vagy utalószó („vö.”, „l.”, „mint”);
+# számnév, ha a teljes szövegben főnév követi (különben maga a jelentés: „hímnemű és nőnemű hét”); alak nélkül maradt
+# nyelvtani fej („1. egyes szám”, „status constructus”); fejezetszám nélkül maradt könyvnév; a „=” és a „+” a saját,
+# vesszővel nyíló tagjával (a tag a levágott tárgy feje: „abszolút használatban =”, „alanya megnev. +”).
+_LOGO_JEL = re.compile(r'(?:^|\s)[=+|<>&/*?!–—-]+$')
+_LOGO_SZO = re.compile(r'(?:^|\s)(?:a|az|és|vagy)$|(?:^|[\s(])(?:vö\.|l\.|mint)$')
+_LOGO_SZAM = re.compile(r'(?:^|\s)(?:két|kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|egy)$')
+# a számnév utáni szöveg főnévvel (kisbetűs magyar szóval, nem kötő- vagy utalószóval) folytatódik
+_FONEV_KOVET = re.compile(r'\s+(?!(?:és|vagy|illetve|vö|mint|is|a|az|stb)(?![^\W\d_]))[a-záéíóöőúüű]{2}')
+_LOGO_NYELVTAN = re.compile(
+    r'(?<!\+)(?:(?:^|\s+)(?:[1-3]\.|egyes|többes|kettes|szám|hímnemű|nőnemű|közös|perfectum|imperfectum|participium|'
+    r'infinitivus|imperativus|jussivus|cohortativus|status|constructus|absolutus|suffixummal))+$')
+_LOGO_KONYV = re.compile(r'(?:^|\s)(?:JSir|[1-5]?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,6})$')
+
+
+def _utolso_vesszo(s):
+    """Az utolsó, zárójelen kívüli vessző helye, vagy -1."""
+    melyseg = 0
+    for i in range(len(s) - 1, -1, -1):
+        melyseg += (s[i] in ')]') - (s[i] in '([')
+        if s[i] == ',' and melyseg <= 0:
+            return i
+    return -1
+
+
+def _logo_veg_le(s, teljes):
+    """A csonkolt `s` (a `teljes` szöveg eleje) visszalép, amíg a vége lógó elem. Üres vagy betű nélküli maradék
+    helyett az előző alak marad."""
+    while True:
+        uj = s.rstrip(' ,;:=+|([{„«')
+        jel = _LOGO_JEL.search(uj)
+        if jel or s[len(uj):].strip(' ,;:|([{„«'):          # a lekerült vég „=” vagy „+” volt
+            kotes = jel.group(0).strip() if jel else s[len(uj):].strip(' ,;:|([{„«')
+            if jel:
+                uj = uj[:jel.start()].rstrip(' ,;:')
+            vesszo = _utolso_vesszo(uj)
+            if kotes in ('=', '+') and vesszo > 0:
+                uj = uj[:vesszo]
+        for rx in (_LOGO_SZO, _LOGO_NYELVTAN):
+            m = rx.search(uj)
+            if m:
+                uj = uj[:m.start()]
+        m = _LOGO_SZAM.search(uj)
+        if m and _FONEV_KOVET.match(teljes[len(uj):]):
+            uj = uj[:m.start()]
+        m = _LOGO_KONYV.search(uj)
+        if m and re.match(r'\s*\d', teljes[len(uj):]):
+            uj = uj[:m.start()]
+        while uj.count('(') > uj.count(')') and uj.rfind('(') > 0:
+            uj = uj[:uj.rfind('(')]
+        if uj == s or not re.search(r'[^\W\d_]{2}', uj):
+            return s
+        s = uj
+
+
 def elso_tagmondat(szoveg, hatar=90, csonkit_jel=False):
     """(a szöveg első tagmondata a forrás részleteként, a csonkítás jele vagy None). A jel a generátoré (sablon)."""
     s = re.sub(r'^\s*(?:(?:\d+|[a-z]|T:\S+)\.?\s+){1,2}', '', szoveg or '').strip()
-    csonk = None
+    csonk, teljes = None, s
     m = next((m for m in re.finditer(r'(?<!\d):|:(?!\d)|;', s)
               if s[:m.start()].count('(') <= s[:m.start()].count(')')), None)
     if m and m.start() <= hatar:
@@ -142,6 +197,8 @@ def elso_tagmondat(szoveg, hatar=90, csonkit_jel=False):
         csonk = CSONK_TAPADT
     while s.count('(') > s.count(')') and s.rfind('(') > 0:
         s, csonk = s[:s.rfind('(')].rstrip(' ,;'), CSONK_TAPADT
+    if csonk == CSONK_TAPADT:
+        s = _logo_veg_le(s, teljes)
     s = s.lstrip() if csonk else s.strip()
     if not s:
         raise JeloltHiba('a vázlatsor üres maradna (a régi lap itt gondolatjelet írt): %r' % (szoveg or '')[:60])

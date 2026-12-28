@@ -26,6 +26,7 @@ Pótló sora csak a `FORRAS_HASH_POTLAS` 14 fordításának van (`potlas_baj`).
 """
 import collections
 import hashlib
+import html
 import os
 import re
 import sqlite3
@@ -371,6 +372,14 @@ def nyers_szocikk(gyoker, strong):
             finally:
                 kapcsolat.close()
     return _NYERS[ut].get(strong)
+
+
+def lexikon_szoveg(gyoker, strong):
+    """A nyers szócikk olvasható szövege (DT-F241dmi): csak a valódi címke, a kép- és a célhivatkozás esik ki; a címkét nem nyitó „<”
+    mögötti szöveg és a címszó-hivatkozás neve (`<TOPIC:Rain>`) megmarad. Hiányzó szócikk: ''."""
+    s = re.sub(r'<(?:REFERENCE|DATE|FOOTNOTE|BITMAP)[^<>]*>', '', nyers_szocikk(gyoker, strong) or '')
+    s = re.sub(r'<TOPIC:([^<>]+)>', r'\1', s).replace('<ERROR/BIBLE:', '').replace('<', '')
+    return html.unescape(s)
 
 
 def _ures_zarojel(k, regi, uj, tanuk, nyers):

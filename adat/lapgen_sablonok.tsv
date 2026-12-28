@@ -135,7 +135,7 @@ e2.jm.thayer_pelda	a Thayer a helyet {n|a}. jelentésnél idézi	n:szam	2	uj	var
 e2.jm.thayer_nem_idezi	A Thayer idézett helyei között ez a vers itt nem szerepel.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 cim.dontesi_ut	Döntési út	-	keret	UJ_SZAKASZOK	-
 kz.cim	📎 {motivum} — Kizárt és vizsgált versek (melléklet)	motivum:motivum	melleklet	kizarasok_melleklet	-
-kz.bevezeto	A [{motivum} lap]({motivum}_TUDOMANYOS.md#{horgony}) Döntési útjának melléklete: a motívum {bent} versén túl megvizsgált, a motívumhoz nem tartozó mind {kizart|a} vers, okonként, a saját indokával. A csoportosan kizárt verseket gépi mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két keresés csoportjában is szerepel, az elsőnél.	motivum:motivum, horgony:horgony, bent:szam(ezres), kizart:szam(ezres)	melleklet	kizarasok_melleklet	-
+kz.bevezeto	A [{motivum} lap]({motivum}_TUDOMANYOS.md#{horgony}) Döntési útjának melléklete: a motívum {bent} versén túl megvizsgált, a motívumhoz nem tartozó mind {kizart|a} vers, okonként, indokkal. A csoportosan kizárt verseket gépi mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két keresés csoportjában is szerepel, az elsőnél.	motivum:motivum, horgony:horgony, bent:szam(ezres), kizart:szam(ezres)	melleklet	kizarasok_melleklet	DT-F241dlt (2026-12-28)
 kz.osszeadas	**Összesen:** {csoport} közös ok alapján kizárt + {egyen} egyenként elutasított = {kizart} vers.	csoport:szam(ezres), egyen:szam(ezres), kizart:szam(ezres)	melleklet	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 kz.cim.csoport	Csoportosan kizárt versek, okonként	-	melleklet	kizarasok_melleklet	-
 kz.cim.egyen	Egyenként elutasított versek, okonként	-	melleklet	kizarasok_melleklet	-
@@ -187,7 +187,7 @@ d13.osszes.miert	{szakasz}.{alpont}. pont: valamennyi találat.	szakasz:szam, al
 d13.csoport.nev	**Csoportosan kizárva**	-	1	blokk_dontesi_ut	-
 d13.csoport.miert	A keresés találatai, amelyek ugyanazon okból nem tartoznak ide ({okok} ok; lent részletezve).	okok:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d13.egyen.nev	**Egyenként elbírálva és elutasítva**	-	1	blokk_dontesi_ut	-
-d13.egyen.miert	Egyenként megvizsgált versek, külön-külön indokkal ({okok} ok; lent részletezve).	okok:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+d13.egyen.miert	Egyenként olvasott versek, indokkal ({okok} ok; lent részletezve).	okok:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2); DT-F241dlt (2026-12-28)
 d13.bent.nev	**A motívumhoz tartozik**	-	1	blokk_dontesi_ut	-
 d13.bent.miert	{helyek} igehely; közülük {n} több verset fog át.	helyek:szam, n:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 d13.bent.miert.egy	{helyek} igehely; közülük egy több verset fog át.	helyek:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
@@ -312,6 +312,7 @@ s4.p9.kov.tobbseg	A szavak jelentése a motívum helyeinek többségén egyérte
 s4.p9.kov.fele	A szavak jelentése a helyek felén-kétharmadán egyértelmű; a többinél a vers dönt.	-	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet újramondása elmarad, a következtetés önálló mondat)
 s4.p9.kov.keves	A szavak jelentését a motívum helyeinek többségén a vers dönti el.	-	4.9	uj	szerkesztői döntés (az integrátor), 2026-12-01 (F241 D55; Z13 O75, O32: a lelet újramondása elmarad, a következtetés önálló mondat)
 s4.p9.mutato	A versenkénti jelentést a [{szam}. {cim}](#{horgony}) táblázatának „{oszlop}” oszlopa mutatja; a szó további előfordulásaihoz külön szóismertetés tartozik. Forrás: {forras}.	szam:szam, cim:lathato, horgony:horgony, forras:nev(forras), oszlop:lathato	4.9	uj	szerkesztői döntés (a szerkesztő, 2026-12-08: „jóváhagyom”; F241-K23 (1), DT1120, az integrátoron át)
+s4.p9.mutato.tobbi	{mutato} Ahol egy versben a motívum több szava is áll, a táblázat csak a sor kulcsszavának jelentését adja. A többi szó jelentése ({n} eset) ott nem olvasható, csak az alábbi számokban szerepel.	mutato:lathato, n:szam	4.9	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), 2026-12-27 (F241-KI23.26: a 4.9 bevezetőjének új mondata; n = 0-nál elmarad)
 s4.p9.sor.heber	**{szo}** · {strong} · {n} ószövetségi hely: {reszek|, } · [szó-lap](/szo/{strong})	szo:lathato, strong:strong, n:szam, reszek:lista(lathato)	4.9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p9.sor.gorog	**{szo}** · {strong} · {n} újszövetségi hely: {reszek|, } · [szó-lap](/szo/{strong})	szo:lathato, strong:strong, n:szam, reszek:lista(lathato)	4.9	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p9.sor.nincs.heber	**{szo}** · {strong} · a motívumnak nincs ószövetségi helye ezzel a szóval.	szo:lathato, strong:strong	4.9	_tartalom_ubs_oszlop	-

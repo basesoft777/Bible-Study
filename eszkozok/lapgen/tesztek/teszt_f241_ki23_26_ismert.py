@@ -53,8 +53,12 @@ class Ismert(unittest.TestCase):
 
     def test_13_a_nevadas_ket_verse_es_a_negy_elozmeny(self):
         v, okok = self._okok(ISTENTISZT)
-        self.assertEqual(okok['névadás'], (2, ['1Móz 25:25', '1Móz 25:26']))
-        self.assertEqual(okok['a névadás előzménye'], (4, ['1Móz 25:%d' % n for n in (21, 22, 23, 24)]))
+        # DT-F241dlr: a hat verset csak elvetett Károli-utalás hozta egyenként; a két névadó verset a szókeresés is hozza
+        self.assertNotIn('névadás', okok)
+        self.assertNotIn('a névadás előzménye', okok)
+        csoport = [{h.kod for h in o.versek} for o in v.csoport_okok]
+        self.assertEqual(sum({'1Móz 25:25', '1Móz 25:26'} <= c for c in csoport), 1)
+        self.assertFalse(set().union(*csoport) & {'1Móz 25:%d' % n for n in (21, 22, 23, 24)})
         self.assertEqual(sum(n for n, _v in okok.values()), v.egyen)
         self.assertEqual(v.csoport + v.egyen + v.bent + v.nyitva, v.osszes)
 
