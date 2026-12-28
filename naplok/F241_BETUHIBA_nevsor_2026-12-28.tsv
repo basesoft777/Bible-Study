@@ -1,5 +1,5 @@
 # proveniencia: scope=a jellista JAHVE csoportja (4190 sor) | forras=illeszt.py + helyek.tsv, kézi olvasás | ts=2026-12-28
-# A helyes betű beírása kiadás utáni tétel; most csak a téves csere marad ki (DT-F241dld). lista: jellista = a kivett 37 sor; listan_kivul = a forrásban eleve „י׳” (nem csere)
+# A helyes betű beírása kiadás utáni tétel; most csak a téves csere marad ki (DT1295). lista: jellista = a kivett 37 sor; listan_kivul = a forrásban eleve „י׳” (nem csere)
 lista	regi_listasor	tabla	kulcs	elofordulas	mai_alak	helyes_alak	tanu	kornyezet
 jellista	233	adat/bdb_szakaszok.tsv	strong=H0342|sorszam=2	1/1	׳י	א׳	SEFARIA:BDB00415	אֵיבָה noun feminine enmity — [׳י] Gen 3:15 2t.; construct אֵיבַת Ezek 25:
 jellista	16178	adat/forditasok.tsv	szotar=BDB|strong=H0342|entry_id=H342|jelentes_szam=sz2|mezo=forditas_hu	1/1	׳י	א׳	SEFARIA:BDB00415	אֵיבָה főnév nőnemű ellenségeskedés — [׳י] 1Móz 3:15 összesen 2-szer; status const
