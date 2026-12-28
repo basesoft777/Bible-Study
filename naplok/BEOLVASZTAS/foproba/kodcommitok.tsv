@@ -52,3 +52,5 @@ elo	naplok	foltsor	26ec52691	F241-KI23.26: E34: az idézet a zárójelben megnev
 elo	naplok	foltsor	987e2509b	F241-KI23.26: E49: a bdb_jp_kezi.tsv név szerint engedett, a mai tartalmához kötve; új vagy módosult sor HIBA, teszttel
 elo	naplok	foltsor	a47797058	F241-KI23.26: a jelölés jelentésében a javítósorok szakasza (E49)
 b	utana	foltsor	2e4129a65	F241-KI23.26: új okszámláló: LSJ-PERSEUS-ATIRAS (a Perseus-LSJ rosszul kiegészített, kötőjeles alakjai) a teljes LSJ-adaton, teszttel
+jel	nev_engedely	foltsor	dbf05a735	F241-KI23.26: a név szerinti engedély összevetése a döntésszámtól független (a számkiosztás a listát átírja, a lánc naplóját nem), teszttel
+elo	naplok	foltsor	432dc6736	F241-KI23.26: E34: megnevezett hely csak a versszámot tartalmazó hivatkozás, teszttel
