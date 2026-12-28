@@ -162,6 +162,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_workflow_szetosztas.py',
     'eszkozok/teszt_lap_hibaszam.py',
     'eszkozok/teszt_ideiglenes_hely.py',
+    'eszkozok/teszt_szoveg_csere.py',
     'eszkozok/teszt_adatvedelem_tesztek.py',
     'eszkozok/adatvedelem_tesztek.py',
 ]
