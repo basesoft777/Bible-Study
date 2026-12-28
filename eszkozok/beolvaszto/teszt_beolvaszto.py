@@ -1991,6 +1991,56 @@ def _hamis_naplo(g, sor):
         f.write(B.Naplo.uj('hamis', _git(g, 'rev-parse', 'HEAD')).bovitve([teljes]).bajtok)
 
 
+def test_szf_feloldott_szamu_idegen_lanc():
+    """DT-F241dog: az idegen lánc helyőrzőjét a számkiosztás napló szerint átírta a táblában, a naplójában nem."""
+    uj = 'beta DT-F9ab DT-F9abc DT-F9ab-2'
+    jo = 'beta DT7 DT-F9abc DT-F9ab-2'
+    fej, sor = 'helyorzo\tvegleges\tdatum\tforras', 'DT-F9ab\tDT7\t2026-12-28\tszamkiosztas.py'
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('gamma', 'GAMMA')], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [cs('beta', uj)], '--ir', lanc='l2'))
+        commit(g)
+        ut = os.path.join(g, 'adat', 'forditasok.tsv')
+        nyers = olvas(g, F_)
+
+        def tabla(alak):
+            assert nyers.count(uj.encode('utf-8')) == 1
+            with open(ut, 'wb') as f:
+                f.write(nyers.replace(uj.encode('utf-8'), alak.encode('utf-8')))
+
+        var(*cli(g, 'utomeres', naplo_ut(g)))                       # az ideiglenes alak továbbra is jó
+        tabla(jo)
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')   # számkiosztási napló nélkül
+        _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor])
+        var(*cli(g, 'utomeres', naplo_ut(g)))
+        for rossz in (jo.replace('DT7', 'DT8'),                     # más végleges szám
+                      jo.replace('beta', 'betaa'),                  # feloldott szám és egy karakter eltérés
+                      jo.replace('DT-F9abc', 'DT7c'),               # hosszabb azonosító eleje nem cserélődik
+                      jo.replace('DT-F9ab-2', 'DT7-2')):
+            tabla(rossz)
+            _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+        tabla(jo)
+        _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor, sor.replace('DT7', 'DT8')])
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')   # ellentmondó napló: nincs feloldás
+        for vegleges in ('DT7 (hamis allitas)', 'N7'):              # hibás alakú pár: a cella vele átírva is bukás
+            hibas = sor.replace('DT7', vegleges)
+            tabla(jo.replace('DT7', vegleges))
+            _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, hibas])
+            _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+            tabla(jo)
+            _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor, hibas])
+            _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')   # egy hibás sor az egész helyőrzőt kizárja
+        _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor])
+        tabla(jo.replace('beta ', 'beta  '))                        # a szóközeltérés is eltérés
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+        _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor, sor.replace('DT-F9ab', 'DT-F9abc').replace('DT7', 'DT8')])
+        tabla(jo)                                                   # részben feloldott cella
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+        tabla(jo.replace('DT-F9abc', 'DT8'))
+        var(*cli(g, 'utomeres', naplo_ut(g)))
+
+
 def test_v11_idegen_lanc_tanuja():
     """A figyelembe vett idegen láncot az utómérés is ellenőrzi, és minden parancs felsorolja."""
     tabla_ut = lambda g: os.path.join(g, 'adat', 'forditasok.tsv')
