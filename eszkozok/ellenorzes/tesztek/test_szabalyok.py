@@ -2218,6 +2218,12 @@ class E34Teszt(unittest.TestCase):
         self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
         self.assertEqual(self._fut('„megismeri az én népem” (Ézs 52)', kiadott=True), [])
 
+    def test_fejezeteken_atnyulo_tartomany_nem_idezetforras(self):
+        # az 52:7 szövege benne van a két fejezetet átfogó tartományban, de az nem megnevezett vers (DT-F241dlz 4.)
+        t = self._fut('„mely szépek a hegyeken” (Ézs 1:1-66:24)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+
     def test_megnevezett_hely_az_eles_karolival(self):
         with open(os.path.join(SZ.ROOT, *SZ.E34_KAROLI.split('/')), encoding='utf-8') as f:
             karoli = f.read()
