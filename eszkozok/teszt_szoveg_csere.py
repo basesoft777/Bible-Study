@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -35,7 +36,7 @@ class Alap(unittest.TestCase):
         self.gy = tempfile.mkdtemp(prefix='szoveg_csere_teszt_')
         self.addCleanup(shutil.rmtree, self.gy, ignore_errors=True)
         self.fa = os.path.join(self.gy, 'fa')
-        self.ir('adat/proba.tsv', 'fej\nadat\n\nnegyedik\n'.encode('utf-8'))
+        self.ir('adat/proba.tsv', 'fej\nadat\n\nnegyedik\nötödik\n'.encode('utf-8'))
         self.ir(A, A_TARTALOM)
         self.ir(B, B_TARTALOM)
         with open(os.path.join(self.gy, 'kint.tsv'), 'wb') as f:
@@ -102,7 +103,7 @@ class Teszt(Alap):
         self.valtozatlan()
 
     def test_tartomany_tobb_hivatkozas_es_kulso(self):
-        biz = 'adat/proba.tsv:1-2; be/uj_22/x.tsv:210; adat/proba.tsv:2–4'
+        biz = 'adat/proba.tsv:4-5; be/uj_22/x.tsv:210; adat/proba.tsv:2–4'
         kod, ki = self.fut([self.sor(biz=biz)])
         self.assertEqual(kod, 0, ki)
 
@@ -123,7 +124,7 @@ class Teszt(Alap):
         self.hiba([self.sor(biz=JO_BIZ + '; adat/nincs.tsv:1')], 'nincs ilyen fájl')
 
     def test_tul_nagy_sorszam(self):
-        self.hiba([self.sor(biz='adat/proba.tsv:5')], 'fájlon kívül')
+        self.hiba([self.sor(biz='adat/proba.tsv:6')], 'fájlon kívül')
         self.hiba([self.sor(biz='adat/proba.tsv:2-9')], 'fájlon kívül')
         self.hiba([self.sor(biz='adat/proba.tsv:0')], 'fájlon kívül')
 
@@ -143,6 +144,103 @@ class Teszt(Alap):
     def test_egy_hibas_bizonyitek_mindent_megallit(self):
         sorok = [self.sor(), self.sor(biz='manual', fajl=B, regi='harmadik', uj='negyedik', az='T2')]
         self.hiba(sorok, 'T2')
+
+    def test_nem_bizonyitek(self):
+        self.ir('adat/komm.tsv', '# GENERÁLT: x\nfej\nadat\n# megjegyzés\n'.encode('utf-8'))
+        self.hiba([self.sor(biz=A + ':2')], 'célfájl')
+        self.hiba([self.sor(biz=A + ':1')], 'célfájl')
+        self.hiba([self.sor(biz=A + ':2-3')], 'célfájl')
+        self.hiba([self.sor(biz='adat/proba.tsv:1')], 'fejlécsora')
+        self.hiba([self.sor(biz='adat/komm.tsv:2')], 'fejlécsora')
+        self.hiba([self.sor(biz='adat/komm.tsv:1')], 'kommentsor')
+        self.hiba([self.sor(biz='adat/komm.tsv:4')], 'kommentsor')
+        self.assertEqual(self.fut([self.sor(biz=A + ':3')])[0], 0)
+
+    def test_minden_hivatkozas_ellenorzott(self):
+        for rossz in ('forras=adat/nincs.tsv:9', 'versszöveg:adat/nincs.tsv:9', '»adat/nincs.tsv:9«',
+                      '+adat/nincs.tsv:9', 'adat/nincs.tsv : 9', 'adat/meres 1/nincs.tsv:99', 'adat/proba.tsv:2—99999',
+                      'ADAT/nincs.tsv:9', 'adat/nincs:9', 'adat/proba.tsv:2abc'):
+            kod, ki = self.fut([self.sor(biz=JO_BIZ + '; ' + rossz)])
+            self.assertEqual(kod, 1, '%s\n%s' % (rossz, ki))
+            self.valtozatlan()
+        kod, ki = self.fut([self.sor(biz='forras=adat/proba.tsv:2, »konkordancia/x.tsv:2«')])
+        self.assertIn('nincs ilyen fájl', ki)
+        self.assertEqual(self.fut([self.sor(biz='forras=adat/proba.tsv:2.')])[0], 0)
+
+    def test_puszta_emlites_nem_hiba(self):
+        biz = JO_BIZ + '; lásd adat/proba.tsv H7121: a több, és adat/proba.tsv és be/x.tsv:3'
+        self.assertEqual(self.fut([self.sor(biz=biz)])[0], 0)
+
+    def test_pontpont_a_fan_belul_is_tilos(self):
+        self.hiba([self.sor(biz=JO_BIZ + '; adat/../adat/proba.tsv:2')], 'kilép a fából')
+
+    def test_forditott_tartomany(self):
+        self.hiba([self.sor(biz='adat/proba.tsv:4-2')], 'fájlon kívül')
+
+    def test_ures_vegpont(self):
+        self.hiba([self.sor(biz='adat/proba.tsv:2-3')], 'üres')
+        self.hiba([self.sor(biz='adat/proba.tsv:3-4')], 'üres')
+
+    def test_linken_at_kilepo_utvonal(self):
+        kint = os.path.join(self.gy, 'kintmappa')
+        os.makedirs(kint)
+        with open(os.path.join(kint, 'x.tsv'), 'wb') as f:
+            f.write(b'fej\nadat\n')
+        link = os.path.join(self.fa, 'adat', 'link')
+        if os.name == 'nt':
+            import _winapi
+            _winapi.CreateJunction(kint, link)
+            self.addCleanup(os.rmdir, link)
+        else:
+            os.symlink(kint, link)
+        self.hiba([self.sor(biz='adat/link/x.tsv:2')], 'kilép a fából')
+
+    def test_tobbszor_allo_uj_nem_kesz(self):
+        self.hiba([self.sor(regi='nincs ilyen', uj='s')], 'uj 3-szor')
+
+    def test_uj_mashol_mar_all(self):
+        self.hiba([self.sor(regi='Másik', uj='régi mondat')], 'második futás')
+
+    def test_elirt_regi_kulon_kiirva(self):
+        kod, ki = self.fut([self.sor(regi='elírt', uj='Másik sor', az='T9')])
+        self.assertEqual(kod, 0, ki)
+        self.assertIn('MÁR KÉSZ: T9', ki)
+        self.valtozatlan()
+
+    def test_lanc_es_atfedes(self):
+        for elso, masodik in ((('Másik', 'Másik BBB'), ('BBB', 'CCC')),
+                              (('BBB', 'CCC'), ('Másik', 'Másik BBB')),
+                              (('Másik', 'negyedik'), ('negyedik', 'ötödik')),
+                              (('Másik sor', 'x'), ('Másik', 'y')),
+                              (('Másik s', 'x'), ('sik sor', 'y'))):
+            sorok = [self.sor(regi=elso[0], uj=elso[1]), self.sor(regi=masodik[0], uj=masodik[1], az='T2')]
+            kod, ki = self.fut(sorok)
+            self.assertEqual(kod, 1, ki)
+            self.valtozatlan()
+
+    def test_ket_fajl(self):
+        sorok = [self.sor(), self.sor(fajl=B, regi='harmadik', uj='negyedik', az='T2')]
+        self.assertEqual(self.fut(sorok)[0], 0)
+        self.assertEqual(self.olvas(B), B_TARTALOM.replace(b'harmadik', b'negyedik'))
+
+    def test_irasi_hiba_visszaallit(self):
+        sorok = [self.sor(), self.sor(fajl=B, regi='harmadik', uj='negyedik', az='T2')]
+        valodi_csere, valodi_masol = os.replace, shutil.copymode
+        for nev, modul, valodi in (('replace', SZ.os, valodi_csere), ('copymode', SZ.shutil, valodi_masol)):
+            hivas = []
+
+            def hibas(a, b, valodi=valodi):
+                hivas.append(a)
+                if len(hivas) == 2:
+                    raise PermissionError('szimulált')
+                return valodi(a, b)
+
+            with mock.patch.object(modul, nev, hibas):
+                kod, ki = self.fut(sorok)
+            self.assertEqual(kod, 1, ki)
+            self.assertIn('visszaállt', ki)
+            self.valtozatlan()
+            self.assertEqual(sorted(os.listdir(os.path.join(self.fa, 'motivumok'))), ['A.md', 'B.md'])
 
 
 if __name__ == '__main__':
