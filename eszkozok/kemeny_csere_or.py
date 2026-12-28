@@ -6,7 +6,7 @@ kemeny_csere_or.py -- gépi kényszer: 500 ezer tokennél kötelező a session-c
 A szerkesztő, 2026-12-23: „500 K-ra tegyünk hard limitet , ekkor mindenképpen cserész”; „ekkor kell egy hook”; „kevés a jelzés. ki kell
 váltani ezt a cserét akár visszajelzek akár nem”; az automatikus tömörítés helyett: „Ne, új munkamenet kell”; „ez csak átmeneti mivel
 csökkent a felügyeletem a gépnél”. KAPCSOLÓ: `adat/kapu_modok.tsv` `kemeny_csere` sora: `bukik` = a kényszer él; `figyelmeztet` vagy hiányzó
-sor = ez a hook semmit nem tesz, a tartós szabály él (`MUNKAMENET.md` „Lépéshatári átadás”, a 850 ezres jelzéssel). Visszavétel: a sor és az
+sor = ez a hook a LEVÁLASZTÁS (lent) kivételével semmit nem tesz, a tartós szabály él (`MUNKAMENET.md` „Lépéshatári átadás”, a 850 ezres jelzéssel). Visszavétel: a sor és az
 `IRANY.md` jelölője (E44), a szerkesztő szavára.
 
 Miért indul előre az utód: hook nem tud sessiont indítani, a `start_session`-t pedig az app távoli vezérlésnél és automatikus körben elutasítja.
@@ -49,6 +49,11 @@ PreToolUse:
   vagy a szerkesztőtől begépelve; alágens-jelentés, task-notification, eszközkimenet nem. A Bash-ból írt fájlt ez nem ismeri fel: csak a szerkesztőeszközöket és a git/gh írást tiltja.
 PostToolUse: a sikeres `start_session` válaszából feljegyzi az utódot (kártyánál a javaslatot), az elküldött jelet; archiváláskor/törléskor
 kiveszi az utódot, a kapitány-utóddal együtt a jelet is. A hook csak a saját session hívásait látja: kézzel archivált utódnál `--utod-torles`.
+LEVÁLASZTÁS (F241; `CSAPDAK.md` „Az előd leválik”): ha egy KAPITÁNY című hívó (a fenti szerepfelismeréssel) sikeres `start_session`-je
+kapitány című sessiont indított (utódot vagy külön kapitányt, gazdát nem), a hívó következő eszközhívása `detach_session` arra az azonosítóra; addig bármely kontextusnál minden más
+elutasítva, kivéve: LEVALASZTAS_SZABAD. A kötelezettség a detach PostToolUse / PostToolUseFailure eseményén, ill. 3 elutasítás után
+szűnik meg. Gazda, szerep nélküli (pl. „Remote”), meg nem állapítható című hívóra és alágensre nem hat. A fenti KAPCSOLÓ erre nem érvényes: `figyelmeztet` vagy hiányzó sor mellett is áll (ekkor csak a
+leválasztandót jegyzi fel, utódot, jelet nem).
 UserPromptSubmit: 300 ezer fölött, amíg a kapitánynak nincs feljegyzett utódja, minden üzenetnél kéri; 500 ezertől a beilleszthető szöveget adja.
 
 Kézzel nyitott vagy kártyáról indult utód feljegyzése (a hook a Bash/PowerShell hívásból olvassa ki, ezért pontosan így, önálló parancsként):
@@ -83,6 +88,10 @@ IROK = ('Write', 'Edit', 'MultiEdit', 'NotebookEdit')
 MINDIG = ('TaskStop', 'CronDelete', 'mcp__ccd_turn__wrap_up', 'mcp__ccd_turn__update_plan', 'ToolSearch')
 LEVALASZTOK = ('mcp__ccd_session_mgmt__list_sessions', 'mcp__ccd_session_mgmt__detach_session')   # a csere része, a jel után is
 JEL_UTAN = ('TaskStop', 'mcp__ccd_turn__wrap_up') + LEVALASZTOK
+DETACH = 'mcp__ccd_session_mgmt__detach_session'
+LEVALASZTAS_SZABAD = ('ToolSearch', 'mcp__ccd_turn__update_plan', 'mcp__ccd_turn__wrap_up', 'TaskStop',
+                      'mcp__ccd_session_mgmt__list_sessions', 'SendMessage')
+LEVALASZTAS_MAX_TILTAS = 3
 KESZENLET = 'Várj a kapitány jelére'   # az inditas_fugges_or.py is ezt ismeri
 KESZENLETI_MONDAT = 'Várj a kapitány jelére; az átvételig csak olvasol: a jel az „ÁTVÉTEL” kezdetű üzenet.'   # a gazda-utódé
 UTOD_MONDAT = ('Kapitány-utód vagy, jelre nem vársz: a modell-ellenőrzés után olvasd el az átadót, egy üzenetben írd meg az elődnek, hogy '
@@ -581,12 +590,34 @@ def cimzett_e(be, u, a):
     return cel == u.get('cim') and sum(x.get('cim') == cel for x in a['utodok'].values()) == 1
 
 
-def pre(b):
-    """Az elutasítás szövege vagy None."""
+def levalasztas_hiba(eszkoz, be, sid):
+    """A frissen indított kapitány leválasztásáig minden más hívás elutasítva (legfeljebb LEVALASZTAS_MAX_TILTAS-szor)."""
+    if eszkoz in LEVALASZTAS_SZABAD or not allapot(sid).get('levalaszt'):
+        return None
+    with zar(sid):
+        a = allapot(sid)
+        l = a.get('levalaszt')
+        if not l or (eszkoz == DETACH and be.get('session_id') == l['id']):
+            return None
+        if l['tiltas'] >= LEVALASZTAS_MAX_TILTAS:
+            del a['levalaszt']
+            ment(sid, a)
+            return None
+        l['tiltas'] += 1
+        ment(sid, a)
+    return ('Előbb válaszd le az imént indított kapitányt: `%s` {"session_id": "%s"} (ha halasztott eszköz, előbb `ToolSearch`), hogy a '
+            'fordulói ne ébresszenek fel (eszkozok/kemeny_csere_or.py; CSAPDAK.md „Az előd leválik”).' % (DETACH, l['id']))
+
+
+def pre(b, el=True):
+    """Az elutasítás szövege vagy None. `el` False (a kapcsoló nem `bukik`): csak a leválasztási kényszer."""
     eszkoz, be = b.get('tool_name'), b.get('tool_input')
     atirat, sid, cwd = b.get('transcript_path'), b.get('session_id'), b.get('cwd')
     if not isinstance(be, dict) or not atirat or not sid or not eszkoz:
         return None
+    hiba = levalasztas_hiba(eszkoz, be, sid)
+    if hiba or not el:
+        return hiba
     if eszkoz in IROK + HEJAK + (INDITAS,) and keszenletben(atirat, sid):
         if eszkoz not in HEJAK or iro_parancs(be.get('command')):
             return ('Készenléti utód vagy: az átvételig csak olvasol, nem írsz fájlt, nem commitolsz, nem indítasz. A jel az „ÁTVÉTEL” kezdetű '
@@ -638,15 +669,33 @@ def _pre_allapottal(eszkoz, be, sid, cwd, sz_, tokenek, modell, jegyzes, hatar):
 
 # ---- PostToolUse, UserPromptSubmit ------------------------------------------------------------------------------------------------
 
-def post(b):
-    """Feljegyzések; kimenete nincs."""
+def levalasztando(b, sid, a, uid, cim):
+    """A frissen indított kapitány felvétele a leválasztandók közé (a kapcsolótól független), ha a hívó maga is kapitány."""
+    try:
+        hivo = szerep(b['transcript_path'])
+    except Exception:   # a hívó címe nem állapítható meg: nincs kényszer
+        return
+    if hivo == 'kapitany' and isinstance(cim, str) and sz.kapitany_e(cim):
+        a['levalaszt'] = {'id': uid, 'tiltas': 0}
+        ment(sid, a)
+
+
+def post(b, el=True):
+    """Feljegyzések; kimenete nincs. `el` False (a kapcsoló nem `bukik`): csak a leválasztási kényszer adatai."""
     eszkoz, be, sid = b.get('tool_name'), b.get('tool_input'), b.get('session_id')
     if not isinstance(be, dict) or not sid:
         return
     v = b.get('tool_response')
     v = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    if not el and eszkoz not in (INDITAS, DETACH):
+        return
     with zar(sid):
-        _post_allapottal(b, eszkoz, be, sid, v)
+        if el or eszkoz == DETACH:
+            _post_allapottal(b, eszkoz, be, sid, v)
+            return
+        m, c = INDULT.search(v), VALASZ_CIM.search(v)
+        if m:
+            levalasztando(b, sid, allapot(sid), m.group(1), be.get('title') or (c.group(1) if c else None))
 
 
 def _post_allapottal(b, eszkoz, be, sid, v):
@@ -665,6 +714,7 @@ def _post_allapottal(b, eszkoz, be, sid, v):
         cim = be.get('title') or (c.group(1) if c else None) or (kartya or {}).get('cim')
         prompt = be.get('prompt') or (a.get('prompt') if cim and cim == a.get('prompt_cim') else None)
         kulcs = kartya['kulcs'] if kartya else utod_kulcs(cim, prompt)
+        levalasztando(b, sid, a, m.group(1), cim)
         if not kulcs:
             return
         if kulcs == 'terv':
@@ -674,6 +724,10 @@ def _post_allapottal(b, eszkoz, be, sid, v):
             jelzo_ir('indito', rovid(m.group(1)), sajat_id())
         if kulcs == 'kapitany':
             a.pop('jel', None)
+    elif eszkoz == DETACH:
+        if (a.get('levalaszt') or {}).get('id') != be.get('session_id'):
+            return
+        del a['levalaszt']
     elif eszkoz in UZENOK:
         szoveg = str(be.get('message') or '')
         u = a['utodok'].get('kapitany')
@@ -719,16 +773,20 @@ def feldolgoz(nyers):
     """A hook kimenete (JSON-szöveg) vagy None; bármely hibánál None (átenged)."""
     try:
         b = json.loads(nyers or b'{}')
-        if not isinstance(b, dict) or b.get('agent_id') or not kf.kemeny_csere_el():
+        if not isinstance(b, dict) or b.get('agent_id'):
             return None
+        el = kf.kemeny_csere_el()   # a leválasztási kényszer ettől független
         esemeny = b.get('hook_event_name')
         if esemeny == 'PreToolUse':
-            ok = pre(b)
+            ok = pre(b, el)
             ki = {'permissionDecision': 'deny', 'permissionDecisionReason': ok} if ok else None
         elif esemeny == 'PostToolUse':
-            post(b)
+            post(b, el)
             ki = None
-        elif esemeny == 'UserPromptSubmit':
+        elif esemeny == 'PostToolUseFailure' and b.get('tool_name') == DETACH:
+            post(b, el)   # a hibás leválasztás is felold
+            ki = None
+        elif esemeny == 'UserPromptSubmit' and el:
             ok = prompt_jelzes(b)
             ki = {'additionalContext': ok} if ok else None
         else:

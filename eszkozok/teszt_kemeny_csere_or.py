@@ -97,6 +97,10 @@ class Alap(unittest.TestCase):
 
     def van_utod(self, **k):
         self.post(kc.INDITAS, self.inditas(), valasz(UKAP), **k)
+        self.levalaszt(**k)
+
+    def levalaszt(self, **k):
+        self.post(kc.DETACH, {'session_id': UTOD}, 'Detached.', **k)
 
 
 class Hatar(Alap):
@@ -111,7 +115,7 @@ class Hatar(Alap):
         for mod in ('figyelmeztet', None):
             self.kapcsolo(mod)
             self.van_utod()
-            self.assertFalse(os.path.exists(kc.allapot_fajl('s1')))
+            self.assertEqual(kc.allapot('s1'), {'utodok': {}})
             self.assertIsNone(self.pre(900000, 'Bash', {'command': 'ls'}))
             self.assertIsNone(self.pre(100000, kc.INDITAS, self.inditas()))
             self.assertIsNone(self.hook('UserPromptSubmit', 900000, prompt='x'))
@@ -354,6 +358,7 @@ class KapitanyUtod(Alap):
                 self.assertIn('nem előbb', self.pre(100000, kc.INDITAS, be, sid=sid) or '')
                 self.assertIsNone(self.pre(310000, kc.INDITAS, be, sid=sid))
                 self.post(kc.INDITAS, be, valasz(KAP), sid=sid)
+                self.levalaszt(sid=sid)
                 self.assertEqual(kc.allapot(sid)['utodok']['kapitany']['id'], UTOD)
                 self.assertIn('Már van', self.pre(310000, kc.INDITAS, be, sid=sid) or '')
 
@@ -365,6 +370,7 @@ class KapitanyUtod(Alap):
             for tokenek in (100000, 310000):
                 self.assertIsNone(self.pre(tokenek, kc.INDITAS, be))
             self.post(kc.INDITAS, be, valasz(idegen))
+            self.levalaszt()
             self.assertEqual(kc.allapot('s1')['utodok'], {})
         sajat = self.inditas(prompt='alap: x')   # a saját azonosító a címben: a prompttól függetlenül az övé
         self.assertIn('nem előbb', self.pre(100000, kc.INDITAS, sajat) or '')
@@ -637,6 +643,93 @@ class Javitokor(Alap):
         self.assertIn('vedd át', ki)
 
 
+class Levalasztas(Alap):
+    LS = {'command': 'ls'}
+
+    def indit(self, cim=UKAP, **k):
+        self.post(kc.INDITAS, self.inditas(cim=cim), valasz(cim), **k)
+
+    def test_csak_a_detach_es_a_kivetelek(self):
+        for cim in (UKAP, KAP):   # utód és külön kapitány
+            self.indit(cim)
+            ki = self.pre(1000, 'Bash', self.LS)
+            self.assertIn('detach_session', ki)
+            self.assertIn(UTOD, ki)
+            self.assertIsNotNone(self.pre(1000, kc.DETACH, {'session_id': 'local_masik'}))
+            for e in kc.LEVALASZTAS_SZABAD:
+                self.assertIsNone(self.pre(1000, e, {}), e)
+            self.assertIsNone(self.pre(1000, kc.DETACH, {'session_id': UTOD}))
+            self.levalaszt()
+            self.assertIsNone(self.pre(1000, 'Bash', self.LS))
+
+    def test_hibas_detach_is_felold(self):
+        self.indit()
+        self.assertIsNone(self.hook('PostToolUseFailure', 1000, kc.DETACH, {'session_id': UTOD}, error='x'))
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS))
+
+    def test_harom_elutasitas_utan_enged(self):
+        self.indit()
+        for _ in range(3):
+            self.assertIsNotNone(self.pre(1000, 'Read', {'file_path': 'a'}))
+        for _ in range(2):
+            self.assertIsNone(self.pre(1000, 'Read', {'file_path': 'a'}))
+
+    def test_nem_kapitany_hivo(self):
+        for cimek in ((GAZDA,), ('Remote',), ()):
+            self.indit(cimek=cimek)
+            self.assertIsNone(self.pre(1000, 'Bash', self.LS, cimek=cimek), cimek)
+        self.indit(transcript_path=os.path.join(self.d, 'nincs.jsonl'))
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS))
+
+    def test_nem_kotelez(self):
+        self.post(kc.INDITAS, self.inditas(cim=GAZDA, prompt='alap: gazda'), valasz(GAZDA))
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS))
+        self.post(kc.INDITAS, self.inditas(), 'Not started: denied')
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS))
+        self.indit()
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS, agent_id='a1'))
+        self.assertIsNone(self.pre(1000, 'Bash', self.LS, sid='masik'))
+
+    def test_500_ezernel_a_detach_szabad(self):
+        self.indit()
+        self.assertIsNone(self.pre(500000, kc.DETACH, {'session_id': UTOD}))
+
+
+class LevalasztasKapcsoloNelkul(Levalasztas):
+    """A leválasztási kényszer `figyelmeztet`, hiányzó sor és hiányzó tábla mellett is áll; minden más marad kikapcsolva."""
+
+    def test_csak_a_detach_es_a_kivetelek(self):
+        for mod in ('figyelmeztet', None):
+            self.kapcsolo(mod)
+            super().test_csak_a_detach_es_a_kivetelek()
+        kf.KAPU_MODOK = os.path.join(self.d, 'nincs.tsv')
+        super().test_csak_a_detach_es_a_kivetelek()
+
+    def test_hibas_detach_is_felold(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_hibas_detach_is_felold()
+
+    def test_harom_elutasitas_utan_enged(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_harom_elutasitas_utan_enged()
+
+    def test_nem_kapitany_hivo(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_nem_kapitany_hivo()
+
+    def test_nem_kotelez(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_nem_kotelez()
+
+    def test_500_ezernel_a_detach_szabad(self):
+        self.kapcsolo('figyelmeztet')
+        super().test_500_ezernel_a_detach_szabad()
+        self.assertIsNone(self.pre(900000, kc.DETACH, {'session_id': UTOD}))
+        self.levalaszt()
+        self.assertIsNone(self.pre(900000, 'Bash', self.LS))
+        self.assertEqual(kc.allapot('s1')['utodok'], {})
+
+
 class Bekotes(Alap):
     def test_settings(self):
         with open(os.path.join(GYOKER, '.claude', 'settings.json'), encoding='utf-8') as f:
@@ -646,7 +739,8 @@ class Bekotes(Alap):
             return [b.get('matcher') for b in h[esemeny] if any('kemeny_csere_or.py' in x['command'] for x in b['hooks'])]
         self.assertEqual(illesztok('PreToolUse'), ['*'])
         self.assertEqual(illesztok('UserPromptSubmit'), [None])
-        self.assertEqual(set(illesztok('PostToolUse')[0].split('|')), {kc.INDITAS} | set(kc.UZENOK) | set(kc.LEZAROK))
+        self.assertEqual(set(illesztok('PostToolUse')[0].split('|')), {kc.INDITAS, kc.DETACH} | set(kc.UZENOK) | set(kc.LEZAROK))
+        self.assertEqual(illesztok('PostToolUseFailure'), [kc.DETACH])
 
     def test_folyamatkent(self):
         """Valódi folyamat, közvetlen bemenettel: 0-s kilépés, érvénytelen bemenetnél üres kimenet."""
