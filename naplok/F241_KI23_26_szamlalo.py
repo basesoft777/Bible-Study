@@ -28,21 +28,29 @@ def elvetett():
 
 
 def dontetlen():
-    """A teljesség-mérés versei, amelyeknek sem előfordulásuk, sem jelöltsoruk, sem csoportjuk nincs."""
+    """A teljesség-mérés versei, amelyeknek sem előfordulásuk, sem jelöltsoruk, sem hivatkozott csoportjuk nincs
+    (a döntöttség szabálya a lapgenével közös: `lapgen.dontetlen`, ahogy a `regresszio.py` független számlálója hívja;
+    DT-F241dmk 2.)."""
     from lapgen.bemenet.dontes import tartomany_versei
-    from lapgen.dontetlen import dontes_nelkul
+    from lapgen.dontetlen import dontes_nelkul, hivatkozas, hivatkozott_tagok
+
+    def szotar(ut):
+        sorok = [[c.rstrip('\r') for c in r] for r in tsv(ut)]
+        return [dict(zip(sorok[0], r)) for r in sorok[1:]]
+
     ki = []
-    elo, jel = tsv('adat/elofordulasok.tsv'), tsv('adat/jeloltek.tsv')
+    elo, jel = szotar('adat/elofordulasok.tsv'), szotar('adat/jeloltek.tsv')
     for nev in sorted(os.listdir('naplok')):
         if not (nev.startswith('F123_teljesseg_') and nev.endswith('-001.tsv')):
             continue
         m = nev[len('F123_teljesseg_'):-4]
-        meres = tsv('naplok/' + nev)
-        k = meres[0].index('igehely')
+        meres = {r['igehely'] for r in szotar('naplok/' + nev)}
         bl = 'naplok/%s_blokkok.tsv' % nev[:-4]
-        tagok = {c for r in (tsv(bl) if os.path.exists(bl) else ()) for c in r[:3]}
-        ki += [(m, v) for v in dontes_nelkul([r[k] for r in meres[1:]], [r[1] for r in elo + jel if r[0] == m], tagok,
-                                             tartomany_versei)]
+        lista = szotar(bl) if os.path.exists(bl) else []
+        mind = [r for r in jel if r['id'] == m and r.get('jelolt_tipus') == 'elofordulas']
+        tagok = hivatkozott_tagok(lista, (hivatkozas(r['forras_kereses']) for r in mind))
+        dontott = [r['igehely'] for r in mind] + [r['igehely'] for r in elo if r['id'] == m]
+        ki += [(m, v) for v in dontes_nelkul(meres, dontott, tagok, tartomany_versei)]
     return ki
 
 

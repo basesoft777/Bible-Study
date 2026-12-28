@@ -4,10 +4,12 @@ A valódi adaton futó próbák (HAMART-001, ISTENTISZT-001) a 0-t várják; a m
 hivatkozott csoport tagja döntött, ezért egy csoportsor elvételére a szám nő.
 """
 import dataclasses
+import importlib.util
 import io
 import os
 import re
 import sys
+import tempfile
 import unittest
 
 import kozos
@@ -54,6 +56,40 @@ def _legnagyobb_csoportsor(azonosito):
     """A motívum legnagyobb csoportos döntéssorának igehelye (a döntésnaplóból)."""
     jeloltek = vizsgalat.dontes_be.b04_jeloltek(bemenet.Bemenet(kozos.GYOKER), MotivumId(azonosito))
     return max((j for j in jeloltek if j.csoport_versszam), key=lambda j: j.csoport_versszam).igehely.kod
+
+
+class Szamlalo(unittest.TestCase):
+    """A `naplok/F241_KI23_26_szamlalo.py` `dontetlen()`-je ideiglenes könyvtárban, kis táblákkal (DT-F241dmk 2.)."""
+
+    TABLAK = {
+        'adat/elofordulasok.tsv': ['id\tigehely', 'X-001\tA 1:1'],
+        'naplok/F123_teljesseg_X-001.tsv': ['halo\tigehely', 'a\tA 1:1', 'a\tA 1:2', 'a\tA 1:3'],
+        'naplok/F123_teljesseg_X-001_blokkok.tsv': ['halo\tblokk\tigehely', 'a\tx\tA 1:2', 'a\tx\tA 1:3'],
+    }
+    CSOPORTSOR = 'X-001\tA 1:2\tlista (halo=a, blokk=x), t\telofordulas'
+
+    def _szam(self, jeloltsorok):
+        spec = importlib.util.spec_from_file_location(
+            'f241_szamlalo', os.path.join(kozos.GYOKER, 'naplok', 'F241_KI23_26_szamlalo.py'))
+        modul = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modul)
+        tablak = dict(self.TABLAK)
+        tablak['adat/jeloltek.tsv'] = ['id\tigehely\tforras_kereses\tjelolt_tipus'] + jeloltsorok
+        itt = os.getcwd()
+        with tempfile.TemporaryDirectory() as konyvtar:
+            for ut, sorok in tablak.items():
+                os.makedirs(os.path.dirname(os.path.join(konyvtar, ut)), exist_ok=True)
+                with io.open(os.path.join(konyvtar, ut), 'w', encoding='utf-8', newline='') as f:
+                    f.write('\n'.join(sorok) + '\n')
+            os.chdir(konyvtar)
+            try:
+                return modul.dontetlen()
+            finally:
+                os.chdir(itt)
+
+    def test_elvett_csoportdontes_szamit(self):
+        self.assertEqual(self._szam([self.CSOPORTSOR]), [])
+        self.assertEqual(self._szam([]), [('X-001', 'A 1:2'), ('X-001', 'A 1:3')])
 
 
 class Hivatkozas(unittest.TestCase):
