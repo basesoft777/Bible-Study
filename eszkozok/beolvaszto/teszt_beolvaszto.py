@@ -2023,6 +2023,22 @@ def test_szf_feloldott_szamu_idegen_lanc():
         tabla(jo)
         _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor, sor.replace('DT7', 'DT8')])
         _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')   # ellentmondó napló: nincs feloldás
+        for vegleges in ('DT7 (hamis allitas)', 'N7'):              # hibás alakú pár: a cella vele átírva is bukás
+            hibas = sor.replace('DT7', vegleges)
+            tabla(jo.replace('DT7', vegleges))
+            _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, hibas])
+            _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+            tabla(jo)
+            _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor, hibas])
+            _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')   # egy hibás sor az egész helyőrzőt kizárja
+        _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor])
+        tabla(jo.replace('beta ', 'beta  '))                        # a szóközeltérés is eltérés
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+        _ir(g, 'adat/szamkiosztas_naplo.tsv', [fej, sor, sor.replace('DT-F9ab', 'DT-F9abc').replace('DT7', 'DT8')])
+        tabla(jo)                                                   # részben feloldott cella
+        _allit(cli(g, 'utomeres', naplo_ut(g)), 1, 'nem áll elő')
+        tabla(jo.replace('DT-F9abc', 'DT8'))
+        var(*cli(g, 'utomeres', naplo_ut(g)))
 
 
 def test_v11_idegen_lanc_tanuja():

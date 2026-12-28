@@ -3384,15 +3384,20 @@ def idegen_hatasok(gyoker, naplo_ut, alap, nevek):
 
 
 def szamfeloldas(gyoker):
-    """{helyőrző: végleges szám} a számkiosztás naplójából; hiányzó fájlnál üres. A két különböző végleges számmal álló
-    helyőrző nem oldható fel (kimarad)."""
+    """{helyőrző: végleges szám} a számkiosztás naplójából; hiányzó fájlnál üres. Csak a teljes alakú pár számít: a
+    helyőrző a számkiosztó mintájára teljesen illik, a végleges érték ugyanaz a fajta és szám. Nem oldható fel (kimarad)
+    a két különböző végleges számmal álló és az a helyőrző, amelynek akár egy sora hibás alakú."""
     b = fajl_bajtok(os.path.join(gyoker, *SZAMKIOSZTAS.NAPLO_FAJL.split('/')))
-    szamok = collections.defaultdict(set)
+    szamok, hibas = collections.defaultdict(set), set()
     for sor in (b or b'').decode('utf-8').split('\n')[1:]:
         m = sor.rstrip('\r').split('\t')
-        if len(m) >= 2 and m[0] and m[1]:
-            szamok[m[0]].add(m[1])
-    return {h: min(v) for h, v in szamok.items() if len(v) == 1}
+        helyorzo, vegleges = m[0], m[1] if len(m) > 1 else ''
+        fajta = next((f for f, minta in SZAMKIOSZTAS.HELYORZO.items() if minta.fullmatch(helyorzo)), None)
+        if fajta and re.fullmatch(fajta + '[0-9]+', vegleges):
+            szamok[helyorzo].add(vegleges)
+        else:
+            hibas.add(helyorzo.strip())     # a szóközzel elcsúszott kulcs is a helyőrző hibás sora
+    return {h: min(v) for h, v in szamok.items() if len(v) == 1 and h not in hibas}
 
 
 def feloldott(szoveg, terkep):

@@ -5,7 +5,8 @@ mező, összesen 20 cella. A sorok nem a tanúkapun mentek át (a magyar doménn
 
 - pontosan a `beolvaszt.py` `SDBH_NEV_KULCSOK` × `SDBH_NEV_MEZOK` 20 cellája áll benne, mindegyik egyszer, `csere` sorként;
 - a húsz (kulcs, mező, régi, új) lenyomata itt rögzített: a naplóval és a táblával együtt átírt érték is bukás;
-- a `regi` az `alap` commit teljes cellája, és a visszajátszás után az alapbeli SDBH-sorok bájtra a mai tábla sorai.
+- a `regi` az `alap` commit teljes cellája, és a visszajátszás után az alapbeli SDBH-sorok a mai tábla sorai: nyers
+  alakban, vagy a számkiosztás naplója szerint minden feloldható helyőrzőjükben feloldva (DT-F241dog).
 
 Bővítés vagy visszavonás csak új döntéssel, a lenyomat átírásával lehetséges.
 
@@ -220,6 +221,33 @@ class Szukites(unittest.TestCase):
         tabla_feloldva('lásd DT7')                                  # ellentmondó napló: nem oldódik fel
         self.ir('adat/szamkiosztas_naplo.tsv', '\n'.join([fej, sor, sor.replace('DT7', 'DT8')]) + '\n')
         self.assertIn('eltér a naplótól', orzo_hiba(self.g, lista))
+
+    def test_szamfeloldas_szigoru(self):
+        regi_uj = 'lásd DT-F9ab és DT-F9ac'
+        self.sorok = self.cserelve('forditas_hu', uj=regi_uj)
+        self.naplo_ir(self.sorok)
+        lista = lenyomat(self.sorok)
+        self.tabla_ir('uj')
+        with open(_ut(self.g, B.FORDITASOK), encoding='utf-8', newline='') as f:
+            eredeti = f.read()
+        self.assertEqual(eredeti.count(regi_uj), 1)
+
+        def proba(cella, *sorok):
+            self.ir(B.FORDITASOK, eredeti.replace(regi_uj, cella))
+            self.ir('adat/szamkiosztas_naplo.tsv', '\n'.join(['helyorzo\tvegleges\tdatum\tforras'] + [
+                '%s\t%s\t2026-12-28\tszamkiosztas.py' % s for s in sorok]) + '\n')
+            return orzo_hiba(self.g, lista)
+
+        a, b = ('DT-F9ab', 'DT7'), ('DT-F9ac', 'DT8')
+        self.assertIsNone(proba('lásd DT7 és DT8', a, b))
+        self.assertIn('eltér a naplótól', proba('lásd DT7 és DT-F9ac', a, b))     # részben feloldott cella
+        self.assertIn('eltér a naplótól', proba('lásd  DT7 és DT8', a, b))        # szóközeltérés
+        self.assertIn('eltér a naplótól', proba('lásd DT7 és DT8 ', a, b))
+        for vegleges in ('DT7 (hamis allitas)', 'N7', ' DT7', 'DT7 ', 'DT', ''):
+            rossz = ('DT-F9ab', vegleges)
+            cella = 'lásd %s és DT8' % vegleges
+            self.assertIn('eltér a naplótól', proba(cella, rossz, b), vegleges)
+            self.assertIn('eltér a naplótól', proba('lásd DT7 és DT8', a, rossz, b), vegleges)
 
     def test_ketlap_es_mas_lanc(self):
         k = sorted(B.SDBH_NEV_KULCSOK)[0]
