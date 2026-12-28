@@ -2212,6 +2212,12 @@ class E34Teszt(unittest.TestCase):
         t = self._fut('„kihirdetem az én nevemet” (Ézs 99:1)')
         self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
 
+    def test_fejezet_hivatkozas_nem_megnevezett_hely(self):
+        t = self._fut('„mely szépek a hegyeken” (Ézs 52)', kiadott=True)
+        self.assertEqual([x.szint for x in t], ['HIBA'])
+        self.assertIn('PROBA-001 | Ézs 52:6 --', t[0].reszlet)
+        self.assertEqual(self._fut('„megismeri az én népem” (Ézs 52)', kiadott=True), [])
+
     def test_megnevezett_hely_az_eles_karolival(self):
         with open(os.path.join(SZ.ROOT, *SZ.E34_KAROLI.split('/')), encoding='utf-8') as f:
             karoli = f.read()
