@@ -41,7 +41,7 @@ b	adat/bdb_szakaszok.tsv	36621	68abf478c1406938b6615fe61eee9c791aa5d241
 b	adat/bdb_szakasz_hu.tsv	36621	b8fc05891b044989045fb88b9c19a6bc2e5c8c4d
 b	adat/bdb_vers_jelentes.tsv	162054	a6f2c081a4a3e821a35811259fb208c24acecd13
 b	adat/szotar_hu_javitas.tsv	266	5e3d51fc913fa808d6019ac71ec260219d779e92
-b	adat/javitosor_ok.tsv	175	ff2b7c6a6b4e7c83b52745878960ca93cd3e1ede
+b	adat/javitosor_ok.tsv	190	4c5aab8620e98df981078c16bc5d13fc74c6da53
 b	adat/szotar_szakasz_cimke.tsv	62	7b0dbb8e35486e80618881d9a1ea987a7d88341f
 b	adat/lapgen_sablonok.tsv	1193	b5626fbc77842608aa15a7a349cb0c5632b84b6b
 b	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	621	50cb1545a86cba482ff0fa8d0c695c8140127d7c
@@ -68,7 +68,7 @@ c	adat/bdb_szakaszok.tsv	36621	dfd710c3b58e31dd0ee20252ee4a4550eee4434f
 c	adat/bdb_szakasz_hu.tsv	36621	ef862cef971134ec9d917be3167620f92ded04eb
 c	adat/bdb_vers_jelentes.tsv	162054	79444cb2c227501dd0f8c364e2f1d16bb39bd5c1
 c	adat/szotar_hu_javitas.tsv	226	3ac9bd7b9206905028617d8ac5d18b30f179633f
-c	adat/javitosor_ok.tsv	136	55d607888bdca29294fe3b31687193812cf77cd3
+c	adat/javitosor_ok.tsv	151	862fa3de8a65c7bf4cc467f284aec7400258984c
 c	adat/szotar_szakasz_cimke.tsv	62	7b0dbb8e35486e80618881d9a1ea987a7d88341f
 c	adat/lapgen_sablonok.tsv	1193	b5626fbc77842608aa15a7a349cb0c5632b84b6b
 c	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	590	2a43eb30d2489516fe6dd02f27e131ab54f4dd93
@@ -95,7 +95,7 @@ jel1	adat/bdb_szakaszok.tsv	36621	dfd710c3b58e31dd0ee20252ee4a4550eee4434f
 jel1	adat/bdb_szakasz_hu.tsv	36621	ef862cef971134ec9d917be3167620f92ded04eb
 jel1	adat/bdb_vers_jelentes.tsv	162054	a81a94b469127764bfca9247ae36be8dc64f8f59
 jel1	adat/szotar_hu_javitas.tsv	226	3ac9bd7b9206905028617d8ac5d18b30f179633f
-jel1	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+jel1	adat/javitosor_ok.tsv	150	d86079c9bc7ba8da00c2d5f210b5f8dda61627f0
 jel1	adat/szotar_szakasz_cimke.tsv	63	f0e555eeb9943646abab61eaa75d936d4277f7dd
 jel1	adat/lapgen_sablonok.tsv	1193	b5626fbc77842608aa15a7a349cb0c5632b84b6b
 jel1	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	590	2a43eb30d2489516fe6dd02f27e131ab54f4dd93
@@ -122,7 +122,7 @@ jel2	adat/bdb_szakaszok.tsv	36621	de91e5251cdb1ad509595133b0f9c3914fe5f4b3
 jel2	adat/bdb_szakasz_hu.tsv	36621	efdf50b100112fb1854eb7b110679a81649e67b5
 jel2	adat/bdb_vers_jelentes.tsv	162054	a81a94b469127764bfca9247ae36be8dc64f8f59
 jel2	adat/szotar_hu_javitas.tsv	226	3ac9bd7b9206905028617d8ac5d18b30f179633f
-jel2	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+jel2	adat/javitosor_ok.tsv	150	d86079c9bc7ba8da00c2d5f210b5f8dda61627f0
 jel2	adat/szotar_szakasz_cimke.tsv	63	f0e555eeb9943646abab61eaa75d936d4277f7dd
 jel2	adat/lapgen_sablonok.tsv	1193	b5626fbc77842608aa15a7a349cb0c5632b84b6b
 jel2	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	590	2a43eb30d2489516fe6dd02f27e131ab54f4dd93
@@ -149,7 +149,7 @@ jel3	adat/bdb_szakaszok.tsv	36621	29fdb2f6e13e7cf2568111d1458c5598b01f5290
 jel3	adat/bdb_szakasz_hu.tsv	36621	a3cca621a6086ad0cb4dde6fdcb271c63ae401ea
 jel3	adat/bdb_vers_jelentes.tsv	162054	a81a94b469127764bfca9247ae36be8dc64f8f59
 jel3	adat/szotar_hu_javitas.tsv	226	52da0836bc0ffacafe95ace345a44bb0b5b1ab89
-jel3	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+jel3	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
 jel3	adat/szotar_szakasz_cimke.tsv	63	f0e555eeb9943646abab61eaa75d936d4277f7dd
 jel3	adat/lapgen_sablonok.tsv	1193	b5626fbc77842608aa15a7a349cb0c5632b84b6b
 jel3	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520
@@ -176,7 +176,7 @@ jel4	adat/bdb_szakaszok.tsv	36621	dd23ed92d71ce8dad49e63bbae46f2e1a7a5f9d5
 jel4	adat/bdb_szakasz_hu.tsv	36621	3e5f0c25ba16bff115a391f4abdfcce033ebb09e
 jel4	adat/bdb_vers_jelentes.tsv	162054	a81a94b469127764bfca9247ae36be8dc64f8f59
 jel4	adat/szotar_hu_javitas.tsv	226	52da0836bc0ffacafe95ace345a44bb0b5b1ab89
-jel4	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+jel4	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
 jel4	adat/szotar_szakasz_cimke.tsv	63	f0e555eeb9943646abab61eaa75d936d4277f7dd
 jel4	adat/lapgen_sablonok.tsv	1193	b5626fbc77842608aa15a7a349cb0c5632b84b6b
 jel4	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520
@@ -203,7 +203,7 @@ okok	adat/bdb_szakaszok.tsv	36621	94b249648580f14bdff42cb418c3d3b1db8a4eb4
 okok	adat/bdb_szakasz_hu.tsv	36621	832d1ac4534157445e3efd3f2144d115f290a8d7
 okok	adat/bdb_vers_jelentes.tsv	162054	cb03f37dcfb2faf9f79d986adc8216fa4e585699
 okok	adat/szotar_hu_javitas.tsv	226	52da0836bc0ffacafe95ace345a44bb0b5b1ab89
-okok	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+okok	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
 okok	adat/szotar_szakasz_cimke.tsv	63	f0e555eeb9943646abab61eaa75d936d4277f7dd
 okok	adat/lapgen_sablonok.tsv	1193	537410e7609275e8cea812940900fe8d0b634b49
 okok	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520
@@ -230,7 +230,7 @@ jeloles	adat/bdb_szakaszok.tsv	36621	366c1ec3f846711a264c0f61fe44ca89f0597e2c
 jeloles	adat/bdb_szakasz_hu.tsv	36621	8e49d51c37eb15ad6b72bcc90acea2868c139261
 jeloles	adat/bdb_vers_jelentes.tsv	162054	fda930ad3b3060e1e434aa4b0202eb5f564627fc
 jeloles	adat/szotar_hu_javitas.tsv	226	9e62e4efc3c5077a67931f536361725afe4a4a73
-jeloles	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+jeloles	adat/javitosor_ok.tsv	152	74f847deabee109ebf03a3341e5dcad78336db57
 jeloles	adat/szotar_szakasz_cimke.tsv	63	3c0c87c1139478923c92a86d3fb520ef78b50966
 jeloles	adat/lapgen_sablonok.tsv	1193	537410e7609275e8cea812940900fe8d0b634b49
 jeloles	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520
@@ -257,7 +257,7 @@ ismert	adat/bdb_szakaszok.tsv	36621	3b93109c67636e6c9b1ce6a2d2de747ac0bcbc7d
 ismert	adat/bdb_szakasz_hu.tsv	36621	6ae517e2a2aca6a188a45a008b8cbd4d998e4a0c
 ismert	adat/bdb_vers_jelentes.tsv	162054	022616afc9a36bdbe5796ac786503608ad68f57d
 ismert	adat/szotar_hu_javitas.tsv	226	52da0836bc0ffacafe95ace345a44bb0b5b1ab89
-ismert	adat/javitosor_ok.tsv	135	b9cbfb9b32c7a249b6ef1e50bcc735a6cf6a1b9c
+ismert	adat/javitosor_ok.tsv	151	78b213d3ac9d6a65c517f9ae5adc6d3ae59adff9
 ismert	adat/szotar_szakasz_cimke.tsv	63	3c0c87c1139478923c92a86d3fb520ef78b50966
 ismert	adat/lapgen_sablonok.tsv	1193	537410e7609275e8cea812940900fe8d0b634b49
 ismert	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv	607	b8166234e07c62bdf035b8ad1d303c1f1e636520
