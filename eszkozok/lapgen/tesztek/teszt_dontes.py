@@ -5,11 +5,13 @@ A valós adaton futó tesztek a két mintalap modelljét számolják (a modul sz
 import dataclasses
 import datetime
 import unittest
+from unittest import mock
 
 import kozos
 from kozos import MINTALAPOK, alap_minirepo, tsv
 from lapgen import bemenet, fo
 from lapgen.bemenet import dontes as dontes_be
+from lapgen.bemenet import kereszthiv as KB
 from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizarasok, vizsgalat
 from lapgen.szoveg import Belso, Horgony, Igehely, MotivumId, SablonHiba, SablonSor, cim_horgony, kiiras, sablon
@@ -190,7 +192,9 @@ class Dontesnaplo(unittest.TestCase):
                        ('MASIK-001', 'D 1:1', 'kézi', 'elutasítva', 'más', 'elofordulas'))
         repo = alap_minirepo(jegyzek_sorok=[('B04', 'adat/j.tsv', 'jeloltek') + _J], tovabbi={'adat/j.tsv': jeloltek})
         self.addCleanup(repo.torol)
-        cs, egyedi = dontes_be.b04_jeloltek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
+        # a mini-repóban nincs kereszthivatkozás-tábla: a kihagyás (F241-KI23.26, teszt_kereszthiv) itt nem vizsgált
+        with mock.patch.object(KB, 'jelolt_kimarad', return_value=False):
+            cs, egyedi = dontes_be.b04_jeloltek(bemenet.Bemenet(repo.gyoker), MotivumId('PROBA-001'))
         self.assertEqual((cs.csoport_versszam, cs.osszesito_versszam, cs.lista_oszlop, cs.lista_blokk, cs.lista_halo),
                          (3, 3, 'blokk', 'H0001', 'nf'))
         self.assertEqual((cs.dontes, cs.ajanlas, cs.indoklas.ertek),

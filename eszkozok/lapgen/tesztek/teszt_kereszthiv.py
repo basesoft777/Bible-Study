@@ -13,6 +13,7 @@ import unittest
 import kozos
 from kozos import alap_minirepo
 from lapgen import bemenet, fo, motivum_id
+from lapgen.bemenet import dontes as D
 from lapgen.bemenet import kereszthiv as KB
 from lapgen.bemenet.nyelv import ok_cellaalakok
 from lapgen.megjelenites.md.iro import MEGJEGYZES
@@ -86,7 +87,7 @@ class Szamok(unittest.TestCase):
         m = modell('ISTENTISZT-001')
         self.assertEqual((m.n, len(m.helyek), m.osszes), (20, 8, 19))
         mi = m.minosites
-        self.assertEqual((len(mi.parok), mi.erintett, len(mi.jeloltek), mi.fok), (9, 7, 61, KH.MegerositesFok.KOZEPES))
+        self.assertEqual((len(mi.parok), mi.erintett, len(mi.jeloltek), mi.fok), (9, 7, 45, KH.MegerositesFok.KOZEPES))
         KH.kapu(m)
 
     def test_a_tsk_utalasok_csokkeno_szavazatszam_szerint_allnak(self):
@@ -262,9 +263,16 @@ class MiertMondat(unittest.TestCase):
         self.assertIn('(olvasói szavazat: 21)', self._m('TSK 1Móz 6:5 (20, 21)', 'Préd 9:5'))
 
     def test_karoli_tars(self):
+        from unittest import mock
+        with mock.patch.object(KH.kh_be, 'karoli_igazolja', return_value=True):
+            szoveg = self._m('TSK 1Móz 6:5 (20, 21); Károli-KH is', 'Préd 7:29')
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 20; a '
+                                 'Károli-kereszthivatkozások között is szerepel).')
+
+    def test_karoli_tars_igazolas_nelkul_nem_allit_karolit(self):
+        # F241-KI23.26: a közös Károli-tábla nem igazolja (1Móz 6:5 → Préd 7:29), a mellékmondat elmarad
         self.assertEqual(self._m('TSK 1Móz 6:5 (20, 21); Károli-KH is', 'Préd 7:29'),
-                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 20; a '
-                         'Károli-kereszthivatkozások között is szerepel).')
+                         'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:5 (olvasói szavazat: 20).')
 
     def test_celhellyel(self):
         self.assertEqual(self._m('TSK 1Krón 16:8 → Zsolt 105:15 (22)', 'Zsolt 105:15'),
@@ -335,7 +343,9 @@ class MiertMondat(unittest.TestCase):
         self.assertNotIn('\u2212', self._m('TSK 1Móz 6:5 (1)', 'Préd 7:29'))
 
     def test_karoli_tars_szavazat_nelkul_is_marad(self):
-        szoveg = self._parokkal(((3, 5), (4,)), 'TSK 1Móz 6:12, 6:13 (3, 4, 2); Károli-KH is')
+        from unittest import mock
+        with mock.patch.object(KH.kh_be, 'karoli_igazolja', return_value=True):
+            szoveg = self._parokkal(((3, 5), (4,)), 'TSK 1Móz 6:12, 6:13 (3, 4, 2); Károli-KH is')
         self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: az 1Móz 6:12 és 6:13 (a '
                                  'Károli-kereszthivatkozások között is szerepel).')
 
@@ -404,17 +414,22 @@ class CimkeEsKapu(unittest.TestCase):
         szoveg, m = self._modell('TSK/Károli-KH ApCsel 9:21', 'Gal 1:23', (), True)
         self.assertEqual(szoveg, 'A Károli-fordítás kereszthivatkozása innen: az ApCsel 9:21.')
 
-    def test_egyik_sem_igazolja_forrashely_nelkuli_vegyes_alak(self):
-        szoveg, m = self._modell('TSK/Károli-KH ApCsel 9:14', 'Jón 1:5', (), False)
-        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása.')
-        self.assertEqual(m.forrasok, ())
+    def test_egyik_sem_igazolja_a_kapu_megall(self):
+        # F241-KI23.26: forráshely nélküli, hamis mondat nem készülhet (az ilyen sort a döntésnapló-réteg kihagyja)
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        with self.assertRaises(KapuHiba):
+            self._modell('TSK/Károli-KH ApCsel 9:14', 'Jón 1:5', (), False)
+
+    def test_csak_karoli_jeloles_csak_a_tsk_igazolja_tsk_cimke(self):
+        szoveg, _m = self._modell('Károli-KH Zef 3:9', 'Zsolt 113:3', (15,), False)
+        self.assertEqual(szoveg, 'A Treasury of Scripture Knowledge utalása innen: a Sof 3:9 (olvasói szavazat: 15).')
 
     def test_karoli_cella_igazolt_es_nem_igazolt(self):
         szoveg, _m = self._modell('Károli-KH ApCsel 2:21', '1Móz 25:21', (), True)
         self.assertEqual(szoveg, 'A Károli-fordítás kereszthivatkozása innen: az ApCsel 2:21.')
-        szoveg, m = self._modell('Károli-KH ApCsel 2:21', '1Móz 25:21', (), False)
-        self.assertEqual(szoveg, 'A Károli-fordítás kereszthivatkozása.')
-        self.assertEqual(m.forrasok, ())
+        from lapgen.szamitas.vizsgalat import KapuHiba
+        with self.assertRaises(KapuHiba):
+            self._modell('Károli-KH ApCsel 2:21', '1Móz 25:21', (), False)
 
     def test_a_kapu_igazolt_esetben_atmegy_nem_igazoltban_bukik(self):
         from types import SimpleNamespace
@@ -436,6 +451,99 @@ class CimkeEsKapu(unittest.TestCase):
                 else:
                     with self.assertRaises(KapuHiba, msg=(fajta, tsk, kar)):
                         KH._forras_kapu(self.b, m, ['Préd 7:29'])
+
+
+class ElvetettUtalas(unittest.TestCase):
+    """F241-KI23.26: a sem a Károli-KH megerősített szintje, sem a TSK által nem igazolt utalású jelöltsor nem jelenik
+    meg a lapon (sor, indok, összeg); a döntés a közös táblákból számol, a `jeloltek.tsv` utótagja dokumentál."""
+
+    JEL = ' | elvetett_utalas='
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = bemenet.Bemenet(kozos.GYOKER)
+        cls.konyvek = bemenet.b63_konyvek(cls.b)
+        nyers = cls.b._tabla('B04', oszlopok=('id', 'igehely', 'forras_kereses', 'jelolt_tipus'))
+        cls.i = {o: nyers.oszlop(o) for o in ('id', 'igehely', 'forras_kereses', 'jelolt_tipus')}
+        cls.nyers = nyers
+        cls.nyers_db = len(nyers.sorok)
+        cls.szurt = D.jeloltnaplo_tabla(cls.b)
+
+    def _ajanlas_sorok(self, tabla):
+        """(id, igehely, a jelölés) a kereszthivatkozásból jött előfordulás-sorokra, minden motívumon."""
+        for s in tabla.sorok:
+            fo = s[self.i['forras_kereses']].split(' | ')[0]
+            fo = KB._NAPLO_RX.split(fo.strip())[0].strip()
+            if s[self.i['jelolt_tipus']] == 'elofordulas' and KB.ajanlasbol(fo):
+                yield s[self.i['id']], s[self.i['igehely']], KB._ajanlas(fo, self.konyvek)
+
+    def test_minden_motivumon_a_karoli_indok_a_kozos_tabla_megerositett_szintjen_all(self):
+        from lapgen.szoveg import Igehely
+        hibak, motivumok = [], set()
+        for mid, hely, a in self._ajanlas_sorok(self.szurt):
+            motivumok.add(mid)
+            m = KH.ajanlas_miert(a, self.b, Igehely(hely))
+            if m.fajta in (KB.AjanlasFajta.KAROLI, KB.AjanlasFajta.TSK_KAROLI) or m.karoli_is:
+                vk = D.tartomany_versei(hely)
+                if not m.forrasok or not any(KB.karoli_igazolja(self.b, f, vk) for f in m.forrasok):
+                    hibak.append((mid, hely, m.fajta.name))
+        self.assertEqual(hibak, [])
+        self.assertTrue({'ISTENTISZT-001', 'HAMART-001', 'MENNY-001'} <= motivumok, sorted(motivumok))
+
+    def test_a_jeloles_es_a_szamitas_mindket_iranyban_egyezik(self):
+        jelolt = {(s[self.i['id']], s[self.i['igehely']]) for s in self.nyers.sorok
+                  if self.JEL in s[self.i['forras_kereses']]}
+        maradt = {(s[self.i['id']], s[self.i['igehely']], s[self.i['jelolt_tipus']]) for s in self.szurt.sorok}
+        kimaradt = {(s[self.i['id']], s[self.i['igehely']]) for s in self.nyers.sorok
+                    if (s[self.i['id']], s[self.i['igehely']], s[self.i['jelolt_tipus']]) not in maradt}
+        self.assertEqual(jelolt, kimaradt)
+        self.assertTrue(jelolt)
+
+    def test_a_kozos_tabla_nem_modosul_es_a_jeloles_az_ajanlast_nem_valtoztatja(self):
+        self.assertEqual(len(self.nyers.sorok), self.nyers_db)
+        self.assertLess(len(self.szurt.sorok), self.nyers_db)
+        jeloltek = 0
+        for s in self.nyers.sorok:
+            forras = s[self.i['forras_kereses']]
+            if self.JEL not in forras:
+                continue
+            jeloltek += 1
+            fo = forras.split(' | ')[0]
+            a, b_ = KB._ajanlas(fo, self.konyvek, forras), KB._ajanlas(fo, self.konyvek, forras.split(self.JEL)[0])
+            self.assertEqual([getattr(a, m) for m in a.__slots__], [getattr(b_, m) for m in b_.__slots__])
+        self.assertTrue(jeloltek)
+
+    def test_egyik_lap_modelljeben_sincs_elvetett_utalas(self):
+        from lapgen.bemenet import vizsgalt as V
+        for azonosito in ('ISTENTISZT-001', 'HAMART-001'):
+            kimaradt = {s[self.i['igehely']] for s in self.nyers.sorok
+                        if s[self.i['id']] == azonosito and self.JEL in s[self.i['forras_kereses']]}
+            motivum = MotivumId(azonosito)
+            helyek = {j.igehely.kod for j in KB.kereszthiv_jeloltek(self.b, motivum)}
+            helyek |= {v.igehely.kod for v in V.vizsgalt_sorok(self.b, motivum)}
+            helyek |= {j.igehely.kod for j in D.b04_jeloltek(self.b, motivum)}
+            self.assertFalse(helyek & kimaradt, azonosito)
+
+    def test_a_3_szakasz_forrascsoportjai_az_igazolo_gyujtemeny_szerint_es_osszeadodnak(self):
+        from lapgen.ertekek import VizsgaltCsoport as C
+        from lapgen.szamitas import kizart as KZ
+        m = KZ.kapu(KZ.szamit(_Korny('ISTENTISZT-001')))
+        db = dict(m.forrasok)
+        self.assertEqual((db[C.TSK], db[C.KAROLI]), (25, 20))
+        self.assertEqual(sum(db.values()), m.egyen + m.csoport + m.nyitva)
+
+    def test_jeloletlen_igazolatlan_sor_kimarad_es_cellaja_nem_keszulhet(self):
+        from unittest import mock
+        forras = 'Károli-KH ApCsel 2:21'
+        with mock.patch.object(KB, 'tsk_par_szavazatok', return_value=((),)), \
+                mock.patch.object(KB, 'b43_karoli_kh', return_value=((), 0)):
+            self.assertTrue(KB.jelolt_kimarad(self.b, forras, '1Móz 25:21'))
+            self.assertFalse(KB.jelolt_kimarad(self.b, 'scan H7121', '1Móz 25:21'))
+
+    def test_a_lap_konyvalakja_a_tsk_illesztest_nem_veszti_el(self):
+        # a TSK-tábla a Siralmakat `Sir` alakban tartja, a döntésnapló `JSir` alakban
+        from lapgen.szoveg import Igehely
+        self.assertTrue(KB.tsk_par_szavazatok(self.b, (Igehely('Ézs 34:11'),), ('JSir 2:8',))[0])
 
 
 class Indoklas(unittest.TestCase):

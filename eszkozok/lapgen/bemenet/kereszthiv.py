@@ -164,16 +164,21 @@ def b44_tsk(b, vers, kuszob):
 def tsk_par_szavazatok(b, forrasok, vers_kodok):
     """B44 — a forráshelyek → a sor verse(i) párjainak szavazatai a TSK-táblából, forráshelyenként a tábla sorrendjében:
     ({forráshely} -> a pár szavazatai). A lapon csak ez állhat szavazatként és darabszámként (F284, 1. ellenőrzés 1.);
-    a nem szereplő pár üres listát ad. A tábla Károli-kulcsra váltva, mint a `b44_tsk`-ban."""
+    a nem szereplő pár üres listát ad. A tábla Károli-kulcsra váltva, mint a `b44_tsk`-ban. A hívó a lap könyvalakját
+    is adhatja (`JSir 2:8`): a táblák adat-alakjára (`Sir 2:8`) váltva illeszt, különben az igazolt pár elveszne
+    (F241-KI23.26)."""
     megf = _megfeleltetes(b)
+    konyvek = b63_konyvek(b)
+    versek = tuple(konyvek.adat_kod(v) for v in vers_kodok)
     index = b.egyszer('B44', lambda: _tsk_epit(b))
     ki = []
     for forras in forrasok:
-        kjv = megf.karoli_kjv(forras.kod)
+        kod = konyvek.adat_kod(forras.kod)
+        kjv = megf.karoli_kjv(kod)
         szavazatok = []
-        if kjv is not None and forras.kod in megf.kjv_karoli(kjv):
+        if kjv is not None and kod in megf.kjv_karoli(kjv):
             for cel_kjv, szavazat in index.get(kjv, ()):
-                if any(v in megf.kjv_karoli(cel_kjv) for v in vers_kodok):
+                if any(v in megf.kjv_karoli(cel_kjv) for v in versek):
                     szavazatok.append(szavazat)
         ki.append(tuple(szavazatok))
     return tuple(ki)
@@ -248,6 +253,13 @@ def b43_karoli_kh(b, vers):
     step = konyvek.step_vers(vers)
     return (tuple(Utalas(_kh_cel(konyvek, cel, megj), Gyujtemeny.KAROLI) for cel, megj in kh.sorok.get(step, ())),
             kh.elvetett.get(step, 0))
+
+
+def karoli_igazolja(b, forras, vers_kodok):
+    """A Károli-KH megerősített sorai (B43 + B72, a lap Károli-kereszthivatkozásainak bemenete) szerint a forráshelyről
+    (tartomány-célnál is) mutat utalás a sor verse(i) valamelyikére."""
+    utalasok, _elvetett = b43_karoli_kh(b, forras)
+    return any(v in dontes_be.tartomany_versei(u.cel.kod) for u in utalasok for v in vers_kodok)
 
 
 # --- B04: a kereszthivatkozásból vizsgált helyek ------------------------------------------------------------------
@@ -403,6 +415,23 @@ def _ajanlas(fo, konyvek, forras=''):
     if fo.startswith(_ELOTAG_KAROLI):
         return Ajanlas(AjanlasFajta.KAROLI, (elso,) if elso else ())
     raise BemenetHiba('B04: a kereszthivatkozásos jelölés forrása nem értelmezhető: %s' % fo[:120])
+
+
+def jelolt_kimarad(b, forras_mezo, igehely_kod):
+    """Igaz, ha a döntésnapló sora a lapon nem jelenik meg (F241-KI23.26): a jelölést kereszthivatkozás hozta
+    (Károli-érintettséggel vagy megnevezett forrásverssel), és azt egyik forrásversről sem igazolja sem a Károli-KH
+    megerősített szintje, sem a TSK. A döntés a közös táblákból számol, a sor régi jelöléséből és a `forras_kereses`
+    dokumentáló utótagjából soha."""
+    fo = _NAPLO_RX.split(forras_mezo.split(_MEZO_ELVALASZTO)[0].strip())[0].strip()
+    if not ajanlasbol(fo):
+        return False
+    a = _ajanlas(fo, b63_konyvek(b), forras_mezo)
+    karoli_erintett = a.fajta in (AjanlasFajta.KAROLI, AjanlasFajta.TSK_KAROLI) or a.karoli_is
+    if not a.forrasok:
+        return karoli_erintett
+    vers_kodok = dontes_be.tartomany_versei(igehely_kod.strip())
+    return not any(karoli_igazolja(b, f, vers_kodok) or tsk_par_szavazatok(b, (f,), vers_kodok)[0]
+                   for f in a.forrasok)
 
 
 def nem_olvasoi(szoveg):

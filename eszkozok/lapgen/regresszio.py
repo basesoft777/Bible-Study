@@ -657,7 +657,8 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
     is álló vers az előbb álló csoportnál; az egyenként elbírált vers, ha a motívumhoz tartozik, nem számít."""
     jeloltek = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
                 if r['id'] == motivum and r.get('jelolt_tipus') == 'elofordulas'
-                and r['dontes'] in ('elutasítva', 'nyitva')]
+                and r['dontes'] in ('elutasítva', 'nyitva')
+                and ' | elvetett_utalas=' not in r['forras_kereses']]   # igazolatlan utalás: nem vizsgált hely
     blokk_ut = os.path.join(gyoker, BLOKK_TSV % motivum)
     lista = _tabla_sorai(blokk_ut) if os.path.isfile(blokk_ut) else []
     kulon = {r['igehely'] for r in jeloltek

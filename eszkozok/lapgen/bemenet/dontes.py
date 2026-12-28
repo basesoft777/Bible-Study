@@ -16,7 +16,7 @@ A jelöltek és a csoportlista igehelyei a Károli-fájl kulcsai: a könyv rövi
 import re
 
 from lapgen import szokincs
-from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.bemenet.jegyzek import BemenetHiba, Tabla
 from lapgen.ertekek import Dontes  # noqa: F401 (a réteg neve is)
 from lapgen.szoveg import Igehely, SzovegHiba
 
@@ -68,8 +68,21 @@ class Jelolt:
 def jeloltnaplo_tabla(b, tovabbi=()):
     """A B04 egyetlen hozzáférési pontja (GK-01): a döntésnapló táblája a közös oszlopokkal, és a hívó által kért
     további oszlopokkal (pl. a motívumközi jelöltek `cel_id` mezője). A réteg minden B04-olvasója (az
-    előfordulás-jelöltek, a kereszthivatkozásos jelöltek, a motívumközi jelöltek) ezt hívja."""
-    return b._tabla('B04', oszlopok=_JELOLT_OSZLOPOK + tuple(o for o in tovabbi if o not in _JELOLT_OSZLOPOK))
+    előfordulás-jelöltek, a kereszthivatkozásos jelöltek, a motívumközi jelöltek) ezt hívja.
+
+    Itt marad ki a lapról az a kereszthivatkozásból jött előfordulás-jelölt, amelynek utalását sem a Károli-KH
+    megerősített szintje, sem a TSK nem igazolja (`kereszthiv.jelolt_kimarad`; F241-KI23.26): a sor semelyik
+    szakaszban és összegben nem szerepel. A beolvasott tábla közös és változatlan; a szűrt tábla új objektum."""
+    tabla = b._tabla('B04', oszlopok=_JELOLT_OSZLOPOK + tuple(o for o in tovabbi if o not in _JELOLT_OSZLOPOK))
+    return b.egyszer(('B04_szurt', id(tabla)), lambda: _szurt(b, tabla))
+
+
+def _szurt(b, tabla):
+    from lapgen.bemenet import kereszthiv as kh_be   # körkörös import ellen
+    i_tipus, i_forras, i_hely = (tabla.oszlop(o) for o in ('jelolt_tipus', 'forras_kereses', 'igehely'))
+    return Tabla(tabla.fejlec, [sor for sor in tabla.sorok
+                                if sor[i_tipus] != _ELOFORDULAS_JELOLT
+                                or not kh_be.jelolt_kimarad(b, sor[i_forras], sor[i_hely])])
 
 
 def b04_jeloltek(b, motivum):

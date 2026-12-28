@@ -86,7 +86,7 @@
 - **bemenet/bdb_jelek** — a BDB-szöveg jelmagyarázata (B84; F241-KI16, D7).
   ny: BdbJel, attr_escape(), b84_bdb_jelek() · imp: bemenet/jegyzek, szoveg
 - **bemenet/dontes** — a vizsgálat döntésnaplója és a teljesség-mérés.
-  ny: tartomany_versei(), Jelolt, jeloltnaplo_tabla(), b04_jeloltek(), Ok, Okok, b56_okok(), Kereses, b05_teljesseg(), b05_versek(), Csoportlista, b06_csoportlista(), vers_igehely() · imp: bemenet/jegyzek, ertekek, szokincs, szoveg
+  ny: tartomany_versei(), Jelolt, jeloltnaplo_tabla(), b04_jeloltek(), Ok, Okok, b56_okok(), Kereses, b05_teljesseg(), b05_versek(), Csoportlista, b06_csoportlista(), vers_igehely() · imp: bemenet/jegyzek, bemenet/kereszthiv, ertekek, szokincs, szoveg
 - **bemenet/elofordulas** — a motívum előfordulás-sorai (B03) és a Károli-szöveg (B07).
   ny: ProvResz, ElofordulasBe, szopar_motivum(), b67_sajat_szavak(), b03_elofordulasok(), Karoli, b07_karoli() · imp: bemenet/jegyzek, bemenet/konyvek, ertekek, szoveg
 - **bemenet/frissesseg** — a pillanatkép-bemenetek frissességi kapui.
@@ -116,7 +116,7 @@
 - **bemenet/kartya_lap** — a 4.2 Mélységi szócikk kártyáinak tartalma (S3b: BDB; S3c: Thayer).
   ny: b58_tiltott_fordulatok(), OlvasoiSor, PontNev, HelyCsoport, Osszecsukott, AppElem, Kartya, Kornyezet, Glossza, reszletek(), szakasz_token_glossza(), sajat_cimszo_kell(), tartomany_bontas(), bdb_kartya(), thayer_kartya(), kiejtes_menet() · imp: bemenet/gerinc, bemenet/jelolt, bemenet/kartya, bemenet/thayer_versszam, szoveg
 - **bemenet/kereszthiv** — a két hagyományos kereszthivatkozás-gyűjtemény a 6. szakaszhoz és a Minősítéshez (S5).
-  ny: Utalas, b44_tsk(), tsk_par_szavazatok(), b72_karoli_kh_javitott(), b43_karoli_kh(), Ajanlas, IndokDarab, KhJelolt, ProvSor, cimke_tartalom_ismetles(), cimke_ismetles(), ajanlasbol(), naplobol(), kereszthivbol_vizsgalt(), nem_olvasoi(), nevelo_felold(), kereszthiv_jeloltek() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/konyvek, bemenet/olvasoi_indok, cimke_ismetles, ertekek, szoveg
+  ny: Utalas, b44_tsk(), tsk_par_szavazatok(), b72_karoli_kh_javitott(), b43_karoli_kh(), karoli_igazolja(), Ajanlas, IndokDarab, KhJelolt, ProvSor, cimke_tartalom_ismetles(), cimke_ismetles(), ajanlasbol(), naplobol(), kereszthivbol_vizsgalt(), jelolt_kimarad(), nem_olvasoi(), nevelo_felold(), kereszthiv_jeloltek() · imp: bemenet/dontes, bemenet/jegyzek, bemenet/konyvek, bemenet/olvasoi_indok, cimke_ismetles, ertekek, szoveg
 - **bemenet/kolofon** — a Kolofon saját bemenetei (S8d): a lap kiadásai, átnézései és javításai (B48), a modell- lektor kérdéslistája (B49), a közel-keleti határ motívumai (B50) és a közel-kele…
   ny: datum_ertek(), Kiadas, KiadasiAdatok, b48_kiadasi_adatok(), Lektor, b49_lektor(), KozelKeleti, b50_kozel_keleti(), b75_kozel_keleti_reteg() · imp: bemenet/jegyzek, ertekek, konfig
 - **bemenet/konyvek** — a könyvek rendje, szövetsége és teljes neve (B63).
