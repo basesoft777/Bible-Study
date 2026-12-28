@@ -2399,12 +2399,40 @@ def szabaly39_hatar_frissesseg(adat_dir, naplo_dir=None):
 # 0 BUKÁS (Károli-idézet, belső jel), a Döntési út számai összeadódnak, döntés nélküli vers 0, a Nave-blokk nem üres.
 # Az új szerkezetű lapon SÉRTÉS; a régi szerkezetű lapon JELENTÉS (a lap 2. kiadásának tétele: F178.3, „nem kivétel
 # és nem kézi folt”), mert a Döntési út és a kivétel nélküli mérés ott még nem áll.
-OSSZEADAS_RX = re.compile(r'\*\*Összeadás:\*\*\s*(.*?)\s=\s([\d\u202f\u00a0 ]+)\s*megvizsgált vers\. Döntés nélkül maradt '
-                          r'vers:\s*([\d\u202f\u00a0 ]+)\.')
+# A Döntési út összege (DT-F241dmo 3., K5): az 1.3 pont táblája, a lapgen sablonjának sorneveivel (`d13.*.nev`); a régi
+# „Összeadás:” mondat az új lapon nem áll.
+DONTESI_UT_OSSZES = 'Megvizsgált versek összesen'
+DONTESI_UT_TAGOK = ('Csoportosan kizárva', 'Egyenként elbírálva és elutasítva', 'A motívumhoz tartozik')
+DONTESI_UT_NYITVA = 'Döntésre vár'
+DONTESI_UT_SOR_RX = re.compile(r'(?m)^\| \*\*(.+?)\*\* \| \*\*([\d\u202f\u00a0 ]+)\*\* \|')
 
 
 def _szam(s):
     return int(re.sub(r'\D', '', s) or 0)
+
+
+def dontesi_ut_hibak(lap):
+    """[hiba]: a Döntési út 1.3 táblájában a tagok összege a megvizsgált versek száma, és nincs döntésre váró vers."""
+    m = re.search(r'(?ms)^### 1\.3\. .*?(?=^#{1,3} |\Z)', lap)
+    sorok = DONTESI_UT_SOR_RX.findall(m.group(0)) if m else []
+    if not sorok:
+        return ['a Döntési út 1.3 táblája hiányzik']
+    hibak, szamok = [], {}
+    for nev, szam in sorok:
+        if nev not in DONTESI_UT_TAGOK + (DONTESI_UT_OSSZES, DONTESI_UT_NYITVA):
+            hibak.append('a Döntési út táblájában ismeretlen sor áll: %s' % nev)
+        elif nev in szamok:
+            hibak.append('a Döntési út táblájában kétszer áll: %s' % nev)
+        szamok[nev] = _szam(szam)
+    hianyzik = [n for n in (DONTESI_UT_OSSZES,) + DONTESI_UT_TAGOK if n not in szamok]
+    if hianyzik:
+        return hibak + ['a Döntési út táblájából hiányzik: %s' % ', '.join(hianyzik)]
+    tagok = [szamok[n] for n in DONTESI_UT_TAGOK + (DONTESI_UT_NYITVA,) if n in szamok]
+    if sum(tagok) != szamok[DONTESI_UT_OSSZES]:
+        hibak.append('a Döntési út számai nem adódnak össze: %s ≠ %d' % (' + '.join(map(str, tagok)), szamok[DONTESI_UT_OSSZES]))
+    if szamok.get(DONTESI_UT_NYITVA):
+        hibak.append('döntés nélkül maradt vers: %d' % szamok[DONTESI_UT_NYITVA])
+    return hibak
 
 
 def lap_regresszio(mid, lap):
@@ -2424,16 +2452,7 @@ def lap_regresszio(mid, lap):
     elif d['arany'] < d['igehely']:
         hibak.append('az igehelyek prózája: %d hely nem kerek vagy „Funkció:” nélküli' % (d['igehely'] - d['arany']))
     if uj:
-        o = OSSZEADAS_RX.search(lap)
-        if not o:
-            hibak.append('a Döntési út összeadás-sora hiányzik')
-        else:
-            tagok = [_szam(x) for x in re.findall(r'([\d\u202f\u00a0 ]+)\s\(', o.group(1))]
-            if sum(tagok) != _szam(o.group(2)):
-                hibak.append('a Döntési út számai nem adódnak össze: %s ≠ %d' % (' + '.join(map(str, tagok)),
-                                                                                 _szam(o.group(2))))
-            if _szam(o.group(3)):
-                hibak.append('döntés nélkül maradt vers: %d' % _szam(o.group(3)))
+        hibak += dontesi_ut_hibak(lap)
     else:
         hibak.append('nincs Döntési út (régi szerkezet)')
     nave = re.search(r'(?ms)^#### (?:4\.[GHK]?)?\d+\. Tematikus index.*?(?=^#### |^### |^## )', lap)
