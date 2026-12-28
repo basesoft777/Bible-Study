@@ -131,7 +131,15 @@ SAJAT_SORNAPLOK = (
     ('karoli_kh', 'konkordancia/Karoli_kereszthivatkozasok.tsv', 'eszkozok/teszt_sornaplok.py',
      'naplok/BEOLVASZTAS/karoli_kh/naplo.tsv'),
     ('lxx_hid', 'adat/kulso/lxx_bridge.tsv', 'eszkozok/teszt_sornaplok.py', 'naplok/BEOLVASZTAS/lxx_hid/naplo.tsv'),
+    ('sdbh_nev', 'adat/forditasok.tsv', 'eszkozok/teszt_sdbh_nev.py', 'naplok/BEOLVASZTAS/sdbh_nev/naplo.tsv'),
 )
+# DT-F241dnw: négy SDBH-doménnév (DT-F241dnm) saját sornaplója. Zárt: csak ez a lánc írhat SDBH-kulcsot, csak ezt a négyet és
+# csak ezt az öt mezőt, és mást nem írhat; a húsz cella értékét az őrző teszt rögzíti. Minden más lánc SDBH-kulcsra megáll.
+SDBH_NEV_LANC = 'sdbh_nev'
+SDBH_NEV_KULCS = 'szotar=SDBH|strong=%s|entry_id=%s|jelentes_szam=domen|mezo=glosszak_hu'
+SDBH_NEV_KULCSOK = frozenset(SDBH_NEV_KULCS % x for x in (
+    ('H0779', '002001001024'), ('H2555', '002001001024'), ('H7843', '002001001024'), ('H6093', '002001001055')))
+SDBH_NEV_MEZOK = ('forditas_hu', 'allapot', 'modell', 'datum', 'megjegyzes')
 VEDELEM_UT = 'eszkozok/adatvedelem_tesztek.py'
 ELUT_CIM = '# ELUTASÍTOTT CSERÉK'
 # a `rovidites_jel` alaki szabály mért vak mintái (szabály, tábla, csoport; F241-KI23.18): csak bővülő fájl
@@ -222,8 +230,14 @@ def kulcs_bont(kulcs):
     return ki
 
 
-def tabla_csalad(tabla, kulcs):
-    """A javított tábla forráscsaládja; ismeretlen tábla (és a gyökéren kívülre mutató út) Hiba."""
+def tabla_csalad(tabla, kulcs, lanc=None):
+    """A javított tábla forráscsaládja; ismeretlen tábla (és a gyökéren kívülre mutató út) Hiba. A `lanc` csak naplósornál
+    ismert: SDBH-kulcsot kizárólag az `SDBH_NEV_LANC` vihet, és csak a zárt négyet."""
+    if lanc == SDBH_NEV_LANC:
+        if tabla != FORDITASOK or kulcs not in SDBH_NEV_KULCSOK:
+            raise Hiba('a(z) %s lánc zárt: csak a %d felsorolt SDBH-kulcsot írhatja: %s %r' % (
+                lanc, len(SDBH_NEV_KULCSOK), tabla, kulcs))
+        return 'ubs'
     if '\\' in tabla or '..' in tabla or not tabla.endswith('.tsv'):
         raise Hiba('ismeretlen tábla: %s' % tabla)
     if tabla == FORDITASOK:
@@ -2000,7 +2014,9 @@ class Allapot:
 
     def cellakulcs(self, sor):
         tabla = sor['tabla']
-        tabla_csalad(tabla, sor['kulcs'])
+        tabla_csalad(tabla, sor['kulcs'], sor.get('lanc'))
+        if sor.get('lanc') == SDBH_NEV_LANC and sor['mezo'] not in SDBH_NEV_MEZOK:
+            raise Hiba('a(z) %s lánc ezt a mezőt nem írhatja: %s' % (SDBH_NEV_LANC, sor['mezo']))
         if sor['mezo'] in kulcs_bont(sor['kulcs']):
             raise Hiba('%s: kulcsoszlop nem cserélhető: %s' % (tabla, sor['mezo']))
         if tabla == FORDITASOK and sor['mezo'] == 'forras_hash':
