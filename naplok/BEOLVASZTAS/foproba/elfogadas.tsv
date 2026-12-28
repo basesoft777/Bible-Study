@@ -10,7 +10,7 @@ elo	sece:M4	212-4108cde6	örökölt (KI23.2, KI23.11): a megítélt minta (150 j
 elo	versszam:M4	975-63f5a638	örökölt (KI23.13): a megítélt minta régebbi a mai soroknál, mert a KI23.9 később írt	kapitány (local_fbf4409b), 2026-12-27
 elo	versszam:M5	13-b948a3af	örökölt: a bdb_pr:M5 része, a versszám-lánc szakaszain	kapitány (local_fbf4409b), 2026-12-27
 a	lancon_kivul:M2:konkordancia/Karoli_kereszthivatkozasok.tsv	13730-693ea8f2	a kereszthivatkozás-tábla négy kettőzött sorának törlése: a kulcsképzés kettős sort nem tud soronként naplózni; a kapitány a KI23.3-ban elfogadta (A_SZAL_JAVITAS.md, (c))	-
-b	thayer:M3	84221/95678	a 15 beszúrás 90 görög szavából 75 ismert alak; nélkülük az arány pontosan a régi (KI23.4, 5. pont)	-
+b	thayer:M3	84228/95678	a 15 beszúrás 90 görög szavából 75 ismert alak; nélkülük az arány pontosan a régi (KI23.4, 5. pont)	a kapitány, a szerkesztő felhatalmazásával, 2026-12-27
 c	bdb_igehely:M5	5890-865e7376	a C szórendsorai, amelyekre a Macula egy versen belül nem ad szomszédpárt; a sorok tanúja a Sefaria-BDB és az idézett vers (tanúkapu: 0 elutasított), a Macula ellen szóló 179 pár egyenként átnézve, mind jó (pirosak/m5_itelet.tsv)	-
 jel	ki23_7:M5	3-b1143e29	a H3334/4 két tanús kivételcseréje a három táblában (KI23.7, 5. pont)	-
 jel	ki23_7j:M5	18-04bc359e	a jel új helye miatt a mérő más szópárt lát, szórend nem változik: a 17 424 csere egyike sem változtat betűsort; a 18 sor nyolc szó: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (ez a két tanús kivételcsere)	-

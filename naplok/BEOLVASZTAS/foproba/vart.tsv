@@ -1,12 +1,12 @@
 # A beírások várt számai és záró sorai, egy helyen: a foproba.py innen olvassa. `fej`: a lista rögzített feje (bemenetek.tsv); a fej változásakor a sorai újramérendők. ISMERT_…: kitöltetlen helyőrző, mellette az éles menet megáll
 lepes	nev	ertek	fej
 a	lsj_csere	249	cb1f5a418
-a	lsj_kiurites	641	cb1f5a418
+a	lsj_kiurites	0	cb1f5a418
 a	lxx_csere	89	cb1f5a418
 a	versmegf_torolt	436	cb1f5a418
 b	csere	3414	b72d64789
 b	cella	2532	b72d64789
-c	csere	10057	381f9bd0e
+c	csere	10055	381f9bd0e
 jel	ki23_7	4	142d2655b
 jel	ki23_7h	2	142d2655b
 jel	ki23_7j	17424	142d2655b

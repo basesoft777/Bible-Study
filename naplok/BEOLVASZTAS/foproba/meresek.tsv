@@ -1,7 +1,7 @@
 # Lépésenként a négy szám, az olvasói összevetés és a szál saját ellenőrzői. `{elotte}`: a lépés előtti fa; `{alap}`: a lépés előtti commit; `{b_adat}`: a B beírásának commitja; `{ki}`: munkamappa. `kotelezo`: a 0 kód is kell; `vart_minta`: a kimenetben ennek állnia kell („-”: csak a kód számít)
 lepes	nev	parancs	kotelezo	vart_minta
 a	negy.lsj	naplok/BEOLVASZTAS/foproba/negy.py lsj	igen	NÉGY SZÁM lsj: OK;.*249/249
-a	negy.lsj_uritett	naplok/BEOLVASZTAS/foproba/negy.py lsj_uritett	igen	NÉGY SZÁM lsj_uritett: OK;.*641/641
+a	orzo.sornaplok	eszkozok/teszt_sornaplok.py	igen	-
 a	negy.lxx	naplok/BEOLVASZTAS/foproba/negy.py lxx	igen	NÉGY SZÁM lxx: OK;.*89/89
 a	negy.lxx_hid	naplok/BEOLVASZTAS/foproba/negy.py lxx_hid	igen	NÉGY SZÁM lxx_hid: OK;.*2/2
 a	negy.karoli_kh	naplok/BEOLVASZTAS/foproba/negy.py karoli_kh	igen	NÉGY SZÁM karoli_kh: OK;.*13732/13732

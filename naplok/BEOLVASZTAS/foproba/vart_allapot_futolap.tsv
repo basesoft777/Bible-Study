@@ -1,8 +1,8 @@
 # A táblák lenyomata az összeillesztett bemenettel (H8104, lapgátak), ahol a VART_ALLAPOT.tsv-től eltér: az `ismert` új lépés; a TEREMT-másolat minden lépésben új mért tábla | mérő: allapot.py `meres`
 # proveniencia: scope=eldobható VPS-klón: a foltsor klónjának adat-okok utáni állapota (VART_ALLAPOT.tsv `okok`: 27/27), majd foproba.py ismert, jeloles és a lapgátak foltjai | forras=naplok/BEOLVASZTAS/foproba/allapot.py | ts=2026-12-27
 lepes	tabla	sor	sha1
-ismert	konkordancia/LSJ_teljes.tsv	5522	f523db433be7a31059ec9742e88a83b9276d0525
-ismert	adat/lsj_forras_javitas.tsv	1024	129581e04f34b492eeb62dc3e4f0c4d3ebc83781
+ismert	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+ismert	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
 ismert	adat/kulso/lxx_bridge.tsv	3301	2102fb6d51f4f9f06e6504eafc5b62240ad50dbb
 ismert	konkordancia/Karoli_kereszthivatkozasok.tsv	23979	51cac7b0ab10d585dcf147acfde7391031e52540
 ismert	konkordancia/Karoli_versmegfeleltetes.tsv	23204	50d7b01e2bfa218bb9cd2315323cddd46d749ccd
@@ -47,3 +47,21 @@ ismert	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	98	3ad476ecbe8aa83e6640c63f6
 jeloles	adat/olvasoi_indoklasok.tsv	27	9b320c7f17c88b9a6b2f0fd10be8be680333cab6
 jeloles	adat/olvasoi_nevtabla.tsv	339	0eb15b15a8e0c46210133e2b65fdea9519985cbd
 jeloles	naplok/F123_teljesseg_TEREMT-001_blokkok.tsv	98	3ad476ecbe8aa83e6640c63f603d8add03f55179
+a	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+b	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+c	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+jel1	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+jel2	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+jel3	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+jel4	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+okok	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+jeloles	konkordancia/LSJ_teljes.tsv	5522	b38990de29041943e9720490d076e0bc471a0e7c
+a	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+b	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+c	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+jel1	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+jel2	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+jel3	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+jel4	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+okok	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01
+jeloles	adat/lsj_forras_javitas.tsv	1024	5a4aeb34113969384fbc6892b3fc8758f7301e01

@@ -64,7 +64,7 @@ python eszkozok/gepsor.py futtat --fej-kotes-nelkul --leiras "F241 foproba: <L>"
 | Lépés | Bemenet (rögzített fej) | Beírás | Várt csereszám (elutasított: 0) | Utómérés, visszajátszás | Négy szám, a várt eredmény | Olvasói összevetés |
 |---|---|---|---|---|---|---|
 | `elo` | gyűjtőág `99f624faf`; foltsor-ág; az olvasói kapu és a lapgátak ága (`320d429d8`) | adat nincs; két minőségőr-alap | – | – | – | – |
-| `a` | `cb1f5a418`, hat lista | `tobbi/proba_beiras.py --foltok-fent --ir` | LSJ 249, kiürítés 641, LXX 89, híd 2, kereszthivatkozás 13 732, versmegfeleltetés 436 törölt sor | 5 napló; a két sorműveleté `teszt_sornaplo.py` | 249/249; 641/641; 89/89; 2/2; 13 732/13 732 | romlott hely 0 |
+| `a` | `cb1f5a418`, hat lista | `tobbi/proba_beiras.py --foltok-fent --ir` | LSJ 249, kiürítés 0 (a lánc kimarad, DT-F241dla), LXX 89, híd 2, kereszthivatkozás 13 732, versmegfeleltetés 436 törölt sor | 4 napló; a két sorműveleté `teszt_sornaplo.py` | 249/249; 89/89; 2/2; 13 732/13 732 | romlott hely 0 |
 | `b` | `b72d64789`, 3414 sor | jegyzéksor; `beolvaszt.py --lanc thayer`; 11 adatfolt | 3414 csere, 2532 cella | `thayer` | 517/656; 3316/3316; 3238/3285; 3275/3414 | romlott hely 0 |
 | `c` | `381f9bd0e`, 10 057 sor | tiltólista; `--lanc bdb_igehely`; `hu_illeszt.py`; javítósorok; `bdb_vers_jelentes.py` | 10 057 csere, 7810 cella | `bdb_igehely`, `bdb_pr` | 6052/6067; 6053/6067; 1050/1057; 8674/8854 | saját: 0; beépített: 50 ismert jelzés, új 0 |
 | `jel` | `142d2655b`, négy lista | átváltás; címketábla; H6307; `ki23_7`, `ki23_7h`, `ki23_7j`, `ki23_7k`; `regi_hash.py` | 233 táblasor; 4 + 2 + 17 424 + 293 csere | 6 napló | 2/2 mind; 1/1 és 0/1; 8149/8190, 9178/9234, 12 668/13 345; 174/174, 119/119, 131/133 | JEL_OLV |
