@@ -1,4 +1,5 @@
 # Rafe a maqqéf helyén: név szerint nyitott helyek, amelyeket tanú nem igazol (F241-KI23.9); gazda: KI23.5. A `regi_megjelenites` az archivált szabály alakja, nem javaslat (nem mindenütt helyes). | forras=teszt_bdb_egyreteg.py RegiMegjelenites.test_a_rafe_maqqef_a_szovegben_all | ts=2026-12-23
+# H7126 3. szakasz „דֿ רחק” (F241-KI23.5): a rafe marad, tanú: SEFARIA_BDB::6579f7b19d7953adaf78c73b2944f654.json („דֿ רחק וקרב”).
 nyelv	strong	cella	mai_alak	regi_megjelenites	db
 angol	H0039	2	אבמעתֿתר, Abmi	אבמע־תתר, Abmi	1
 angol	H0171	2	אהלעתֿתר, chief	אהלע־תתר, chief	1
@@ -14,8 +15,6 @@ angol	H0643	2	אַפַּדְֿנוֺDan 11:45	אַףַּ־דְנוֺDan 11:45	1
 angol	H0754	2	אַרְכָֿה (Baer^Dan	אַרְ־כָה (Baer^Dan	1
 angol	H0802	2	אנתֿת etc.	אן־תת etc.	1
 angol	H0815	2	אתֿל SabDenkm^65	א־תל SabDenkm^65	1
-angol	H0834	19	אֶתאֲֿשֶׁרלֿוֺ that	אֶתאֲֿשֶׁר־לוֺ that	1
-angol	H0834	19	מִכָּלאֲֿשֶׁרלְֿךָ of	מִכָּלאֲֿשֶׁר־לְךָ of	1
 angol	H0935	5	וצֿאם Hal^152)	ו־צאם Hal^152)	1
 angol	H1004	5	הַמְֿבַשְּׁלִים Ezek	הַ־מְבַשְּׁלִים Ezek	1
 angol	H1008	3	אֶלֿ עָלָה;	אֶל־עָלָה;	1
@@ -44,7 +43,6 @@ angol	H2148	2	ידֿכראל DHM^Epigr.	י־דכראל DHM^Epigr.	1
 angol	H2154	2	זִמַּתְכֶ֫נָֿה 23:48-49,	זִמַּתְךֶ֫־נָה 23:48-49,	1
 angol	H2172	5	׳שְׂאוּזֿ נעים	׳שְׂאוּז־נעים	1
 angol	H2232	12	ואתבֿ ישׂראל	ואתב־ישׂראל	1
-angol	H2266	15	שֶׁח׳לָֿהּ Psa	שֶׁח׳־לָהּ Psa	1
 angol	H2366	3	compareחֻשִֿׁם בְּנֵי	compareחֻ־שִׁם בְּנֵי	1
 angol	H2367	2	חֻשָֿׁם Gen	חֻ־שָׁם Gen	1
 angol	H2367	2	חֻשָֿׁם, proper	חֻ־שָׁם, proper	1
@@ -63,14 +61,11 @@ angol	H2904	5	יֻטָֿ֑ל Job	יֻ־טָ֑ל Job	1
 angol	H2904	6	יֻטָֿ֑ל Job	יֻ־טָ֑ל Job	1
 angol	H3014	3	מִן־הַמְֿסִלָּה 2Sam	מִן־הַ־מְסִלָּה 2Sam	1
 angol	H3014	3	מִן־הַמְֿסִלָּה הַשָּׂדֶה	מִן־הַ־מְסִלָּה הַשָּׂדֶה	1
-angol	H3018	4	כלאֿשׁרלֿוֺ), Isa	כלאֿשׁר־לוֺ), Isa	1
 angol	H3026	2	גַּלעֵֿד).	גַּל־עֵד).	1
 angol	H3108	2	ידֿכראל Hal^187)	י־דכראל Hal^187)	1
 angol	H3157	2	אלדֿרא Mordt^ZMG	אל־דרא Mordt^ZMG	1
-angol	H3254	9	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
 angol	H3381	30	לִטְבֿוֺחַ Jer	לִטְ־בוֺחַ Jer	1
 angol	H3411	2	יַרְכָֿתוֺ Gen	יַרְ־כָתוֺ Gen	1
-angol	H3426	7	אםיֿשׁךנֿא מצליח	אםיֿשׁך־נא מצליח	1
 angol	H3467	3	אליתֿע,, e.g.	אלי־תע,, e.g.	1
 angol	H3467	3	יתֿע (royal	י־תע (royal	1
 angol	H3467	3	עמיתֿע יתֿעאל,	עמי־תע י־תעאל,	1
@@ -119,7 +114,6 @@ angol	H4272	2	מחֿץֿ DHM^ZXG	ם־חץֿ DHM^ZXG	1
 angol	H4277	4	מחֿר receive,	ם־חר receive,	1
 angol	H4329	2	מוּסַחהַֿשַּׁכָּת 2Kin	מוּסַח־הַשַּׁכָּת 2Kin	1
 angol	H4379	2	מִכְרֵדהמֶֿלַךְ Zeph	מִכְרֵדה־מֶלַךְ Zeph	1
-angol	H4427	3	בְּכֹלאֲשֶׁרתְּֿאַוֶּה נַפְשֶׁ֑ךָ	בְּכֹלאֲשֶׁר־תְּאַוֶּה נַפְשֶׁ֑ךָ	1
 angol	H4471	9	מַמְתַֿקִּים see	מַםְ־תַקִּים see	1
 angol	H4477	2	מַמְתַֿקִּים noun	מַםְ־תַקִּים noun	1
 angol	H4519	5	הַמְֿ׳ Josh	הַ־מְ׳ Josh	2
@@ -143,7 +137,6 @@ angol	H5144	2	נדֿר vow	ן־דר vow	1
 angol	H5203	4	פָלהָֿאָרֶץ עַל־פְּנֵי	פָל־הָאָרֶץ עַל־פְּנֵי	1
 angol	H5226	8	אלנֿ וְהִזָּה	אלנ־וְהִזָּה	1
 angol	H5296	2	׳מְּתִילהַֿנּ Judg	׳מְּתִיל־הַנּ Judg	1
-angol	H5378	6	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּבִֿי	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּ־בִי	1
 angol	H5422	3	וַתִּתְֿצוּ Isa	וַתִּ־תְצוּ Isa	1
 angol	H5422	3	לִנְתֹֿץ 31:28	לִןְ־תֹץ 31:28	1
 angol	H5422	3	לִנְתֿוֺץ Jer	לִןְ־תוֺץ Jer	1
@@ -165,7 +158,6 @@ angol	H6086	5	סֲבָחעֵֿץ Psa	סֲבָח־עֵץ Psa	1
 angol	H6095	4	עצֿם wood	ע־צם wood	1
 angol	H6258	4	עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	עַתָּה־כְּיָדֶ֑ךָ חֲכַף,	1
 angol	H6440	43	׳אֶתפֿ עֵלִי	׳אֶתפ־עֵלִי	1
-angol	H6440	71	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ. (d)	פֶּרֶץעַל־פְּנֵי־פֶרֶץ. (d)	1
 angol	H6465	3	פעֿר); —	ף־ער); —	1
 angol	H6499	2	ב׳בֿ׳ Exod	ב׳־ב׳ Exod	1
 angol	H6499	2	ב׳בֿ׳ אֶחָד	ב׳־ב׳ אֶחָד	1
@@ -179,8 +171,8 @@ angol	H6936	2	וְעַדקֿ רֶגֶל	וְעַדק־רֶגֶל	1
 angol	H7069	6	הַרוֶֿה 78:54.	הַר־וֶה 78:54.	1
 angol	H7097	4	וְעַרקָֿצֵהוּ גְּבוּל־מִצְרַיִם	וְעַר־קָצֵהוּ גְּבוּל־מִצְרַיִם	1
 angol	H7105	5	קְ׳חֿ׳ הַיּוֺם	קְ׳־ח׳ הַיּוֺם	1
+angol	H7126	3	דֿ רחק	ד־רחק	1
 angol	H7138	13	אֵירמֿוֺאָב Jer	אֵיר־מוֺאָב Jer	1
-angol	H7186	6	עַםקְֿשֵׁהעֹֿרֶף a	עַםקְֿשֵׁה־עֹרֶף a	1
 angol	H7219	3	עִנְּכֵירֿוֺשׁ Deut	עִנְּכֵי־רוֺשׁ Deut	1
 angol	H7354	4	רחֿם id.;	ר־חם id.;	1
 angol	H7407	2	רֻכְסֵיאִֿישׁ Psa	רֻכְסֵי־אִישׁ Psa	1
@@ -193,8 +185,6 @@ angol	H7698	2	׳כָּלטֿ רֶחֶם	׳כָּלט־רֶחֶם	1
 angol	H7704	15	לְַפְּֿנֵי ׳(אֶל)	לְַ־פְּנֵי ׳(אֶל)	1
 angol	H7714	3	סתֿ סדתֿ,,	סת־סדתֿ,,	1
 angol	H7725	2	התֿב תֿיב,,	ה־תב תֿיב,,	1
-angol	H7737	4	פֶּןתִּֿשְׁוֶהלֿוֺ 26:4	פֶּןתִּֿשְׁוֶה־לוֺ 26:4	1
-angol	H7980	5	אַלתַּֿשְׁלֶטבִּֿי כָּל־אָ֑וֶן	אַלתַּֿשְׁלֶט־בִּי כָּל־אָ֑וֶן	1
 angol	H8147	4	מִשְּׁתֵֿי Judg	מִשְּׁ־תֵי Judg	1
 angol	H8245	4	לְַעָֿרֵיהֶם Jer	לְַ־עָרֵיהֶם Jer	1
 angol	H8269	12	׳יֿ׳צֿ׳שׂ Josh	׳יֿ׳־צ׳שׂ Josh	1
@@ -233,10 +223,6 @@ magyar	H0802	2/szakasz_hu	אנתֿת stb.	אן־תת stb.	1
 magyar	H0802	teljes/forditas_hu	אנתֿת stb.	אן־תת stb.	1
 magyar	H0815	2/szakasz_hu	אתֿל SabDenkm^65	א־תל SabDenkm^65	1
 magyar	H0815	sz2/forditas_hu	אתֿל SabDenkm^65	א־תל SabDenkm^65	1
-magyar	H0834	19/szakasz_hu	אֶתאֲֿשֶׁרלֿוֺ azt,	אֶתאֲֿשֶׁר־לוֺ azt,	1
-magyar	H0834	19/szakasz_hu	מִכָּלאֲֿשֶׁרלְֿךָ mindabból,	מִכָּלאֲֿשֶׁר־לְךָ mindabból,	1
-magyar	H0834	sz19/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ azt,	אֶתאֲֿשֶׁר־לוֺ azt,	1
-magyar	H0834	sz19/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ mindabból,	מִכָּלאֲֿשֶׁר־לְךָ mindabból,	1
 magyar	H0834	teljes/forditas_hu	אֶתאֲֿשֶׁרלֿוֺ ami	אֶתאֲֿשֶׁר־לוֺ ami	1
 magyar	H0834	teljes/forditas_hu	מִכָּלאֲֿשֶׁרלְֿךָ semmit	מִכָּלאֲֿשֶׁר־לְךָ semmit	1
 magyar	H0935	5/szakasz_hu	וצֿאם Hal^152)	ו־צאם Hal^152)	1
@@ -298,8 +284,6 @@ magyar	H2172	5/szakasz_hu	׳שְׂאוּזֿ נעים	׳שְׂאוּז־נעים	1
 magyar	H2172	sz5/forditas_hu	׳שְׂאוּזֿ נעים	׳שְׂאוּז־נעים	1
 magyar	H2232	12/szakasz_hu	ואתבֿ ישׂראל	ואתב־ישׂראל	1
 magyar	H2232	sz12/forditas_hu	ואתבֿ ישׂראל	ואתב־ישׂראל	1
-magyar	H2266	15/szakasz_hu	שֶׁח׳לָֿהּ Zsolt	שֶׁח׳־לָהּ Zsolt	1
-magyar	H2266	sz15/forditas_hu	שֶׁח׳לָֿהּ Zsolt	שֶׁח׳־לָהּ Zsolt	1
 magyar	H2366	3/szakasz_hu	vö.חֻשִֿׁם בְּנֵי	vö.חֻ־שִׁם בְּנֵי	1
 magyar	H2366	sz3/forditas_hu	vö.חֻשִֿׁם בְּנֵי	vö.חֻ־שִׁם בְּנֵי	1
 magyar	H2367	2/szakasz_hu	חֻשָֿׁם 1Móz	חֻ־שָׁם 1Móz	1
@@ -337,23 +321,17 @@ magyar	H3014	3/szakasz_hu	מִן־הַמְֿסִלָּה 2Sám	מִן־הַ־מ�
 magyar	H3014	3/szakasz_hu	מִן־הַמְֿסִלָּה הַשָּׂדֶה	מִן־הַ־מְסִלָּה הַשָּׂדֶה	1
 magyar	H3014	sz3/forditas_hu	מִן־הַמְֿסִלָּה 2Sám	מִן־הַ־מְסִלָּה 2Sám	1
 magyar	H3014	sz3/forditas_hu	מִן־הַמְֿסִלָּה הַשָּׂדֶה	מִן־הַ־מְסִלָּה הַשָּׂדֶה	1
-magyar	H3018	4/szakasz_hu	כלאֿשׁרלֿוֺ), Ézs	כלאֿשׁר־לוֺ), Ézs	1
-magyar	H3018	sz4/forditas_hu	כלאֿשׁרלֿוֺ), Ézs	כלאֿשׁר־לוֺ), Ézs	1
 magyar	H3026	2/szakasz_hu	גַּלעֵֿד).	גַּל־עֵד).	1
 magyar	H3026	sz2/forditas_hu	גַּלעֵֿד).	גַּל־עֵד).	1
 magyar	H3108	2/szakasz_hu	ידֿכראל Hal^187)	י־דכראל Hal^187)	1
 magyar	H3108	sz2/forditas_hu	ידֿכראל Hal^187)	י־דכראל Hal^187)	1
 magyar	H3157	2/szakasz_hu	אלדֿרא Mordt^ZMG	אל־דרא Mordt^ZMG	1
 magyar	H3157	sz2/forditas_hu	אלדֿרא Mordt^ZMG	אל־דרא Mordt^ZMG	1
-magyar	H3254	9/szakasz_hu	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
-magyar	H3254	sz9/forditas_hu	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
 magyar	H3254	teljes/forditas_hu	כלאֿשׁרהֿיה לְפָנַי	כלאֿשׁר־היה לְפָנַי	1
 magyar	H3381	30/szakasz_hu	לִטְבֿוֺחַ Jer	לִטְ־בוֺחַ Jer	1
 magyar	H3381	teljes/forditas_hu	לִטְבֿוֺחַ Jer	לִטְ־בוֺחַ Jer	1
 magyar	H3411	2/szakasz_hu	יַרְכָֿתוֺ 1Móz	יַרְ־כָתוֺ 1Móz	1
 magyar	H3411	sz2/forditas_hu	יַרְכָֿתוֺ 1Móz	יַרְ־כָתוֺ 1Móz	1
-magyar	H3426	7/szakasz_hu	אםיֿשׁךנֿא מצליח	אםיֿשׁך־נא מצליח	1
-magyar	H3426	teljes/forditas_hu	אםיֿשׁךנֿא מצליח	אםיֿשׁך־נא מצליח	1
 magyar	H3467	3/szakasz_hu	אליתֿע,, pl.	אלי־תע,, pl.	1
 magyar	H3467	3/szakasz_hu	יתֿע (királyi	י־תע (királyi	1
 magyar	H3467	3/szakasz_hu	עמיתֿע יתֿעאל,	עמי־תע י־תעאל,	1
@@ -451,8 +429,6 @@ magyar	H4329	2/szakasz_hu	מוּסַחהַֿשַּׁכָּת 2Kir	מוּסַח־
 magyar	H4329	sz2/forditas_hu	מוּסַחהַֿשַּׁכָּת 2Kir	מוּסַח־הַשַּׁכָּת 2Kir	1
 magyar	H4379	2/szakasz_hu	מִכְרֵדהמֶֿלַךְ Sof	מִכְרֵדה־מֶלַךְ Sof	1
 magyar	H4379	sz2/forditas_hu	מִכְרֵדהמֶֿלַךְ Sof	מִכְרֵדה־מֶלַךְ Sof	1
-magyar	H4427	3/szakasz_hu	בְּכֹלאֲשֶׁרתְּֿאַוֶּה נַפְשֶׁ֑ךָ	בְּכֹלאֲשֶׁר־תְּאַוֶּה נַפְשֶׁ֑ךָ	1
-magyar	H4427	teljes/forditas_hu	בְּכֹלאֲשֶׁרתְּֿאַוֶּה נַפְשֶׁ֑ךָ	בְּכֹלאֲשֶׁר־תְּאַוֶּה נַפְשֶׁ֑ךָ	1
 magyar	H4471	9/szakasz_hu	מַמְתַֿקִּים l.	מַםְ־תַקִּים l.	1
 magyar	H4471	sz9/forditas_hu	מַמְתַֿקִּים l.	מַםְ־תַקִּים l.	1
 magyar	H4477	2/szakasz_hu	מַמְתַֿקִּים főnév	מַםְ־תַקִּים főnév	1
@@ -499,8 +475,6 @@ magyar	H5226	8/szakasz_hu	אלנֿ וְהִזָּה	אלנ־וְהִזָּה	1
 magyar	H5226	sz8/forditas_hu	אלנֿ וְהִזָּה	אלנ־וְהִזָּה	1
 magyar	H5296	2/szakasz_hu	׳מְּתִילהַֿנּ Bír	׳מְּתִיל־הַנּ Bír	1
 magyar	H5296	sz2/forditas_hu	׳מְּתִילהַֿנּ Bír	׳מְּתִיל־הַנּ Bír	1
-magyar	H5378	6/szakasz_hu	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּבִֿי	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּ־בִי	1
-magyar	H5378	sz6/forditas_hu	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּבִֿי	לֹאנָֿשִׁיתִי וְלֹאנָֿשׁוּ־בִי	1
 magyar	H5422	3/szakasz_hu	וַתִּתְֿצוּ Ézs	וַתִּ־תְצוּ Ézs	1
 magyar	H5422	3/szakasz_hu	לִנְתֹֿץ 31:28	לִןְ־תֹץ 31:28	1
 magyar	H5422	3/szakasz_hu	לִנְתֿוֺץ Jer	לִןְ־תוֺץ Jer	1
@@ -543,8 +517,6 @@ magyar	H6095	sz4/forditas_hu	עצֿם faanyag	ע־צם faanyag	1
 magyar	H6258	4/szakasz_hu	עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	עַתָּה־כְּיָדֶ֑ךָ חֲכַף,	1
 magyar	H6258	teljes/forditas_hu	עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	עַתָּה־כְּיָדֶ֑ךָ חֲכַף,	1
 magyar	H6440	43/szakasz_hu	׳אֶתפֿ עֵלִי	׳אֶתפ־עֵלִי	1
-magyar	H6440	71/szakasz_hu	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ. (d)	פֶּרֶץעַל־פְּנֵי־פֶרֶץ. (d)	1
-magyar	H6440	teljes/forditas_hu	פֶּרֶץעַלפְּֿנֵיפֶֿרֶץ. (d)	פֶּרֶץעַל־פְּנֵי־פֶרֶץ. (d)	1
 magyar	H6440	teljes/forditas_hu	׳אֶתפֿ עֵלִי	׳אֶתפ־עֵלִי	1
 magyar	H6465	3/szakasz_hu	פעֿר szóból);	ף־ער szóból);	1
 magyar	H6465	sz3/forditas_hu	פעֿר szóból);	ף־ער szóból);	1
@@ -572,10 +544,10 @@ magyar	H7097	3/szakasz_hu	וְעַרקָֿצֵהוּ גְּבוּל־מִצְר�
 magyar	H7097	teljes/forditas_hu	וְעַרקָֿצֵהוּ גְּבוּל־מִצְרַיִם	וְעַר־קָצֵהוּ גְּבוּל־מִצְרַיִם	1
 magyar	H7105	5/szakasz_hu	קְ׳חֿ׳ הַיּוֺם	קְ׳־ח׳ הַיּוֺם	1
 magyar	H7105	sz5/forditas_hu	קְ׳חֿ׳ הַיּוֺם	קְ׳־ח׳ הַיּוֺם	1
+magyar	H7126	2/szakasz_hu	דֿ רחק	ד־רחק	1
+magyar	H7126	teljes/forditas_hu	דֿ רחק	ד־רחק	1
 magyar	H7138	13/szakasz_hu	אֵירמֿוֺאָב Jer	אֵיר־מוֺאָב Jer	1
 magyar	H7138	teljes/forditas_hu	אֵירמֿוֺאָב Jer	אֵיר־מוֺאָב Jer	1
-magyar	H7186	6/szakasz_hu	עַםקְֿשֵׁהעֹֿרֶף makacs	עַםקְֿשֵׁה־עֹרֶף makacs	1
-magyar	H7186	sz6/forditas_hu	עַםקְֿשֵׁהעֹֿרֶף makacs	עַםקְֿשֵׁה־עֹרֶף makacs	1
 magyar	H7219	3/szakasz_hu	עִנְּכֵירֿוֺשׁ 5Móz	עִנְּכֵי־רוֺשׁ 5Móz	1
 magyar	H7219	sz3/forditas_hu	עִנְּכֵירֿוֺשׁ 5Móz	עִנְּכֵי־רוֺשׁ 5Móz	1
 magyar	H7354	4/szakasz_hu	רחֿם jelzővel	ר־חם jelzővel	1
@@ -601,8 +573,6 @@ magyar	H7714	sz3/forditas_hu	סתֿ סדתֿ,,	סת־סדתֿ,,	1
 magyar	H7725	2/szakasz_hu	התֿב תֿיב,,	ה־תב תֿיב,,	1
 magyar	H7725	sz2/forditas_hu	התֿב תֿיב,,	ה־תב תֿיב,,	1
 magyar	H7725	teljes/forditas_hu	התֿב תֿיב,,	ה־תב תֿיב,,	1
-magyar	H7980	5/szakasz_hu	אַלתַּֿשְׁלֶטבִּֿי כָּל־אָ֑וֶן	אַלתַּֿשְׁלֶט־בִּי כָּל־אָ֑וֶן	1
-magyar	H7980	sz5/forditas_hu	אַלתַּֿשְׁלֶטבִּֿי כָּל־אָ֑וֶן	אַלתַּֿשְׁלֶט־בִּי כָּל־אָ֑וֶן	1
 magyar	H8147	2/szakasz_hu	מִשְּׁתֵֿי Bír	מִשְּׁ־תֵי Bír	1
 magyar	H8147	teljes/forditas_hu	מִשְּׁתֵֿי Bír	מִשְּׁ־תֵי Bír	1
 magyar	H8245	4/szakasz_hu	לְַעָֿרֵיהֶם Jer	לְַ־עָרֵיהֶם Jer	1
