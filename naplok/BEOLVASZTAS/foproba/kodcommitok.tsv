@@ -48,3 +48,7 @@ jeloles	elotte	olvaso	529ff7994	F241-KI23.26: az „infinitivus előtt” jelent
 ismert	utana	foltsor	205414ddc	F241-KI23.26: a H8104/6 két elavult várt alakja az ismert lista után (teszt_bont)
 jeloles	elotte	foltsor	0295e3f12	F241-KI23.26: a jelölés öröklési javítása (H1323, H5920, H0834/31) és a folytatássor mondata, teszttel
 elo	naplok	foltsor	5769854c8	F241-KI23.26: a számkiosztás nem írja át a beolvasztás láncainak rögzített .tsv fájljait, teszttel
+elo	naplok	foltsor	26ec52691	F241-KI23.26: E34: az idézet a zárójelben megnevezett igehely Károli-versével vetendő össze, teszttel
+elo	naplok	foltsor	987e2509b	F241-KI23.26: E49: a bdb_jp_kezi.tsv név szerint engedett, a mai tartalmához kötve; új vagy módosult sor HIBA, teszttel
+elo	naplok	foltsor	a47797058	F241-KI23.26: a jelölés jelentésében a javítósorok szakasza (E49)
+b	utana	foltsor	2e4129a65	F241-KI23.26: új okszámláló: LSJ-PERSEUS-ATIRAS (a Perseus-LSJ rosszul kiegészített, kötőjeles alakjai) a teljes LSJ-adaton, teszttel
