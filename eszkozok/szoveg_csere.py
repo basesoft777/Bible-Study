@@ -20,7 +20,11 @@ bizonyíték, de nem is hiba. Nem bizonyíték (hiba): a célfájl
 olyan sora, amelyben a sor `regi` vagy `uj` szövege áll; nem `.md` fájlban a `#` kezdetű kommentsor; `.tsv`
 fejlécsora. Minden `útvonal:sorszám` alakú hivatkozás ellenőrzött, és a négy mappa egyikére mutató, ilyen alakban
 fel nem dolgozható szöveg is hiba. Más mappára mutató hivatkozás (például repón kívüli `be/...`) megengedett, de
-önmagában nem elég. A vesszővel folytatott csupasz sorszám nem ellenőrzött.
+önmagában nem elég. Hiba a hivatkozáson kívül maradt, kiterjesztéses fájlnév utáni sorszámra utaló alak
+(`x.tsv`:9, „x.tsv”:9, x.tsv : 9, x.tsv:L9, x.tsv – 9), a hivatkozás utáni kötőjeles, `..` vagy `/` folytatás, és
+a hivatkozás (és zárójeles megjegyzése) után vesszővel folytatott csupasz szám: minden sorszám külön
+`útvonal:sorszám`. A többi magyarázó szöveg szabad; a fájlnév nélkül, másutt álló sorszám (például „3. pont, :414”)
+nem ellenőrzött.
 
 KORLÁT: a kapu azt igazolja, hogy a hivatkozott sor létezik, azt NEM, hogy a mondat igaz; azt az
 állítás-ellenőr ítéli.
@@ -51,6 +55,39 @@ ADAT_KEZDET = re.compile(r'(?<![\w./\\])(?:\.[/\\])?(?:%s)[/\\]' % '|'.join(ADAT
 ADAT_HIVATKOZAS = re.compile(r'([^%s]*\.[A-Za-z0-9]+)%s' % (_ELVALASZTO, _SORSZAM))
 # „útvonal:sorszám”-nak látszó, de fel nem dolgozható alak: szóköz a kettőspont körül vagy egy mappanévben
 ADAT_GYANUS = re.compile(r'[^%s]*(?: [^%s/]*/[^%s]*)*\s*:\s*\d' % ((_ELVALASZTO,) * 3))
+_KOTOJEL = r'[-–—‒‐‑−]'
+_ZARO = r'[`\'"”“’»›*_)\]}]'
+_HELYES_ALAK = '(kell: útvonal:sorszám, hivatkozásonként kiírva)'
+# a hivatkozás folytatása: tartomány-maradék, vagy (zárójeles megjegyzés után is) vesszős csupasz szám
+_ZAROJEL = r'\((?:[^()]|\([^()]*\))*\)'
+_CSUPASZ_VEG = r'(?=\s*(?:$|[,;()\[\]`"”»]|\.\s*(?:$|[,;)])))'
+FOLYTATAS = re.compile(r'%s*(?:\s*(?:%s|/|\.\.+|…)\s*:?\s*\d+'
+                       r'|(?:\s*%s)*\s*,\s*(?::\s*\d+|\d+(?:%s\d+)?%s))'
+                       % (_ZARO, _KOTOJEL, _ZAROJEL, _KOTOJEL, _CSUPASZ_VEG))
+# hivatkozáson kívül maradt fájlnév (kiterjesztéssel), utána sorszámra utaló alak
+FAJLNEV_SORSZAM = re.compile(r'[^\s;]*(?<=[\w)\]])\.[A-Za-z][A-Za-z0-9]{0,7}%s*\s*'
+                             r'(?::\s*%s*\s*(?:[Ll]\.?\s*)?\d+|(?:%s|#)\s*\d+%s)'
+                             % (_ZARO, _ZARO, _KOTOJEL, _CSUPASZ_VEG))
+# szóközös mappanév az adatmappa alatt (`adat/a b/x.tsv:9`): a vége érvénytelen külső hivatkozásnak látszana
+SZOKOZOS_UT = re.compile(ADAT_KEZDET.pattern + r'[^;,.:()]* [^;,.:()]*[/\\][^\s;,:]*\.[A-Za-z0-9]+\s*:\s*\d+',
+                         re.IGNORECASE)
+
+
+def _alak_hibak(szoveg):
+    """A félrevezető, nem ellenőrzött sorszám-alakok hibái."""
+    helyek = [t.span() for t in HIVATKOZAS.finditer(szoveg)]
+    hibak = ['„%s”: nem ellenőrizhető sorszám-alak %s' % (t.group(0), _HELYES_ALAK)
+             for t in SZOKOZOS_UT.finditer(szoveg)]
+    for kezd, veg in helyek:
+        t = FOLYTATAS.match(szoveg, veg)
+        if t:
+            hibak.append('„%s”: nem ellenőrzött folytatás %s' % (szoveg[kezd:t.end()], _HELYES_ALAK))
+    maradek = list(szoveg)
+    for kezd, veg in helyek:
+        maradek[kezd:veg] = ';' * (veg - kezd)
+    hibak.extend('„%s”: nem ellenőrizhető sorszám-alak %s' % (t.group(0), _HELYES_ALAK)
+                 for t in FAJLNEV_SORSZAM.finditer(''.join(maradek)))
+    return hibak
 
 
 def _naplo(sor):
@@ -146,7 +183,7 @@ def bizonyitek_hibak(fa, szoveg, gyorstar, cel=None, szovegek=()):
     if not hibak and not ervenyes:
         hibak.append('nincs ellenőrizhető adatsor-hivatkozás (útvonal:sorszám; %s alatt)'
                      % ', '.join(m + '/' for m in ADAT_MAPPAK))
-    return hibak
+    return hibak + _alak_hibak(szoveg)
 
 
 def tabla_olvas(tabla):
@@ -251,8 +288,37 @@ def _torol(ut):
         os.remove(ut)
 
 
+class VisszaallitasHiba(OSError):
+    """Írási hiba, amely után a `fajlok` nem állt vissza az eredetire."""
+
+    def __init__(self, ok, fajlok):
+        super().__init__(str(ok))
+        self.fajlok = fajlok
+
+
+def _visszaallit(cel, eredeti):
+    """Igaz, ha a `cel` újra az eredeti tartalmú."""
+    ut = None
+    try:
+        ut = _ideiglenes(cel, eredeti)
+        os.replace(ut, cel)
+        return True
+    except OSError:
+        pass
+    finally:
+        if ut:
+            _torol(ut)
+    try:
+        with open(cel, 'wb') as f:
+            f.write(eredeti)
+    except OSError:
+        return False
+    return True
+
+
 def ir(valtozasok):
-    """`valtozasok`: {célfájl: (eredeti bájtok, új bájtok)}. Hibánál a már cserélt fájlok visszaállnak."""
+    """`valtozasok`: {célfájl: (eredeti bájtok, új bájtok)}. Hibánál a már cserélt fájlok visszaállnak; ha valamelyik
+    nem, `VisszaallitasHiba` nevezi meg."""
     ideiglenes, cserelt = {}, []
     try:
         for cel, (_regi, uj) in valtozasok.items():
@@ -260,14 +326,10 @@ def ir(valtozasok):
         for cel, ut in ideiglenes.items():
             os.replace(ut, cel)
             cserelt.append(cel)
-    except BaseException:
-        for cel in cserelt:
-            eredeti = valtozasok[cel][0]
-            try:
-                os.replace(_ideiglenes(cel, eredeti), cel)
-            except OSError:
-                with open(cel, 'wb') as f:
-                    f.write(eredeti)
+    except BaseException as ok:
+        maradt = [cel for cel in cserelt if not _visszaallit(cel, valtozasok[cel][0])]
+        if maradt:
+            raise VisszaallitasHiba(ok, maradt) from ok
         raise
     finally:
         for ut in ideiglenes.values():
@@ -317,6 +379,11 @@ def futtat(fa, tabla, csak_ellenoriz=False):
         return 0
     try:
         ir(valtozasok)
+    except VisszaallitasHiba as e:
+        nevek = [os.path.relpath(f, os.path.realpath(fa)).replace('\\', '/') for f in e.fajlok]
+        print('HIBA az írásnál, és a visszaállítás is hibázott: %s\nNEM az eredeti tartalmú: %s'
+              % (e, ', '.join(nevek)))
+        return 1
     except OSError as e:
         print('HIBA az írásnál, az eredeti tartalom visszaállt: %s' % e)
         return 1

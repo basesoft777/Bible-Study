@@ -242,6 +242,60 @@ class Teszt(Alap):
             self.valtozatlan()
             self.assertEqual(sorted(os.listdir(os.path.join(self.fa, 'motivumok'))), ['A.md', 'B.md'])
 
+    def test_hamis_hivatkozas_mas_irasmodban(self):
+        for rossz in ('`adat/nincs.tsv`:9', '„adat/nincs.tsv”:9', '(adat/nincs.tsv):9', 'adat/nincs ilyen.tsv:9',
+                      'adat/nincs(1).tsv:9', 'adat/a b c/n.tsv:9', 'adat/nincs.tsv:L9', 'adat/nincs.tsv: 9',
+                      'adat/nincs.tsv – 9999', 'nincs.tsv:9'):
+            self.hiba([self.sor(biz=JO_BIZ + '; ' + rossz)], 'útvonal:sorszám, hivatkozásonként kiírva')
+
+    def test_hivatkozas_nem_ellenorzott_folytatasa(self):
+        for biz in ('adat/proba.tsv:2 – 9999', 'adat/proba.tsv:2 - 9999', 'adat/proba.tsv:2-9999x',
+                    'adat/proba.tsv:2..99', 'adat/proba.tsv:2/9999', 'adat/proba.tsv:2, 99999',
+                    'adat/proba.tsv:2,99999; x', 'adat/proba.tsv:2 (1Móz 3:16), 99999 (4:7)',
+                    'adat/proba.tsv:2, :99999', '`adat/proba.tsv:2`, 99–100.',
+                    'adat/proba.tsv:2; be/x.tsv:210, 238'):
+            self.hiba([self.sor(biz=biz)], 'útvonal:sorszám, hivatkozásonként kiírva')
+
+    def test_magyarazo_szoveg_szabad(self):
+        biz = ('lekérdezés: 26 későbbi hely, lánc-szóval 21, nélküle 5; adat/proba.tsv:2 (Ézs 24:5-6), '
+               'adat/proba.tsv:4 (H6975, n=1392), 26 későbbi hely, 21 lánc-szóval, 4:7, 1Móz 3:16, 3. pont; '
+               'az 53:2 tárgya más szó (Gen 3:17, 23); H6975 nélkül 1382 vers')
+        kod, ki = self.fut([self.sor(biz=biz)])
+        self.assertEqual(kod, 0, ki)
+
+    def test_ket_csere_egy_sorban(self):
+        self.ir(A, 'Első mondat itt. Második mondat ott. Harmadik.\n'.encode('utf-8'))
+        sorok = [self.sor(regi='Első mondat itt.', uj='E.'),
+                 self.sor(regi='Második mondat ott.', uj='A második, hosszabban megírva.', az='T2')]
+        kod, ki = self.fut(sorok)
+        self.assertEqual(kod, 0, ki)
+        self.assertEqual(self.olvas(A), 'E. A második, hosszabban megírva. Harmadik.\n'.encode('utf-8'))
+
+    def test_visszaallitasi_hiba_kiirva(self):
+        sorok = [self.sor(), self.sor(fajl=B, regi='harmadik', uj='negyedik', az='T2')]
+        valodi_csere, hivas = os.replace, []
+
+        def hibas_csere(a, b):
+            hivas.append(a)
+            if len(hivas) >= 2:
+                raise PermissionError('szimulált')
+            return valodi_csere(a, b)
+
+        def hibas_nyitas(ut, mod='r', *a, **kw):
+            if mod == 'wb' and str(ut).endswith('A.md'):
+                raise PermissionError('szimulált')
+            return open(ut, mod, *a, **kw)
+
+        with mock.patch.object(SZ.os, 'replace', hibas_csere), \
+                mock.patch.object(SZ, 'open', hibas_nyitas, create=True):
+            kod, ki = self.fut(sorok)
+        self.assertEqual(kod, 1, ki)
+        self.assertIn('a visszaállítás is hibázott', ki)
+        self.assertIn('NEM az eredeti tartalmú: motivumok/A.md', ki)
+        self.assertNotIn('visszaállt', ki)
+        self.assertEqual(self.olvas(B), B_TARTALOM)
+        self.assertEqual(sorted(os.listdir(os.path.join(self.fa, 'motivumok'))), ['A.md', 'B.md'])
+
 
 if __name__ == '__main__':
     unittest.main()
