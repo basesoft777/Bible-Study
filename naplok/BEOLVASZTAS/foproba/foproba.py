@@ -983,6 +983,7 @@ class Futas:
         self.py('db_friss', 'eszkozok/db_friss_or.py', env=env)
         self.py('tervor_teszt', 'eszkozok/olvaso_szerver/teszt_tervor.py', env=env)
         self.rogzit('sema', 'zaras', time.time() - t)
+        self.mentes()
         print('SÉMA KÉSZ: %s, adatbázis: %s' % (self.fej()[:9], db))
 
     def kitol(self):

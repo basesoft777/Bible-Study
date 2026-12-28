@@ -377,6 +377,7 @@ class Vedelem(unittest.TestCase):
         m = self.modul('foproba')
         with contextlib.redirect_stdout(io.StringIO()):
             f = self.futas(m, *[(l, 'zaras') for l in (m.LEPESEK if lepesek is None else lepesek)], **mas)
+        m.ALAPLAP = f.fej()                                 # a mentés bundle-je a kis repó első commitjától
         f.hely = lambda _gb: None
         f.env['PROBA_NAPLO'] = os.path.join(f.m, 'hivasok.tsv')
         return m, f
@@ -410,6 +411,15 @@ class Vedelem(unittest.TestCase):
             self.assertEqual(m.lepes(f, 'proza', None), 0)  # a `sema` sor a lépéseket nem rontja el
         self.assertEqual((len(self.hivasok(f)), len(f.allapot())), (4, len(m.LEPESEK) + len(m.FAZISOK)))
         self.assertIn('SÉMA KÉSZ', ki.getvalue())
+
+    def test_sema_mentes(self):
+        m, f = self.sema_repo()
+        elotte = f.fej()
+        with contextlib.redirect_stdout(io.StringIO()):
+            f.sema()
+        self.assertNotEqual(f.fej(), elotte)
+        fejek = f.git('bundle', 'list-heads', os.path.join(f.m, 'mentes.bundle')).split()
+        self.assertEqual(fejek, [f.fej(), 'HEAD'])
 
     def test_sema_idegen_fajl(self):
         m, f = self.sema_repo()
