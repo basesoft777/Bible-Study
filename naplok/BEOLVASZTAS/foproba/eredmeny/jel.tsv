@@ -1,0 +1,30 @@
+# F241 főpróba, jel lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: 5563ab73740ee80eda7dd11bcb5190b546e6944d | ts=2026-12-27
+meres	allapot	eredmeny	mp
+lenyomat	jó	kód 0; jel4: 28 tábla, eltérő 0	1
+negy.ki23_7	jó	kód 0; NÉGY SZÁM ki23_7: OK; angol 2/2; `-` 2: szövegcsere, a másik nyelv szövege más (2); magyar 2/2; `-` 2: szövegcsere, a másik nyelv szövege más (2); cikk (lap nélkül mérve) 0/0; `-` 4: a cikk a bdb_szak	45
+negy.ki23_7h	jó	kód 1; NÉGY SZÁM ki23_7h: SÉRÜL; angol 1/1; `-` 1: szövegcsere, a másik nyelv szövege más (1); magyar 1/1; `-` 1: szövegcsere, a másik nyelv szövege más (1); cikk (lap nélkül mérve) 0/0; `-` 2: a cikk a bdb_	45
+negy.ki23_7j	jó	kód 1; NÉGY SZÁM ki23_7j: SÉRÜL; angol 8132/8173; `-` 9214: nincs angol szakasz (25), szövegcsere, a másik nyelv szövege más (9189); magyar 9158/9214; `-` 8173: szövegcsere, a másik nyelv szövege más (8173);	989
+negy.ki23_7k	jó	kód 1; NÉGY SZÁM ki23_7k: SÉRÜL; angol 174/174; `-` 119: szövegcsere, a másik nyelv szövege más (119); magyar 119/119; `-` 174: szövegcsere, a másik nyelv szövege más (174); cikk (lap nélkül mérve) 0/0; `-` 	92
+negy.nev_engedely	jó	kód 0; NÉGY SZÁM nev_engedely: OK; angol 0/0; `-` 5: szövegcsere, a másik nyelv szövege más (5); magyar 5/5; cikk (lap nélkül mérve) 0/0; `-` 5: a cikk a bdb_szakasz_hu-t olvassa (5); olvasó 5/5	44
+olvaso_bdb	jó	kód 0; vizsgált szócikk: 8090; jelzés: 248 (133 szócikk), ebből ismert: 248, új: 0; megjelenítési hiba: 0	184
+utomeres.bdb_igehely	jó	kód 0; RENDBEN	745
+utomeres.bdb_pr	jó	kód 0; RENDBEN	919
+utomeres.ki23_7	jó	kód 0; RENDBEN	610
+utomeres.ki23_7h	jó	kód 0; RENDBEN	626
+utomeres.ki23_7j	jó	kód 0; RENDBEN	164
+utomeres.ki23_7k	jó	kód 0; RENDBEN	97
+utomeres.nev_engedely	jó	kód 0; RENDBEN	92
+utomeres_archivum_nelkul.bdb_igehely	jó	kód 0; RENDBEN	756
+utomeres_archivum_nelkul.bdb_pr	jó	kód 0; RENDBEN	935
+utomeres_archivum_nelkul.ki23_7	jó	kód 0; RENDBEN	621
+utomeres_archivum_nelkul.ki23_7h	jó	kód 0; RENDBEN	616
+utomeres_archivum_nelkul.ki23_7j	jó	kód 0; RENDBEN	173
+utomeres_archivum_nelkul.ki23_7k	jó	kód 0; RENDBEN	99
+utomeres_archivum_nelkul.nev_engedely	jó	kód 0; RENDBEN	95
+visszajatszas.bdb_igehely	jó	kód 0; EGYEZIK: 1 napló, 12906 sor, 7807 változott cella	510
+visszajatszas.bdb_pr	jó	kód 0; EGYEZIK: 1 napló, 72659 sor, 34014 változott cella	702
+visszajatszas.ki23_7	jó	kód 0; EGYEZIK: 1 napló, 6 sor, 6 változott cella	454
+visszajatszas.ki23_7h	jó	kód 0; EGYEZIK: 1 napló, 3 sor, 3 változott cella	440
+visszajatszas.ki23_7j	jó	kód 0; EGYEZIK: 1 napló, 22697 sor, 13165 változott cella	91
+visszajatszas.ki23_7k	jó	kód 0; EGYEZIK: 1 napló, 424 sor, 415 változott cella	9
+visszajatszas.nev_engedely	jó	kód 0; EGYEZIK: 1 napló, 5 sor, 5 változott cella	5
