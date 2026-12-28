@@ -2,7 +2,8 @@
 
 Közös modell a „Döntési út” szakaszhoz és a kizárt versek mellékletéhez: mindkettő ebből számol, ezért a számaik
 egyeznek. Minden vers egyszer számít: a motívum versei, a csoportosan kizárt versek, az egyenként elutasított
-versek és a döntésre váró versek egymást kizáró halmazok.
+versek és a döntésre váró versek egymást kizáró halmazok. A teljesség-mérés döntés nélkül maradt versei
+(`lapgen.dontetlen`) is döntésre váróként számítanak (`dontetlen`).
 
 A kapu (`kapu`) a modellen fut, nem a kiírt szövegen: a számok összeadódnak, a csoportos okok verslistája
 igazolja a versszámot, egy vers sem áll kétszer, és a motívum verse nem áll a kizártak között.
@@ -15,6 +16,7 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet.dontes import Dontes
 from lapgen.bemenet.konyvek import b63_konyvek
+from lapgen.dontetlen import dontes_nelkul
 from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, idezet, prov, proza
 
 
@@ -90,6 +92,7 @@ class Vizsgalat:
                                                             # (csak igazolt taglistánál; F269, HF02)
     bent_kodok: frozenset = frozenset()         # a motívum versei döntésnapló-kódként (a nem csoportos sor súlyához,
                                                 # F241-K25: a `bent_versek` lap-alakja nem vethető össze a sor verseivel)
+    dontetlen: int = 0                          # a teljesség-mérés döntés nélkül maradt versei (F241-KI23.26)
 
 
 def _tobbverses(kod):
@@ -198,6 +201,9 @@ def szamit(korny):
             ok_szerint[ok.cimke.ertek] = ok
             egyen_versek.setdefault(ok.cimke.ertek, []).append(vers)
     n_egyen = sum(len(vv) for vv in egyen_versek.values())
+    dontetlen = len(dontes_nelkul(
+        dontes_be.b05_versek(b, motivum), [s.igehely.kod for s in sorok] + [j.igehely.kod for j in jeloltek],
+        () if lista is None else lista.mindegyik(), dontes_be.tartomany_versei))
 
     def peldak(kulcs):
         ki = []
@@ -211,7 +217,7 @@ def szamit(korny):
     return Vizsgalat(
         bent=len(bent), helyek=len(sorok), tobbverses=sum(1 for sor in sorok if _tobbverses(sor.igehely.kod)),
         csoport=csoport, egyen=n_egyen, nyitva=nyitva,
-        osszes=len(bent) + n_egyen + csoport + nyitva, ajanlas=ajanlas,
+        osszes=len(bent) + n_egyen + csoport + nyitva + dontetlen, ajanlas=ajanlas, dontetlen=dontetlen,
         bent_versek=tuple(konyvek.lap_igehely(dontes_be.vers_igehely(v)) for v in bent),
         csoport_okok=tuple(_okcsoport(ok_szerint[k], n, csoport_tagok[k], konyvek, peldak(k))
                            for k, n in sorted(csoport_db.items(), key=lambda x: (-x[1], x[0]))),
@@ -242,7 +248,7 @@ def kapu(v):
     if not 0 <= v.tobbverses <= v.helyek:
         raise KapuHiba('a vizsgálat számai nem egyeznek: a több verses helyek száma (%d) nem fér a helyek számába (%d)'
                        % (v.tobbverses, v.helyek))
-    if len(v.bent_versek) != v.bent or v.bent + v.csoport + v.egyen + v.nyitva != v.osszes:
-        raise KapuHiba('a vizsgálat számai nem egyeznek: %d + %d + %d + %d nem %d'
-                       % (v.bent, v.csoport, v.egyen, v.nyitva, v.osszes))
+    if len(v.bent_versek) != v.bent or v.bent + v.csoport + v.egyen + v.nyitva + v.dontetlen != v.osszes:
+        raise KapuHiba('a vizsgálat számai nem egyeznek: %d + %d + %d + %d + %d nem %d'
+                       % (v.bent, v.csoport, v.egyen, v.nyitva, v.dontetlen, v.osszes))
     return v

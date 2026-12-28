@@ -527,6 +527,7 @@ def reszletes_szoveg(eredmeny):
 ELOFORDULAS_TSV = 'adat/elofordulasok.tsv'
 JELOLT_TSV = 'adat/jeloltek.tsv'
 BLOKK_TSV = 'naplok/F123_teljesseg_%s_blokkok.tsv'
+MERES_TSV = 'naplok/F123_teljesseg_%s.tsv'
 KONYV_TSV = 'konkordancia/Konyv_normalizalo_tabla.tsv'
 TAHOT_TSV = 'konkordancia/TAHOT_kivonat.tsv'
 TSK_TSV = 'konkordancia/TSK_kereszthivatkozasok.tsv'
@@ -686,6 +687,11 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
         else:
             csoport += uj
     nyitva += sum(1 for d in egyen.values() if 'nyitva' in d)
+    meres_ut = os.path.join(gyoker, MERES_TSV % motivum)
+    meres = {r['igehely'] for r in _tabla_sorai(meres_ut)} if os.path.isfile(meres_ut) else None
+    dontott = [r['igehely'] for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
+               if r['id'] == motivum and r.get('jelolt_tipus') == 'elofordulas']
+    nyitva += len(dontes_nelkul(meres, dontott + list(bent), [s['igehely'] for s in lista], _versek))
     return csoport, sum(1 for d in egyen.values() if 'nyitva' not in d), nyitva
 
 

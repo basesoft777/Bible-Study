@@ -205,6 +205,15 @@ def b05_teljesseg(b, motivum, mai_strongok):
                  for halo, vv in versek.items())
 
 
+def b05_versek(b, motivum):
+    """B05 — a teljesség-mérés minden verse; mérés híján None."""
+    if not b._van('B05', motivum):
+        return None
+    tabla = b._tabla('B05', motivum=motivum, oszlopok=('igehely',))
+    i = tabla.oszlop('igehely')
+    return frozenset(sor[i] for sor in tabla.sorok)
+
+
 # --- B06: a teljesség-mérés csoportlistája --------------------------------------------------------------------------
 
 class Csoportlista:
@@ -212,6 +221,11 @@ class Csoportlista:
 
     def __init__(self, tabla):
         self._tabla = tabla
+
+    def mindegyik(self):
+        """A csoportlista minden verse."""
+        i = self._tabla.oszlop('igehely')
+        return frozenset(sor[i] for sor in self._tabla.sorok)
 
     def tagok(self, oszlop, blokk, halo):
         """A csoport verseinek kódja rendezve: az `oszlop` értéke a `blokk`; ha a jelölés keresést (`halo`) is

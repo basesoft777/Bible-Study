@@ -44,6 +44,7 @@ import lap_befagyasztas as LB  # F212 (a befagyasztási döntés): a befagyaszto
 import szerep_karoli as SZK
 import szerep_nave as SZN
 import szerep_kizart as SZKZ
+from lapgen.dontetlen import dontes_nelkul
 import olvasoi_kovetkeztetes as OK  # az olvasói szöveg: lelet + következtetés (2026-10-30)
 import bdb_rovidites as BR  # a BDB egybetűs rövidítései, közös az olvasóval (N-F131x)
 import bdb_tagolas as BT  # a BDB-szócikk tagolása a szakasztáblából, közös az olvasóval (F182, F33)
@@ -7385,6 +7386,17 @@ def teljesseg_halok(motivum_id):
     return [(h, len(v), prov[h]) for h, v in halo.items()]
 
 
+def teljesseg_versek(motivum_id, utotag=''):
+    """A teljesség-mérés (`utotag='_blokkok'`: a blokklista) versei; a fájl híján None."""
+    ut = os.path.join(ROOT, 'naplok', 'F123_teljesseg_%s%s.tsv' % (motivum_id, utotag))
+    if not os.path.exists(ut):
+        return None
+    with io.open(ut, encoding='utf-8') as f:
+        sorok = [s.rstrip('\r\n') for s in f if s.strip() and not s.startswith('#')]
+    i = sorok[0].split('\t').index('igehely')
+    return {s.split('\t')[i] for s in sorok[1:]}
+
+
 def _versek_halmaz(helyek):
     ki = set()
     for h in helyek:
@@ -7463,6 +7475,11 @@ def dontesi_ut_adat(m, sorai):
         if 'nyitva' not in d and ok:
             egyen_ok.setdefault(ok, []).append(v)
     n_egyen = sum(len(v) for v in egyen_ok.values())
+    # F241-KI23.26: a teljesség-mérés döntés nélkül maradt versei is döntésre várnak (közös szabály a lapgennel)
+    nyitva += len(dontes_nelkul(
+        teljesseg_versek(mid), [s['igehely'] for s in sorai] + [r['igehely'] for r in jeloltek_sorok()
+                                                                 if r['id'] == mid],
+        teljesseg_versek(mid, '_blokkok') or (), SZKZ.versek))
     return {'bent': len(bent), 'egyen': n_egyen, 'csoport': csoport, 'nyitva': nyitva,
             'osszes': len(bent) + n_egyen + csoport + nyitva, 'csoport_ok': csoport_ok, 'egyen_ok': egyen_ok,
             'tsk': tsk, 'pelda': {}}
@@ -7574,7 +7591,7 @@ def kizarasok_melleklet(m, sorai):
     ki = ['<!-- GENERÁLT: general.py --cel lexikon | melléklet: %s -->' % mid, '',
           '# 📎 %s — Kizárt és vizsgált versek (melléklet)' % mid, '',
           'A [%s lap](%s_TUDOMANYOS.md#1-döntési-út) Döntési útjának melléklete: a motívum %s versén túl megvizsgált, '
-          'a motívumhoz nem tartozó mind %s %s vers, okonként, a saját indokával. A csoportosan kizárt verseket gépi '
+          'a motívumhoz nem tartozó mind %s %s vers, okonként, indokkal. A csoportosan kizárt verseket gépi '
           'mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két '
           'keresés csoportjában is szerepel, az elsőnél.'
           % (mid, mid, OK._ezres(a['bent']), _nevelo(str(a['csoport'] + a['egyen'])),
@@ -7703,8 +7720,8 @@ def blokk_dontesi_ut(m, sorai):
                      '| **Megvizsgált versek összesen** | **%s** | az 1.2. lépés minden találata |' % OK._ezres(a['osszes']),
                      '| **Csoportosan kizárva** | **%s** | a keresés találata, de egy közös ok miatt egyik sem tartozik ide '
                      '(%d ok, lent lenyitható) |' % (OK._ezres(a['csoport']), len(a['csoport_ok'])),
-                     '| **Egyenként elbírálva és elutasítva** | **%s** | egyenként olvasott versek, mindegyik saját '
-                     'indokkal (%d ok, lent lenyitható) |' % (OK._ezres(a['egyen']), len(a['egyen_ok'])),
+                     '| **Egyenként elbírálva és elutasítva** | **%s** | egyenként olvasott versek, indokkal '
+                     '(%d ok, lent lenyitható) |' % (OK._ezres(a['egyen']), len(a['egyen_ok'])),
                      '| **A motívumhoz tartozik** | **%s** | %d hely (a tartomány-soroknál több vers egy helyen) |'
                      % (OK._ezres(a['bent']), len(sorai))]
                     + (['| **Döntésre vár** | **%s** | |' % OK._ezres(a['nyitva'])] if a['nyitva'] else [])),
