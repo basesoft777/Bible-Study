@@ -8,6 +8,7 @@ THAYER-NEVALAK-ANGOL	folt_szamlalo.py	MERT	0	0	0	0	0	0	0	igen		62f816136bc8	scop
 THAYER-ZAROJEL-SZETES	folt_szamlalo.py	MERT	0	0	0	0	0	0	0	igen		62f816136bc8	scope=THAYER-ZAROJEL-SZETES | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-23
 THAYER-SZORA	folt_szamlalo.py	MERT	0	0	0	0	0	0	0	igen		62f816136bc8	scope=THAYER-SZORA | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-23
 THAYER-IDEZOJEL-ANGOL	folt_szamlalo.py	MERT	0	0	0	0	0	0	0	igen		62f816136bc8	scope=THAYER-IDEZOJEL-ANGOL | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-23
+THAYER-TSV-SZOVEGVESZTES	folt_szamlalo.py	MERT	0	0	0	0	0	0	0	igen		6e701c33bb5a	scope=THAYER-TSV-SZOVEGVESZTES | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-25
 BDB-ROVIDITES-NYERS	folt_szamlalo.py	MERT	0	0	0	0	0	0	0	igen		81dcecb2b733	scope=BDB-ROVIDITES-NYERS | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-23
 BDB-ZAROJEL	folt_szamlalo.py	MERT	519	0	0	0	0	0	0	igen		81dcecb2b733	scope=BDB-ZAROJEL | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-23
 SECE-HEBER-BETUCSERE	folt_szamlalo.py	MERT	1	0	38	1	0	0	0	igen	a számláló kizárásai (nem sorok): BETUPAR=162, S1=432, VALTOZAT=45	b5660e3747de	scope=SECE-HEBER-BETUCSERE | forras=eszkozok/adatmero/adatmero.py (fejléc) | ts=2026-12-23

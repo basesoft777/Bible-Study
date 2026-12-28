@@ -553,6 +553,7 @@ s4.p2.olv.sor.csak_parhuzam	- {jel} — a szótár csak párhuzamot közöl	jel:
 s4.p2.olv.sor.forditasra_var	- {jel} — *(magyar fordítás nélkül)*	jel:lathato	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.pont.fej_eleje	a szócikk eleje — {glossza}	glossza:lathato	4.2	bdb_olvasoi_reteg (F187)	-
 s4.p2.app.thayer_forras	*A magyar szöveg a Thayer-szótár szakaszonkénti fordításából (a lexikon fordítástáblája; szerkesztői döntés).*	-	4.2	gerinc_blokk; olvasoi_atiras	-
+s4.p2.app.hianyjel	A […] helyen a forrásszövegből kiesett egy igehely.	-	4.2	uj	a szerkesztő, 2026-12-23 („Igen, jó így”; 241 KI23.4)
 s4.p2.app.teljes.gorog	*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/{strong}) · forrás: a Thayer-szótár*	strong:strong	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.ubs	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** {elemek| · }	elemek:lista(lathato)	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 s4.p2.ubs.nincs	**UBS-domének (Louw–Nida):** *a forrás nem tárgyalja*	-	4.2	ubs_domensor (NEM_TARGYALJA)	-
