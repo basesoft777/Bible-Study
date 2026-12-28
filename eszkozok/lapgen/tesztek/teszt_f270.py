@@ -84,8 +84,8 @@ class B_SajatItelet(unittest.TestCase):
     def test_az_5_szakasz_tablaja_nem_valtozik(self):
         b = bemenet.Bemenet(kozos.GYOKER)
         m = LX.osszevetes(SZ.forrasok(b, MotivumId('HAMART-001')))
-        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
-                                                 fuggoben=13, szamozas=1))
+        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=21, minusz=0,
+                                                 fuggoben=9, szamozas=1, nincs_szo=3))
         szamok = {sz.strong.kod: sz.szamlalo.osszes() for sz in m.szavankent}
         # F241-K10 (HF29): 4 -> 6, mert a szó a 3:17-ben és az 5:29-ben is áll (a TAHOT szerint; a motívumsoruk más kulcsszóé)
         self.assertEqual(szamok['H0779'], 6)   # a 1Móz 4:10-11 tartományból csak a 4:11 számít

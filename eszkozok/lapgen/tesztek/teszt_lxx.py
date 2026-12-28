@@ -2,7 +2,8 @@
 
 A HAMART-001 mai lapjának 5. szakasza 48 vers; az ítéletek és az összesítés a régi `lxx_osszevetes` +
 `_lxx_ujraminosit` eredményével egyeznek (egyező 7, szócsalád 6, eltérő 1, nincs újszövetségi pár 20, a megfelelő
-nincs megállapítva 13, versszámozás miatt nem párosítva 1).
+nincs megállapítva 13, versszámozás miatt nem párosítva 1). A DT-F241dnm (#11) óta az 1Móz 4:10 a versben álló adámá
+társítását kapja (nincs újszövetségi pár: 21), és három vers külön eset, mert a motívum héber szava nem áll benne (9 + 3).
 """
 import re
 import sys
@@ -38,8 +39,8 @@ class Osszevetes(unittest.TestCase):
     def test_az_osszesites_a_regi_lappal_egyezik(self):
         m = modell('HAMART-001')
         self.assertEqual(len(m.sorok), 48)
-        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=20, minusz=0,
-                                                 fuggoben=13, szamozas=1))
+        self.assertEqual(m.szamlalo, LX.Szamlalo(egyezo=7, szocsalad=6, eltero=1, nincs_par=21, minusz=0,
+                                                 fuggoben=9, szamozas=1, nincs_szo=3))
         self.assertEqual([s.kod for s in m.par_szavak], ['H0779', 'H7843'])
 
     def test_szavankent_a_szo_sajat_versein(self):

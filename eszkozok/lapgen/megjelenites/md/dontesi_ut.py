@@ -61,6 +61,15 @@ def _targy(iro, ny, szakasz, targy):
     _bekezdes(iro, ny.s('d11.targy', elemek=tuple(elemek), forrasok=ALPONT_FORRASOK, **hatar))
 
 
+def _halo_leiras(ny, modell, kereses):
+    """A keresés „Mit nézett” cellája: a névtábla leírása; ha a szótári keresés nem a motívum minden szavára futott, a
+    keresett szavakat nevezi meg (DT-F241dnm, #27)."""
+    if not kereses.strongok:
+        return ny.s('ertek.nev', n=ny.nev('halo_leiras', kereses.kulcs))
+    return ny.s('d12.szotar.mit.ket_ige' if modell.szotar_igek else 'd12.szotar.mit.szavak',
+                szavak=tuple(_szo(ny, szo) for szo in modell.szotar_szavak))
+
+
 def _forrasok(iro, ny, szakasz, modell, keret):
     v = modell.vizsgalat
     _alpont(iro, ny, szakasz, ALPONT_FORRASOK, 'cim.dontesi_ut.forrasok')
@@ -68,13 +77,16 @@ def _forrasok(iro, ny, szakasz, modell, keret):
         szavak = tuple(ny.s('d12.szo.jelentessel', szo=_szo(ny, szo), jelentes=szo.jelentes)
                        if szo.jelentes is not None else _szo(ny, szo) for szo in modell.szavak)
         _bekezdes(iro, ny.s('d12.szavak', szavak=szavak))
+    if modell.kulon_szavak:   # a jelöltet adó külön szókeresések (DT-F241dnm, ismert 2)
+        _bekezdes(iro, ny.s('d12.szavak.kulon', szavak=tuple(_szo(ny, szo) for szo in modell.kulon_szavak)))
     iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC_FORRASOK))
     iro.tabla_elvalaszto(len(FEJLEC_FORRASOK))
     for kereses in (v.keresesek or ()):
         iro.tabla_sor((ny.s('ertek.nev', n=ny.nev('halo', kereses.kulcs)), ny.s('d1.szam', n=kereses.versszam),
-                       ny.s('ertek.nev', n=ny.nev('halo_leiras', kereses.kulcs))))
+                       _halo_leiras(ny, modell, kereses)))
     if v.ajanlas:
-        iro.tabla_sor((ny.s('d12.ajanlas.nev'), ny.s('d1.szam', n=v.ajanlas), ny.s('d12.ajanlas.mit')))
+        iro.tabla_sor((ny.s('d12.ajanlas.nev'), ny.s('d1.szam', n=v.ajanlas),
+                       ny.s('d12.ajanlas.mit.vizsgalt' if modell.ajanlas_vizsgaltrol else 'd12.ajanlas.mit')))
     iro.tabla_sor((ny.s('d12.osszesen.nev'), ny.s('d1.szam.kiemelt', n=v.osszes), ny.s('d12.osszesen.mit')))
     iro.ures()
     if v.keresesek is not None:

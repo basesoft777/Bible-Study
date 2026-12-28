@@ -102,10 +102,10 @@ class Sablonok(unittest.TestCase):
 
     def test_7_1_tobbi(self):
         self.assertEqual(self.s('s4.p13.tobbi', k=11, minimum=3),
-                         'A többi 11 szó egyenként kevesebb mint 3 helyen áll, így ezek magyar megfelelőiről nem '
+                         'A többi 11 szó egyenként kevesebb mint 3 olyan helyen áll, amelyet egyedül hordoz, így ezek magyar megfelelőiről nem '
                          'rajzolódik ki általános kép.')
         self.assertEqual(self.s('s4.p13.tobbi.egy', minimum=3),
-                         'A maradék egy szó kevesebb mint 3 helyen áll, így magyar megfelelőiről nem rajzolódik ki '
+                         'A maradék egy szó kevesebb mint 3 olyan helyen áll, amelyet egyedül hordoz, így magyar megfelelőiről nem rajzolódik ki '
                          'általános kép.')
 
 
@@ -241,12 +241,12 @@ class KaroliPontok(unittest.TestCase):
 
     def test_tobbi_szo_tobb(self):
         t = self._p13(11)
-        self.assertIn('A többi 11 szó egyenként kevesebb mint 3 helyen áll, így ezek magyar megfelelőiről nem '
+        self.assertIn('A többi 11 szó egyenként kevesebb mint 3 olyan helyen áll, amelyet egyedül hordoz, így ezek magyar megfelelőiről nem '
                       'rajzolódik ki általános kép.', t)
 
     def test_tobbi_szo_egy(self):
         t = self._p13(1)
-        self.assertIn('A maradék egy szó kevesebb mint 3 helyen áll, így magyar megfelelőiről nem rajzolódik ki '
+        self.assertIn('A maradék egy szó kevesebb mint 3 olyan helyen áll, amelyet egyedül hordoz, így magyar megfelelőiről nem rajzolódik ki '
                       'általános kép.', t)
         self.assertNotIn('A többi', t)
 
@@ -380,7 +380,7 @@ class UszBevezeto(unittest.TestCase):
         (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=1))
         self.assertIn('görög szavak állnak, kivéve, ahol a kapcsolat tematikus, e szavak nélkül: Jel 22:3. A táblázat '
                       'megmutatja', t)
-        self.assertIn('és a Genezis könyvének mely ószövetségi verseiben fordulnak elő a görög fordításban. ', t)
+        self.assertIn('és az 1Móz 3–9 mely verseiben fordulnak elő a görög fordításban. ', t)
         self.assertIn('A vizsgált görög szócsaládok száma 2; közülük 1 esetében a Vulgata mindkét szövetségben '
                       'ugyanazt a latin szócsaládot használja.', t)
 

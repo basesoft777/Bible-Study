@@ -25,7 +25,7 @@ _HIV_OSZLOPOK = ('strong', 'szotar')
 _LSJ_OSZLOPOK = ('Strong_padded', 'Teljes_szocikk')
 _LSJ_JAV_OSZLOPOK = ('strong', 'tipus', 'modul_hash', 'jelzes')
 _LSJ_JAV_TIPUSOK = ('perseus_csere', 'perseus_szulo', 'nincs_szocikk')
-LSJ_SZULO = 'perseus_szulo'
+LSJ_SZULO, LSJ_CSERE = 'perseus_szulo', 'perseus_csere'
 _LXX_OSZLOPOK = ('igehely', 'gorog_strong', 'tipus', 'bizonyossag')
 _STRONG_RX = re.compile(r'\bG(\d+)\b')
 _GOROG_STRONG_RX = re.compile(r'^G\d{4}$')
@@ -76,6 +76,11 @@ class Lsj:
         if sor['tipus'] != LSJ_SZULO:
             return None
         return self._b.kezi('B77', 'jelzes', sor['jelzes'])
+
+    def sajat_szocikk(self, strong):
+        """Igaz, ha a szónak a forrás-javítás szerint (B77, `perseus_csere`) önálló LSJ-szócikke van."""
+        sor = self._javitasok.get(strong.kod)
+        return sor is not None and sor['tipus'] == LSJ_CSERE and strong.kod in self._szocikkek
 
 
 def b26_lsj(b):

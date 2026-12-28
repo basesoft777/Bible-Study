@@ -5,6 +5,7 @@ Minden látható mondat a sablontáblából jön (`s5.*`); a szöveg a lapmodell
 """
 from lapgen.megjelenites.md import keret as K
 from lapgen.megjelenites.md.szocikkek import szo_nevelovel
+from lapgen.szamitas.hatastortenet import szam_rag
 from lapgen.szamitas.lxx import GorogFajta, Itelet
 from lapgen.szoveg import prov
 
@@ -48,8 +49,8 @@ def hid_bekezdes(ny, m):
         mondatok.append(ny.s('s5.hid.nincs_par.tobbi' if nevek else 's5.hid.nincs_par.mind', n=sz.nincs_par))
     # önálló, ponttal záródó mondatok: az `s5.hid` szóközzel fűzi őket (F241r; a régi `s5.hid.tobbi` vesszővel és
     # „és”-sel fűzte, és pontot tett utánuk: „… nem állapítja meg. és 1 verset … nem párosít..”)
-    mondatok.extend(ny.s(k, n=db) for k, db in (('s5.hid.fuggoben', sz.fuggoben), ('s5.hid.szamozas', sz.szamozas),
-                                                 ('s5.hid.minusz', sz.minusz)) if db)
+    mondatok.extend(ny.s(k, n=db) for k, db in (('s5.hid.fuggoben', sz.fuggoben), ('s5.hid.nincs_szo', sz.nincs_szo),
+                                                 ('s5.hid.szamozas', sz.szamozas), ('s5.hid.minusz', sz.minusz)) if db)
     if par_n:
         mondatok.append(ny.s('s5.hid.kov', jelzo=jelzo(ny, m.fok)))   # a számok a fenti mondatokban (Z13 O32)
     return ny.s('s5.hid', mondatok=tuple(mondatok))
@@ -63,6 +64,7 @@ def nincs_gorog_mondat(ny, sz):
         raise ValueError('5.: görög szó nélkül egyező vagy szócsaládos vers nem lehet')
     reszek = tuple(ny.s(k, n=db) for k, db in (('s5.hid.nincs_gorog.sajat', sz.nincs_par + sz.eltero),
                                                 ('s5.hid.nincs_gorog.minusz', sz.minusz),
+                                                ('s5.hid.nincs_gorog.nincs_szo', sz.nincs_szo),
                                                 ('s5.hid.nincs_gorog.egyeb', sz.fuggoben + sz.szamozas)) if db)
     tobbi = ny.s('s5.hid.nincs_gorog.tobbi', elemek=reszek) if reszek else ny.s('s5.hid.nincs_gorog.egyik_sem')
     return ny.s('s5.hid.nincs_gorog', n=sz.osszes(), tobbi=tobbi)
@@ -165,6 +167,8 @@ def osszesites(ny, sz):
     else:
         mondatok += [ny.s(ny.kulcs('s5.osszesites', it.value), n=getattr(sz, it.value))
                      for it in _OSSZ_KULON if getattr(sz, it.value)]
+    if sz.nincs_szo:
+        mondatok.append(ny.s('s5.osszesites.nincs_szo', n=sz.nincs_szo))
     return tuple(mondatok)
 
 
@@ -193,6 +197,9 @@ def _szo_mondat(ny, mondat, szo_nagy):
     # a szó helyeinek és verseinek száma eltér (a tartomány két verse egy hely): a mondat mindkettőt mondja (F241-D23 M1)
     hely = not (mondat.helyek is None or mondat.helyek == n)
     kul = {'h': mondat.helyek} if hely else {}
+    if mondat.nev_tars is not None and not hely:   # a szópáros formula neve (DT-F241dnm, #24)
+        return ny.s('s4.p6.szo.nincs_par.nev', nev=nev, n=n, k=mondat.nev_tars_versek,
+                    rag=ny.nev('szamrag', szam_rag(mondat.nev_tars_versek)), tars=szo_nevelovel(ny, mondat.nev_tars))
     if not mondat.van_par:
         reszek = ((ny.s('s4.p6.resz.mas', n=sz.nincs_par + sz.eltero),) if sz.nincs_par + sz.eltero else ()) + tuple(
             ny.s(k, n=getattr(sz, m)) for k, m in _RESZ_NINCS_PAR if getattr(sz, m))

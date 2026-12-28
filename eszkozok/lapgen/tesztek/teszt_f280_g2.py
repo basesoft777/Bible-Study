@@ -103,8 +103,8 @@ class Attekintes(unittest.TestCase):
     def test_labjegyzet_heber_resz(self):
         s = ' '.join(self._sorok(modell('H7121', 'G1941'), KERET_MIND))
         self.assertIn('A szavak társulását valamennyi ószövetségi előfordulásuk alapján a héber rész '
-                      '[4.5. pontja](#szotari-heber-6) mutatja; a motívumhoz tartozó versek görög szavait a 9. '
-                      'szakasz (', s)
+                      '[4.5. pontja](#szotari-heber-6) mutatja; a motívumhoz tartozó versek görög szavait az 5. '
+                      'szakasz (A Septuaginta görög megfelelői', s)
         self.assertIn(') ismerteti. Ezért a két adat eltérhet.*', s)
 
     def test_labjegyzet_hiany_ag(self):

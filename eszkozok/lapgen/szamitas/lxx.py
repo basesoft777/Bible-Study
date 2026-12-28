@@ -8,6 +8,8 @@ A motívum ószövetségi helyeit versenként veti össze a Septuagintával (a r
 - különben a megjelenő fordítói döntés sora (hídszóra váltott versben csak a hídszóé): **eltérő** (LXX-minuszt
   **LXX-minusz**, ha a döntés szerint a szó a görögből hiányzik);
 - különben a 4.11 ellenőrzött társítása: **eltérő**, „(társítás)” jellel;
+- különben, ha a sor szava nem áll a versben, de a motívum más héber szava igen, annak ellenőrzött társítása (1Móz 4:10:
+  adámá → γῆ); ha a motívum egyetlen héber szava sem áll a versben: **nincs szó**;
 - különben **a megfelelő nincs megállapítva**; a vers nélküli LXX-szöveg: **versszámozás miatt nem párosítva**.
 
 Az újraminősítés: az eltérő ítélet **nincs újszövetségi pár**, ha a sor egyik héber szavának sincs a motívumban
@@ -67,6 +69,7 @@ class Itelet(enum.Enum):
     MINUSZ = 'minusz'
     FUGGOBEN = 'fuggoben'
     SZAMOZAS = 'szamozas'
+    NINCS_SZO = 'nincs_szo'    # a motívum egyetlen héber szava sem áll a versben (DT-F241dnm, #11)
 
 
 class GorogFajta(enum.Enum):
@@ -124,6 +127,7 @@ class Szamlalo:
     minusz: int = 0
     fuggoben: int = 0
     szamozas: int = 0
+    nincs_szo: int = 0
 
     def osszes(self):
         return sum(getattr(self, m.value) for m in Itelet)
@@ -328,6 +332,18 @@ class _Szamito:
             self._latott(ta.lemma)
             return tokenek, LxxSor(vers, lxx, heber, Gorog(GorogFajta.TARSITAS, lemma=idezet(ta.lemma),
                                                            kiejtes=idezet(ta.kiejtes)), Itelet.ELTERO),                 (ta.lemma.ertek,)
+        if heber is None and not sajat:
+            # a sor kulcsszava a tartomány másik versében áll: a versben álló másik motívumszó társítása (DT-F241dnm, #11)
+            itt = tuple(h for h in self.heberek if self.heber_szo(vers, h) is not None)
+            masik = next((h for h in itt if (vers.kod, h.kod) in self.tarsitas), None)
+            if masik is not None:
+                ta = self.tarsitas[(vers.kod, masik.kod)]
+                self._latott(ta.lemma)
+                return (masik,), LxxSor(vers, lxx, self.heber_szo(vers, masik), Gorog(
+                    GorogFajta.TARSITAS, lemma=idezet(ta.lemma), kiejtes=idezet(ta.kiejtes)), Itelet.ELTERO), \
+                    (ta.lemma.ertek,)
+            if not itt:
+                return tokenek, LxxSor(vers, lxx, None, Gorog(GorogFajta.NINCS), Itelet.NINCS_SZO), ()
         return tokenek, LxxSor(vers, lxx, heber, Gorog(GorogFajta.NINCS), Itelet.FUGGOBEN), ()
 
     def csalad_cella(self, nyers):
@@ -470,6 +486,10 @@ class SzoMondat:
     szamlalo: Szamlalo
     van_par: bool
     helyek: Optional[int] = None   # a szó helyei a motívumban (`szo_helyei`, mint az Áttekintés „Helyek a motívumban” oszlopa; F241-D23 M1)
+    # a szópáros formula neve (a második szó): a legerősebben társuló görög szó és a szó azon versei, amelyekben ez áll
+    # (a Septuaginta szövegéből számolva; DT-F241dnm, #24)
+    nev_tars: Optional[Szo] = None
+    nev_tars_versek: int = 0
 
 
 @dataclasses.dataclass(frozen=True)
@@ -502,6 +522,32 @@ class LxxHid:
     proveniencia: Optional[Proveniencia] = None
 
 
+def formula_neve(f):
+    """A szópáros formula második héber szava (a név), ha a motívum héber szavai épp egy formula két tagja; különben None."""
+    return formula_neve_sorokbol(f.sorok)
+
+
+def formula_neve_sorokbol(sorok):
+    """A `formula_neve` az előfordulás-sorokból."""
+    heberek = {st for s in sorok for st in s.strongok if st.heber}
+    for s in sorok:
+        reszek = s.gerinc_reszek
+        if len(reszek) == 2 and all(isinstance(r, Strong) and r.heber for r in reszek) and set(reszek) == heberek:
+            return reszek[1]
+    return None
+
+
+def _nev_tars(f, strong, versek, tarsulas):
+    """(a szó legerősebben társuló görög szava, hány versében áll ez a Septuaginta szövegében), vagy (None, 0)."""
+    tarsak = tarsulas.tarsak(strong)
+    if not tarsak:
+        return None, 0
+    szeptuaginta = lxx_be.septuaginta(f.b)
+    gorog = tarsak[0][0]
+    db = sum(1 for v in versek if any(w.strong == gorog for w in szeptuaginta.szavak(v) or ()))
+    return (f.szo(gorog), db) if db else (None, 0)
+
+
 def hid(f, osszevetes_modell, sajat, heber, tarsulas):
     """A 4.6 pont a nyelvrész szavaira (`sajat`). Héberül szavanként a mondat (az összevetés szavankénti
     számlálójából) és a társlista (a `tarsulas` mércéjével)."""
@@ -514,7 +560,9 @@ def hid(f, osszevetes_modell, sajat, heber, tarsulas):
         if s not in szamlalok or not szamlalok[s].osszes():
             raise KapuHiba('4.6: a(z) %s szónak nincs sora az 5. szakaszban: az ág nincs portolva' % s.kod)
         van_par = s in osszevetes_modell.par_szavak
-        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par, f.szo_helyei(s)))
+        tars, tars_db = _nev_tars(f, s, dict(osszevetes_modell.szo_versek)[s], tarsulas) \
+            if not van_par and s == formula_neve(f) else (None, 0)
+        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par, f.szo_helyei(s), tars, tars_db))
         versek = tarsulas.parok_versek(s)
         if versek is None:
             tarslistak.append(Tarslista(f.szo(s), None, 0, ()))

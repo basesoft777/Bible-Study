@@ -16,7 +16,7 @@ from lapgen.szamitas.szocikkek import KOZOS, HatterFajta, Nyelv, pont_horgony
 from lapgen.szamitas.vizsgalat import KapuHiba
 
 AZONOSITO = 'szocikkek'
-HATASTORTENET, ELOFORDULASOK = 'hatastortenet', 'elofordulasok'
+LXX, ELOFORDULASOK = 'lxx', 'elofordulasok'
 FEJLEC_ATTEKINTES = ('s4.att.fejlec.szo', 's4.att.fejlec.jelentes', 's4.att.fejlec.lxx', 's4.att.fejlec.helyek')
 FEJLEC_SECE = ('s4.p7.fejlec.szo', 's4.p7.fejlec.kiejtes', 's4.p7.fejlec.strong', 's4.p7.fejlec.jelentes')
 PONT_NEV_TIPUS = 'szotari_pont'
@@ -115,8 +115,7 @@ def _attekintes(iro, ny, szakasz, modell, keret):
     iro.ures()
     resz = ny.s(ny.kulcs('s4.att.labjegyzet.resz', _hiv_nyelv(keret, konfig.PONT_LXX_HID)))
     _bekezdes(iro, ny.s('s4.att.labjegyzet.hiany' if hiany else 's4.att.labjegyzet', szakasz=szakasz, resz=resz,
-                        **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(HATASTORTENET),
-                        hat_nev=ny.s('cim.hatastortenet.rovid')))
+                        **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(LXX), hat_nev=ny.s('cim.lxx')))
 
 
 # --- az egyszerű pontok ------------------------------------------------------------------------------------------
@@ -244,6 +243,9 @@ def _sece_bevezeto(ny, resz):
                 's4.p7.csalad.gorog', tagok=_alany(ny, tuple(t.szo for t in cs.tagok)),
                 megfelelo=szo_nevelovel(ny, cs.megfelelo.szo), szo=szo_nevelovel(ny, cs.szo),
                 helyek=_helyek(ny, cs.helyek)))
+    for szo, gorogok in sece.forditott:
+        mondatok.append(ny.s('s4.p7.forditott', szavak=_alany(ny, (szo,)),
+                             gorogok=tuple(szo_nevelovel(ny, g) for g in gorogok)))
     if sece.maradek.value != 'nincs':
         mondatok.append(ny.s(ny.kulcs('s4.p7.zaro', sece.maradek.value)))
     return ny.s('s4.mondatok', mondatok=tuple(mondatok))
@@ -462,7 +464,12 @@ def _gorog_hatter(iro, ny, resz):
         _bekezdes(iro, ny.s('s4.p8.gorog.nincs'))
     elif h.fajta is HatterFajta.ROKON:
         kulcs = 's4.p8.gorog.rokon.egy' if len(h.rokon) == 1 else 's4.p8.gorog.rokon'
-        _bekezdes(iro, ny.s(kulcs, rokon=tuple(szo_iras(ny, szo) for szo in h.rokon)))
+        rokon = tuple(szo_iras(ny, szo) for szo in h.rokon)
+        if h.sajat:   # a saját szónak is önálló LSJ-szócikke van (DT-F241dnm, ismert 143)
+            _bekezdes(iro, ny.s(ny.kulcs(kulcs, 'sajat'), rokon=rokon,
+                                sajat=tuple(szo_nevelovel(ny, szo) for szo in h.sajat)))
+        else:
+            _bekezdes(iro, ny.s(kulcs, rokon=rokon))
     else:
         szulok = tuple(ny.s('s4.p8.gorog.szulo', szo=szo_iras(ny, sz.szo), jelzes=sz.jelzes) for sz in h.szulok)
         _bekezdes(iro, ny.s('s4.p8.gorog.szulok', szulok=szulok))
@@ -509,8 +516,11 @@ def _nyelvresz(iro, ny, szakasz, resz, keret):
     if len(resz.szavak) == 1:   # „A motívumot hordozó görög szó” (DT-F280b, HF94, HF104)
         K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv, 'egy'), szo=szo_iras(ny, resz.szavak[0]), **pontok))
     else:
-        K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
-                                     **pontok))
+        kulcs = ny.kulcs('s4.nyelv', nyelv, 'resz') if resz.tematikus_szo else ny.kulcs('s4.nyelv', nyelv)
+        mondat = ny.s(kulcs, szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak), **pontok)
+        if resz.hianyzo:
+            mondat = ny.s('s4.nyelv.hianyzo', mondat=mondat, szavak=tuple(szo_iras(ny, szo) for szo in resz.hianyzo))
+        K.olvasoi_bekezdes(iro, mondat)
     for pont in resz.pontok:
         if pont not in _PONTOK:
             continue   # a pont megjelenítője még nem készült el (részleges lap); a láthatóságot a modell adja (O70)

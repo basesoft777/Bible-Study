@@ -550,7 +550,8 @@ SABLON_TSV = 'adat/lapgen_sablonok.tsv'
 _LXX_TAG = (('egyező', 's5.osszesites.eset.egyezo'), ('ugyanaz a szócsalád', 's5.osszesites.eset.szocsalad'),
             ('eltérő', 's5.osszesites.eset.eltero'), ('pár nélkül', 's5.osszesites.eset.nincs_par'),
             ('LXX-minusz', 's5.osszesites.eset.minusz'))
-_LXX_KULON = (('függőben', 's5.osszesites.fuggoben'), ('számozás miatt', 's5.osszesites.szamozas'))
+_LXX_KULON = (('függőben', 's5.osszesites.fuggoben'), ('számozás miatt', 's5.osszesites.szamozas'),
+              ('szó nélküli vers', 's5.osszesites.nincs_szo'))
 # az 1.3 tábla sorai (a Z16 óta az összeadó mondat helyett, Z13 O20): név → a sablon kulcsa; a „Döntésre vár” sor
 # csak nem nulla értékkel áll (a hiányzó sor 0)
 _DONTESI_UT_SOR = (('megvizsgált', 'd13.osszes.nev'), ('csoport', 'd13.csoport.nev'), ('egyen', 'd13.egyen.nev'),
@@ -621,8 +622,7 @@ def _lxx_osszesites(gyoker, szoveg):
     egyutt = re.search(_sablon_minta(gyoker, 's5.osszesites.fuggoben_szamozas', f=1, s=1), szoveg)
     if egyutt:
         ertek['függőben'], ertek['számozás miatt'] = int(egyutt.group('f')), int(egyutt.group('s'))
-        return ertek
-    for nev, kulcs in _LXX_KULON:
+    for nev, kulcs in _LXX_KULON[2:] if egyutt else _LXX_KULON:
         m3 = re.search(_sablon_minta(gyoker, kulcs, n=1), szoveg)
         if m3:
             ertek[nev] = int(m3.group('n'))

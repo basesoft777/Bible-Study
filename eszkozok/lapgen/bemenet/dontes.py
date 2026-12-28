@@ -13,12 +13,13 @@ döntése): a kereszthivatkozásból vizsgált helyek indoklása a Minősítés 
 A jelöltek és a csoportlista igehelyei a Károli-fájl kulcsai: a könyv rövidítése úgy áll, ahogy az adatban
 (a normalizáló táblán nem megy át; könyvnév-alias a kódban nincs).
 """
+import os
 import re
 
 from lapgen import szokincs
 from lapgen.bemenet.jegyzek import BemenetHiba, Tabla
 from lapgen.ertekek import Dontes  # noqa: F401 (a réteg neve is)
-from lapgen.szoveg import Igehely, SzovegHiba
+from lapgen.szoveg import Igehely, Strong, SzovegHiba
 
 _JELOLT_OSZLOPOK = ('id', 'igehely', 'forras_kereses', 'dontes', 'indoklas', 'jelolt_tipus')
 _ELOFORDULAS_JELOLT = 'elofordulas'
@@ -37,6 +38,9 @@ _STRONG_HALO = 'strong'
 _STRONG_EGYUTT_HALO = 'strong_egyutt'   # az együttes (egy versben álló) szópárok keresése; a frissességi kapu a `strong` hálón marad
 _EGYUTT_RX = re.compile(r'egy versben')
 _MERT_STRONG_RX = re.compile(r'strong=([\w+]+)')
+_SZOTAR_HALO = 'szotar'                  # a szótárak idézőhelyeinek keresése; a forrássor `scope`-ja a keresett szavak
+_SZOTAR_SCOPE_RX = re.compile(r'\bscope=([HG]\d{4}[a-z]?(?:\+[HG]\d{4}[a-z]?)*)(?=\s|$)')
+_MERES_FORRASOK = ('B08', 'B09', 'B07', 'B55', 'B19', 'B21')   # a mérések forrásfájljai (a mellékletben olvasói névvel)
 
 
 def tartomany_versei(igehely_kod):
@@ -178,10 +182,12 @@ def b56_okok(b, motivum):
 
 class Kereses:
     """A teljesség-mérés egy keresése (hálója): a kulcsa, a megvizsgált versek, azok száma és a mérés forrássora."""
-    __slots__ = ('kulcs', 'versek', 'versszam', 'forrassor')
+    __slots__ = ('kulcs', 'versek', 'versszam', 'forrassor', 'strongok', 'forrasok')
 
-    def __init__(self, kulcs, versek, forrassor):
+    def __init__(self, kulcs, versek, forrassor, strongok=(), forrasok=()):
         self.kulcs, self.versek, self.versszam, self.forrassor = kulcs, versek, len(versek), forrassor
+        # a forrássorban megnevezett keresett szavak (a szótári keresésnél) és a megnevezett források B-azonosítói
+        self.strongok, self.forrasok = strongok, forrasok
 
 
 def b05_teljesseg(b, motivum, mai_strongok):
@@ -215,7 +221,17 @@ def b05_teljesseg(b, motivum, mai_strongok):
         if halo == _STRONG_HALO and _EGYUTT_RX.search(forrassor[halo]):
             return _STRONG_EGYUTT_HALO
         return halo
-    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), frozenset(vv), b.belso('B05', 'proveniencia', forrassor[halo]))
+    def strongok(halo):
+        m = _SZOTAR_SCOPE_RX.search(forrassor[halo])
+        return tuple(Strong(s) for s in m.group(1).split('+')) if halo == _SZOTAR_HALO and m else ()
+
+    fajlok = [(b_id, os.path.basename(ut)) for b_id in _MERES_FORRASOK for ut in b._utvonalak(b_id)]
+
+    def forrasok(halo):
+        return tuple(dict.fromkeys(b_id for b_id, fajl in fajlok if fajl in forrassor[halo]))
+
+    return tuple(Kereses(b.kulcs('B05', 'halo', kulcs(halo)), frozenset(vv), b.belso('B05', 'proveniencia', forrassor[halo]),
+                         strongok(halo), forrasok(halo))
                  for halo, vv in versek.items())
 
 

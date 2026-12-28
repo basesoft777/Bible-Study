@@ -67,7 +67,7 @@ class Ismert(unittest.TestCase):
         f = SZ.forrasok(self.b, HAMART)
         m = lxx.osszevetes(f)
         sorok = [s for s in m.sorok if s.itelet is lxx.Itelet.NINCS_PAR]
-        self.assertEqual((len(sorok), m.szamlalo.nincs_par), (20, 20))
+        self.assertEqual((len(sorok), m.szamlalo.nincs_par), (21, 21))   # az 1Móz 4:10 adámája is (DT-F241dnm, #11)
         vizsgalt = {_sz(f.szo(st).alak) for st in SZ.motivum_szavai(f.sorok) if not st.heber}
         self.assertEqual(len(vizsgalt), 5)
         for s in sorok:

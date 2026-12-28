@@ -17,7 +17,7 @@ from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet.dontes import Dontes
 from lapgen.bemenet.konyvek import b63_konyvek
 from lapgen.dontetlen import dontes_nelkul, hivatkozott_tagok
-from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, idezet, prov, proza
+from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, proza
 
 
 class KapuHiba(bemenet.BemenetHiba):
@@ -71,6 +71,8 @@ class Kereses:
     kulcs: Kulcs
     versszam: int
     forrassor: Proveniencia
+    strongok: Tuple[Strong, ...] = ()   # a szótári keresés szavai, ha nem a motívum minden szava (DT-F241dnm, #27)
+    forrasok: Tuple[str, ...] = ()      # a mérés forrásainak B-azonosítói (a mellékletben olvasói névvel; #56)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -227,7 +229,8 @@ def szamit(korny):
         egyen_okok=tuple(_okcsoport(ok_szerint[k], len(vv), vv, konyvek)
                          for k, vv in sorted(egyen_versek.items(), key=lambda x: (-len(x[1]), x[0]))),
         keresesek=None if keresesek is None else tuple(
-            Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor)) for k in keresesek),
+            Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor),
+                    k.strongok if mai_strongok - {s.kod for s in k.strongok} else (), k.forrasok) for k in keresesek),
         csoport_egyedi=tuple((egyedi_hely[kod], n) for kod, (n, _tagok) in egyedi.items()),
         csoport_elso=tuple(elso_tag.values()), bent_kodok=bent_halmaz)
 

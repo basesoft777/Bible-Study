@@ -164,6 +164,7 @@ class GorogHatter:
     fajta: HatterFajta
     szulok: Tuple[LsjSzulo, ...]
     rokon: Tuple[Szo, ...]
+    sajat: Tuple[Szo, ...] = ()     # a motívum szavai, amelyeknek önálló LSJ-szócikke van (DT-F241dnm, ismert 143)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -185,6 +186,10 @@ class Nyelvresz:
     kartyak: Tuple[Kartya, ...] = ()        # a 4.2 kártyái (S3b: BDB a héber, Thayer a görög nyelvrészen)
     lxx: Optional[LxxHid] = None            # a 4.6 (LXX-híd; S4)
     sece_labjegyzet: bool = False           # a 4.7 közös lábjegyzete: csak az első táblás nyelvrészen (Z13, O73)
+    # a szótári rész és a motívum szólistája (1.2) eltér: `tematikus_szo`: a szótári részben nem hordozó szó is áll;
+    # `hianyzo`: a motívum szavai, amelyek itt nem kapnak pontot (DT-F241dnm, #13)
+    tematikus_szo: bool = False
+    hianyzo: Tuple[Szo, ...] = ()
     eredet: Tuple[EredetSzo, ...] = ()      # a 4.8 szó-eredet sorai szavanként (F263); a pont nélküli nyelvrészen üres
 
 
@@ -524,18 +529,23 @@ def _gorog_hatter(f, sajat, szavak):
         fajta = HatterFajta.ROKON
     else:
         fajta = HatterFajta.NINCS
-    return GorogHatter(fajta=fajta, szulok=tuple(szulok) if fajta is HatterFajta.SZULO else (), rokon=rokon)
+    return GorogHatter(fajta=fajta, szulok=tuple(szulok) if fajta is HatterFajta.SZULO else (), rokon=rokon,
+                       sajat=tuple(f.szo(s) for s in sajat if lsj.sajat_szocikk(s)))
 
 
 def _nyelvresz(f, nyelv, szavak, szerepek):
     sajat = tuple(s for s in szavak if szotari_be.nyelv_kulcs(s) == nyelv.value)
     pontok = szerepek.nyelvi(nyelv.value)
+    lanc = {r for s in f.sorok for r in s.gerinc_reszek if isinstance(r, Strong)
+            and szotari_be.nyelv_kulcs(r) == nyelv.value}
     hatter = (_gorog_hatter(f, sajat, szavak)
               if nyelv is Nyelv.GOROG and sajat and konfig.PONT_NYELVI_HATTER in pontok else None)
     return Nyelvresz(
         nyelv=nyelv,
         szavak=tuple(f.szo(s) for s in sajat),
         pontok=pontok,
+        tematikus_szo=bool(set(sajat) - lanc),
+        hianyzo=tuple(f.szo(s) for s in sorted(lanc - set(sajat), key=lambda s: s.kod)),
         rovid_szotar_licenc=idezet(f.licencek.cimke(konfig.LICENC_ROVID_SZOTAR[nyelv.value])),
         alapjelentes=tuple(SzoJelentes(f.szo(s), f.jelentes(s)) for s in sajat),
         teologiai=tuple(_teologiai(f, s) for s in sajat),

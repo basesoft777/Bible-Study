@@ -87,8 +87,9 @@ def _versek(ny, versek):
 
 
 def _szocikk_nev(ny, sorszam, arami):
-    nev = ny.s(_SZOCIKK_KULCS.get(sorszam, 's4.p2.szocikk.tovabbi'))
-    return ny.s('s4.p2.szocikk.arami', nev=nev) if arami else nev
+    if arami:   # az arámi szócikk önálló szó, nem a héber szó „második szócikke” (DT-F241dnm, ismert 133)
+        return ny.s('s4.p2.szocikk.arami')
+    return ny.s(_SZOCIKK_KULCS.get(sorszam, 's4.p2.szocikk.tovabbi'))
 
 
 def _pont_nev(ny, nev):
@@ -213,9 +214,17 @@ def _app_elem(iro, ny, elem, kartya, szo_fn):
             kulcs = ny.kulcs(kulcs, 'arami')
         if elem.van_cimszo:
             # az arámi szócikk Strong-száma más (שֻׁם: H8036, nem H8034): a mondata nem nevezi meg (F241-KI23.26)
-            strong = {} if elem.arami else {'strong': kartya.strong}
-            iro.sor(ny.s(ny.kulcs(kulcs, 'eleje'), szam=elem.szam), *darabok(ny, elem.darabok, szo_fn),
-                    ny.s(ny.kulcs(kulcs, 'vege'), i=elem.sorszam, n=elem.osszes, **strong))
+            if elem.arami:
+                vege = ny.s(ny.kulcs(kulcs, 'vege'))
+            elif elem.osszes == 1:
+                vege = ny.s('s4.p2.app.fejcim.vege.egy', strong=kartya.strong)
+            else:
+                vege = ny.s(ny.kulcs(kulcs, 'vege'), i=elem.sorszam, n=elem.osszes, strong=kartya.strong)
+            iro.sor(ny.s(ny.kulcs(kulcs, 'eleje'), szam=elem.szam), *darabok(ny, elem.darabok, szo_fn), vege)
+        elif elem.arami:
+            iro.sor(ny.s(kulcs, szam=elem.szam))
+        elif elem.osszes == 1:
+            iro.sor(ny.s('s4.p2.app.fejcim.ures.egy', szam=elem.szam, strong=kartya.strong))
         else:
             iro.sor(ny.s(kulcs, szam=elem.szam, strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
     elif elem.fajta is AppFajta.FEJ:

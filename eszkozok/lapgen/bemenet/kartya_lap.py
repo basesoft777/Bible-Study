@@ -776,14 +776,16 @@ def _kibontott_keret(jel, cim):
 
 
 def _fejcim_keretek(szam, arami, strong_kod, i, n, van_cimszo):
-    """Árnyék: `s4.p2.app.fejcim.eleje` / `.vege`, `.arami.eleje` / `.arami.vege`, `.ures`, `.ures.arami` (a kész
+    """Árnyék: `s4.p2.app.fejcim.eleje` / `.vege` / `.vege.egy`, `.arami.eleje` / `.arami.vege`, `.ures`, `.ures.arami` (a kész
     alak). Címszóval két keret (a címszó előtt és után), anélkül egy."""
     utana = ' · arámi' if arami else ''
     vege_regi = '** *(a %s %d. BDB-szócikke a %d-ből)*' % (strong_kod, i, n)
     vege = '** *(%s: %d. szócikk a %d közül)*' % (strong_kod, i, n)
+    if arami:       # az arámi szócikk önálló szó, a Strong-száma is más lehet (שֻׁם: H8036; F241-KI23.26, DT-F241dnm)
+        vege = '** *(önálló arámi szó)*'
+    elif n == 1:     # egy héber szócikk (a többi arámi szó): nincs „1. szócikk az 1 közül”
+        vege = '** *(%s)*' % strong_kod
     if van_cimszo:
-        if arami:       # az arámi szócikk Strong-száma más lehet (F241-KI23.26): a mondat nem nevezi meg
-            vege = '** *(a szó %d. szócikke a %d közül)*' % (i, n)
         return [K.Keret('**BDB%d · ' % szam, '**A BDB-szótár %d. szócikke · ' % szam),
                 K.Keret(utana + vege_regi, utana + vege)]
     return [K.Keret('**BDB%d%s%s' % (szam, utana, vege_regi),
@@ -922,6 +924,9 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
     hiv_db = K.hivatkozas_szam(g, st, fa)
     tobb = len(szocikkek) > 1
     app = []
+    # az arámi szócikk önálló szó: a héber szó szócikkei közt nem számít (DT-F241dnm, ismert 133)
+    heber_szam = {sz['bdb_id']: k for k, sz in enumerate(
+        (sz for sz in szocikkek if not (tobb and g.szocikk_fejcim(st, sz['bdb_id'])[2])), 1)}
     hatarok = []   # D23 BDB-ROVIDITES-MAGYARAZAT: (az első bekezdés indexe, a szócikk saját címszava a rövidítéshez)
     for i, sz in enumerate(szocikkek, 1):
         hatarok.append((len(app), cimszo))
@@ -934,14 +939,15 @@ def bdb_kartya(k, strong, kut_kulcsok, versek, cimszo, kut_versek=None):
                 hatarok[-1] = (len(app), (bdb_rovidites.cimszo_alak(cimszo_nyers, ''),
                                           bdb_rovidites.alapbetu(cimszo_nyers),
                                           Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)))
-            keretek = _fejcim_keretek(szam, arami, st, i, len(szocikkek), bool(cimszo_nyers))
+            i_szo, n_szo = (i, len(szocikkek)) if arami else (heber_szam[sz['bdb_id']], len(heber_szam))
+            keretek = _fejcim_keretek(szam, arami, st, i_szo, n_szo, bool(cimszo_nyers))
             if cimszo_nyers:
                 cimszo_j = Jelolt(cimszo_nyers, 'B17', 'cimszo', strong)
                 darabok = [keretek[0], cimszo_j, keretek[1]]
             else:
                 cimszo_j = None
                 darabok = keretek
-            app.append(AppElem('fejcim', K.Bekezdes(darabok), (szam, cimszo_j, arami, i, len(szocikkek))))
+            app.append(AppElem('fejcim', K.Bekezdes(darabok), (szam, cimszo_j, arami, i_szo, n_szo)))
         fej = sz['fej']
         if fej and fej[2]:
             j = _jelolt(k, strong, fej[2])

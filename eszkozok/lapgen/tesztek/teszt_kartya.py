@@ -435,9 +435,14 @@ class Arnyekmondat(unittest.TestCase):
             ar = '.arami' if arami else ''
             k = KL._fejcim_keretek(7, arami, 'H0001', 1, 2, True)
             self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim%s.eleje' % ar, szam=7))
-            self.assertEqual(k[1].kesz, s('s4.p2.app.fejcim%s.vege' % ar, i=1, n=2, **({} if arami else {'strong': st})))
+            self.assertEqual(k[1].kesz, s('s4.p2.app.fejcim%s.vege' % ar, **({} if arami else {'strong': st, 'i': 1, 'n': 2})))
             k = KL._fejcim_keretek(7, arami, 'H0001', 1, 2, False)
-            self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim.ures' + ar, szam=7, strong=st, i=1, n=2))
+            self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim.ures' + ar, szam=7,
+                                            **({} if arami else {'strong': st, 'i': 1, 'n': 2})))
+        # egy héber szócikk (a többi önálló arámi szó): a sorszám elmarad (DT-F241dnm, ismert 133)
+        self.assertEqual(KL._fejcim_keretek(7, False, 'H0001', 1, 1, True)[1].kesz, s('s4.p2.app.fejcim.vege.egy', strong=st))
+        self.assertEqual(KL._fejcim_keretek(7, False, 'H0001', 1, 1, False)[0].kesz,
+                         s('s4.p2.app.fejcim.ures.egy', szam=7, strong=st))
 
     def test_a_jelolesek_belso_alakja(self):
         s, l = self._s, self._l

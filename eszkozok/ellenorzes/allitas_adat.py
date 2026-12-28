@@ -496,11 +496,11 @@ ALLITASOK = [
      [('n', 'k13_n'), ('k', 'k13_szo')], 'lap'),
     # a régi generátor: „A többi 11 szó 3 helynél kevesebben áll”; az új: „A többi 11 szó egyenként kevesebb mint 3 helyen áll”
     ('K13_KEVES', 'a 4.13: a következtetéshez kevés helyen álló szavak',
-     r'A többi %s szó (?:egyenként kevesebb mint \d+ helyen|\d+ helynél kevesebben) áll' % _n('n'),
+     r'A többi %s szó (?:egyenként kevesebb mint \d+ (?:olyan )?helyen|\d+ helynél kevesebben) áll' % _n('n'),
      [('n', 'k13_keves')], 'lap'),
     # az új generátor egyes alakja (s4.p13.tobbi.egy): „A maradék egy szó kevesebb mint 3 helyen áll” — az „egy” 1-et jelent
     ('K13_KEVES_EGY', 'a 4.13: a következtetéshez kevés helyen álló egyetlen szó',
-     r'A maradék (?P<egy>egy) szó kevesebb mint \d+ helyen áll', [('egy', 'k13_keves')], 'lap'),
+     r'A maradék (?P<egy>egy) szó kevesebb mint \d+ (?:olyan )?helyen áll', [('egy', 'k13_keves')], 'lap'),
     ('K14_KULCS', 'a 4.14: a motívum szavai és a kulcsszavas szavak',
      r'Ilyen kulcsszava a motívum %s szava közül %s(?:-| szónak)' % (_n('osszes'), _n('kulcs')),
      [('osszes', 'k14_osszes'), ('kulcs', 'k14_kulcs')], 'lap'),
