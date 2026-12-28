@@ -44,7 +44,7 @@ import lap_befagyasztas as LB  # F212 (a befagyasztási döntés): a befagyaszto
 import szerep_karoli as SZK
 import szerep_nave as SZN
 import szerep_kizart as SZKZ
-from lapgen.dontetlen import dontes_nelkul
+from lapgen.dontetlen import dontes_nelkul, hivatkozas, hivatkozott_tagok
 import olvasoi_kovetkeztetes as OK  # az olvasói szöveg: lelet + következtetés (2026-10-30)
 import bdb_rovidites as BR  # a BDB egybetűs rövidítései, közös az olvasóval (N-F131x)
 import bdb_tagolas as BT  # a BDB-szócikk tagolása a szakasztáblából, közös az olvasóval (F182, F33)
@@ -7397,6 +7397,17 @@ def teljesseg_versek(motivum_id, utotag=''):
     return {s.split('\t')[i] for s in sorok[1:]}
 
 
+def teljesseg_blokk_sorok(motivum_id):
+    """A teljesség-mérés blokklistájának sorai szótárként; a fájl híján üres."""
+    ut = os.path.join(ROOT, 'naplok', 'F123_teljesseg_%s_blokkok.tsv' % motivum_id)
+    if not os.path.exists(ut):
+        return []
+    with io.open(ut, encoding='utf-8') as f:
+        sorok = [s.rstrip('\r\n') for s in f if s.strip() and not s.startswith('#')]
+    fej = sorok[0].split('\t')
+    return [dict(zip(fej, s.split('\t'))) for s in sorok[1:]]
+
+
 def _versek_halmaz(helyek):
     ki = set()
     for h in helyek:
@@ -7476,10 +7487,11 @@ def dontesi_ut_adat(m, sorai):
             egyen_ok.setdefault(ok, []).append(v)
     n_egyen = sum(len(v) for v in egyen_ok.values())
     # F241-KI23.26: a teljesség-mérés döntés nélkül maradt versei is döntésre várnak (közös szabály a lapgennel)
+    mind = [r for r in jeloltek_sorok() if r['id'] == mid]
     nyitva += len(dontes_nelkul(
-        teljesseg_versek(mid), [s['igehely'] for s in sorai] + [r['igehely'] for r in jeloltek_sorok()
-                                                                 if r['id'] == mid],
-        teljesseg_versek(mid, '_blokkok') or (), SZKZ.versek))
+        teljesseg_versek(mid), [s['igehely'] for s in sorai] + [r['igehely'] for r in mind],
+        hivatkozott_tagok(teljesseg_blokk_sorok(mid), (hivatkozas(r.get('forras_kereses') or '') for r in mind)),
+        SZKZ.versek))
     return {'bent': len(bent), 'egyen': n_egyen, 'csoport': csoport, 'nyitva': nyitva,
             'osszes': len(bent) + n_egyen + csoport + nyitva, 'csoport_ok': csoport_ok, 'egyen_ok': egyen_ok,
             'tsk': tsk, 'pelda': {}}
