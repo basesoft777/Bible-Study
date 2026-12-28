@@ -17,14 +17,40 @@ UJ_TAG = [(H, 'szotar', 'H7843', v) for v in ('Zsolt 57:1', 'Zsolt 58:1', 'Zsolt
     (H, 'szotar', 'G5356', 'Zsolt 103:4'), (H, 'f212', 'H0056', '1Sám 16:1')] + [
     (I, 'szotar', 'qara_nev_nelkul', v) for v in
     ('5Móz 3:13', 'Jer 4:5', 'Jób 12:4', 'Jón 1:2', 'Zsolt 3:5', 'Zsolt 4:4', 'Ézs 50:2')]
-# három egyenként kizárt vers: (vers, blokk, karoli_szo, névelő, magyar szó, nyelv, Strong)
-UJ_SOR = [('1Pét 3:4', 'romlás|G0862/romolhatatlanság', 'romlás', 'a', 'romolhatatlanság', 'görög', 'G0862'),
-          ('ApCsel 21:35', 'erőszak|G0970', 'erőszak', 'az', 'erőszaktétel', 'görög', 'G0970'),
-          ('Zsolt 119:134', 'erőszak|H6233/erőszakosság', 'erőszak', 'az', 'erőszakosság', 'héber', 'H6233')]
+# a Károli-szólista bővítésének (DT-F241dmh 1., dmj) új tagjai a meglévő csoportokban (mind `halo=karoli`, HAMART-001)
+BOVITES = {
+    'átok|H7045/H7045': ('1Móz 27:12', '1Móz 27:13', '5Móz 11:26', '5Móz 11:28', '5Móz 11:29', '5Móz 23:5', '5Móz 28:45',
+                         '5Móz 29:27', '5Móz 30:19', 'Józs 8:34', '2Sám 16:12', 'Zsolt 109:17', 'Zsolt 109:18', 'Jer 26:6'),
+    'átok|osztálytalan/H2764': ('Ézs 34:5',),
+    'átok|osztálytalan/bizonytalan': ('Zsolt 41:9', 'Zsolt 140:10'),
+    'romlás|H7667': ('Ézs 15:5',),
+    'romlás|osztálytalan/bizonytalan': (
+        '3Móz 26:25', '5Móz 21:14', '2Sám 15:34', '2Kir 19:26', 'Jób 5:4', 'Jób 6:7', 'Jób 10:8', 'Jób 15:16', 'Jób 20:19',
+        'Jób 24:21', 'Jób 30:12', 'Péld 25:28', 'Ézs 3:9', 'Ézs 53:5', 'Ez 18:30', 'Dán 7:26', 'Róm 2:23', '2Kor 10:8',
+        'Jak 2:10')}
+UJ_TAG += [(H, 'karoli', b, v) for b, versek in BOVITES.items() for v in versek]
+# új összesítő sorok: (versek, blokk, karoli_szo, névelő, magyar szó, nyelv, Strong, dontes_ref); az első három egyenként
+# kizárt vers, a többi a szólista bővítéséből való csoport
+UJ_SOR = [(('1Pét 3:4',), 'romlás|G0862/romolhatatlanság', 'romlás', 'a', 'romolhatatlanság', 'görög', 'G0862', 'DT-F241dlq'),
+          (('ApCsel 21:35',), 'erőszak|G0970', 'erőszak', 'az', 'erőszaktétel', 'görög', 'G0970', 'DT-F241dlq'),
+          (('Zsolt 119:134',), 'erőszak|H6233/erőszakosság', 'erőszak', 'az', 'erőszakosság', 'héber', 'H6233', 'DT-F241dlq'),
+          (('Péld 3:33', 'Péld 28:27'), 'átok|H3994', 'átok', 'az', 'átok', 'héber', 'H3994', 'DT-F241dmj'),
+          (('Sir 3:65',), 'átok|H8381', 'átok', 'az', 'átok', 'héber', 'H8381', 'DT-F241dmj'),
+          (('Péld 16:18', 'Péld 18:12'), 'romlás|H7667/megromlás', 'romlás', 'a', 'megromlás', 'héber', 'H7667', 'DT-F241dmj')]
+# két egyenként elutasított vers (nem összesítő sor, nem blokktag; DT-F241dmj)
+EGYEDI_SOR = [('Zsolt 14:3', 'romlás'), ('Zsolt 53:4', 'romlás')]
+EGYEDI_INDOK = ('A héberben az אָלַח (álach) áll, nem a lánc romlás-igéje, a שָׁחַת (sáchat), és a vers a földről nem '
+                'szól.')
+EGYEDI_KERESES = ('a romlás szavának párhuzamos helyei a Károli-szólista bővítésekor | scope=TAHOT-teljes | '
+                  'forras=konkordancia/TAHOT_kivonat.tsv | strong=H0444 | n=3 | ts=2026-12-28')
 # a TAHOT zárójeles alakjának hangsúlyjele (U+05AB) a mondatban nem áll
 VART = {(H, "szotar", "H7451"): 3, (H, 'szotar', 'H2555'): 1, (H, 'szotar', 'H2403'): 20, (H, 'szotar', 'H7843'): 6,
         (H, 'szotar', 'G5356'): 2, (H, 'f212', 'H0056'): 26,
-        (I, None, 'mas_lexema'): 41, (I, None, 'qara_nev_nelkul'): 253}
+        (I, None, 'mas_lexema'): 41, (I, None, 'qara_nev_nelkul'): 253,
+        (H, 'karoli', 'átok|H7045/H7045'): 22, (H, 'karoli', 'átok|osztálytalan/H2764'): 3,
+        (H, 'karoli', 'átok|osztálytalan/bizonytalan'): 13, (H, 'karoli', 'romlás|H7667'): 16,
+        (H, 'karoli', 'romlás|osztálytalan/bizonytalan'): 77, (H, 'karoli', 'átok|H3994'): 2,
+        (H, 'karoli', 'átok|H8381'): 1, (H, 'karoli', 'romlás|H7667/megromlás'): 2}
 
 
 def olvas(ut):
@@ -77,7 +103,7 @@ for mid in (H, I):
 
     uj_tagok = [(h, b, v, h) for x, h, b, v in UJ_TAG if x == mid]
     if mid == H:
-        uj_tagok += [('karoli', u[1], u[0], 'karoli') for u in UJ_SOR]
+        uj_tagok += [('karoli', u[1], v, 'karoli') for u in UJ_SOR for v in u[0]]
     for halo, blokk, vers, mhalo in uj_tagok:
         mas = [s.rstrip('\r').split('\t') for s in ki if not s.startswith('#')]
         if any(len(m) == len(bfej) and m[ob] == blokk and m[ov] == vers and m[oh] == halo for m in mas):
@@ -99,31 +125,56 @@ for mid in (H, I):
                       if s and not s.startswith('#') and s.count('\t') == len(bfej) - 1
                       and s.rstrip('\r').split('\t') != bfej]
 
-# --- a három új jelöltsor ---
+# --- az új jelöltsorok ---
 sys.path.insert(0, os.path.join(fa, 'eszkozok'))
 import lexikon_general as LG  # noqa: E402
 import nyilt_mag_export as NYM  # noqa: E402
 
-for vers, blokk, kszo, nevelo, szo, nyelv, strong in UJ_SOR:
+
+def beszur(sor):
+    """A sor a lap utolsó Károli-hálós jelöltsora után kerül."""
+    utolso = max(n for n, s in enumerate(jel_uj) if s.startswith(H + '\t') and 'halo=karoli' in s)
+    jel_uj.insert(utolso + 1, '\t'.join(sor[n] for n in fej) + ('\r' if jel_uj[utolso].endswith('\r') else ''))
+
+
+def uj_sor_alap(vers, kszo, dref):
+    sor = dict.fromkeys(fej, '')
+    sor.update({'id': H, 'igehely': vers, 'dontes': 'elutasítva', 'karoli_szo': kszo, 'datum': '2026.12.28',
+                'jelolt_tipus': 'elofordulas', 'dontes_ref': dref})
+    return sor
+
+
+for versek, blokk, kszo, nevelo, szo, nyelv, strong, dref in UJ_SOR:
     if any(s.startswith(H + '\t') and '(halo=karoli, blokk=%s)' % blokk in s for s in jel_uj):
         continue
     lk = LG.lemma_kiejtes(strong)
     if not lk or not lk[1]:
         sys.exit('MEGÁLL: nincs kiejtés: %s' % strong)
-    sor = dict.fromkeys(fej, '')
+    hely = next((v for v in versek if not any(x.startswith(H + '\t' + v + '\t') for x in jel_uj)), None)
+    if hely is None:
+        sys.exit('MEGÁLL: nincs szabad igehely %s' % blokk)
+    n_ = len(versek)
+    sor = uj_sor_alap(hely, kszo, dref)
     sor.update({
-        'id': H, 'igehely': vers, 'dontes': 'elutasítva', 'karoli_szo': kszo, 'datum': '2026.12.28',
-        'jelolt_tipus': 'elofordulas', 'dontes_ref': 'DT-F241dlq',
-        'forras_kereses': 'F241 teljesség-mérés, Károli-szó háló, blokk-sor (DT564 minta): 1 vers, a sor igehelye a '
+        'forras_kereses': 'F241 teljesség-mérés, Károli-szó háló, blokk-sor (DT564 minta): %d vers, a sor igehelye a '
                           'blokk egy verse; a lista: naplok/F123_teljesseg_%s_blokkok.tsv (halo=karoli, blokk=%s), '
                           'naplok/F123_teljesseg_%s.md | scope=manual | forras=naplok/F241_KI23_26_blokkok.py | ts=2026-12-28'
-                          % (H, blokk, H),
-        'indoklas': 'Összesítő sor 1 versre (a sor igehelye a blokk egy verse áll): Itt %s »%s« a %s %s (%s) fordítása.'
-                    % (nevelo, szo, nyelv, lk[0], lk[1])})
-    utolso = max(n for n, s in enumerate(jel_uj) if s.startswith(H + '\t') and 'halo=karoli' in s)
-    jel_uj.insert(utolso + 1, '\t'.join(sor[n] for n in fej) + ('\r' if jel_uj[utolso].endswith('\r') else ''))
+                          % (n_, H, blokk, H),
+        'indoklas': 'Összesítő sor %d versre (a sor igehelye a blokk egy verse áll): %s %s »%s« a %s %s (%s) fordítása.'
+                    % (n_, 'Itt' if n_ == 1 else 'Ezekben a versekben', nevelo, szo, nyelv,
+                       lk[0].replace('\u05ab', ''), lk[1])})
+    beszur(sor)
     valtozas += 1
-    print('új sor  %s %s: %s' % (H, vers, sor['indoklas'].split(': ', 1)[1]))
+    print('új sor  %s %s: %s' % (H, hely, sor['indoklas'].split(': ', 1)[1]))
+
+for vers, kszo in reversed(EGYEDI_SOR):   # mindegyik az utolsó Károli-sor után kerül: fordítva a lista sorrendje áll elő
+    if any(s.startswith(H + '\t' + vers + '\t') and EGYEDI_KERESES in s for s in jel_uj):
+        continue
+    sor = uj_sor_alap(vers, kszo, 'DT-F241dmj')
+    sor.update({'forras_kereses': EGYEDI_KERESES, 'indoklas': EGYEDI_INDOK})
+    beszur(sor)
+    valtozas += 1
+    print('új sor  %s %s (egyedi)' % (H, vers))
 
 # --- az összesítő sorok versszáma és igehelye ---
 kulon = {tuple(s.split('\t')[:2]) for s in jel_uj if 'külön sor' in s

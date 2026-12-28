@@ -55,11 +55,13 @@ class Szamok(unittest.TestCase):
             v = vizsgalat.kapu(melleklet(azonosito).vizsgalat)
             self.assertEqual(v.bent + v.csoport + v.egyen + v.nyitva, v.osszes, azonosito)
         v = melleklet('HAMART-001').vizsgalat
-        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1543, 242, 0, 1841))
+        self.assertEqual((v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.osszes), (56, 49, 1585, 244, 0, 1885))
         # 27 egyenként-ok: az F273 M12-je új „csak tematikus párhuzam” egyenként-csoportot adott (3 vers: Jób 1:21,
         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
         # F241-K15), nem a mai kimenet másolata. 5 csoport-ok: a K3 (DT-F241zzk) a 98-as címkéről saját címkére tette a
-        # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg akkor 1542; 1543 a F241-KI23.26 új mérése óta: 7 vers ki, 8 be).
+        # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg akkor 1542; 1543 a F241-KI23.26 új mérése óta: 7 vers ki, 8 be;
+        # 1585 és 244 egyenként a Károli-szólista bővítése óta, DT-F241dmh, dmj: a csoportokba 42 új vers, a meglévő döntésű négy és a Zsolt 53:4
+        # egyedi sora a többi).
         # 29 egyenként-ok: a „föld gyásza” öt verse egy ok helyett háromba kerül, a 242 vers nem változik. A KI16.7 kettéosztotta
         # (megnevezett bűn nélkül: Jer 14:2, Jóel 1:10; a lánc szava nélkül: Jer 12:11, Ámós 1:2), a nyolcadik beírás 8. pontja saját
         # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27).
@@ -257,7 +259,7 @@ class Megjelenites(unittest.TestCase):
                 self.assertNotIn(tiltott, szoveg, azonosito)
             self.assertIn('scope=', '\n'.join(sor.szoveg for sor in sorok), azonosito)
         szoveg = '\n'.join(lathato(sor) for sor in melleklet_lap('HAMART-001'))
-        self.assertIn('**Összesen:** 1 543 közös ok alapján kizárt + 242 egyenként elutasított = 1 785 vers.',
+        self.assertIn('**Összesen:** 1 585 közös ok alapján kizárt + 244 egyenként elutasított = 1 829 vers.',
                       szoveg)
         self.assertIn('## Csoportosan kizárt versek, okonként', szoveg)
 

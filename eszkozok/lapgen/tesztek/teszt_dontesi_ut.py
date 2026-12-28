@@ -81,7 +81,7 @@ class Modell(unittest.TestCase):
                              (mv.bent, mv.csoport, mv.egyen, mv.nyitva, mv.osszes), azonosito)
         v = modell('HAMART-001').vizsgalat
         self.assertEqual((v.osszes, v.bent, v.helyek, v.csoport, v.egyen, v.nyitva, v.ajanlas),
-                         (1841, 56, 49, 1543, 242, 0, 99))   # F241-KI23.26: az új mérés, 7 vers ki, 8 be
+                         (1885, 56, 49, 1585, 244, 0, 99))   # F241-KI23.26: az új mérés; a Károli-szólista bővítése (DT-F241dmj)
 
     def test_gk09_a_kapu_a_modellen_megfogja_az_elterest(self):
         """GK-09: a kapu a modellen fut: hiányzó hely vagy hibás megoszlás KapuHiba, a kiírt szöveg nélkül."""
