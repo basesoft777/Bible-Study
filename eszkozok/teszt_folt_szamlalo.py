@@ -14,6 +14,7 @@ találat. Szintetikus bemenet: a függvények belső mintáit és segédeit hív
 Futtatás: python eszkozok/teszt_folt_szamlalo.py
 """
 import os
+import subprocess
 import sys
 import unittest
 
@@ -47,6 +48,93 @@ class SzoraTeszt(unittest.TestCase):
                   'a Septuaginta adja a X szóra.',
                   'a LXX visszaadja a X szóra;'):
             self.assertIsNone(FS.SZORA_RX.search(s), s)
+
+
+class NevSzerintiKivetelTeszt(unittest.TestCase):
+    """DT-F241dmi: a 13 névalak- és a 2 idézőjel-hely név szerint marad ki; a valódi hiba ugyanabban a szakaszban is jelez."""
+
+    def _fut(self, fv, hu):
+        mentett = FS.thayer_hu
+        FS.thayer_hu = lambda gy: hu
+        try:
+            return fv('.')
+        finally:
+            FS.thayer_hu = mentett
+
+    def test_nevalak(self):
+        k, z = ('G2532', 'sz17'), 'Fritzsche, Quaest. Lucian, o. 9kk.'
+        self.assertEqual(self._fut(FS.ok_thayer_nevalak_angol, {k: z}), [])
+        # valódi hiba: a klasszikus szerző angol neve ugyanott, ill. a kivétel szövege más szakaszban
+        self.assertEqual(self._fut(FS.ok_thayer_nevalak_angol, {k: z + '; Lucian, dial. 3; Aeschylus és Hérodotosz óta', ('G5356', 'sz2'): z}),
+                         ['G2532 sz17: Lucian', 'G2532 sz17: Aeschylus', 'G5356 sz2: Lucian'])
+
+    def test_idezojel(self):
+        k, z = ('G1007', 'sz2'), "az 'ayin ע szigmává ς' cseréjével"
+        self.assertEqual(self._fut(FS.ok_thayer_idezojel_angol, {k: z}), [])
+        self.assertEqual(self._fut(FS.ok_thayer_idezojel_angol, {k: z + "; innen 'a mélység' tengere", ('G0012', 'sz2'): z}),
+                         ["G1007 sz2: 'a mélység'", "G0012 sz2: 'ayin ע szigmává ς'"])
+
+    def test_a_mai_adaton_minden_kivetel_el(self):
+        hu = FS.thayer_hu(GYOKER)
+        self.assertEqual(sum(len(v) for v in FS.NEVALAK_KIVETEL.values()), 13)
+        for k, alakok in FS.NEVALAK_KIVETEL.items():
+            for alak in alakok:
+                self.assertEqual(hu[k].count(alak), 1, '%s: %s' % (k, alak))
+        for k, alakok in FS.IDEZOJEL_KIVETEL.items():
+            for alak in alakok:
+                self.assertEqual(hu[k].count(alak), 1, '%s: %s' % (k, alak))
+        self.assertEqual(FS.ok_thayer_nevalak_angol(GYOKER), [])
+        self.assertEqual(FS.ok_thayer_idezojel_angol(GYOKER), [])
+
+
+# a DT-F241dmi előtti és a KI23.4 előtti szakasztábla (a két mért alapállapot); a sekély másolatban a commit hiányozhat
+POTLAS_ELOTT, BEOLVASZTAS_ELOTT = 'f880649f8', '5c2011873~1'
+
+
+class SzovegvesztesTeszt(unittest.TestCase):
+    """A teljes szakaszt a nyers lexikonnal vetjük össze (DT-F241dmi)."""
+
+    def test_reszek(self):
+        import importlib
+        sys.path.insert(0, os.path.join(ESZKOZOK, 'thayer_jelolt'))
+        importlib.import_module('bont')
+        raw = '<p>a (<ref0>πρωι</ref0><), <b>early</b>: x <ref0>νοι</ref0>< (so in later Greek <ref0>νου</ref0> vége; címke: <TOPIC:Rain>)</p>'
+        jo = 'a (πρωι), early: x νοι (so in later Greek νου vége; címke: Rain)'
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo), [])
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('πρωι),', 'πρωι')), ['),'])
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace(' (so in later Greek', '')), ['(soinlaterGreek'])
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace(' νου vége', '')), ['νουvége'])
+        # a rövid (írásjel-) hiány nem takarja el ugyanannak a szakasznak a másik, hosszú hiányát
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('πρωι),', 'πρωι').replace(' νου vége; címke', '')), ['),', 'νουvége;címke'])
+        self.assertEqual(FS.modulcimke_hianyok('x (<DATE RANGE:401 B.C.>) y <DATE RANGE:47-59><span class="date">A.D. 47-59</span>', 'x () y A.D. 47-59'),
+                         [('évszám', '401 B.C.')])
+        self.assertEqual(FS.modulcimke_hianyok('x (<DATE RANGE:401 B.C.>) y', 'x (401 B.C.) y'), [])
+
+    def _regi(self, rev):
+        import tempfile
+        r = subprocess.run(['git', '-C', GYOKER, 'show', '%s:adat/thayer_szakaszok.tsv' % rev], capture_output=True)
+        if r.returncode:
+            self.skipTest('a(z) %s commit nincs a másolatban' % rev)
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        os.makedirs(os.path.join(d.name, 'adat'))
+        with open(os.path.join(d.name, 'adat', 'thayer_szakaszok.tsv'), 'wb') as f:
+            f.write(r.stdout)
+        os.symlink(os.path.join(GYOKER, 'konkordancia'), os.path.join(d.name, 'konkordancia'), target_is_directory=True)
+        return {x.split(':')[0] for x in FS.ok_thayer_tsv_szovegvesztes(d.name)}
+
+    def test_a_beolvasztas_elott_mind_a_15_lyuk_jelez(self):
+        jav = FS.tsv(os.path.join(GYOKER, 'adat', 'thayer_forras_javitas.tsv'))
+        kell = {'%s sz%s' % (r[0], r[1]) for r in jav[1:]}
+        self.assertEqual(len(kell), 15)
+        self.assertEqual(kell - self._regi(BEOLVASZTAS_ELOTT), set())
+
+    def test_a_potlas_elott_mind_a_12_szakasz_jelez(self):
+        self.assertEqual(self._regi(POTLAS_ELOTT), {'G0575 sz13', 'G0846 sz23', 'G1100 sz4', 'G3536 sz2', 'G3563 sz4', 'G4151 sz6', 'G4404 sz2',
+                                                    'G4405 sz4', 'G4406 sz4', 'G4407 sz2', 'G5132 sz5', 'G5567 sz4'})
+
+    def test_ma_nulla(self):
+        self.assertEqual(FS.ok_thayer_tsv_szovegvesztes(GYOKER), [])
 
 
 class LsjPerseusAtirasTeszt(unittest.TestCase):
