@@ -97,6 +97,13 @@ class SzovegAtalakitas(unittest.TestCase):
             self.assertEqual(S.geresh_javit(be), ki)
             self.assertEqual(S.geresh_javit(ki), ki)                     # idempotens
 
+    def test_maganyos_jod_rovidites_nem_veszti_a_gerest(self):
+        # H5127 sz8: a „בּוֺ” nem kaphatja meg a „׳י” gereszét (F241-KI23.9)
+        for be, ki in (('רוּחַ י׳ נֹסֲסָה בּוֺ ׳י lehelete', 'רוּחַ י׳ נֹסֲסָה בּוֺ י׳ lehelete'),
+                       ('compare of עִם ׳י, 2Chr 16:9', 'compare of עִם י׳, 2Chr 16:9')):
+            self.assertEqual(S.geresh_javit(be), ki)
+            self.assertEqual(S.geresh_javit(ki), ki)
+
     def test_parhuzam_es_ellentet(self):
         self.assertEqual(S.parhuzam('(nem || Zsolt 18:3), || שֹׁד Ámós 3:10'),
                          '(nem párhuzamos hely: Zsolt 18:3), párhuzamban: שֹׁד Ámós 3:10')

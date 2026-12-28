@@ -1,0 +1,30 @@
+diff --git a/eszkozok/lapgen/tesztek/teszt_resek.py b/eszkozok/lapgen/tesztek/teszt_resek.py
+--- a/eszkozok/lapgen/tesztek/teszt_resek.py
++++ b/eszkozok/lapgen/tesztek/teszt_resek.py
+@@ -46,17 +46,21 @@
+ 
+     def test_a_kezi_forrassor_helyen_olvasoi_forrassor(self):
+         """A kézi forrássor helyén az olvasói forrássor: a nevezett adatbemenetek az első előfordulás rendjében, ismétlés
+-        nélkül; a nyers sor megjegyzésben, változatlanul. A HAMART-001 három résében 1 + 2 + 3 forrássor."""
+-        vart = {SZ.szamit_miert_fontos: (1, [('B07', 'B55', 'B08')]),
+-                SZ.szamit_ertelmezes: (2, [('B08', 'B07'), ('B08',)]),
+-                SZ.szamit_modszertan: (3, [('B08', 'B09', 'B07', 'B55', 'B19', 'B21'), ('B09',), ('B08', 'B07')])}
++        nélkül; a nyers sor megjegyzésben, változatlanul. A HAMART-001 három résében 1 + 2 + 4 forrássor (N218, KI16.8);
++        a két naplófájl nem jegyzékbeli, olvasói nevét a névtábla `kezi_forrasfajl` sora adja, minden más forrás jegyzékbeli."""
++        meres, blokkok = 'naplok/F123_teljesseg_HAMART-001.tsv', 'naplok/F123_teljesseg_HAMART-001_blokkok.tsv'
++        vart = {SZ.szamit_miert_fontos: (1, [('B03', 'B07', 'B55', 'B08')]),
++                SZ.szamit_ertelmezes: (2, [('B08', 'B07', blokkok), ('B08',)]),
++                SZ.szamit_modszertan: (4, [('B08', 'B09', 'B07', 'B55', 'B19', 'B21', meres, 'B03', blokkok, 'B04'),
++                                           ('B04',), ('B09',), ('B08', 'B07')])}
+         for szamit, (db, bemenetek) in vart.items():
+             m = szamit(_Korny(HAMART))
+             forrasok = [e for e in m.elemek if e.fajta is ResElemFajta.FORRAS]
+             self.assertEqual(len(forrasok), db)
+             self.assertEqual([tuple(f.kulcs.ertek for f in e.bemenetek) for e in forrasok], bemenetek)
+             for e in forrasok:
+-                self.assertTrue(all(f.jegyzekbeli for f in e.bemenetek))
++                self.assertEqual([f.kulcs.ertek for f in e.bemenetek if not f.jegyzekbeli],
++                                 [f.kulcs.ertek for f in e.bemenetek if f.kulcs.ertek in (meres, blokkok)])
+                 self.assertTrue(prov_szoveg(e.eredeti).startswith('eredeti: *Proveniencia: '))
+ 
+     def test_a_belso_sorok_kimaradnak(self):

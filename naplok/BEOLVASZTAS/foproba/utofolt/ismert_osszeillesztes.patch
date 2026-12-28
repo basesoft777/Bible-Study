@@ -1,0 +1,474 @@
+diff --git a/dontesek/uj/f241-foproba-ismert.md b/dontesek/uj/f241-foproba-ismert.md
+index 305a563..036afed 100644
+--- a/dontesek/uj/f241-foproba-ismert.md
++++ b/dontesek/uj/f241-foproba-ismert.md
+@@ -2,3 +2,4 @@
+ | DT-F241ismb | Az Ézs 24:5-6 bent marad a HAMART-001-ben, kimondott kivétellel (motívumhatár, DT938; F241-KI23.26; 2026-12-27) | A határ a szövetség megszegéséért kimondott átkot kizárja, az Ézs 24:5-6 viszont az örök szövetség megszegéséről szól („Ezért átok emészti meg a földet”). A) marad, kimondott kivétellel, B) kikerül. | A) Marad. A negatív kritérium az „árar és adámá” kivétel után: „Kivétel az Ézs 24:5-6 is, mert ott az átok a földet és minden lakóját éri, nem egy megnevezett népet.” Az Ézs 24:5-6 sorának szövege négy mondattal bővül („A vers az örök szövetség megszegéséről szól, mégis ide tartozik: …”). A kivétel egy helyet nevez meg; más kizárt hely (5Móz 27–28, 1Kir 13:34, 2Kir 17:23) nem jön vissza. Mérés: scope=TAHOT-teljes+TAGNT-teljes \| forras=lekerdez.py kollokacio H1285 H5769 (n=29; köztük 1Móz 9:16, Ézs 24:5) és H0699 H6605 (n=3: 1Móz 7:11, Mal 3:10, Ézs 24:18) \| ts=2026-12-27T09:15Z. | igen | 🟢 | szerkesztői döntés (a szerkesztő, 2026-12-27, szó szerint: „maradjon”, majd a két megmutatott szövegre: „Mehet így”; a kapitány továbbította) | DT938; `adat/motivumok.tsv`; `adat/elofordulasok.tsv`; `naplok/BEOLVASZTAS/ismert/lap_csere.tsv` (I06a, I06b) |
+ | DT-F241ismc | A 12 látható technikai javítás (HAMART-001, ISTENTISZT-001; F241-KI23.26; 2026-12-27) | A két lap 12 egyértelmű hibája (rossz versszám, elrontott héber szó, rossz szám, félrevezető rövidítés) nem kért szerkesztői szöveget. | A NYITOTT_HELYEK_ITELET_2026-12-26.tsv 16., 25., 27., 58., 128., 135., 138., 149., 155., 191., 193., 195. sora beírandó: hét szótári sor a közös beolvasztón át (nyolc cella), a többi soros cserével vagy kódfolttal. Az Ef 2:1 új indoka miatt az „öröklött bűnösség” mintája a „haragnak fiai” alakot is felismeri. A lapon nem látszó sorok a kiadás utánra. | igen | 🟢 | technikai döntés (a kapitány; a felvételükre a szerkesztő 2026-12-27-én igent mondott) | `naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv`; `naplok/BEOLVASZTAS/ismert/KIADAS_UTAN.tsv` |
+ | DT-F241ismd | A végrehajtó megoldásai a nyolcadik beírásban (F241-KI23.26; 2026-12-27) | Hét helyen a jóváhagyott szöveg mellé megoldás kellett. | (1) A Jel 12:16 a meglévő „csak tematikus párhuzam, lexikai kapcsolat nélkül” okhoz kerül: a közös kép a föld megnyíló szája (1Móz 4:11), a lánc egyik szava sem áll a versben; új ok nem készül. (2) A „kapcsolódó szócikkek:” csak szócikkcím előtt áll, külön sablonsorral: a „nem szerepel teológiai szócikk” elé kerülve a mondat önmagának mondana ellent. (3) A három tematikus keresőszó motívumonkénti névtábla-sor (`kereses_tematikus`), ezért más lapra nem kerül. (4) A Nave-altétel a döntéstáblában zárható ki (`NAVE-0312\|Arts of`); adatból, kód nélkül csak a forrástábla meghamisításával menne. (5) Az 1Móz 6:12 második jelentése szabályból jön: ha a kétszer álló szónál a szótár más igetörzs alatt idézi a verset, az a vers másik szava. (6) Az Ézs 43:22 hiányzó Károli–héber párja javító válaszfájlban áll, nem a generált táblában. (7) A G1093 rövid jelentését is a beolvasztó írja: soros csere után minden `forditasok.tsv`-lánc visszajátszása bukna; a beolvasztó ezért a `szotar=TBESG` kulcsot is elfogadja (a STEPBible családjaként). | igen | 🟢 | technikai döntés (a végrehajtó, claude-opus-5-6; DT920) | `naplok/BEOLVASZTAS/ismert/folt/01_kod.patch`; `naplok/BEOLVASZTAS/ismert/lap_keszit.py` |
++| DT-F241isme | Az összeillesztés kapitányi döntései a nyolcadik beírásban (F241-KI23.26; 2026-12-27) | A H8104 Qal 1.b magyarja HTML-törmeléknél félbeszakad; a két új ok angol címkéje, a 138. sor szövege és egy kiosztott helyőrző jóváhagyásra várt; később két olvasói mondat és négy lapgen-teszt is. | (1) A H8104 pótlása az `olvasojelek/h8104_javaslat.tsv` szövegével bekerül, a közös beolvasztón át, az `ismert_szotar` lánc listájában; nyers sorcserével nem, mert az minden későbbi visszajátszást elrontana. (2) A két angol címke jó: „mourning over an idol, not the mourning of the land”, „the events leading up to the name-giving”; az `ismert_lap` lépésben íródik be. (3) A 138. sor: „(a szó 2. szócikke a 2 közül)”. (4) A `cimke.patch` beírta sorban a KI23.7 rögzített foltja után külön, kis folt írja a DT749-et a régi helyőrző helyére. (5) A H6307 kivétele a DT-F241kibdbe 3. pontjával elfogadva, a Sefaria-szócikk hiányát kiíró szöveggel. (6) Az 1. és a 15. pont a lista szerint marad. (7) A két új ALVIL-001 olvasói mondat (Ján 11:31, Mk 7:26) jó. (8) A lista kódja után bukó négy lapgen-teszt: háromnál a várt érték igazodik, tételes igazolással; a Nave-altétel kulcsát a bemeneti réteg rakja össze, a kiírt szöveg nem változik. | igen | 🟢 | kapitányi döntés (2026-12-27, DT920) | `naplok/BEOLVASZTAS/ismert/szotar_keszit.py`; `naplok/BEOLVASZTAS/ismert/lap_csere.tsv`; `naplok/BEOLVASZTAS/foproba/OSSZEILLESZTES.md` |
+diff --git a/naplok/BEOLVASZTAS/ismert/BEIRAS.md b/naplok/BEOLVASZTAS/ismert/BEIRAS.md
+index 8d7d634..e2dbbe4 100644
+--- a/naplok/BEOLVASZTAS/ismert/BEIRAS.md
++++ b/naplok/BEOLVASZTAS/ismert/BEIRAS.md
+@@ -4,6 +4,13 @@
+ 
+ `scope=NYITOTT_HELYEK 2026-12-26, 1–15. pont, 12 technikai sor | forras=eldobható klón: 99f624faf, a foltsor-ág 87adcb3b0, az adat-okok b282db156, a próza f8d33a9df | ts=2026-12-27` · Éles adat, kód, próza, sablon az ágon nem változott.
+ 
++**Az összeillesztéskor (2026-12-27) három kapitányi döntéssel bővült** (DT-F241isme; a számok a bővítés utániak, ahol a lenti táblák még a régit mutatják, ez az irányadó):
++- a H8104 Qal 1.b pótlása a szótári listán: `ismert_szotar` 16 → 27 csere, 8 → 10 cella, 0 elutasított; a két cella új szövege bájtra a jóváhagyott `olvasojelek/h8104_javaslat.tsv`-é (a készítő szkript méri);
++- a két új ok angol címkéje a soros listán (K08, K13; a `kodkonyv_javaslat.tsv` megszűnt): `ismert_lap` 13 → 15 új sor, 14 → 15 fájl;
++- a 138. sor szövege: „(a szó 2. szócikke a 2 közül)”;
++- a kód- és a tesztfolt a négy bukó lapgen-teszttel: az altétel döntéskulcsa a bemeneti rétegben (`nave.py`), a `teszt_szocikkek.py` és a `teszt_dontes.py` várt értéke tételesen igazolva (a κατάρα a Gal 3:13-ban; a „föld gyásza” öt verse három ok alatt).
++A várt táblalenyomat a futólap mappájában áll (`foproba/vart_allapot_futolap.tsv`); a `vart_allapot_ismert.tsv` a bővítés előtti állapoté.
++
+ ## 1. Sorrend: két lépés
+ | Lépés | Hol | Miért ott |
+ |---|---|---|
+@@ -15,7 +22,7 @@
+ ```
+ git apply $I/folt/00_beolvaszto_tbesg.patch            # külön kódcommit
+ A=$(git rev-parse HEAD)
+-python $I/szotar_keszit.py --gyoker .                  # csere: 16, cella: 8; a listafájl bájtra változatlan maradjon
++python $I/szotar_keszit.py --gyoker .                  # csere: 27, cella: 10; a listafájl bájtra változatlan maradjon
+ python eszkozok/beolvaszto/beolvaszt.py beolvaszt $I/csere/ismert_szotar.tsv --lanc ismert_szotar --alap $A          # próba
+ python eszkozok/beolvaszto/beolvaszt.py beolvaszt $I/csere/ismert_szotar.tsv --lanc ismert_szotar --alap $A --ir
+ python $I/beir_ismert.py --lepes ismert_szotar --ir    # próba --ir nélkül
+@@ -70,7 +77,7 @@ Az `ismert_lap` kódja, tesztje és adata **egy commit**: külön-külön a sabl
+ | 27. sor | két `jeloltek`-sor, egy minta | az Ef 2:3 idézete is szó szerinti |
+ | 128. sor | javító válaszfájl, öt táblasor | a „segítségül” 23 → 24 pár a teljes Ószövetségben; hogy a lap 17-et ír, csak a kész lap igazolja |
+ | 135. sor | kód | minden lap vázlatsora teljes szóval végződik |
+-| 138. sor | sablonsor, kód | **kérdés:** a sorban két sorszám áll: „A BDB-szótár 9963. szócikke · … *(a szótár 2. szócikke a 2 közül)*”; javaslat: „(a szó 2. szócikke a 2 közül)” |
++| 138. sor | sablonsor, kód | a sorban két sorszám áll, ezért a második: „(a szó 2. szócikke a 2 közül)” (elfogadva, DT-F241isme) |
+ | 149. sor | beolvasztó | a két tanú (LSJ, BDB) a „Xenophón, Cyr.” műcím-rövidítést igazolja, nem ezt a mondatot |
+ | 58., 155., 191., 193., 195. sor | beolvasztó | angol és magyar cella együtt |
+ 
+@@ -92,7 +99,7 @@ Az `ismert_lap` kódja, tesztje és adata **egy commit**: külön-külön a sabl
+ ## 7. Nyitva
+ 1. **A TEREMT-001 és az ALVIL-001 a hét beírás után nem generálható** (a mi listánktól függetlenül; a `99f624faf`-en mindkettő jó). TEREMT-001: „B06: 1Kir 4:29: a csoport 7 versének taglistája nem igazolja a számot”, az `adatok` lépés óta. ALVIL-001: „a pozíció (1368) jelölés belsejébe esik (mark_nyit)”, a jellista (`ki23_7j`) óta. A main nézetgenerálása ezeken megállna.
+ 2. **Új, nem javított hiba, látszik a lapon:** a 4.9 héber soraiban a „{n} helyhez a szótár nem rendel jelentést” hamis ott, ahol a szó más kulcsszó sorában áll (pl. árar, 1Móz 3:17 és 5:29: az UBS ad jelentést). A görög szónál ezt a 16. sor kódja megoldja; a héberre egy feltétel elhagyása lenne.
+-3. **Angol szöveg, jóváhagyásra:** a két új ok angol címkéje (`kodkonyv_javaslat.tsv`); nélküle a nyílt mag kapuja (CIMKE) bukik. A `nyilt_angol.tsv` elavult cellái 287 → 290; a HAMART-001 negatív kritériumáé már előtte elavult volt, az Ézs 24:5-6 szövegének nincs angol cellája; az export az elavultat üresen hagyja.
++3. **Angol szöveg:** a két új ok angol címkéje jóváhagyva (DT-F241isme), a soros listán áll. A `nyilt_angol.tsv` elavult cellái 287 → 290; a HAMART-001 negatív kritériumáé már előtte elavult volt, az Ézs 24:5-6 szövegének nincs angol cellája; az export az elavultat üresen hagyja.
+ 4. **Újraolvasás:** a 11 mondatot, amelynek a forrássorát ez a beírás változtatta meg, elolvastam, igaz (`proza_elfogad_ismert.txt`); a többi 52 a próza gazdájáé.
+ 5. A kimaradó helyek: `KIADAS_UTAN.tsv`.
+ 
+diff --git a/naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv b/naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv
+index dcb9e16..55e0e7f 100644
+--- a/naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv
++++ b/naplok/BEOLVASZTAS/ismert/csere/ismert_szotar.tsv
+@@ -1,5 +1,5 @@
+ # GENERÁLT: naplok/BEOLVASZTAS/ismert/szotar_keszit.py — kézzel nem szerkesztendő; beírás az adat-okok UTÁN, a jelölés ELŐTT; lánc: ismert_szotar
+-# proveniencia: scope=a 12 technikai sorból a hét szótári | forras=NYITOTT_HELYEK_ITELET_2026-12-26.tsv + a --gyoker munkafa táblái | ts=2026-12-27
++# proveniencia: scope=a 12 technikai sorból a hét szótári, és a H8104 Qal 1.b | forras=NYITOTT_HELYEK_ITELET_2026-12-26.tsv, olvasojelek/h8104_javaslat.tsv + a --gyoker munkafa táblái | ts=2026-12-27
+ tabla	kulcs	mezo	elofordulas	regi	uj	ok	tanuk	indok	proveniencia	regi_proba	cella_hash
+ adat/bdb_szakaszok.tsv	strong=H2403|sorszam=19	szoveg	1/1	הַטָּאָה	חַטָּאָה	betucsere	TAHOT::Ezsd 6:17::igazol::חַטָּאָ֤ה ;; SECE_H::H2402::igazol::חַטָּאָה	ismert hely/58 (DT-F241ismc): a keré alakja: ח helyén ה (a Sefaria-másolatban az arámi szócikk nincs meg)	scope=F241-KI23.26 58. technikai sor | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::Ezsd 6:17::gepi	e186252cf92bd868b1186b9c6a4072cf277e2620
+ adat/forditasok.tsv	szotar=BDB|strong=H2403|entry_id=H2403|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	הַטָּאָה	חַטָּאָה	betucsere	TAHOT::Ezsd 6:17::igazol::חַטָּאָ֤ה ;; SECE_H::H2402::igazol::חַטָּאָה	ismert hely/58 (DT-F241ismc): a keré alakja: ח helyén ה (a Sefaria-másolatban az arámi szócikk nincs meg)	scope=F241-KI23.26 58. technikai sor | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::Ezsd 6:17::gepi	8718e1bee8bf7b36f985aa0fcdde243323bcf94e
+@@ -17,3 +17,14 @@ adat/bdb_szakaszok.tsv	strong=H8034|sorszam=9	szoveg	1/1	of מַלְאַךָ י
+ adat/forditasok.tsv	szotar=BDB|strong=H8034|entry_id=H8034|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	a מַלְאַךָ י׳-ról	a מַלְאַךְ י׳-ról	betucsere	SEFARIA_BDB::3288a946c71e7ab0e3c6e95c4e1ef2e5.json::igazol::מַלְאַךְ י׳, י׳ says שְׁמִי בְּקִרְבּוֹ ;; TAHOT::2Móz 23:21::igazol::שְׁמִ֖ י בְּ קִרְבּֽ וֹ	ismert hely/195b (DT-F241ismc): az angyal szava: a záró kaf pontozása	scope=F241-KI23.26 195b. technikai sor | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::2Móz 23:21::gepi	c2b3b418f5699e0e4aa6b2b0402e65799ae8a72a
+ adat/forditasok.tsv	szotar=Thayer|strong=G1941|entry_id=G1941|jelentes_szam=sz7|mezo=forditas_hu	forditas_hu	1/1	mint Xenophón, Cyril 7, 1, 35;	mint Xenophón, Kürupaideia 7, 1, 35;	forditas	LSJ::G0872::igazol::X. Cyr. 7.1.36 ;; BDB::H4099::igazol::Xen^Cyr	ismert hely/149 (DT-F241ismc): Xenophón művének címe: a két tanú a mű szokásos rövidítését igazolja („Cyr.”, a 7. könyv 1. fejezetével), nem ezt a mondatot; a magyar cím a „teljes” cella magyarázata szerint	scope=F241-KI23.26 149. technikai sor | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Móz 4:26::nem_keresheto: műcím, nem héber szó változik	73b100fe85acf8c20f7fb11a79e95fba7f71035b
+ adat/forditasok.tsv	szotar=TBESG|strong=G1093|entry_id=G1093|jelentes_szam=rovid|mezo=glosszak_hu	forditas_hu	1/1	föld: bolygó	föld	forditas	LXX_PAROK::1Móz 3:19::igazol::G1093 ;; KAROLI::1Móz 3:19::igazol::visszatérsz a földbe	ismert hely/25 (DT-F241ismc): a TBESG.txt három sora (earth: planet / country / soil) közül az első szűkítése az 1Móz 3:19, 3:23 talajára nem áll	scope=F241-KI23.26 25. technikai sor | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Móz 3:19::nem_keresheto: magyar szó, nem héber szó változik	00516ae31a79e296281060f35f0ab95a64faa193
++adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	שׁ׳ הַמֶּלֶף	שׁ׳ הַסַּף	betucsere	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַסַּף ;; TAHOT::Jer 35:4::igazol::שֹׁמֵ֥ר הַ סַּֽף	ismert hely/H8104a (DT-F241isme): a küszöb őre (Jer 35:4); מלף nem héber szó	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::Jer 35:4::gepi	a9b1954df77938e5603de905cd953a860636e5c0
++adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	שׁ׳ הַמֶּלֶף	שׁ׳ הַסַּף	betucsere	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַסַּף ;; TAHOT::Jer 35:4::igazol::שֹׁמֵ֥ר הַ סַּֽף	ismert hely/H8104a (DT-F241isme): a küszöb őre (Jer 35:4); מלף nem héber szó	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::Jer 35:4::gepi	11fb30989629ce9434a544b73186a1c9f7b0cd7e
++adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	׳הַמּ הַמֶּלֶךְ פֶּית	הַמּ׳ פֶּית הַמֶּלֶךְ	szorend	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ ;; TAHOT::1Kir 14:27::igazol::פֶּ֖תַח בֵּ֥ית הַ מֶּֽלֶךְ	ismert hely/H8104b (DT-F241isme): a király háza ajtajának őrei: a rend	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Kir 14:27; 2Krón 12:10::gepi	a9b1954df77938e5603de905cd953a860636e5c0
++adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	׳הַמּ הַמֶּלֶךְ פֶּית	הַמּ׳ פֶּית הַמֶּלֶךְ	szorend	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ ;; TAHOT::1Kir 14:27::igazol::פֶּ֖תַח בֵּ֥ית הַ מֶּֽלֶךְ	ismert hely/H8104b (DT-F241isme): a király háza ajtajának őrei: a rend	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Kir 14:27; 2Krón 12:10::gepi	11fb30989629ce9434a544b73186a1c9f7b0cd7e
++adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	הַמּ׳ פֶּית הַמֶּלֶךְ 1Kin 14:27 2Chr	הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ 1Kin 14:27 = 2Chr	betucsere	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ ;; TAHOT::1Kir 14:27::igazol::פֶּ֖תַח בֵּ֥ית הַ מֶּֽלֶךְ	ismert hely/H8104c (DT-F241isme): a király háza ajtajának őrei: a betű, a kiesett פֶּתַח és a két párhuzamos hely egyenlőségjele	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Kir 14:27; 2Krón 12:10::gepi	a9b1954df77938e5603de905cd953a860636e5c0
++adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	הַמּ׳ פֶּית הַמֶּלֶךְ 1Kir 14:27 2Krón	הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ 1Kir 14:27 = 2Krón	betucsere	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ ;; TAHOT::1Kir 14:27::igazol::פֶּ֖תַח בֵּ֥ית הַ מֶּֽלֶךְ	ismert hely/H8104c (DT-F241isme): a király háza ajtajának őrei: a betű, a kiesett פֶּתַח és a két párhuzamos hely egyenlőségjele	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Kir 14:27; 2Krón 12:10::gepi	11fb30989629ce9434a544b73186a1c9f7b0cd7e
++adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	שֹׁמֵר ךֵהת הַבַּיִתךֵסעוֺה שׁ׳'> הַכֵּלִים	שׁ׳ הַבַּיִת keep the house (of David's concubines) 2Sam 15:16; 16:21; 20:3; שֹׁמֵר הַכֵּלִים	potlas	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַבַּיִת ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שֹׁמֵר הַכֵּלִים ;; TAHOT::2Sám 15:16::igazol::שְׁמֹ֥ר הַ בָּֽיִת ;; TAHOT::1Sám 17:22::igazol::שׁוֹמֵ֣ר הַ כֵּלִ֔ים	ismert hely/H8104d (DT-F241isme): a HTML-törmelék első fele helyén a bekezdés kiesett szövege	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::2Sám 15:16; 2Sám 16:21; 2Sám 20:3; 1Sám 17:22::gepi	a9b1954df77938e5603de905cd953a860636e5c0
++adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	שֹׁמֵר ךֵהת הַבַּיִתךֵסעוֺה שׁ׳'> הַכֵּלִים	שׁ׳ הַבַּיִת őrizni a házat (Dávid ágyasairól) 2Sám 15:16; 16:21; 20:3; שֹׁמֵר הַכֵּלִים	potlas	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַבַּיִת ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שֹׁמֵר הַכֵּלִים ;; TAHOT::2Sám 15:16::igazol::שְׁמֹ֥ר הַ בָּֽיִת ;; TAHOT::1Sám 17:22::igazol::שׁוֹמֵ֣ר הַ כֵּלִ֔ים	ismert hely/H8104d (DT-F241isme): a HTML-törmelék első fele helyén a bekezdés kiesett szövege	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::2Sám 15:16; 2Sám 16:21; 2Sám 20:3; 1Sám 17:22::gepi	11fb30989629ce9434a544b73186a1c9f7b0cd7e
++adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	הַכֵּלִים class="hebrew2">שֹׁמֵר <font 20:3; Samuel 2 16:21; Samuel 2 15:16; Samuel 2 concubines) David's (of פךֵךֵכ ךֵהת הַבַּיִתךֵסעוֺה שׁ׳ 1Sam 17:22	הַכֵּלִים 1Sam 17:22	potlas	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַבַּיִת ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שֹׁמֵר הַכֵּלִים ;; TAHOT::2Sám 15:16::igazol::שְׁמֹ֥ר הַ בָּֽיִת ;; TAHOT::1Sám 17:22::igazol::שׁוֹמֵ֣ר הַ כֵּלִ֔ים	ismert hely/H8104e (DT-F241isme): a HTML-törmelék második fele törölve; a tartalma az előző cserében áll	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::2Sám 15:16; 1Sám 17:22::gepi	a9b1954df77938e5603de905cd953a860636e5c0
++adat/forditasok.tsv	szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	1/1	הַכֵּלִים class=„hebrew2”>שֹׁמֵר	הַכֵּלִים 1Sám 17:22, שׁ׳ הַבְּגָדִים 2Kir 22:14, שׁ׳ הַפַּרְדֵּס Neh 2:8, שׁ׳ הַנָּשִׁים Eszt 2:3, 14, 15, שֹׁמְרִים abszolút használatban Bír 7:19; Jer 51:12.	potlas	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שֹׁמֵר הַכֵּלִים ;; TAHOT::2Sám 15:16::igazol::שְׁמֹ֥ר הַ בָּֽיִת ;; TAHOT::1Sám 17:22::igazol::שׁוֹמֵ֣ר הַ כֵּלִ֔ים ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַבְּגָדִים ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַפַּרְדֵּס ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַנָּשִׁים ;; SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שֹׁמְרִים ;; TAHOT::Bír 7:19::igazol::שֹּֽׁמְרִ֑ים ;; TAHOT::Jer 51:12::igazol::שֹֽׁמְרִ֔ים	ismert hely/H8104f (DT-F241isme): a magyar cella a törmeléknél félbeszakadt: a bekezdés vége pótolva; mind a nyolc pótolt versben H8104 áll (TAHOT, olvasojelek/h8104_keszit.py)	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::1Sám 17:22; Bír 7:19; Jer 51:12::gepi	11fb30989629ce9434a544b73186a1c9f7b0cd7e
++adat/bdb_szakaszok.tsv	strong=H8104|sorszam=6	szoveg	1/1	שׁ׳ חַפַּרְדֵּס	שׁ׳ הַפַּרְדֵּס	betucsere	SEFARIA_BDB::85306ec3bcbc6c087aeea9f48fff0a68.json::igazol::שׁ׳ הַפַּרְדֵּס ;; TAHOT::Neh 2:8::igazol::הַ פַּרְדֵּ֜ס	ismert hely/H8104g (DT-F241isme): a névelő ה-ja helyén ח	scope=F241-KI23.26 H8104 Qal 1.b | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=2026-12-27	hibas::Neh 2:8::gepi	a9b1954df77938e5603de905cd953a860636e5c0
+diff --git a/naplok/BEOLVASZTAS/ismert/folt/01_kod.patch b/naplok/BEOLVASZTAS/ismert/folt/01_kod.patch
+index d84ca4b..34704ad 100644
+--- a/naplok/BEOLVASZTAS/ismert/folt/01_kod.patch
++++ b/naplok/BEOLVASZTAS/ismert/folt/01_kod.patch
+@@ -1,5 +1,5 @@
+ diff --git a/adat/SEMA.md b/adat/SEMA.md
+-index 2e10f9faf..6249b1e19 100644
++index 186a36229..716009303 100644
+ --- a/adat/SEMA.md
+ +++ b/adat/SEMA.md
+ @@ -1130,6 +1130,8 @@ Olvasás/írás: `split('	')` / `'	'.join()` (a `csv` modul tilos, l. CLAUDE.md)
+@@ -30,7 +30,7 @@ index 2e10f9faf..6249b1e19 100644
+  
+  **A 3. szakasz nevei (S9a, F218.12).** `vizsgalt_csoport` (`tsk`, `karoli`, `kereses`, `szerkesztoi`): a vizsgált hely jelölésének forráscsoportja a tábla címében és a jelölés forrása sorban („A szavak keresése”, „Szerkesztői felvetés” — a régi lap cseréi szerint, betűre). `halo_kereses` (`strong`, `karoli`, `szotar`, `szopar`, `lxx_tobblet`, `lxx_hid`): a teljesség-mérés hálójának olvasói neve a „Miért került a vizsgálatba” cellában. `korpusz` (`TAHOT`, `TAGNT`): a keresés szövegkorpusza a jegyzetben. Az `ok_cella` a 3. szakaszban is él (az ok a cella elején; 45 sor). **Az `ok_leiras_cella` típus:** az elutasítási ok megjegyzésének (`elutasitasi_okok.tsv` `megjegyzes`) táblacella eleji alakja a 3. szakasz okainak táblájában, a névelővel kezdődő megjegyzésnél; a kulcs az ok címkéje. Az alak a megjegyzéstől csak a kezdőbetűben térhet el, és a kulcsnak megjegyzéssel bíró okra kell mutatnia (a betöltő kapuja: `bemenet/nyelv.py` `ok_leiras_cellaalakok`; eltérésnél BemenetHiba). A melléklet és a Döntési út a megjegyzést változatlanul közli. **A `kereses_megszoritas` típus (S9c, DT926):** a 3. szakasz szókeresés-jegyzetében a keresés megszorítása (pl. „Hif'íl-alakok”); a kulcs a döntésnapló (`jeloltek.tsv`) `forras_kereses` mezőjének `scan:` része a Strong-számok és a zárójeles átírás nélkül, az olvasói név a jegyzetben álló alak. Ismeretlen megszorításnál a bemeneti réteg BemenetHiba-val megáll (`bemenet/vizsgalt.py`).
+ diff --git a/eszkozok/lapgen/bemenet/kartya.py b/eszkozok/lapgen/bemenet/kartya.py
+-index 8a467e052..c8aaece0d 100644
++index e24f7a5ee..3bc5c6ec7 100644
+ --- a/eszkozok/lapgen/bemenet/kartya.py
+ +++ b/eszkozok/lapgen/bemenet/kartya.py
+ @@ -135,7 +135,8 @@ def elso_tagmondat(szoveg, hatar=90, csonkit_jel=False):
+@@ -43,7 +43,7 @@ index 8a467e052..c8aaece0d 100644
+          if s.count('(') > s.count(')'):
+              s = s[:s.rfind('(')].rstrip(' ,;')
+          csonk = CSONK_TAPADT
+-@@ -948,6 +949,13 @@ def ketes_pont(r, vers_sorai=None):
++@@ -960,6 +961,13 @@ def ketes_pont(r, vers_sorai=None):
+  BIZONYTALAN_PONT = 'ketes_pont'
+  
+  
+@@ -57,7 +57,7 @@ index 8a467e052..c8aaece0d 100644
+  def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
+      """A BDB-kártya pontjai a versekre (a motívum versei a szó soraiból, a sorok rendjében) és a szerkesztői
+      jelentésszámokra (`kut_kulcsok`). `fa`: a `kartya_fa` eredménye.
+-@@ -955,7 +963,9 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
++@@ -967,7 +975,9 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
+      `kut_versek` ({vers kódja: kutatói kulcs}; F270, HF12): a kétszer (vagy többször) álló szónál a kártya ugyanazt
+      mondja, mint a 2. tábla (`szotari_gerinc._cimke_token`, `TOBB_TOKEN`): ha a versben a szó legalább kétszer áll,
+      a példahely-sor pontja csak akkor kerül a pontokhoz, ha a vers kutatói kulcsa megvan, leképezhető a BDB
+@@ -68,7 +68,7 @@ index 8a467e052..c8aaece0d 100644
+      from lapgen.bemenet import gerinc as gerinc_be   # a gerinc a kartya-modult importálja: késői import
+      kut_versek = kut_versek or {}
+      szocikkek, elnyelt = fa
+-@@ -999,7 +1009,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
++@@ -1011,7 +1021,7 @@ def bdb_pontok(g, strong_kod, versek, kut_kulcsok, fa, kut_versek=None):
+                  continue
+              if tobb_token:
+                  sor_k = (b_id, 'fej') if r['utvonal'] == 'fej' else teljes_ut.get((b_id, utvonal_vag(r['utvonal'])))
+@@ -78,7 +78,7 @@ index 8a467e052..c8aaece0d 100644
+                      continue
+              if r['utvonal'] == 'fej':
+ diff --git a/eszkozok/lapgen/bemenet/kartya_lap.py b/eszkozok/lapgen/bemenet/kartya_lap.py
+-index 6789e5694..2c79b8a17 100644
++index 6789e5694..c720f59b3 100644
+ --- a/eszkozok/lapgen/bemenet/kartya_lap.py
+ +++ b/eszkozok/lapgen/bemenet/kartya_lap.py
+ @@ -782,6 +782,8 @@ def _fejcim_keretek(szam, arami, strong_kod, i, n, van_cimszo):
+@@ -86,10 +86,25 @@ index 6789e5694..2c79b8a17 100644
+      vege = '** *(%s: %d. szócikk a %d közül)*' % (strong_kod, i, n)
+      if van_cimszo:
+ +        if arami:       # az arámi szócikk Strong-száma más lehet (F241-KI23.26): a mondat nem nevezi meg
+-+            vege = '** *(a szótár %d. szócikke a %d közül)*' % (i, n)
+++            vege = '** *(a szó %d. szócikke a %d közül)*' % (i, n)
+          return [K.Keret('**BDB%d · ' % szam, '**A BDB-szótár %d. szócikke · ' % szam),
+                  K.Keret(utana + vege_regi, utana + vege)]
+      return [K.Keret('**BDB%d%s%s' % (szam, utana, vege_regi),
++diff --git a/eszkozok/lapgen/bemenet/nave.py b/eszkozok/lapgen/bemenet/nave.py
++index 9e3a86ea6..cc3e4f3af 100644
++--- a/eszkozok/lapgen/bemenet/nave.py
+++++ b/eszkozok/lapgen/bemenet/nave.py
++@@ -62,6 +62,10 @@ class Nave:
++     def __init__(self, b, sorok, dontesek, nevek):
++         self._b, self.sorok, self.dontesek, self._nevek = b, sorok, dontesek, nevek
++ 
+++    def altetel_kizart(self, tema_id, cimke):
+++        """Az altételt a motívum saját döntéssora kizárja-e (a döntéstábla kulcsa: `téma-azonosító|angol altétel`)."""
+++        return self.dontesek.get('%s|%s' % (tema_id, cimke)) == DONTES_KIZART
+++
++     def nev(self, tema_id, cimke, angol):
++         """A téma (üres `cimke`) vagy az altétel neve. A magyar név csak akkor áll, ha a fordítás az angol név mai
++         szövegéből készült (a tábla forrás-hash-e egyezik)."""
+ diff --git a/eszkozok/lapgen/bemenet/szavak.py b/eszkozok/lapgen/bemenet/szavak.py
+ index 908ead385..80853162b 100644
+ --- a/eszkozok/lapgen/bemenet/szavak.py
+@@ -276,7 +291,7 @@ index a3470c5d8..f44bae4d4 100644
+                  continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
+              if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
+ diff --git a/eszkozok/lapgen/szamitas/szotari_nave.py b/eszkozok/lapgen/szamitas/szotari_nave.py
+-index 42e6c21a3..105aad188 100644
++index 42e6c21a3..b9ca2f973 100644
+ --- a/eszkozok/lapgen/szamitas/szotari_nave.py
+ +++ b/eszkozok/lapgen/szamitas/szotari_nave.py
+ @@ -2,7 +2,8 @@
+@@ -295,7 +310,7 @@ index 42e6c21a3..105aad188 100644
+              altetelek=tuple(Altetel(_nev(index.nev(tema_id, cimke, cimke)), tuple(nave_be.vers(v) for v in versek))
+ -                            for cimke, versek in cimkek if cimke))
+ +                            for cimke, versek in cimkek if cimke
+-+                            and index.dontesek.get('%s|%s' % (tema_id, cimke)) != nave_be.DONTES_KIZART))
+++                            and not index.altetel_kizart(tema_id, cimke)))
+              for tema_id, motivumversek, arany, cimkek in temak),
+          szoba_johet=len(jeloltek),
+          tiltott=len(tiltott),
+diff --git a/naplok/BEOLVASZTAS/ismert/folt/02_tesztek.patch b/naplok/BEOLVASZTAS/ismert/folt/02_tesztek.patch
+index 152118b..bf2337a 100644
+--- a/naplok/BEOLVASZTAS/ismert/folt/02_tesztek.patch
++++ b/naplok/BEOLVASZTAS/ismert/folt/02_tesztek.patch
+@@ -1,3 +1,22 @@
++diff --git a/eszkozok/lapgen/tesztek/teszt_dontes.py b/eszkozok/lapgen/tesztek/teszt_dontes.py
++index 4c65cfda1..6434afffc 100644
++--- a/eszkozok/lapgen/tesztek/teszt_dontes.py
+++++ b/eszkozok/lapgen/tesztek/teszt_dontes.py
++@@ -57,7 +57,13 @@ class Szamok(unittest.TestCase):
++         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
++         # F241-K15), nem a mai kimenet másolata. 5 csoport-ok: a K3 (DT-F241zzk) a 98-as címkéről saját címkére tette a
++         # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg változatlanul 1542).
++-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 27))
+++        # 29 egyenként-ok: a „föld gyásza” öt verse egy ok helyett háromba kerül, a 242 vers nem változik. A KI16.7 kettéosztotta
+++        # (megnevezett bűn nélkül: Jer 14:2, Jóel 1:10; a lánc szava nélkül: Jer 12:11, Ámós 1:2), a nyolcadik beírás 8. pontja saját
+++        # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27).
+++        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 29))
+++        gyasz = {'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
+++        self.assertEqual(sorted([x.kod for x in o.versek] for o in v.egyen_okok if gyasz & {x.kod for x in o.versek}),
+++                         [['Hós 10:5'], ['Jer 12:11', 'Ámós 1:2'], ['Jer 14:2', 'Jóel 1:10']])
++ 
++     def test_gk09_a_kapu_a_modellen_fut(self):
++         """GK-09: a számegyezés-kapu a lapmodell számait veti össze: az elrontott modell BUKÁS, kiírt szöveg
+ diff --git a/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py b/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py
+ index 509237399..01e4eb8a6 100644
+ --- a/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py
+@@ -222,6 +241,48 @@ index 9d74dc4ae..39736cab8 100644
+                  'eltérése miatt 4 esetben nincs párosítás.*')
+          self.assertEqual(R._lxx_osszesites(kozos.GYOKER, csak),
+                           {'egyező': 0, 'ugyanaz a szócsalád': 0, 'eltérő': 0, 'pár nélkül': 2, 'LXX-minusz': 0,
++diff --git a/eszkozok/lapgen/tesztek/teszt_szocikkek.py b/eszkozok/lapgen/tesztek/teszt_szocikkek.py
++index 3459ee53a..1f5a912f4 100644
++--- a/eszkozok/lapgen/tesztek/teszt_szocikkek.py
+++++ b/eszkozok/lapgen/tesztek/teszt_szocikkek.py
++@@ -40,12 +40,12 @@ def szoveg(lathato):
++ 
++ 
++ def szo_a_soron(b, sor, strong):
++-    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál
++-    a sor valamelyik versében a TAHOT szerint áll."""
+++    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy a sor valamelyik
+++    versében a TAHOT, görög szónál a TAGNT szerint áll (F241-KI23.26; a görög ág tételesen: `test_a_gorog_ag_helyei`)."""
++     if strong in sor.strongok:
++         return True
++     kiejtes = szavak_be.kiejtes(b)
++-    return strong.heber and any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
+++    return any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
++ 
++ 
++ class Vaz(unittest.TestCase):
++@@ -80,6 +80,21 @@ class Vaz(unittest.TestCase):
++             for sor in m.attekintes:
++                 self.assertEqual(sor.helyek, sum(1 for s in sorok if szo_a_soron(b, s, sor.szo.strong)))
++ 
+++    def test_a_gorog_ag_helyei(self):
+++        """A görög szó más kulcsszó sorában, tételesen a TAGNT-ből: a két mintalapon egyetlen ilyen hely van, a κατάρα a
+++        Gal 3:13-ban (kétszer), az ἐπικατάρατος sorában; ezért a κατάρα helyeinek száma 1 helyett 2 (F241-KI23.26, 16. sor)."""
+++        ki = []
+++        for azonosito in kozos.MINTALAPOK:
+++            m, b = modell(azonosito)
+++            kiejtes, karoli = szavak_be.kiejtes(b), bemenet.b07_karoli(b)
+++            for szo in (x.szo.strong for x in m.attekintes if not x.szo.strong.heber):
+++                for s in bemenet.b03_elofordulasok(b, MotivumId(azonosito)):
+++                    if szo not in s.strongok:
+++                        ki += [(azonosito, szo.kod, s.igehely.kod, [t.kod for t in s.strongok], v.kod, kiejtes.token_szam(v, szo))
+++                               for v in karoli.versek(s.igehely) if kiejtes.token_szam(v, szo)]
+++        self.assertEqual(ki, [('HAMART-001', 'G2671', 'Gal 3:13-14', ['G1944'], 'Gal 3:13', 2)])
+++        self.assertEqual([x.helyek for x in modell('HAMART-001')[0].attekintes if x.szo.strong.kod == 'G2671'], [2])
+++
++ 
++ class Glossza(unittest.TestCase):
++     def test_gk16_egy_glossza_ut(self):
+ diff --git a/eszkozok/lapgen/tesztek/teszt_szotari_nave.py b/eszkozok/lapgen/tesztek/teszt_szotari_nave.py
+ index 58b15da69..dc7a5cfaa 100644
+ --- a/eszkozok/lapgen/tesztek/teszt_szotari_nave.py
+diff --git a/naplok/BEOLVASZTAS/ismert/kodkonyv_javaslat.tsv b/naplok/BEOLVASZTAS/ismert/kodkonyv_javaslat.tsv
+deleted file mode 100644
+index ea00146..0000000
+--- a/naplok/BEOLVASZTAS/ismert/kodkonyv_javaslat.tsv
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# GENERÁLT: naplok/BEOLVASZTAS/ismert/lap_keszit.py — kézzel nem szerkesztendő; ⇥ = tabulátor; csak jóváhagyás után írható be (`beir_ismert.py --lista`)
+-# proveniencia: scope=NYITOTT_HELYEK 2026-12-26, 1–15. pont és a 12 technikai sor; Ézs 24:5-6 | forras=manual, a régi oldal a hét beírás utáni szimulált állapoté | ts=2026-12-27
+-azonosito	pont	lepes	fajl	muvelet	kulcs	regi	uj	dontes	ki_dontott
+-K08	8. pont	ismert_lap	adat/nyilt_kodkonyv.tsv	uj_sor	utána: ertek=a föld gyásza vagy pusztulása a lánc szava nélkül	kizarasok.tsv⇥kizaras_oka⇥a föld gyásza vagy pusztulása a lánc szava nélkül⇥Kizárási ok: a föld gyásza vagy pusztulása a lánc szava nélkül.⇥Reason for exclusion: the land mourns or is laid waste, but no word of the chain occurs in the verse.⇥the land mourns or is laid waste without a word of the chain⇥scope=manual | forras=F241-KI16.7 K-INDOK: a zárt érték angol címkéje (DT~F241ksb; a kapitány, 2026-12-21; claude-opus-5-5) | ts=2026-12-21	kizarasok.tsv⇥kizaras_oka⇥bálvány miatti gyász, nem a föld gyásza⇥Kizárási ok: bálvány miatti gyász, nem a föld gyásza.⇥Reason for exclusion: mourning over an idol, not the mourning of the land.⇥mourning over an idol, not the mourning of the land⇥scope=manual | forras=F241-KI23.26, 8. pont: a zárt érték angol címkéje, javaslat (DT-F241ismd; claude-opus-5-6) | ts=2026-12-27	DT-F241ismd	JÓVÁHAGYÁSRA VÁR (angol szöveg)
+-K13	13. pont	ismert_lap	adat/nyilt_kodkonyv.tsv	uj_sor	utána: ertek=névadás	kizarasok.tsv⇥kizaras_oka⇥névadás⇥Kizárási ok: névadás.⇥Reason for exclusion: name-giving.⇥name-giving⇥scope=manual | forras=F170 NYILT_MAG_ANGOL: a zárt értékek angol címkéje (F170.2, DT626) | ts=2026-11-05	kizarasok.tsv⇥kizaras_oka⇥a névadás előzménye⇥Kizárási ok: a névadás előzménye.⇥Reason for exclusion: the events leading up to the name-giving.⇥the events leading up to the name-giving⇥scope=manual | forras=F241-KI23.26, 13. pont: a zárt érték angol címkéje, javaslat (DT-F241ismd; claude-opus-5-6) | ts=2026-12-27	DT-F241ismd	JÓVÁHAGYÁSRA VÁR (angol szöveg)
+diff --git a/naplok/BEOLVASZTAS/ismert/lap_csere.tsv b/naplok/BEOLVASZTAS/ismert/lap_csere.tsv
+index cfbab4d..ff8ece8 100644
+--- a/naplok/BEOLVASZTAS/ismert/lap_csere.tsv
++++ b/naplok/BEOLVASZTAS/ismert/lap_csere.tsv
+@@ -45,4 +45,6 @@ I128_fej_szava	128. technikai sor	ismert_lap	adat/karoli_strong/szavak_Ezs.tsv	c
+ I128_par	128. technikai sor	ismert_lap	adat/karoli_strong/parok_Ezs.tsv	uj_sor	utána: vers=Ézs 43:22 | hu_sorszam=5	Ézs 43:22⇥5⇥hívtál⇥5⇥קָרָ֖אתָ⇥H7121⇥alacsony⇥S	Ézs 43:22⇥6⇥segítségül⇥5⇥קָרָ֖אתָ⇥H7121⇥alacsony⇥S	DT-F241ismc	technikai (a kapitány; a szerkesztő 2026-12-27-i igenje a 12 egyértelmű javításra is szól)
+ I128_hu	128. technikai sor	ismert_lap	adat/karoli_strong/szavak_Ezs.tsv	csere	vers=Ézs 43:22 | oldal=hu | sorszam=6	Ézs 43:22⇥hu⇥6⇥segítségül⇥betoldas⇥⇥⇥alacsony⇥S	Ézs 43:22⇥hu⇥6⇥segítségül⇥parositva⇥5⇥H7121⇥alacsony⇥S	DT-F241ismc	technikai (a kapitány; a szerkesztő 2026-12-27-i igenje a 12 egyértelmű javításra is szól)
+ I128_er	128. technikai sor	ismert_lap	adat/karoli_strong/szavak_Ezs.tsv	csere	vers=Ézs 43:22 | oldal=er | sorszam=5	Ézs 43:22⇥er⇥5⇥קָרָ֖אתָ⇥parositva⇥5⇥H7121⇥alacsony⇥S	Ézs 43:22⇥er⇥5⇥קָרָ֖אתָ⇥parositva⇥5,6⇥H7121⇥alacsony⇥S	DT-F241ismc	technikai (a kapitány; a szerkesztő 2026-12-27-i igenje a 12 egyértelmű javításra is szól)
+-I138	138. technikai sor	ismert_lap	adat/lapgen_sablonok.tsv	csere	kulcs=s4.p2.app.fejcim.arami.vege	s4.p2.app.fejcim.arami.vege⇥ · arámi** *({strong}: {i}. szócikk a {n} közül)*⇥strong:strong, i:szam, n:szam⇥4.2⇥uj⇥a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)	s4.p2.app.fejcim.arami.vege⇥ · arámi** *(a szótár {i}. szócikke a {n} közül)*⇥i:szam, n:szam⇥4.2⇥uj⇥a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)	DT-F241ismc	technikai (a kapitány; a szerkesztő 2026-12-27-i igenje a 12 egyértelmű javításra is szól)
++I138	138. technikai sor	ismert_lap	adat/lapgen_sablonok.tsv	csere	kulcs=s4.p2.app.fejcim.arami.vege	s4.p2.app.fejcim.arami.vege⇥ · arámi** *({strong}: {i}. szócikk a {n} közül)*⇥strong:strong, i:szam, n:szam⇥4.2⇥uj⇥a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)	s4.p2.app.fejcim.arami.vege⇥ · arámi** *(a szó {i}. szócikke a {n} közül)*⇥i:szam, n:szam⇥4.2⇥uj⇥a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)	DT-F241isme	a kapitány, 2026-12-27
++K08	8. pont	ismert_lap	adat/nyilt_kodkonyv.tsv	uj_sor	utána: ertek=a föld gyásza vagy pusztulása a lánc szava nélkül	kizarasok.tsv⇥kizaras_oka⇥a föld gyásza vagy pusztulása a lánc szava nélkül⇥Kizárási ok: a föld gyásza vagy pusztulása a lánc szava nélkül.⇥Reason for exclusion: the land mourns or is laid waste, but no word of the chain occurs in the verse.⇥the land mourns or is laid waste without a word of the chain⇥scope=manual | forras=F241-KI16.7 K-INDOK: a zárt érték angol címkéje (DT~F241ksb; a kapitány, 2026-12-21; claude-opus-5-5) | ts=2026-12-21	kizarasok.tsv⇥kizaras_oka⇥bálvány miatti gyász, nem a föld gyásza⇥Kizárási ok: bálvány miatti gyász, nem a föld gyásza.⇥Reason for exclusion: mourning over an idol, not the mourning of the land.⇥mourning over an idol, not the mourning of the land⇥scope=manual | forras=F241-KI23.26, 8. pont: a zárt érték angol címkéje (DT-F241isme; a kapitány, 2026-12-27; claude-opus-5-6) | ts=2026-12-27	DT-F241isme	a kapitány, 2026-12-27
++K13	13. pont	ismert_lap	adat/nyilt_kodkonyv.tsv	uj_sor	utána: ertek=névadás	kizarasok.tsv⇥kizaras_oka⇥névadás⇥Kizárási ok: névadás.⇥Reason for exclusion: name-giving.⇥name-giving⇥scope=manual | forras=F170 NYILT_MAG_ANGOL: a zárt értékek angol címkéje (F170.2, DT626) | ts=2026-11-05	kizarasok.tsv⇥kizaras_oka⇥a névadás előzménye⇥Kizárási ok: a névadás előzménye.⇥Reason for exclusion: the events leading up to the name-giving.⇥the events leading up to the name-giving⇥scope=manual | forras=F241-KI23.26, 13. pont: a zárt érték angol címkéje (DT-F241isme; a kapitány, 2026-12-27; claude-opus-5-6) | ts=2026-12-27	DT-F241isme	a kapitány, 2026-12-27
+diff --git a/naplok/BEOLVASZTAS/ismert/lap_keszit.py b/naplok/BEOLVASZTAS/ismert/lap_keszit.py
+index e6d0da0..7ca1a6f 100644
+--- a/naplok/BEOLVASZTAS/ismert/lap_keszit.py
++++ b/naplok/BEOLVASZTAS/ismert/lap_keszit.py
+@@ -5,7 +5,7 @@
+     python naplok/BEOLVASZTAS/ismert/lap_keszit.py --gyoker <munkafa a próza-lépés beírása UTÁN>
+ 
+ A `--gyoker` fájljaiból csak olvas, kulcs szerint; a régi oldal a teljes mai sor (mondatnál a mondat). Kimenet: `lap_csere.tsv`
+-(a két lépés, `ismert_szotar` és `ismert_lap`, a `lepes` oszlopban) és `kodkonyv_javaslat.tsv` (angol címkék, jóváhagyásra). A szövegek
++(a két lépés, `ismert_szotar` és `ismert_lap`, a `lepes` oszlopban; a két új ok jóváhagyott angol címkéjével). A szövegek
+ forrása: NYITOTT_HELYEK_SZERKESZTONEK_2026-12-26.md (a szerkesztő elfogadta, 2026-12-27) és NYITOTT_HELYEK_ITELET_2026-12-26.tsv.
+ A tabulátor a listában ⇥; más ág döntés-helyőrzője `DT~F…` (a beíró visszaírja), hogy az E26 ne vegye hivatkozásnak. TSV: split('\\t'); csv modul nincs."""
+ import argparse
+@@ -21,6 +21,7 @@ ITT = os.path.dirname(os.path.abspath(__file__))
+ FEJ = ['azonosito', 'pont', 'lepes', 'fajl', 'muvelet', 'kulcs', 'regi', 'uj', 'dontes', 'ki_dontott']
+ SZERK = 'a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”)'
+ KAP = 'technikai (a kapitány; a szerkesztő 2026-12-27-i igenje a 12 egyértelmű javításra is szól)'
++KAP2 = 'a kapitány, 2026-12-27'
+ VEGR = 'technikai (a végrehajtó, claude-opus-5-6); a kapitány nézi át'
+ SABLON_DONTES = 'a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, %s; %s, a kapitány továbbította)'
+ OK_PROV = 'scope=manual | forras=F241-KI23.26, %s: %s | ts=2026-12-27'
+@@ -89,7 +90,7 @@ def main():
+         r = fa.sor(JEL, **kulcs)['dontes_ref']
+         return ' · '.join([r] * bool(r) + [dt])
+ 
+-    A, B, C, D = 'DT-F241isma', 'DT-F241ismb', 'DT-F241ismc', 'DT-F241ismd'
++    A, B, C, D, E = ('DT-F241ism' + x for x in 'abcde')
+     # ---- szótári tábla, amelyet a közös beolvasztó nem ír: a jelölés előtt
+     CIM = 'adat/szotar_szakasz_cimke.tsv'
+     for n, st, bdb, sz, uj in (('a', 'H0423', 'BDB472', '-/3/-', 'átok (Istentől vagy emberektől)'),
+@@ -227,8 +228,18 @@ def main():
+     csere('I128_hu', '128. technikai sor', SZ, dict(vers='Ézs 43:22', oldal='hu', sorszam='6'),
+           {'allapot': 'parositva', 'partner_sorszam': '5', 'strong': 'H7121'}, C, KAP)
+     csere('I128_er', '128. technikai sor', SZ, dict(vers='Ézs 43:22', oldal='er', sorszam='5'), {'partner_sorszam': '5,6'}, C, KAP)
+-    sab('I138', '138. technikai sor', 's4.p2.app.fejcim.arami.vege', '({strong}: {i}. szócikk a {n} közül)', '(a szótár {i}. szócikke a {n} közül)',
+-        C, KAP, parameterek='i:szam, n:szam')
++    sab('I138', '138. technikai sor', 's4.p2.app.fejcim.arami.vege', '({strong}: {i}. szócikk a {n} közül)', '(a szó {i}. szócikke a {n} közül)',
++        E, KAP2, parameterek='i:szam, n:szam')
++
++    # ---- a két új ok angol címkéje a nyílt mag kódkönyvében
++    KK = 'adat/nyilt_kodkonyv.tsv'
++    for azon, utana, cimke, en in (
++            ('K08', 'a föld gyásza vagy pusztulása a lánc szava nélkül', 'bálvány miatti gyász, nem a föld gyásza', 'mourning over an idol, not the mourning of the land'),
++            ('K13', 'névadás', 'a névadás előzménye', 'the events leading up to the name-giving')):
++        pont = azon[1:].lstrip('0') + '. pont'
++        uj_sor(azon, pont, KK, dict(ertek=utana),
++               ['kizarasok.tsv', 'kizaras_oka', cimke, 'Kizárási ok: %s.' % cimke, 'Reason for exclusion: %s.' % en, en,
++                OK_PROV % (pont, 'a zárt érték angol címkéje (%s; %s; claude-opus-5-6)' % (E, KAP2))], E, KAP2)
+ 
+     def kiir(nev, sorok, megj):
+         with open(os.path.join(ITT, nev), 'w', encoding='utf-8', newline='\n') as f:
+@@ -238,18 +249,6 @@ def main():
+             f.write(re.sub(r'DT-F(?!241ism)', 'DT~F', '\n'.join('\t'.join(s) for s in [FEJ] + sorok)) + '\n')
+         print('%s: %d sor' % (nev, len(sorok)))
+     kiir('lap_csere.tsv', ki, 'uj_sor: a `regi` a horgonysor, az új sor utána áll')
+-    ki = []
+-    KK = 'adat/nyilt_kodkonyv.tsv'
+-    for azon, utana, cimke, en in (
+-            ('K08', 'a föld gyásza vagy pusztulása a lánc szava nélkül', 'bálvány miatti gyász, nem a föld gyásza', 'mourning over an idol, not the mourning of the land'),
+-            ('K13', 'névadás', 'a névadás előzménye', 'the events leading up to the name-giving')):
+-        fej = fa.fej(KK)
+-        h = fa.sor(KK, ertek=utana)
+-        ir(azon, azon[1:].lstrip('0') + '. pont', 'ismert_lap', KK, 'uj_sor', 'utána: ertek=' + utana, '\t'.join(h[o] for o in fej),
+-           '\t'.join(['kizarasok.tsv', 'kizaras_oka', cimke, 'Kizárási ok: %s.' % cimke, 'Reason for exclusion: %s.' % en, en,
+-                      OK_PROV % (azon[1:].lstrip('0') + '. pont', 'a zárt érték angol címkéje, javaslat (%s; claude-opus-5-6)' % D)]), D,
+-           'JÓVÁHAGYÁSRA VÁR (angol szöveg)')
+-    kiir('kodkonyv_javaslat.tsv', ki, 'csak jóváhagyás után írható be (`beir_ismert.py --lista`)')
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/naplok/BEOLVASZTAS/ismert/szotar_keszit.py b/naplok/BEOLVASZTAS/ismert/szotar_keszit.py
+index 5e7dc46..d7405c5 100644
+--- a/naplok/BEOLVASZTAS/ismert/szotar_keszit.py
++++ b/naplok/BEOLVASZTAS/ismert/szotar_keszit.py
+@@ -7,11 +7,14 @@
+ A `--gyoker` tábláiból csak olvas: a régi alaknak a cellában pontosan egyszer kell állnia; a `cella_hash` ennek a cellának az ujjlenyomata.
+ Hét technikai sor (NYITOTT_HELYEK_ITELET_2026-12-26.tsv: 25, 58, 149, 155, 191, 193, 195); az angol és a magyar BDB-cella együtt. Ahol a rend
+ és a betű is változik, két csere készül (előbb az átrendezés, aztán a betű), mint a csere_keszit.py `KET_LEPES` sorainál.
++A H8104 Qal 1.b pótlása (`H8104`; a kapitány, 2026-12-27) is itt áll: a két cella a cserék után bájtra a jóváhagyott
++`olvasojelek/h8104_javaslat.tsv` szövege, különben megáll.
+ TSV: split('\\t'); csv modul nincs."""
+ import argparse
+ import collections
+ import hashlib
+ import os
++import re
+ import sys
+ 
+ if hasattr(sys.stdout, 'reconfigure'):
+@@ -23,7 +26,8 @@ KI = os.path.join(ITT, 'csere', 'ismert_szotar.tsv')
+ TS, DT = '2026-12-27', 'DT-F241ismc'
+ FEJ = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'regi_proba', 'cella_hash']
+ SZAKASZ, FORD = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'
+-SEF = {'H7121': '140a9f4e1dc1bc19aa1e4750fe225b1b', 'H8034': '3288a946c71e7ab0e3c6e95c4e1ef2e5'}
++SEF = {'H7121': '140a9f4e1dc1bc19aa1e4750fe225b1b', 'H8034': '3288a946c71e7ab0e3c6e95c4e1ef2e5', 'H8104': '85306ec3bcbc6c087aeea9f48fff0a68'}
++JAVASLAT = os.path.join(os.path.dirname(ITT), 'olvasojelek', 'h8104_javaslat.tsv')     # a jóváhagyott szöveg
+ 
+ 
+ def sef(strong, idezet):
+@@ -57,6 +61,37 @@ SOROK = [
+      [('a מַלְאַךָ י׳-ról', 'a מַלְאַךְ י׳-ról')], T_ANGY, 'hibas::2Móz 23:21::gepi', 'az angyal szava: a záró kaf pontozása'),
+ ]
+ 
++# A H8104 Qal 1.b sérült helye: (tétel, ok, (régi, új) az angol cellában, (…) a magyarban, tanúk, régi alak próbája, indok)
++AJTO = ('׳הַמּ הַמֶּלֶךְ פֶּית', 'הַמּ׳ פֶּית הַמֶּלֶךְ', 'הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ')
++KEZD = 'שֹׁמֵר ךֵהת הַבַּיִתךֵסעוֺה שׁ׳\'> הַכֵּלִים'
++T_AJTO = [sef('H8104', 'הַשּׁ׳ פֶּתַח בֵּית הַמֶּלֶךְ'), 'TAHOT::1Kir 14:27::igazol::פֶּ֖תַח בֵּ֥ית הַ מֶּֽלֶךְ']
++T_HAZ = [sef('H8104', 'שׁ׳ הַבַּיִת'), sef('H8104', 'שֹׁמֵר הַכֵּלִים'), 'TAHOT::2Sám 15:16::igazol::שְׁמֹ֥ר הַ בָּֽיִת', 'TAHOT::1Sám 17:22::igazol::שׁוֹמֵ֣ר הַ כֵּלִ֔ים']
++H8104 = [
++    ('H8104a', 'betucsere', ('שׁ׳ הַמֶּלֶף', 'שׁ׳ הַסַּף'), ('שׁ׳ הַמֶּלֶף', 'שׁ׳ הַסַּף'),
++     [sef('H8104', 'שׁ׳ הַסַּף'), 'TAHOT::Jer 35:4::igazol::שֹׁמֵ֥ר הַ סַּֽף'], 'hibas::Jer 35:4::gepi', 'a küszöb őre (Jer 35:4); מלף nem héber szó'),
++    ('H8104b', 'szorend', (AJTO[0], AJTO[1]), (AJTO[0], AJTO[1]), T_AJTO, 'hibas::1Kir 14:27; 2Krón 12:10::gepi', 'a király háza ajtajának őrei: a rend'),
++    ('H8104c', 'betucsere', (AJTO[1] + ' 1Kin 14:27 2Chr', AJTO[2] + ' 1Kin 14:27 = 2Chr'), (AJTO[1] + ' 1Kir 14:27 2Krón', AJTO[2] + ' 1Kir 14:27 = 2Krón'),
++     T_AJTO, 'hibas::1Kir 14:27; 2Krón 12:10::gepi', 'a király háza ajtajának őrei: a betű, a kiesett פֶּתַח és a két párhuzamos hely egyenlőségjele'),
++    ('H8104d', 'potlas', (KEZD, 'שׁ׳ הַבַּיִת keep the house (of David\'s concubines) 2Sam 15:16; 16:21; 20:3; שֹׁמֵר הַכֵּלִים'),
++     (KEZD, 'שׁ׳ הַבַּיִת őrizni a házat (Dávid ágyasairól) 2Sám 15:16; 16:21; 20:3; שֹׁמֵר הַכֵּלִים'),
++     T_HAZ, 'hibas::2Sám 15:16; 2Sám 16:21; 2Sám 20:3; 1Sám 17:22::gepi', 'a HTML-törmelék első fele helyén a bekezdés kiesett szövege'),
++    ('H8104e', 'potlas', ('הַכֵּלִים class="hebrew2">שֹׁמֵר <font 20:3; Samuel 2 16:21; Samuel 2 15:16; Samuel 2 concubines) David\'s (of פךֵךֵכ '
++                          'ךֵהת הַבַּיִתךֵסעוֺה שׁ׳ 1Sam 17:22', 'הַכֵּלִים 1Sam 17:22'), None,
++     T_HAZ, 'hibas::2Sám 15:16; 1Sám 17:22::gepi', 'a HTML-törmelék második fele törölve; a tartalma az előző cserében áll'),
++    ('H8104f', 'potlas', None, ('הַכֵּלִים class=„hebrew2”>שֹׁמֵר', 'הַכֵּלִים 1Sám 17:22, שׁ׳ הַבְּגָדִים 2Kir 22:14, שׁ׳ הַפַּרְדֵּס Neh 2:8, '
++                                'שׁ׳ הַנָּשִׁים Eszt 2:3, 14, 15, שֹׁמְרִים abszolút használatban Bír 7:19; Jer 51:12.'),
++     T_HAZ[1:] + [sef('H8104', x) for x in ('שׁ׳ הַבְּגָדִים', 'שׁ׳ הַפַּרְדֵּס', 'שׁ׳ הַנָּשִׁים', 'שֹׁמְרִים')]
++     + ['TAHOT::Bír 7:19::igazol::שֹּֽׁמְרִ֑ים', 'TAHOT::Jer 51:12::igazol::שֹֽׁמְרִ֔ים'], 'hibas::1Sám 17:22; Bír 7:19; Jer 51:12::gepi',
++     'a magyar cella a törmeléknél félbeszakadt: a bekezdés vége pótolva; mind a nyolc pótolt versben H8104 áll (TAHOT, olvasojelek/h8104_keszit.py)'),
++    ('H8104g', 'betucsere', ('שׁ׳ חַפַּרְדֵּס', 'שׁ׳ הַפַּרְדֵּס'), None,
++     [sef('H8104', 'שׁ׳ הַפַּרְדֵּס'), 'TAHOT::Neh 2:8::igazol::הַ פַּרְדֵּ֜ס'], 'hibas::Neh 2:8::gepi', 'a névelő ה-ja helyén ח'),
++]
++
++
++def tabla_alak(s):
++    """A sin pontja a tábla szokása szerint előre összetett betű (U+FB2A), a többi jel utána (mint a h8104_keszit.py-ban)."""
++    return re.sub('\u05e9([\u0591-\u05c7]*)', lambda m: '\ufb2a' + m[1].replace('\u05c1', '') if '\u05c1' in m[1] else m[0], s)
++
+ 
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+@@ -74,15 +109,15 @@ def main():
+             sys.exit('%s %s: %d sorra illik' % (ut, kulcs, len(jo)))
+         return jo[0][fej.index(mezo)]
+ 
+-    def fel(tetel, ut, kulcs, mezo, regi, uj, ok, tanuk, proba, indok):
++    def fel(tetel, ut, kulcs, mezo, regi, uj, ok, tanuk, proba, indok, dt=DT, prov='%s. technikai sor'):
+         c = cella(ut, kulcs, mezo)
+         mai = allapot.get((ut, kulcs, mezo), c)
+         if mai.count(regi) != 1:
+             i = mai.find(uj[:6])
+             sys.exit('%s %s: a régi alak %d-szer áll: %s | %s' % (tetel, kulcs, mai.count(regi), regi, mai[max(0, i - 60):i + 80]))
+         allapot[ut, kulcs, mezo] = mai.replace(regi, uj)
+-        ki.append([ut, kulcs, mezo, '1/1', regi, uj, ok, ' ;; '.join(tanuk), 'ismert hely/%s (%s): %s' % (tetel, DT, indok),
+-                   'scope=F241-KI23.26 %s. technikai sor | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=%s' % (tetel, TS), proba,
++        ki.append([ut, kulcs, mezo, '1/1', regi, uj, ok, ' ;; '.join(tanuk), 'ismert hely/%s (%s): %s' % (tetel, dt, indok),
++                   'scope=F241-KI23.26 %s | forras=naplok/BEOLVASZTAS/ismert/szotar_keszit.py | ts=%s' % (prov.replace('%s', tetel), TS), proba,
+                    hashlib.sha1(c.encode('utf-8')).hexdigest()])
+ 
+     for tetel, st, sz, ok, en, hu, tanuk, proba, indok in SOROK:
+@@ -102,10 +137,23 @@ def main():
+         'forditas', ['LXX_PAROK::1Móz 3:19::igazol::G1093', 'KAROLI::1Móz 3:19::igazol::visszatérsz a földbe'],
+         'hibas::1Móz 3:19::nem_keresheto: magyar szó, nem héber szó változik',
+         'a TBESG.txt három sora (earth: planet / country / soil) közül az első szűkítése az 1Móz 3:19, 3:23 talajára nem áll')
++    cel = {}
++    for tetel, ok, en, hu, tanuk, proba, indok in H8104:
++        for nyelv, par, ut, kulcs, mezo in (('en', en, SZAKASZ, 'strong=H8104|sorszam=6', 'szoveg'),
++                                            ('hu', hu, FORD, 'szotar=BDB|strong=H8104|entry_id=H8104|jelentes_szam=teljes|mezo=forditas_hu', 'forditas_hu')):
++            cel[ut] = ut, kulcs, mezo
++            if par:
++                fel(tetel, ut, kulcs, mezo, *(tabla_alak(x) for x in par), ok, tanuk, proba, indok, 'DT-F241isme', 'H8104 Qal 1.b')
++    with open(JAVASLAT, encoding='utf-8') as f:
++        jav = [x.split('\t') for x in f.read().split('\n') if x and not x.startswith('#')]
++    for r in (dict(zip(jav[0], x)) for x in jav[1:]):
++        fej = T[r['fajl']][0]
++        if allapot[cel[r['fajl']]] != r['uj'].split('⇥')[fej.index(cel[r['fajl']][2])]:
++            sys.exit('H8104: a cserék eredménye nem a jóváhagyott szöveg: ' + r['fajl'])
+     with open(KI, 'w', encoding='utf-8', newline='\n') as f:
+         f.write('# GENERÁLT: naplok/BEOLVASZTAS/ismert/szotar_keszit.py — kézzel nem szerkesztendő; beírás az adat-okok UTÁN, a jelölés ELŐTT; '
+                 'lánc: ismert_szotar\n')
+-        f.write('# proveniencia: scope=a 12 technikai sorból a hét szótári | forras=NYITOTT_HELYEK_ITELET_2026-12-26.tsv + a --gyoker munkafa '
++        f.write('# proveniencia: scope=a 12 technikai sorból a hét szótári, és a H8104 Qal 1.b | forras=NYITOTT_HELYEK_ITELET_2026-12-26.tsv, olvasojelek/h8104_javaslat.tsv + a --gyoker munkafa '
+                 'táblái | ts=%s\n' % TS)
+         f.write('\n'.join('\t'.join(s) for s in [FEJ] + ki) + '\n')
+     print('csere: %d | %s | cella: %d' % (len(ki), dict(collections.Counter(r[6] for r in ki)), len({tuple(r[:3]) for r in ki})))
+diff --git a/naplok/BEOLVASZTAS/ismert/teszt_beir_ismert.py b/naplok/BEOLVASZTAS/ismert/teszt_beir_ismert.py
+index 7d9093d..e70d980 100644
+--- a/naplok/BEOLVASZTAS/ismert/teszt_beir_ismert.py
++++ b/naplok/BEOLVASZTAS/ismert/teszt_beir_ismert.py
+@@ -52,7 +52,7 @@ class Lista(unittest.TestCase):
+         for x in s:
+             db[x['lepes'], x['muvelet']] = db.get((x['lepes'], x['muvelet']), 0) + 1
+             self.assertTrue(x['dontes'].startswith('DT-F241ism') and x['ki_dontott'], x['azonosito'])
+-        self.assertEqual(db, {('ismert_szotar', 'csere'): 2, ('ismert_lap', 'csere'): 29, ('ismert_lap', 'uj_sor'): 13, ('ismert_lap', 'mondat'): 1})
++        self.assertEqual(db, {('ismert_szotar', 'csere'): 2, ('ismert_lap', 'csere'): 29, ('ismert_lap', 'uj_sor'): 15, ('ismert_lap', 'mondat'): 1})
+ 
+     def test_minden_elfogadott_pont_benne_van(self):
+         s = {x['pont'] for x in B.lista(os.path.join(B.ITT, 'lap_csere.tsv'))}

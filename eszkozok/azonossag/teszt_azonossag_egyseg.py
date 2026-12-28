@@ -733,5 +733,128 @@ def _lenyomatok(gyoker, regi_hashek):
             sor_kell.append(('adat/' + nev, elozo))
 
 
+class TesztHibatures(unittest.TestCase):
+    """A KI23.9 hibája: a mérő megszűnt függvényt hívott, minden szócikk hibára futott, a szám mégis nulla volt.
+    A hívók a valódi `meres.main`-t futtatják (folyamaton belül), a renderelő helyén olyan modullal, amelyből hiányzik
+    a függvény."""
+
+    STRONGOK = ['H%04d' % i for i in range(1, 201)]
+
+    def fut(self, hivo, hibas=None, strongok=None):
+        """(eredmény vagy kivétel, kiírás). `hibas`: ezeknél a szavaknál fut hibára a cikk (None: mindnél)."""
+        import types
+        from unittest import mock
+        import elemzo
+        import meres
+        strongok = self.STRONGOK if strongok is None else strongok
+        hibas = set(strongok if hibas is None else hibas)
+        sorok = {st: [{'sorszam': '1', 'szoveg': 'x', 'szoveg_hu': 'x', 'utvonal': '1'}] for st in strongok}
+
+        class Jo:
+            def __init__(self, _l=None):
+                pass
+
+            def szoveg(self):
+                return '1Móz 1:1'
+        jo = types.SimpleNamespace(Bekezdes=Jo, **{n: (lambda *a: None) for n in
+                                                   ('izolal', 'karoli_szamozas', 'takaritas', 'belso_jelek_torlese')})
+        fak = lambda st: ([{'fej': None, 'szakaszok': [(('1',), None, st, None, 'sz1')]}], None)  # noqa: E731
+        g = types.SimpleNamespace(kartya_fa=fak, thayer_fa=lambda st, _f: fak(st))
+
+        def lap(fa):
+            return {'k': types.SimpleNamespace(forditasok=None), 'g': g, 'b': None, 'karoli': set(),
+                    'KL': types.SimpleNamespace(_jelolt=lambda k, s, x, *a: x), 'Strong': str,
+                    # a hibás szónál a `K` modulból minden függvény hiányzik
+                    'K': fa.hianyos if hibas == set(strongok) or fa.strong_most in hibas else jo}
+
+        def init(fa, gyoker):
+            fa.gy, fa._tablak, fa._lap, fa._con, fa._cs = gyoker, {}, None, None, {'mt_konyvek': set()}
+            fa.hianyos, fa.strong_most = types.SimpleNamespace(), None
+
+        eredeti_cikk = meres.Fa.cikk
+
+        def cikk(fa, szotar, strong):
+            fa.strong_most = strong
+            return eredeti_cikk(fa, szotar, strong)
+
+        def futtat(cmd, input=None, **_kw):
+            ki, baj = io.StringIO(), io.StringIO()
+            be = io.TextIOWrapper(io.BytesIO(input), encoding='utf-8')
+            kod = 0
+            with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(baj), mock.patch.object(sys, 'stdin', be), \
+                    mock.patch.object(sys, 'argv', cmd[1:]):
+                try:
+                    meres.main()
+                except SystemExit as e:
+                    kod = e.code
+            return types.SimpleNamespace(returncode=kod, stdout=ki.getvalue().encode('utf-8'),
+                                         stderr=baj.getvalue().encode('utf-8'))
+
+        modulok = {n: types.ModuleType(n) for n in ('blokkok', 'bdb_tagolas', 'lekerdezesek')}
+        modulok['bdb_tagolas'].szocikkek = lambda *a: ([], None)
+        modulok['lekerdezesek'].magyar_gorog = lambda con, st: []
+        modulok['elemzo_sajat'] = elemzo
+        stub = dict(__init__=init, cikk=cikk, lap=lap, con=lambda fa: None, mt_karoli=lambda fa: {},
+                    heber_versek=lambda fa: {}, karoli_szamai=lambda fa, k, v: set(), terkep=lambda fa, st: {},
+                    kontext=lambda fa, st: None, csoport=lambda fa, rel, o: sorok, bdb_strong=lambda fa, st: st,
+                    angol=lambda fa, sz, st: {'t': 'x'}, magyar=lambda fa, sz, st: {'t': 'x'},
+                    olvaso=lambda fa, sz, st: {'hu': 'x', 'en': ''}, tanuk=lambda fa, h: {})
+        kiiras = io.StringIO()
+        with mock.patch.multiple(meres.Fa, **stub), mock.patch.object(T.subprocess, 'run', futtat), \
+                mock.patch.object(allapot, 'gyoker', lambda _a: T.REPO), \
+                mock.patch.object(allapot, 'teljes_sha', lambda a: a), \
+                mock.patch.dict(sys.modules, modulok), contextlib.redirect_stdout(kiiras), \
+                contextlib.redirect_stderr(io.StringIO()):
+            try:
+                eredmeny = hivo()
+            except (Exception, SystemExit) as e:
+                eredmeny = e
+        return eredmeny, kiiras.getvalue()
+
+    def szamozas(self, **kw):
+        import minta
+        with mock_attr(minta, 'kartya_szavak', lambda _l: {'H0001'}):
+            return self.fut(lambda: minta.szamozas(None), **kw)
+
+    def test_szamozas_megall(self):
+        e, ki = self.szamozas()
+        self.assertIsInstance(e, (RuntimeError, SystemExit), ki)
+        self.assertNotIn('jelöletlen héber szám', ki)
+
+    def test_azonossag_megall(self):
+        e, ki = self.fut(lambda: T.main([]))
+        self.assertEqual(e, 1, ki)
+        self.assertNotIn('eltérő szakasz', ki)
+
+    def test_hely_es_negy_szam_mero_megall(self):
+        e, ki = self.fut(lambda: T.main(['--hely', 'BDB', 'H0001', '1:1', '1:1', '--allapot', 'munkafa']))
+        self.assertEqual(e, 1, ki)
+        self.assertIn('BUKÁS: a mérő hibával állt le', ki)
+        feladat = {'helyek': [{'szotar': 'BDB', 'strong': st, 'hivek': []} for st in self.STRONGOK]}
+        e, ki = self.fut(lambda: T.mero(T.REPO, feladat))      # a `--negy-szam` és a minta.py ezt hívja
+        self.assertIsInstance(e, RuntimeError, ki)
+
+    def test_ures_bemenet_megall(self):
+        e, ki = self.szamozas(strongok=[])
+        self.assertIsInstance(e, (RuntimeError, SystemExit), ki)
+        self.assertNotIn('jelöletlen héber szám', ki)
+        e, ki = self.fut(lambda: T.mero(T.REPO, {'helyek': []}))
+        self.assertIsInstance(e, RuntimeError, ki)
+
+    def test_kuszob_alatt_a_hibak_szama_a_szam_mellett(self):
+        e, ki = self.szamozas(hibas=['H0001'])                 # 1/200
+        self.assertIsNone(e, ki)
+        self.assertIn('nem renderelhető szócikk: 1\n', ki)
+        e, ki = self.szamozas(hibas=self.STRONGOK[:3])         # 3/200 > 1%
+        self.assertIsInstance(e, (RuntimeError, SystemExit), ki)
+
+
+@contextlib.contextmanager
+def mock_attr(obj, nev, ertek):
+    from unittest import mock
+    with mock.patch.object(obj, nev, ertek):
+        yield
+
+
 if __name__ == '__main__':
     unittest.main(argv=[a for a in sys.argv if a != '--vegig'])

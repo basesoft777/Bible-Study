@@ -913,8 +913,7 @@ def _teljes_szocikk(adat_dir, sor, cache):
 
 
 # F128 (DT-F128a (a), DT-F128b (1), DT-F128g (a)): a BDB szakaszonkenti `sz<sorszam>`
-# soranak forrasszovege az adat/bdb_szakaszok.tsv szakasza az adat/bdb_forras_javitas.tsv
-# `hivatkozas` / `javitva` javitasaval, pe/mem csere nelkul -- a fordito bemenete
+# soranak forrasszovege az adat/bdb_szakaszok.tsv szakasza (a gondozott tabla szovege) -- a fordito bemenete
 # (eszkozok/bdb_jelolt/szakasz_bemenet.py), az adat_dir tablaibol.
 _SZAKASZ_JSZ = re.compile(r'^sz(\d+)$')
 _TAGSOR_JSZ = re.compile(r'^sz\d+~\d+$')  # F186, DT-F186f: az összevont szakasz megőrzött tagsora (SEMA 2.14)
@@ -961,13 +960,12 @@ def _szakaszok_strongra(adat_dir, strong, cache, szotar='BDB'):
             cache[(szotar, strong)] = None if szak is None else {x['sorszam']: x['szoveg'] for x in szak}
         return cache[(szotar, strong)]
     tabla = os.path.join(adat_dir, 'bdb_szakaszok.tsv')
-    jav = os.path.join(adat_dir, 'bdb_forras_javitas.tsv')
-    if not (os.path.exists(tabla) and os.path.exists(jav)):
+    if not os.path.exists(tabla):
         return None
     if 'sb' not in cache:
         cache['sb'] = _szakasz_bemenet()
     if ('sz', strong) not in cache:
-        szak = cache['sb'].szakaszok(strong, tabla, jav)
+        szak = cache['sb'].szakaszok(strong, tabla)
         cache[('sz', strong)] = None if szak is None else {x['sorszam']: x['szoveg'] for x in szak}
     return cache[('sz', strong)]
 
@@ -1785,15 +1783,14 @@ def osszesito(sorok):
 
 def szabaly26_bdb_szakasz_hu(adat_dir):
     """F123.BDBILL, DT-F123z (SERTES, gatol): a generalt `bdb_szakasz_hu.tsv` (SEMA 2.32) torzse egyezzen azzal, amit a
-    `hu_illeszt.py` a mai `bdb_szakaszok.tsv` + `forditasok.tsv` + `bdb_forras_javitas.tsv`-bol ad: minden BDB-forditasu
+    `hu_illeszt.py` a mai `bdb_szakaszok.tsv` + `forditasok.tsv`-bol ad: minden BDB-forditasu
     Strongnak legyen sora, a szakaszos forditas a sajat `sz<n>` sorabol (DT-F123y), elavult hash es fols sor nelkul. A
     fejlec (a bemenetek hash-e) es a `proveniencia` `ts=` resze nem szamit. Javitas: `python eszkozok/bdb_jelolt/hu_illeszt.py
     --ts <nap>` (determinisztikus, koltsegmentes). Az ok: a tabla 2026-10-18 utan 7 416 Strongnal hianyzott, 98-nal elavult
     volt, es ez a lapon csendben angol szoveget / idegen szakaszt adott (naplok/F123_BDBILL_meres.md)."""
     cim = '26. A BDB-szakaszfordítás táblája naprakész (bdb_szakasz_hu.tsv)'
-    if not all(os.path.exists(os.path.join(adat_dir, f)) for f in ('bdb_szakaszok.tsv', 'forditasok.tsv',
-                                                                     'bdb_forras_javitas.tsv')):
-        return Sor(cim, 'KÉZI', megjegyzes='hiányzik a szakasztábla, a fordítások vagy a javítótábla')
+    if not all(os.path.exists(os.path.join(adat_dir, f)) for f in ('bdb_szakaszok.tsv', 'forditasok.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='hiányzik a szakasztábla vagy a fordítások')
     import importlib.util
     ut = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bdb_jelolt', 'hu_illeszt.py')
     spec = importlib.util.spec_from_file_location('hu_illeszt_e26', ut)
@@ -2734,19 +2731,15 @@ def szabaly46_lxx_os_homograf(adat_dir):
 # 47. szabály (F240 L3): a BDB-szövegben a hivatkozás előtt nem áll kettőzött könyvszó („angels Psalm Psa 97:7”,
 # „angyalok Zsolt Zsolt 97:7”); kivétel a személynév és a tartalmi szó (bdb_konyvketto_javit.MARAD, Ezsdrás).
 def kettozes_maradek(gyoker):
-    """(angol hibák, magyar hibák): a még kettőzött helyek a forrásban és a BDB-fordításokban."""
+    """(angol hibák, magyar hibák): a még kettőzött helyek a gondozott BDB-szövegben és a BDB-fordításokban."""
     import bdb_konyvketto_javit as KK
     en, hu, marad = [], [], collections.defaultdict(set)
-    with open(os.path.join(gyoker, 'konkordancia', 'BDB_teljes_unabridged.tsv'), encoding='utf-8') as f:
-        for sor in f:
-            p = sor.rstrip('\n').rstrip('\r').split('\t')
-            if len(p) < 3 or p[0] == 'Strong_padded':
-                continue
-            for poz, regi, uj, konyv, cv, d, _ok in KK.en_jeloltek(p[0], p[-1]):
-                if d == 'javit':
-                    en.append('%s: „%s” (pozíció %d)' % (p[0], regi, poz))
-                else:
-                    marad[p[0]].add((KK.HU[konyv], cv))
+    for strong, n, t in KK.gondozott_sorok(gyoker):
+        for _poz, regi, _uj, konyv, cv, d, _ok in KK.en_jeloltek(strong, t, n):
+            if d == 'javit':
+                en.append('%s sz%s: „%s”' % (strong, n, regi))
+            else:
+                marad[strong].add((KK.HU[konyv], cv))
     hu_konyv = sorted(set(KK.HU.values()), key=len, reverse=True)
     rx = re.compile(r'(?<![\w])(\S+) (%s) (\d+:\d+)' % '|'.join(map(re.escape, hu_konyv)))
     fej, sorok = G.tsv_beolvas(os.path.join(gyoker, 'adat', 'forditasok.tsv'))
@@ -2763,12 +2756,12 @@ def kettozes_maradek(gyoker):
 def szabaly47_bdb_konyvketto(adat_dir):
     cim = '47. Nincs kettőzött könyvszó a BDB-hivatkozás előtt, angolul és magyarul (F240 L3)'
     gyoker = os.path.dirname(os.path.abspath(adat_dir))
-    if not os.path.exists(os.path.join(gyoker, 'konkordancia', 'BDB_teljes_unabridged.tsv')):
-        return Sor(cim, 'KÉZI', megjegyzes='nincs konkordancia/')
+    if not os.path.exists(os.path.join(adat_dir, 'bdb_szakaszok.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='nincs bdb_szakaszok.tsv')
     en, hu = kettozes_maradek(gyoker)
-    sertes = ['angol forrás: %s' % x for x in en] + ['fordítás: %s' % x for x in hu]
+    sertes = ['angol (gondozott): %s' % x for x in en] + ['fordítás: %s' % x for x in hu]
     return Sor(cim, _verdikt(sertes, []), len(sertes) or None, sertes,
-               megjegyzes='javítás: eszkozok/bdb_konyvketto_javit.py; napló: naplok/LXXBDB_konyvketto_csere.tsv')
+               megjegyzes='javítás: a gondozott adat/bdb_szakaszok.tsv (közös beolvasztó); napló: naplok/LXXBDB_konyvketto_csere.tsv')
 
 
 # 48. szabály (F240 L5): a BDB vers → jelentés táblában a beragadt kurzor nyoma — legalább 5 egymást követő, nem illesztett
@@ -2826,13 +2819,13 @@ def szabaly48_vj_beragadt(adat_dir):
 def szabaly49_bdb_konyvfeloldas(adat_dir):
     cim = '49. A BDB-hivatkozás előtt nem áll más könyv szava, angolul és magyarul (F240.L7)'
     gyoker = os.path.dirname(os.path.abspath(adat_dir))
-    if not os.path.exists(os.path.join(gyoker, 'konkordancia', 'BDB_teljes_unabridged.tsv')):
-        return Sor(cim, 'KÉZI', megjegyzes='nincs konkordancia/')
+    if not os.path.exists(os.path.join(adat_dir, 'bdb_szakaszok.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='nincs bdb_szakaszok.tsv')
     import bdb_konyvfeloldas_javit as KF
     en, hu = KF.maradek(gyoker)
-    sertes = ['angol forrás: %s %s „%s”' % x for x in en] + ['fordítás: %s %s „%s”' % x for x in hu]
+    sertes = ['angol (gondozott): %s %s „%s”' % x for x in en] + ['fordítás: %s %s „%s”' % x for x in hu]
     return Sor(cim, _verdikt(sertes, []), len(sertes) or None, sertes,
-               megjegyzes='javítás: eszkozok/bdb_konyvfeloldas_javit.py (CSERE, KIVETEL); napló: naplok/LXXBDB_konyvfeloldas_csere.tsv')
+               megjegyzes='javítás: a gondozott adat/bdb_szakaszok.tsv (közös beolvasztó); kivétel: bdb_konyvfeloldas_javit.KIVETEL')
 
 
 # 50. szabály (F240.L8): a DictBDB.json-ból kiesett arab/etióp/szír szó helyén a BDB-szövegben jelölő („[…]”) áll, és a
@@ -2840,13 +2833,13 @@ def szabaly49_bdb_konyvfeloldas(adat_dir):
 def szabaly50_bdb_rokon_kieses(adat_dir):
     cim = '50. A BDB kiesett rokon nyelvi szavának helye jelölt, árva írásjel nincs, angolul és magyarul (F240.L8)'
     gyoker = os.path.dirname(os.path.abspath(adat_dir))
-    if not os.path.exists(os.path.join(gyoker, 'konkordancia', 'BDB_teljes_unabridged.tsv')):
-        return Sor(cim, 'KÉZI', megjegyzes='nincs konkordancia/')
+    if not os.path.exists(os.path.join(adat_dir, 'bdb_szakaszok.tsv')):
+        return Sor(cim, 'KÉZI', megjegyzes='nincs bdb_szakaszok.tsv')
     import bdb_rokon_kieses as RK
     en, hu = RK.maradek(gyoker)
-    sertes = ['angol forrás: %s %s „%s”' % x for x in en] + ['fordítás: %s %s „%s”' % x for x in hu]
+    sertes = ['angol (gondozott): %s %s „%s”' % x for x in en] + ['fordítás: %s %s „%s”' % x for x in hu]
     return Sor(cim, _verdikt(sertes, []), len(sertes) or None, sertes,
-               megjegyzes='javítás: python eszkozok/bdb_rokon_kieses.py --ir; napló: naplok/LXXBDB_rokon_kieses_csere.tsv')
+               megjegyzes='javítás: a gondozott adat/bdb_szakaszok.tsv (közös beolvasztó); napló: naplok/LXXBDB_rokon_kieses_csere.tsv')
 
 
 # 51. szabály (DT1028, F241r; a 28. szabály mintájára): az új lapgenerátor besorolója (`lapgen.bemenet.vizsgalt`)

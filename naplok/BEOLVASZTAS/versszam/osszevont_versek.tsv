@@ -1,0 +1,14 @@
+# a két MT-verset fedő Károli-versek; a tábla cellája az első MT-verset adja (kivétel: Ézs 64:1); üres cella = a Károli-szám
+# proveniencia: scope=ÓSZ, 11 vers | forras=Karoli_versmegfeleltetes.tsv (sha256=f6f93dbc8232353ea5c37b8d8c4bf2c04025c14c21d902f8242571adc1ebbcdc) + mérés (összevonás-jelzés, láncpróba) | eszkoz=naplok/BEOLVASZTAS/versszam/osszevont_versek.py | ts=2026-12-22
+igehely_karoli	elso_mt	masodik_mt	tabla_cella	megjegyzes
+1Krón 12:4	12:4	12:5		a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 0.797
+4Móz 26:1	25:19	26:1	25:19	a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 1.000
+4Móz 29:39	29:39	30:1	29:39	a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 0.973
+Hós 1:11	2:2	2:3	2:2	a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 1.000
+Hós 11:11	11:11	12:1	11:11	a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 0.980
+Jób 16:22	16:22	17:1		a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 1.000
+Jób 36:33	36:33	37:1		a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 0.902
+Préd 2:26	2:25	2:26	2:25	a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 1.000
+Péld 11:31	11:31	12:1		a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 1.000
+Ézs 9:20	9:19	9:20	9:19	a cellában az első MT-vers; a láncpróba a másodikat átugorja; TAHOT uniópont 1.000
+Ézs 64:1	63:19	64:1		kivétel az „első MT-vers” szabály alól: a cella (üres = 64:1) a második MT-vers, mert a 63:19 a Károli 63:19-é (itelet.tsv); TAHOT uniópont 0.810

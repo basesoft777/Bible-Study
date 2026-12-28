@@ -12,10 +12,11 @@ Kilépési kód: 0 = minden mérce teljesül · 1 = sérül (vagy a vak minta hi
 
 ## Menet egy láncnál
 
-1. A lánc előtt, ha a main mért adata a rögzítés óta lánctól függetlenül változott: `rogzit`. Ha a régi alaphoz képest valamelyik mérce sérül, csak `--elfogad "indok"`-kal rögzít.
+1. A beírás ELŐTT külön `rogzit`, csak az örökölt párokkal: az első futás kiírja a pontos parancsot (`--elfogad "lánc:mérő=érték"`, M2 táblánként: `lancon_kivul:M2:<tábla>=érték`), az `--indok` kötelező. Ami pótolható (friss vak minta, hiányzó naplósor), azt előbb pótold, ne fogadd el. A napló commitolva, `--naplo` nélkül. A meg nem nevezett vagy eltérő értékű bukás megállít, az alapfájl nem változik.
 2. A lánc naplót ír: `naplok/BEOLVASZTAS/<lánc>/*.tsv`.
 3. `minta --lanc <lánc> --iro <író>`: a `vak_<lánc>.tsv` `itelet` (`jo` / `hiba`) és `itelo` mezőjét nem az író tölti ki.
 4. `ellenoriz --lanc <lánc>`. Ha a lánc a minta után még ír, a mintát törölni és újrasorsolni kell.
+5. Listánként: beírás, commitolt napló, friss vak minta, `ellenoriz --lanc <lánc>`, majd `rogzit` csak a saját párral (Thayer: `thayer:M3=…`). A hiányzó vagy elavult mintát (M4) mintával zárd, ne elfogadással: a rögzítés után a beírt sorokra a minta nem kérhető számon.
 
 ## Naplóalak
 

@@ -1,0 +1,249 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	jobb	masik_hibas	jobb_hibatlan	alap	indok
+497	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+498	B	igen	igen	TAGNT Ján 8:7	a szócikk szava a versben áll; a másik versben nem
+499	B	igen	igen	TAHOT 5Móz 32:21	a versben לֹא עָם a sorrend
+500	A	igen	igen	TAGNT 1Kor 5:7	a szócikk szava a versben áll; a másik versben nem
+501	A	igen	igen	szövegkörnyezet	párosított szögletes zárójel; a másikban ( és ] keveredik
+502	B	igen	igen	TAGNT Filem 1:17	a szócikk szava a versben áll; a másik versben nem
+503	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+504	B	igen	igen	TAGNT Filem 1:2	a szócikk szava a versben áll; a másik versben nem
+505	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+506	B	igen	igen	TAGNT Filem 1:10	a szócikk szava a versben áll; a másik versben nem
+507	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+508	B	igen	igen	TAGNT 2Tim 4:8	a szócikk szava a versben áll; a másik versben nem
+509	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+510	A	igen	igen	TAGNT Jel 18:19	a szó a versben áll; a másikban üres írásjel maradt
+511	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+512	B	igen	igen	TAGNT Filem 1:4	a szócikk szava a versben áll; a másik versben nem
+513	A	igen	igen	TAGNT ApCsel 10:33	a szó a versben áll; a másikban üres írásjel maradt
+514	B	igen	igen	TAHOT 2Móz 4:19	ige, אֶת, נֶפֶשׁ a valós sorrend; a másik fordított
+515	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+516	A	igen	igen	TAGNT Filem 1:11	a szócikk szava a versben áll; a másik versben nem
+517	A	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+518	A	igen	igen	TAGNT Filem 1:10	a szócikk szava a versben áll; a másik versben nem
+519	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+520	A	igen	igen	szövegkörnyezet	a másikban angol maradék és üres hely áll a zárójel előtt
+521	A	igen	nem	szövegkörnyezet	a másik csonka; a teljesebben is sérült a νοΐ és a tagolás
+522	B	igen	igen	TAGNT ApCsel 27:43	a szó a versben áll; a másikban üres írásjel maradt
+523	A	igen	igen	szövegkörnyezet	a másikban csonka, záratlan „(ος,” végződésmaradék áll
+524	B	igen	igen	TAGNT Mt 7:24	a szócikk szava a versben áll; a másik versben nem
+525	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+526	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+527	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+528	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+529	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+530	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+531	B	igen	igen	szövegkörnyezet	szó szerinti Veitch-idézet, magyar idézőjel kell
+532	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+533	B	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+534	A	igen	igen	szövegkörnyezet	a másik alak lefordítatlan angol névalak
+535	B	igen	igen	TAGNT 1Kor 2:14	a szócikk szava a versben áll; a másik versben nem
+536	B	igen	igen	TAGNT Filem 1:2	a szócikk szava a versben áll; a másik versben nem
+537	B	igen	igen	TAGNT Ján 17:17	a szó a versben áll; a másikban üres írásjel maradt
+538	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+539	B	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+540	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+541	A	igen	igen	TAGNT Filem 1:7	a szócikk szava a versben áll; a másik versben nem
+542	B	igen	igen	TAGNT Filem 1:7	a szócikk szava a versben áll; a másik versben nem
+543	A	igen	igen	TAGNT Filem 1:10	a szócikk szava a versben áll; a másik versben nem
+544	B	igen	igen	TAGNT 1Kor 15:54	a szó a versben áll; a másikban üres írásjel maradt
+545	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+546	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+547	A	igen	igen	TAGNT Mk 16:10	a szócikk szava a versben áll; a másik versben nem
+548	A	igen	igen	TAGNT Luk 15:9	a szó a versben áll; a másikban üres írásjel maradt
+549	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+550	B	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+551	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+552	B	nem	igen	szövegkörnyezet	teljes, érthető mondat; a másik tömör, de elfogadható
+553	B	igen	igen	TAGNT Filem 1:15	a versben ἀπέχῃς áll; Fil 1:15-ben nincs
+554	A	igen	igen	szövegkörnyezet; Mt 15:27 ἀπό	az ige áll elöl, utána a מִן elöljáró
+555	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+556	egyforma	nem	igen	szövegkörnyezet	jelentésadás; a szomszédos szavak is egyszeres jelben állnak
+557	A	igen	igen	TAGNT ApCsel 28:30	a szó a versben áll; a másikban üres írásjel maradt
+558	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+559	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+560	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+561	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+562	B	igen	igen	TAGNT Ján 6:22	a szócikk szava a versben áll; a másik versben nem
+563	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+564	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+565	B	igen	igen	TAHOT Zsolt 37:7	a versben הִתְחוֹלֵל áll, ח-val és svával
+566	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+567	A	igen	igen	TAGNT Filem 1:7	a szócikk szava a versben áll; a másik versben nem
+568	nem_eldontheto	nem_eldontheto	nem	LSJ διστάζω: Pl. Sph. 235a	LSJ csak Platón Szophistáját adja; mindkét alak téves feloldás lehet
+569	A	igen	igen	szövegkörnyezet („irgalom háza”)	birtokos szerkezet: בֵּית áll elöl; a másik fordított
+570	A	igen	igen	szövegkörnyezet	verssorszám Aiszkhülosz drámájához illik; a Sept. itt nem Septuaginta
+571	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+572	A	igen	nem	szövegkörnyezet; TAGNT 1Kor 1:10	a másik csonka; itt νοικτλ. összetapadt, sérült
+573	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+574	B	igen	igen	TAGNT Filem 1:22	a szócikk szava a versben áll; a másik versben nem
+575	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+576	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+577	B	igen	igen	TAGNT ApCsel 4:30	a szó a versben áll; a másikban üres írásjel maradt
+578	B	igen	nem	szövegkörnyezet; TAGNT 1Kor 14:19	a másik csonka; itt νοιλαλεῖν összetapadt, sérült
+579	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+580	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+581	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+582	A	igen	igen	TAGNT 1Kor 11:27	a szó a versben áll; a másikban üres írásjel maradt
+583	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+584	A	igen	igen	TAGNT Filem 1:19	a szócikk szava a versben áll; a másik versben nem
+585	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+586	A	igen	igen	TAGNT Luk 2:25	a szó a versben áll; a másikban üres írásjel maradt
+587	B	igen	igen	TAGNT Filem 1:22	a szócikk szava a versben áll; a másik versben nem
+588	B	igen	igen	szövegkörnyezet	a másik alak lefordítatlan angol névalak
+589	A	igen	igen	TAGNT Filem 1:5	a szócikk szava a versben áll; a másik versben nem
+590	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+591	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+592	A	igen	igen	TAHOT 2Kir 18:1	a név ח betűvel kezdődik (חִזְקִיָּה)
+593	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+594	A	igen	igen	szövegkörnyezet	a másik alakból hiányzik a később bezáruló nyitó zárójel
+595	A	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+596	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+597	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+598	A	igen	igen	TAGNT Filem 1:11	a szócikk szava a versben áll; a másik versben nem
+599	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+600	B	igen	igen	szövegkörnyezet	a másikban fölös szóközök a zárójelen belül
+601	B	igen	igen	TAGNT Filem 1:16	a szócikk szava a versben áll; a másik versben nem
+602	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+603	A	igen	igen	TAHOT Bír 6:23	a versben שָׁלוֹם לְךָ a sorrend
+604	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+605	B	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+606	B	igen	igen	TAGNT Luk 1:63	a szó a versben áll; a másikban üres írásjel maradt
+607	B	igen	igen	TAGNT Zsid 3:17	a szó a versben áll; a másikban üres írásjel maradt
+608	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+609	A	igen	igen	szövegkörnyezet	a másik alak lefordítatlan angol névalak
+610	B	igen	igen	TAGNT Filem 1:1	a szócikk szava a versben áll; a másik versben nem
+611	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+612	A	igen	igen	TAGNT Luk 24:34	a szó a versben áll; a másikban üres írásjel maradt
+613	A	igen	igen	TAGNT Mt 13:27	a szócikk szava a versben áll; a másik versben nem
+614	B	igen	igen	szövegkörnyezet	a párja „stamp” magyar idézőjeles; egységes jel kell
+615	B	igen	igen	TAHOT 1Móz 5:12	a név ה betűs: מַהֲלַלְאֵל
+616	B	igen	nem	szövegkörnyezet; TAHOT Dán 6:11	jó szórend; az elöljáró helyesen קֳדָם volna
+617	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+618	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+619	B	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+620	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+621	egyforma	nem	igen	szövegkörnyezet	jelentésadás; a folytatása egyszeres jelben áll
+622	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+623	A	igen	nem	TAHOT 2Kir 2:3	jó betű (נ), de a בְּנֵי-nek előtte kellene állnia
+624	A	igen	igen	TAGNT Filem 1:14	a szócikk szava a versben áll; a másik versben nem
+625	A	igen	nem	TAHOT 1Móz 24:11	עֶרֶב a jó szó, de a versben עֵת עֶרֶב a sorrend
+626	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+627	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+628	A	igen	igen	TAGNT Filem 1:16	a szócikk szava a versben áll; a másik versben nem
+629	A	igen	igen	TAHOT 2Móz 16:10	a versben כְּבוֹד יְהוָה a sorrend
+630	B	igen	igen	TAHOT Jób 33:23	a versben מַלְאָךְ מֵלִיץ a sorrend
+631	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+632	A	igen	igen	TAGNT Filem 1:16	a szócikk szava a versben áll; a másik versben nem
+633	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+634	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+635	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+636	A	igen	igen	TAGNT 1Ján 2:7	a szócikk szava a versben áll; a másik versben nem
+637	B	igen	igen	TAGNT Mt 27:35	a szó a versben áll; a másikban üres írásjel maradt
+638	B	igen	igen	TAGNT Filem 1:4	a szócikk szava a versben áll; a másik versben nem
+639	A	igen	igen	TAGNT Luk 23:10	a szó a versben áll; a másikban üres írásjel maradt
+640	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+641	A	igen	igen	TAGNT Filem 1:25	a szócikk szava a versben áll; a másik versben nem
+642	B	igen	igen	TAGNT Filem 1:13	a szócikk szava a versben áll; a másik versben nem
+643	B	igen	igen	szövegkörnyezet; TAHOT Zsolt 83:6	ige, tárgy, elöljáró a logikai sorrend; a másik fordított
+644	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+645	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+646	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+647	B	igen	igen	TAGNT ApCsel 27:43	a szó a versben áll; a másikban üres írásjel maradt
+648	B	igen	igen	TAHOT 1Krón 24:31	birtokos szerkezet: רֹאשׁ áll a הָאָבוֹת előtt
+649	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+650	A	igen	igen	TAHOT 2Kir 8:16	a név ה betűs: יְהוֹרָם
+651	A	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+652	B	igen	igen	TAGNT Filem 1:13	a szócikk szava a versben áll; a másik versben nem
+653	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+654	A	nem	igen	szövegkörnyezet	teljes mondat; a tömör „szóra” is elfogadható
+655	B	igen	igen	TAHOT 3Móz 23:34	a versben חַג הַסֻּכּוֹת a sorrend
+656	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+657	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+658	B	igen	igen	TAHOT 2Móz 21:18	a versben אֶגְרֹף áll
+659	A	igen	igen	TAGNT Mt 4:24	a szó a versben áll; a másikban üres írásjel maradt
+660	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+661	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+662	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+663	B	igen	igen	TAGNT Filem 1:4	a szócikk szava a versben áll; a másik versben nem
+664	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+665	B	igen	igen	TAGNT Luk 15:9	a szó a versben áll; a másikban üres írásjel maradt
+666	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+667	B	igen	igen	TAGNT Jel 5:9	a szó a versben áll; a másikban üres írásjel maradt
+668	B	igen	igen	TAGNT Mk 6:37	a szó a versben áll; a másikban üres írásjel maradt
+669	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+670	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+671	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+672	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+673	B	igen	igen	TAGNT Filem 1:11	a szócikk szava a versben áll; a másik versben nem
+674	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+675	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+676	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+677	B	igen	nem	TAHOT Jer 1:2	jó szórend; a pontozás helyesen דְּבַר volna
+678	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+679	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+680	A	igen	igen	TAGNT Filem 1:14	a szócikk szava a versben áll; a másik versben nem
+681	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+682	B	igen	nem	LXX_OS wisdom 3:12; 14:8	a „>” és szóközök hibásak; 3:13 csak eltérő számozás, nem tartomány
+683	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+684	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+685	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+686	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+687	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+688	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+689	A	nem	igen	szövegkörnyezet	teljes mondat; a tömör „szóra” is elfogadható
+690	A	igen	igen	TAGNT Filem 1:9	a szócikk szava a versben áll; a másik versben nem
+691	A	igen	igen	TAGNT Luk 23:10	a szó a versben áll; a másikban üres írásjel maradt
+692	A	igen	igen	TAHOT 1Móz 38:6	a név ת betűs, nem ט
+693	B	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+694	A	igen	igen	szövegkörnyezet	ige és tárgya: „helyet betölteni”; a másik fordított
+695	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+696	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+697	B	igen	igen	TAGNT Filem 1:16	a szócikk szava a versben áll; a másik versben nem
+698	B	igen	igen	TAHOT 2Móz 12:6	a versben בֵּין הָעַרְבַּיִם a sorrend
+699	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+700	B	igen	igen	TAGNT Ján 8:7	a szócikk szava a versben áll; a másik versben nem
+701	B	igen	igen	szövegkörnyezet	a másik alak lefordítatlan angol névalak
+702	B	igen	nem	szövegkörnyezet	a másik csonka; itt a πρωΐ után több összetapadt, sérült hely
+703	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+704	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+705	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+706	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+707	B	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+708	B	igen	igen	TAGNT Filem 1:10	a szócikk szava a versben áll; a másik versben nem
+709	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+710	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+711	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+712	A	igen	igen	TAGNT Filem 1:9	a szócikk szava a versben áll; a másik versben nem
+713	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+714	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+715	A	nem	igen	szövegkörnyezet	magyar idézőjel jobb; az egyszeres jelentésadásnál elfogadható
+716	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+717	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+718	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+719	B	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt
+720	A	igen	igen	TAGNT Jel 9:20	a szó a versben áll; a másikban üres írásjel maradt
+721	A	igen	igen	szövegkörnyezet	a másik alak pár nélküli nyitó zárójellel kezd
+722	A	igen	igen	TAGNT Jel 18:23	a szó a versben áll; a másikban üres írásjel maradt
+723	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+724	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+725	A	igen	nem	szövegkörnyezet	a másik csonka; itt a részes eset (νοΐ) sérült, összetapadt
+726	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+727	A	igen	igen	TAGNT Filem 1:7	a szócikk szava a versben áll; a másik versben nem
+728	A	igen	igen	szövegkörnyezet	a „>” pár nélküli jelölőmaradék
+729	B	igen	igen	TAGNT Mk 4:15	a szócikk szava a versben áll; a másik versben nem
+730	A	igen	igen	TAGNT Filem 1:17	a szócikk szava a versben áll; a másik versben nem
+731	A	igen	igen	TAGNT Mk 16:13	a szó a versben áll; a másikban üres írásjel maradt
+732	A	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+733	A	igen	igen	szövegkörnyezet	német Verfluchung; a másik fi/fl betűhiba, hiányzó szóközzel
+734	egyforma	nem	nem	szövegkörnyezet	két önálló szinonima, sorrendjük közömbös; közülük hiányzik a vessző
+735	B	igen	igen	TAGNT Jel 18:23	a szó a versben áll; a másikban üres írásjel maradt
+736	A	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+737	A	igen	igen	TAGNT 1Ján 3:18	a szó a versben áll; a másikban üres írásjel maradt
+738	B	igen	igen	TAHOT 2Móz 28:35	a versben לִפְנֵי יְהוָה a sorrend
+739	B	nem	igen	szövegkörnyezet	magyar névalak jobb; a latinos névalak is valós
+740	A	igen	igen	TAGNT Filem 1:14	a versben τῆς σῆς γνώμης áll; Fil 1:14-ben nincs
+741	B	igen	igen	szövegkörnyezet	az [ET] webes linkmaradék, magyar szövegben értelmetlen
+742	B	igen	igen	TAGNT Filem 1:3	a szócikk szava a versben áll; a másik versben nem
+743	A	igen	igen	szövegkörnyezet	a kiesett hivatkozást jelölni kell; a másikban üres írásjel maradt

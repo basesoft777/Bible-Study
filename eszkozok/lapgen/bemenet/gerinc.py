@@ -15,7 +15,6 @@ a szakasz jele a szakasz kulcsából itt képződik (`Gerinc.jel`), a példahely
 """
 import re
 
-import bdb_rovidites
 import bdb_tagolas
 import szotari_glossza
 from thayer_jelolt import thayer_bemenet
@@ -34,7 +33,6 @@ SZOTAR_THAYER = 'Thayer'
 _VERS_RX = re.compile(r'^(.+) (\d+):(\d+)$')
 _LAPIT_RX = re.compile(r'(?<=[\s—])(\d{1,2})\.([a-l])\s')
 _KULCS_RX = re.compile(r'^\s*([^\s(]+)\s*(?:\((.*)\))?\s*$')
-_KEZDET_HOSSZ, _KEZDET_MIN = 40, 15
 _UT_FEJ, _UT_CIM, _UT_TAGOLATLAN = 'fej', 'cim', 'tagolatlan'
 # A BDB-szócikk fejének eleje: a homográf-szám (római szám, ponttal) és a héber címszó, ahogy a szótárban áll.
 _HEBER = '\u0591-\u05F4\uFB1D-\uFB4F'
@@ -283,7 +281,7 @@ class Szocikk:
 class Gerinc:
     """A szótári gerinc indexei egy munkamenetben. A `_` kezdetű mezők a nyers táblasorok."""
 
-    def __init__(self, b, cimke, bdb_sz, bdb_hu, bdb_vj, th_vj, bdb_en, zarojel, tahot, cella_alakok, konyvek):
+    def __init__(self, b, cimke, bdb_sz, bdb_hu, bdb_vj, th_vj, bdb_en, tahot, cella_alakok, konyvek):
         self._b, self._cimke, self._bdb_sz, self._bdb_hu = b, cimke, bdb_sz, bdb_hu
         self._konyvek = konyvek
         self._cella_alakok = cella_alakok
@@ -292,8 +290,8 @@ class Gerinc:
             if not nyers or not _cella_alak_egyezik(nyers, alak.ertek):
                 raise GerincHiba('B65: a(z) %s cellakezdő alakja („%s”) nem a címke („%s”) cellakezdő alakja: a kettő '
                                  'csak a kezdő névelőben és a kezdőbetűben térhet el' % (kulcs, alak.ertek, nyers))
-        self._bdb_vj, self._th_vj, self._bdb_en, self._zarojel, self._tahot = bdb_vj, th_vj, bdb_en, zarojel, tahot
-        self._kezdet, self._poz_ok, self._vj_strong, self._fa = {}, {}, None, {}
+        self._bdb_vj, self._th_vj, self._bdb_en, self._tahot = bdb_vj, th_vj, bdb_en, tahot
+        self._kezdet, self._fa = {}, {}
         self._fejek = None
         self._nyersjel = {}    # a nyersjel-kapu találatai Strongonként (D43: kiadásban BUKÁS, munkában figyelmeztetés)
 
@@ -357,80 +355,35 @@ class Gerinc:
         return Szocikk(self._b.kulcs('B17', 'szotar', szotar), cimszo, sorszam)
 
     def _sor_kezdetek(self, strong):
+        """[(bdb_id, sorszam)] a 2.30 sorrendjében: a 2.29 `szakasz_sorszam` kulcsának feloldója (F241-KI23.9: a nyers
+        szócikkben nem keresünk)."""
         if strong not in self._kezdet:
-            s = lapit(self._bdb_en.get(strong, ''))
-            ki, kurzor = [], 0
-            for r in sorted(self._bdb_sz.get(strong, []), key=lambda x: int(x['sorszam'])):
-                t = lapit(r.get('szoveg') or '')[:_KEZDET_HOSSZ]
-                i = s.find(t, kurzor) if s and len(t) >= _KEZDET_MIN else -1
-                ki.append((r['bdb_id'], i if i >= 0 else None))
-                if i >= 0:
-                    kurzor = i + 1
-            self._kezdet[strong] = ki
+            self._kezdet[strong] = [(r['bdb_id'], int(r['sorszam'])) for r in
+                                    sorted(self._bdb_sz.get(strong, []), key=lambda x: int(x['sorszam']))]
         return self._kezdet[strong]
 
-    def _poz_szocikkei(self, strong, poz):
-        sorok = self._sor_kezdetek(strong)
-        elotte = [k for k, (_b, i) in enumerate(sorok) if i is not None and i <= poz]
-        utana = [k for k, (_b, i) in enumerate(sorok) if i is not None and i > poz]
-        tol = elotte[-1] if elotte else 0
-        ig = utana[0] if utana else len(sorok)
-        return {sorok[k][0] for k in range(tol, ig)}
-
-    def _vers_ut_szocikkei(self, strong, ut):
-        sorok = self._bdb_sz.get(strong, [])
-        if ut == _UT_FEJ:
-            return {x['bdb_id'] for x in sorok if x['utvonal'] == _UT_FEJ}
-        if ut == _UT_TAGOLATLAN:
-            return {b for b in self.bdb_szocikkek(strong)
-                    if all(x['utvonal'] in (_UT_CIM, _UT_FEJ) for x in sorok if x['bdb_id'] == b)}
-        return self._utvonal_szocikkei(strong, ut)
-
-    def _poz_megbizhato(self, strong):
-        if self._vj_strong is None:
-            idx = {}
-            for (st, _v), sorok in self._bdb_vj.items():
-                idx.setdefault(st, []).append(sorok)
-            self._vj_strong = idx
-        if strong not in self._poz_ok:
-            ok = True
-            for sorok in self._vj_strong.get(strong, []):
-                for r in sorok:
-                    if r['utvonal'] in (_UT_FEJ, _UT_TAGOLATLAN):
-                        continue
-                    ut_j = self._utvonal_szocikkei(strong, r['utvonal'])
-                    try:
-                        if len(ut_j) == 1 and not ut_j <= self._poz_szocikkei(strong, int(r.get('poz'))):
-                            ok = False
-                    except (TypeError, ValueError):
-                        pass
-            self._poz_ok[strong] = ok
-        return self._poz_ok[strong]
+    def _poz_szocikkei(self, strong, szakasz_sorszam):
+        """A `szakasz_sorszam` kulcsú 2.30-sor szócikke (egyelemű halmaz); üres kulcsnál üres halmaz. Nem létező sorra
+        mutató kulcs elavult 2.29: hiba, nem választás."""
+        if not szakasz_sorszam:
+            return set()
+        ki = {b for b, i in self._sor_kezdetek(strong) if i == int(szakasz_sorszam)}
+        if not ki:
+            raise GerincHiba('B19: %s: a `szakasz_sorszam` %s nincs a szakasztáblában (elavult 2.29)'
+                             % (strong, szakasz_sorszam))
+        return ki
 
     def pelda_szocikk(self, strong, r):
-        """A példahely-sor szócikke: (bdb_id vagy None, a nem azonosíthatóság oka belső szövegként)."""
+        """A példahely-sor szócikke: (bdb_id vagy None, a nem azonosíthatóság oka belső szövegként). Több szócikkű
+        Strongnál a `szakasz_sorszam` sorának `bdb_id`-je; üres kulcsnál nem azonosítható."""
         ids = self.bdb_szocikkek(strong)
         if len(ids) <= 1:
             return (ids[0] if ids else None), ''
-        ut = r['utvonal']
-        ut_j = self._vers_ut_szocikkei(strong, ut)
-        if len(ut_j) == 1:
-            return next(iter(ut_j)), ''
-        if not self._poz_megbizhato(strong):
-            return None, ('a %s útvonal a %s szócikkei közül %s; a hivatkozás helye (`poz`) itt nem dönt, mert a 2.29 '
-                          'és a 2.30 szócikkhatára a Strongban máshol eltér'
-                          % (ut, strong, ('ezekben áll: ' + ', '.join(b for b in ids if b in ut_j)) if ut_j
-                             else 'egyikben sem áll'))
-        try:
-            p_j = self._poz_szocikkei(strong, int(r.get('poz')))
-        except (TypeError, ValueError):
-            p_j = set(ids)
-        j = (ut_j & p_j) if ut_j else p_j
+        j = self._poz_szocikkei(strong, r['szakasz_sorszam'])
         if len(j) == 1:
             return next(iter(j)), ''
-        return None, ('a %s útvonal a %s szócikkében áll (%s), a hivatkozás helye (`poz` %s) szerint: %s'
-                      % (ut, strong, ', '.join(b for b in ids if b in ut_j) or '—', r.get('poz'),
-                         ', '.join(b for b in ids if b in p_j) or '—'))
+        return None, ('a %s szócikkei (%s) közül nem azonosítható: a hivatkozás a szakasztábla szövegére nem illeszthető '
+                      '(`szakasz_sorszam` üres; útvonal %s)' % (strong, ', '.join(ids), r['utvonal']))
 
     def kutatoi_szakasz(self, szotar, strong, kulcs):
         """A szerkesztői jelentésszám leképezése a szótár szakaszára: (bdb_id, szakasz) vagy None."""
@@ -635,13 +588,12 @@ class Gerinc:
     def kartya_fa(self, strong_kod):
         """A Strong BDB-szócikkei és az elnyelt szakaszok (a régi `bdb_gerinc_szocikkek`): ([{'bdb_id', 'fej',
         'szakaszok'}], {kulcs: a szövegét hordozó kulcs}); a szakasz (kulcs, jel, magyar szöveg, angol szöveg,
-        kategória), a javítótábla (B78) cseréivel és a megjelenítés előtti zárójel-javítással, a nyersjel-kapuval. A
+        kategória), a nyersjel-kapuval (a forrás javításai az adatban vannak). A
         szövegek a bemeneti rétegen belül maradnak: a kártya szövegét a `bemenet.kartya` szegmentált idézetként adja
         tovább."""
         if strong_kod not in self._fa:
             hu = self._bdb_hu_javitott(strong_kod)
-            fa = bdb_tagolas.szocikkek(self._bdb_sz.get(strong_kod, []), hu, szakasz_jel,
-                                       lambda t: bdb_rovidites.zarojel_javit(t, strong_kod, self._zarojel))
+            fa = bdb_tagolas.szocikkek(self._bdb_sz.get(strong_kod, []), hu, szakasz_jel)
             sorok = sorted(((k, r.get('szoveg_hu') or '') for k, r in hu.items()), key=lambda x: int(x[0]))
             self._nyersjel[('BDB', strong_kod)] = nyersjel_hibak(
                 'BDB', strong_kod, sorok,
@@ -782,17 +734,12 @@ def b16_szakasz_cimkek(b):
 
 
 def b17_bdb_szakaszok(b):
-    """B17 — a BDB szakaszai Strong-számonként, és a forrás zárójel-javításai (a megjelenítés előtt
-    kötelezően alkalmazva): (szakaszok, javítások)."""
-    szakasz_ut, javitas_ut = b._utvonalak('B17')
+    """B17 — a BDB szakaszai Strong-számonként (a gondozott tábla; a forrás javításai benne vannak)."""
+    szakasz_ut, = b._utvonalak('B17')
     szakaszok = {}
     for r in _sorok(b, 'B17', ('strong', 'bdb_id', 'sorszam', 'utvonal', 'jel', 'szoveg'), szakasz_ut):
         szakaszok.setdefault(r['strong'], []).append(r)
-    b._szoveg('B17', utvonal=javitas_ut)   # az olvasás naplózása; a javítótáblát a közös javító modul értelmezi
-    teljes = b._teljes_utvonal(javitas_ut)
-    return szakaszok, bdb_rovidites.zarojel_javitasok(teljes), (
-        bdb_rovidites.atiras_javitasok(teljes), bdb_rovidites.sorrend_javitasok(teljes),
-        bdb_rovidites.betu_javitasok(teljes))
+    return szakaszok
 
 
 def b18_bdb_szakasz_hu(b):
@@ -820,7 +767,7 @@ def b19_bdb_vers_jelentes(b):
     frissesseg.fejlec_kapu(b, 'B19')
     ki, torzsek, feloldott = {}, {}, {}
     oszlopok = ('strong', 'sorszam', 'poz', 'nyers', 'mt_vers', 'karoli_vers', 'vers_feloldas', 'utvonal', 'okkod',
-                'szurt', 'bizonyossag')
+                'szurt', 'bizonyossag', 'szakasz_sorszam')
     for r in _sorok(b, 'B19', oszlopok):
         torzs = r['utvonal'].split('/')[0]
         if torzs:
@@ -882,10 +829,9 @@ GERINC_KULCS = 'gerinc'
 def gerinc(b):
     """A szótári gerinc a munkamenethez."""
     def epit():
-        szakaszok, zarojel, javitasok = b17_bdb_szakaszok(b)
+        szakaszok = b17_bdb_szakaszok(b)
         g = Gerinc(b, b16_szakasz_cimkek(b), szakaszok, b18_bdb_szakasz_hu(b), b19_bdb_vers_jelentes(b),
-                   b21_thayer_vers_jelentes(b), b22_bdb_teljes(b), zarojel, b08_tahot(b),
+                   b21_thayer_vers_jelentes(b), b22_bdb_teljes(b), b08_tahot(b),
                    cimke_cellaalakok(b), b63_konyvek(b))
-        g.javitasok = javitasok
         return g
     return b.egyszer(GERINC_KULCS, epit)

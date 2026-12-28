@@ -1,0 +1,16 @@
+# A naplo.tsv rögzített, nem írható: az alábbi 14 sorban a Sefaria-tétel ítélete helyesen „cafol” (nem „igazol”), mert az idézete a régi könyvet írja; maga a javítás a vers alapján áll. Gazda: KI23.5 (F241-KI23.9, E4 ellenőri lelet).
+naplo_azon	strong	szakasz	regi	uj	sefaria_idezet	helyes_itelet	vers_tanu	vers_igazolja
+bdb_pr-21476	H4948	sz2	1Ki	2Kin	505443f9c8307c67cf2d8246f5ba404f.json::1 K 25:16	cafol	2Kir 25:16	igen
+bdb_pr-36879	H8217	sz2	Psalm	Prov	bcc7da010ca2f43a553a466c26c91b52.json::ψ 29:23	cafol	Péld 29:23	igen
+bdb_pr-47430	H2077	teljes	Ez	2Móz	7d94d86f51261d9c76f805a27dd79db4.json::Lv 7:16 Ez 34:15	cafol	2Móz 34:15	igen
+bdb_pr-47670	H7230	teljes	3Móz	Ez	b48b7bef0324d0050175d553047847dd.json::Ez 27:18; Lv 27:16	cafol	Ez 27:16	igen
+bdb_pr-48707	H3847	teljes	1Sám	2Sám	d9cfd3f36c8f56344f8e1e4343e2700f.json::1 S 1:24;—clothe	cafol	2Sám 1:24	igen
+bdb_pr-48843	H3498	teljes	2Krón	1Krón	c41cbbed2b1d557713e12d4528b94d74.json::2 S 8:4 2 Ch 18:4	cafol	1Krón 18:4	igen
+bdb_pr-49355	H8045	teljes	2Kir	2Sám	9e827751e5a88e4004360653e164d1e2.json::2 K 14:16; 1 K 13:34	cafol	2Sám 14:16	igen
+bdb_pr-49513	H6031	teljes	Ez	Ezsd	7342a2073fff07caf0b13cb443931d96.json::הִתְעַנּוֹת Ez 8:21 ;; d22fecad5f09d7c2aa7c2f68b1e9098c.json::Ez 8:21	cafol	Ezsd 8:21	igen
+bdb_pr-50682	H7243	sz4	Ezsd	Ez	bcf9c52e792d29a449233078ecb13875.json::27:7a Ezr 10:14	cafol	Ez 10:14	igen
+bdb_pr-51308	H2595	sz2	2Sám	1Sám	54c0c1ef18d31005bb2ce450bd982759.json::abs. חֲנִית 2 S 13:19	cafol	1Sám 13:19	igen
+bdb_pr-55376	H7832	sz7	1Sám	2Sám	09efbeca450ad77e4ef182c793b4ced8.json::וְשִׂחַקְתִּ֫י 1 S 6:21	cafol	2Sám 6:21	igen
+bdb_pr-55613	H2919	sz2	1Sám	2Sám	5ba7155dc194ed276c6c88aeb19dbf8b.json::abs. 1 S 1:21 + 12 times	cafol	2Sám 1:21	igen
+bdb_pr-56786	H5275	sz2	Bír	Józs	e1fb5e086746d0ab1e9d08abad6f299e.json::sandal Ju 9:13	cafol	Józs 9:13	igen
+bdb_pr-58061	H2365	sz2	1Sám	2Sám	7d9be5e5b13ba8a81fef1905b128717c.json::also 1 S 17:6, 7, 8, 15	cafol	2Sám 17:6	igen

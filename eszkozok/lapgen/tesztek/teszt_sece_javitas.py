@@ -1,5 +1,6 @@
 """A SECE-javítótábla (B82, `adat/sece_javitas.tsv`, SEMA 2.95; F241-D20): a `szotari.py` korábbi `_SECE_JAVITAS`
-szótára adattáblában. A tesztek: (1) a repó táblája minden sorát betölti, a G2671 javítása hat; (2) a TSV sora hat a
+szótára adattáblában. A tesztek: (1) a repó táblájának minden adatsorát elfogadja a betöltő, a tábla ma üres (a G2671
+javítása beolvadt az adatba: a nyers SECE-ben a javított alak áll); (2) a TSV sora hat a
 B28 megfelelő-listájára (mini-repó: a sor nélkül a forrás alakja, vele a javított alak áll); (3) hibás sor esetén a
 betöltő hangosan megáll (BemenetHiba); (4) a valódi repón a κατάρα (G2671) listája a javított alakot adja."""
 import sys
@@ -26,14 +27,25 @@ def tabla(*sorok):
 
 
 class Ertelmezes(unittest.TestCase):
-    def test_a_repo_tablaja_az_atkoltoztetett_sort_adja(self):
+    def test_a_repo_tablaja_ures_es_a_javitas_az_adatban_all(self):
         with open(kozos.GYOKER + '/adat/sece_javitas.tsv', encoding='utf-8') as f:
             szoveg = f.read()
         javitas = szotari_be.sece_javitas_ertelmez(szoveg)
-        # a betöltő minden adatsort elfogad (a kulcs egyedi: ismétlődésnél a betöltő megállna), és a G2671 hat
+        # a betöltő minden adatsort elfogad (a kulcs egyedi: ismétlődésnél a betöltő megállna)
         sorok = [r for r in szoveg.splitlines() if r.strip() and not r.startswith('#')][1:]
         self.assertEqual(len(javitas), len(sorok))
-        self.assertEqual(javitas[('G2671', FORRAS_ALAK)], JAVITOTT)
+        # a tábla ma üres: új sor csendben nem kerülhet be (a javítás a forrásadatban áll)
+        self.assertEqual(sorok, [])
+        # a beolvasztott G2671-javítás a nyers adatban áll, nem a betöltő cseréjéből jön
+        with open(kozos.GYOKER + '/konkordancia/SECE_G_teljes.tsv', encoding='utf-8') as f:
+            g2671 = [r.split('\t') for r in f.read().split('\n') if r.startswith('G2671\t')]
+        self.assertEqual(len(g2671), 1)
+        szocikk = g2671[0][-1]
+        self.assertIn(' Hebrew: ', szocikk)
+        self.assertIn(' Derivation:', szocikk)
+        lista = [e.strip() for e in szocikk.split(' Hebrew: ', 1)[1].split(' Derivation:', 1)[0].split(',')]
+        self.assertIn(JAVITOTT, lista)
+        self.assertNotIn(FORRAS_ALAK, lista)
 
     def test_a_kodban_nincs_tobb_beegetett_szotar(self):
         self.assertFalse(hasattr(szotari_be, '_SECE_JAVITAS'))

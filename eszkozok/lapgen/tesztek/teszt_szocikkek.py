@@ -89,14 +89,15 @@ class Glossza(unittest.TestCase):
         for azonosito in kozos.MINTALAPOK:
             m, b = modell(azonosito)
             rovid = motivum_be.rovid_jelentes(b)
+            versek = sz._Forrasok(b, MotivumId(azonosito)).versek   # a kiírt címszó jelentése (H7451, F241-KI25.1)
             egy = {sor.szo.strong: sor.jelentes for resz in m.nyelvek for sor in resz.alapjelentes}
             for sor in m.attekintes:
                 self.assertEqual(sor.jelentes, egy[sor.szo.strong])
-                kozvetlen = rovid.jelentes(sor.szo.strong)
+                kozvetlen = rovid.jelentes(sor.szo.strong, versek)
                 self.assertEqual(sor.jelentes.magyar is None, kozvetlen.magyar is None)
                 if kozvetlen.magyar is not None:
                     self.assertEqual(szoveg(sor.jelentes.magyar), kozvetlen.magyar.ertek)
-                    self.assertEqual(rovid.magyar(sor.szo.strong).ertek, kozvetlen.magyar.ertek)
+                    self.assertEqual(rovid.magyar(sor.szo.strong, versek).ertek, kozvetlen.magyar.ertek)
                     self.assertIsNone(sor.jelentes.angol)
 
     def test_gk16_magyar_hijan_az_angol_all_kimondott_hianykent(self):

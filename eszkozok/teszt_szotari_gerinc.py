@@ -39,9 +39,9 @@ def cimke_sor(szotar, strong, szakasz, ljsz='', cimke='', bdb_id=''):
             'megjegyzes': ''}
 
 
-def vj_sor(strong, sorszam, vers, utvonal, szurt='0', okkod='', mt_vers=None):
+def vj_sor(strong, sorszam, vers, utvonal, szurt='0', okkod='', mt_vers=None, szakasz_sorszam=''):
     return {'strong': strong, 'sorszam': str(sorszam), 'karoli_vers': vers, 'mt_vers': vers if mt_vers is None else mt_vers,
-            'utvonal': utvonal, 'szurt': szurt, 'okkod': okkod}
+            'utvonal': utvonal, 'szurt': szurt, 'okkod': okkod, 'szakasz_sorszam': szakasz_sorszam}
 
 
 def adat(cimkek=(), vj=(), bdb_sz=None, bdb_hu=None):
@@ -457,7 +457,7 @@ class ValodiAdat(unittest.TestCase):
         self.assertNotIn('gyanú', cella + ik)
         self.assertIn('BDB-példa', ik)
         self.assertIn('„26:35”', ik)
-        self.assertIn('adat/bdb_forras_javitas.tsv', ik)
+        self.assertIn('adat/bdb_szakaszok.tsv', ik)
         self.assertIn('DT381 (a)', ik)
 
     def test_1kir_18_25_26_bdb_pelda(self):
@@ -789,7 +789,7 @@ def _szocikk_adat():
           'II. אָב noun the second head word 1 second meaning of the word Gen 2:2')
     a = adat(bdb_sz=bdb_sz, bdb_hu=bdb_hu)
     a['bdb_en'] = {'H9999': en}
-    r = dict(vj_sor('H9999', 2, '1Móz 2:2', '-/1'), poz=str(LG._lapit(en).index('Gen 2:2')), okkod='', nyers='Gen 2:2')
+    r = dict(vj_sor('H9999', 2, '1Móz 2:2', '-/1', szakasz_sorszam='5'), poz=str(LG._lapit(en).index('Gen 2:2')), nyers='Gen 2:2')
     a['bdb_vj'][('H9999', '1Móz 2:2')] = [r]
     return a, r
 
@@ -806,15 +806,19 @@ class SzocikkKulcs(unittest.TestCase):
         self.assertEqual(szocikkek[1]['szakaszok'][0][2], '1 második jelentés 1Móz 2:2')
         self.assertEqual(elnyelt, {('BDB2', 'fej'): ('BDB1', '-/1/-')})
 
-    def test_peldahely_szocikke_a_helybol(self):
-        # az útvonal (`-/1`) mindkét szócikkben áll: a hely (`poz`) dönt
+    def test_peldahely_szocikke_a_szakaszkulcsbol(self):
+        # az útvonal (`-/1`) mindkét szócikkben áll: a `szakasz_sorszam` sorának szócikke dönt, nem a nyers szöveg
         a, r = _szocikk_adat()
         self.assertEqual(LG.bdb_vers_szocikk(a, 'H9999', r), ('BDB2', ''))
         self.assertEqual(LG.szakasz_kulcs_jel(a, 'BDB', 'H9999', ('BDB2', '-/1/-')), 'BDB2 1')
-        # hely nélkül nem választ
-        b, ok = LG.bdb_vers_szocikk(dict(a, bdb_en={}, _bdb_kezdet={}, _bdb_poz_ok={}), 'H9999', r)
+        self.assertEqual(LG.bdb_vers_szocikk(dict(a, bdb_en={}, _bdb_kezdet={}), 'H9999', r), ('BDB2', ''))
+        # üres kulccsal nem választ
+        b, ok = LG.bdb_vers_szocikk(a, 'H9999', dict(r, szakasz_sorszam=''))
         self.assertIsNone(b)
         self.assertIn('BDB1, BDB2', ok)
+        # nem létező sorra mutató kulcs (elavult 2.29): hiba
+        with self.assertRaises(LG.GerincHiba):
+            LG.bdb_vers_szocikk(a, 'H9999', dict(r, szakasz_sorszam='99'))
 
     def test_gerinc_blokk(self):
         a, _r = _szocikk_adat()
@@ -841,7 +845,7 @@ class SzocikkKulcs(unittest.TestCase):
                          ['BDB2716', 'BDB2717', 'BDB2718', 'BDB2719', 'BDB2721', 'BDB9522', 'BDB9523'])
         egyes = sorted(k for s in szocikkek for k, *_x in s['szakaszok'] if k[1] == '-/1/-')
         self.assertEqual(egyes, [('BDB2718', '-/1/-'), ('BDB2721', '-/1/-'), ('BDB9522', '-/1/-')])
-        # az 1Móz 2:7 a חַיִּים (BDB2721) `1`-ében: a 2.29 `-/1` útvonala három szócikkben áll, a hely dönt
+        # az 1Móz 2:7 a חַיִּים (BDB2721) `1`-ében: a 2.29 `-/1` útvonala három szócikkben áll, a szakaszkulcs dönt
         r = next(x for x in a['bdb_vj'][('H2416', '1Móz 2:7')] if x['utvonal'] == '-/1')
         self.assertEqual(LG.bdb_vers_szocikk(a, 'H2416', r)[0], 'BDB2721')
 
@@ -1048,41 +1052,20 @@ class KetreteguBdbKartya(unittest.TestCase):
 
 
 class F185BetuJavitas(unittest.TestCase):
-    """F185 P4: a 2.31 pe/mem és rés/dálet javításai megjelenítéskor mindkét nyelvre (`bdb_rovidites.betu_javit`, a
-    `heber_sorrend_javit` része): a bekapcsolt ág a függvény szintjén és a generátorban (a kapcsolót a teszt kapcsolja be);
-    kikapcsolva (DT-F185f, `lexikon_general.BDB_BETU_JAVIT`) a generátor kimenete a régi."""
-
-    def test_betu_javit_pontos_token(self):
-        import bdb_rovidites as BR
-        t = {'H0127': {'מְּנֵי': 'פְּנֵי'}}
-        self.assertEqual(BR.betu_javit('vö. még מְּנֵי הָא׳', 'H0127', t), 'vö. még פְּנֵי הָא׳')
-        self.assertEqual(BR.betu_javit('הַמְּנֵיכֶם', 'H0127', t), 'הַמְּנֵיכֶם')      # nem egész token: marad
-
-    def test_heber_sorrend_javit_bekapcsolva(self):
-        import bdb_rovidites as BR
-        self.assertEqual(BR.heber_sorrend_javit('vö. még מְּנֵי הָא׳', 'H0127'), 'vö. még פְּנֵי הָא׳')
-        self.assertEqual(BR.heber_sorrend_javit('(מִן־הָא ׳עָפָד)', 'H0127'), '(מִן־הָא ׳עָפָר)')
-        self.assertEqual(BR.heber_sorrend_javit('vö. még מְּנֵי הָא׳', 'H0127', betu=False), 'vö. még מְּנֵי הָא׳')
+    """F185 P4: a pe/mem és rés/dálet javítások az adatban vannak (`adat/bdb_szakaszok.tsv`, F241-BDB1): a generátor kimenete
+    minden motívumnál a javított alakot adja."""
 
     def _blokk(self, mid=None):
         return '\n'.join(LG.gerinc_blokk(LG.gerinc_adat(), 'BDB', 'H0127', [elo('1Móz 2:7', '', strong='H0127', entry='H0127')],
                                           {'id': mid, 'fl': {}} if mid else None)[0])
 
-    def test_h0127_blokk_magyar_bekapcsolva(self):
-        # F182 (2. fázis, F25): a kapcsoló motívumhalmaz; a HAMART-001 lapján bekapcsolva
-        szov = self._blokk('HAMART-001')
-        self.assertIn('(מִן־הָא ׳עָפָר)', szov)            # a HAMART-001 1606. sorának esete (rés/dálet)
-        self.assertNotIn('עָפָד', szov)
-        self.assertIn('vö. még פְּנֵי הָא׳', szov)           # a 1616. sor esete (pe/mem)
-        self.assertNotIn('מְּנֵי', szov)
-
-    def test_kapcsolo_kikapcsolva_hatastalan(self):
-        # DT731 (b): a régi lapokon kikapcsolva; a kimenet a régi (az E28 újragenerálás nélkül zöld)
-        self.assertEqual(LG.BDB_BETU_JAVIT, frozenset({'HAMART-001', 'ISTENTISZT-001'}))
-        self.assertFalse(LG.bdb_betu_javit_aktiv('ANTROP-001'))
-        szov = self._blokk('ANTROP-001')
-        self.assertIn('עָפָד', szov)
-        self.assertIn('מְּנֵי', szov)
+    def test_h0127_blokk_a_javitott_alakokkal(self):
+        for mid in ('HAMART-001', 'ANTROP-001'):
+            szov = self._blokk(mid)
+            self.assertIn('(עָפָר מִן־הָא׳)', szov)        # HAMART-001 1606. sor; F241-KI23.9: Sefaria „(עָפָר מִן־הָא׳)” és 1Móz 2:7
+            self.assertNotIn('עָפָד', szov)
+            self.assertIn('vö. még פְּנֵי הָא׳', szov)       # a 1616. sor esete (pe/mem)
+            self.assertNotIn('מְּנֵי', szov)
 
 
 class F187KartyaJavitasok(unittest.TestCase):

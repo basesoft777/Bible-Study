@@ -961,166 +961,57 @@ CSOPORT_SOROK = {}
 OK_HEBER_SORREND_MAGYAR_ATRENDEZ = 'heber_sorrend_magyar_atrendez'
 
 
-def _sorrend_lefedett(eredeti, kimenet, nyom, forras, javitott):
-    """Minden konkrét rövid futamot hosszabb, valóban alkalmazott pár rendezett-e?
+_HEBER_KAR = re.compile('[\u0591-\u05c7\u05d0-\u05ea\ufb1d-\ufb4f\u05f3\u05f4]+')
 
-    A nyom a közös megjelenítő eredeti és végső tartományait adja. A zárójelet,
-    gerest, kritikai pontot (U+05C4/U+05C5) és írásjeleket elhagyva a teljes hosszabb héber tokeneket egyedileg
-    követjük a célba; a rövid pár által előírt sorrendjüknek ott is teljesülnie kell.
-    Kétértelmű/ismételt tokennél nincs felmentés. Másutt álló célalak nem tanú.
-    """
+
+def heber_futamok(szoveg):
+    """A szöveg héber futamai: [[szó, …], …]. Egy futam az egymás után, csak szóközzel vagy maqqéffel elválasztott héber
+    szavak sora; a szó NFD-alakja a kantilláció, a rövidítő geres és az írásjel nélkül (betű + magánhangzó); az üres kimarad."""
     import unicodedata
-
-    def nfd(s):
-        return unicodedata.normalize('NFD', s)
-
-    def szo(s):
-        return re.sub(r'[^\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c7\u05d0-\u05ea]', '', s)
-
-    def tokenek(s):
-        return [(m.start(), m.end(), szo(m.group())) for m in re.finditer(r'\S+', s) if szo(m.group())]
-
-    f, j = nfd(forras), nfd(javitott)
-    ft, jt = tokenek(f), tokenek(j)
-    fw, jw = [t[2] for t in ft], [t[2] for t in jt]
-    if not fw or len(set(fw)) != len(fw) or sorted(fw) != sorted(jw):
-        return False
-    eredeti_nfd = nfd(eredeti)
-    esemenyek = []
-    for b, e, regi, uj, kb, ke in nyom:
-        regi, uj = nfd(regi), nfd(uj)
-        if len(regi) <= len(f) or nfd(kimenet[kb:ke]) != uj:
-            continue
-        kezdet = len(nfd(eredeti[:b]))
-        esemenyek.append((kezdet, kezdet + len(regi), tokenek(regi), tokenek(uj)))
-
-    kezdet = eredeti_nfd.find(f)
-    if kezdet < 0:
-        return False
-    while kezdet >= 0:
-        lefedett = False
-        for b, e, bemenet, cel in esemenyek:
-            if not (b <= kezdet and kezdet + len(f) <= e):
-                continue
-            forras_szavak, cel_szavak = [t[2] for t in bemenet], [t[2] for t in cel]
-            cel_indexek = {}
-            for fb, fe, w in ft:
-                szulok = [teljes for tb, te, teljes in bemenet
-                          if tb <= kezdet - b + fb and kezdet - b + fe <= te]
-                if len(szulok) != 1:
-                    break
-                teljes = szulok[0]
-                if forras_szavak.count(teljes) != 1 or cel_szavak.count(teljes) != 1:
-                    break
-                cel_indexek[w] = cel_szavak.index(teljes)
-            else:
-                indexek = [cel_indexek[w] for w in jw]
-                if indexek == list(range(indexek[0], indexek[0] + len(indexek))):
-                    lefedett = True
-                    break
-        if not lefedett:
-            return False
-        kezdet = eredeti_nfd.find(f, kezdet + 1)
-    return True
+    ki, futam, vege = [], [], 0
+    for m in _HEBER_KAR.finditer(unicodedata.normalize('NFD', szoveg or '').replace('\u05be', ' ')):
+        if futam and m.string[vege:m.start()].strip():
+            ki.append(futam)
+            futam = []
+        vege = m.end()
+        szo = re.sub('[^\u05b0-\u05bc\u05c1\u05c2\u05c7\u05d0-\u05ea\ufb1d-\ufb4f]', '', m.group())
+        if re.search('[\u05d0-\u05ea\ufb1d-\ufb4f]', szo):
+            futam.append(szo)
+    if futam:
+        ki.append(futam)
+    return ki
 
 
-def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, jav_ut=None):
-    """HEBER-SORREND-MAGYAR-ATRENDEZ: az `adat/bdb_forras_javitas.tsv` `hiba=heber_sorrend`, `allapot=javitva` soraiban
-    a javított héber futam a magyar szövegben. Strongonként a `bdb_szakasz_hu.tsv` `szoveg_hu`-i szóközzel összefűzve,
-    erre a megjelenítés közös cseréje (`bdb_rovidites._sorrend_csere(szoveg, strong, sorrend_javitasok())`, Strongonként
-    egyszer). NFD-összevetéssel: ha a javított alak áll és a forrásé nem, rendben. Különben két csoport:
-    A rövid pár pontos célalakjának hiánya nem hiba, ha minden konkrét bemeneti futamát egy hosszabb, ténylegesen
-    alkalmazott pár rendezi, és ugyanazon kimeneti tartományban a teljes héber tokenek az előírt sorrendben állnak
-    (annotált alak; `_sorrend_lefedett`). Másutt álló cél vagy puszta szóhalmaz nem elég. Különben:
-    (a) `beagyazott`: a forrás alakja áll a csere után is (héber betűvel határos futam, a csere szándékosan kihagyja):
-    szándékos, NEM hibaszám (külön sorban kiírva); (b) `atrendezett`: egyik alak sem áll (a fordítás átrendezte vagy
-    szétírta a futamot): ez a hibaszám. `hu_ut`, `jav_ut`: másik tábla (méréshez); alap: `adat/bdb_szakasz_hu.tsv`,
-    `adat/bdb_forras_javitas.tsv`. Visszatérés: (atrendezett szám, None, példák legfeljebb 3, „Strong|sorszam: forrás_alak”)."""
+def szamol_heber_sorrend_magyar_atrendez(hu_ut=None, en_ut=None):
+    """HEBER-SORREND-MAGYAR-ATRENDEZ: az adatban mér (az import naplóját és javítótáblát nem olvas). Mit mér: azokat a
+    magyar szakaszsorbeli (`adat/bdb_szakasz_hu.tsv` `szoveg_hu`) héber futamokat (legalább 2 szó; `heber_futamok`), amelyek
+    ugyanazon Strong angol szakaszszövegében (`adat/bdb_szakaszok.tsv` `jel` + `szoveg`) egyetlen futamban sem állnak ebben a
+    sorrendben, de egy futam ugyanennyi egymás utáni szava pontosan ugyanazokat a szavakat más sorrendben tartalmazza
+    (a fordítás átrendezte a héber futamot). Visszatérés: (találatszám, None, példák legfeljebb 3, „Strong|sorszam: futam”).
+    `hu_ut`, `en_ut`: másik tábla (méréshez)."""
     import collections
-    import unicodedata
-    import bdb_rovidites
-
-    def nfd(z):
-        return unicodedata.normalize('NFD', z)
 
     def tabla(ut):
         sorok = tsv_sorok(ut)  # a `#` sorok kimaradnak; az első megmaradt sor a fejléc
         fej = sorok[0]
         return [dict(zip(fej, s)) for s in sorok[1:]]
 
-    jav = [r for r in tabla(jav_ut or os.path.join(ADAT, 'bdb_forras_javitas.tsv'))
-           if r.get('hiba') == 'heber_sorrend' and r.get('allapot') == 'javitva']
-    # A B78 (`adat/szotar_hu_javitas.tsv`) cseréi a lapgen módján, a sorrendcsere előtt (F241: a kézi javítósor, DT445)
-    sys.path.insert(0, ESZKOZOK)
-    import folt_szamlalo as FSZ
-    b78_ut = os.path.join(ADAT, 'szotar_hu_javitas.tsv')
-    b78 = FSZ.b78(GYOKER) if hu_ut is None and os.path.isfile(b78_ut) else {}
-    # a B78 kézi sora ennek az oknak a tételével (DT445): a javítósor célalakja a magyar futamra nem illik (a fordítás
-    # magyar szót tett a futamba, vagy a célalak írásjele csonka), a helyes magyar alakot a kézi sor adja: név szerint kezelt
-    # (csak az a javítósor, amelynek minden héber szava a kézi sor hibás alakjában áll; a szakasz többi futama nem)
-    def heber_szavak(z):
-        return {w for w in (re.sub(r'[^\u05d0-\u05ea]', '', x) for x in z.split()) if w}
-
-    kezi = collections.defaultdict(list)
-    for r in (tabla(b78_ut) if b78 else []):
-        if r.get('szotar') == 'BDB' and r.get('tetel') == 'HEBER-SORREND-MAGYAR-ATRENDEZ':
-            kezi[(r['strong'], r['kulcs'])].append(heber_szavak(r['hibas_alak']))
-
-    def kezi_e(r):
-        f = heber_szavak(r['forras_alak'])
-        return bool(f) and any(f <= h for h in kezi.get((r['strong'], r.get('sorszam', '')), ()))
-    hu = collections.defaultdict(str)
+    angol = collections.defaultdict(list)
+    for r in tabla(en_ut or os.path.join(ADAT, 'bdb_szakaszok.tsv')):
+        angol[r['strong']].extend(heber_futamok(' '.join(y for y in (r.get('jel'), r.get('szoveg')) if y)))
+    talalatok = []
     for r in tabla(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv')):
-        hu[r['strong']] += ' ' + FSZ.javit(b78, ('BDB', r['strong'], r.get('sorszam', '')), r['szoveg_hu'])
-    parok = bdb_rovidites.sorrend_javitasok(jav_ut)  # jav_ut=None: a közös gyorsítótár (valódi tábla)
-
-    def c1(z):
-        # a C1-vezérlő a javítópárban digitalizálási maradvány, a megjelenítő a magyar szövegbe nem írja ki; a „ׅ”
-        # (U+05C5) a záró zárójel hibás kódolása, a B78 (F0.81) a szövegben „)”-re javítja (`bdb_rovidites._sorrend_keres`)
-        return bdb_rovidites._C1_JEL.sub('', z).replace('\u05c5', ')')
-
-    def zj(z):
-        # hosszmegtartó változat a lefedés-vizsgálathoz (a nyom pozíciói érvényesek maradnak)
-        return z.replace('\u05c5', ')')
-
-    def beagyazott_e(a, f, j):
-        """A forrás alakjának minden előfordulása szándékos kihagyás-e: héber betűvel határos (a csere szabálya), vagy
-        a javított alak egy előfordulását átfedi (pl. H3588/8 „גַּם כִּי גַּם”). Különben (pl. két átfedő pár láncából keletkezett futam,
-        H5769/14) a csere elmaradt: hiba."""
-        jo = [(m, m + len(j)) for m in range(len(a)) if a.startswith(j, m)]
-        k = a.find(f)
-        while k >= 0:
-            e = k + len(f)
-            hatar = (k and bdb_rovidites._heber_jel(a[k - 1])) or (e < len(a) and bdb_rovidites._heber_jel(a[e]))
-            if not hatar and not any(x < e and k < y for x, y in jo):
-                return False
-            k = a.find(f, k + 1)
-        return True
-
-    csere, nyomok = {}, {}
-    atrendezett = []
-    beagyazott = 0
-    for r in jav:
-        h = hu.get(r['strong'], '')
-        if not h or kezi_e(r):
+        en = angol.get(r['strong'])
+        if not en:
             continue
-        if r['strong'] not in csere:
-            nyomok[r['strong']] = []
-            csere[r['strong']] = bdb_rovidites._sorrend_csere(h, r['strong'], parok, nyomok[r['strong']])
-        a = c1(nfd(csere[r['strong']]))
-        f, j = c1(nfd(r['forras_alak'])), c1(nfd(r['javitott_alak']))
-        if j in a and f not in a:
-            continue
-        if f not in a and _sorrend_lefedett(
-                zj(h), zj(csere[r['strong']]), [(b, e, zj(rg), zj(u), kb, ke) for b, e, rg, u, kb, ke in nyomok[r['strong']]],
-                zj(r['forras_alak']), zj(r['javitott_alak'])):
-            continue
-        if f in a and beagyazott_e(a, f, j):
-            beagyazott += 1
-        else:
-            atrendezett.append('%s|%s: %s' % (r['strong'], r['sorszam'], r['forras_alak']))
-    CSOPORT_SOROK[OK_HEBER_SORREND_MAGYAR_ATRENDEZ] = ['beagyazott (szándékos, nem hibaszám): %d' % beagyazott]
-    return len(atrendezett), None, atrendezett[:3]
+        for h in heber_futamok(r.get('szoveg_hu', '')):
+            n = len(h)
+            if n < 2 or any(e[i:i + n] == h for e in en for i in range(len(e) - n + 1)):
+                continue
+            c = collections.Counter(h)
+            if any(collections.Counter(e[i:i + n]) == c for e in en for i in range(len(e) - n + 1)):
+                talalatok.append('%s|%s: %s' % (r['strong'], r.get('sorszam', ''), ' '.join(h)))
+    return len(talalatok), None, talalatok[:3]
 
 
 # --- S9-USZ-EGYELEMU: a 9. blokk újszövetségi bevezetőjének egyelemű (n == 1) ága ---
@@ -1176,8 +1067,8 @@ def szamol_bdb_glossza_elso_alany():
 
 def szamol_bdb_maqqef_alef(gyoker=None):
     """BDB-MAQQEF-ALEF (F241-KI16-B0-10): a DictBDB.json a maqqéfet (U+05BE) egyes helyeken pont nélküli „א”-ra cseréli
-    („עַלאשֵׁם” = „עַל־שֵׁם”). Mért érték: a `bdb_szakaszok.tsv` `szoveg` oszlopára a MEGJELENÍTÉSI javítólánc
-    (`bdb_rovidites.heber_sorrend_javit`, ahogy a lexikon-generátor hívja) UTÁN a pontosan pontozott עַל, אֶל, אֶת, אֵת, מַה,
+    („עַלאשֵׁם” = „עַל־שֵׁם”). Mért érték: a `bdb_szakaszok.tsv` `szoveg` oszlopában (az adaton, ráillesztés nélkül; a
+    javítás az adatban van) a pontosan pontozott עַל, אֶל, אֶת, אֵת, מַה,
     כָל (כׇל) után (a betűk között és után legfeljebb te'am; előtte héber betű is állhat) álló, pont nélküli „א” + héber
     mássalhangzó előfordulásainak száma. A pontozatlan előtag, a más pontozású szó (כָּלִאתִי, כָּֽלְאוּ, כִּיאוֺר) és a pontozott
     „א” nem számít. A main kódján 20 (a 17 + 3: „בְּכָלאגּוֺיִם”, „כֶּסֶףאֶ֗֗֗לאתּוֺךְ”, „ויבאואֶ֗֗֗לאתּוֺךְ”), a javítás
@@ -1189,8 +1080,6 @@ def szamol_bdb_maqqef_alef(gyoker=None):
               ('כ', '\u05b8\u05c7', 'ל'))
     minta = re.compile('(?:%s)\u05d0(?=%s)' % (
         '|'.join(a + ta + '[' + v + ']' + ta + b + ta for a, v, b in szavak), betu))
-    sys.path.insert(0, ESZKOZOK)
-    import bdb_rovidites
     sorok = tsv_sorok(os.path.join(gyoker, 'adat', 'bdb_szakaszok.tsv'))
     fej = None
     db, peldak = 0, []
@@ -1201,10 +1090,34 @@ def szamol_bdb_maqqef_alef(gyoker=None):
             continue
         if len(s) <= i_szoveg:
             continue
-        szoveg = bdb_rovidites.heber_sorrend_javit(s[i_szoveg], s[i_strong])
+        szoveg = s[i_szoveg]
         for m in minta.finditer(szoveg):
             db += 1
             peldak.append('%s sz%s %s' % (s[i_strong], s[i_sor], szoveg[max(0, m.start() - 3):m.end() + 4]))
+    return db, None, peldak[:3]
+
+
+# --- BDB-IRASJEL-MARADEK: kettőzött írásjel a magyar BDB-szakaszszövegben ---
+OK_BDB_IRASJEL_MARADEK = 'BDB-IRASJEL-MARADEK'
+_IRASJEL_FUTAM = re.compile('[,;](?:[ \u200e\u200f]*[,;])+')
+
+
+def szamol_bdb_irasjel_maradek(hu_ut=None):
+    """BDB-IRASJEL-MARADEK (F241-KI23.9): a `bdb_szakasz_hu.tsv` `szoveg_hu` oszlopában a vessző és a pontosvessző
+    közvetlen (legfeljebb szóközzel, irányjellel elválasztott) „,;”, „, ;”, „;,”, „; ,” találkozásainak száma: egy
+    kiesett rész (szó, idegen írású alak) utáni maradék írásjel. A két azonos jel (`,,`, `;;`) nem számít, csak a
+    vegyes pár; a „[…]” jellel jelölt kihagyás nem találat, mert a jel a két írásjel között áll. A forrásból örökölt
+    (az angol `bdb_szakaszok.tsv`-ben is meglévő) helyet is számolja: az is a lapra kerül. A megjelenítéskori javítást
+    (`szotar_hu_javitas.tsv`) nem alkalmazza. `hu_ut`: másik tábla (a javítás előtti állapot méréséhez)."""
+    sorok = tsv_sorok(hu_ut or os.path.join(ADAT, 'bdb_szakasz_hu.tsv'))
+    fej = sorok[0]
+    i_strong, i_sor, i_hu = fej.index('strong'), fej.index('sorszam'), fej.index('szoveg_hu')
+    db, peldak = 0, []
+    for s in sorok[1:]:
+        for m in _IRASJEL_FUTAM.finditer(s[i_hu]):  # egy írásjelfutam („; , ,”) egy találat
+            if ',' in m.group() and ';' in m.group():
+                db += 1
+                peldak.append('%s|%s: %s' % (s[i_strong], s[i_sor], s[i_hu][max(0, m.start() - 15):m.end() + 5]))
     return db, None, peldak[:3]
 
 
@@ -1224,6 +1137,7 @@ REGISZTER = {
     OK_S9_USZ_EGYELEMU: szamol_s9_usz_egyelemu,
     OK_BDB_GLOSSZA_ELSO_ALANY: szamol_bdb_glossza_elso_alany,
     OK_BDB_MAQQEF_ALEF: szamol_bdb_maqqef_alef,
+    OK_BDB_IRASJEL_MARADEK: szamol_bdb_irasjel_maradek,
 }
 
 

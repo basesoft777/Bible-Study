@@ -49,9 +49,11 @@ LEXIKON_CIM_HU = 'Biblia-Lexikon'
 LEXIKON_CIM_EN = 'Bible Lexicon'
 SZERZO = 'Demeter Tamás'
 ORCID = '0009-0005-9254-9731'
-DOI_MAG = '10.5281/zenodo.24141612'
-DOI_KAROLI_STRONG = '10.5281/zenodo.24141884'
-DOI_KAROLI_MODERN = '10.5281/zenodo.24141950'     # a modernizált Károli – Strong lefoglalt DOI-ja (F174, 2026-11-11)
+# A három csomag összesítő (concept) DOI-ja, egy helyen (N-F175f, F241-KI25.1): minden idézési hely ezt adja, a verzió-DOI
+# (24141612, 24141884, 24141950) kódban nem áll. A két Károli-export és a `lexikon_general` innen veszi.
+DOI_MAG = '10.5281/zenodo.24141611'
+DOI_KAROLI_STRONG = '10.5281/zenodo.24141883'
+DOI_KAROLI_MODERN = '10.5281/zenodo.24141949'
 DOMAIN = 'biblialex.org'
 KANONIKUS_HELY = 'https://doi.org/' + DOI_MAG
 NYERS_HELYORZO = re.compile(r'\[A LEXIKON CÍME\]|\[HELYŐRZŐ[^\]]*\]|<[A-Z_]+_URL>')

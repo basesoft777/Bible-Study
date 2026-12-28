@@ -1,0 +1,7 @@
+# Valószínűleg hamis „[…]” jelek, amelyek folyamatos Sefaria-hely híján mégis bekerültek (F241-KI23.9).
+strong	szakasz	ok
+H6307	3	a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-27924, kivétel volt: a vak mintában hamis jel)
+H7479	2	a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-33758, kivétel volt: azonos szerkezetű hely („above” / „Schw”): nincs kiesett szó)
+H7507	2	a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-33881, kivétel volt: azonos szerkezetű hely („above” / „Schw”): nincs kiesett szó)
+H7559	4	a jel_igen_eset.tsv idézete a H7560 (arámi) szócikké, nem a helyé; a jel visszakerült (bdb_pr-34063, kivétel volt: azonos szerkezetű hely („above” / „Schw”): nincs kiesett szó)
+H9004	5	a helynek nincs Sefaria-szócikke; a jel visszakerült (bdb_pr-37920, kivétel volt: a vak mintában hamis jel)

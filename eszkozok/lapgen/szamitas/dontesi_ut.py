@@ -96,7 +96,7 @@ def szamit(korny):
     def lancszo(strong):
         if strong not in lancszavak:
             szo = kiejtes.szotari(strong, versek)
-            magyar = jelentes.magyar(strong)
+            magyar = jelentes.magyar(strong, versek)
             lancszavak[strong] = LancSzo(
                 strong=strong,
                 alak=idezet(html_ben(szo.alak)) if szo is not None else None,

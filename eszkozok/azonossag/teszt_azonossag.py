@@ -178,12 +178,18 @@ def negy_szam(lanc, elobb=None, gyoker=REPO, mero_fn=None, minoseg=None, olvaso_
 
 
 def azonossag(lista):
-    e = mero(REPO, {'azonossag': True})['azonossag']
+    ki = mero(REPO, {'azonossag': True})
+    e, vizsgalt, renderhiba = ki['azonossag'], ki.get('vizsgalt', {}), ki.get('renderhiba', {})
+    if not vizsgalt.get('Thayer') or not vizsgalt.get('BDB'):
+        print('BUKÁS: 0 vizsgált szakasz: %r' % vizsgalt)
+        return 1
     osszes = 0
     for szotar in ('Thayer', 'BDB'):
         sorok = e[szotar]
         osszes += len(sorok)
-        print('%s: %d eltérő szakasz (cikk magyar ≠ olvasó magyar)' % (szotar, len(sorok)))
+        hibak = ', '.join('%s %d/%d' % (k, v[0], v[1]) for k, v in sorted(renderhiba.items()) if szotar in k)
+        print('%s: %d eltérő szakasz (cikk magyar ≠ olvasó magyar); vizsgált: %d; renderelési hiba: %s'
+              % (szotar, len(sorok), vizsgalt[szotar], hibak or '0'))
         print('  ebből a cikkből hiányzik: %d; az olvasóból hiányzik: %d; mindkettőben áll, de más: %d'
               % (sum(1 for x in sorok if not x[2]), sum(1 for x in sorok if x[2] is not None and not x[3]),
                  sum(1 for x in sorok if x[2] and x[3])))

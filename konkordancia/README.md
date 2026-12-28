@@ -66,14 +66,14 @@ a Jób 40 korábbi +5-ös eltolása és a többi fejezethatár-/fejezeten belül
 
 ## `Karoli_versmegfeleltetes.tsv` — Károli↔KJV(↔MT) verskulcs; az `osztaly` és az `igehely_mt` jelentése (F117, DT-F117e)
 
-Generált tábla (`naplok/KAROLI_KK4_tabla_veglegesit.py`; kézzel nem szerkesztendő). Az `osztaly` és az `igehely_mt` együtt olvasandó:
+Generált tábla (`naplok/KAROLI_KK4_tabla_veglegesit.py`; kézzel nem szerkesztendő). **Az üres `igehely_mt` jelentése (F241-KI23.13):** a héber (MT) vers száma **igazoltan azonos** a Károli-számmal. A 23 204 ÓSZ-sorból 20 329 üres, ebből 20 328 igazolt (lista: `naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv`); egyetlen kivétel a Neh 7:68, amelynek üres mezője nyitott. Az összevont verseknél az azonosság csak az első MT-versre áll (`osszevont_versek.tsv`, ugyanott). Az `osztaly` és az `igehely_mt` együtt olvasandó:
 
-- `KJV`: a Károli-vers száma a KJV-szám (`igehely_kjv`); az `igehely_mt` üres.
+- `KJV`: a Károli-vers száma a KJV-szám (`igehely_kjv`); az `igehely_mt` üres, tehát az MT-szám is ez.
 - `MT`: a Károli-vers száma az MT-szám (`igehely_mt` = a Károli-szám); az `igehely_kjv` ettől eltérhet.
-- `KEZI`: kézi pár; az `igehely_mt` hagyományosan üres.
+- `KEZI`: kézi pár; az `igehely_mt` 1188 sorban kitöltött, 128-ban üres (jelentése fent).
 - **Új kombináció (F117, DT-F117e):** `KEZI` **kitöltött** `igehely_mt`-vel = a Károli-szám eltér a KJV-től **és** az MT-től is; az `igehely_kjv` a versenkénti szöveg-összevetésből (`naplok/F117_itelet.tsv`), az `igehely_mt` a TAHOT↔Macula-MT levezetésből (`naplok/F117_mt_levezetes.tsv`) jön, `forras=szoveg_osszevetes_f117`. Ilyen sor 174 van (pl. Hós 2, Ézs 3, Jób 17, Én 5:17–6:10). Aki eddig a `KEZI` sorban üres `igehely_mt`-t feltételezett, a kitöltött értéket használja elsőbbséggel (a fogyasztók ellenőrzése: F117 4.6).
 
-- **F146 (DT-F146b):** a Jóel Károli 2:28–3:21 = MT 3:1–4:21 (26 sor) is `KEZI` kitöltött `igehely_mt`-vel, `forras=macula_mt_f146`; itt a Károli-szám **azonos** a KJV-számmal, csak az MT tér el (Károli = KJV ≠ MT). Az `igehely_mt` a TAHOT↔Macula-MT mérésből (`naplok/F146_mt_felmeres.tsv`), KJV-tanúval (`naplok/F146_joel_kjv_tanu.py`). A felmérés további 956 igazolt Károli = KJV ≠ MT vagy Károli ≠ KJV = MT sora (pl. Mal 4, Jób 41, Neh 4/10, 1Krón 6) még üres `igehely_mt`-vel áll: N-F146a.
+- **F146 (DT-F146b):** a Jóel Károli 2:28–3:21 = MT 3:1–4:21 (26 sor) is `KEZI` kitöltött `igehely_mt`-vel, `forras=macula_mt_f146`; itt a Károli-szám **azonos** a KJV-számmal, csak az MT tér el (Károli = KJV ≠ MT). Az `igehely_mt` a TAHOT↔Macula-MT mérésből (`naplok/F146_mt_felmeres.tsv`), KJV-tanúval (`naplok/F146_joel_kjv_tanu.py`). A felmérésben még üresen álló, eltérő számozású sorokat (pl. Mal 4, Jób 41, Neh 4/10, 1Krón 6) a KI23.13 töltötte ki: 924 hibás vagy hiányzó MT-szám javítva, két tanúval (`naplok/F241_KI23_13_jelentes.md`).
 
 A javított sorok verziózott kézi bemenete a `Karoli_versmegfeleltetes_javitas.tsv` (372 sor: F117 346, F146 26; soronkénti proveniencia), az alkalmazó modul az `eszkozok/versmegf_javitas.py` (halmaz-őrrel). Ismert korlát: a KJV-oldalt a szöveg-összevetés csak a Strong-címkézett szavakból olvasta (`KJV_Strongs_teljes.tsv`); a versfélen, mondathatáron vagy fejezetváltón múló 28 ítélet a teljes KJV-szövegen újraellenőrizendő (N-F117c).
 

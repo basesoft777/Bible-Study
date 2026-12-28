@@ -66,3 +66,10 @@ származtatott sor nem hely. A cellát a napló `alap` commitjából játssza vi
   megjelenítésében sem állt).
 - A `--hely` és a próbahelyek a hivatkozást darabszámmal keresik a szócikkben, nem a konkrét mondatban.
 - Nem igazolja, hogy a `helyes` tartalmilag helyes: azt a tanú és a tanúkapu dolga.
+
+## Hibatűrés (KI23.9)
+
+- Ha a renderelés egy fajtában (cikk, olvasó, nyers réteg, azonosságpróba) a próbált elemek több mint 1%-án kivételt
+  dob, a mérő nem ad számot, és 3-as kóddal áll meg; a hívó nem nulla kóddal bukik.
+- 1% alatt a hibák száma a szám mellett áll (`renderelési hiba`, `nem renderelhető szócikk`).
+- 0 vizsgált elem hiba.

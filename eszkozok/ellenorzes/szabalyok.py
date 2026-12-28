@@ -1128,11 +1128,11 @@ def _e19_szakaszlista(szotar, strong, cache):
                 szak = cache['Thayer'].szakaszok(strong, tabla, os.path.join(ADAT, 'thayer_forras_javitas.tsv'))
                 keszlet = szak
         elif szotar == 'BDB':
-            tabla, jav = os.path.join(ADAT, 'bdb_szakaszok.tsv'), os.path.join(ADAT, 'bdb_forras_javitas.tsv')
-            if os.path.exists(tabla) and os.path.exists(jav):
+            tabla = os.path.join(ADAT, 'bdb_szakaszok.tsv')
+            if os.path.exists(tabla):
                 if 'BDB' not in cache:
                     cache['BDB'] = _e19_modul('szakasz_bemenet_e19', 'bdb_jelolt/szakasz_bemenet.py')
-                keszlet = cache['BDB'].szakaszok(strong, tabla, jav)
+                keszlet = cache['BDB'].szakaszok(strong, tabla)
     except ValueError:
         keszlet = None
     cache[kulcs] = keszlet
@@ -5519,8 +5519,8 @@ SZABALY_LEIRAS['E56'] = ('lapszintű hibaszám kapu (F241-KI16.4, D53): ha a dif
                          'kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma '
                          'nőtt a `futtat.py` diff-alapjához képest (ha a mérő az alap óta változott, az alap lapjain az új mérővel '
                          'újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; '
-                         'hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) '
-                         'találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
+                         'hiányzó vagy hibás újramérés: HIBA); F4 kész ok a nulla-mérce négy lapján (HAMART-001, ISTENTISZT-001, '
+                         'TEREMT-001, ANTROP-001) találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
                          'szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
                          '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 '
                          'nem `teljes` hatókörű a számláló')

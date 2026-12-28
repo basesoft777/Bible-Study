@@ -187,7 +187,7 @@ A forrás a „ψ” jelet több száz helyen az előző könyvnévre oldotta fe
 - **6 szöveges pótlás** a fő tábla végére (H1753, H3367, H3848, H6433, H7560, H8065), a régi sorok bájtra azonosak (a teszt az `origin/main` ellen ellenőrzi).
 - Jelölt marad: H0004, H3769, H5013. A `BDB_strong_alias_elvetett.tsv` változatlan.
 
-**FIGYELEM.** A `bdb_strong_potlas.py --alias` a `BDB_strong_alias.tsv`-t és a `BDB_strong_alias_elvetett.tsv`-t **nulláról újragenerálja**, ezért újrafuttatva **letörölné a 164 új arámi alias-sort**. Amíg a szkript nem őrzi meg őket (N-F72a, nyitott tétel), az `--alias` futtatása után a `bdb_aram_beemeles.py --m2 --jovahagyva` újra kell hogy fusson (a szkript idempotens: a saját, `bdb_aram_beemeles.py` proveniencia-jelű sorokat újraépíti, a fő táblában a 6 sor már meglévő voltát felismeri).
+**FIGYELEM.** A `bdb_strong_potlas.py --alias` a saját 296 alias-sorát és a `BDB_strong_alias_elvetett.tsv`-t újraszámolja; a `BDB_strong_alias.tsv` más eszköztől származó sorait, köztük a **164 arámi alias-sort**, bájtra megtartja (N-F72a, lezárva), és kulcsütközésnél írás nélkül megáll. Utána a `bdb_aram_beemeles.py --m2` futtatása nem kell. Az elvetett lista az újrafuttatáskor 233-ról 227 sorra csökken: a fenti 6 szöveges pótlás kiesik belőle, mert azóta saját soruk van a fő táblában. Emiatt utána a `bdb_aram_potlas.py --m1` a `BDB_aram_potlas.tsv`-ből is kihagyná ezt a 6 sort, ezért az `--alias` után ne futtasd újra.
 
 ## Kiesett rokon nyelvi szavak jelölése (F240.L8, 2026-11-30; L8-D1)
 

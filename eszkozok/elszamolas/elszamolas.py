@@ -22,6 +22,9 @@ REPO = os.path.dirname(os.path.dirname(ITT))
 sys.path.insert(0, os.path.join(REPO, 'eszkozok', 'azonossag'))
 import elemzo  # noqa: E402
 import itelet  # noqa: E402
+sys.path.append(os.path.join(REPO, 'eszkozok'))      # a végére: az azonosság-modulokat ne árnyékolja
+# Név szerint megszűnt segédtábla: tábla -> az utódok útvonalai. Egy helyen áll, a folt-kapuban.
+from folt_kapu import MEGSZUNT_TABLAK  # noqa: E402
 
 KI_MAPPA = 'naplok/ELSZAMOLAS_meres'
 RETEGEK = itelet.RETEGEK
@@ -40,6 +43,8 @@ FAJTAK = ('hiba', 'nem_igazolt', 'vak_mintara', 'nem_hiba', 'eldontetlen', 'elve
 NYITOTT_HIBA = ('hiba', 'nem_igazolt', 'vak_mintara')    # ezeket teheti egy magasabb rangú `ellentmondas` ellentmondássá
 AZONOS_VIZSGALT = ('hiba', 'nem_igazolt', 'vak_mintara', 'mar_kezelt')  # ezeknél számít, ha a javaslat a régi érték
 BDB_LANCOK = ('bdb_igehely', 'bdb_szorend', 'bdb_betu')
+# profilok, ahol a `hiba` a javítás be nem írásának okából jön, nem ítéletből: ott a régi igehely maga dönt (`regi_hely_jo`)
+REGI_HELY_VIZSGALT = ('bdb_kihagyott',)
 # a Károli-ítéletek bevitele előtti állapot: az itt már az ítélt lemmán álló alak nem hiba és nem bevitt
 KAROLI_ELOTTE = '6237b632c^'
 KAROLI_TABLA = 'adat/szoto/karoli_szotari_alak.tsv'
@@ -151,6 +156,31 @@ def strong_alak(s):
     return '%s%04d%s' % (m.group(1), int(m.group(2)), m.group(3)) if m else (s or '').strip()
 
 
+# A segédtábla, amely jogosan állhat csak fejléccel (tábla -> miért). Általános engedmény nincs; 0 bájt itt is hiba.
+CSAK_FEJLECES_LEHET = {
+    'adat/sece_javitas.tsv': 'a KI23.2 (6b5603f63) a 107 SECE-javítást az adatba írta, a javítóréteg kiürült',
+}
+
+
+def kotelezo_tsv(gyoker, rel):
+    """(fejléc, sorok) a kötelező segédtáblából. A hiányzó, az üres és a csak fejléces fájl hiba: a hiány nem nulla sor."""
+    ut = os.path.join(gyoker, rel)
+    if not os.path.isfile(ut):
+        raise FileNotFoundError('hiányzó tábla: %s (%s); a hiány nem nulla sor. Csak a forrásadatba olvasztott tábla '
+                                'hiányozhat, név szerint (MEGSZUNT_TABLAK)' % (rel, gyoker))
+    fej, sorok = tsv_tabla(ut)
+    if not fej:
+        raise ValueError('üres tábla, fejléc sincs: %s (%s)' % (rel, gyoker))
+    if not sorok and rel not in CSAK_FEJLECES_LEHET:
+        raise ValueError('csak fejléces tábla, adatsor nélkül: %s (%s)' % (rel, gyoker))
+    return fej, sorok
+
+
+def kotelezo_dict(gyoker, rel):
+    fej, sorok = kotelezo_tsv(gyoker, rel)
+    return [dict(zip(fej, m + [''] * (len(fej) - len(m)))) for _n, m in sorok]
+
+
 class Kornyezet:
     """A segédtáblák a `@` függvényekhez; lustán."""
 
@@ -162,8 +192,16 @@ class Kornyezet:
         return os.path.join(self.gy, rel)
 
     def tabla(self, rel):
+        """A tábla sorai (`kotelezo_tsv`). Csak a `MEGSZUNT_TABLAK` eleme hiányozhat, ha minden utódja adatsorral áll."""
         if rel not in self._m:
-            self._m[rel] = tsv_dict(self.ut(rel)) if os.path.isfile(self.ut(rel)) else []
+            if rel in MEGSZUNT_TABLAK and not os.path.isfile(self.ut(rel)):
+                for utod in MEGSZUNT_TABLAK[rel]:
+                    kotelezo_tsv(self.gy, utod)
+                print('JELZÉS: %s megszűnt, 0 sorral számol; a tartalma beolvadt: %s [%s]'
+                      % (rel, ', '.join(MEGSZUNT_TABLAK[rel]), self.gy), file=sys.stderr)
+                self._m[rel] = []
+            else:
+                self._m[rel] = kotelezo_dict(self.gy, rel)
         return self._m[rel]
 
     def index(self, rel, oszlopok, ertek):
@@ -187,6 +225,8 @@ class Kornyezet:
                     fej = (m.index('alak'), m.index('szotari_alak'))
                     continue
                 d[m[fej[0]]] = m[fej[1]]
+            if not d:
+                raise ValueError('csak fejléces vagy üres tábla: %s@%s' % (KAROLI_TABLA, KAROLI_ELOTTE))
             self._m['karoli_regi'] = d
         return self._m['karoli_regi']
 
@@ -230,7 +270,7 @@ class Kornyezet:
     def lsj(self, strong):
         """(ma, helyes) töredék az LSJ javítósorából: a régi és az új szöveg első eltérő szavai."""
         if 'lsj' not in self._m:
-            fej, sorok = tsv_tabla(self.ut('konkordancia/LSJ_teljes.tsv'))
+            fej, sorok = kotelezo_tsv(self.gy, 'konkordancia/LSJ_teljes.tsv')
             i, s = fej.index('Strong_padded'), fej.index('Teljes_szocikk')
             nyers = {}
             for _n, m in sorok:
@@ -414,6 +454,8 @@ def sorok_egy_tablabol(rel, prof, rang, ctx, gyoker):
                 s.fajta = 'vak_mintara'
         if s.fajta in AZONOS_VIZSGALT and azonos_a_regivel(s, ctx):
             s.fajta, s.indok = 'nem_hiba', 'a javaslat a javítás előtti érték: nincs mit javítani'
+        if s.fajta == 'hiba' and s.profil in REGI_HELY_VIZSGALT and regi_hely_jo(s, ctx):
+            s.fajta, s.indok = 'nem_hiba', 'a régi igehely a héber számozásban létezik, és a Strong-szó ott áll'
         if prof.get('szakasz'):
             n = c.get(prof['szakasz'], '').strip()
             s.szakasz = n if n.isdigit() else ''
@@ -425,6 +467,17 @@ def sorok_egy_tablabol(rel, prof, rang, ctx, gyoker):
         s.elofajta = s.fajta
         ki.append(s)
     return ki
+
+
+def regi_hely_jo(s, ctx):
+    """A `ma` igehely verse a héber (Macula, MT) számozásban létezik, és ott a sor Strong-szava áll: a mai hivatkozás jó."""
+    c = elemzo.cel_hivatkozas(s.ma)
+    if not c:
+        return False
+    import bdb_konyv_javit as K
+    if 'macula' not in ctx._m:
+        ctx._m['macula'] = K.macula_betolt()[1]
+    return K.strong_szam(s.strong) in ctx._m['macula'].get(c[0], ())
 
 
 def azonos_a_regivel(s, ctx):

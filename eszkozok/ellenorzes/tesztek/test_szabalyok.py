@@ -736,8 +736,6 @@ class E19SzakaszTeszt(unittest.TestCase):
         "H0001\tBDB17\t1\tcim\tcim\t\tH1. ab\tegyezik\n"
         "H0001\tBDB17\t2\t-/1/-\tpoint\t1\tfather\tegyezik\n"
     )
-    BDB_JAV = ("# GENERALT: teszt\n# forras: teszt\n"
-               "strong\tsorszam\tbdb_id\thiba\tszo_sorszam\telofordulas\tforras_alak\tjavitott_alak\tallapot\n")
 
     @staticmethod
     def _sz(szotar, strong, entry, n, allapot='sonnet'):
@@ -751,7 +749,6 @@ class E19SzakaszTeszt(unittest.TestCase):
                 _ir(gy, 'adat/thayer_szakaszok.tsv', self.THAYER)
             if bdb:
                 _ir(gy, 'adat/bdb_szakaszok.tsv', self.BDB)
-                _ir(gy, 'adat/bdb_forras_javitas.tsv', self.BDB_JAV)
             return SZ.e19_szotari_forditas_hiany(list(fajlok))
 
     def _teljes_ot(self):

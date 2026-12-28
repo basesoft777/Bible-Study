@@ -19,6 +19,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -64,6 +65,27 @@ def modosit(gyoker, fajl, fn):
     ki = sorok[:i + 1] + ['\t'.join(r) for r in adat if r != ['']]
     with open(p, 'w', encoding='utf-8', newline='') as f:
         f.write('\n'.join(ki) + '\n')
+
+
+MINTA_ID = 'MINTA-999'          # nem létező motívum: soha nem befagyasztott
+
+
+def minta_ressorok(LG):
+    """A minta-motívum teljes rés-készlete: mind `adat` forrású, rögzített mondattal; a fejlécek az éles tábla szerint."""
+    fejlec = {res: s['fejlec'] for (_id, res), s in LG.res_forras_sorok().items()}
+    return [{'id': MINTA_ID, 'res': res, 'fejlec': fejlec[res], 'forras': 'adat', 'tanulmany': 'Mintamondat: %s.' % res}
+            for res in LG.RES_SORREND]
+
+
+def minta_lap(gyoker, LG, sorok):
+    """A `sorok` szerint kitöltött lexikonlap a `gyoker` alatt, a generátor szakaszhatáraival."""
+    res = {s['res']: s for s in sorok}
+    ki = ['# Minta']
+    for fajta, ertek in LG._BOUNDARY_SLOTS:
+        ki += [ertek] if fajta == 'lit' else [res[ertek]['fejlec'], res[ertek]['tanulmany']]
+    os.makedirs(os.path.join(gyoker, 'lexikon'))
+    with open(os.path.join(gyoker, 'lexikon', '%s_TUDOMANYOS.md' % MINTA_ID), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n\n'.join(ki) + '\n')
 
 
 def sertett_szabalyok(sertesek):
@@ -192,16 +214,31 @@ class Negativ(unittest.TestCase):
         self.futtat(m, '10')
 
     def test_11_res_forras_egyezes(self):
-        # a 11. szabály a befagyasztott lapot kihagyja (F212.3): a mutáció az első nem befagyasztott, nem `lap` forrású sorra kerül
-        import lap_befagyasztas as LB
-        fagy = LB.befagyasztott_idk()
+        # a 11. szabály a befagyasztott lapot kihagyja (F212.3), és ma mind a 9 motívum befagyasztott: a mérés saját,
+        # nem létező motívum réssoraira és ideiglenes lapjára fut (az éles tábla és lap nem kell hozzá)
+        def futas(rontott):
+            tmp = tempfile.mkdtemp()
+            try:
+                masolat(tmp)
+                sorok = minta_ressorok(LG)
+                minta_lap(tmp, LG, sorok)
+                if rontott:
+                    sorok = [dict(s, tanulmany='Más mondat.') if s['res'] == 'ertelmezes' else s for s in sorok]
+                modosit(tmp, 'res_forras.tsv',
+                        lambda f, r: r.__setitem__(slice(None), [[s[c] for c in f] for s in sorok]))
+                cache = {(s['id'], s['res']): s for s in sorok}
+                with mock.patch.object(E, 'ROOT', tmp), mock.patch.object(LG, '_res_forras_cache', cache):
+                    return next(s for s in S.integritas(os.path.join(tmp, 'adat'))[0] if s.cim.startswith('11.'))
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
 
-        def m(t):
-            def fn(f, r):
-                sor = next(x for x in r if len(x) == len(f) and x[f.index('id')] not in fagy and x[f.index('forras')] != 'lap')
-                sor[f.index('tanulmany')] = 'tematikus_lezart/NINCS_ILYEN.md'
-            modosit(t, 'res_forras.tsv', fn)
-        self.futtat(m, '11')
+        import lexikon_general as LG
+        self.assertNotIn(MINTA_ID, LG.BEFAGYASZTOTT)
+        jo = futas(False)
+        self.assertEqual(jo.verdict, 'RENDBEN', jo.sor_szoveg())
+        rossz = futas(True)
+        self.assertEqual(rossz.verdict.split(' ', 1)[0], 'SÉRTÉS', rossz.sor_szoveg())
+        self.assertEqual(rossz.peldak, ['%s / ertelmezes -- eltér a tábla + tanulmány szerint elvárttól' % MINTA_ID])
 
     def test_az_epites_a_10_szabaly_serteskor_is_megall(self):
         tmp = tempfile.mkdtemp()

@@ -293,7 +293,7 @@ class _Forrasok:
 
     def jelentes(self, strong):
         """A szó rövid jelentése az egy glossza-úton (GK-16); a hiányt és az elavulást az állapot gyűjti."""
-        rovid = self.rovid.jelentes(strong)
+        rovid = self.rovid.jelentes(strong, self.versek)
         if rovid.magyar is None and rovid.angol is not None:
             self.allapot.jelez(ForditasFajta.HIANYZIK, konfig.SZOTAR_ROVID, strong, konfig.MEZO_ROVID_JELENTES)
         if rovid.elavult:
@@ -592,6 +592,7 @@ def _kartyak(f, sajat, heber):
         else:
             kartyak.append(kartya_lap.thayer_kartya(k, strong, dict.fromkeys(kut), versek))
             elavult_jelez(f.allapot, strong, kartyak[-1])
+    f.b.takaritas.extend((kk.strong.kod, kk.szotar, jel, t) for kk in kartyak for jel, t in kk.takaritas)
     kartya_lap.kiejtes_menet(kartyak, latott, f.kiejtes.szoveg_heber_kiejtes if heber
                              else f.kiejtes.szoveg_kartya_kiejtes_gorog,
                              bdb_jelek.b84_bdb_jelek(f.b) if heber else ())

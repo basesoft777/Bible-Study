@@ -1,0 +1,42 @@
+# Lépésenként a négy szám, az olvasói összevetés és a szál saját ellenőrzői. `{elotte}`: a lépés előtti fa; `{alap}`: a lépés előtti commit; `{b_adat}`: a B beírásának commitja; `{ki}`: munkamappa. `kotelezo`: a 0 kód is kell; `vart_minta`: a kimenetben ennek állnia kell („-”: csak a kód számít)
+lepes	nev	parancs	kotelezo	vart_minta
+a	negy.lsj	naplok/BEOLVASZTAS/foproba/negy.py lsj	igen	NÉGY SZÁM lsj: OK;.*249/249
+a	negy.lsj_uritett	naplok/BEOLVASZTAS/foproba/negy.py lsj_uritett	igen	NÉGY SZÁM lsj_uritett: OK;.*641/641
+a	negy.lxx	naplok/BEOLVASZTAS/foproba/negy.py lxx	igen	NÉGY SZÁM lxx: OK;.*89/89
+a	negy.lxx_hid	naplok/BEOLVASZTAS/foproba/negy.py lxx_hid	igen	NÉGY SZÁM lxx_hid: OK;.*2/2
+a	negy.karoli_kh	naplok/BEOLVASZTAS/foproba/negy.py karoli_kh	igen	NÉGY SZÁM karoli_kh: OK;.*13732/13732
+a	olvaso	naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py --elotte {elotte} --utana . --ki {ki}	igen	romlott hely: 0\b
+a	sornaplo_vissza	naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py	igen	-
+a	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes a	igen	eltérő 0
+b	negy.thayer	naplok/BEOLVASZTAS/foproba/negy.py thayer	nem	angol 517/656.*3316/3316.*3238/3285.*3275/3414
+b	olvaso	naplok/BEOLVASZTAS/thayer/osszevet_thayer.py --alap {alap} --ki {ki} --gyoker .	igen	romlott hely: 0\b
+b	versszam_tabla	naplok/BEOLVASZTAS/thayer/versszam_tabla.py --ellenoriz	igen	-
+b	vers_jelentes	eszkozok/thayer_jelolt/vers_jelentes.py --ellenoriz	igen	-
+b	kapu_versszam	naplok/BEOLVASZTAS/thayer/kapu_versszam.py --alap {b_adat}	igen	-
+b	forras_javit	eszkozok/thayer_jelolt/forras_javit.py --ellenoriz	igen	-
+b	kivett_javitosorok	naplok/BEOLVASZTAS/thayer/kivett_javitosorok.py --alap {alap}	igen	hiányzik:? 0\b
+b	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes b	igen	eltérő 0
+c	negy.bdb_igehely	naplok/BEOLVASZTAS/foproba/negy.py bdb_igehely	nem	angol 6052/6067.*magyar 6053/6067.*1050/1057.*8674/8854
+c	olvaso	naplok/BEOLVASZTAS/bdb_igehely/osszevet_ki235.py --alap {alap} --ki {ki}	igen	romló hely: en 0, hu 0\); besorolás nélkül: 0
+c	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py c --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
+c	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes c	igen	eltérő 0
+jel	negy.ki23_7	naplok/BEOLVASZTAS/foproba/negy.py ki23_7	igen	NÉGY SZÁM ki23_7: OK;.*2/2
+jel	negy.ki23_7h	naplok/BEOLVASZTAS/foproba/negy.py ki23_7h	nem	1/1.*1/1.*0/0.*0/1
+jel	negy.ki23_7j	naplok/BEOLVASZTAS/foproba/negy.py ki23_7j	nem	8149/8190.*9178/9234.*0/0.*12668/13345
+jel	negy.ki23_7k	naplok/BEOLVASZTAS/foproba/negy.py ki23_7k	nem	174/174.*119/119.*0/0.*131/133
+jel	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jel --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
+jel	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes jel4	igen	eltérő 0
+adatok	negy.ki16_7	naplok/BEOLVASZTAS/foproba/negy.py ki16_7	nem	NÉGY SZÁM ki16_7:
+adatok	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py adatok --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
+adatok	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes okok	igen	eltérő 0
+ismert	negy.ismert_szotar	naplok/BEOLVASZTAS/foproba/negy.py ismert_szotar	igen	NÉGY SZÁM ismert_szotar: OK;.*angol 16/16.*magyar 16/16.*4/4.*25/25.*TBESG.*1/1
+ismert	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py ismert --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
+ismert	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes ismert	igen	eltérő 0
+jeloles	olvaso_bdb	naplok/BEOLVASZTAS/foproba/olvaso_bdb.py jeloles --elotte {elotte}	igen	új: 0; megjelenítési hiba: 0
+jeloles	sornaplo_vissza	naplok/BEOLVASZTAS/tobbi/teszt_sornaplo.py	igen	-
+jeloles	folytatas_teszt	eszkozok/teszt_bdb_folytatas.py	igen	-
+jeloles	vers_jelentes_teszt	-m unittest discover -s eszkozok/olvaso_szerver -p teszt_bdb_vers_jelentes.py -k test_regi_oszlopok_bajtra_azonosak	igen	OK
+jeloles	lenyomat	naplok/BEOLVASZTAS/foproba/allapot.py --lepes jeloles	igen	eltérő 0
+proza	resek_teszt	eszkozok/lapgen/tesztek/teszt_resek.py	igen	-
+proza	parok_ezs	eszkozok/karoli_strong/egyesit.py --konyv Ézs --ellenoriz	igen	-
+proza	adatmero	eszkozok/adatmero/adatmero.py --ok PROZA-TENY	nem	-

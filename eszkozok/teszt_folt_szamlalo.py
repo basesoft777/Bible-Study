@@ -280,10 +280,20 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
 
     def test_nulla_hiba_egy_nyitott(self):
         # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
+        # KI23.9: 200 régi (a H1004 kijavítva) és 74 név szerint nyitott hely a fő értékben: ott a kivett javítósor volt téves
         nyers = FS.ok_bdb_konyvfeloldas(GYOKER)
         self.assertEqual(FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'), set())
         fo, kivett, _ = FS.kivetel_szetvalaszt(nyers, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
-        self.assertEqual((fo, len(kivett)), ([], 201))
+
+        def lista(nev):
+            sorok = [s for s in FS.tsv(os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'bdb_pr', nev)) if not s[0].startswith('#')]
+            return [dict(zip(sorok[0], s)) for s in sorok[1:]]
+        nyitott = lista('nyitott_konyvfeloldas.tsv')
+        self.assertEqual((sorted(fo), len(kivett), len(nyitott)), (sorted(r['kulcs'] for r in nyitott), 200, 74))
+        itelet = {(r['strong'], r['kulcs'], r['hibas_alak'], r['javitott_alak'], r['ok']) for r in lista('javitotabla_besorolas.tsv')
+                  if r['osztaly'] == 'nyitott'}
+        for r in nyitott:       # mindegyik mögött soronkénti ítélet áll
+            self.assertIn((r['strong'], r['szakasz'], r['hibas_alak'], r['javitott_alak'], r['ok']), itelet)
         self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
         self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
 

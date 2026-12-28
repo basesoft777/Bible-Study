@@ -556,5 +556,5 @@ def egyezes_kapu(mondatok, szamlalo, szo_versek, motivum):
 
 
 def _glossza_f(f, strong):
-    magyar = f.rovid.jelentes(strong).magyar
+    magyar = f.rovid.jelentes(strong, f.versek).magyar
     return idezet(f.tablaban(magyar)) if magyar is not None else None
