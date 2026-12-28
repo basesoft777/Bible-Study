@@ -25,7 +25,7 @@ A hibaokok.tsv sorában utana = 0, a számláló nem ír „nyitott:” sort; a 
 ## Korlátok
 Tanúk: LXX_OS (minden fájl, a variánsok is) és Macula héber `gorog_lxx` szóigazítás, TAHOT. Az LXX_versszintu_parok az LXX_OS-ből származik, nem független. Más Septuaginta-kiadás vagy apparátus nincs a repóban. A SECE-javítótábla indoklását és a számlálót nem használtam bizonyítékként; a számlálót nem futtattam. A VPS-fába nem írtam. A mérés adat-szintű, ezért [BEFAGYASZTOTT] előtag nincs; a lapsorok a fe6822890 fa committolt HAMART-001 lapjára vonatkoznak.
 
-## A teljes, eredeti mérés sorai (a kötött mérőfájlban csak a teljességi sorok állnak, DT-F241dnn 3.)
+## A teljes, eredeti mérés sorai (a kötött mérőfájlban csak a teljességi sorok állnak, DT1371 3.)
 ```
 lap	sor	csoport	itelet	reteg	bizonyitek
 HAMART-001	H0056 ἰδού	SECE-GOROG-ELEM-TANU-NELKUL	VALÓDI	adat	konkordancia/SECE_H_teljes.tsv:57 `Greek:` listájában áll; lap: lexikon/HAMART-001_TUDOMANYOS.md:1961 (fe6822890). TAHOT 38 vers × LXX_OS: 2 együttállás (2Sám 19:1, Ez 7:12). 2Sám 19:1: ἰδού = הִנֵּה, az igét (יִּתְאַבֵּל) a πενθεῖ adja. Ez 7:12: az igét (יִתְאַבָּל) a θρηνείτω adja; Macula az ἰδού-t a הִגִּיעַ-hoz köti. Egyik sem az ige fordítása.

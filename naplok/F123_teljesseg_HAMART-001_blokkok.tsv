@@ -1,6 +1,6 @@
 # GENERÁLT: naplok/F123_HAMART2_u1_blokkok.py | scope=naplok/F123_teljesseg_HAMART-001.tsv ELTÉRÉS-sorai × TAHOT_kivonat.tsv+TAGNT_kivonat.tsv (glossza) | forras=split('\t') | ts=2026-11-03
 # F123.HAMART3.19 (2026-11-05): kivéve az egyenként beépített 5 vers (1Móz 7:4, 7:23, Sof 1:2, 1:3 a H0127, Jer 51:25 a H7843 blokkból); a vers nem lehet egyszerre előfordulás és csoport-tag (ellenoriz.py 36.)
-# F241-KI23.26 (2026-12-28, DT-F241dnm): 26 tag másik csoportban, a megnyitott héber sor szerint: 11 vers strong/H7843 → strong/H7843/szovetseges; 9 álá-vers és a 3Móz 5:1 → f212/H0423; Ézs 24:4 → f212/H0056; 4 zsoltárfelirat szotar/H7843 → szotar/H7843/H0516
+# F241-KI23.26 (2026-12-28, DT1370): 26 tag másik csoportban, a megnyitott héber sor szerint: 11 vers strong/H7843 → strong/H7843/szovetseges; 9 álá-vers és a 3Móz 5:1 → f212/H0423; Ézs 24:4 → f212/H0056; 4 zsoltárfelirat szotar/H7843 → szotar/H7843/H0516
 halo	blokk	igehely	gerinc_a_versben
 nf63e	H7451	1Kir 1:52	igen
 nf63e	H7451	1Kir 2:44	igen

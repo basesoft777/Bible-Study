@@ -140,7 +140,7 @@ A lenti „52 pár” hibás szám volt: a `bdb_pr` naplón 55 pár állt dönt�
 ### A `bdb_pr` napló
 
 - Térképsor: a 112 kimaradt sor a `bdb_pr/kisero_terkep.tsv`-ben (új `potlas` parancs): 87 listasorhoz kötve, 25 `visszavont`. A napló és az `azon_terkep.tsv` nem változott.
-- Döntéssor: mind az 55 pár sort kapott a `dontes_terkep.tsv`-ben, a sorok `indok` mezője alapján (`manual`): D76, D79, D56, D62, DT-F241kibdba, DT-F241kibdbb, DT-F241kibdbf.
+- Döntéssor: mind az 55 pár sort kapott a `dontes_terkep.tsv`-ben, a sorok `indok` mezője alapján (`manual`): D76, D79, D56, D62, DT1414, DT1415, DT1419.
 
 ### Nyitott-tábla a mai fejeken
 

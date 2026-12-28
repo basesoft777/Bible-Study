@@ -1,6 +1,6 @@
 # KI16.7 — írás nélküli előkészítés (D83): átadó
 
-**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a beírás menete és a várt számok: `FOPROBA_BEIRAS.md`. A szótári cserelista: `csere/ki16_7.tsv` (készítő: `csere_keszit.py`). A #1355 sorai a teljes régi sor szerint íródnak (`beir_1355.py`); a szerkesztő M2-döntése után mind beírható (DT-F241kelod–keloh).
+**Javítva, 2026-12-26 (D115, az egyetlen javítókör):** a beírás menete és a várt számok: `FOPROBA_BEIRAS.md`. A szótári cserelista: `csere/ki16_7.tsv` (készítő: `csere_keszit.py`). A #1355 sorai a teljes régi sor szerint íródnak (`beir_1355.py`); a szerkesztő M2-döntése után mind beírható (DT1396–keloh).
 
 **Mért lelet:** a Károli-háló 94 régi sorából 143 új sor lesz (89 a régi kulcson marad, 54 új kulcsú), 5 régi sor megszűnik. 138 sor új szövege kész, 1 sor szövege változatlan (Ján 7:49), 4 ALVIL-sor (8 vers) nyitva. Az ellenőrző: 0 hiba, 3 jelzés; a 28 bukó próba mind bukik. Az `adat/` nem változott.
 
@@ -14,7 +14,7 @@ scope=a Károli-háló 94 összesítő sora (HAMART-001, TEREMT-001, ALVIL-001) 
 
 Versek: 384 biztos, 230 bizonytalan, 1 változatlan, 8 nyitott. A régi sorok 646 verselőfordulásából 23 ismétlés esett ki; vers nem veszett el.
 
-Döntések: D77, D102 és `dontesek/uj/f241-ki16-7-elokeszites.md` (DT-F241keloa, kelob, keloc). A D102 2026-12-24-én még nem volt a gyűjtőágon, csak a kapitány iránynaplójában.
+Döntések: D77, D102 és `dontesek/uj/f241-ki16-7-elokeszites.md` (DT1393, kelob, keloc). A D102 2026-12-24-én még nem volt a gyűjtőágon, csak a kapitány iránynaplójában.
 
 ## Amit a beírónak egy commitban kell megtennie
 Bármelyik kimarad, a lap hibás címkét kap, vagy a lapgenerálás megáll.
@@ -48,6 +48,6 @@ A nyolc vers a mai szöveget tartja; csak az előtag versszáma igazodik a szűk
 - **A „biztos” gépi egyezés** (a párosítás modell-kimenet); kézi olvasás a Zsolt 10:7, az Ézs 24:4 és a Jób 41:31.
 
 ## A #1355 átvitele (`pr1355_atvitel.tsv`, 20 sor; a ⇥ a tabulátor)
-Minden régi sor bájtra egyezik a gyűjtőágéval, ütközés nincs. A három kért tábla: `jeloltek.tsv` 3 csere (1Kir 14:15–16, 2Kir 17:22–23, 1Móz 41:52), `elutasitasi_okok.tsv` 2 csere + 1 új sor, `lapgen_sablonok.tsv` 7 csere. Két függő tábla a DT-F241ksb szerint: `olvasoi_nevtabla.tsv` 3 csere + 1 új, `nyilt_kodkonyv.tsv` 2 csere + 1 új. Átviendő még: `dontesek/uj/f241-ki16-7-adat.md` (a ksb, ksd, ksg, ksj tétel), és a `teszt_f280_g1.py` 278. sorának várt szövege. A BDB- és Thayer-tételek nincsenek benne. A #1349 (próza) nem volt a feladat tárgya, és szintén nincs a gyűjtőágon.
+Minden régi sor bájtra egyezik a gyűjtőágéval, ütközés nincs. A három kért tábla: `jeloltek.tsv` 3 csere (1Kir 14:15–16, 2Kir 17:22–23, 1Móz 41:52), `elutasitasi_okok.tsv` 2 csere + 1 új sor, `lapgen_sablonok.tsv` 7 csere. Két függő tábla a DT1384 szerint: `olvasoi_nevtabla.tsv` 3 csere + 1 új, `nyilt_kodkonyv.tsv` 2 csere + 1 új. Átviendő még: `dontesek/uj/f241-ki16-7-adat.md` (a ksb, ksd, ksg, ksj tétel), és a `teszt_f280_g1.py` 278. sorának várt szövege. A BDB- és Thayer-tételek nincsenek benne. A #1349 (próza) nem volt a feladat tárgya, és szintén nincs a gyűjtőágon.
 
 Fájlok: `keszit.py` (a listák), `ellenoriz.py` (`--proba`: bukó próba). Lapgenerálás és teljes kapu nem futott.

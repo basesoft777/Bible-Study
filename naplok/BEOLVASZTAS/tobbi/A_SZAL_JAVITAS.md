@@ -258,7 +258,7 @@ Formátum (a `minta` adja): `fajl, kulcs, regi, uj, itelet, itelo, megjegyzes, l
 - Folt-átfedés: a README-rész kikerült az `a_szovegek.patch`-ből; a `proba_beiras.py` a foltokat egy bemenetben ellenőrzi és alkalmazza (mind vagy semmi). Új `AtfedoFoltok` teszt (2), a régi szkripttel bukik.
 - `lsj_forras_javit.py` docstringje a beírás utáni állapothoz igazítva (`a_szovegek.patch`).
 - `teszt_listakeszitok.py` a beírt fán bukott (a `lsj_zaras.py` a már javított javítótáblából vette a nyers Perseus-szöveget); javítva (`lsj_elotag.nyers`), utána 2/2.
-- **Döntéssorok átnevezve:** a kért „ka233a–d” végű jelölésekben betű után szám áll, ezt az E26 érvénytelennek veszi (a számkiosztás nem ismerné fel). Az új helyőrzők sorban: a → `DT-F241kaa` (G1941), b → `DT-F241kab` ((a) döntés), c → `DT-F241kac` ((b) döntés), d → `DT-F241kad` ((c) döntés). A beírt `indok`/`indoklas` szövegbe döntésszám nem kerül (E32).
+- **Döntéssorok átnevezve:** a kért „ka233a–d” végű jelölésekben betű után szám áll, ezt az E26 érvénytelennek veszi (a számkiosztás nem ismerné fel). Az új helyőrzők sorban: a → `DT1406` (G1941), b → `DT1407` ((a) döntés), c → `DT1408` ((b) döntés), d → `DT1409` ((c) döntés). A beírt `indok`/`indoklas` szövegbe döntésszám nem kerül (E32).
 
 ## Ellenőrzések a végleges állapoton (friss beírás a klónon)
 

@@ -11,7 +11,7 @@
 
 ## Hol tartott a KI23.5 (2026-12-25, este; a harmadik gazda)
 **A kapitány címe: `local_647ca963-b830-4e8a-84c8-3b6ddc8dfc5c`.** Döntések: `KI23_5_dontesek.md`, az utolsó szakasz a legfrissebb.
-- **Kész:** a lista (10 062 csere; ítéletek: `JELENTES.md` 1a.), a tesztfolt, `kieg_m2.tsv`, E9, a H5462 döntéssora (`DT-F241kibdcd`), próbabeírás 0 elutasítottal. Nyitott kérdés nincs.
+- **Kész:** a lista (10 062 csere; ítéletek: `JELENTES.md` 1a.), a tesztfolt, `kieg_m2.tsv`, E9, a H5462 döntéssora (`DT1413`), próbabeírás 0 elutasítottal. Nyitott kérdés nincs.
 - **A KI23.5 kész:** a zárólista a `1f97e4046`-on futott, minden bukás besorolva (`JELENTES.md` 6.); a független Opus-ellenőrt a kapitány indítja. **Hátra:** az ellenőr leletei, majd a KI23.7 5–6. pontja a kapitány jelére (`~/wt-f241-ki23-7`). A `teszt_gerinc.patch` (KI23.7) a `tesztek_varthato.patch` után nem illik (`teszt_szotari_gerinc.py:1014`, H1802): a KI23.7 elején rendezendő.
 - A valódi beírás után közös teendő: az elszámolás nyilvántartása (57 mellékfájl, 54 tárolt sor), a lapszintű hibaszám újramérése (E56).
 - Az `eredet_lepes.py` most nem fut: kiadás utáni tétel a beolvasztó javításával.

@@ -79,7 +79,7 @@ ELTÉRÉS: 12 tétel
 | E2 | A 29 szórendi hely „romlott 0” ítélete csak a szövegtáblára igaz; a megjelenítésben 24 hely romlott | a tábla nem romlik, az olvasói szöveg igen | igen |
 | E3 | H5532 sz3: „Jób 22:22” a helyes 22:2 helyett, angolul és magyarul | igen | igen |
 | E4 | 14 könyvcserénél a Sefaria „igazol” tanú, pedig az idézete a régi könyvet írja | nem (a vers az újat igazolja), a proveniencia téves | igen |
-| E5 | A tiltósor-levétel szabálya (DT-F241kibdba, 4. pont) nem teljesül, és a névsor hiányos | nem | igen |
+| E5 | A tiltósor-levétel szabálya (DT1414, 4. pont) nem teljesül, és a névsor hiányos | nem | igen |
 | E6 | A jelentés első sora szerint két hibaok száma nőtt; a saját táblája szerint három | nem | igen (szöveg) |
 | E7 | `teszt_bdb_adatblokk.py`: 3 bukás a 7 törölt sor miatt, a jelentés nem említi; a generátor visszaírná őket | ma nem, `--javitas-epit` futásakor igen | igen, a teszt megvan |
 | E8 | `bdb_hu_szir_jelolo.py` elindulni sem tud, a jelentés nem említi | nem | igen |
@@ -152,9 +152,9 @@ ELTÉRÉS: 12 tétel
 | code-review | 6 lelet | - | igazolva: `teszt_bdb_adatblokk` (E7), `bdb_hu_szir_jelolo` (E8), `bont.egyesit` (E10, kódolvasással), H6440 (E11). A gyakoriságszám-leletből 39 gyanús helyből csak ez az egy hibás. A `leltar.py` és az `adatmero.py` hibája igaz, de a gazda naplójában már áll |
 | E7 bizonyíték | ELTÉRÉS | `eszkozok/teszt_bdb_adatblokk.py:215` | futtatva: 5 bukás a 46-ból. A 7 törölt `javitva` sorból jön: `test_tabla_egyezik_az_algoritmussal`, `test_blokk_javitas_szakasz`, `test_javitva_sorban_nincs_figyelem`. A másik kettőt a gyűjtőágon nem futtattam. A teszt a CI-ben és a `push_elott.py`-ban nem szerepel |
 | G/D: D76 | ELTÉRÉS (E2) | - | az igazolatlan csere nyers és név szerint nyitott; a csomagban visszavett szórend a megtartott osztályba tartozna |
-| G/D: DT-F241kibdba | ELTÉRÉS (E5) | - | az (1)–(3) pont teljesül, a (4) nem |
-| G/D: DT-F241kibdbb | OK | - | a javítótábla-mérce (igazoltan javított hely nem esik vissza) a besorolás szerint teljesül |
-| G/D: DT-F241kibdbc, D92 | OK | - | a vak minták számait nem mértem újra; teljes Sefaria-szócikket a megnyitott listákban nem láttam |
+| G/D: DT1414 | ELTÉRÉS (E5) | - | az (1)–(3) pont teljesül, a (4) nem |
+| G/D: DT1415 | OK | - | a javítótábla-mérce (igazoltan javított hely nem esik vissza) a besorolás szerint teljesül |
+| G/D: DT1416, D92 | OK | - | a vak minták számait nem mértem újra; teljes Sefaria-szócikket a megnyitott listákban nem láttam |
 | A1, A2 | OK | - | a nyitott tételek ma is nyitottak, a mintában ellenőrizve; kivétel a H1984 sz24, amelyet a javítótábla ma is pótol |
 | A3–A6 | nem érintett | - | a diffben nincs tanulmány, Remez/Sod réteg vagy tanítói hivatkozás |
 | CI | NEM ELLENŐRIZHETŐ | - | `gh run list --branch claude/f241-ki23-9-bdb`: nincs futás. A teljes `futtat.py`-t nem futtattam, a gyors kaput a gazda futtatja |
@@ -183,7 +183,7 @@ ELTÉRÉS: 12 tétel
 | # | Állapot | Mi történt |
 |---|---|---|
 | E1, E3 | javítva | két tanúval, a rendes beolvasztón (`listak/ellenori_kor_javitas.tsv`); a H8611 cseréje visszavonva |
-| E2 | javítva | 17 csere a tiltólistáról levéve, mert a tiltás oka egyiknél sem cáfolta az új alakot (`ellenori_kor_tiltott.tsv`); 14 csere két tanúval (`olvasoi_osszevetes.tsv`); 20 csere a zárt, tíz szakaszos listán (`olvasoi_vers_szerint.tsv`, DT-F241kibdbf) |
+| E2 | javítva | 17 csere a tiltólistáról levéve, mert a tiltás oka egyiknél sem cáfolta az új alakot (`ellenori_kor_tiltott.tsv`); 14 csere két tanúval (`olvasoi_osszevetes.tsv`); 20 csere a zárt, tíz szakaszos listán (`olvasoi_vers_szerint.tsv`, DT1419) |
 | E4 | rögzítve | `naplo_helyesbites.tsv`; közülük három (H7230, H7243 sz4, H8045) a szövegben visszavonva, az olvasói alakot a javítótábla adja |
 | E5 | javítva | a levett tiltósorok mind a névsorban állnak (`listak/tilto_lekerult.tsv`): engedélysor, két tanú, vagy a két zárt lista (5 egytanús hely, 3 nem igazolt jel); a teszt mind a négy utat méri. A H6307 sz3 és a H9004 sz5 hamis jele: az utóbbi visszavonva, az előbbi ismert hamis jelként nyitva, a KI23.5 vonja vissza (a visszavonás a magyar fordítás forráshash-ét elszakítaná) |
 | E6, E12 | javítva | a jelentés szövegében |
@@ -211,7 +211,7 @@ scope=adat/bdb_szakasz_hu.tsv | forras=eszkozok/bdb_jelolt/hu_illeszt.py --ts 20
 | (3) | javítva | a `javitosor_ok.tsv` árva H1984-sora törölve; a régebbi árva H0567-sor marad |
 | (4) | javítva | a javítótábla bontása a végleges adaton: 572 / 260 / 286 |
 
-**Három hibás alakú döntésazonosító** (E26 kapuhiba: betű után szám állt) ebben a jelentésben, az idézett korábbi ellenőri táblában is, a döntésfájl valódi azonosítóira javítva (ez okozta a gyors kapu első futásának E26-bukását): DT-F241kibdba, DT-F241kibdbb, DT-F241kibdbc.
+**Három hibás alakú döntésazonosító** (E26 kapuhiba: betű után szám állt) ebben a jelentésben, az idézett korábbi ellenőri táblában is, a döntésfájl valódi azonosítóira javítva (ez okozta a gyors kapu első futásának E26-bukását): DT1414, DT1415, DT1416.
 
 **Tesztek, amelyek a gyűjtőágon is buknak** (`80cb0dd9f`, ugyanott lefuttatva): `teszt_szakasz_bemenet` (f128f), `teszt_bdb_vers_jelentes` (2: rögzített H0068-pozíció és oszlop-hash), `teszt_bdb_szabaly` (2), `teszt_bdb_adatblokk` (2), `teszt_bdb_aram_potlas`, `teszt_bdb_strong_potlas`, `teszt_bdb_zaras` (6). Az utóbbiban ezen az ágon egy új hiba van: `test_ir_ketszer_futtatva_nem_duplikal`. Oka: a teszt és a `BDB_FORDITAS_zaras3.py` a javított magyart a **nyers** angol BDB-vel veti össze, ezért minden igazolt héber javítás eltérésnek látszik (a 683 „teljes” sorból a nyers ellen 585 bukik, a gyűjtőágon 1). Nem adathiba; a teszt forrását a gondozott táblára kell állítani, ez nem készült el.
 
@@ -231,7 +231,7 @@ Tárgy: F241-KI23.9 zárás, `claude/f241-ki23-9-bdb`, `c731376a0..77fdde260` (a
 | 1a. 17 tiltott csere | OK | `listak/ellenori_kor_tiltott.tsv` | Mind a 17: az új alak pontosan egyszer áll a cellában, a régi nem, van naplósora. Az idézet mind a két tanúban megtalálható. A Sefaria mind a 17-nél a teljes új szósort adja, a megfelelő igehelynél (a H7655 „עַל־דִּי”-t és a H9005 „כָּל”-t is). |
 | 1a. a TAHOT korlátja a 17-ben | OK, megjegyzéssel | ugyanott | A TAHOT a szórendet igazolja, de öt cserénél nem betű szerint az alakot: H5002 (rövidítés: נ׳ = נְאֻם), H5315 (מְמַלֵּט אֶת־נַפְשְׁךָ a szótári „מלּט נפשׁ” helyén), H9005 sz36 két nyelven (כֹל, nem כָּל), H2063 a két vers külön-külön. A pontozott alakot ezeknél a Sefaria adja. |
 | 1b. 14 romló hely | OK | `listak/olvasoi_osszevetes.tsv` | Mind a 14: új alak egyszer, régi nincs, naplósor van. Hivatkozásnál a TAHOT-vers tartalmazza a szót, a Sefaria a fejezet:verset. A könyvet a Sefaria nem írja ki H0457, H5656, H5750 (2), H8398, H9000 esetén (öröklött könyv); ezt a lista „idézet” mezője is így mutatja. H5057: angol 12:27, Sefaria 12:28 (Károli/MT eltolás), nem hiba. |
-| 1c. 20 zárt listás csere | OK | `listak/olvasoi_vers_szerint.tsv` | Mind a 20: a vers az egész új mássalhangzós szósort tartalmazza, összefüggően. Csak sorrend, szóköz/maqqéf változik, betű csak a H4709 és a H6307 helyén (מ → פ). A tíz szakasz a DT-F241kibdbf 2. névsorával egyezik. A Sefaria-idézetek a szót és a helyet igazolják, az alakot nem; a döntés ezt engedi. |
+| 1c. 20 zárt listás csere | OK | `listak/olvasoi_vers_szerint.tsv` | Mind a 20: a vers az egész új mássalhangzós szósort tartalmazza, összefüggően. Csak sorrend, szóköz/maqqéf változik, betű csak a H4709 és a H6307 helyén (מ → פ). A tíz szakasz a DT1419 2. névsorával egyezik. A Sefaria-idézetek a szót és a helyet igazolják, az alakot nem; a döntés ezt engedi. |
 | 2. H7230, H7243 sz4, H8045 | OK | `adat/szotar_hu_javitas.tsv`, `adat/forditasok.tsv` | A cellában a régi könyv áll (3Móz 27:16, Ezsd 10:14, 2Kir 14:16), az új nem; a `bdb_szakasz_hu.tsv` ugyanaz. A három javítósor bájtra azonos a gyűjtőágéval (80cb0dd9f). Tiltólistán és a `nyitott_cserek.tsv`-ben is szerepelnek, a `javitosor_ok.tsv`-ben is. |
 | 2. H9004 sz5 | OK | `adat/bdb_szakaszok.tsv` | „with many Arabic examples; also W^AG”: a jel eltűnt, naplósor bdb_pr-72582, tiltósor, `jel_kivetelek.tsv` sor megvan. |
 | 3. Változott szótárcella napló nélkül | OK | `adat/bdb_szakaszok.tsv`, `adat/forditasok.tsv` | 33 `szoveg`, 18 `forditas_hu` és 21 `forras_hash` cella változott. Az 51 szövegcella mindegyike a 72582–72657. naplósorok visszajátszásával betűre kijön; napló nélküli hash 0, cellaváltozás nélküli naplósor 0. Sorszám és sorrend változatlan. Új hash-elszakadás a szakasz és a magyar fordítás között: 0. |
@@ -240,7 +240,7 @@ Tárgy: F241-KI23.9 zárás, `claude/f241-ki23-9-bdb`, `c731376a0..77fdde260` (a
 | 3. generált táblák | OK | `adat/bdb_szakasz_hu.tsv`, `adat/bdb_vers_jelentes.tsv` | A fejléc hash-ei a mai táblákéi (`854d5c01903f`, `10107ce484ff`). A `szoveg_hu` 18 szakaszon változott, mind a naplózott cserékhez tartozik. A 13 változott versjelentés-sor mind javulás. |
 | 3. tiltólista | OK | `elutasitott_cserek.tsv` | 44 sor ki, 5 be; mind a 44 név szerint a `tilto_lekerult.tsv`-ben; kettőzött vagy a két listán egyszerre álló sor 0. |
 | 3. árva ok-sor | **ELTÉRÉS (3)** | `adat/javitosor_ok.tsv:202` | A `BDB\|H1984\|24\|קָדְשׁוֺ בְּשֵׁם követi` javítósor ebben a körben kikerült a `szotar_hu_javitas.tsv`-ből (a szövegben javult), az ok-sora ottmaradt. (Egy régebbi árva sor is van: H0567, az nem e köré.) |
-| 4. `teszt_beolvaszto.py` | OK, nem gyengült | `eszkozok/beolvaszto/teszt_beolvaszto.py:777-890` | A két régi út (engedélysor, két tanú) feltétele változatlan. A két új út zárt, név szerinti lista (5 + 4), a DT-F241kibdbe/f szerint, saját próbasértésekkel. `test_n_tilto_lekerult` lefutott, zöld. |
+| 4. `teszt_beolvaszto.py` | OK, nem gyengült | `eszkozok/beolvaszto/teszt_beolvaszto.py:777-890` | A két régi út (engedélysor, két tanú) feltétele változatlan. A két új út zárt, név szerinti lista (5 + 4), a DT1418/f szerint, saját próbasértésekkel. `test_n_tilto_lekerult` lefutott, zöld. |
 | 4. `teszt_bdb_egyreteg.py` | OK, erősödött | `eszkozok/teszt_bdb_egyreteg.py:219-290` | A régi 36-os lista megmaradt, mellé 17 + 14 + 20 rögzített darabszámmal, betűazonosság-próba és a három könyvcsere tesztje. 27 teszt, zöld. |
 | 5. öt ok száma | OK | `adat/hibaokok.tsv` | Újrafuttatva: BDB-KONYVFELOLDAS 274, BDB-HIVATKOZAS-STRONG-NINCS 7271, HEBER-SORREND-MAGYAR-ATRENDEZ 2 (H3789, H5048), BDB-ZAROJEL 513, BDB-IRASJEL-MARADEK 130; mind egyezik az `utana` értékkel. |
 | 5. mérőfájlok | OK, megjegyzéssel | `adat/szamlalo_meresek.tsv`, `naplok/K54_meres/` | HEBER 1 valódi / 1 álpozitív = 0,50; IRASJEL 30/30 és 12/12 = 1,00 / 1,00; STRONG-NINCS 3/19 = 0,16 és 3/3. A KONYVFELOLDAS (1 hely) és a ZAROJEL (0) mérőfájlja 2026-12-14-i, a mai 274-re és 513-ra pontosságot nem mér; a tábla ezt kimondja, nem e kör változása. |

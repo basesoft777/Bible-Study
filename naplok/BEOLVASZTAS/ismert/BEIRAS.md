@@ -4,7 +4,7 @@
 
 `scope=NYITOTT_HELYEK 2026-12-26, 1–15. pont, 12 technikai sor | forras=eldobható klón: 99f624faf, a foltsor-ág 87adcb3b0, az adat-okok b282db156, a próza f8d33a9df | ts=2026-12-27` · Éles adat, kód, próza, sablon az ágon nem változott.
 
-**Az összeillesztéskor (2026-12-27) három kapitányi döntéssel bővült** (DT-F241isme; a számok a bővítés utániak, ahol a lenti táblák még a régit mutatják, ez az irányadó):
+**Az összeillesztéskor (2026-12-27) három kapitányi döntéssel bővült** (DT1321; a számok a bővítés utániak, ahol a lenti táblák még a régit mutatják, ez az irányadó):
 - a H8104 Qal 1.b pótlása a szótári listán: `ismert_szotar` 16 → 27 csere, 8 → 10 cella, 0 elutasított; a két cella új szövege bájtra a jóváhagyott `olvasojelek/h8104_javaslat.tsv`-é (a készítő szkript méri);
 - a két új ok angol címkéje a soros listán (K08, K13; a `kodkonyv_javaslat.tsv` megszűnt): `ismert_lap` 13 → 15 új sor, 14 → 15 fájl;
 - a 138. sor szövege: „(a szó 2. szócikke a 2 közül)”;
@@ -77,7 +77,7 @@ Az `ismert_lap` kódja, tesztje és adata **egy commit**: külön-külön a sabl
 | 27. sor | két `jeloltek`-sor, egy minta | az Ef 2:3 idézete is szó szerinti |
 | 128. sor | javító válaszfájl, öt táblasor | a „segítségül” 23 → 24 pár a teljes Ószövetségben; hogy a lap 17-et ír, csak a kész lap igazolja |
 | 135. sor | kód | minden lap vázlatsora teljes szóval végződik |
-| 138. sor | sablonsor, kód | a sorban két sorszám áll, ezért a második: „(a szó 2. szócikke a 2 közül)” (elfogadva, DT-F241isme) |
+| 138. sor | sablonsor, kód | a sorban két sorszám áll, ezért a második: „(a szó 2. szócikke a 2 közül)” (elfogadva, DT1321) |
 | 149. sor | beolvasztó | a két tanú (LSJ, BDB) a „Xenophón, Cyr.” műcím-rövidítést igazolja, nem ezt a mondatot |
 | 58., 155., 191., 193., 195. sor | beolvasztó | angol és magyar cella együtt |
 
@@ -99,7 +99,7 @@ Az `ismert_lap` kódja, tesztje és adata **egy commit**: külön-külön a sabl
 ## 7. Nyitva
 1. **A TEREMT-001 és az ALVIL-001 a hét beírás után nem generálható** (a mi listánktól függetlenül; a `99f624faf`-en mindkettő jó). TEREMT-001: „B06: 1Kir 4:29: a csoport 7 versének taglistája nem igazolja a számot”, az `adatok` lépés óta. ALVIL-001: „a pozíció (1368) jelölés belsejébe esik (mark_nyit)”, a jellista (`ki23_7j`) óta. A main nézetgenerálása ezeken megállna.
 2. **Új, nem javított hiba, látszik a lapon:** a 4.9 héber soraiban a „{n} helyhez a szótár nem rendel jelentést” hamis ott, ahol a szó más kulcsszó sorában áll (pl. árar, 1Móz 3:17 és 5:29: az UBS ad jelentést). A görög szónál ezt a 16. sor kódja megoldja; a héberre egy feltétel elhagyása lenne.
-3. **Angol szöveg:** a két új ok angol címkéje jóváhagyva (DT-F241isme), a soros listán áll. A `nyilt_angol.tsv` elavult cellái 287 → 290; a HAMART-001 negatív kritériumáé már előtte elavult volt, az Ézs 24:5-6 szövegének nincs angol cellája; az export az elavultat üresen hagyja.
+3. **Angol szöveg:** a két új ok angol címkéje jóváhagyva (DT1321), a soros listán áll. A `nyilt_angol.tsv` elavult cellái 287 → 290; a HAMART-001 negatív kritériumáé már előtte elavult volt, az Ézs 24:5-6 szövegének nincs angol cellája; az export az elavultat üresen hagyja.
 4. **Újraolvasás:** a 11 mondatot, amelynek a forrássorát ez a beírás változtatta meg, elolvastam, igaz (`proza_elfogad_ismert.txt`); a többi 52 a próza gazdájáé.
 5. A kimaradó helyek: `KIADAS_UTAN.tsv`.
 

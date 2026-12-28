@@ -11,7 +11,7 @@
 ## Parancsok, sorrendben
 1. **Fájlok átvitele:**
    `git checkout origin/claude/f241-ki16-7-elokeszites -- naplok/KI16_7_ELOKESZITES dontesek/uj/f241-ki16-7-elokeszites.md dontesek/uj/f241-ki16-7-adat.md`
-   A `dontesek/uj/f241-ki16-7-adat.md` (DT-F241ksa–ksj; a ksj-t a DT-F241kelod módosítja) ezen az ágon már bent van, bájtra a `claude/f241-ki16-7-adat` ág 8efb1a9b5 fejéről; onnan külön nem kell.
+   A `dontesek/uj/f241-ki16-7-adat.md` (DT1383–ksj; a ksj-t a DT1396 módosítja) ezen az ágon már bent van, bájtra a `claude/f241-ki16-7-adat` ág 8efb1a9b5 fejéről; onnan külön nem kell.
 2. **A lista friss-e:** `python naplok/KI16_7_ELOKESZITES/csere_keszit.py --gyoker .`, majd `git diff --exit-code naplok/KI16_7_ELOKESZITES/csere/`. Várt: „csere: 47 | 36 + 2 + 1 + 8 | cella: 22”, eltérés nincs. Ha egy régi alak nem pontosan egyszer áll, a szkript név szerint megáll.
 3. **Szótári próba:** `python eszkozok/beolvaszto/beolvaszt.py beolvaszt naplok/KI16_7_ELOKESZITES/csere/ki16_7.tsv --lanc ki16_7` (kb. 1 perc). Várt: csere 47, változott cella 22, elutasított 0.
 4. **Szótári beírás:** ugyanez `--ir` kapcsolóval; commit a naplóval (`naplok/BEOLVASZTAS/ki16_7/naplo.tsv`) együtt.
@@ -33,14 +33,14 @@
 | a két lap ismert helyei | 8 | H2403: „מפני ח׳” (Zsolt 38:4), „Jób 13:23 (a versben kétszer)”, „Zsolt 51:4”; H7121: „1Kir 1:9, 26”; mind angolul és magyarul |
 
 ## Az ISTENTISZT-001 öt összesítő sora (M2) — beírható
-A szerkesztő, 2026-12-26: „Igen, mehet az új szöveg” (DT-F241kelod). A 133., 134., 146–148. sor a `pr1355_atvitel.tsv`-ben `atviheto`. Ugyanez a feltétel kerül bájtra a másik négy sorba (1Móz 1:5, 1Móz 2:19, 2Móz 18:4, 2Móz 31:2): a szerkesztő, 2026-12-26: „Igen, mind a négy” (DT-F241kelof). Velük megy a **Zsolt 80:19** (DT-F241keloe) és az **Ézs 40:26** (DT-F241kelog, kapitányi döntés) átsorolása a 2Móz 31:2 csoportjába:
+A szerkesztő, 2026-12-26: „Igen, mehet az új szöveg” (DT1396). A 133., 134., 146–148. sor a `pr1355_atvitel.tsv`-ben `atviheto`. Ugyanez a feltétel kerül bájtra a másik négy sorba (1Móz 1:5, 1Móz 2:19, 2Móz 18:4, 2Móz 31:2): a szerkesztő, 2026-12-26: „Igen, mind a négy” (DT1398). Velük megy a **Zsolt 80:19** (DT1397) és az **Ézs 40:26** (DT1399, kapitányi döntés) átsorolása a 2Móz 31:2 csoportjába:
 
 | Hely | Volt | Lesz |
 |---|---|---|
 | `adat/jeloltek.tsv`, 1Móz 41:52 (két helyen a sorban) | 21 vers | 19 vers |
 | `adat/jeloltek.tsv`, 2Móz 31:2 (két helyen a sorban) | 12 vers | 14 vers |
 | `adat/jeloltek.tsv`, 2Móz 31:2, az első mondat vége | „hanem névmási rag vagy más név.” | „hanem névmási rag vagy más név, vagy sem rag, sem név nem áll.” |
-| `adat/elutasitasi_okok.tsv` 5. minta, `adat/olvasoi_nevtabla.tsv` `ok_leiras_cella` (DT-F241keloh) | „A besém után névmási rag vagy más név áll” | „A név után névmási rag, névmás vagy más név áll, vagy egyik sem” |
+| `adat/elutasitasi_okok.tsv` 5. minta, `adat/olvasoi_nevtabla.tsv` `ok_leiras_cella` (DT1400) | „A besém után névmási rag vagy más név áll” | „A név után névmási rag, névmás vagy más név áll, vagy egyik sem” |
 | `naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv`, Zsolt 80:19 (1 sor), Ézs 40:26 (2 sor) | kulon_kontextus | besem_JHVH_nelkul |
 | `naplok/F123_teljesseg_ISTENTISZT-001.md`, 2. szakasz táblája | 12; 21 | 14; 19 |
 
@@ -49,6 +49,6 @@ A hat blokk együtt 470 vers marad. Az `ellenoriz.py` méri ezt, a feltétel bá
 ## Nyitva, név szerint — kódsor kell, nem adat
 1. **H8034, a D94 megjegyzése.** Az adatba a szerkesztő szövege kerül. A KI23.7 héber–Károli átváltása (D80) viszont a megjegyzés számait is átírja, és a lapon ez állna: „1Móz 32:8 (héber számozás: 32:9) [helyesen 32:27 (héber számozás: 32:28); a héber számozásban 32:28 (héber számozás: 32:29)]”. Ez hamis. Javaslat: az `atvaltott()` függvény (`eszkozok/lexikon_general.py` és `eszkozok/lapgen/bemenet/kartya.py`, a KI23.7 foltja után) a `[helyesen …]` zárójelben álló számot is hagyja békén: `or re.search(r'\[helyesen [^\]]*$', szoveg[max(0, m.start() - 60):m.start()])`. A `lexikon_general.py` függvényén próbálva: „1Móz 32:8 (héber számozás: 32:9) [helyesen 32:28; a héber számozásban 32:29]”. **E nélkül a D94 cseréje ne kerüljön lapra.**
 2. **H2555, 1Krón 12:17.** Mindkét cella ma is 12:17, ezért csere nincs. A BDB itt a Károlival egyező számot írja (a Sefaria is 12:17; a חָמָס a TAHOT-ban és a „gonoszság” a Károliban a 12:17-ben áll), az átváltás mégis 12:16-ot tesz a lapra. Javaslat: egy sor a KI23.7 kivételtáblájába (`bdb_vers_jelentes.py`, `KAROLI_SZAMU_HELY`): `('H2555', '1Krón 12:17'): 1`. Ugyanezt kérte a KI24.2 előkészítése is; a próbája itt nem futott.
-3. **H0127, רֶמֶס → רֶמֶשׂ (22. sor):** a listán van, a DT-F241ksc döntése szerint. A Sefaria BDB-szövege is רֶמֶס-t ír, tehát a szótár saját alakja lehet; tanúként `nem_dont` jelöléssel áll a sorban.
-4. **Lezárva: az ISTENTISZT-001 ok-leírása** a listán van (DT-F241keloh).
+3. **H0127, רֶמֶס → רֶמֶשׂ (22. sor):** a listán van, a DT1385 döntése szerint. A Sefaria BDB-szövege is רֶמֶס-t ír, tehát a szótár saját alakja lehet; tanúként `nem_dont` jelöléssel áll a sorban.
+4. **Lezárva: az ISTENTISZT-001 ok-leírása** a listán van (DT1400).
 5. **H8034 sz9, Ámós 4:13:** csak a betű javul (צְבָאוֺת); a futam széthullott rendje és zárójele marad.

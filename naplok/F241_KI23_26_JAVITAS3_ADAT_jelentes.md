@@ -1,4 +1,4 @@
-# F241-KI23.26 — „JAVÍTÁS 3”, az adat-javítások (DT-F241dnm A)
+# F241-KI23.26 — „JAVÍTÁS 3”, az adat-javítások (DT1370 A)
 
 **Hibajavítás (ok):** 2; folt (kézi sor/kivétel): 8
 

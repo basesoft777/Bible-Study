@@ -2,7 +2,7 @@
 
 <!-- GENERATED: export of the Bible Lexicon open data core, generated from the project data; do not edit by hand. -->
 
-*Bible Lexicon — open data core · data state: 2026-12-13*
+*Bible Lexicon — open data core · data state: 2026-12-28*
 
 We state here the source errors that our own measurements revealed, and how the package handles them. A gap is not filled: where a source is faulty or incomplete, an empty result is not a negative finding. The limitations of the method are listed in section 12 of `METHODS.md`.
 

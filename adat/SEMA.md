@@ -1668,7 +1668,7 @@ szakasznézet (`thayer_bemenet.szakaszok`) és a lapgen B20 nem szúrja be újra
 (`olvaso_szerver/lekerdezesek.thayer`) és a bontó határkeresése a `javitva` és a `beolvasztva` sort is használja. A bontó (az
 illesztés `javitassal`); a `javitva` sorral javított szöveg **nézet**: `eszkozok/thayer_jelolt/thayer_bemenet.szakaszok` (a fordítás bemenete, a
 `forras_hash` alapja, a sigla-gyűjtés szövege). A hiányzó szöveg forrása a lexikon bekezdésének címkék nélküli szövege (`bont.sima`):
-sima szöveg, szerkezeti jelölés nélkül. A címkét nem nyitó „<” (`bont.CSUPASZ`) mögötti szöveg is benne áll (F241-KI23.26, DT-F241dmi: a
+sima szöveg, szerkezeti jelölés nélkül. A címkét nem nyitó „<” (`bont.CSUPASZ`) mögötti szöveg is benne áll (F241-KI23.26, DT1340: a
 szűrő korábban ezt is eldobta; 12 szakasz 16 helye és a G4404, G4406 címszóneve a 2.34-ben és a fordításban név szerinti engedéllyel pótolva,
 napló: `naplok/BEOLVASZTAS/thayer_potlas/naplo.tsv`). A lexikonmodul saját címkéiben álló szöveg (címszónév, évszám, igehely) a többi helyen
 ma is hiányzik: külön ok, `THAYER-MODULCIMKE-SZOVEG` (2.88). A név szerint javított TSV-szócikk (`forras_javit.TSV_JAVITVA`: G2671) nem lyuk. Első két sor `# GENERÁLT` / `# forras` (a két bemenet és a kód hash-e), a harmadik a fejléc.
@@ -1688,7 +1688,7 @@ Olvasás `split('\t')`. Egy sor = egy lyuk.
 | `proveniencia` | `scope=<Strong> \| forras=thayer_jelolt/forras_javit.py (fejléc) \| ts=<nap>` |
 
 Kulcs: `strong` + `sorszam`. Állapot (F241-KI23.4): 15 sor, mind `beolvasztva` (F132.11, 2026-10-25: `javitva`) (G0260, G0575, G0846, G1100, G1909, G2675, G3536,
-G3563, G4151, G4404, G4405, G4406, G4407, G5132, G5567), 3 084 karakter szóközök nélkül (a DT-F241dmi előtt 2 715); `jelolt_marad` 0. A `Thayer_teljes.tsv`
+G3563, G4151, G4404, G4405, G4406, G4407, G5132, G5567), 3 084 karakter szóközök nélkül (a DT1340 előtt 2 715); `jelolt_marad` 0. A `Thayer_teljes.tsv`
 változatlan.
 
 ---
@@ -2324,7 +2324,7 @@ nem a lap sora: a lapra csak e tábla ellenőrzött sora kerül (CLAUDE.md 2. sz
 | `hagyomany` | `gorog` \| `latin` \| `szir` \| `rabbinikus`; helyenként hagyományonként legfeljebb egy ellenőrzött sor |
 | `tanu` | a szerző (magyar névalak, ahol van) vagy a rabbinikus mű |
 | `mu` | a mű címe (a forrás alakjában); szerkesztői döntéssel olvasói (magyar) alakban is állhat (D44 (2), P5), ekkor a `proveniencia` és az `ellenorzes` a forrás alakjára szól. Latin cím, ha Clavis-szám (CPL, CPG) igazolja, a számmal és a forrás-URL-lel a `proveniencia` toldásában; különben a forrás alakja (DT1143, a szerkesztő: „Latin, különben eredeti”). A `tanu_kinyer.py` újrafuttatása a kézzel javított címet a forrás alakjára írná vissza. |
-| `kor` | a felhasznált tanúindex évszáma szerinti század (`N. sz.`; a HCF éve zárójelben), így ugyanaz a szerző egy századot kap; hogy az év a szerző életének melyik adata, a repó nem mondja meg (DT-F241dnm #4); ahol a repó évet nem ad, üres, a lapon „nincs adat” — emlékezetből nem tölthető |
+| `kor` | a felhasznált tanúindex évszáma szerinti század (`N. sz.`; a HCF éve zárójelben), így ugyanaz a szerző egy századot kap; hogy az év a szerző életének melyik adata, a repó nem mondja meg (DT1370 #4); ahol a repó évet nem ad, üres, a lapon „nincs adat” — emlékezetből nem tölthető |
 | `kapcsolat` | egy mondat, **saját szavakkal, idézet nélkül**: mit lát a tanú; a `gepi` sornál a lánc magversei |
 | `forras` | `hcf` (HistoricalChristianFaith metaadat + a helyi szöveg olvasása) \| `sefaria` (Sefaria-szöveg olvasása) \| `glossa` (a Glossa Ordinaria jegyzete, `konkordancia/Glossa_Ordinaria.tsv`) \| `chain_lineage` (tényadat) |
 | `forras_url` | a forrás helye (a `chain_lineage` sornál a lekérdezés JSON-végpontja) |
@@ -2760,7 +2760,7 @@ csomagjának változáslistájába kerülnek.
 
 A `konkordancia/LSJ_teljes.tsv` az Eliran Wong-modulból származik; a mérés (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`) szerint
 942 sora a beírás előtt nem LSJ-szöveg volt, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani
-megjegyzés). A 241 KI23.3 beírása óta a nyers tábla cellái részben javítottak: 249 szócikk a Perseus-LSJ szövegét kapta (13 cellában a forrás hibás előtagja, egyben hiányzó szóköze javítva, DT-F241kac;
+megjegyzés). A 241 KI23.3 beírása óta a nyers tábla cellái részben javítottak: 249 szócikk a Perseus-LSJ szövegét kapta (13 cellában a forrás hibás előtagja, egyben hiányzó szóköze javítva, DT1408;
 visszavonható napló: `naplok/BEOLVASZTAS/lsj/`); a többi cella, a helykitöltőké is, a modul szövege. Ez a
 tábla Strong-számonként döntést rögzít (a beírt cellák sora is megmarad: a `jelzes` és a döntés innen jön), az `lsj` tábla
 építésekor
@@ -3269,7 +3269,7 @@ változatlan tartalommal került át.
 |---|---|
 | `strong` | a szócikk Strong-kódja, nullával kitöltve (`G2671`, `H0423`; `^[GH]\d{4}$`), a SECE `Strong_padded` oszlopa szerint |
 | `forras_alak` | a megfelelő-lista egy eleme úgy, ahogy a forrásban áll: `,` mentén bontva, a szélső szóköz nélkül, **NFC-normalizálás nélkül** (a generátor nyersen hasonlít; a SECE görög kötetének elemei közt nem NFC alak is van) |
-| `javitott_alak` | a lapra kerülő alak; nem azonos a `forras_alak`-kal. **Üres:** kivétel, az elem a listából kimarad (2026-12-28, DT-F241dnm #21); ilyenkor az `indoklas` mondja ki a mért okot |
+| `javitott_alak` | a lapra kerülő alak; nem azonos a `forras_alak`-kal. **Üres:** kivétel, az elem a listából kimarad (2026-12-28, DT1370 #21); ilyenkor az `indoklas` mondja ki a mért okot |
 | `indoklas` | miért hibás a forrás alakja, és mi igazolja a javítást (nem üres) |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
