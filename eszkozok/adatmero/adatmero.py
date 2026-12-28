@@ -81,7 +81,8 @@ BEMENETEK = {
     'THAYER-FORRAS-OCR': _TH_HU + _THSZ + _MAC_H + ['adat/thayer_ocr_itelet.tsv'],
     'THAYER-NEVALAK-ANGOL': _TH_HU, 'THAYER-ZAROJEL-SZETES': _TH_HU, 'THAYER-SZORA': _TH_HU,
     'THAYER-IDEZOJEL-ANGOL': _TH_HU,
-    'THAYER-TSV-SZOVEGVESZTES': ['adat/thayer_forras_javitas.tsv', 'adat/thayer_szakaszok.tsv'],
+    'THAYER-TSV-SZOVEGVESZTES': ['konkordancia/lexikonok_nyers/Thayer.lexicon'] + _THSZ,
+    'THAYER-MODULCIMKE-SZOVEG': ['konkordancia/lexikonok_nyers/Thayer.lexicon'] + _THSZ,
     'BDB-ROVIDITES-NYERS': _BDB_HU, 'BDB-ZAROJEL': _BDB_HU,
     'SECE-HEBER-BETUCSERE': ['konkordancia/SECE_G_teljes.tsv', 'adat/sece_javitas.tsv', 'adat/sece_betucsere_itelet.tsv',
                              'adat/lxx_strong_javitas.tsv', 'konkordancia/Macula_gorog.tsv'] + _MAC_H,
@@ -127,7 +128,7 @@ BEMENETEK = {
 
 # --- az okok ------------------------------------------------------------------------------------------------------
 FOLT_OKOK = ('BDB-KONYVFELOLDAS', 'THAYER-FORRAS-OCR', 'THAYER-NEVALAK-ANGOL', 'THAYER-ZAROJEL-SZETES', 'THAYER-SZORA',
-             'THAYER-IDEZOJEL-ANGOL', 'THAYER-TSV-SZOVEGVESZTES', 'BDB-ROVIDITES-NYERS', 'BDB-ZAROJEL', 'SECE-HEBER-BETUCSERE',
+             'THAYER-IDEZOJEL-ANGOL', 'THAYER-TSV-SZOVEGVESZTES', 'THAYER-MODULCIMKE-SZOVEG', 'BDB-ROVIDITES-NYERS', 'BDB-ZAROJEL', 'SECE-HEBER-BETUCSERE',
              'KAROLI-SZOTARI-ALAK', 'BDB-HIVATKOZAS-STRONG-NINCS')
 for _ok in FOLT_OKOK:      # a kivétellista minden folt-ok bemenete
     BEMENETEK[_ok] = BEMENETEK[_ok] + [x for x in ('adat/hibaok_kivetel.tsv',) if x not in BEMENETEK[_ok]]

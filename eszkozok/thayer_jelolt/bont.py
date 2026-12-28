@@ -71,6 +71,12 @@ FEJLEC = ['strong', 'sorszam', 'utvonal', 'jel', 'szoveg', 'illesztes', 'forras'
 
 HATAR = re.compile(r'</?p\b[^>]*>|</?div\b[^>]*>')
 TAG = re.compile(r'<[^>]+>')
+# F241-KI23.26 (DT-F241dmi): a modulban a „<” helyenként nem címkét nyit („πρωι< (cf. Iota, at the end))”, „<ERROR/BIBLE:): <ref0 …”):
+# mögötte sima szöveg áll a következő címkéig, amelyet a `TAG` (és a TSV-konverzió) eldobna. Itt csak a jel esik ki, a szöveg marad.
+CSUPASZ = re.compile(r'<(?![/a-zA-Z])|<ERROR/BIBLE:(?=[^<>]*<)')
+# a modul címszó-hivatkozása (`<TOPIC:Rain>`), ha nem követi látható szöveg; a `sima` csak a csupasz „<” utáni részben adja vissza (ott
+# a TSV-ből kiesett rész vége); a többi helyen (N-F241uui) a TSV-vel együtt hiányzik
+CIMSZO = re.compile(r'<TOPIC:([^<>]+)>(?!\s*<span class="topic">)')
 CIM = re.compile(r'^\s*<b>G\d+')
 FEJ_ROMAI = re.compile(r'^\s*<span class="lexheading">((?:VIII|VII|VI|IV|IX|III|II|V|X|I)\.)</span>')
 FEJ_B = re.compile(r'^\s*<b>(\d{1,2}\.|[a-z]\.)</b>')
@@ -176,7 +182,11 @@ def kod_hash():
 
 
 def sima(raw):
-    """A bekezdés sima szövege: címkék nélkül, entitások feloldva, a szóközök összevonva."""
+    """A bekezdés sima szövege: címkék nélkül, entitások feloldva, a szóközök összevonva; a címkét nem nyitó „<” mögötti szöveg (`CSUPASZ`)
+    és a benne álló címszónév (`CIMSZO`) megmarad."""
+    m = CSUPASZ.search(raw)
+    if m:
+        raw = raw[:m.start()] + CSUPASZ.sub('', CIMSZO.sub(r'\1', raw[m.start():]))
     return WS.sub(' ', html.unescape(TAG.sub('', raw))).strip()
 
 

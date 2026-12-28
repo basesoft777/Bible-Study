@@ -147,6 +147,15 @@ Nem alaki, bár a lapgen egykori normalizálója szabályból végezte, ezért k
 
 A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
 
+## Név szerinti engedély: a Thayer kiesett szövege (DT-F241dmi)
+
+A név szerinti engedély (`ENGEDELY_LISTAK`; DT-F241dkz) egy listája a `nev_engedely/thayer_potlas.tsv`: a szakasztáblából és a fordításából kiesett szöveg pótlása. Az egyetlen tanú a szócikk nyers szövege, `THAYER_LEXIKON::<Strong>::igazol::<idézet>` (`konkordancia/lexikonok_nyers/Thayer.lexicon`, `atemelt_thayer.lexikon_szoveg`); máshol nem számít, és a Thayer-szakaszon (`szoveg`) és a `modell` mezőn más tanú nem áll. A gép soronként méri:
+
+- a csere csak pótol: a `regi` minden jele sorrendben megmarad az `uj`-ban;
+- angol sor (`thayer_szakaszok.tsv`): az `uj` betűre a lexikon szövege, szóközök nélkül mérve;
+- magyar sor (`forditas_hu`): az `indok` `angol_par=„…”` szövege a mai angol szakaszban pontosan egyszer áll (az angol sor álljon előbb), és a pótolt szám, görög vagy héber szó az idézetben is megvan; a fordítás helyességét a gép nem méri;
+- `modell`: csak `; <modell> (kiegészítés)` bővítés.
+
 ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
 
 A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` `bdb_pr` sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.

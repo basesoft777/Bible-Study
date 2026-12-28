@@ -57,7 +57,7 @@ class Betolto(unittest.TestCase):
     def test_ellenoriz(self):
         hibak, stat, _ = TB.ellenoriz()
         self.assertEqual(hibak, [])
-        self.assertEqual(stat['szakasz'], 17219)  # F07 A10 (b): − G1473 sz3 (az I. glossza a fej-bekezdéssel egy szakasz); F186: + a bekezdésen belüli fejnél nyíló, − az összevont azonos útvonalú szakaszok; F203: − a K2c/K2d hamis fejek (összevonva), + a K1d belső fejek
+        self.assertEqual(stat['szakasz'], 17220)  # F241-K36: + a kettévágott G5356 szakasz; F07 A10 (b): − G1473 sz3 (az I. glossza a fej-bekezdéssel egy szakasz); F186: + a bekezdésen belüli fejnél nyíló, − az összevont azonos útvonalú szakaszok; F203: − a K2c/K2d hamis fejek (összevonva), + a K1d belső fejek
 
 
 class Szolista(unittest.TestCase):
