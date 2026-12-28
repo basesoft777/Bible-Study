@@ -470,9 +470,10 @@ class Javitas(unittest.TestCase):
             TB.javitott_szoveg(r, {('G4151', '6'): (10, 'y', 'nincs ilyen')})
 
     def test_javitas_nelkul_reszleges(self):
-        # javítótábla nélkül a bontó a 15 Strongot `reszleges`-nek írja (a régi viselkedés)
+        # javítótábla nélkül a bontó a 15 Strongot `reszleges`-nek írja (a régi viselkedés), és a G2671-et (a TSV-je név szerint
+        # javított, `forras_javit.TSV_JAVITVA`)
         _, stat, _ = bont.general('2026-10-25', jav_ut=None)
-        self.assertEqual((stat['reszleges'], stat['javitassal']), (15, 0))
+        self.assertEqual((stat['reszleges'], stat['javitassal']), (16, 0))
 
     def test_crlf_bemenet(self):
         # a CRLF-es tábla és javítótábla (Windows, autocrlf) ugyanazt adja, mint az LF-es: a '\r' nem kerül a kulcsba

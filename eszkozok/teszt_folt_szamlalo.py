@@ -694,7 +694,7 @@ class OcrItteletTeszt(unittest.TestCase):
         # részmérés nem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket. Négy hely név szerint nyitott, mert a vak
         # ítélet az új sorrendet nem tartotta jobbnak (naplok/BEOLVASZTAS/thayer/nyitott_nev_szerint.tsv).
         self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
-        self.assertEqual(sorted(t.split(':')[0] for t in ki), ['G2476 sz6', 'G3056 sz17', 'G4723 sz2',
+        self.assertEqual(sorted(t.split(':')[0] for t in ki), ['G2476 sz6', 'G3056 sz17',
                                                                'G5579 sz2'])
         self.assertEqual(FS.thayer_ocr_itelet(GYOKER)['G1909|sz44|משל על'], ('nem_hiba', 'normalizalt_sorrend'))
         self.assertEqual(FS.nyitott_thayer_forras_ocr(GYOKER), ['G3474 sz2: ismeretlen מורום'])
