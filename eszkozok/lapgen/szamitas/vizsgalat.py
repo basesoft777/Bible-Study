@@ -16,7 +16,7 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet.dontes import Dontes
 from lapgen.bemenet.konyvek import b63_konyvek
-from lapgen.dontetlen import dontes_nelkul
+from lapgen.dontetlen import dontes_nelkul, hivatkozott_tagok
 from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, idezet, prov, proza
 
 
@@ -203,7 +203,9 @@ def szamit(korny):
     n_egyen = sum(len(vv) for vv in egyen_versek.values())
     dontetlen = len(dontes_nelkul(
         dontes_be.b05_versek(b, motivum), [s.igehely.kod for s in sorok] + [j.igehely.kod for j in jeloltek],
-        () if lista is None else lista.mindegyik(), dontes_be.tartomany_versei))
+        hivatkozott_tagok(() if lista is None else lista.sorok(),
+                          ((j.lista_oszlop, j.lista_blokk, j.lista_halo) for j in jeloltek)),
+        dontes_be.tartomany_versei))
 
     def peldak(kulcs):
         ki = []

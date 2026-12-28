@@ -235,10 +235,9 @@ class Csoportlista:
     def __init__(self, tabla):
         self._tabla = tabla
 
-    def mindegyik(self):
-        """A csoportlista minden verse."""
-        i = self._tabla.oszlop('igehely')
-        return frozenset(sor[i] for sor in self._tabla.sorok)
+    def sorok(self):
+        """A csoportlista sorai szótárként (oszlopnév → érték)."""
+        return self._tabla.szotarak()
 
     def tagok(self, oszlop, blokk, halo):
         """A csoport verseinek kódja rendezve: az `oszlop` értéke a `blokk`; ha a jelölés keresést (`halo`) is

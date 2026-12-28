@@ -386,8 +386,10 @@ class Pozitiv(unittest.TestCase):
 class SajatPontEsMegnevezettIdezet(unittest.TestCase):
     """F241-KI23.26: a lap saját pontjára mutató utalás és a mondatban megnevezett vers idézete nem találat."""
 
-    PONTOK = ('## 4. Szótári háttér\n\n#### 4.G1. Alapjelentés\n\nx\n\n#### 4.G2. Részletes szócikk\n\ny\n\n'
-              '#### 4.H2. Részletes szócikk\n\nz\n')
+    # a horgonyok a generált lap alakja szerint (a horgony száma nem a pont száma)
+    PONTOK = ('## 4. Szótári háttér\n\n<a id="szotari-gorog-1"></a>\n\n#### 4.G1. Alapjelentés\n\nx\n\n'
+              '<a id="szotari-gorog-2"></a>\n\n#### 4.G2. Részletes szócikk\n\ny\n\n'
+              '<a id="szotari-heber-2"></a>\n\n#### 4.H2. Részletes szócikk\n\nz\n')
     EGY_A = ('**Ézs 24:5-6**\n*A föld megfertőztetett lakosai alatt, mert áthágták a törvényeket.*\n'
              'A fejezet az özönvíz képével folytatódik: %s Ennyi.')
 
@@ -405,6 +407,29 @@ class SajatPontEsMegnevezettIdezet(unittest.TestCase):
             t = self.pont(mondat)
             self.assertEqual([x['sulyossag'] for x in t], [K.BUKAS], mondat)
             self.assertIn('nincs %s. pont' % hiany, t[0]['uzenet'])
+
+    def test_rossz_pontra_mutato_utalas_bukik(self):
+        for mondat, ok in (('A héber rész 4.G2. pontja tárgyalja.', 'betűje (G)'),
+                           ('A görög 4.H2. pontja tárgyalja.', 'betűje (H)'),
+                           ('Lásd a [4.H2. pontja](#szotari-gorog-1) részt.', 'nem a megnevezett pont'),
+                           ('Lásd a [4.H2 pontban](#nincs-ilyen) részt.', 'nem a megnevezett pont'),
+                           ('A 4.G1–4.H2. pontjában állnak.', 'más betűjű'),
+                           ('A Thayer 4.G2. pontja szerint.', 'saját pontszámozása'),
+                           ('A BDB-szótár 4.H2. pontja szerint.', 'saját pontszámozása')):
+            t = self.pont(mondat)
+            self.assertEqual([x['sulyossag'] for x in t], [K.BUKAS], mondat)
+            self.assertIn(ok, t[0]['uzenet'], mondat)
+
+    def test_jo_link_es_tartomany_nem_talalat(self):
+        for mondat in ('A héber rész [4.H2. pontja](#szotari-heber-2) tárgyalja.',
+                       'Lásd a [4.G2. pontot](#4g2-részletes-szócikk).',
+                       'A görög rész [4.G1–4.G2. pontja](#szotari-gorog-1) tárgyalja.',
+                       'A BDB-szócikk bevezetője a 4.H2. pontban áll.'):
+            self.assertEqual(self.pont(mondat), [], mondat)
+
+    def test_fejezeteken_atnyulo_tartomany_nem_idezetforras(self):
+        self.assertEqual(len(self.idezet('„megrontatott a mi vétkeinkért” (Ézs 1:1-66:24).')), 1)
+        self.assertEqual(self.idezet('„megrontatott a mi vétkeinkért” (Ézs 53:5).'), [])
 
     def test_idegen_szamozas_marad(self):
         t = self.pont('A szótár 4. pontja szerint.')
