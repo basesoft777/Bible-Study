@@ -225,6 +225,30 @@ class Atvetel(unittest.TestCase):
         self.assertEqual(self.olvas(self.ut('eles', 'ketto')), tsv(FEJ, minta('ketto')))
         self.bukik('már ki van töltve', lancok=('egy',))
 
+    def test_helyorzos_sor_kihagy_jelet_kap(self):
+        jel = m.szamkiosztas.KIHAGY_JELOLES
+        s = minta('egy')
+        s[0][2] = 'törölt sor DT-F9a'          # szamkiosztas-kihagy
+        s[1][3] = 'lásd N-F9'                  # szamkiosztas-kihagy
+        self.mindketto('egy', s)
+        t = iteletek('egy')
+        t[2][2] = 'már jelölt, ' + jel         # az egy2 sor megjegyzése
+        self.modosit_itelet(t, 'egy')
+        kod, ki = self.fut('egy')
+        self.assertEqual(kod, 0, ki)
+        sorok = self.olvas(self.ut('eles', 'egy')).decode('utf-8').split('\n')[1:-1]
+        mezok = [x.split('\t') for x in sorok]
+        self.assertEqual([x[6] for x in mezok], ['rendben\u2028"ἀγνοέω"; ' + jel, 'már jelölt, ' + jel, ''])
+        self.assertEqual([x[2] for x in mezok], [x[2] for x in s])
+        self.assertEqual(sorok[2], '\t'.join(s[2][:4] + ['jo', m.ITELO, ''] + s[2][7:]))
+
+    def test_kihagy_jel_ures_megjegyzesnel_es_ismetelve(self):
+        jel = m.szamkiosztas.KIHAGY_JELOLES
+        sor = ['f', 'k', 'DT-F9a', 'u', 'jo', 'i', '', 'l', 'w']     # szamkiosztas-kihagy
+        egyszer = m.kihagy_jel(sor)
+        self.assertEqual(egyszer[6], jel)
+        self.assertEqual(m.kihagy_jel(egyszer), egyszer)
+
     def test_proba_nem_ir(self):
         elotte = self.elesek()
         kod, ki = self.fut(proba=True)
