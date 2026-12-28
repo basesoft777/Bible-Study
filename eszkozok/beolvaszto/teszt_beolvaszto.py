@@ -5701,14 +5701,29 @@ def test_x_nev_engedely():
             kod, ki, all_ = fut(sor(), engedve=False)
             var(kod, ki, 2)
             assert all_, ki
-            kod, ki, _a = fut(sor(tanu=dict_))                          # DictBDB: a szónak nincs Sefaria-szócikke
-            var(kod, ki)
-            assert cella(g, B.FORDITASOK, k, 'forditas_hu') == 'bdb arab szó magyar', ki
-            kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
-            var(kod, ki)
-            B.ENGEDELY_LISTAK = ()                                      # az engedély visszavonása a beírt sort is bukássá teszi
-            kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
-            var(kod, ki, 1)
+            lista = os.path.join(g, *ut_l.split('/'))
+            for tanu in (sor()['tanuk'], dict_):                        # DictBDB: a szónak nincs Sefaria-szócikke
+                kod, ki, _a = fut(sor(tanu=tanu))
+                var(kod, ki)
+                assert cella(g, B.FORDITASOK, k, 'forditas_hu') == 'bdb arab szó magyar', ki
+                kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
+                var(kod, ki)
+                with open(lista, 'rb') as f:
+                    b = f.read()
+                # a számkiosztás a listát átírja, a lánc naplóját nem; a lista más szavának átírása viszont bukás
+                for regi_, uj_, vart in ((b'DT-F241dkz', b'DT1270', 0), (b'hamis jel', b'mas jel', 1), (b'DT-F241dkz', b'-', 1)):
+                    atirt = b.replace(regi_, uj_)
+                    assert atirt != b
+                    with open(lista, 'wb') as f:
+                        f.write(atirt)
+                    B.ENGEDELY_LISTAK = ((ut_l, B.engedely_lenyomat(atirt)),)
+                    kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
+                    var(kod, ki, vart)
+                B.ENGEDELY_LISTAK = ()                                  # az engedély visszavonása a beírt sort is bukássá teszi
+                kod, ki = cli(g, 'utomeres', naplo_ut(g, 'nev'), env=env)
+                var(kod, ki, 1)
+                _git(g, 'checkout', '-q', '--', '.')
+                _git(g, 'clean', '-qfd')
         finally:
             B.ENGEDELY_LISTAK = eredeti
         _ir(g, 'sefaria/c.json', ['[{"parent_lexicon": "BDB Dictionary", "headword": "y", "strong_numbers": ["1"], "content": {}}]'])

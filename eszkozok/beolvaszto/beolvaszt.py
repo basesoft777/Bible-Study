@@ -681,8 +681,7 @@ class Jegyzek:
                 mert = engedely_lenyomat(bajtok)
                 if mert != vart:
                     raise Hiba('%s: az engedélylista tartalma eltér a rögzítettől (mért: %s)' % (ut, mert))
-                self._engedely |= {tuple(r[o] for o in ENGEDELY_AZONOSSAG)
-                                   for r in tsv_sorok(bajtok, CSERE_OSZLOPOK, ut, CSERE_ZARO)}
+                self._engedely |= {_engedely_kulcs(r) for r in tsv_sorok(bajtok, CSERE_OSZLOPOK, ut, CSERE_ZARO)}
         return self._engedely
 
     def dict_bdb(self, strong):
@@ -1162,18 +1161,25 @@ def kieses_hely_baj(sor, idezet, szoveg, p):
     return None
 
 
+def _engedely_kulcs(sor):
+    """A sor azonosító mezői; az `indok` és a `proveniencia` döntésszáma egységesen `DT`, minden más betűre áll."""
+    return tuple(_ENGEDELY_DONTES_RX.sub('DT', sor[o]) if o in ('indok', 'proveniencia') and sor.get(o) is not None
+                 else sor.get(o) for o in ENGEDELY_AZONOSSAG)
+
+
 def engedely_lenyomat(bajtok):
     """Az engedélylista lenyomata a `#` sorok és a döntésszám nélkül: a számkiosztás a main-en a helyőrzőt (`DT-F…`) a
-    végleges számra írja át a listában és a naplóban is, ettől a lista ugyanaz marad."""
+    végleges számra írja át a listában, a lánc naplójában nem; ettől a lista ugyanaz marad."""
     sorok = [x for x in _lf(bajtok).decode('utf-8').split('\n') if x and not x.startswith('#')]
     return hashlib.sha1(_ENGEDELY_DONTES_RX.sub('DT', '\n'.join(sorok)).encode('utf-8')).hexdigest()
 
 
 def engedely_tetel(sor, jegyzek):
-    """A sor egyetlen tanútétele, ha a sor betűre azonosan áll egy rögzített engedélylistán (DT-F241dkz); különben None. A
-    naplósorra is áll: az előfordulást és a cella-hash-t a `proveniencia` hordozza."""
+    """A sor egyetlen tanútétele, ha a sor azonosan áll egy rögzített engedélylistán (DT-F241dkz); különben None. Az `indok`
+    és a `proveniencia` döntésszáma nem számít: a számkiosztás a listát átírja, a lánc naplóját nem. A naplósorra is áll: az
+    előfordulást és a cella-hash-t a `proveniencia` hordozza."""
     if (sor['tabla'], sor['mezo']) not in ENGEDELY_MEZOK or \
-            tuple(sor.get(o) for o in ENGEDELY_AZONOSSAG) not in jegyzek.engedely_sorok():
+            _engedely_kulcs(sor) not in jegyzek.engedely_sorok():
         return None
     hely, tetelek = _KIESES_HELY_RX.search(sor['proveniencia']), tanu_bont(sor['tanuk'])
     if not hely or not tetelek or len(tetelek) != 1:
