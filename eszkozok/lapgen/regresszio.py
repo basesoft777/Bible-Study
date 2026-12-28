@@ -551,7 +551,8 @@ _LXX_TAG = (('egyező', 's5.osszesites.eset.egyezo'), ('ugyanaz a szócsalád', 
             ('eltérő', 's5.osszesites.eset.eltero'), ('pár nélkül', 's5.osszesites.eset.nincs_par'),
             ('LXX-minusz', 's5.osszesites.eset.minusz'))
 _LXX_KULON = (('függőben', 's5.osszesites.fuggoben'), ('számozás miatt', 's5.osszesites.szamozas'),
-              ('szó nélküli vers', 's5.osszesites.nincs_szo'))
+              ('szó nélküli vers', 's5.osszesites.nincs_szo'),
+              ('szó nélküli vers', 's5.osszesites.nincs_szo.egy_szo'))
 # az 1.3 tábla sorai (a Z16 óta az összeadó mondat helyett, Z13 O20): név → a sablon kulcsa; a „Döntésre vár” sor
 # csak nem nulla értékkel áll (a hiányzó sor 0)
 _DONTESI_UT_SOR = (('megvizsgált', 'd13.osszes.nev'), ('csoport', 'd13.csoport.nev'), ('egyen', 'd13.egyen.nev'),

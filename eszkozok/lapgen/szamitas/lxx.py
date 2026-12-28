@@ -172,6 +172,7 @@ class Osszevetes:
     nincs_gorog: bool = False
     szo_versek: Tuple[Tuple[Strong, Tuple[Igehely, ...]], ...] = ()   # szavanként a szó saját versei (F270)
     par_minusz: int = 0    # a MINUSZ ítéletű sorok száma, amelyek versében a párral bíró szó áll (F278, HF42)
+    heber_db: int = 0      # a motívum héber szavainak száma: a „nincs szó” ítélet ezt a halmazt méri (DT-F241dno, 7.)
 
 
 def _szamlalo(itelet_lista):
@@ -421,7 +422,8 @@ def osszevetes(f):
         sorok=tuple(sorok), szamlalo=szamlalo, szavankent=szavankent,
         par_szavak=szamito.par, gorog_szavak=szamito.gorog,
         par_nevek=tuple(f.szo(h) for h in szamito.par), fok=hid_fok(szamlalo), nincs_gorog=not szamito.gorog,
-        szo_versek=tuple((h, tuple(k)) for h, k in szo_versek.items()), par_minusz=par_minusz)
+        szo_versek=tuple((h, tuple(k)) for h, k in szo_versek.items()), par_minusz=par_minusz,
+        heber_db=len(szamito.heberek))
     _kapu_szavankent(modell, f.motivum)
     _kapu_egyforras(szamito, modell, nyers_gorog, f.motivum)
     return modell
@@ -490,6 +492,7 @@ class SzoMondat:
     # (a Septuaginta szövegéből számolva; DT-F241dnm, #24)
     nev_tars: Optional[Szo] = None
     nev_tars_versek: int = 0
+    gorog_db: int = 0   # a motívum újszövetségi (görög) szavainak száma (DT-F241dno, 8.)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -562,7 +565,8 @@ def hid(f, osszevetes_modell, sajat, heber, tarsulas):
         van_par = s in osszevetes_modell.par_szavak
         tars, tars_db = _nev_tars(f, s, dict(osszevetes_modell.szo_versek)[s], tarsulas) \
             if not van_par and s == formula_neve(f) else (None, 0)
-        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par, f.szo_helyei(s), tars, tars_db))
+        mondatok.append(SzoMondat(f.szo(s), szamlalok[s], van_par, f.szo_helyei(s), tars, tars_db,
+                                  len(osszevetes_modell.gorog_szavak)))
         versek = tarsulas.parok_versek(s)
         if versek is None:
             tarslistak.append(Tarslista(f.szo(s), None, 0, ()))

@@ -84,7 +84,7 @@ class DontesiUt:
     kerdesek: Tuple[Tuple[KerdesRes, Lathato], ...]   # (a tárgyaló szakasz: ertelmezes / modszertan, a cím)
     kulon_szavak: Tuple[LancSzo, ...] = ()   # a külön szókeresések szavai, amelyek nem a motívum szavai (DT-F241dnm)
     ajanlas_vizsgaltrol: bool = False   # van-e kereszthivatkozás nem a motívum igehelyéről, hanem vizsgált versről (#7)
-    szotar_szavak: Tuple[LancSzo, ...] = ()  # a szótári keresés szavai, ha nem a motívum minden szava (#27)
+    szotar_szavak: Tuple[LancSzo, ...] = ()  # a szótári keresés szavai, ha eltérnek az 1.2 listájától (#27)
     szotar_igek: bool = False           # a szótári keresésből épp a szópáros formula neve hiányzik: a két ige maradt
 
 
@@ -155,8 +155,9 @@ def szamit(korny):
 
     # a külön szókeresések: a vizsgált helyeket jelölő szavak közül, amelyek nem a motívum szavai (ismert 2)
     vizsgalt = vizsgalt_be.vizsgalt_sorok(b, motivum)
-    sajat = set(lanc) | {st for s in sorok for st in s.strongok}
-    kulon = []
+    sajat = set(lanc)   # a mérce az 1.2 „A motívum szavai” sorában kiírt szavak (DT-F241dno, 5.)
+    # a teljesség-mérés szókeresése a motívum minden sorának Strong-számára fut, a hordozó elemen kívüliekre is
+    kulon = [st for st in dict.fromkeys(st for s in sorok for st in s.strongok) if st not in sajat]
     for s in vizsgalt:
         if s.jeloles.fajta in _SZOKERESES:
             kulon.extend(st for st in s.jeloles.strongok if st not in sajat and st not in kulon)
