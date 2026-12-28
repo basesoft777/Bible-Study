@@ -15,7 +15,7 @@ bsb	269891
 datasetek	136
 dontes_hatas	10
 elofordulasok	251
-elutasitasi_okok	78
+elutasitasi_okok	79
 forditasok	53340
 frazis_pozicio	1144552
 fts_motivum	569
@@ -60,7 +60,7 @@ lap_kuszob	9
 lapgen_bemenetek	79
 lapgen_helyszam	100
 lapgen_ismert_bukasok	5
-lapgen_sablonok	1238
+lapgen_sablonok	1241
 lexikon_hivatkozasok	68
 licencek	65
 lsj	5522
@@ -81,9 +81,9 @@ nave_tema_hu	79
 nave_vers	156214
 normalizalas_jelentes	1145
 nyilt_angol	1207
-nyilt_kodkonyv	458
+nyilt_kodkonyv	459
 olvasoi_indoklasok	29
-olvasoi_nevtabla	350
+olvasoi_nevtabla	351
 oshl_bdb_igehelyek	4053
 oshl_lexikalis_index	10221
 otlettar	36
