@@ -1232,6 +1232,25 @@ LAPOK = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
 MERES_UTAN = re.compile(r'^(naplok/(BEOLVASZTAS/foproba|KI16_meres|K54_meres)/|adat/(lap_hibaszam|szamlalo_meresek|hibaokok|hibaok_kivetel)\.tsv$)')
 
 
+def jegyzekek_ellenoriz(f):
+    """Minden jegyzett fájl a rá érvényes (utolsó) sorral mérve: a lépések sorrendben, végül a lánc utáni beolvasztások
+    jegyzéke, a `jegyzek/javitas2.tsv` (DT-F241dni; `jegyzek_javitas2.py` írja; nem lépés, ezért nincs a LEPESEK-ben)."""
+    ervenyes = {r['ut']: (r['sha256'], 'a(z) %s lépés' % l) for l in LEPESEK for r in tsv(itt('jegyzek/%s.tsv' % l))}
+    ut = itt('jegyzek/javitas2.tsv')
+    if os.path.exists(ut):
+        with open(ut, encoding='utf-8') as g:
+            m = re.match(r'#.*\bscope=[0-9a-f]+\.\.([0-9a-f]{7,40}) ', g.readline())
+        if not m:
+            raise Allj('a javitas2 jegyzék fejlécében nincs fej (scope=alap..fej)')
+        if f.git('merge-base', '--is-ancestor', m.group(1), 'HEAD', hiba=False) is None:
+            raise Allj('a javitas2 jegyzék feje (%s) nem őse a HEAD-nek' % m.group(1))
+        ervenyes.update((r['ut'], (r['sha256'], 'a javitas2 jegyzék')) for r in tsv(ut))
+    for x, (h, honnan) in ervenyes.items():
+        van = os.path.join(GY, x)
+        if (sha256(van) if os.path.exists(van) else 'törölve') != h and not MERES_UTAN.match(x):
+            raise Allj('%s óta változott: %s' % (honnan, x))
+
+
 def olvaso(f, mappa):
     """D116: olvasó csak végleges lapon. Minden lépés lezárva, a rögzített fejek állnak, a lapok a mai fából készültek."""
     fejek(f)
@@ -1241,12 +1260,7 @@ def olvaso(f, mappa):
     if hiany:
         raise Allj('nem végleges lap: nincs lezárva: %s' % ', '.join(hiany))
     f.sema_kell(a)
-    for l in LEPESEK:                   # minden fájl az utolsó, őt író lépés jegyzékével mérve
-        for r in tsv(itt('jegyzek/%s.tsv' % l)):
-            if not any(r['ut'] == x['ut'] for k in LEPESEK[LEPESEK.index(l) + 1:] for x in tsv(itt('jegyzek/%s.tsv' % k))):
-                van = os.path.join(GY, r['ut'])
-                if (sha256(van) if os.path.exists(van) else 'törölve') != r['sha256'] and not MERES_UTAN.match(r['ut']):
-                    raise Allj('a(z) %s lépés óta változott: %s' % (l, r['ut']))
+    jegyzekek_ellenoriz(f)
     with open(os.path.join(mappa, 'FEJ'), encoding='utf-8') as g:
         lapfej = g.read().strip()
     if f.git('merge-base', '--is-ancestor', lapfej, 'HEAD', hiba=False) is None:
