@@ -1,0 +1,29 @@
+# A KJV-versek helye a Károli-versek között ott, ahol a Karoli_versmegfeleltetes.tsv nem ad (vagy félrevezető) helyet. Csak az olvasó KJV-szövegét és KJV-Strong-tábláját rendezi (eszkozok/sqlite_epit.py); a közös versmegfeleltetést nem írja felül.
+# proveniencia: scope=25 KJV-vers | forras=KJV_teljes_szoveg.tsv + Karoli_1908.tsv, versenkénti szövegösszevetés | ts=2026-12-28 | manual
+# A zsoltárfeliratok (KJV 0. vers) nem itt állnak: szabály szerint a Károli-zsoltár 1. verséhez kerülnek.
+konyv	kjv_vers	karoli_vers	karoli_szovegresz	megjegyzes
+4Móz	12:16	13:1	Azután pedig elindula a nép Haseróthból	a Károli 13. fejezete itt kezdődik
+4Móz	29:40	29:39	És megmondá Mózes Izráel fiainak	a Károli a két verset összevonja
+1Sám	20:42	20:42	Akkor monda Jonathán Dávidnak	a KJV-vers két Károli-versre oszlik (20:42–43); az első kapja
+1Kir	22:43	22:43	És jára Asának, az ő atyjának minden útjában	a KJV-vers két Károli-versre oszlik (22:43–44); az első kapja
+Jób	17:1	16:22	Lelkem meghanyatlott, napjaim elfogynak	a Károli 17. fejezete egy verssel később kezdődik
+Jób	37:1	36:33	Ezért remeg az én szívem	a Károli 37. fejezete egy verssel később kezdődik
+Jób	38:39	39:1	Vadászol-é prédát a nőstény oroszlánnak	a Károli 39. fejezete itt kezdődik
+Jób	38:40	39:2	Mikor meglapulnak tanyáikon	a Károli 39. fejezetének része
+Jób	38:41	39:3	Ki szerez a hollónak eledelt	a Károli 39. fejezetének része
+Péld	12:1	11:31	A ki szereti a dorgálást, szereti a tudományt	a Károli 12. fejezete egy verssel később kezdődik
+Préd	1:18	2:1	Mert a bölcsességnek sokaságában sok búsulás van	a Károli 2. fejezete itt kezdődik
+Préd	8:16	9:1	Mikor adám az én szívemet a bölcseségnek megtudására	a Károli 9. fejezete itt kezdődik
+Préd	8:17	9:2	Akkor eszembe vevém az Istennek minden dolgát	a Károli 9. fejezetének része
+Préd	11:9	12:1	Örvendezz a te ifjuságodban	a Károli 12. fejezete itt kezdődik
+Préd	11:10	12:2	Vesd el a haragot a te szívedből	a Károli 12. fejezetének része
+Ézs	9:21	9:20	Manassé Efraimot és Efraim Manassét	a Károli a két verset összevonja
+Ézs	64:2	64:1	mint a tűz meggyújtja a rőzsét	a Károli a két verset összevonja
+Hós	2:1	1:11	Mondjátok atyátokfiainak: Ammi!	a Károli 2. fejezete egy verssel később kezdődik
+Hós	11:12	11:11	Körülvett engem Efraim hazugsággal	a Károli a két verset összevonja
+ApCsel	19:41	19:40	És ezeket mondván, feloszlatá a gyűlést	a Károli a két verset összevonja
+Róm	3:31	3:30	A törvényt tehát hiábavalóvá	a Károli a két verset összevonja
+Róm	8:39	8:38	Sem magasság, sem mélység	a Károli a két verset összevonja
+1Kor	3:23	3:22	Ti pedig Krisztusé, Krisztus pedig Istené	a Károli a két verset összevonja
+2Kor	13:13	13:12	Köszöntenek titeket a szentek mindnyájan	a Károli a két verset összevonja
+2Kor	13:14	13:13	Az Úr Jézus Krisztusnak kegyelme	a Károli 13:13 a KJV 13:14

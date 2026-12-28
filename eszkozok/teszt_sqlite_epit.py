@@ -342,6 +342,51 @@ class BsbOr(unittest.TestCase):
             self.assertNotIn(nev, kod)
 
 
+class KjvElhelyezes(unittest.TestCase):
+    """A KJV minden verse és zsoltárfelirata létező, azonos tartalmú Károli-vers mellé kerül (a teljes táblákon, adatbázis nélkül)."""
+
+    @classmethod
+    def setUpClass(cls):
+        kon = os.path.join(ROOT, 'konkordancia')
+        ep = S.Epito.__new__(S.Epito)
+        ep.konk = kon
+        cls.cel = staticmethod(ep._kjv_cel())
+        konyvek = S.Konyvek(G.tsv_beolvas(os.path.join(kon, 'Konyv_normalizalo_tabla.tsv'))[1])
+        cls.karoli = {r['Igehely']: list(r.values())[1] for r in G.tsv_beolvas(os.path.join(kon, 'Karoli_1908.tsv'))[1]}
+        cls.versek = []
+        for r in G.tsv_beolvas(os.path.join(kon, 'KJV_teljes_szoveg.tsv'))[1]:
+            m = S.STEP_IGEHELY_RE.match(r['Igehely'])
+            cls.versek.append((konyvek.step_hu[m.group(1)], int(m.group(2)), int(m.group(3))))
+        cls.tabla = G.tsv_beolvas(os.path.join(kon, 'KJV_karoli_elhelyezes.tsv'))[1]
+
+    def test_egy_vers_sem_marad_ki(self):
+        self.assertEqual(len(self.versek), 31218)
+        self.assertEqual([v for v in self.versek if self.cel(*v)[0] not in self.karoli], [])
+
+    def test_kjv_nelkul_maradt_karoli_versek(self):
+        # 4 feliratos zsoltár 2. verse (a KJV felirata egyben az 1. vershez kerül), két Károli-versre oszló KJV-versek
+        van = {self.cel(*v)[0] for v in self.versek}
+        self.assertEqual(set(self.karoli) - van, {
+            'Zsolt 51:2', 'Zsolt 52:2', 'Zsolt 54:2', 'Zsolt 60:2',
+            '1Sám 20:43', '1Kir 22:44', '3Ján 1:15', 'Jel 12:18'})
+
+    def test_az_elhelyezo_tabla_szovegresze_a_celversben_all(self):
+        self.assertEqual(len(self.tabla), 25)
+        kjv = {(k, '%d:%d' % (f, v)) for k, f, v in self.versek}
+        for r in self.tabla:
+            self.assertIn((r['konyv'], r['kjv_vers']), kjv)
+            self.assertIn(r['karoli_szovegresz'], self.karoli['%s %s' % (r['konyv'], r['karoli_vers'])])
+
+    def test_ket_vers_csak_osszevont_karoli_versre_kerul(self):
+        hely = {}
+        for v in self.versek:
+            if v[2]:
+                hely.setdefault(self.cel(*v)[0], []).append(v)
+        self.assertEqual({k for k, v in hely.items() if len(v) > 1}, {
+            '4Móz 29:39', 'Jób 16:22', 'Jób 36:33', 'Zsolt 13:6', 'Péld 11:31', 'Préd 2:26', 'Ézs 9:20', 'Ézs 64:1',
+            'Hós 1:11', 'Hós 11:11', 'ApCsel 19:40', 'Róm 3:30', 'Róm 8:38', '1Kor 3:22', '2Kor 13:12'})
+
+
 class Normalizalas(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

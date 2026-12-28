@@ -897,16 +897,35 @@ class Epito(object):
                    sorok, SZARMAZTATOTT_LICENC['vers_szamozas'], ['igehely'])
 
     # -- KJV, Karoli_Strong_kivonat, TBESG/TBESH (DT-F79a M0 sema-terv) ---------------------
+    def _kjv_cel(self):
+        """-> cel(könyv, fejezet, vers) = (Károli-igehely, leképezési mód) egy KJV-versre; a `kjv` és a `szoveg_kjv` közös szabálya.
+
+        Sorrend: a zsoltárfelirat (0. vers) a Károli-zsoltár 1. verséhez; a szövegösszevetéssel elhelyezett versek
+        (KJV_karoli_elhelyezes.tsv: ahol a versmegfeleltetés nem ad helyet, vagy a célvers más tartalmú); a
+        Karoli_versmegfeleltetes.tsv; végül az azonos számozás."""
+        kjv_kk = {}
+        for r in G.tsv_beolvas(os.path.join(self.konk, 'Karoli_versmegfeleltetes.tsv'))[1]:
+            p = hu_igehely_parse(r['igehely_karoli']) if r['igehely_kjv'] else None
+            if p:
+                kjv_kk[(p[0], r['igehely_kjv'])] = r['igehely_karoli']
+        kezi = {(r['konyv'], r['kjv_vers']): '%s %s' % (r['konyv'], r['karoli_vers'])
+                for r in G.tsv_beolvas(os.path.join(self.konk, 'KJV_karoli_elhelyezes.tsv'))[1]}
+
+        def cel(konyv, fej, vers):
+            if vers == 0:
+                return '%s %d:1' % (konyv, fej), 'felirat'
+            kulcs = (konyv, '%d:%d' % (fej, vers))
+            if kulcs in kezi:
+                return kezi[kulcs], 'szoveg_osszevetes'
+            if kulcs in kjv_kk:
+                return kjv_kk[kulcs], 'kjv_tabla'
+            return '%s %s' % kulcs, 'azonos_feltetelezett'
+        return cel
+
     def _kjv(self):
         if not self.licenc_ellenorzes('kjv', SZARMAZTATOTT_LICENC['kjv']):
             return
-        vm = G.tsv_beolvas(os.path.join(self.konk, 'Karoli_versmegfeleltetes.tsv'))[1]
-        kjv_kk = {}
-        for r in vm:
-            if r['igehely_kjv']:
-                p = hu_igehely_parse(r['igehely_karoli'])
-                if p:
-                    kjv_kk[(p[0], r['igehely_kjv'])] = r['igehely_karoli']
+        cel = self._kjv_cel()
         ki, szamlalo = [], {}
         for r in G.tsv_beolvas(os.path.join(self.konk, 'KJV_Strongs_teljes.tsv'))[1]:
             m = STEP_IGEHELY_RE.match(r['Igehely'])
@@ -914,11 +933,7 @@ class Epito(object):
             if konyv is None:
                 self.jelent_norm('kjv', r['Igehely'], 'nem leképezhető')
                 continue
-            kulcs = '%d:%d' % (int(m.group(2)), int(m.group(3)))
-            if (konyv, kulcs) in kjv_kk:
-                kk, mod = kjv_kk[(konyv, kulcs)], 'kjv_tabla'
-            else:
-                kk, mod = '%s %s' % (konyv, kulcs), 'azonos_feltetelezett'
+            kk, mod = cel(konyv, int(m.group(2)), int(m.group(3)))
             if kk not in self.vi.halmaz:
                 self.jelent_norm('kjv', kk, 'nincs ilyen Károli-vers')
                 continue
@@ -945,7 +960,7 @@ class Epito(object):
           `token_karoli` (oldal='hu') sorszáma, ezért a Strong-párosítás a meglévő `token_par`-ból jön (új párosítás nincs).
           A kieső token (pl. a „vala” segédige) üres alakkal nem kerül át.
         - `szoveg_kjv`: a KJV teljes szövege (a `kjv` tábla csak a Strong-címkés szavakat hordozza); a Károli-kulcs a
-          `_kjv` leképezésével (Karoli_versmegfeleltetes, különben azonos számozás feltételezve).
+          `_kjv_cel` szabályából jön.
         A választóba csak szószintű Strong-kapcsolatú szöveg kerül (a felhasználó, 2026-11-12): a Targum és a Vulgata nem.
         """
         km = os.path.join(self.gyoker, 'adat', 'karoli_modern')
@@ -969,13 +984,7 @@ class Epito(object):
             self.tabla('token_modern', [('igehely', 'TEXT'), ('sorszam', 'INTEGER'), ('alak', 'TEXT')],
                        ki, SZARMAZTATOTT_LICENC['token_modern'], ['igehely, sorszam'])
         if self.licenc_ellenorzes('szoveg_kjv', SZARMAZTATOTT_LICENC['szoveg_kjv']):
-            vm = G.tsv_beolvas(os.path.join(self.konk, 'Karoli_versmegfeleltetes.tsv'))[1]
-            kjv_kk = {}
-            for r in vm:
-                if r['igehely_kjv']:
-                    p = hu_igehely_parse(r['igehely_karoli'])
-                    if p:
-                        kjv_kk[(p[0], r['igehely_kjv'])] = r['igehely_karoli']
+            cel = self._kjv_cel()
             ki = []
             for sor, r in enumerate(G.tsv_beolvas(os.path.join(self.konk, 'KJV_teljes_szoveg.tsv'))[1]):
                 m = STEP_IGEHELY_RE.match(r['Igehely'])
@@ -983,11 +992,7 @@ class Epito(object):
                 if konyv is None:
                     self.jelent_norm('szoveg_kjv', r['Igehely'], 'nem leképezhető')
                     continue
-                kulcs = '%d:%d' % (int(m.group(2)), int(m.group(3)))
-                if (konyv, kulcs) in kjv_kk:
-                    kk, mod = kjv_kk[(konyv, kulcs)], 'kjv_tabla'
-                else:
-                    kk, mod = '%s %s' % (konyv, kulcs), 'azonos_feltetelezett'
+                kk, mod = cel(konyv, int(m.group(2)), int(m.group(3)))
                 if kk not in self.vi.halmaz:
                     self.jelent_norm('szoveg_kjv', kk, 'nincs ilyen Károli-vers')
                     continue
