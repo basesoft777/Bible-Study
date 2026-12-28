@@ -40,7 +40,7 @@
 - **cimke_ismetles** — Bizonyítható címkeismétlés az indoklás elején és szövegében.
   ny: teljes_szovegben(), elejen()
 - **dontetlen** — a teljesség-mérés döntés nélkül maradt versei (F241-KI23.26, 8. folt).
-  ny: dontes_nelkul()
+  ny: hivatkozas(), hivatkozott_tagok(), dontes_nelkul()
 - **ertekek** — az adattáblák zárt értékkészletei felsorolásként.
   ny: Megbizhatosag, Igazolas, UbsForras, DbhOk, JelentesFajta, IndokFajta, PontKetesseg, JegyzetFajta, SzovetsegKod, MaradtFajta, JelFajta, FeloldasFajta, Dontes, Gyujtemeny, AjanlasFajta, MegerositesFok, KapcsolatTipus, KapcsolatSzerkezet, KapcsolatBiztossag, MotivumKapcsolatTipus, KerdesRes, ForrasAllapot, TanuForras, ResElemFajta, IrodLicenc, HordozoFajta, VizsgaltCsoport, JelolesFajta, VizsgaltJegyzetFajta, Frissesseg, Jovahagyas
 - **festek** — a festékpróba (GK-08b): bizonyíték arra, hogy belső szöveg nem szivárog a lapra.
@@ -65,7 +65,7 @@
 - **nyom** — a lap szövegdarabjainak forrásnyoma mellékfájlban (F266, a #241 Z17 lépése).
   ny: iras(), takaritas_szoveg(), olvas() · imp: konfig, md/iro, szoveg
 - **regresszio** — az új lap összevetése a referenciával (F218a brief 8.1).
-  ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), megszunt_utod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok · kulcs: d13(5), s5(8) · →sz 1, 5
+  ny: MerceHiba, olvas(), van_fajl(), szoveget_ir(), tsv_sorok(), sor_hash(), kapu_mod(), megszunt_utod(), hash_or(), hash_or_reszletes(), naplo_or(), alblokkok(), szakaszol(), sor_diff(), osszevet(), hibaok_tabla(), hibaok_azonositok(), engedelyek_betolt(), meres(), jelentes_szoveg(), reszletes_szoveg(), szamlalok(), szamlalo_jelentes(), main() · imp: bemenet, bemenet/hibaok, dontetlen · kulcs: d13(5), s5(8) · →sz 1, 5
 - **szakaszok** — a lap szakaszmodellje: a szakaszok rendje, száma, nézete és a hozzájuk tartozó számító és megjelenítő függvény.
   ny: SzakaszLeiro, Szakaszrend · imp: konfig, szoveg · kulcs: cim.*
 - **szerkezet** — a pozitív szerkezeti kapu a kész lapon (GK-25 futásidejű része; a GK-26 mutációs próba kapuja a fajta-térkép nélkül felismerhető hibákra).
