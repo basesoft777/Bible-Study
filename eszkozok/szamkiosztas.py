@@ -10,7 +10,10 @@ betuvel: DT-F21a). A veglegesszamot ez az eszkoz osztja ki a main-en, a
 való ujragenerálas es a tobbi gepi frissites egy futasban, egy commitban; az
 ujragenerálas: eszkozok/szamkiosztas_ujragen.py): a helyorzok a definicios
 helyuk fajlbeli sorrendjeben kapjak a kovetkezo szabad szamot, es a repo
-osszes .md es .tsv fajljaban cserelodnek.
+osszes .md es .tsv fajljaban cserelodnek; kivetel a `naplok/BEOLVASZTAS/<lanc>/`
+almappak .tsv-je (a beolvasztas rogzitett adata: csak bovitheto naplok, hash-sel rogzitett
+listak; a helyorzo feloldasa ott: `adat/szamkiosztas_naplo.tsv`). A kozvetlenul a
+BEOLVASZTAS alatt allo .tsv (pl. a kezzel irt `dontes_terkep.tsv`) szamot kap.
 
 Definicios hely:
   DT-F..  a DONTESEK.md tablazatsora elso cellaja:  | DT-F21a | ...
@@ -112,6 +115,17 @@ KIZART_MAPPA = ('konkordancia/', 'generalt_proba/', '.git/',
                 DN.DONTES_MAPPA + '/', DN.NYITOTT_MAPPA + '/')
 
 
+def beolvasztas_adata(f):
+    # a lancok almappaiban a naplok csak bovithetok, a listakat, terkepeket, jegyzekeket hash rogziti: a csere
+    # megallitana a beolvasztot; a kozvetlenul a BEOLVASZTAS alatti tablak elok, azok szamot kapnak
+    mappa, _, tobbi = f.partition('naplok/BEOLVASZTAS/')
+    return not mappa and '/' in tobbi and tobbi.endswith('.tsv')
+
+
+def kizart(f):
+    return f in KIZART or f.startswith(KIZART_MAPPA) or beolvasztas_adata(f)
+
+
 def _olvas(ut):
     if _FELULIR:
         felul = _FELULIR.get(os.path.normcase(os.path.abspath(ut)))
@@ -148,8 +162,7 @@ def _fajlok(gyoker):
     if _FELULIR:
         talalat = list(talalat) + [f for f in FAJL.values() if f not in talalat
                                    and os.path.normcase(os.path.abspath(os.path.join(gyoker, f))) in _FELULIR]
-    return sorted(f for f in talalat
-                  if f not in KIZART and not f.startswith(KIZART_MAPPA))
+    return sorted(f for f in talalat if not kizart(f))
 
 
 def beolvaszt(gyoker, ir):

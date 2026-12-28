@@ -157,6 +157,26 @@ class SzamkiosztasTeszt(unittest.TestCase):
             with open(os.path.join(gy, 'crlf.md'), 'rb') as f:
                 self.assertEqual(f.read(), b'DT7\r\nmasodik DT6\r\n')
 
+    def test_beolvasztas_tsv_valtozatlan(self):
+        # a beolvaszto csak bovithetonek, ill. hash-sel rogzitettnek veszi oket: a csere megallitana
+        with _Gyoker() as gy:
+            tart = b'tabla\tDT-F40a\n'
+            marad = ('naplok/BEOLVASZTAS/ki23_7j/naplo.tsv',
+                     'naplok/BEOLVASZTAS/bdb_pr/listak/x.tsv')
+            cserel = ('naplok/BEOLVASZTAS/bdb_pr/JELENTES.md', 'naplok/masik/x.tsv',
+                      'naplok/BEOLVASZTAS/dontes_terkep.tsv')
+            for rel in marad + cserel:
+                os.makedirs(os.path.dirname(os.path.join(gy, rel)), exist_ok=True)
+                with open(os.path.join(gy, rel), 'wb') as f:
+                    f.write(tart)
+            h, _, _ = SK.terv(gy)
+            SK.alkalmaz(gy, h, ir=True)
+            for rel in marad:
+                with open(os.path.join(gy, rel), 'rb') as f:
+                    self.assertEqual(f.read(), tart, rel)
+            for rel in cserel:
+                self.assertEqual(_olvas(gy, rel), 'tabla\tDT7\n', rel)
+
     def test_py_fajl_nincs_a_bejarasban(self):
         # F296 (orkesztrator-dontes): a helyorzonevek ujrahasznosulnak (DT-F241z tobbszor kapott szamot), a .py-beli regi
         # hivatkozast a bot csendben idegen dontesre irna at; a .py bejarasa nyitott tetel (N-F296a), addig a bot nem nyul hozza
