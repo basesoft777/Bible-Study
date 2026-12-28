@@ -1,0 +1,26 @@
+# F241 főpróba, adatok lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: 1704efb9e363fb692bd6d01114b3c8363fdda729 | ts=2026-12-27
+meres	allapot	eredmeny	mp
+lenyomat	jó	kód 0; okok: 28 tábla, eltérő 0	1
+negy.ki16_7	jó	kód 0; NÉGY SZÁM ki16_7: OK; angol 26/26; `-` 21: szövegcsere, a másik nyelv szövege más (21); magyar 28/28; `-` 19: szövegcsere, a másik nyelv szövege más (19); cikk (lap nélkül mérve) 5/5; `-` 42: a cikk a	67
+olvaso_bdb	jó	kód 0; vizsgált szócikk: 8090; jelzés: 3 (1 szócikk), ebből ismert: 3, új: 0; megjelenítési hiba: 0	190
+utomeres.bdb_igehely	jó	kód 0; RENDBEN	765
+utomeres.bdb_pr	jó	kód 0; RENDBEN	972
+utomeres.ki16_7	jó	kód 0; RENDBEN	101
+utomeres.ki23_7j	jó	kód 0; RENDBEN	172
+utomeres.ki23_7k	jó	kód 0; RENDBEN	99
+utomeres.nev_engedely	jó	kód 0; RENDBEN	96
+utomeres.thayer	jó	kód 0; RENDBEN	758
+utomeres_archivum_nelkul.bdb_igehely	jó	kód 0; RENDBEN	738
+utomeres_archivum_nelkul.bdb_pr	jó	kód 0; RENDBEN	959
+utomeres_archivum_nelkul.ki16_7	jó	kód 0; RENDBEN	100
+utomeres_archivum_nelkul.ki23_7j	jó	kód 0; RENDBEN	195
+utomeres_archivum_nelkul.ki23_7k	jó	kód 0; RENDBEN	99
+utomeres_archivum_nelkul.nev_engedely	jó	kód 0; RENDBEN	97
+utomeres_archivum_nelkul.thayer	jó	kód 0; RENDBEN	762
+visszajatszas.bdb_igehely	jó	kód 0; EGYEZIK: 1 napló, 12906 sor, 7807 változott cella	514
+visszajatszas.bdb_pr	jó	kód 0; EGYEZIK: 1 napló, 72659 sor, 34014 változott cella	730
+visszajatszas.ki16_7	jó	kód 0; EGYEZIK: 1 napló, 47 sor, 22 változott cella	8
+visszajatszas.ki23_7j	jó	kód 0; EGYEZIK: 1 napló, 22697 sor, 13165 változott cella	87
+visszajatszas.ki23_7k	jó	kód 0; EGYEZIK: 1 napló, 424 sor, 415 változott cella	11
+visszajatszas.nev_engedely	jó	kód 0; EGYEZIK: 1 napló, 5 sor, 5 változott cella	7
+visszajatszas.thayer	jó	kód 0; EGYEZIK: 1 napló, 3727 sor, 2532 változott cella	495
