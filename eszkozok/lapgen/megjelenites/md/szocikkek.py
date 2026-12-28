@@ -243,8 +243,11 @@ def _sece_bevezeto(ny, resz):
                 's4.p7.csalad.gorog', tagok=_alany(ny, tuple(t.szo for t in cs.tagok)),
                 megfelelo=szo_nevelovel(ny, cs.megfelelo.szo), szo=szo_nevelovel(ny, cs.szo),
                 helyek=_helyek(ny, cs.helyek)))
+    listatlan = {t.szo.strong for t in sece.tablak if t.sorok is None}
     for szo, gorogok in sece.forditott:
-        mondatok.append(ny.s('s4.p7.forditott', szavak=_alany(ny, (szo,)),
+        # saját görög megfelelő-lista nélküli héber szónál nem állítható, hogy a saját listáján nem áll (DT-F241dno, 6.)
+        kulcs = 's4.p7.forditott.nincs_lista' if szo.strong in listatlan else 's4.p7.forditott'
+        mondatok.append(ny.s(kulcs, szavak=_alany(ny, (szo,)),
                              gorogok=tuple(szo_nevelovel(ny, g) for g in gorogok)))
     if sece.maradek.value != 'nincs':
         mondatok.append(ny.s(ny.kulcs('s4.p7.zaro', sece.maradek.value)))
@@ -276,11 +279,19 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
             _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), szo=szo_iras(ny, tabla.szo),
                                 strong=tabla.szo.strong))
             continue
+        if tabla.forras_elemszam is not None and resz.nyelv is not Nyelv.HEBER:
+            raise KapuHiba('4.7: %s: görög szó listájából maradt ki elem, ennek a címnek nincs jóváhagyott mondata'
+                           % tabla.szo.strong.kod)
+        # a forrás listájából kivett elemmel a cím a forrás elemszámát is mondja (DT-F241dno, 3.)
+        kulcs, adat = ['s4.p7.tabla_cim', nyelv], dict(strong=tabla.szo.strong, n=len(tabla.sorok))
         if tabla.szo.alak is None:
-            cim = ny.s(ny.kulcs('s4.p7.tabla_cim', nyelv, 'csak_strong'), strong=tabla.szo.strong, n=len(tabla.sorok))
+            kulcs.append('csak_strong')
         else:
-            cim = ny.s(ny.kulcs('s4.p7.tabla_cim', nyelv), strong=tabla.szo.strong, szo=szo_iras(ny, tabla.szo),
-                       n=len(tabla.sorok))
+            adat['szo'] = szo_iras(ny, tabla.szo)
+        if tabla.forras_elemszam is not None:
+            kulcs.append('kivett')
+            adat['m'] = tabla.forras_elemszam
+        cim = ny.s(ny.kulcs(*kulcs), **adat)
         _bekezdes(iro, cim)
         iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC_SECE))
         iro.tabla_elvalaszto(len(FEJLEC_SECE))

@@ -12,6 +12,7 @@ from typing import Optional, Tuple
 from lapgen import konfig
 from lapgen.bemenet import szotari as szotari_be
 from lapgen.szamitas.szotari_tipusok import Jelentes, Szo
+from lapgen.szamitas.vizsgalat import KapuHiba
 from lapgen.szoveg import Igehely, Lathato, Strong, idezet
 
 
@@ -34,9 +35,11 @@ class SeceSor:
 
 @dataclasses.dataclass(frozen=True)
 class SeceTabla:
-    """Egy szó megfelelői; `sorok` None: a szótár a szóra nem ad megfelelő-listát."""
+    """Egy szó megfelelői; `sorok` None: a szótár a szóra nem ad megfelelő-listát. `forras_elemszam`: a forrás
+    listájának elemszáma a javítás kivétele előtt, csak akkor, ha a javítás vett ki elemet (DT-F241dno, 3.)."""
     szo: Szo
     sorok: Optional[Tuple[SeceSor, ...]]
+    forras_elemszam: Optional[int] = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -159,6 +162,15 @@ class _Szamolo:
 
     def tabla(self, strong):
         megfelelok = self.sece.megfelelok(strong)
+        kivetel = self.sece.kivetel(strong)
+        forras_elemszam = None
+        if kivetel is not None:
+            forras_elemszam, kivett = kivetel
+            kiirt = len(megfelelok or ())
+            if not kiirt or forras_elemszam - kivett != kiirt:
+                raise KapuHiba('4.7: %s: a SECE-lista %d eleméből %d kivétel után %d sor áll: a kivételen túl '
+                               'összevonás vagy ismétlés is van, vagy nem maradt sor; a cím mondata nem igaz'
+                               % (strong.kod, forras_elemszam, kivett, kiirt))
         if megfelelok is None:
             return SeceTabla(self.f.szo(strong), None)
         sorok = []
@@ -185,7 +197,7 @@ class _Szamolo:
                 kiejtes=sajat_kiejtes if sajat_kiejtes is not None
                 else idezet(self.f.tablaban(kiejtes)) if kiejtes is not None else None,
                 strongok=strongok, jelentesek=jelentesek))
-        return SeceTabla(self.f.szo(strong), tuple(sorok))
+        return SeceTabla(self.f.szo(strong), tuple(sorok), forras_elemszam)
 
 
 def szamolo(f, szavak):

@@ -71,7 +71,7 @@ class Kereses:
     kulcs: Kulcs
     versszam: int
     forrassor: Proveniencia
-    strongok: Tuple[Strong, ...] = ()   # a szótári keresés szavai, ha nem a motívum minden szava (DT-F241dnm, #27)
+    strongok: Tuple[Strong, ...] = ()   # a szótári keresés szavai, ha eltérnek az 1.2 listájától (DT-F241dnm, #27)
     forrasok: Tuple[Kulcs, ...] = ()    # a mérés forrásainak B-azonosítói (a mellékletben olvasói névvel; #56)
 
 
@@ -136,6 +136,8 @@ def szamit(korny):
     mai_strongok = frozenset(strong.kod for sor in sorok for strong in sor.strongok)
     keresesek = dontes_be.b05_teljesseg(b, motivum, mai_strongok)
     lista = dontes_be.b06_csoportlista(b, motivum)
+    # az 1.2 „A motívum szavai” sora: a hordozó elemek Strong-részei (DT-F241dno, 5.)
+    lanc = frozenset(r.kod for sor in sorok for r in sor.gerinc_reszek if isinstance(r, Strong))
     donteses = (Dontes.ELUTASITVA, Dontes.NYITVA)
 
     bent = []
@@ -230,7 +232,8 @@ def szamit(korny):
                          for k, vv in sorted(egyen_versek.items(), key=lambda x: (-len(x[1]), x[0]))),
         keresesek=None if keresesek is None else tuple(
             Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor),
-                    k.strongok if mai_strongok - {s.kod for s in k.strongok} else (), k.forrasok) for k in keresesek),
+                    k.strongok if k.strongok and {s.kod for s in k.strongok} != lanc else (), k.forrasok)
+            for k in keresesek),
         csoport_egyedi=tuple((egyedi_hely[kod], n) for kod, (n, _tagok) in egyedi.items()),
         csoport_elso=tuple(elso_tag.values()), bent_kodok=bent_halmaz)
 

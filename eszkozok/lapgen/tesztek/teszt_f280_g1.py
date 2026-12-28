@@ -381,7 +381,7 @@ class UszBevezeto(unittest.TestCase):
         (t,) = self._bevezeto(dataclasses.replace(self.u, egyezo=1))
         self.assertIn('görög szavak állnak, kivéve, ahol a kapcsolat tematikus, e szavak nélkül: Jel 22:3. A táblázat '
                       'megmutatja', t)
-        self.assertIn('és az 1Móz 3–9 mely verseiben fordulnak elő a görög fordításban. ', t)
+        self.assertIn('és az 1Móz 3–9 mely verseiben állnak az ószövetségi táblázat Septuaginta-oszlopában. ', t)
         self.assertIn('A vizsgált görög szócsaládok száma 2; közülük 1 esetében a Vulgata mindkét szövetségben '
                       'ugyanazt a latin szócsaládot használja.', t)
 

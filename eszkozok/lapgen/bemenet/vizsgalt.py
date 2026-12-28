@@ -247,10 +247,15 @@ def indoklas_bontas(szoveg):
 
 def _indoklas(b, olvasoi, szoveg, igehely):
     """(összesítő versszám vagy None, szerkesztői záró mondat volt-e, az indoklás darabjai, a lapra kerülő szöveg).
-    A lapra kerülő szöveg az olvasói alak, ha van (B76, D15), különben a szókincs-kapun átmenő indoklás."""
+    A lapra kerülő szöveg az olvasói alak, ha van (B76, D15), különben a szókincs-kapun átmenő indoklás. Egyetlen
+    versre szóló összesítő sornál a B76 a teljes (előtagos) indoklás hash-ére kulcsolt egyes számú alakot adhat: a
+    közös indoklás-szöveg a többversű sorokon többes számú marad (DT-F241dno, 11.)."""
+    teljes = szoveg
     osszesito, zaro, szoveg = indoklas_bontas(szoveg)
     if not szoveg.strip():
         return osszesito, zaro, (), None
+    if osszesito == 1 and olvasoi.van(teljes):
+        szoveg = teljes
     lathato, b_id, mezo = olvasoi.lapra(szoveg, igehely)
     return osszesito, zaro, kh._indok(b, lathato, igehely, b_id, mezo), (lathato, b_id, mezo)
 
