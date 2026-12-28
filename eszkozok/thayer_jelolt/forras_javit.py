@@ -66,8 +66,8 @@ BEOLVASZTOTT = frozenset((
     ('G5567', '4')))
 
 
-# a `Thayer_teljes.tsv` név szerint javított szócikkei: az eltérésük a lexikontól szándékos javítás, nem lyuk
-TSV_JAVITVA = {'G2671': 'a szórend és az ἀρά ékezete javítva (naplok/BEOLVASZTAS/ketlap/naplo.tsv; DT-F241dlz 11.)'}
+# a `Thayer_teljes.tsv` név szerint javított szócikkei: az eltérésük a lexikontól szándékos javítás, nem lyuk (DT-F241dlz 11.)
+TSV_JAVITVA = {'G2671': 'a szórend és az ἀρά ékezete javítva (naplok/BEOLVASZTAS/ketlap/naplo.tsv)'}
 
 
 def elnyelt_szoveg(d):
