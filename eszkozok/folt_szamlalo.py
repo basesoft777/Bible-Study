@@ -803,6 +803,90 @@ def ok_karoli_szotari_alak(gy, teljes=False):
     return ki
 
 
+# --- LSJ-PERSEUS-ATIRAS ----------------------------------------------------------------------------------------------
+
+_LSJ_GOROG = '[\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f]'
+LSJ_KOTOJELES_RX = re.compile(r'(?<!%s)(?<!-)%s+(?:-%s+)+' % ((_LSJ_GOROG,) * 3))
+LSJ_GOROG_RX = re.compile(r'%s+(?:-%s+)*' % ((_LSJ_GOROG,) * 2))
+# A Beta-kód mellékjele a hivatkozásszám betűje után („5.92.a/” az „5.92.ά” helyett).
+LSJ_BETA_SZAM_RX = re.compile(r'(?<![\w.])\d+(?:\.\d+)*\.[a-z][/\\=]')
+# Igekötők (ékezet nélkül): egyszerű igecímszó szócikkében az igekötős alak (ἀν-αιλῆθαι) nem címszó-rövidítés.
+LSJ_IGEKOTOK = frozenset('αμφ αμφι αν ανα αντ αντι απ απο αφ δι δια εισ εκ εξ εν εμ εγ επ επι εφ κατ κατα καθ μετ μετα μεθ '
+                         'παρ παρα περι προ προσ συν συμ συγ συλ υπερ υπ υπο υφ'.split())
+
+
+def _lsj_alap(s):
+    """Kötőjel, ékezet és hosszúságjel nélkül, kisbetűvel; az attikai ττ/ρρ és a γιγν- alak egységesítve."""
+    a = ''.join(c for c in unicodedata.normalize('NFD', s) if c.isalpha() and not unicodedata.combining(c))
+    a = a.lower().replace('ς', 'σ').replace('ϲ', 'σ')
+    return a.replace('ττ', 'σσ').replace('ρρ', 'ρσ').replace('γιγν', 'γιν')
+
+
+def lsj_cimszo(szoveg):
+    """A cella feje: a „a(z) X szócikke” utalásnál X, egyébként az első görög szó."""
+    u = re.search(r'a\(z\) (%s) szócikke' % LSJ_GOROG_RX.pattern, szoveg)
+    if u:
+        return u.group(1)
+    m = LSJ_GOROG_RX.search(szoveg)
+    return m.group(0) if m else ''
+
+
+def lsj_hibas_alak(alak, cimszo):
+    """Igaz, ha a kötőjeles alak előtagja nem a címszó megfelelő eleje. LSJ-konvenció: a kötőjel utáni rész a címszó
+    végét váltja. Hiba: (a) az előtag nem a címszó eleje; vagy (b) mássalhangzóval kezdődő végződés eleje (két betűje,
+    ill. első betűje) a címszóban máshol áll, mint az előtag végén; vagy (c) magánhangzóval kezdődő végződés eleje az
+    előtag betűit ismétli. Nem hiba: a több kötőjeles (szóelemző) alak, az
+    egybetűs előtag mássalhangzó előtt, az igekötős alak egyszerű címszó szócikkében, és az az összetett, amelynek
+    utótagja a címszóval kezdődik."""
+    if alak.count('-') != 1:
+        return False
+    elotag, _k, veg = alak.partition('-')
+    e, v, c = _lsj_alap(elotag), _lsj_alap(veg), _lsj_alap(cimszo)
+    if not e or not v or not c:
+        return False
+    massal = v[0] not in 'αεηιουω'
+    if len(e) == 1 and massal:
+        return False
+    if not c.startswith(e):
+        return not (e in LSJ_IGEKOTOK or (len(e) >= 2 and len(v) >= 2 and c.startswith(v[:2])))
+    n = len(e)
+    if c[n:n + 2] == v[:2]:
+        return False
+    if not massal:
+        # a végződés eleje az előtag végét ismétli („ἀπελευθερ-έρη”, „προνο-οίη”)
+        return (len(v) >= 3 and e.find(v[:2], 1) >= 0) or (e[-1] == v[0] and c[n:n + 1] != v[0] and len(v) >= 3)
+    if len(v) >= 2 and c.find(v[:2], 1) >= 0:
+        return True
+    return c[n:n + 1] != v[0] and c.find(v[0], 1) >= 0
+
+
+def lsj_atiras_talalatok(gy):
+    """[(strong, alak, címszó, szövegkörnyezet)] a teljes LSJ-adaton: a `LSJ_teljes.tsv` minden cellája és az
+    `lsj_forras_javitas.tsv` `szoveg` mezője; egy hely (Strong + alak) egyszer."""
+    cellak = []
+    for s in tsv(os.path.join(gy, 'konkordancia', 'LSJ_teljes.tsv'))[1:]:
+        cellak += [(s[0], x) for x in s[2:]]
+    sorok = tsv(os.path.join(gy, 'adat', 'lsj_forras_javitas.tsv'))
+    i_st, i_sz = sorok[0].index('strong'), sorok[0].index('szoveg')
+    cellak += [(s[i_st], s[i_sz]) for s in sorok[1:] if len(s) > i_sz]
+    ki = {}
+    for st, szoveg in cellak:
+        cimszo = lsj_cimszo(szoveg)
+        hibak = [m for m in LSJ_KOTOJELES_RX.finditer(szoveg)
+                 if m.group(0) != cimszo and lsj_hibas_alak(m.group(0), cimszo)]
+        hibak += LSJ_BETA_SZAM_RX.finditer(szoveg)
+        for m in hibak:
+            korny = szoveg[max(0, m.start() - 70):m.end() + 70]
+            ki.setdefault((st, nfc(m.group(0))), (st, m.group(0), cimszo, ' '.join(korny.split())))
+    return sorted(ki.values())
+
+
+def ok_lsj_perseus_atiras(gy):
+    """A Perseus-LSJ átírási hibája a teljes LSJ-adaton: a rövidített, kötőjeles alak előtagja nem a címszó
+    megfelelő eleje, vagy a hivatkozásszám Beta-kódban maradt. Egy hely: Strong + alak."""
+    return ['%s %s (címszó: %s)' % (st, alak, c) for st, alak, c, _k in lsj_atiras_talalatok(gy)]
+
+
 _HIV_BARE_RX = re.compile(r'(?<![\w:.\d])(\d{1,3}):(\d{1,3})(?![\d:])')
 _HIV_ELOZO_RX = re.compile(r'[;,(]\s*$')
 _HIV_NEVES_RX = re.compile(r'(?<![\w])((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][\wáéíóöőúüű]*)\.?\s+\d{1,3}:\d{1,3}')
@@ -905,6 +989,7 @@ OKOK = collections.OrderedDict([
     ('THAYER-IDEZOJEL-ANGOL', ok_thayer_idezojel_angol),
     ('THAYER-TSV-SZOVEGVESZTES', ok_thayer_tsv_szovegvesztes),
     ('BDB-ROVIDITES-NYERS', ok_bdb_rovidites_nyers),
+    ('LSJ-PERSEUS-ATIRAS', ok_lsj_perseus_atiras),
     ('BDB-ZAROJEL', ok_bdb_zarojel),
     ('SECE-HEBER-BETUCSERE', ok_sece_heber_betucsere),
     ('KAROLI-SZOTARI-ALAK', ok_karoli_szotari_alak),

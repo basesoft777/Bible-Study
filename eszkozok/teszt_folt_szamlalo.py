@@ -49,6 +49,50 @@ class SzoraTeszt(unittest.TestCase):
             self.assertIsNone(FS.SZORA_RX.search(s), s)
 
 
+class LsjPerseusAtirasTeszt(unittest.TestCase):
+    """(Strong, címszó, rossz alak, javított alak): fajtánként a rossz alak találat, a javított nem."""
+    ESETEK = [
+        ('G0657', 'ἀποτάσσω', 'ἀπό-ττω', 'ἀποτά-ττω'),
+        ('G1920', 'ἐπιγίγνομαι', 'ἐπιγενν-γίνομαι', 'ἐπι-γίνομαι'),
+        ('G2060', 'Ἑρμῆς', 'ἑρμην-ᾶν', 'Ἑρμ-ᾶν'),
+        ('G2695', 'κατασφάζω', 'κατασυν-σφάττω', 'κατα-σφάττω'),
+        ('G3829', 'πανδοχεῖον', 'παν-χεύς', 'πανδο-χεύς'),
+        ('G5493', 'χειμάρροος', 'χείμ-ρρους', 'χειμά-ρρους'),
+        ('G0211', 'ἀλάβαστος', 'ἄλᾰβ-στρος', 'ἀλάβα-στρος'),
+        ('G0633', 'ἀπο-νίπτω', 'ἀπονευρ-νίπτω', 'ἀπο-νίπτω'),
+        ('G5071', 'τετρᾰκόσι-οι', 'τετρᾰκοσι-κάτιοι', 'τετρᾰ-κάτιοι'),
+        ('G0558', 'ἀπελεύθερ-ος', 'ἀπελευθερ-έρη', 'ἀπελευθέρ-η'),
+        ('G2734', 'κατοπτρ-ίζω', 'τοῦ-ίζοντος', 'τοῦ -ίζοντος'),
+        ('G1735', 'ἐνδέχομαι', 'Id. 5.92.a/', 'Id. 5.92.ά'),
+        ('G0138', 'αἱρέω', None, 'ἀν-αιλῆθαι'),
+    ]
+
+    def _fut(self, cellak, javitas):
+        import tempfile
+        with tempfile.TemporaryDirectory() as gy:
+            os.makedirs(os.path.join(gy, 'konkordancia'))
+            os.makedirs(os.path.join(gy, 'adat'))
+            with open(os.path.join(gy, 'konkordancia', 'LSJ_teljes.tsv'), 'w', encoding='utf-8') as f:
+                f.write('Strong_padded\tStrong_eredeti\tTeljes_szocikk\n')
+                f.writelines('%s\t%s\t%s\n' % (st, st, x) for st, x in cellak)
+            with open(os.path.join(gy, 'adat', 'lsj_forras_javitas.tsv'), 'w', encoding='utf-8') as f:
+                f.write('# próba\nstrong\tszoveg\n')
+                f.writelines('%s\t%s\n' % x for x in javitas)
+            return FS.OKOK['LSJ-PERSEUS-ATIRAS'](gy)
+
+    def test_rossz_alak_talalat_javitott_nem(self):
+        for st, c, rossz, jo in self.ESETEK:
+            with self.subTest(st=st, alak=rossz or jo):
+                if rossz:
+                    self.assertEqual(len(self._fut([(st, '%s, Att. %s, x.' % (c, rossz))], [])), 1)
+                self.assertEqual(self._fut([(st, '%s, Att. %s, x.' % (c, jo))], []), [])
+
+    def test_egy_hely_egyszer_es_utalo_cimszo(self):
+        x = 'Az LSJ-ben önálló szócikke nincs; a(z) ἀλάβαστος szócikke: ἀλάβαστος or ἄλᾰβ-στρος.'
+        self.assertEqual(self._fut([('G0211', x)], [('G0211', 'ἀλάβαστος or ἄλᾰβ-στρος.')]),
+                         ['G0211 ἄλᾰβ-στρος (címszó: ἀλάβαστος)'])
+
+
 class SzoraKivetelTeszt(unittest.TestCase):
     def test_csak_a_nevezett_hely_marad_ki(self):
         alak = 'a Septuaginta is a עָנָן szóra;'
