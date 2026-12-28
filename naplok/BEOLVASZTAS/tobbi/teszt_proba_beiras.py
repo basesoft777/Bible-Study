@@ -29,6 +29,37 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proba_beiras as P  # noqa: E402
 
 
+class UresKiuritesiLista(unittest.TestCase):
+    """Üres kiürítési listánál a lánc kimarad (se napló, se kiegészítő, se utómérés); egyetlen sornál minden lépése lefut."""
+
+    def lepesek(self, urit):
+        hivas = []
+        with mock.patch.object(P, 'moduljai', lambda g: (None, None, None)), mock.patch.object(P, 'bajt', lambda g, rel: b'x\n'), \
+                mock.patch.object(P, 'lsj_strongok', lambda g: [['G0001'], urit]), mock.patch.object(P, 'git', lambda g, *a: b'0'), \
+                mock.patch.object(P, 'kiurit', lambda *a: hivas.append('kiurit')), \
+                mock.patch.object(P, 'kieg', lambda M, g, lanc, *a, **k: hivas.append('kieg ' + lanc)), \
+                mock.patch.object(P, 'futtat', lambda g, *a: hivas.append(' '.join(a))), \
+                mock.patch.multiple(P, beolvaszt=mock.DEFAULT, valtozas_beir=mock.DEFAULT, modul_hashek=mock.DEFAULT, elotag_javitas=mock.DEFAULT,
+                                    ir_bajt=mock.DEFAULT, jav_cella_egyezes=mock.DEFAULT, foltok_git=mock.Mock(return_value=mock.Mock(returncode=0))), \
+                contextlib.redirect_stdout(io.StringIO()) as ki:
+            P.beir('g', [])
+            P.ellenoriz('g')
+        return hivas, ki.getvalue()
+
+    def test_ures_lista_kimarad(self):
+        hivas, ki = self.lepesek([])
+        self.assertFalse([x for x in hivas if 'kiurit' in x or 'lsj_uritett' in x], hivas)
+        self.assertIn('kieg lsj', hivas)
+        self.assertIn('eszkozok/teszt_sornaplok.py', hivas)
+        self.assertIn('LSJ-kiürítés: 0 cella, elutasított: 0', ki)
+
+    def test_egy_sornal_minden_lepes_fut(self):
+        hivas, _ki = self.lepesek(['G0002'])
+        self.assertIn('kiurit', hivas)
+        self.assertIn('kieg lsj_uritett', hivas)
+        self.assertTrue([x for x in hivas if 'utomeres naplok/BEOLVASZTAS/lsj_uritett/naplo.tsv' in x], hivas)
+
+
 class FelbeszakadtBeiras(unittest.TestCase):
     def setUp(self):
         self._d = tempfile.TemporaryDirectory()
