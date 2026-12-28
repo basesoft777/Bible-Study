@@ -26,7 +26,7 @@ A gépsor három helyet ad; két **kizárólagos** futás egymás után megy, ak
 | 8 | visszavonási próba | rendes | 3–5 | a két visszavonás 25 mp (az A után); minden napló utómérése l. a futólap `jeloles` sorát |
 | 9 | a vak minták összesítése | sor nélkül | bármi | – |
 
-Javasolt rend: 2 → (3 → 4a → 4b → 5a → 5b egymás után, `--hatul` nélkül) és mellette 8, 9; az 5b után 6, 7; végül a 7. mérési commitja után csak a gyors E2–E39 (10. pont), nem újabb teljes kapu.
+**Rend (a szerkesztő, 2026-12-27: „Mehet mind”):** 2 → 5b (a végleges lapok) → a 7. pontból az E56 mérése és kapuja → a mérési commit után `foproba.py olvaso` (10. pont 3.), és **az olvasás azonnal indul**. Az olvasás közben fut a 3. (teljes kapu), a 4b (névsor, végállapot), az E51-számlálók, a 8. és a 9. Az induló állapot névsorát (4a) az éjjeli lánc méri ugyanebbe a mappába (`~/.pardes/f241_foproba_zaro`); nem ismétlődik. Végül a 7. mérési commitja után csak a gyors E2–E39 (10. pont), nem újabb teljes kapu.
 
 ## 2. Olvasó-adatbázis
 A mai `~/pardes/pardes.db` 12-14-i, a séma azóta változott; nélküle az olvasó tesztjei régi adaton futnak. A főpróbáé külön fájl, a közöset nem írja felül:
