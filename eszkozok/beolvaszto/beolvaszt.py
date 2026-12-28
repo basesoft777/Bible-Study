@@ -198,7 +198,8 @@ class Hiba(Exception):
 _TABLA_CSALADOK = (('adat', 'bdb_', 'bdb'), ('adat', 'thayer_', 'thayer'), ('konkordancia', 'SECE_', 'sece'),
                    ('konkordancia', 'LSJ_', 'perseus'), ('konkordancia', 'Karoli_', 'karoli'),
                    ('konkordancia', 'TAHOT', 'stepbible'), ('konkordancia', 'TAGNT', 'stepbible'),
-                   ('konkordancia', 'LXX_', 'lxx'), ('konkordancia', 'Macula_', 'macula'))
+                   ('konkordancia', 'LXX_', 'lxx'), ('konkordancia', 'Macula_', 'macula'),
+                   ('konkordancia', 'Thayer_', 'thayer'))
 
 
 def kulcs_bont(kulcs):

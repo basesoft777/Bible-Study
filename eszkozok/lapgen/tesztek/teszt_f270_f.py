@@ -12,6 +12,8 @@ from unittest import mock
 
 import kozos  # noqa: F401  (az útvonalat állítja be)
 from lapgen import bemenet, fo
+from lapgen.megjelenites.md import szocikkek as MD
+from lapgen.megjelenites.md.iro import Lapiro
 from lapgen.szamitas import lxx as LX
 from lapgen.szamitas import szocikkek as SZ
 from lapgen.szoveg import Igehely, MotivumId, Strong
@@ -36,6 +38,14 @@ def _sor(hely, *strongok):
 
 def _kodok(f, strong):
     return [v.kod for v in f.szo_versei(Strong(strong))]
+
+
+def _versenkent_sorai(b, nyelv, v):
+    """A 4.9 pont kiírt sorai; a 2. szakasz száma és címe a valódi sablonból."""
+    ny, iro = bemenet.nyelv(b), Lapiro()
+    keret = SimpleNamespace(ny=ny, rend=SimpleNamespace(sorszam=lambda _a: 2, cim_kulcs=lambda _a: 'cim.elofordulasok'))
+    MD._versenkent(iro, ny, None, SimpleNamespace(nyelv=nyelv, versenkent=v), keret)
+    return [s.szoveg for s in iro.kesz() if s.szoveg]
 
 
 class A_Szabaly(unittest.TestCase):
@@ -95,6 +105,23 @@ class B_ValodiAdat(unittest.TestCase):
         for sor, cella in f.ubs_cellak():
             if sor.igehely.kod in ('1Móz 3:17', '1Móz 5:29'):
                 self.assertNotIn('H0779', [t.strong.kod for t in cella.tokenek])
+
+    def test_a_bevezeto_mondata_a_mas_sorban_allo_szavakrol(self):
+        """F241-KI23.26: a bevezető kimondja, hány szó–hely pár jelentése nem olvasható a 2. táblázatban, nyelvrészenként; 0-nál a
+        mondat elmarad (ISTENTISZT-001)."""
+        for motivum, vart in (('HAMART-001', {SZ.Nyelv.GOROG: 1, SZ.Nyelv.HEBER: 16}),
+                              ('ISTENTISZT-001', {SZ.Nyelv.GOROG: 0, SZ.Nyelv.HEBER: 0})):
+            f = SZ.forrasok(self.b, MotivumId(motivum))
+            szavak = SZ.motivum_szavai(f.sorok)
+            for nyelv, n in vart.items():
+                v = SZ._versenkenti(f, nyelv, tuple(s for s in szavak if s.heber == (nyelv is SZ.Nyelv.HEBER)))
+                self.assertEqual(v.mashol, n, (motivum, nyelv))
+                with self.subTest(motivum=motivum, nyelv=nyelv):
+                    sorok = _versenkent_sorai(self.b, nyelv, v)
+                    mutato = next(s for s in sorok if s.startswith('A versenkénti jelentést a '))
+                    vege = (' A többi szó jelentése (%d eset) ott nem olvasható, csak az alábbi számokban szerepel.' % n) if n else ''
+                    self.assertEqual(mutato.endswith(vege or 'szótára szerinti jelentés” oszlopa mutatja'), bool(vege))
+                    self.assertEqual(sum('ott nem olvasható' in s for s in sorok), int(bool(n)))
 
     def test_ahol_az_ubs_nem_ad_jelentest_a_mondat_marad(self):
         """A valódi hiány („nem rendel jelentést”) számít tovább: üres UBS-válasznál a hely nem kerül az egy jelentésűek közé."""

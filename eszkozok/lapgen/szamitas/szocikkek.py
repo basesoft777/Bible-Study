@@ -135,10 +135,12 @@ class VersenkentiSzo:
 @dataclasses.dataclass(frozen=True)
 class Versenkenti:
     """A versenkénti jelentés pontja: szavanként a számok, a nyelv különböző helyeinek száma, és a következtetés
-    fokozata (None: kis elemszámnál nincs következtetés)."""
+    fokozata (None: kis elemszámnál nincs következtetés). A `mashol` azoknak a szó–hely pároknak a száma, amelyeknél a szó más
+    kulcsszó sorában áll: a jelentésük a 2. táblázatban nem olvasható, csak itt számít (F241-KI23.26)."""
     szavak: Tuple[VersenkentiSzo, ...]
     hely_szam: int
     fok: Optional[Fok]
+    mashol: int = 0
 
 
 class HatterFajta(enum.Enum):
@@ -447,7 +449,7 @@ def _versenkenti(f, nyelv, sajat):
     heber = nyelv is Nyelv.HEBER
     cellak = [(sor, cella) for sor, cella in f.ubs_cellak()
               if f.konyvek.ujszovetsegi(sor.igehely.konyv) != heber]
-    szavak = []
+    szavak, mashol = [], 0
     for strong in sajat:
         helyek = egy = tobb = 0
         nem_egy = []
@@ -458,11 +460,13 @@ def _versenkenti(f, nyelv, sajat):
             helyek += 1
             # a más szó sorában álló szó a saját jelentését kapja: a „nem rendel jelentést” különben hamis volna
             tokenek = cella.tokenek
-            if not any(t.strong == strong for t in tokenek):
+            mas_soraban = not any(t.strong == strong for t in tokenek)
+            if mas_soraban:
                 tokenek = elofordulas_sz.ubs_szo_tokenek(f.b, sor, strong)
             jelentesek = [g for t in tokenek if t.strong == strong for g in t.glosszak if g.glossza is not None]
             if not jelentesek:
                 continue   # nincs hozzárendelés: nem számít kétértelműnek (Z13, O76; F241 D55)
+            mashol += mas_soraban
             if len(jelentesek) > 1 or any(g.nem_egyertelmu for g in jelentesek):
                 tobb += 1
                 nem_egy.append(sor.igehely)
@@ -481,7 +485,7 @@ def _versenkenti(f, nyelv, sajat):
         # kizárja, és a régi fok-sor felső foka áll (F291, T:853: a tehóm 33 egy + 2 nem rendelt helye)
         if kovetkeztetes is Fok.MIND and sum(s.egy for s in vannak) != sum(s.helyek for s in vannak):
             kovetkeztetes = Fok.SZINTE
-    return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes)
+    return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes, mashol)
 
 
 def _rokon_szavak(f, szavak, hiv):

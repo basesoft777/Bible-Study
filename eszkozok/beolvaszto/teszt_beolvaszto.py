@@ -1077,6 +1077,12 @@ def test_n_forditasok_csaladja():
         _hiba_varhato(lambda: B.tabla_csalad('adat/forditasok.tsv', kulcs), 'kulcsában')
 
 
+def test_n_thayer_teljes_csaladja():
+    """F241-KI23.26: a Thayer teljes szócikke írható, a Thayer családjával; más konkordancia-tábla továbbra is hiba."""
+    assert B.tabla_csalad('konkordancia/Thayer_teljes.tsv', 'Strong_padded=G2671') == 'thayer'
+    _hiba_varhato(lambda: B.tabla_csalad('konkordancia/TBESG.tsv', 'Strong=G2671'), 'ismeretlen tábla')
+
+
 def test_n_mappa_ut():
     with ideiglenes_repo() as g:
         # BDB-szócikk alakú tartalom: a szótárszűrő átengedné, csak az út ellenőrzése állíthatja meg
