@@ -14,6 +14,9 @@ from lapgen import konfig, nevelo
 from lapgen.megjelenites.md.iro import JELOLES, KeszSor
 from lapgen.szoveg import Fajta
 
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
 S, P, I = Fajta.SABLON, Fajta.PROZA, Fajta.IDEZET
 
 
