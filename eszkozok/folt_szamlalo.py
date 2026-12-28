@@ -576,7 +576,8 @@ def thayer_lexikon_szakaszok(gy):
 def thayer_hianyzo_reszek(raw, mai):
     """A nyers szakasz olvasható szövegéből (`bont.sima`) a mai szövegben hiányzó részek, két próbával: (1) a címkét nem nyitó „<” mögötti
     szöveg a megelőző vagy a rákövetkező 10 jellel együtt nem áll a maiban; (2) a két teljes szöveg összevetésében legalább 4 jeles, betűt vagy
-    számot tartalmazó törlés, amely a mai szövegben máshol sem áll (az áthelyezés nem hiány)."""
+    számot tartalmazó törlés vagy csere nyers oldala, amely a mai szövegben máshol sem áll (az áthelyezés nem hiány; a hiány helyén álló „[…]”,
+    „()” vagy „?” nem takarja el, DT-F241dmt 1.)."""
     import difflib
     import bont
     nyers, ma = _suru(bont.sima(raw)), _suru(mai)
@@ -591,7 +592,7 @@ def thayer_hianyzo_reszek(raw, mai):
             ki.append(f)
     for muv, a1, a2, _b1, _b2 in difflib.SequenceMatcher(None, nyers, ma, autojunk=False).get_opcodes():
         f = nyers[a1:a2]
-        if muv != 'delete' or len(f) < 4 or not re.search(r'\w', f) or f in ma or any(f in x for x in ki):
+        if muv not in ('delete', 'replace') or len(f) < 4 or not re.search(r'\w', f) or f in ma or any(f in x for x in ki):
             continue
         for x in [x for x in ki if x in f]:         # az (1) próba része ugyanannak a hiánynak
             ki.remove(x)

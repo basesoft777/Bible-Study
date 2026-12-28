@@ -106,6 +106,10 @@ class SzovegvesztesTeszt(unittest.TestCase):
         self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace(' νου vége', '')), ['νουvége'])
         # a rövid (írásjel-) hiány nem takarja el ugyanannak a szakasznak a másik, hosszú hiányát
         self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('πρωι),', 'πρωι').replace(' νου vége; címke', '')), ['),', 'νουvége;címke'])
+        # a kiesett szöveg helyén álló jel nem takarja el a hiányt (DT-F241dmt 1.); az 1 jeles betűjavítás nem hiány
+        for jel in ('[…]', '()', '?'):
+            self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('νου vége; címke', jel)), ['νουvége;címke'], jel)
+        self.assertEqual(FS.thayer_hianyzo_reszek('<p>cf. Phi 2:7 and early</p>', 'cf. Phm 2:7 and early'), [])
         self.assertEqual(FS.modulcimke_hianyok('x (<DATE RANGE:401 B.C.>) y <DATE RANGE:47-59><span class="date">A.D. 47-59</span>', 'x () y A.D. 47-59'),
                          [('évszám', '401 B.C.')])
         self.assertEqual(FS.modulcimke_hianyok('x (<DATE RANGE:401 B.C.>) y', 'x (401 B.C.) y'), [])
