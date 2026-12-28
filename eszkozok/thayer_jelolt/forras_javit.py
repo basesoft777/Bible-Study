@@ -66,18 +66,17 @@ BEOLVASZTOTT = frozenset((
     ('G5567', '4')))
 
 
-# a beszúrás belsejében összetapadt írások (a nyers lexikon az „<” jelnél szöveget veszít): (Strong, sorszám) -> (tapadt, szóközös)
-BELSO_SZOKOZ = {('G4404', '2'): (('πρωισκοτίας', 'πρωι σκοτίας'), ("πρωιβ'", "πρωι β'"), ('πρωιMat', 'πρωι Mat'),
-                                 ('πρωιMar', 'πρωι Mar'), ('πρωιἕως', 'πρωι ἕως'))}
+# a `Thayer_teljes.tsv` név szerint javított szócikkei: az eltérésük a lexikontól szándékos javítás, nem lyuk
+TSV_JAVITVA = {'G2671': 'a szórend és az ἀρά ékezete javítva (naplok/BEOLVASZTAS/ketlap/naplo.tsv; DT-F241dlz 11.)'}
 
 
 def elnyelt_szoveg(d):
-    """Az indok toldata: a lexikon „<” jele mögötti sima szöveget a címkeszűrő (és a TSV-konverzió) címkének veszi és eldobja, ezért az a
-    beszúrásból is hiányzik."""
-    elnyelt = [' '.join(x.split()) for x in re.findall(r'<(?![/a-zA-Z])([^<]*)', d)]
+    """Az indok toldata: a lexikon címkét nem nyitó „<” jele mögötti sima szöveg, amelyet a TSV-konverzió címkének vett és eldobott; a
+    beszúrásban benne áll (`bont.CSUPASZ`, F241-KI23.26)."""
+    elnyelt = [' '.join(d[m.end():].split('<', 1)[0].split()) for m in bont.CSUPASZ.finditer(d)]
     if not elnyelt:
         return ''
-    return '; a szűrő a „<” jel mögötti sima szöveget is eldobja, ezért itt hiányzik (%d hely): %s' % (
+    return '; a „<” jel mögötti, a konverzióban eldobott sima szöveg is a beszúrásban áll (%d hely): %s' % (
         len(elnyelt), ', '.join('„%s”' % x if x else '(csak szóköz)' for x in elnyelt))
 
 
@@ -95,6 +94,9 @@ def lyuk(sp, topic, d, tsv_szoveg, ts):
         ures['indok'] = 'a lexikon és a TSV eltérése nem egyetlen törlés (%d művelet)' % len(ops)
         return ures
     _, a1, a2, b1, _ = ops[0]
+    # azonos jel a lyuk két szélén (G4406: „πρωι[), early … Rain])), Jam”): a lyuk a lehető legkorábbi helyen kezdődik
+    while a1 and b1 and L[a1 - 1] == L[a2 - 1]:
+        a1, a2, b1 = a1 - 1, a2 - 1, b1 - 1
     cum = [0]
     for x in darabok:
         cum.append(cum[-1] + len(x))
@@ -132,21 +134,15 @@ def general(ts):
     tsv = bont.tsv_beolvas()
     ki = []
     for sp, (topic, d) in lex.items():
-        if sp not in tsv:
+        if sp not in tsv or sp in TSV_JAVITVA:
             continue
         kat, _ = bont.illeszt(bont.szerkezet(d), tsv[sp])
         if kat != 'reszleges':
             continue
         r = lyuk(sp, topic, d, tsv[sp], ts)
         if r['allapot'] == 'javitva' and (sp, r['sorszam']) in BEOLVASZTOTT:
-            alak = r['javitott_alak']
-            r['javitott_alak'] = alak if alak.startswith(' ') else ' ' + alak
-            for tapadt, jo in BELSO_SZOKOZ.get((sp, r['sorszam']), ()):
-                if r['javitott_alak'].count(tapadt) != 1:
-                    raise ValueError('%s#%s: a tapadt alak nem egyszer áll: %s' % (sp, r['sorszam'], tapadt))
-                r['javitott_alak'] = r['javitott_alak'].replace(tapadt, jo)
             r['allapot'] = 'beolvasztva'
-            r['indok'] += '; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4)'
+            r['indok'] += '; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4, F241-KI23.26)'
         for m in FEJLEC:
             if '\t' in r[m] or '\n' in r[m]:
                 raise ValueError('tab/sortörés: %s %s' % (sp, m))

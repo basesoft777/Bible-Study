@@ -5634,6 +5634,64 @@ def test_zc14_thayer_ures_zarojel():
         assert 'Joe %s ()' % cv in T.nyers_szocikk(GYOKER, strong), (strong, cv)
 
 
+def test_x_thayer_potlas():
+    """DT-F241dmi: a Thayer-pótlás egyetlen tanúja a nyers lexikon; csak pótolhat, és csak a Thayer-szakaszon meg a fordításán számít."""
+    class J:
+        gyoker = 'teszt'
+
+    ek, hk = 'strong=G0007|sorszam=2', 'szotar=Thayer|strong=G0007|entry_id=G7|jelentes_szam=sz2|mezo=forditas_hu'
+    idezet = 'πρωι, followed by a genitive (§ 414), Mar'
+
+    def sor(tabla=B.THAYER.SZAKASZOK, mezo='szoveg', kulcs_=ek, regi='πρωι Mar', uj=idezet, indok='DT-F241dmi'):
+        return dict(tabla=tabla, mezo=mezo, kulcs=kulcs_, regi=regi, uj=uj, indok=indok)
+
+    def itelet(s, tetel=None):
+        return B.engedely_itelet(s, tetel or (B.LEXIKON_TANU, 'G0007', 'igazol', idezet), J())
+    eredeti = B.THAYER.nyers_szocikk
+    B.THAYER.nyers_szocikk = lambda gy, st: {'G0007': 'a πρωι<, followed by a genitive (§ 414), Mar 16:2 B. D. <TOPIC:Rain>)'}.get(st)
+    try:
+        assert B.THAYER.lexikon_szoveg('teszt', 'G0007').endswith('Mar 16:2 B. D. Rain)')
+        magyar = sor(B.FORDITASOK, 'forditas_hu', hk, 'πρωι Mk', 'πρωι, utána birtokos eset (§ 414), Mk')
+        modell = sor(B.FORDITASOK, 'modell', hk, 'claude-a', 'claude-a; claude-b (kiegészítés)')
+        for s in (sor(), magyar, modell):
+            assert itelet(s) == (True, 'rendben'), itelet(s)
+        for s, tetel in (
+                (sor(uj='πρωι, followed by the genitive (§ 414), Mar'), None),                    # nem betűre a lexikoné
+                (sor(regi='πρωι, elvett Mar'), None),                                             # a régiből elvesz
+                (dict(magyar, uj='πρωι, utána birtokos eset (§ 415), Mk'), None),                 # idegen szám
+                (dict(magyar, uj='πρωι, ὀψέ (§ 414), Mk'), None),                                 # idegen görög szó
+                (dict(modell, uj='claude-b (kiegészítés)'), None), (dict(modell, uj='claude-a; más'), None),
+                (dict(sor(), indok='döntésszám nélkül'), None),
+                (sor(), (B.LEXIKON_TANU, 'G0008', 'igazol', idezet)), (sor(), (B.LEXIKON_TANU, 'G0007', 'nem_dont', idezet)),
+                (sor(), ('SEFARIA_BDB', 'b.json', 'igazol', idezet)),                              # más tanú itt nem számít
+                (dict(magyar, kulcs=hk.replace('Thayer', 'BDB')), None),                          # a BDB-n ez a tanú nem számít
+                (sor(), (B.LEXIKON_TANU, 'G0007', 'igazol', 'nincs a szócikkben'))):
+            jo, ok = itelet(s, tetel)
+            assert not jo and ok.split(':')[0] in ('nev_engedely', 'idezet_nincs_meg'), (s, tetel, ok)
+    finally:
+        B.THAYER.nyers_szocikk = eredeti
+
+    class A:
+        def __init__(self, szoveg):
+            self.tablak, self.sz = self, szoveg
+
+        def tabla(self, _ut):
+            return self
+
+        def keres_mind(self, k):
+            assert k == dict(strong='G0007', sorszam='2'), k
+            return [0]
+
+        def cella(self, _i, _o):
+            return self.sz
+    par = dict(magyar, indok='DT-F241dmi; angol_par=„%s”' % idezet)
+    tetel = (B.LEXIKON_TANU, 'G0007', 'igazol', idezet)
+    assert B.engedely_hely_baj(par, tetel, A('a %s 16:2' % idezet), None) is None
+    assert 'angol pár' in B.engedely_hely_baj(par, tetel, A('a πρωι Mar 16:2'), None)              # az angol még nincs pótolva
+    assert 'angol_par' in B.engedely_hely_baj(magyar, tetel, A(idezet), None)
+    assert B.engedely_hely_baj(sor(), tetel, None, None) is None
+
+
 def test_x_nev_engedely():
     """DT-F241dkz: név szerinti engedély: csak a rögzített lista betűre azonos sora megy át, és csak ha a tanúidézet a cserét hordozza."""
     arab = '\u0635\u064e\u063a\u064e\u0627'

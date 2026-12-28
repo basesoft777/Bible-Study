@@ -407,7 +407,8 @@ class Javitas(unittest.TestCase):
         j = self.jav()
         self.assertEqual(len(j), 15)
         self.assertEqual({r['allapot'] for r in j}, {'beolvasztva'})
-        self.assertEqual(sum(int(r['hossz']) for r in j), 2715)  # M1: 2 715 karakter szóközök nélkül
+        # M1: 2 715 karakter szóközök nélkül; a „<” jel mögötti szöveggel és két címszónévvel 3 084 (DT-F241dmi)
+        self.assertEqual(sum(int(r['hossz']) for r in j), 3084)
         self.assertIn('G4151', {r['strong'] for r in j})
         for r in j:
             self.assertRegex(r['proveniencia'], r'^scope=%s \| forras=thayer_jelolt/forras_javit\.py \(fejléc\) \| ts=\d{4}-\d\d-\d\d$'
@@ -430,6 +431,13 @@ class Javitas(unittest.TestCase):
         for r in self.jav():
             plain = bont.szerkezet(a['lex'][r['strong']][1])[int(r['sorszam']) - 1]['plain']
             self.assertIn(nows(r['javitott_alak']), nows(plain), r['strong'])
+
+    def test_csupasz_kacsacsor_mogotti_szoveg_megmarad(self):
+        # F241-KI23.26 (DT-F241dmi): a címkét nem nyitó „<” mögött sima szöveg áll; a valódi címke és a többi címszó-hivatkozás továbbra is kiesik
+        self.assertEqual(bont.sima('(<ref0>πρωι</ref0>< (cf. Iota)) (Attic <ref0>πρώ</ref0>, B. D. <TOPIC:Rain>), <b>x</b>'),
+                         '(πρωι (cf. Iota)) (Attic πρώ, B. D. Rain), x')
+        self.assertEqual(bont.sima('Additions to <ERROR/BIBLE:): <ref0>a</ref0>'), 'Additions to ): a')
+        self.assertEqual(bont.sima('B. D. <TOPIC:Rain>) <ERROR/BIBLE:Matt. 4:40> <b>x</b>'), 'B. D. ) x')
 
     def test_beolvasztott_beszuras_nem_kettozodik(self):
         # F241-KI23.4: a beszúrás a szakasztábla szövegében áll, a nézet nem szúrhatja be még egyszer
