@@ -81,7 +81,6 @@ adat/bdb_szakaszok.tsv	strong=H4985|sorszam=6	szoveg	above) רִמָּה מְת�
 adat/bdb_szakaszok.tsv	strong=H4997|sorszam=3	szoveg	נוֺדָא);	נוֺרָא);	átolvasás ig-039; ellentmondó hely, a vers nem az új alakot igazolja	atolvasas.tsv
 adat/bdb_szakaszok.tsv	strong=H5084|sorszam=2	szoveg	אֶלנְֿדָנָהּ׃ חַדְבּוֺ	אֶל־נְדָנָהּ׃ חַרְבּוֺ	harmadik alak került be helyette	atolvasas.tsv me-040
 adat/bdb_szakaszok.tsv	strong=H5122|sorszam=2	szoveg	נְוָלִר	נְוָלִד	harmadik alak került be helyette	atolvasas.tsv ig-041
-adat/bdb_szakaszok.tsv	strong=H5158|sorszam=5	szoveg	Chron	2Chr	saját igazolás nélkül	sajat_igazolas_nelkul.tsv
 adat/bdb_szakaszok.tsv	strong=H5347|sorszam=3	szoveg	זָבָר),	זָבָד),	harmadik alak került be helyette	atolvasas.tsv ig-045
 adat/bdb_szakaszok.tsv	strong=H5401|sorszam=3	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
 adat/bdb_szakaszok.tsv	strong=H5471|sorszam=2	szoveg	Arabic	Arabic […]	a vak mintában rontott	vak minta
