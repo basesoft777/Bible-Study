@@ -3269,13 +3269,13 @@ változatlan tartalommal került át.
 |---|---|
 | `strong` | a szócikk Strong-kódja, nullával kitöltve (`G2671`, `H0423`; `^[GH]\d{4}$`), a SECE `Strong_padded` oszlopa szerint |
 | `forras_alak` | a megfelelő-lista egy eleme úgy, ahogy a forrásban áll: `,` mentén bontva, a szélső szóköz nélkül, **NFC-normalizálás nélkül** (a generátor nyersen hasonlít; a SECE görög kötetének elemei közt nem NFC alak is van) |
-| `javitott_alak` | a lapra kerülő alak; nem üres, és nem azonos a `forras_alak`-kal |
+| `javitott_alak` | a lapra kerülő alak; nem azonos a `forras_alak`-kal. **Üres:** kivétel, az elem a listából kimarad (2026-12-28, DT-F241dnm #21); ilyenkor az `indoklas` mondja ki a mért okot |
 | `indoklas` | miért hibás a forrás alakja, és mi igazolja a javítást (nem üres) |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
 Az első sor `#` megjegyzés. **Kulcs:** `strong` + `forras_alak`. **Betöltő:** `eszkozok/lapgen/bemenet/szotari.py`
 `sece_javitas_ertelmez(szoveg)` (tiszta függvény; a lapgen a `b82_sece_javitas`-on át, a folt-számláló a tábla saját
-olvasásával hívja): hibás fejléc, mezőszám vagy Strong-kód, üres, szóközzel szegélyezett vagy változatlan alak, üres
+olvasásával hívja): hibás fejléc, mezőszám vagy Strong-kód, üres forrásalak, szóközzel szegélyezett vagy változatlan alak, üres
 indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`. A folt-kapu leltárában (`eszkozok/folt_kapu.py`
 `LELTAR_TABLAK`) áll, ezért minden új sor az `adat/javitosor_ok.tsv`-ben okhoz kötve mehet be (2.89, E49). Teszt:
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`. **Mit nem mér:** hogy a javított alak helyes-e (az `indoklas` és

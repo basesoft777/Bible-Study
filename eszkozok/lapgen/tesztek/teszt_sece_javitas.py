@@ -34,8 +34,9 @@ class Ertelmezes(unittest.TestCase):
         # a betöltő minden adatsort elfogad (a kulcs egyedi: ismétlődésnél a betöltő megállna)
         sorok = [r for r in szoveg.splitlines() if r.strip() and not r.startswith('#')][1:]
         self.assertEqual(len(javitas), len(sorok))
-        # a tábla ma üres: új sor csendben nem kerülhet be (a javítás a forrásadatban áll)
-        self.assertEqual(sorok, [])
+        # javító sor csendben nem kerülhet be (a javítás a forrásadatban áll); a kivétel (üres `javitott_alak`: az elem
+        # kimarad a listából, DT-F241dnm #21) itt áll
+        self.assertEqual([r for r in sorok if r.split('\t')[2]], [])
         # a beolvasztott G2671-javítás a nyers adatban áll, nem a betöltő cseréjéből jön
         with open(kozos.GYOKER + '/konkordancia/SECE_G_teljes.tsv', encoding='utf-8') as f:
             g2671 = [r.split('\t') for r in f.read().split('\n') if r.startswith('G2671\t')]
@@ -55,6 +56,10 @@ class Ertelmezes(unittest.TestCase):
         self.assertEqual(szotari_be.sece_javitas_ertelmez(tabla(JAVITO_SOR, sor)),
                          {('G2671', FORRAS_ALAK): JAVITOTT, ('H0423', 'x'): 'y'})
 
+    def test_az_ures_javitott_alak_indokkal_kivetel(self):
+        self.assertEqual(szotari_be.sece_javitas_ertelmez(tabla(('G2671', FORRAS_ALAK, '', 'ok', 'manual'))),
+                         {('G2671', FORRAS_ALAK): ''})
+
     def test_a_crlf_sorveg_nem_hiba(self):
         self.assertEqual(szotari_be.sece_javitas_ertelmez(tabla(JAVITO_SOR).replace('\n', '\r\n')),
                          {('G2671', FORRAS_ALAK): JAVITOTT})
@@ -68,7 +73,7 @@ class Ertelmezes(unittest.TestCase):
             'Strong-előtag': tabla(('A2671',) + JAVITO_SOR[1:]),
             'üres forrásalak': tabla(('G2671', '', JAVITOTT, 'ok', 'manual')),
             'szóközös forrásalak': tabla(('G2671', ' ' + FORRAS_ALAK, JAVITOTT, 'ok', 'manual')),
-            'üres javított alak': tabla(('G2671', FORRAS_ALAK, '', 'ok', 'manual')),
+            'üres javított alak indok nélkül': tabla(('G2671', FORRAS_ALAK, '', '', 'manual')),
             'azonos alak': tabla(('G2671', FORRAS_ALAK, FORRAS_ALAK, 'ok', 'manual')),
             'üres indoklás': tabla(('G2671', FORRAS_ALAK, JAVITOTT, ' ', 'manual')),
             'üres proveniencia': tabla(JAVITO_SOR[:4] + ('',)),
@@ -116,6 +121,9 @@ class HatasAKimenetre(unittest.TestCase):
         self.assertEqual(_lista(b, 'G2671'), [JAVITOTT, 'קְלָלָה'])
         self.assertEqual(_lista(b, 'H0423'), ['ἀρά'])
         self.assertIn('B82', {o.b_id for o in b.olvasasi_naplo()})
+
+    def test_az_ures_javitott_alak_kiveszi_az_elemet(self):
+        self.assertEqual(_lista(self._b(((JAVITO_SOR[:2] + ('', 'ok', 'manual')),)), 'G2671'), ['קְלָלָה', JAVITOTT])
 
     def test_mas_strong_sora_nem_hat(self):
         self.assertEqual(_lista(self._b((('G2672',) + JAVITO_SOR[1:],)), 'G2671'),

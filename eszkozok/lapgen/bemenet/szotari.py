@@ -314,8 +314,10 @@ class Sece:
 def sece_javitas_ertelmez(szoveg):
     """A SECE-javítótábla (SEMA 2.95) szövegéből {(Strong, a forrás alakja): a javított alak}. Tiszta függvény (fájlt
     nem nyit): a lapgen a B82-n át, a folt-számláló a tábla saját olvasásával hívja. A `#`-sorok és az üres sorok
-    kimaradnak; a mezők `split('\\t')`-vel, változatlanul (a kulcs a SECE-listaelem pontos alakja). Hibás fejléc,
-    mezőszám, Strong-szám, üres vagy azonos alak, üres indoklás, hibás proveniencia és ismétlődő kulcs: BemenetHiba."""
+    kimaradnak; a mezők `split('\\t')`-vel, változatlanul (a kulcs a SECE-listaelem pontos alakja). Az üres
+    `javitott_alak` kivétel: az elem a listából kimarad (DT-F241dnm, #21), ezért ilyenkor is kötelező az indoklás. Hibás
+    fejléc, mezőszám, Strong-szám, üres forrásalak, azonos vagy szóközzel szegélyezett alak, üres indoklás, hibás
+    proveniencia és ismétlődő kulcs: BemenetHiba."""
     fejlec, ki = None, {}
     for n, sor in enumerate(szoveg.split('\n'), 1):
         sor = sor.rstrip('\r')
@@ -332,8 +334,8 @@ def sece_javitas_ertelmez(szoveg):
         strong, forras_alak, javitott, indoklas, proveniencia = mezok
         if not _SECE_JAVITAS_STRONG_RX.match(strong):
             raise BemenetHiba('B82 %d. sor: hibás Strong-szám: %r' % (n, strong))
-        if not forras_alak or forras_alak != forras_alak.strip() or not javitott or javitott != javitott.strip():
-            raise BemenetHiba('B82 %d. sor: üres vagy szóközzel kezdődő/végződő alak: %r' % (n, sor))
+        if not forras_alak or forras_alak != forras_alak.strip() or javitott != javitott.strip():
+            raise BemenetHiba('B82 %d. sor: üres forrásalak, vagy szóközzel kezdődő/végződő alak: %r' % (n, sor))
         if forras_alak == javitott:
             raise BemenetHiba('B82 %d. sor: a javított alak azonos a forrás alakjával: %r' % (n, sor))
         if not indoklas.strip():
@@ -447,7 +449,8 @@ def pontcim_itelet_ertelmez(szoveg):
 
 
 def b82_sece_javitas(b):
-    """B82 — a SECE szólistájának forráshibái: {(Strong, a forrás alakja): a javított alak} (SEMA 2.95)."""
+    """B82 — a SECE szólistájának forráshibái: {(Strong, a forrás alakja): a javított alak; üres: az elem kimarad}
+    (SEMA 2.95)."""
     return b.egyszer('B82', lambda: sece_javitas_ertelmez(b._szoveg('B82')))
 
 
