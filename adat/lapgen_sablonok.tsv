@@ -135,7 +135,7 @@ e2.jm.thayer_pelda	a Thayer a helyet {n|a}. jelentésnél idézi	n:szam	2	uj	var
 e2.jm.thayer_nem_idezi	A Thayer idézett helyei között ez a vers itt nem szerepel.	-	2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 cim.dontesi_ut	Döntési út	-	keret	UJ_SZAKASZOK	-
 kz.cim	📎 {motivum} — Kizárt és vizsgált versek (melléklet)	motivum:motivum	melleklet	kizarasok_melleklet	-
-kz.bevezeto	A [{motivum} lap]({motivum}_TUDOMANYOS.md#{horgony}) Döntési útjának melléklete: a motívum {bent} versén túl megvizsgált, a motívumhoz nem tartozó mind {kizart|a} vers, okonként, a saját indokával. A csoportosan kizárt verseket gépi mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két keresés csoportjában is szerepel, az elsőnél.	motivum:motivum, horgony:horgony, bent:szam(ezres), kizart:szam(ezres)	melleklet	kizarasok_melleklet	-
+kz.bevezeto	A [{motivum} lap]({motivum}_TUDOMANYOS.md#{horgony}) Döntési útjának melléklete: a motívum {bent} versén túl megvizsgált, a motívumhoz nem tartozó mind {kizart|a} vers, okonként, indokkal. A csoportosan kizárt verseket gépi mérés sorolja egy közös okba, az egyenként elutasítottakat egyedi döntés. Egy vers egyszer áll: ha két keresés csoportjában is szerepel, az elsőnél.	motivum:motivum, horgony:horgony, bent:szam(ezres), kizart:szam(ezres)	melleklet	kizarasok_melleklet	-
 kz.osszeadas	**Összesen:** {csoport} közös ok alapján kizárt + {egyen} egyenként elutasított = {kizart} vers.	csoport:szam(ezres), egyen:szam(ezres), kizart:szam(ezres)	melleklet	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 kz.cim.csoport	Csoportosan kizárt versek, okonként	-	melleklet	kizarasok_melleklet	-
 kz.cim.egyen	Egyenként elutasított versek, okonként	-	melleklet	kizarasok_melleklet	-
@@ -187,7 +187,7 @@ d13.osszes.miert	{szakasz}.{alpont}. pont: valamennyi találat.	szakasz:szam, al
 d13.csoport.nev	**Csoportosan kizárva**	-	1	blokk_dontesi_ut	-
 d13.csoport.miert	A keresés találatai, amelyek ugyanazon okból nem tartoznak ide ({okok} ok; lent részletezve).	okok:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d13.egyen.nev	**Egyenként elbírálva és elutasítva**	-	1	blokk_dontesi_ut	-
-d13.egyen.miert	Egyenként megvizsgált versek, külön-külön indokkal ({okok} ok; lent részletezve).	okok:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+d13.egyen.miert	Egyenként olvasott versek, indokkal ({okok} ok; lent részletezve).	okok:szam	1	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
 d13.bent.nev	**A motívumhoz tartozik**	-	1	blokk_dontesi_ut	-
 d13.bent.miert	{helyek} igehely; közülük {n} több verset fog át.	helyek:szam, n:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
 d13.bent.miert.egy	{helyek} igehely; közülük egy több verset fog át.	helyek:szam	1	uj	szerkesztői döntés (a szerkesztő, 2026-12-07: „Igen, mindet”; F241-K17/K19, az integrátoron át)
