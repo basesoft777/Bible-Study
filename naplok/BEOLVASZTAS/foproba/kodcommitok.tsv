@@ -45,3 +45,5 @@ elo	naplok	lapgatak	41374795d	F241-KI23.26: a lapgenerálást megállító helye
 elo	naplok	lapgatak	95f70f640	F241-KI23.26: javaslat a 4.9 héber soraira: a más kulcsszó sorában álló szó UBS-jelentése (szerkesztői jóváhagyásra vár)
 elo	naplok	lapgatak	320d429d8	F241-KI23.26: a jelentésben a más ágon álló döntés-helyőrző helyett a döntés szövege (E26)
 jeloles	elotte	olvaso	529ff7994	F241-KI23.26: az „infinitivus előtt” jelentéspont, nem ragozási sor (H9004), teszttel
+ismert	utana	foltsor	205414ddc	F241-KI23.26: a H8104/6 két elavult várt alakja az ismert lista után (teszt_bont)
+jeloles	elotte	foltsor	0295e3f12	F241-KI23.26: a jelölés öröklési javítása (H1323, H5920, H0834/31) és a folytatássor mondata, teszttel
