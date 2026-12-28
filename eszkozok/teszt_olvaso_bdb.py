@@ -72,9 +72,9 @@ class Kapu(unittest.TestCase):
                          ([], [tuple(self.m[k] for k in O.KULCS)]))
 
     def test_a_csonka_h8104_nincs_a_listan(self):
-        """A H8104 Qal 1.b magyarja csonka (HIBA): a 29-es jelzést a lista nem fedheti."""
+        """A H8104 Qal 1.b csonka magyarjának 29-es jelzését (HIBA) a lista nem fedi; a pótlás utáni 32-es áll rajta."""
         self.assertEqual({r['jelzes'] for r in self.sorok if r['strong'] == 'H8104' and r['lepes'] == 'jeloles'},
-                         {'elveszett hivatkozás: 8', 'elveszett hivatkozás: 1'})
+                         {'elveszett hivatkozás: 8', 'elveszett hivatkozás: 1', 'elveszett hivatkozás: 32'})
 
     def test_hibas_lista_megall(self):
         jo = ['jel', 'H0001', 'hu', 'több […]', 'VÁRT', 'ok', '0' * 16]

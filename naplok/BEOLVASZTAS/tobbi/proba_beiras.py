@@ -380,7 +380,10 @@ def beir(g, foltok):
     beolvaszt(g, 'lsj_csere_irhato.tsv', 'lsj')
     csere_s, urit_s = lsj_strongok(g)
     # `alap` = HEAD (mint a beolvasztónál): a négy szám a régi állapotot ezen a fán méri, ehhez kell az olvasó kódja is
-    kiurit(B, g, git(g, 'rev-parse', 'HEAD').decode('ascii').strip())
+    if urit_s:
+        kiurit(B, g, git(g, 'rev-parse', 'HEAD').decode('ascii').strip())
+    else:       # üres lista: a lánc kimarad, napló nem készül; a kiürült cellát az őr (`teszt_sornaplok.py`) napló nélkül is bukásnak veszi
+        print('LSJ-kiürítés: 0 cella, elutasított: 0 (üres lista, a lánc kimarad)')
 
     regi_jav = bajt(g, LSJ_JAV)
     valtozas_beir(g)
@@ -388,7 +391,8 @@ def beir(g, foltok):
     elotag_javitas(g, csere_s)
     uj_jav = bajt(g, LSJ_JAV)
     kieg(M, g, 'lsj', LSJ_JAV, regi_jav, uj_jav, csak=set(csere_s))
-    kieg(M, g, 'lsj_uritett', LSJ_JAV, regi_jav, uj_jav, csak=set(urit_s))
+    if urit_s:
+        kieg(M, g, 'lsj_uritett', LSJ_JAV, regi_jav, uj_jav, csak=set(urit_s))
 
     beolvaszt(g, 'lxx_csere_irhato.tsv', 'lxx')
     regi = bajt(g, HID)
@@ -411,7 +415,7 @@ def beir(g, foltok):
 
 
 def ellenoriz(g):
-    naplok = ['naplok/BEOLVASZTAS/%s/naplo.tsv' % n for n in NAPLOK]
+    naplok = ['naplok/BEOLVASZTAS/%s/naplo.tsv' % n for n in NAPLOK if n != 'lsj_uritett' or lsj_strongok(g)[1]]
     for n in naplok:
         futtat(g, 'eszkozok/beolvaszto/beolvaszt.py', 'utomeres', n, '--archivum-nelkul', '--gyoker', g)
     jav_cella_egyezes(g, lsj_strongok(g)[0])

@@ -26,7 +26,7 @@ TABLA = {v: k for k, v in NYELV.items()}
 INDOK = 'rövidítőjel a szó végére (DT-F241kibdcc; KI23_7 4. pont)'
 FEJ = ['tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'ok', 'tanuk', 'indok', 'proveniencia', 'regi_proba', 'cella_hash']
 NFEJ = ['lapok', 'okkod', 'tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'kornyezet', 'ok']
-GERESES = re.compile(r'^(X1|X2|X11|X12|X13|X14|N\d|I1|J1)\b')
+GERESES = re.compile(r'^(X1|X2|X11|X12|X13|X14|X15|N\d|I1|J1)\b')
 
 
 def lap_szavak(gyoker):

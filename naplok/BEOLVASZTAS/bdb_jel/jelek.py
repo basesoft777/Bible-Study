@@ -28,6 +28,7 @@ G = Z.GERES
 JAHVE_TANU = 'döntés: DT445 (י׳ = Jahve)'
 B, J = Z.BETU, Z.JEL
 EN, FO, HU = 'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv', 'adat/bdb_szakasz_hu.tsv'
+X15 = 'X15: a tanú más betűt mutat, nem Jahve (JAHVE)'
 
 
 def betui(szo):
@@ -201,12 +202,22 @@ def kn_sorrend(jok, nyit):
     return ki
 
 
+def jahve_kivetel():
+    """{(tábla, kulcs, előfordulás, régi, környezet, cella_hash)}: ahol a tanú más betűt mutat (jahve_kivetel.tsv; DT-F241dld)."""
+    ki = [(r['tabla'], r['kulcs'], r['elofordulas'], r['regi'], r['kornyezet'], r['cella_hash'])
+          for r in szotarak(ITT, 'jahve_kivetel.tsv')]
+    if len(set(ki)) != len(ki):
+        raise SystemExit('HIBA: jahve_kivetel.tsv: ismétlődő sor')
+    return set(ki)
+
+
 def fo():
     valt, nyit, db = [], [], collections.Counter()
     jok = []
     V = VI.iteletek()
     g0_iteletek = []
     x11_eredeti = eredeti_x11()
+    kivetel, talalt = jahve_kivetel(), set()
     for rel, mezo in ((EN, 'szoveg'), (FO, 'forditas_hu')):
         fej, sorok = tabla(a.gyoker, rel)
         i = {n: k for k, n in enumerate(fej)}
@@ -252,6 +263,12 @@ def fo():
                             nev = kod
                 elif not nyitott:
                     nev = nev[:2]
+                azon = (rel, kulcs, str(elof), regi, korny, h)
+                if azon in kivetel:
+                    if nev != 'JAHVE' or nyitott:
+                        raise SystemExit('HIBA: a jahve_kivetel.tsv helye nem JAHVE csoportú (%s): %s' % (nev, azon[:2]))
+                    nev, nyitott = X15, True
+                    talalt.add(azon)
                 db[(nev, rel)] += 1
                 db[(nev, rel, 'cella', kulcs)] = 1
                 sor = [nev, rel, kulcs, mezo, elof, regi, uj or '—', s[max(0, k - 40):v + 30], tan or '—', h]
@@ -259,6 +276,8 @@ def fo():
                     nyit.append(sor)
                 else:
                     jok.append((k, sor, s))
+    if kivetel - talalt:
+        raise SystemExit('HIBA: a jahve_kivetel.tsv %d sora nem talált helyet: %s' % (len(kivetel - talalt), [x[:3] for x in sorted(kivetel - talalt)[:5]]))
     fej = ['csoport', 'tabla', 'kulcs', 'mezo', 'elofordulas', 'regi', 'uj', 'kornyezet', 'tanu', 'cella_hash']
     forras = 'jelek.py + ' + ', '.join('%s@%s' % (r, fajl_hash(a.gyoker, r)[:12]) for r in (EN, FO))
     felre = kn_sorrend(jok, nyit)

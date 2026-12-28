@@ -26,6 +26,8 @@ KEZI = {'G4555': 'jelentés is áll benne („sardine”)', 'G0095': 'LSJ-szerű
         'G1101': 'a Perseus-LSJ tárgyalja (γλωσσοκομεῖον, eng3#n22442), a gép csak a pontos kulcsot nézte; a „nincs szócikk” okkal nem üríthető (kapitányi döntés, 2026-12-25)',
         'G1383': 'a Perseus-LSJ tárgyalja (δοκιμεῖον, eng4#n27868), a gép csak a pontos kulcsot nézte; a „nincs szócikk” okkal nem üríthető (kapitányi döntés, 2026-12-25)',
         'G2823': 'a Perseus-LSJ tárgyalja (κρίβανος, „Att. for κλίβανος”, eng11#n59937), a gép csak a pontos kulcsot nézte; a „nincs szócikk” okkal nem üríthető (kapitányi döntés, 2026-12-25)'}
+# a teljes kiürítés kimarad a kiadásból (kapitányi döntés, 2026-12-27, DT-F241dla): a vak minta új soraiban is volt hibás; üres érték: a kiürítés megy
+KIMARAD = 'a kiürítés kimarad a kiadásból (kapitányi döntés, 2026-12-27); kiadás után külön tétel'
 SZAVAK = set('''this entry is a name title city people river land or tribe and not defined by lsj note there are some exceptions they will have
 definitions found no definition from the of same as base compound derivative derivation presumed adverb adveb frm to with and that see neuter feminine masculine
 plural singular genitive dative accusative case comparative superlative irregular continued diminutive prolonged form alternate contraction for intensive
@@ -46,7 +48,7 @@ def main():
         vege = re.findall(r'[Ͱ-Ͽἀ-῿]{2,}', t[len(fej):]) if re.search('[A-Za-z]{2}', t) else []
         szo = re.findall(r'[Ͱ-Ͽἀ-῿̀-ͯ]+', fej)
         gond = KEZI.get(s) or ('ismeretlen szó: %s' % ' '.join(latin) if latin else '') or ('görög alak a megjegyzés után: %s' % ' '.join(vege) if vege else '') \
-            or ('sok görög alak: %s' % fej.strip() if len(szo) > 6 and s not in ATNEZVE else '')
+            or ('sok görög alak: %s' % fej.strip() if len(szo) > 6 and s not in ATNEZVE else '') or KIMARAD
         ki.append((s, o, 'nyitott' if gond else 'uritheto', gond or 'csak helykitöltő', r['cella_hash'], t))
         if not gond:
             csere.append(('konkordancia/LSJ_teljes.tsv', 'Strong_padded=' + s, 'Teljes_szocikk', '1/1', t, '', 'lsj_potszoveg_torles', '-',

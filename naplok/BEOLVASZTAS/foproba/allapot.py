@@ -6,8 +6,8 @@
     python …/allapot.py --lepes <lépés> --commit REF --ir                                        a sorok felvétele a VART_ALLAPOT.tsv-be
 
 A lenyomat a tábla `#` kezdetű sorai és a `ts=ÉÉÉÉ-HH-NN` dátumok nélkül készül (sha1): ugyanaz a lista más napon is ugyanazt adja.
-Összevetésnél eltérő tábla: kilépési kód 1. A Károli-háló és a #1355 kilenc táblája (KI16.7) az `okok` lépésig a gyűjtőágé
-(99f624faf): egyik korábbi lépés sem írja."""
+Összevetésnél eltérő tábla: kilépési kód 1. A Károli-háló és a #1355 kilenc táblája (KI16.7), és a TEREMT-lista másolata (a
+generátor bemenete) az `okok` lépésig a gyűjtőágé (99f624faf): egyik korábbi lépés sem írja."""
 import argparse
 import hashlib
 import os
@@ -28,7 +28,8 @@ TABLAK = ('konkordancia/LSJ_teljes.tsv', 'adat/lsj_forras_javitas.tsv', 'adat/ku
           'adat/lapgen_sablonok.tsv', 'naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv', 'naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv',
           'adat/jeloltek.tsv', 'adat/elutasitasi_okok.tsv', 'adat/olvasoi_indoklasok.tsv', 'adat/olvasoi_nevtabla.tsv',
           'adat/nyilt_kodkonyv.tsv', 'naplok/F123_teljesseg_HAMART-001_blokkok.tsv', 'naplok/F123_teljesseg_ALVIL-001_blokkok.tsv',
-          'naplok/F239_U1_TEREMT-001_teljesseg_blokkok.tsv', 'naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv')
+          'naplok/F239_U1_TEREMT-001_teljesseg_blokkok.tsv', 'naplok/F123_teljesseg_TEREMT-001_blokkok.tsv',
+          'naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv')
 
 
 def meres(gy, commit):
