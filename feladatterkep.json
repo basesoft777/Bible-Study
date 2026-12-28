@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-28",
-   "commit": "341b793d0"
+   "commit": "669b98bde"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -7341,6 +7341,16 @@
      "🟢"
     ],
     "sor": 1236
+   },
+   {
+    "id": "DT1307",
+    "feladat": "F241: bizonyíték-kapu a próza mondatcseréjén (2026-12-28)",
+    "kerdes": "Mi tartsa gépileg azt a sorrendet, hogy a javított és az új mondat is a megnyitott adatsor után, ne emlékezetből készüljön?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1237
    }
   ],
   "javasolt": [],
