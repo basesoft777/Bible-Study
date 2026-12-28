@@ -1,5 +1,5 @@
 # A KJV-versek helye a Károli-versek között ott, ahol a Karoli_versmegfeleltetes.tsv nem ad (vagy félrevezető) helyet. Csak az olvasó KJV-szövegét és KJV-Strong-tábláját rendezi (eszkozok/sqlite_epit.py); a közös versmegfeleltetést nem írja felül.
-# proveniencia: scope=25 KJV-vers | forras=KJV_teljes_szoveg.tsv + Karoli_1908.tsv, versenkénti szövegösszevetés | ts=2026-12-28 | manual
+# proveniencia: scope=37 KJV-vers | forras=KJV_teljes_szoveg.tsv + Karoli_1908.tsv, versenkénti szövegösszevetés; a Ján 1 sorai: naplok/USZ_VERSSZAM/eltolodasok.tsv U13–U24 | ts=2026-12-28 | manual
 # A zsoltárfeliratok (KJV 0. vers) nem itt állnak: szabály szerint a Károli-zsoltár 1. verséhez kerülnek.
 konyv	kjv_vers	karoli_vers	karoli_szovegresz	megjegyzes
 4Móz	12:16	13:1	Azután pedig elindula a nép Haseróthból	a Károli 13. fejezete itt kezdődik
@@ -21,6 +21,18 @@ Préd	11:10	12:2	Vesd el a haragot a te szívedből	a Károli 12. fejezetének r
 Ézs	64:2	64:1	mint a tűz meggyújtja a rőzsét	a Károli a két verset összevonja
 Hós	2:1	1:11	Mondjátok atyátokfiainak: Ammi!	a Károli 2. fejezete egy verssel később kezdődik
 Hós	11:12	11:11	Körülvett engem Efraim hazugsággal	a Károli a két verset összevonja
+Ján	1:39	1:40	Monda nékik: Jőjjetek és lássátok meg.	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:40	1:41	A kettő közül	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:41	1:42	Találkozék ez először	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:42	1:43	És vezeté őt Jézushoz.	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:43	1:44	A következő napon	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:44	1:45	Filep pedig Bethsaidából	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:45	1:46	Találkozék Filep Nátánaellel	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:46	1:47	És monda néki Nátánael	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:47	1:48	Látá Jézus Nátánaelt	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:48	1:49	Monda néki Nátánael: Honnan ismersz engem?	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:49	1:50	Felele Nátánael	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
+Ján	1:50	1:51	Felele Jézus és monda néki	a KJV 1:38 a Károliban két vers (1:38–39), innen a Károli-szám eggyel nagyobb
 ApCsel	19:41	19:40	És ezeket mondván, feloszlatá a gyűlést	a Károli a két verset összevonja
 Róm	3:31	3:30	A törvényt tehát hiábavalóvá	a Károli a két verset összevonja
 Róm	8:39	8:38	Sem magasság, sem mélység	a Károli a két verset összevonja

@@ -343,7 +343,8 @@ class BsbOr(unittest.TestCase):
 
 
 class KjvElhelyezes(unittest.TestCase):
-    """A KJV minden verse és zsoltárfelirata létező, azonos tartalmú Károli-vers mellé kerül (a teljes táblákon, adatbázis nélkül)."""
+    """A KJV minden verse és zsoltárfelirata létező Károli-vers mellé kerül, a szövegösszevetéssel elhelyezett versek a megadott
+    helyre (a teljes táblákon, adatbázis nélkül). A többi vers tartalmi egyezését ez a teszt nem méri."""
 
     @classmethod
     def setUpClass(cls):
@@ -368,13 +369,14 @@ class KjvElhelyezes(unittest.TestCase):
         van = {self.cel(*v)[0] for v in self.versek}
         self.assertEqual(set(self.karoli) - van, {
             'Zsolt 51:2', 'Zsolt 52:2', 'Zsolt 54:2', 'Zsolt 60:2',
-            '1Sám 20:43', '1Kir 22:44', '3Ján 1:15', 'Jel 12:18'})
+            '1Sám 20:43', '1Kir 22:44', 'Ján 1:39', '3Ján 1:15', 'Jel 12:18'})
 
     def test_az_elhelyezo_tabla_szovegresze_a_celversben_all(self):
-        self.assertEqual(len(self.tabla), 25)
+        self.assertEqual(len(self.tabla), 37)
         kjv = {(k, '%d:%d' % (f, v)) for k, f, v in self.versek}
         for r in self.tabla:
             self.assertIn((r['konyv'], r['kjv_vers']), kjv)
+            self.assertEqual(self.cel(r['konyv'], *map(int, r['kjv_vers'].split(':')))[0], '%s %s' % (r['konyv'], r['karoli_vers']))
             self.assertIn(r['karoli_szovegresz'], self.karoli['%s %s' % (r['konyv'], r['karoli_vers'])])
 
     def test_ket_vers_csak_osszevont_karoli_versre_kerul(self):
@@ -384,7 +386,7 @@ class KjvElhelyezes(unittest.TestCase):
                 hely.setdefault(self.cel(*v)[0], []).append(v)
         self.assertEqual({k for k, v in hely.items() if len(v) > 1}, {
             '4Móz 29:39', 'Jób 16:22', 'Jób 36:33', 'Zsolt 13:6', 'Péld 11:31', 'Préd 2:26', 'Ézs 9:20', 'Ézs 64:1',
-            'Hós 1:11', 'Hós 11:11', 'ApCsel 19:40', 'Róm 3:30', 'Róm 8:38', '1Kor 3:22', '2Kor 13:12'})
+            'Hós 1:11', 'Hós 11:11', 'Ján 1:51', 'ApCsel 19:40', 'Róm 3:30', 'Róm 8:38', '1Kor 3:22', '2Kor 13:12'})
 
 
 class Normalizalas(unittest.TestCase):
