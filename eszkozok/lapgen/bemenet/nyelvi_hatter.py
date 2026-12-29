@@ -243,7 +243,7 @@ class Visszhang:
         self.van_forditas, self.rokon = van_forditas, rokon
 
 
-def _alakok(b, sor, kiejtes, hely):  # ok: NINCS
+def _alakok(b, sor, kiejtes, hely):  # ok: N284
     """Az írott alakok a kiejtéssel (a régi `_hatter_sorok` szabálya): a pontozatlan héber alak kiejtés nélkül áll
     (a vokalizációját az adat nem adja, F194); a pontozott héber alak gépi kiejtést kap (B13); a nem héber írású
     alak a sor kiejtés-mezőjének első kiejtését."""

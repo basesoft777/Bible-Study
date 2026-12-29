@@ -131,7 +131,7 @@ class _Szamolo:
                 ki[e] = tagok
         return ki
 
-    def heber_csaladok(self, heberek, gorogok):  # ok: NINCS
+    def heber_csaladok(self, heberek, gorogok):  # ok: #1076
         """A héber szavak szócsaládi kapcsolatai: {héber szó: (a görög megfelelő, a megfelelő családjába tartozó
         görög motívumszavak)} azokra a héber szavakra, amelyeknek nincs közvetlen megfelelője a motívum görög
         szavai (`gorogok`) közt (a `csaladi_megfelelok` kizárásával: HF38). A 4.7 héber részének családmondatai és a

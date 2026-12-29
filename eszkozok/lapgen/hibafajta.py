@@ -693,7 +693,7 @@ _BDB_IDEZET = 'idezet:B18'
 _OLV_SOR = ('s4.p2.olv.sor.gondolatjel', 's4.p2.olv.sor.szokoz')
 
 
-def _bdb_pelda_cimke(cs):  # ok: NINCS
+def _bdb_pelda_cimke(cs):  # ok: F241-K2
     """A jelentéscímke (`e2.jelentes.cimke`) és a 4.2-es kártya olvasói sorának (`s4.p2.olv.sor.*`) címke nélküli BDB-
     glosszája (`idezet:B18`) nem zárulhat vonatkozó mellékmondattal (F269, HF01; F270, HF-K4). A kézi címke
     (`proza:cimke_hu`) nem `idezet:B18`, az nem mérődik."""

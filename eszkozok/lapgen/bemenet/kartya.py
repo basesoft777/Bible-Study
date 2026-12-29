@@ -412,7 +412,7 @@ class Bekezdes:
             return jelolt_hatar
         raise JeloltHiba('a pozíció (%d) a keretbe esik' % poz)
 
-    def _jelolt(self, kezd, veg):  # ok: NINCS
+    def _jelolt(self, kezd, veg):  # ok: #729
         i, k = self._hol(kezd, vege=False)
         j, v = self._hol(veg, vege=True) if veg > kezd else (i, k)
         if i != j or not isinstance(self.darabok[i], Jelolt):
@@ -440,7 +440,7 @@ class Bekezdes:
         d, k, v = self._jelolt(kezd, veg)
         d.torol_lrm_is(k, v)
 
-    def futamonkent(self, f):  # ok: NINCS
+    def futamonkent(self, f):  # ok: #729
         """Forrásjavítás idézet-futamonként (a futam a jelölések közti idézet); a keret nem változhat."""
         for d in self.darabok:
             if isinstance(d, Jelolt):
