@@ -41,7 +41,7 @@ if _ESZKOZOK not in sys.path:
 from lapgen import regresszio as R  # noqa: E402
 
 GENERALO_CEL = 'lexikon'   # a generátor kimenete a `<kimenet>/lexikon/` alá kerül (konfig.CEL_NEV)
-# `lexikon2`, nem `lexikon`: a `--cel lexikon` a nem átállt motívumra (ma mind, `ATALLT_MOTIVUMOK = ()`) a régi
+# `lexikon2`, nem `lexikon`: a `--cel lexikon` a nem átállt, commitolt lapú motívumra (`general.ATALLT_MOTIVUMOK`) a régi
 # generátort futtatja, amely olvasási naplót nem ír; a `lexikon2` mindig az új lapgenerátor (general.py, F241.2)
 GENERALO_PARANCS = 'lexikon2'
 

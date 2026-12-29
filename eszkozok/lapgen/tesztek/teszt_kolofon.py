@@ -348,6 +348,9 @@ class SzerkesztoiSorIstentiszt(_SzerkesztoiSor, _Alap):
     AZONOSITO = ISTENTISZT
 
 
+ATNEZETLEN = 'TEREMT-001'
+
+
 class _HamisGit:
     """A `bemenet.jovahagyas.Git` helyett: a lap utolsó commitja rögzített, minden commit létezik és őse a HEAD-nek, a
     commitbeli tartalom a munkafáé, kivéve a `mas` szerinti fájlokat ({útvonal: szöveg})."""
@@ -451,7 +454,11 @@ class Frissesseg(unittest.TestCase):
 
     def test_nincs_lap_es_nincs_atnezes(self):
         self.assertIs(self._f(_HamisGit(None)).allapot, jovahagyas_be.Frissesseg.NINCS_LAP)
-        j = jovahagyas_be.frissesseg(self.b, MotivumId(HAMART), git=_HamisGit('f' * 40))
+        # a minta: commitolt lapú motívum átnézés-sor nélkül (a két kiadott mintalapnak már van; F241-KI21)
+        with open(os.path.join(kozos.GYOKER, 'adat', 'lap_atnezesek.tsv'), encoding='utf-8') as f:
+            self.assertNotIn(ATNEZETLEN, {sor.split('\t')[0] for sor in f},
+                             'a mintának már van átnézés-sora: válassz olyan motívumot, amelynek nincs')
+        j = jovahagyas_be.frissesseg(self.b, MotivumId(ATNEZETLEN), git=_HamisGit('f' * 40))
         self.assertIs(j.allapot, jovahagyas_be.Frissesseg.NINCS_ATNEZES)
 
     def test_valodi_git(self):

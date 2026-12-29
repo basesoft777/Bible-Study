@@ -1,3 +1,4 @@
+<!-- ARCHÍV: motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md · F241 KI21 · 2026-12-29 · a tanítói rész kivezetve a lapról (DT643), a tanítói keresés fájlja a 2. kiadással archiválva · nem forrás, nem szerkesztendő -->
 <!-- FORRÁSRÉTEG — kézzel írt B9-fájl (a 7. lépés saját fájlja, DT66 (a) 2.), a 7. sablon szerinti webes menet (DT249 a, F130). NEM generált fájl. A korábbi, manual szétválasztással készült változat: archivum/ISTENTISZT-001/ISTENTISZT-001_tanitoi_kereses_manual.md. -->
 
 # PaRDeS — Nevesített tanítói keresés: ISTENTISZT-001

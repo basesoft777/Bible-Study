@@ -1861,8 +1861,9 @@ CEL_FAJL = {'naplo': NAPLO_MD, 'index': INDEX_MD, 'nyitott': NYITOTT_MD}
 # kimenete, amíg a motívum nem áll át, és a lap (kiadott lapnál új kiadás nélkül nem változhat, E28) addig a régi
 # generátorral készül (visszaút, `--cel lexikon_regi`). A motívum a saját új generátoros kiadásának commitjában kerül
 # erre a listára (ISTENTISZT-001: F241.7, HAMART-001: F241.10); lap nélküli (új) motívum mindig az új generátorral
-# készül. A lista és a visszaút az archiválással (F241.13) szűnik.
-ATALLT_MOTIVUMOK = ()
+# készül. A lista és a visszaút az archiválással (F241.13) szűnik. A HAMART-001 és az ISTENTISZT-001 a saját kiadásának
+# ágán (F241-KI21, 2026-12-29) állt át.
+ATALLT_MOTIVUMOK = ('HAMART-001', 'ISTENTISZT-001')
 
 
 def lexikon_generator(azonosito, gyoker=ROOT):
@@ -1960,7 +1961,8 @@ def main():
         if cel == 'lexikon' and ((args.id and lexikon_generator(args.id) == 'regi')
                                  or (not args.id and not ATALLT_MOTIVUMOK)):
             # F241.2: visszaút — a régi generátor lapja a motívum átállásáig a régi generátorral készül; `--id` nélkül
-            # (az összes lap, `--ir`: sablon 6, MUNKAMENET C1) a régi generátor, amíg egy motívum sem állt át
+            # (az összes lap, `--ir`: sablon 6, MUNKAMENET C1) a régi generátor csak üres `ATALLT_MOTIVUMOK` mellett; ma van
+            # átállt motívum, így `--id` nélkül az új generátor fut, amely 2-es kóddal `--id`-t kér
             print('--- cél: lexikon (%s: a régi generátor, az átállásig; --cel lexikon_regi) ---'
                   % (args.id or 'minden lap'))
             cel = 'lexikon_regi'

@@ -162,6 +162,40 @@ class TesztLefedettseg(Alap):
         self.assertEqual(o['nyit'], (1, 0, 0, 1))
 
 
+class TesztKimenet(Alap):
+    KEZI = '## A kiadott lap ismert hibái\n\n*Kézzel írt.*\n\n- egy hiba\n\n## T-002\n\n- a kézi rész része\n'
+
+    def setUp(self):
+        super().setUp()
+        self.ki = os.path.join(self.gy, 'lista.md')
+        self.eredeti = (PL.jelentes, sys.argv)
+        PL.jelentes = lambda id_: (f'## {id_}\n\n### Lefedettség\n\n- nincs', [])
+
+    def tearDown(self):
+        PL.jelentes, sys.argv = self.eredeti
+        super().tearDown()
+
+    def futtat(self, *idk):
+        sys.argv = ['proza_lefedettseg.py', *(idk or ('HAMART-001',)), '--kimenet', self.ki]
+        PL.main()
+        with open(self.ki, 'rb') as f:
+            return f.read().decode('utf-8')
+
+    def test_kezi_szakasz_megmarad(self):
+        self.ir('lista.md', '## HAMART-001\n\nrégi mérés\n\n' + self.KEZI)
+        self.assertEqual(self.futtat(), '## HAMART-001\n\n### Lefedettség\n\n- nincs\n\n' + self.KEZI)
+
+    def test_kezi_szakasz_nelkul_regi_viselkedes(self):
+        self.ir('lista.md', '## HAMART-001\n\nrégi mérés\n\n## ISTENTISZT-001\n\nrégi\n')
+        self.assertEqual(self.futtat(), '## HAMART-001\n\n### Lefedettség\n\n- nincs\n')
+
+    def test_ketszeri_futas_azonos(self):
+        self.ir('lista.md', 'x\n\n' + self.KEZI)
+        elso = self.futtat('HAMART-001', 'ISTENTISZT-001')
+        self.assertEqual(self.futtat('HAMART-001', 'ISTENTISZT-001'), elso)
+        self.assertEqual(elso.count(self.KEZI), 1)
+
+
 class TesztSzabaly(Alap):
     def test_23_jelentes_nem_sertes(self):
         self.adat('T-001\t1Móz 12:8\tPeshat\n')
