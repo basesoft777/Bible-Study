@@ -257,9 +257,9 @@ def lista_keszit_uj(motivum_id, kimenet):
     def jegyez(kulcs, rang):   # rang: 0 hiányzik, 1 elavult, 2 kész
         # a Thayer-szakasz keresése kétszer fut (kitöltött és nullák nélküli szám): egy egység
         n = tuple(re.sub(r'^([GH])0+(?=\d)', r'\1', x) for x in kulcs)
-        regi = talalt.get(n)
-        if regi is None or rang > regi[1]:
-            talalt[n] = (regi[0] if regi else kulcs, rang)
+        # a listára a találatot adó próba kulcsa kerül (a forditasok.tsv-ben így áll a sor); hiányzónál az elsőé
+        if n not in talalt or rang > talalt[n][1]:
+            talalt[n] = (kulcs, rang)
 
     e_forditas, e_nyers = ubs.Forditasok.forditas, ubs.Forditasok.nyers
 

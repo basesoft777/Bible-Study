@@ -285,6 +285,30 @@ class Glossza(Alap):
         self.assertEqual(GL.latszo_hianyok(hivasok, 'szöveg')[0], hianyzo)
 
 
+class GlosszaListaKulcs(Alap):
+    def test_a_lista_a_tablaban_allo_kulcsot_adja(self):
+        # a Thayer-keresés (gerinc.thayer_fa) előbb a kitöltött, aztán a nullák nélküli entry_id-vel próbál
+        def kulcs(strong, entry_id):
+            return ('Thayer', strong, entry_id, 'sz1', 'forditas_hu')
+
+        tabla = {kulcs('G0264', 'G264'): ('regi', 'elavult'), kulcs('G0026', 'G26'): ('kesz', '')}
+
+        def futtat(gyoker, azon, kimenet, mod):
+            f = ubs.Forditasok(None, tabla)
+            for strong, rovid in (('G0264', 'G264'), ('G0026', 'G26'), ('G0012', 'G12')):
+                if not f.nyers(*kulcs(strong, strong)):
+                    f.nyers(*kulcs(strong, rovid))
+            return 0
+
+        self.cserel(lapgen_fo, 'futtat', futtat)
+        self.cserel(general, 'main', tilos)
+        self.cserel(gepsor, 'Sor', lambda *a, **k: contextlib.nullcontext())
+        self.assertEqual(GL.lista_keszit(ID, self.tmp()), {
+            kulcs('G0264', 'G264'): (False, GL.ELAVULT),
+            kulcs('G0026', 'G26'): (True, None),
+            kulcs('G0012', 'G0012'): (False, None)})   # hiányzó: az első próba kulcsa
+
+
 class RegiGeneratorIr(Alap):
     def setUp(self):
         self.cserel(LG, 'res_forras_teljesen_hianyzik_e', lambda i: i != ID)
