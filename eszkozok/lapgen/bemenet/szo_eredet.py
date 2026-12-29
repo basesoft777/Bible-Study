@@ -137,7 +137,7 @@ def _sorok(eredmeny, forras, cimke):
     return [s for s in eredmeny['sorok'] if s['forras'] == forras and s['cimke'].startswith(cimke)]
 
 
-def b79_szo_eredet(b, strong):
+def b79_szo_eredet(b, strong):  # ok: DT1040
     """B42+B30+B26+B79 — egy Strong-szám eredetállításai forrásonként (l. a modul leírását)."""
     azonosito = 'B79'   # a jegyzék sora (B_THAYER): a Thayer-tábla az eredetsor bemenete
     if not isinstance(strong, Strong):

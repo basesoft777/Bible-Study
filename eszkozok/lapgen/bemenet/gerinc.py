@@ -116,7 +116,7 @@ def hanyszor(n):
     return _HANYSZOR.get(n, '%d alkalommal' % n)
 
 
-def nevelo(szo):
+def nevelo(szo):  # ok: NINCS
     """A határozott névelő a belső leírásban: számnál a kiolvasott alak szerint (az 1., az 5.; a 3.)."""
     szam = re.match(r'\d+', szo)
     if szam:
@@ -310,7 +310,7 @@ class Gerinc:
         vag = utvonal_vag(utvonal)
         return {r['bdb_id'] for r in self._bdb_sz.get(strong, []) if utvonal_vag(r['utvonal']) == vag}
 
-    def _tobb_szocikkben(self, szotar, strong, kulcs):
+    def _tobb_szocikkben(self, szotar, strong, kulcs):  # ok: DT871
         """Igaz, ha a szakasz útvonala a Strong több BDB-szócikkében is áll (a jel magában nem egyértelmű)."""
         return szotar == SZOTAR_BDB and bool(kulcs[0]) and len(self._utvonal_szocikkei(strong, kulcs[1])) > 1
 

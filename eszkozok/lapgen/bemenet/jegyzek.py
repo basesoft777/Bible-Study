@@ -73,7 +73,7 @@ class Festo:
     def __init__(self):
         self.kategoriak = {}
 
-    def jel(self, kategoria, mezo):
+    def jel(self, kategoria, mezo):  # ok: NINCS
         jel = FESTEK_ELOTAG + mezo + FESTEK_UTOTAG
         elozo = self.kategoriak.setdefault(jel, kategoria)
         if elozo != kategoria:
@@ -279,7 +279,7 @@ class Bemenet:
     def egy_utvonal(self, b_id, motivum=None):
         return self._egy_utvonal(b_id, motivum)
 
-    def _egy_utvonal(self, b_id, motivum=None):
+    def _egy_utvonal(self, b_id, motivum=None):  # ok: GK-01
         utvonalak = self._utvonalak(b_id, motivum)
         if len(utvonalak) != 1:
             raise BemenetHiba('%s: egy útvonalat vártam, %d van' % (b_id, len(utvonalak)))

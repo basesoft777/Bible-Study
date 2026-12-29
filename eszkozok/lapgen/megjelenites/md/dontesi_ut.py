@@ -139,7 +139,7 @@ def _kiesett(iro, ny, szakasz, modell, keret):
         iro.ures()
 
 
-def _ok_blokkok(v):
+def _ok_blokkok(v):  # ok: #983
     """[(ok, csoportos OkCsoport vagy None, egyenkénti OkCsoport vagy None)], az összes versszám szerint csökkenő
     sorrendben (egyezésnél a csoportos rend)."""
     egyen = {ok.ok: ok for ok in v.egyen_okok}
@@ -156,7 +156,7 @@ def _ok_fej(ny, cs, e):
     return ny.s('d13.ok.fej.egyen', n=e.versszam)
 
 
-def _csoport_torzs(ny, ok, keret):
+def _csoport_torzs(ny, ok, keret):  # ok: #1136
     if ok is None:
         return ()
     horgony = _melleklet_horgony(ny, ok)

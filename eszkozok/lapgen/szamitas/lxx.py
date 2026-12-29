@@ -146,7 +146,7 @@ class HidFok(enum.Enum):
     GYENGE = 'gyenge'
 
 
-def hid_fok(szamlalo):
+def hid_fok(szamlalo):  # ok: #729
     """A híd erőssége a számlálóból (a régi `lxx_hid_jelzo`); None, ha a motívumnak nincs párral bíró verse."""
     par_n = szamlalo.egyezo + szamlalo.szocsalad + szamlalo.eltero
     if not par_n:
@@ -540,7 +540,7 @@ def formula_neve_sorokbol(sorok):
     return None
 
 
-def _nev_tars(f, strong, versek, tarsulas):
+def _nev_tars(f, strong, versek, tarsulas):  # ok: NINCS
     """(a szó legerősebben társuló görög szava, hány versében áll ez a Septuaginta szövegében), vagy (None, 0)."""
     tarsak = tarsulas.tarsak(strong)
     if not tarsak:

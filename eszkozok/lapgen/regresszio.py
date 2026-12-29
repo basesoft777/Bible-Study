@@ -126,7 +126,7 @@ def szoveget_ir(utvonal, szoveg):
         f.write(szoveg)
 
 
-def _tsv(utvonal, oszlopok):
+def _tsv(utvonal, oszlopok):  # ok: NINCS
     sorok = [s for s in _olvas(utvonal).decode('utf-8').split('\n') if s and not s.startswith('#')]
     if not sorok:
         raise MerceHiba('%s: nincs fejlécsor' % utvonal)
@@ -179,7 +179,7 @@ def _jegyzek_utvonalai(gyoker):
     return {u.strip() for s in sorok[1:] if len(s) > i for u in s[i].split(';') if u.strip()}
 
 
-def _van_adatsora(utvonal):
+def _van_adatsora(utvonal):  # ok: #1549
     """Igaz, ha a tábla létezik, és a `#`-sorokon, az üres sorokon és a fejlécen túl legalább egy adatsora van."""
     if not os.path.isfile(utvonal):
         return False
@@ -238,7 +238,7 @@ def hash_or_reszletes(gyoker=GYOKER, mod=None):
     return len(sorok) - len(megvaltozott), megvaltozott
 
 
-def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):
+def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):  # ok: #729
     """Az új generátor olvasási naplójának összevetése a referencia-táblával: minden olvasott fájlnak a
     táblában kell állnia, ugyanazzal a hash-sel. Hiányzó napló vagy eltérés MerceHiba. Visszaadja az
     összevetett fájlok számát."""
@@ -284,7 +284,7 @@ def alblokkok(sorok):
     return ki
 
 
-def szakaszol(szoveg):
+def szakaszol(szoveg):  # ok: NINCS
     """A lap szakaszai a 2. szintű címsorok szerint: [(cím, sorok)]; az első a címsor előtti rész."""
     szakaszok = [(ELOSZO, [])]
     sorok = szoveg.split('\n')

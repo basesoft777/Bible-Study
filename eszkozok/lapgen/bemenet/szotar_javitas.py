@@ -42,7 +42,7 @@ class SzotarHuJavitas:
     def __init__(self, sorok):
         self._sorok = sorok
 
-    def javit(self, szotar, strong, kulcs, szoveg):
+    def javit(self, szotar, strong, kulcs, szoveg):  # ok: #919
         """A (szótár, Strong, kulcs) sor magyar szövege a javítósorok cseréivel. Ha egy hibás alak nem pontosan
         egyszer áll a szövegben, BemenetHiba (a sor elavult vagy nem egyértelmű)."""
         for hibas, javitott, azon in self._sorok.get((szotar, strong, kulcs), ()):
@@ -82,7 +82,7 @@ _UTALAS_UTANA = re.compile(r'\s?(?:\)|\d{0,3}[a-zα-ω]\))')
 _UTALAS_LANC_HOSSZ = 40
 
 
-def utalasjelek(szoveg):
+def utalasjelek(szoveg):  # ok: #1198
     """A „)” pozíciói, amelyek a Kautzsch/Marti-utalás pont- vagy alpontjelei: betűjel („b)”, „8b)”, „β)”), vagy
     szám, amelyet újabb „)” vagy betűjel követ („7))”, „1) a)”); a jel a „K^§”/„M^§” (vagy „(§”) óta álló,
     csak számokból, egybetűs jelekből, írásjelekből, „Beisp.”/„Belsp.”-ből (a „Belsp” a „Beisp.” OCR-alakja) és „Anm.”-ből álló láncban áll."""

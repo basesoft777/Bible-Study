@@ -131,7 +131,7 @@ def _anomalia_strongok(nyers_ertek):
     return ki
 
 
-def b31_domenek(b):
+def b31_domenek(b):  # ok: NINCS
     """B31 — a szemantikai domének (a héber és a görög UBS-szótár doménjei) és az elemzetlen bejegyzések."""
     def betolt():
         heber_ut, gorog_ut, anomalia_ut = b._utvonalak('B31')

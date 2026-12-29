@@ -388,7 +388,7 @@ _PONTCIM_REGI_KIMENET_KIVETEL = {}
 _PONTCIM_REGI_CIM_KIVETEL = {}
 
 
-def _kibontott_cim(jel, hu, thayer, kk=None, morfo=True):
+def _kibontott_cim(jel, hu, thayer, kk=None, morfo=True):  # ok: DT1211
     """A kibontott szakasz címe kézi címke nélkül: az olvasói glossza, a BDB-ben a közös utószűrővel (`_bdb_utoszuro`) és a
     morfológiai tartalékkal (`morfo`); a név szerinti kivétel (`_PONTCIM_REGI_CIM_KIVETEL`) a régi kimenetet adja. A lap
     (`_szakasz_lista`), a 2. tábla token-jelentése (`szakasz_token_glossza`, morfológiai tartalék nélkül) és a lapi mérő

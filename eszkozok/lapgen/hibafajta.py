@@ -1494,7 +1494,7 @@ def _lxx_parok(cs_sorok):
     return ki
 
 
-def _usz_lxx(cs_sorok):
+def _usz_lxx(cs_sorok):  # ok: NINCS
     """[(sor, oszlop, részlet)]: az 5. szakasz egy verse, amelynek görög megfelelője a 9. szakasz LXX-oszlopának
     zárójeles lemmái között van, nem szerepel az oszlop felsorolásában (F278, HF47). A vers→lemma párokat a lap 5.
     szakasza adja. Csak a teljes („1Kir 18:24”) versjelű cellát méri; a rövid („1:2”) versjelű cella (a lánc könyvének

@@ -38,7 +38,7 @@ def adatallitas(igazolt, szakasz, tabla, allitas, *ertekek):
 _HTML_JELEK = ('<', '>', '&')
 
 
-def html_ben(burkolo):
+def html_ben(burkolo):  # ok: #729
     """Kapu a HTML-jelölésű (lenyíló) blokkba kerülő kézi szövegre és idézetre: `<`, `>` vagy `&` jel nem állhat
     benne. A generátor a szöveget nem írja át, így át sem kódolja: az ilyen szöveg a forrásban javítandó."""
     if burkolo is not None and any(jel in burkolo.ertek for jel in _HTML_JELEK):

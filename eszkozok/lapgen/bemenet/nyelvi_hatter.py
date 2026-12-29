@@ -77,7 +77,7 @@ class Lsj:
             return None
         return self._b.kezi('B77', 'jelzes', sor['jelzes'])
 
-    def sajat_szocikk(self, strong):
+    def sajat_szocikk(self, strong):  # ok: DT959
         """Igaz, ha a szónak a forrás-javítás szerint (B77, `perseus_csere`) önálló LSJ-szócikke van."""
         sor = self._javitasok.get(strong.kod)
         return sor is not None and sor['tipus'] == LSJ_CSERE and strong.kod in self._szocikkek
@@ -201,7 +201,7 @@ def _b24_ben_irott(irott, strong, nyelv, megj):
     return True if m is None or None in sorszamok else _ROMAI[m.group(1)] in sorszamok
 
 
-def _eleje(mezo, ertek, olvasoi, b_id='B38'):
+def _eleje(mezo, ertek, olvasoi, b_id='B38'):  # ok: #729
     if not ertek.startswith(olvasoi):
         raise BemenetHiba('%s: a(z) `%s` mező olvasói része nem a mező eleje („%s”): a forrásban javítandó'
                           % (b_id, mezo, ertek[:80]))

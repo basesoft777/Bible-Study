@@ -78,7 +78,7 @@ class OlvasoiIndoklasok:
         """Van-e olvasói alak a szöveg hash-ére."""
         return indok_hash(szoveg) in self._alakok
 
-    def lapra(self, szoveg, igehely):
+    def lapra(self, szoveg, igehely):  # ok: #855
         """(a lapra kerülő szöveg, bemenet, mező): az olvasói alak, ha van; különben az indoklás, ha átmegy a
         szókincs-kapun; különben BemenetHiba."""
         h = indok_hash(szoveg)

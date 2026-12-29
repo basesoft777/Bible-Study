@@ -72,7 +72,7 @@ def mondat_reszek(darab, hatar=_MONDATHATAR_RX):
     return ki
 
 
-def munkaszo_talalatok(sorok):
+def munkaszo_talalatok(sorok):  # ok: #1029
     """[(sorszám, talált alak, környezet)]: a belső munkaszavak a sablonszövegben."""
     ki = []
     for sorszam, sor in enumerate(sorok, start=1):
@@ -104,7 +104,7 @@ def szamkezdet_talalatok(sorok):
     return ki
 
 
-def tabla_ismetlesek(sorok, szo=None, cella=None):
+def tabla_ismetlesek(sorok, szo=None, cella=None):  # ok: DT1059
     """[(a tábla első sora, oszlop, mondat, sorszámok)]: az oszlop legalább `cella` cellájában álló, legalább `szo`
     szavas azonos mondat. A tábla: egymást követő, `|`-vel kezdődő sorok; a fejléc és az elválasztó sor nem cella."""
     szo = konfig.TABLA_ISMETLES_SZO if szo is None else szo
@@ -250,7 +250,7 @@ def _csere(sor, kezdet, veg, uj, fajta):
                    tuple(sorted(nyom, key=lambda t: (t[0], -t[1]))))
 
 
-def _resz(sor, kezdet, veg):
+def _resz(sor, kezdet, veg):  # ok: #1035
     """A sor (kezdet, vég) szakasza saját sorként, a fajta-térképével."""
     tart = tuple((max(x, kezdet) - kezdet, min(y, veg) - kezdet, f) for x, y, f in sor.tartomanyok
                  if x < veg and y > kezdet)
@@ -286,7 +286,7 @@ def _jel_elott_pont(sor, poz):
     return KeszSor(sor.szoveg[:p] + '.' + sor.szoveg[p + 1:], sor.tartomanyok, sor.nyom)
 
 
-def _tabla_javit(sorok, szo, cella):
+def _tabla_javit(sorok, szo, cella):  # ok: DT1059
     """Egy tábla sorai (fejléc, elválasztó, cellasorok) → (az új sorok, a jegyzetsorok)."""
     adatsorok = [i for i in range(2, len(sorok))]
     mondatok, helyek = {}, {}
@@ -334,7 +334,7 @@ def _utana_nagybetu(sor, poz):
     return KeszSor(sor.szoveg[:j] + c.upper() + sor.szoveg[j + 1:], sor.tartomanyok, sor.nyom)
 
 
-def tabla_jegyzetek(sorok, szo=None, cella=None):
+def tabla_jegyzetek(sorok, szo=None, cella=None):  # ok: DT1059
     """A kész lap sorai, amelyekben a tábla oszlopának legalább `cella` cellájában álló, legalább `szo` szavas azonos
     mondat (a kapu mérése szerint, `tabla_ismetlesek`) egyszer, a tábla alatt áll: a cellában a helyén betűjel
     („(a)”), a tábla alatt (üres sor után) a jel és a mondat, jegyzetenként külön bekezdésben. A mondat szövege és

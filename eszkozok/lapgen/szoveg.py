@@ -443,7 +443,7 @@ class Lathato:
     __format__ = None
 
 
-def proza(kezi):
+def proza(kezi):  # ok: DT823
     """A kézi forrás egy rése vagy prózamezője, változatlanul."""
     if not isinstance(kezi, Kezi):
         raise SzovegHiba('proza(): csak Kezi értékből készülhet, nem ebből: %s' % type(kezi).__name__)
