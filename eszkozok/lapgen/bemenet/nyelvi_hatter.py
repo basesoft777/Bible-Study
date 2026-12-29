@@ -77,7 +77,7 @@ class Lsj:
             return None
         return self._b.kezi('B77', 'jelzes', sor['jelzes'])
 
-    def sajat_szocikk(self, strong):  # ok: DT959
+    def sajat_szocikk(self, strong):  # ok: DT961
         """Igaz, ha a szónak a forrás-javítás szerint (B77, `perseus_csere`) önálló LSJ-szócikke van."""
         sor = self._javitasok.get(strong.kod)
         return sor is not None and sor['tipus'] == LSJ_CSERE and strong.kod in self._szocikkek

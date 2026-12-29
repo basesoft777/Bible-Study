@@ -693,7 +693,7 @@ def sablon(sor, **parameterek):  # ok: DT823
 _NYOM_ERTEK_HOSSZ = 200
 
 
-def _osztaly(tipus, ertek):  # ok: D1
+def _osztaly(tipus, ertek):  # ok: #1035
     """A paraméter értékosztálya a nyomhoz: szám/tizedes és lista esetén `0` / `1` / `tobb` (negatív: `neg`)."""
     if tipus in ('szam', 'tizedes'):
         return 'neg' if ertek < 0 else '0' if ertek == 0 else '1' if ertek == 1 else 'tobb'

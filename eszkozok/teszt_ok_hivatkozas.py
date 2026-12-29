@@ -5,7 +5,8 @@ teszt_ok_hivatkozas.py -- F241 / KU6: merce a lapgen szabaly- es szurofuggvenyei
 
 Szabalyfuggveny: l. `jegyek()` (S1 szuro, S2 kapu, S3 donto szabaly). Uj hivatkozas kotott alakja a `def`
 kezdosoranak vegen: `  # ok: DT123` / `  # ok: DT123, KI23.26` / `  # ok: F241-K17` / `  # ok: NINCS`
-(a K-tetel uj hivatkozaskent csak elotaggal jo).
+(a K-tetel uj hivatkozaskent csak elotaggal jo). A `GK-<n><betu>` alak (pl. GK-08b) akkor jo, ha a jegyzekben pontosan
+ez a tablasor all.
 
 CLI (a repo gyokerebol):
     python eszkozok/teszt_ok_hivatkozas.py                  celteszt (0: nincs hianyzo, 1: van)
@@ -19,6 +20,10 @@ CLI (a repo gyokerebol):
     ... --gyanus        jelentes: gepi tanu nelkuli uj hivatkozasok, es NINCS-ek gepi nyommal (nem kapu)
     ... --minta N       TSV: rogzitett minta az uj `# ok:` ertekekbol az itelo modellnek (--elso40 --minta 40: mind a 40)
     ... --onteszt       rontasproba memoriaban
+    ... --ci            CI-kapu a munkafan (tag nelkul): uj hianyzo fuggveny, ervenytelen `# ok:`, elavult vagy bovult
+                        nyitott-lista (eszkozok/ok_hivatkozas_nyitott.tsv) = BUKAS
+    ... --nyitott-ir    a nyitott-lista ujrairasa; csak szukithet
+    ... --nyitott-letrehoz   a nyitott-lista elso letrehozasa (meglevo fajlnal megall)
     --alap REF          alapertek: ku6-1-alap2 (ha nincs ilyen tag, a fuggvenylista a munkafabol jon)
 """
 
@@ -45,6 +50,9 @@ CSOMAG = 'eszkozok/lapgen/'
 sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
 import dontes_allapot  # noqa: E402  (a ⛔-jeloles egyetlen olvasoja)
 MERCE = 'eszkozok/teszt_ok_hivatkozas.py'
+NYITOTT = 'eszkozok/ok_hivatkozas_nyitott.tsv'
+NYITOTT_FEJ = 'fajl\tfuggveny'
+FOAG = 'origin/main'
 ALAPTAG = 'ku6-1-alap2'
 MAG = 20261229
 MAG2 = 20261230
@@ -339,9 +347,11 @@ class Jegyzek:
         self.gk = {}
         for ut in ['F218_GENERATOR_UJ_A_BRIEF.md', 'naplok/F218_GENERATOR_TERKEP_SPEC_2026-11-13.md']:
             for sor in szoveg(ut).split('\n'):
-                m = re.match(r'\|\s*(GK-\d+)[a-z]?\s*\|', sor)
+                m = re.match(r'\|\s*(GK-\d+)([a-z]?)\s*\|', sor)
                 if m:
+                    # betu nelkuli alak: a szam barmely sora; betus alak: pontosan a sajat sora
                     self.gk.setdefault(m.group(1), sor)
+                    self.gk.setdefault(m.group(1) + m.group(2), sor)
         self.o = {}
         for p in glob.glob(os.path.join(ROOT, 'naplok', '218c*', '**', '*.tsv'), recursive=True) + \
                 glob.glob(os.path.join(ROOT, 'naplok', '218c*.tsv')):
@@ -413,7 +423,7 @@ class Jegyzek:
         return None
 
 
-ID_UJ = r'(?:F241-K\d+|DT-F\d+[a-z]*|N-F\d+[a-z]*|DT\d+|N\d+|D\d+|K[IU]\d+\.\d+|GK-\d+|#\d+|[KOBSFGE]\d+)'
+ID_UJ = r'(?:F241-K\d+|DT-F\d+[a-z]*|N-F\d+[a-z]*|DT\d+|N\d+|D\d+|K[IU]\d+\.\d+|GK-\d+[a-z]?|#\d+|[KOBSFGE]\d+)'
 OK_ALAK = re.compile(r'# ok: (NINCS|%s(?:, %s)*)' % (ID_UJ, ID_UJ))
 
 
@@ -917,6 +927,101 @@ def nyom(ref, jz, celok):
 
 
 # ---------------------------------------------------------------------------
+# CI-mod: a nyitott hianyok kovetett listaja (csak szukulhet)
+# ---------------------------------------------------------------------------
+
+OK_KOMMENT = re.compile(r'#\s*ok\s*:')
+
+
+def hianyzok(al):
+    """A hivatkozas es NINCS nelkuli szabalyfuggvenyek (fajl, fuggveny) halmaza."""
+    return {(x[0].ut, x[0].nev) for x in al.tetelek if x[1] in ('hianyzo', 'gyenge')}
+
+
+def ok_hibak(fajlok, jz):
+    """Ervenytelen vagy rossz alaku `# ok:` barhol ({ut: bajtok})."""
+    ki = []
+    for ut, b in sorted(fajlok.items()):
+        for sor, (k, _) in sorted(_kommentek(b).items()):
+            if not OK_KOMMENT.search(k):
+                continue
+            lista, h = ok_ertek(k)
+            hibak = [h] if h else [e for e in (jz.uj_hiba(a, ut) for a in lista if a != NINCS) if e]
+            ki += ['%s:%d: %s' % (ut, sor, e) for e in hibak]
+    return ki
+
+
+def lista_olvas(szovege):
+    """A nyitott-lista (fajl, fuggveny) sorai; hibas fejlec vagy sor: megall."""
+    sorok = [s for s in szovege.replace('\r\n', '\n').split('\n') if s]
+    if not sorok or sorok[0] != NYITOTT_FEJ or any(len(s.split('\t')) != 2 for s in sorok[1:]):
+        raise SystemExit('%s: hibas alak (fejlec: fajl<TAB>fuggveny, soronkent ket mezo)' % NYITOTT)
+    return {tuple(s.split('\t')) for s in sorok[1:]}
+
+
+def ci_hibak(hiany, rossz_ok, lista, foag_lista):
+    """A negy bukas. `foag_lista` None: a bovules-vizsgalat kimarad."""
+    ki = ['(a) hivatkozas nelkuli szabalyfuggveny, nincs a nyitott-listan: %s::%s\n'
+          '      teendo: a def-sor vegere `  # ok: <azonosito>` vagy `  # ok: NINCS`' % t for t in sorted(hiany - lista)]
+    ki += ['(b) ervenytelen `# ok:`: %s\n      teendo: javitsd `# ok: <azonosito>` vagy `# ok: NINCS` alakra' % h
+           for h in rossz_ok]
+    ki += ['(c) a nyitott-lista sora mar nem hianyzo vagy nincs ilyen fuggveny: %s::%s\n'
+           '      teendo: python %s --nyitott-ir' % (t + (MERCE,)) for t in sorted(lista - hiany)]
+    if foag_lista is not None:
+        ki += ['(d) a nyitott-lista bovult az %s-hoz kepest: %s::%s\n'
+               '      teendo: vedd ki a sort, es a def-sorra `# ok: <azonosito>` vagy `# ok: NINCS`' % ((FOAG,) + t)
+               for t in sorted(lista - foag_lista)]
+    return ki
+
+
+def _lapgen_most():
+    return {u: munkafa_bajtok(u) for u in lapgen_utak(None)}
+
+
+def ci_kapu(jz):
+    hiany = hianyzok(Allapot(None, jz))
+    if munkafa_bajtok(NYITOTT) is None:
+        print('CI: BUKAS: nincs %s; elso letrehozas: python %s --nyitott-letrehoz' % (NYITOTT, MERCE))
+        return False
+    lista = lista_olvas(szoveg(NYITOTT))
+    foag = git('cat-file', 'blob', '%s:%s' % (FOAG, NYITOTT), ok_hiba=True)
+    if foag is None:
+        print('  (d) kimarad: nincs %s, vagy ott meg nincs %s' % (FOAG, NYITOTT))
+    hibak = ci_hibak(hiany, ok_hibak(_lapgen_most(), jz), lista,
+                     None if foag is None else lista_olvas(foag.decode('utf-8-sig')))
+    for h in hibak[:40]:
+        print('  BUKÁS ' + h)
+    print('CI: %s (hivatkozas nelkul %d, listan %d, %d hiba)'
+          % ('BUKÁS' if hibak else 'ZÖLD', len(hiany), len(lista), len(hibak)))
+    return not hibak
+
+
+def nyitott_ir(jz, letrehoz):
+    hiany = hianyzok(Allapot(None, jz))
+    van = munkafa_bajtok(NYITOTT) is not None
+    if letrehoz:
+        if van:
+            print('BUKÁS: %s mar letezik; szukiteni: --nyitott-ir' % NYITOTT)
+            return False
+        uj = hiany
+    else:
+        if not van:
+            print('BUKÁS: nincs %s; elso letrehozas: --nyitott-letrehoz' % NYITOTT)
+            return False
+        lista = lista_olvas(szoveg(NYITOTT))
+        tobblet = sorted(hiany - lista)
+        if tobblet:
+            for t in tobblet:
+                print('  BUKÁS uj hiany, a lista nem bovulhet: %s::%s (teendo: `# ok: <azonosito>` vagy `# ok: NINCS`)' % t)
+            return False
+        uj = lista & hiany
+    with open(os.path.join(ROOT, *NYITOTT.split('/')), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(''.join(s + '\n' for s in [NYITOTT_FEJ] + ['\t'.join(t) for t in sorted(uj)]))
+    print('%s: %d sor' % (NYITOTT, len(uj)))
+    return True
+
+
+# ---------------------------------------------------------------------------
 # rontasproba
 # ---------------------------------------------------------------------------
 
@@ -991,6 +1096,8 @@ def onteszt(ref, jz):
         ('PR, amely a fájlt nem érintette', egyben(ut, b, okkal('#%d' % pr_rossz)), False),
         ('helyes F241-K17', egyben(ut, b, okkal('F241-K17')), True),
         ('puszta K17', egyben(ut, b, okkal('K17')), False),
+        ('helyes GK-08b', egyben(ut, b, okkal('GK-08b')), True),
+        ('nem létező GK-08z', egyben(ut, b, okkal('GK-08z')), False),
         ('nem létező F241-K9999', egyben(ut, b, okkal('F241-K9999')), False),
         ('puszta F241', egyben(ut, b, okkal('F241')), False),
         ('ok-komment nem szabályfüggvényen',
@@ -1015,7 +1122,22 @@ def onteszt(ref, jz):
     jo = ertekel(f2, jz)[0] == 'nincs'
     rossz += not jo
     print('  %s\tNINCS külön számolva' % ('OK ' if jo else 'HIBA'))
-    print('ÖNTESZT: %d eset, %d hibás' % (len(esetek) + 1, rossz))
+    # --ci: a negy bukas es a zold, memoriaban
+    a1, a2 = ('f.py', 'a'), ('f.py', 'b')
+    ciesetek = [
+        ('ci: zold', ci_hibak({a1}, [], {a1}, {a1, a2}), None),
+        ('ci (a) uj hiany', ci_hibak({a1, a2}, [], {a1}, None), '(a)'),
+        ('ci (b) rossz alak', ci_hibak({a1}, ok_hibak({ut: b'x = 1  # ok: valami\n'}, jz), {a1}, None), '(b)'),
+        ('ci (b) nem letezo azonosito', ci_hibak({a1}, ok_hibak({ut: b'x = 1  # ok: DT999999\n'}, jz), {a1}, None),
+         '(b)'),
+        ('ci (c) elavult sor', ci_hibak({a1}, [], {a1, a2}, None), '(c)'),
+        ('ci (d) bovult lista', ci_hibak({a1, a2}, [], {a1, a2}, {a1}), '(d)'),
+    ]
+    for nev, h, betu in ciesetek:
+        jo = not h if betu is None else len(h) == 1 and h[0].startswith(betu)
+        rossz += not jo
+        print('  %s\t%s\t%s' % ('OK ' if jo else 'HIBA', nev, h[0][:100] if h else 'ZÖLD'))
+    print('ÖNTESZT: %d eset, %d hibás' % (len(esetek) + 1 + len(ciesetek), rossz))
     return not rossz
 
 
@@ -1037,6 +1159,9 @@ def main():
     p.add_argument('--gyanus', action='store_true')
     p.add_argument('--minta', type=int, metavar='N')
     p.add_argument('--onteszt', action='store_true')
+    p.add_argument('--ci', action='store_true')
+    p.add_argument('--nyitott-ir', action='store_true')
+    p.add_argument('--nyitott-letrehoz', action='store_true')
     a = p.parse_args()
     if (a.elso40 or a.lista == 'elso40') and (a.masodik40 or a.lista == 'masodik40'):
         p.error('az első és a második 40 egyszerre nem kérhető')
@@ -1044,6 +1169,11 @@ def main():
     def feloldhato(r):
         ki = git('rev-parse', '--verify', '-q', r + '^{commit}', ok_hiba=True)
         return ki.decode().strip() if ki else None
+
+    if a.ci or a.nyitott_ir or a.nyitott_letrehoz:
+        jz = Jegyzek()
+        jo = ci_kapu(jz) if a.ci else nyitott_ir(jz, a.nyitott_letrehoz)
+        sys.exit(0 if jo else 1)
 
     ref = feloldhato(a.alap or ALAPTAG)
     if a.alap and not ref:

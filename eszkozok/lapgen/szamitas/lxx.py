@@ -146,7 +146,7 @@ class HidFok(enum.Enum):
     GYENGE = 'gyenge'
 
 
-def hid_fok(szamlalo):  # ok: #729
+def hid_fok(szamlalo):  # ok: NINCS
     """A híd erőssége a számlálóból (a régi `lxx_hid_jelzo`); None, ha a motívumnak nincs párral bíró verse."""
     par_n = szamlalo.egyezo + szamlalo.szocsalad + szamlalo.eltero
     if not par_n:

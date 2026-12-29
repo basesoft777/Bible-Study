@@ -701,7 +701,7 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):  # ok: DT757, DT1333
     return csoport, sum(1 for d in egyen.values() if 'nyitva' not in d), nyitva
 
 
-def _szamolt_kh(gyoker, helyek):  # ok: DT650
+def _szamolt_kh(gyoker, helyek):  # ok: #797
     """(hány helyről van utalás, az utalások száma) a TSK-ból (legalább `TSK_KUSZOB` szavazat, a Károli-vers
     KJV-kulcsán, a célvers Károli-megfelelőinként) és a Károli-KH javított táblájának megerősített soraiból; a
     tartomány-igehely nem vizsgálható."""

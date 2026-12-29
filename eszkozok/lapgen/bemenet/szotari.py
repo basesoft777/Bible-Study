@@ -460,7 +460,7 @@ def b82_sece_javitas(b):
     return b.egyszer('B82', lambda: sece_javitas_ertelmez(b._szoveg('B82')))
 
 
-def b28_sece(b):  # ok: DT1370
+def b28_sece(b):  # ok: NINCS
     """B28 — a kétnyelvű szótár (SECE) görög és héber kötete: a görög szócikk `Hebrew:`, a héber szócikk `Greek:`
     mezőjének szólistája, és a szócikkek címszava (a szócikk szövegének eleje az első zárójelig)."""
     def betolt():

@@ -156,7 +156,7 @@ def _ok_fej(ny, cs, e):
     return ny.s('d13.ok.fej.egyen', n=e.versszam)
 
 
-def _csoport_torzs(ny, ok, keret):  # ok: #1136
+def _csoport_torzs(ny, ok, keret):  # ok: NINCS
     if ok is None:
         return ()
     horgony = _melleklet_horgony(ny, ok)
