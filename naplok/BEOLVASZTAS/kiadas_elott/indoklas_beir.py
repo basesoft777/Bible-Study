@@ -81,7 +81,7 @@ def main():
         m[o['indoklas']] = uj
         m[o['dontes_ref']] = ' · '.join(x for x in (m[o['dontes_ref']], a.ref) if x)
         valtozas[jo[0]] = ('\t'.join(m) + (veg if nyers[jo[0]].endswith('\r') else ''), mid, hely)
-    kulcsok = {'id=%s & igehely=%s' % (m, h) for _, m, h in valtozas.values()}
+    kulcsok = {'id=%s & igehely=%s' % (m, h) for _, m, h in valtozas.values()} | {'id=%s' % m for _, m, _h in valtozas.values()}
     erintett = [m[:4] for s in olvas(FORRAS) if not s.startswith('#') for m in [s.rstrip('\r').split('\t')]
                 if len(m) > 4 and m[2] == 'adat/jeloltek.tsv' and m[3] in kulcsok]
     print('csere: %d | hiba: %d | okváltás: %d | érintett próza-állítás: %d' % (len(valtozas), len(hibak), len(okv), len(erintett)))
