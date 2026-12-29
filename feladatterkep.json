@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-28",
-   "commit": "e500e14ca"
+   "datum": "2026-12-29",
+   "commit": "371a126e2"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8541,6 +8541,166 @@
      "🟢"
     ],
     "sor": 1356
+   },
+   {
+    "id": "DT1427",
+    "feladat": "F241: a B19 eltéréslistája a HAMART-001 3. kiadásánál (2026-12-28)",
+    "kerdes": "A `/kiadas` 6. lépése a lapszintű regressziótól (`regresszio.py --id HAMART-001 --teljes --mod kiadas`) 0 engedély nélküli sort vár. A mérce a repóban álló régi kiadás, az új lapot a PR nem commitolja, ezért a 0 nem érhető el; a főpróbán 2 527 sor volt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1357
+   },
+   {
+    "id": "DT1428",
+    "feladat": "F241: az MI-nyilatkozat modell-mondatai (2026-12-28)",
+    "kerdes": "A nyilatkozat szerint ma minden kiadott lap prózáját egy modell, a `claude-opus-5-5` írta. A HAMART-001 3. és az ISTENTISZT-001 2. kiadásának javításait a `claude-opus-5-6` írta, ezért a mondat a kiadással hamissá válna.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1358
+   },
+   {
+    "id": "DT1429",
+    "feladat": "F241: a Septuaginta külön keresésének lapmondata (2026-12-28)",
+    "kerdes": "Az 1.2. pont új mondata („A Septuaginta szövegében is külön kerestünk: …”, DT1380) többes szám első személyű, ezért az ISTENTISZT-001 lapon az `ellenoriz.py` 32. és 40. szabálya (MI_HANG) 1 BUKÁS-t ad. A befagyasztás ezt eltakarta.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1359
+   },
+   {
+    "id": "DT1430",
+    "feladat": "F241: a DT1380 független ellenőrének három tétele (2026-12-28)",
+    "kerdes": "Az ellenőr egy kiadás előtt javítandó és két kiadás utánra való tételt talált. A Hatástörténet lábjegyzete szerint az 5. szakasz megmutatja, melyik versben melyik görög szó áll; az 5. szakasz viszont versenként egy szót ír, ezért az ISTENTISZT-001 1Kir 18:24 versénél a βοάω ott nem található meg.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1360
+   },
+   {
+    "id": "DT1431",
+    "feladat": "F241: az MI-nyilatkozat lektori sora és állapotsora (2026-12-28)",
+    "kerdes": "A nyilatkozat „Ki és mi ellenőriz” táblája szerint a lektori kérdéslistát a prózát írótól eltérő modell (`claude-fable-5-1`) adja, és eddig három motívumon futott. A lektornaplók fejsora szerint ma hat motívumon futott (ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002), és két körben ugyanaz a modell volt a lektor, amelyik a szöveget vagy a javítást írta: az ANTROP-001 következő kiadásának előkészítésekor (`claude-opus-5-5`, 2026-12-14) és a HAMART-001 3. kiadásánál (`claude-opus-5-6`, 2026-12-28).",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1361
+   },
+   {
+    "id": "DT1432",
+    "feladat": "F241: a KI18-kapu a két lap kiadásánál (2026-12-28)",
+    "kerdes": "A `lap_hibaszam.py --ki18-kapu` 15 BUKÁS-t ad: 13 ok számlálója nem teljes hatókörű (F8), és az ISTENTISZT-001 lapon két ismert téves jelzés áll (BDB-VERSHIV: az 1Móz 32:8 sora, mellette a lapon ott a helyes 32:28; USZ-ONOMA: a „név (16)” felsorolás; F4). A D65 a számlálók bővítését a kiadás elé tette; ez a Tervező becslése szerint 38–50 session-óra, 3–5 nap csúszás.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1362
+   },
+   {
+    "id": "DT1433",
+    "feladat": "F241: a két lap kizárási indoklásainak átnézése a kiadás előtt (2026-12-28)",
+    "kerdes": "A HAMART-001 és az ISTENTISZT-001 lapja 477 elutasított sor indoklását mutatja (358 és 119); ezek igazságát versenként eddig nem ellenőrizte teljes mérés.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1363
+   },
+   {
+    "id": "DT1434",
+    "feladat": "F241: a hibás kizárási indoklások új szövege (2026-12-29)",
+    "kerdes": "A DT1433 átnézése 412 egyedi tételből 20 hibás indoklást talált; a közös indokkal kizárt 2054 versnél hiba nem volt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1364
+   },
+   {
+    "id": "DT1435",
+    "feladat": "F241: a Noé-csoport magyarázata (2026-12-29)",
+    "kerdes": "A független ellenőr mérése: a DT1434 „a szomszédos versekben” fordulata a 2Pét 3:10-re és 3:12-re nem igaz, mert az özönvíz a 2Pét 3:6-ban áll.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1365
+   },
+   {
+    "id": "DT1436",
+    "feladat": "F241: a versszám-elírás számlálójának tárolt értéke (2026-12-29)",
+    "kerdes": "A c396f465a (2026-12-22) a H0423 „24:11 +” javítósorát a magyar szótárszövegbe olvasztotta. Ezzel megszűnt a VERSSZAM-ELIRAS-IDEZET számlálójának kivétele, és a számláló újra jelzi a nyers BDB-forrás hibás alakját; ma 2 találatot ad (H0423, H7121 Hós 4:4), a két lapon 0-t, a táblában 1 maradt. Az E51 újramérése ezen megállna, a tábla pedig lapbemenet, ezért a generálás után írva új generálás kellene.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1366
+   },
+   {
+    "id": "DT1437",
+    "feladat": "F241: a két lap átállása az új generátorra, és a hibalista megőrzése (2026-12-29)",
+    "kerdes": "A kiadás előzetes kapuja két gépi hiányt talált. Az `ATALLT_MOTIVUMOK` lista üres volt, ezért a CI és a main Action a feloldott két lapot a régi generátorral írta volna. A 3. lépés lefedettség-mérése pedig felülírta a `naplok/KIADAS_HAMART-001_lista.md` fájlt, és vele a szerkesztő szavára („igen. legyen nyoma”) felvett szakaszt.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1367
+   },
+   {
+    "id": "DT1438",
+    "feladat": "F241: a kiadási PR a teljes helyi ellenőrzés nélkül megy fel (2026-12-29)",
+    "kerdes": "A teljes `push_elott.py` a VPS-en 64–81 perc, és a lépései nagy részét a CI is futtatja.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1368
+   },
+   {
+    "id": "DT1439",
+    "feladat": "F241: a kiadott lap három, előre nem jelzett sora (2026-12-29)",
+    "kerdes": "A szerkesztő munka módban, dátum nélkül generált lapot nézett; a CI és a main Action kiadási módban, dátummal generál. Ezért a kiadott lapon három sorfajta eltér a nézettől, amelyet előre nem jeleztünk: a „Szerzőség” sorban „a szerző jóváhagyta” a „korábbi változatát hagyta jóvá” helyett; új Kolofon-sor: „Elkészítés dátuma: 2026-12-29”; a kizárási mellékletek forrássorának végén: „generálva: 2026-12-29”.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1369
+   },
+   {
+    "id": "DT1440",
+    "feladat": "F241: a hash-őr helye a CI-ben (2026-12-29)",
+    "kerdes": "A CI-ben a hash-őr az F217 után futott, amely a munkafában újragenerálja a lapokat. Kiadásnál ezért az új lapot vetette össze a mérce commitolt lapjával, és hamisan bukott.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1370
+   },
+   {
+    "id": "DT1441",
+    "feladat": "F241: a két lap megjelenhet 2026-12-30-i dátummal is (2026-12-29)",
+    "kerdes": "A DT1439 a 2026-12-29-i dátumra szólt; egy elavult tesztbemenet javítása és az újabb CI miatt a merge átcsúszhat éjfél utánra.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1371
+   },
+   {
+    "id": "DT1442",
+    "feladat": "F241: az átnézés nélküli ág próbájának mintája (2026-12-29)",
+    "kerdes": "A `teszt_kolofon.py` `test_nincs_lap_es_nincs_atnezes` próbája arra épített, hogy a HAMART-001-nek nincs átnézés-sora; a kiadó szó beírása óta van, ezért az F251 a kiadási ág fején bukott.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1372
    }
   ],
   "javasolt": [],
