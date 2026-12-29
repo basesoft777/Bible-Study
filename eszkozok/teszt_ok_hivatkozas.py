@@ -337,12 +337,9 @@ class Jegyzek:
             for m in tetel.finditer(sor):
                 self.n.setdefault(m.group(1), sor)
         # a lezart tetel is letezo azonosito: a hibaja javitasakor az archivumba kerul
-        self.lezart = set()     # csak az archivumban allo N-szamok
         for sor in szoveg('archivum/NYITOTT_FELADATOK_lezart.md').split('\n'):
             for m in tetel.finditer(sor):
-                if m.group(1) not in self.n:
-                    self.n[m.group(1)] = sor
-                    self.lezart.add(m.group(1))
+                self.n.setdefault(m.group(1), sor)
         ir = szoveg('naplok/F241_IRANYITAS.md')
         self.d = {m.group(1): m.group(0) for m in re.finditer(r'(?ms)^### (D\d+)\b.*?(?=^#{1,3} |\Z)', ir)}
         self.k = {m.group(1): m.group(0) for m in re.finditer(r'(?m)^\| F241-(K\d+) \|.*$', ir)}
@@ -995,9 +992,6 @@ def ci_kapu(jz):
         print('CI: BUKAS: nincs %s; elso letrehozas: python %s --nyitott-letrehoz' % (NYITOTT, MERCE))
         return False
     lista = lista_olvas(szoveg(NYITOTT))
-    # a csak lezart N-tetel regi (nem `# ok:`) emlitese nem teszi elavulta a listasort: a tetel lezarasa nem buktat
-    lezart = {(x[0].ut, x[0].nev) for x in al.tetelek
-              if x[1] == 'van' and x[0].az not in al.ujok and all(a in jz.lezart for a in x[2])}
     # az ag alapja, nem a FOAG csucsa: a lemaradt ag nem felel a main kozbeni szukiteseert; a CI osszefesult fajan
     # az alap a main oldali szulo, igy a kezzel bovitett lista ott is bukik
     alap = git('merge-base', FOAG, 'HEAD', ok_hiba=True)
@@ -1005,7 +999,7 @@ def ci_kapu(jz):
     foag = git('cat-file', 'blob', '%s:%s' % (alap, NYITOTT), ok_hiba=True) if alap else None
     if foag is None:
         print('  (d) kimarad: nincs %s merge-base, vagy az ag alapjan meg nincs %s' % (FOAG, NYITOTT))
-    hibak = ci_hibak(hiany | (lista & lezart), ok_hibak(_lapgen_most(), jz), lista,
+    hibak = ci_hibak(hiany, ok_hibak(_lapgen_most(), jz), lista,
                      None if foag is None else lista_olvas(foag.decode('utf-8-sig')))
     for h in hibak[:40]:
         print('  BUKÁS ' + h)
@@ -1092,7 +1086,6 @@ def _alap_probak(jz, ut):
         yield 'ci (d) lemaradt ag: a FOAG listaja szukebb, az agon nincs bovules', \
             '(d)' not in ci_kimenet(lista, szukebb)
         yield 'ci (d) bovites az ag alapjahoz kepest bukik', '(d)' in ci_kimenet(szukebb, lista)
-        yield 'ci (c) lezart N-tetel regi emlitese nem buktat', '(c)' not in ci_kimenet(lista, lista)
         g['git'] = pr_git
         j = Jegyzek()
         yield 'PR a FOAG elso-szulo lancarol ervenyes', j.uj_hiba('#999997', ut) is None

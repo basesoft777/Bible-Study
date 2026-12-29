@@ -7,7 +7,6 @@ eszkozok/lapgen/bemenet/alap.py	Dontesek.datum
 eszkozok/lapgen/bemenet/alap.py	Dontesek.ervenyes
 eszkozok/lapgen/bemenet/alap.py	Licencek._sor
 eszkozok/lapgen/bemenet/alap.py	Licencek.megjeloles
-eszkozok/lapgen/bemenet/alap.py	Licencek.megjeloles_mondatok
 eszkozok/lapgen/bemenet/alap.py	b01_licencek
 eszkozok/lapgen/bemenet/alap.py	b51_dontesek
 eszkozok/lapgen/bemenet/bdb_jelek.py	b84_bdb_jelek
@@ -377,7 +376,6 @@ eszkozok/lapgen/regresszio.py	kapu_mod
 eszkozok/lapgen/regresszio.py	megszunt_utod
 eszkozok/lapgen/regresszio.py	meres
 eszkozok/lapgen/regresszio.py	sor_diff
-eszkozok/lapgen/regresszio.py	szamlalok
 eszkozok/lapgen/szakaszok.py	Szakaszrend.keszek
 eszkozok/lapgen/szakaszok.py	Szakaszrend.sorszam
 eszkozok/lapgen/szamitas/eleje.py	szamit_fej
