@@ -332,9 +332,17 @@ class Jegyzek:
         self.n = {}
         nyitott = [szoveg('NYITOTT_FELADATOK.md')] + [szoveg(os.path.relpath(p, ROOT).replace(os.sep, '/'))
                                                      for p in glob.glob(os.path.join(ROOT, 'nyitott', 'uj', '*.md'))]
+        tetel = re.compile(r'\*\*(N(?:-F)?\d+[a-z]*)(?![A-Za-z0-9])')
         for sor in '\n'.join(nyitott).split('\n'):
-            for m in re.finditer(r'\*\*(N(?:-F)?\d+[a-z]*)(?![A-Za-z0-9])', sor):
+            for m in tetel.finditer(sor):
                 self.n.setdefault(m.group(1), sor)
+        # a lezart tetel is letezo azonosito: a hibaja javitasakor az archivumba kerul
+        self.lezart = set()     # csak az archivumban allo N-szamok
+        for sor in szoveg('archivum/NYITOTT_FELADATOK_lezart.md').split('\n'):
+            for m in tetel.finditer(sor):
+                if m.group(1) not in self.n:
+                    self.n[m.group(1)] = sor
+                    self.lezart.add(m.group(1))
         ir = szoveg('naplok/F241_IRANYITAS.md')
         self.d = {m.group(1): m.group(0) for m in re.finditer(r'(?ms)^### (D\d+)\b.*?(?=^#{1,3} |\Z)', ir)}
         self.k = {m.group(1): m.group(0) for m in re.finditer(r'(?m)^\| F241-(K\d+) \|.*$', ir)}
@@ -365,8 +373,10 @@ class Jegyzek:
     def pr_fajlok(self, szam):
         if self._merge is None:
             self._merge = {}
-            ki = git('log', '--merges', '--first-parent', '--format=%H %s', self.historia).decode('utf-8', 'replace')
-            for sor in ki.split('\n'):
+            # a main behozasa utan a mainnel jott PR-merge-ek nincsenek az ag elso-szulo lancan: a FOAG lanca is kell
+            ki = git('log', '--merges', '--first-parent', '--format=%H %s', self.historia)
+            foag = git('log', '--merges', '--first-parent', '--format=%H %s', FOAG, ok_hiba=True) or b''
+            for sor in (ki + foag).decode('utf-8', 'replace').split('\n'):
                 m = re.match(r'(\w+) Merge pull request #(\d+) ', sor)
                 if m:
                     self._merge.setdefault(int(m.group(2)), m.group(1))
@@ -960,7 +970,7 @@ def lista_olvas(szovege):
 
 
 def ci_hibak(hiany, rossz_ok, lista, foag_lista):
-    """A negy bukas. `foag_lista` None: a bovules-vizsgalat kimarad."""
+    """A negy bukas. `foag_lista`: a lista az ag alapjan (merge-base); None: a bovules-vizsgalat kimarad."""
     ki = ['(a) hivatkozas nelkuli szabalyfuggveny, nincs a nyitott-listan: %s::%s\n'
           '      teendo: a def-sor vegere `  # ok: <azonosito>` vagy `  # ok: NINCS`' % t for t in sorted(hiany - lista)]
     ki += ['(b) ervenytelen `# ok:`: %s\n      teendo: javitsd `# ok: <azonosito>` vagy `# ok: NINCS` alakra' % h
@@ -968,7 +978,7 @@ def ci_hibak(hiany, rossz_ok, lista, foag_lista):
     ki += ['(c) a nyitott-lista sora mar nem hianyzo vagy nincs ilyen fuggveny: %s::%s\n'
            '      teendo: python %s --nyitott-ir' % (t + (MERCE,)) for t in sorted(lista - hiany)]
     if foag_lista is not None:
-        ki += ['(d) a nyitott-lista bovult az %s-hoz kepest: %s::%s\n'
+        ki += ['(d) a nyitott-lista bovult az ag alapjahoz (merge-base %s HEAD) kepest: %s::%s\n'
                '      teendo: vedd ki a sort, es a def-sorra `# ok: <azonosito>` vagy `# ok: NINCS`' % ((FOAG,) + t)
                for t in sorted(lista - foag_lista)]
     return ki
@@ -979,18 +989,27 @@ def _lapgen_most():
 
 
 def ci_kapu(jz):
-    hiany = hianyzok(Allapot(None, jz))
+    al = Allapot(None, jz)
+    hiany = hianyzok(al)
     if munkafa_bajtok(NYITOTT) is None:
         print('CI: BUKAS: nincs %s; elso letrehozas: python %s --nyitott-letrehoz' % (NYITOTT, MERCE))
         return False
     lista = lista_olvas(szoveg(NYITOTT))
-    foag = git('cat-file', 'blob', '%s:%s' % (FOAG, NYITOTT), ok_hiba=True)
+    # a csak lezart N-tetel regi (nem `# ok:`) emlitese nem teszi elavulta a listasort: a tetel lezarasa nem buktat
+    lezart = {(x[0].ut, x[0].nev) for x in al.tetelek
+              if x[1] == 'van' and x[0].az not in al.ujok and all(a in jz.lezart for a in x[2])}
+    # az ag alapja, nem a FOAG csucsa: a lemaradt ag nem felel a main kozbeni szukiteseert; a CI osszefesult fajan
+    # az alap a main oldali szulo, igy a kezzel bovitett lista ott is bukik
+    alap = git('merge-base', FOAG, 'HEAD', ok_hiba=True)
+    alap = alap.decode().strip() if alap else None
+    foag = git('cat-file', 'blob', '%s:%s' % (alap, NYITOTT), ok_hiba=True) if alap else None
     if foag is None:
-        print('  (d) kimarad: nincs %s, vagy ott meg nincs %s' % (FOAG, NYITOTT))
-    hibak = ci_hibak(hiany, ok_hibak(_lapgen_most(), jz), lista,
+        print('  (d) kimarad: nincs %s merge-base, vagy az ag alapjan meg nincs %s' % (FOAG, NYITOTT))
+    hibak = ci_hibak(hiany | (lista & lezart), ok_hibak(_lapgen_most(), jz), lista,
                      None if foag is None else lista_olvas(foag.decode('utf-8-sig')))
     for h in hibak[:40]:
         print('  BUKÁS ' + h)
+    print('  NINCS jelolesu fuggveny: %d (tajekoztatas, nem bukas)' % sum(x[1] == 'nincs' for x in al.tetelek))
     print('CI: %s (hivatkozas nelkul %d, listan %d, %d hiba)'
           % ('BUKÁS' if hibak else 'ZÖLD', len(hiany), len(lista), len(hibak)))
     return not hibak
@@ -1024,6 +1043,63 @@ def nyitott_ir(jz, letrehoz):
 # ---------------------------------------------------------------------------
 # rontasproba
 # ---------------------------------------------------------------------------
+
+def _alap_probak(jz, ut):
+    """[(nev, jo)]: lezart N-tetel, a lista az ag alapjahoz merve, a FOAG-on beolvadt PR; a `git`/`szoveg` cserelve."""
+    import contextlib
+    import io
+    g = globals()
+    valodi_git, valodi_szoveg = g['git'], g['szoveg']
+    lista = valodi_szoveg(NYITOTT).rstrip('\n').split('\n')
+    szukebb = lista[:-1]
+
+    def archivos(u):
+        if u == 'NYITOTT_FELADATOK.md':
+            return ''
+        if u == 'archivum/NYITOTT_FELADATOK_lezart.md':
+            return '* **N999999 — lezart tetel**\n'
+        return valodi_szoveg(u)
+
+    def lista_git(alapon, csucson):
+        def hamis(*args, **kw):
+            if args[0] == 'merge-base':
+                return b'alapcommit\n'
+            if args[:2] == ('cat-file', 'blob') and args[2].endswith(':' + NYITOTT):
+                sorok = alapon if args[2].startswith('alapcommit:') else csucson
+                return ('\n'.join(sorok) + '\n').encode('utf-8')
+            return valodi_git(*args, **kw)
+        return hamis
+
+    def pr_git(*args, **kw):
+        if args[0] == 'log' and FOAG in args:
+            return b'foagmerge Merge pull request #999997 from x\n'
+        if args[0] == 'diff' and args[-1] == 'foagmerge':
+            return (ut + '\n').encode('utf-8')
+        return valodi_git(*args, **kw)
+
+    def ci_kimenet(alapon, csucson):
+        g['git'] = lista_git(alapon, csucson)
+        with contextlib.redirect_stdout(io.StringIO()) as ki:
+            ci_kapu(jz)
+        return ki.getvalue()
+
+    try:
+        g['szoveg'] = archivos
+        j = Jegyzek()
+        yield 'lezart (archivalt) N-tetel ervenyes', j.uj_hiba('N999999', ut) is None
+        yield 'nem letezo N-tetel bukik', j.uj_hiba('N999998', ut) is not None
+        g['szoveg'] = valodi_szoveg
+        yield 'ci (d) lemaradt ag: a FOAG listaja szukebb, az agon nincs bovules', \
+            '(d)' not in ci_kimenet(lista, szukebb)
+        yield 'ci (d) bovites az ag alapjahoz kepest bukik', '(d)' in ci_kimenet(szukebb, lista)
+        yield 'ci (c) lezart N-tetel regi emlitese nem buktat', '(c)' not in ci_kimenet(lista, lista)
+        g['git'] = pr_git
+        j = Jegyzek()
+        yield 'PR a FOAG elso-szulo lancarol ervenyes', j.uj_hiba('#999997', ut) is None
+        yield 'nem letezo PR bukik', j.uj_hiba('#999998', ut) is not None
+    finally:
+        g['git'], g['szoveg'] = valodi_git, valodi_szoveg
+
 
 def onteszt(ref, jz):
     utak = lapgen_utak(ref)
@@ -1137,7 +1213,11 @@ def onteszt(ref, jz):
         jo = not h if betu is None else len(h) == 1 and h[0].startswith(betu)
         rossz += not jo
         print('  %s\t%s\t%s' % ('OK ' if jo else 'HIBA', nev, h[0][:100] if h else 'ZÖLD'))
-    print('ÖNTESZT: %d eset, %d hibás' % (len(esetek) + 1 + len(ciesetek), rossz))
+    probak = list(_alap_probak(jz, ut))
+    for nev, jo in probak:
+        rossz += not jo
+        print('  %s\t%s' % ('OK ' if jo else 'HIBA', nev))
+    print('ÖNTESZT: %d eset, %d hibás' % (len(esetek) + 1 + len(ciesetek) + len(probak), rossz))
     return not rossz
 
 
