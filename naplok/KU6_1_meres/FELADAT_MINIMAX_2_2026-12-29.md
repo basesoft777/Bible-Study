@@ -33,7 +33,7 @@ def tobbsoros(elso,  # ok: DT123
 ## Mi a jó hivatkozás
 | Rend | Azonosító | Hol áll a szövege |
 |---|---|---|
-| 1. | `DT123`, `DT-F241abc` | `DONTESEK.md` (egy sor egy döntés), `dontesek/uj/`; átszámozás: `adat/szamkiosztas_naplo.tsv` |
+| 1. | `DT123`, `DT-F…` | `DONTESEK.md` (egy sor egy döntés), `dontesek/uj/`; átszámozás: `adat/szamkiosztas_naplo.tsv` |
 | 1. | `D12` | `naplok/F241_IRANYITAS.md`, `### D…` szakasz |
 | 2. | `KI12.3`, `KU12.3` | `adat/terv_taskok.tsv`, `adat/terv_lepesek.tsv` |
 | 2. | `N123`, `N248` | `NYITOTT_FELADATOK.md`, `nyitott/uj/` |
