@@ -20,6 +20,11 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 
+# Befagyasztott, az új generátorral is elkészülő motívum: a két mintalap a kiadásával feloldódott (F241-KI21), rajtuk a
+# befagyasztás-kivétel nem mérhető. Ha ez is feloldódik, a próbák elbuknak: válassz másikat az adat/lap_befagyasztas.tsv-ből.
+BEFAGYOTT_MINTA = 'TEREMT-001'
+
+
 def _szovegek(eredmeny):
     return {nezet: lap_szoveg(sorok) for nezet, sorok in eredmeny.nezetek.items()}
 
@@ -69,15 +74,12 @@ class Befagyasztas(unittest.TestCase):
     def test_gk30_befagyasztott_repon_kivuli_kimenetbe_fut(self):
         """GK-30: repón kívüli próbakimenetbe a befagyasztott motívum is generálható."""
         from lapgen import bemenet
-        fagyott = bemenet.b59_befagyasztott(bemenet.Bemenet(kozos.GYOKER))
-        mintak = [a for a in MINTALAPOK if MotivumId(a) in fagyott]
-        self.assertTrue(mintak, 'a mintalapok között nincs befagyasztott: a kivétel így nem mérhető')
-        for azonosito in mintak:
-            ki = io.StringIO()
-            self.assertEqual(fo.futtat(kozos.GYOKER, azonosito, self.kint, datum='2026-11-13', ki=ki), 0,
-                             ki.getvalue())
-            self.assertNotIn('kihagyva', ki.getvalue())
-            self.assertTrue(os.path.isfile(os.path.join(self.kint, 'lexikon', '%s_TUDOMANYOS.md' % azonosito)))
+        self.assertIn(MotivumId(BEFAGYOTT_MINTA), bemenet.b59_befagyasztott(bemenet.Bemenet(kozos.GYOKER)),
+                      'a minta nincs befagyasztva: a kivétel így nem mérhető')
+        ki = io.StringIO()
+        self.assertEqual(fo.futtat(kozos.GYOKER, BEFAGYOTT_MINTA, self.kint, datum='2026-11-13', ki=ki), 0, ki.getvalue())
+        self.assertNotIn('kihagyva', ki.getvalue())
+        self.assertTrue(os.path.isfile(os.path.join(self.kint, 'lexikon', '%s_TUDOMANYOS.md' % BEFAGYOTT_MINTA)))
 
     def test_hivasi_hibak(self):
         ki = io.StringIO()
@@ -86,15 +88,10 @@ class Befagyasztas(unittest.TestCase):
         self.assertEqual(fo.futtat(self.repo.gyoker, 'SZABAD-001', self.kint, mod='ismeretlen', ki=ki), 2)
 
     def test_gk30_az_eles_repoban_a_befagyasztott_minta_kimarad(self):
-        """Az éles jegyzéken: a befagyasztott mintalap repón belüli kimenettel kimarad."""
-        from lapgen import bemenet
-        fagyott = bemenet.b59_befagyasztott(bemenet.Bemenet(kozos.GYOKER))
-        for azonosito in MINTALAPOK:
-            if MotivumId(azonosito) in fagyott:
-                ki = io.StringIO()
-                self.assertEqual(fo.futtat(kozos.GYOKER, azonosito, os.path.join(kozos.GYOKER, 'generalt_proba'),
-                                           ki=ki), 0)
-                self.assertIn('kihagyva', ki.getvalue())
+        """Az éles jegyzéken: a befagyasztott motívum repón belüli kimenettel kimarad."""
+        ki = io.StringIO()
+        self.assertEqual(fo.futtat(kozos.GYOKER, BEFAGYOTT_MINTA, os.path.join(kozos.GYOKER, 'generalt_proba'), ki=ki), 0)
+        self.assertIn('kihagyva', ki.getvalue())
 
 
 class Celnev(unittest.TestCase):
