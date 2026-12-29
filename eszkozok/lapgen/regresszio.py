@@ -648,7 +648,7 @@ def _versek(kod):
     return [kod.strip()]
 
 
-def _szakasz_szovege(lap, sorszam):
+def _szakasz_szovege(lap, sorszam):  # ok: NINCS
     kezd = lap.find('\n## %d. ' % sorszam)
     if kezd < 0:
         return ''
@@ -656,7 +656,7 @@ def _szakasz_szovege(lap, sorszam):
     return lap[kezd:veg if veg >= 0 else len(lap)]
 
 
-def _szamolt_dontesi_ut(motivum, gyoker, bent):
+def _szamolt_dontesi_ut(motivum, gyoker, bent):  # ok: DT757, DT1333
     """(csoport, egyen, nyitva) a döntésnaplóból és a csoportlistából: minden vers egyszer számít; a két csoportban
     is álló vers az előbb álló csoportnál; az egyenként elbírált vers, ha a motívumhoz tartozik, nem számít."""
     jeloltek = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
@@ -701,7 +701,7 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
     return csoport, sum(1 for d in egyen.values() if 'nyitva' not in d), nyitva
 
 
-def _szamolt_kh(gyoker, helyek):
+def _szamolt_kh(gyoker, helyek):  # ok: DT650
     """(hány helyről van utalás, az utalások száma) a TSK-ból (legalább `TSK_KUSZOB` szavazat, a Károli-vers
     KJV-kulcsán, a célvers Károli-megfelelőinként) és a Károli-KH javított táblájának megerősített soraiból; a
     tartomány-igehely nem vizsgálható."""

@@ -130,7 +130,7 @@ def forras_javitott(pelda_sor):
     return 'forras_javitas' in (pelda_sor.get('okkod') or '').split(',')
 
 
-def lapit(szoveg):
+def lapit(szoveg):  # ok: NINCS
     """A szócikk szövege abban az alakban, amelyre a példahelyek helye (`poz`) vonatkozik: sortörés helyett
     szóköz, „1.a” → „1. a.”."""
     return _LAPIT_RX.sub(r'\1. \2. ', (szoveg or '').replace('\n', ' ').strip())
@@ -323,7 +323,7 @@ class Gerinc:
             return '%s %s' % (kulcs[0], jel)
         return jel
 
-    def _cimszavak(self, strong):
+    def _cimszavak(self, strong):  # ok: DT871
         """A Strong BDB-szócikkeinek címszava a szótár rendjében: [(szócikk, a fej elején álló megnevezés vagy
         None, a címszó, van-e homográf-szám)]. A megnevezés a forrás összefüggő részlete (homográf-szám és
         címszó), változtatás nélkül."""
@@ -722,7 +722,7 @@ class Gerinc:
             raise GerincHiba('B17: a(z) %s szócikk-azonosítója nem BDB-szám: %r' % (strong_kod, bdb_id))
         return int(szam.group(1)), cimszo, int(szam.group(1)) >= _BDB_ARAMI_ELSO
 
-    def tagolatlan(self, strong):
+    def tagolatlan(self, strong):  # ok: NINCS
         """(tagolatlan-e a Strong egyetlen BDB-szócikke, a fej glosszája vagy None)."""
         fa = self._szocikk_fa(strong)
         if len(fa) != 1 or fa[0]['szakaszok']:

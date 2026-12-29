@@ -299,7 +299,7 @@ def _kutatoi(ny, indok):
     return ny.s('e2.jm.kutatoi', szotar=ny.nev('szotar', indok.szotar), jel=_szakaszjel(ny, indok.jel))
 
 
-def _jelentes_mondat(ny, token):
+def _jelentes_mondat(ny, token):  # ok: NINCS
     """Az egyszavas sor jegyzetének jelentés-része: a címke indoka, az első indok szerint; None, ha nincs mit
     mondani."""
     if not token.indokok:

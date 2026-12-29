@@ -449,7 +449,7 @@ _MAGANHANGZO = set('aáeéiíoóöőuúüű')
 _LATIN_BETU_RX = re.compile(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]')
 
 
-def _nevelo(m):
+def _nevelo(m):  # ok: DT1055
     szo, kiejtes = m.group(2), m.group(3)
     alap = szo if _LATIN_BETU_RX.match(szo.lstrip('„"(')) or szo[:1].isdigit() else kiejtes
     if not alap:

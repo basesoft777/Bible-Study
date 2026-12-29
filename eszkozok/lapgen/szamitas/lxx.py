@@ -358,7 +358,7 @@ class _Szamito:
         return False
 
 
-def _ujraminosit(szamito, sor, tokenek, nyers):
+def _ujraminosit(szamito, sor, tokenek, nyers):  # ok: NINCS
     if sor.itelet is not Itelet.ELTERO:
         return sor
     if not any(h in szamito.par for h in tokenek):
@@ -449,7 +449,7 @@ def _kapu_szavankent(modell, motivum):
                        % (motivum.kod, hianyzik))
 
 
-def _kapu_egyforras(szamito, modell, nyers_gorog, motivum):
+def _kapu_egyforras(szamito, modell, nyers_gorog, motivum):  # ok: DT932
     """F182 (A19, K72; a régi `lxx_egyforras_ellenoriz`): ugyanarra a (vers, héber szó) párra az 5. szakasz és a 4.11
     nem adhat eltérő LXX-megfelelőt. A több lemmás 4.11-sor minden részének a cellában kell állnia; az egyező sorban
     (a Septuaginta egy szava, részenkénti saját pár, N196 (b)) elég az egyiknek."""

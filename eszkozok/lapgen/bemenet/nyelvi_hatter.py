@@ -115,7 +115,7 @@ class LxxDontesek:
         return self._index.get(vers_kod, ())
 
 
-def b37_lxx_dontesek(b):
+def b37_lxx_dontesek(b):  # ok: DT23
     """B37 — az LXX-fordítói döntések, a megjelenő bizonyosság és típus szűrőjével (a régi `lxx_dontesek_index`)."""
     tabla = b._tabla('B37', oszlopok=_LXX_OSZLOPOK)
     i, g, t, bz = (tabla.oszlop(o) for o in _LXX_OSZLOPOK)
@@ -243,7 +243,7 @@ class Visszhang:
         self.van_forditas, self.rokon = van_forditas, rokon
 
 
-def _alakok(b, sor, kiejtes, hely):
+def _alakok(b, sor, kiejtes, hely):  # ok: NINCS
     """Az írott alakok a kiejtéssel (a régi `_hatter_sorok` szabálya): a pontozatlan héber alak kiejtés nélkül áll
     (a vokalizációját az adat nem adja, F194); a pontozott héber alak gépi kiejtést kap (B13); a nem héber írású
     alak a sor kiejtés-mezőjének első kiejtését."""

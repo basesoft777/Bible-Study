@@ -539,7 +539,7 @@ def gorog_alak_tovek(alak):
     return frozenset(tovek)
 
 
-def gorog_gepi_atiras(szo):
+def gorog_gepi_atiras(szo):  # ok: DT426
     """A görög szó determinisztikus, betűnkénti latin átírása (a szótár átírása híján): ékezetek nélkül, a
     kettőshangzó υ-ja „u”, a szókezdő erős hehezet „h” (a kezdő ρ kivételével). A betűtábla: `konfig`."""
     nfd = unicodedata.normalize('NFD', szo)

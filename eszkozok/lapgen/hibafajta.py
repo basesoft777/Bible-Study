@@ -231,7 +231,7 @@ def _van_kulcs(e):
         return False
 
 
-def _sablon_hivas(e):
+def _sablon_hivas(e):  # ok: NINCS
     try:
         return getattr(e[2], 'fajta', None) == 'sablon'
     except (IndexError, TypeError):
@@ -693,7 +693,7 @@ _BDB_IDEZET = 'idezet:B18'
 _OLV_SOR = ('s4.p2.olv.sor.gondolatjel', 's4.p2.olv.sor.szokoz')
 
 
-def _bdb_pelda_cimke(cs):
+def _bdb_pelda_cimke(cs):  # ok: NINCS
     """A jelentéscímke (`e2.jelentes.cimke`) és a 4.2-es kártya olvasói sorának (`s4.p2.olv.sor.*`) címke nélküli BDB-
     glosszája (`idezet:B18`) nem zárulhat vonatkozó mellékmondattal (F269, HF01; F270, HF-K4). A kézi címke
     (`proza:cimke_hu`) nem `idezet:B18`, az nem mérődik."""
@@ -1243,7 +1243,7 @@ _BENT_N = re.compile(r'közülük ' + _SZAM_RX + r' több verset fog át')
 _KOTOJELES_LINK = re.compile(r'\[[^\]]*\d[-–‒][^\]]*\d[^\]]*\]\(#ige-')
 
 
-def _bent_tobbverses(cs_sorok):
+def _bent_tobbverses(cs_sorok):  # ok: NINCS
     """[(sor, oszlop, részlet)]: az 1.3 tábla „A motívumhoz tartozik” sorának mondata (`d13.bent.miert*`) a 2. tábla
     kötőjeles igehely-linkjeinek számával egyezik (0 → „mindegyik egyetlen vers”, 1 → „közülük egy”, n → „közülük n”);
     a régi „egyes hivatkozások …” mondat 0 kötőjeles linknél hiba (F278, HF15)."""
@@ -1518,7 +1518,7 @@ _USZ_DB = (re.compile(r'azon ' + _SZAM_RX + r' (?:ószövetségi )?versében'),
            re.compile(r'a fordulat ' + _SZAM_RX + r' ószövetségi versében ugyanazt'))
 
 
-def _usz_db(cs_sorok):
+def _usz_db(cs_sorok):  # ok: NINCS
     """[(sor, oszlop, részlet)]: a 9. szakasz újszövetségi táblájának „Mit mutat” mondatában a görögszócsalád-versek
     száma (`db`) nem a szomszédos LXX-cella verseinek száma (F278, HF48)."""
     ki = []

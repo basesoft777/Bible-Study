@@ -493,7 +493,7 @@ def _versenkenti(f, nyelv, sajat):
     return Versenkenti(tuple(szavak), hely_szam, kovetkeztetes, mashol)
 
 
-def _rokon_szavak(f, szavak, hiv):
+def _rokon_szavak(f, szavak, hiv):  # ok: NINCS
     """A rokon szavak (a régi `rokon_szavak_strongok`): a motívum verseinek LXX-döntéseiben megnevezett, a motívumon
     kívüli görög szavak, amelyeknek a kiegészítő szótárakon kívül szócikke van; a Strong-szám rendjében."""
     lxx = nyelvi_hatter_be.b37_lxx_dontesek(f.b)

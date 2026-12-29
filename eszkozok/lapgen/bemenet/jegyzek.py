@@ -136,7 +136,7 @@ class Bemenet:
 
     # --- jegyzék -------------------------------------------------------------
 
-    def _jegyzek_betolt(self):
+    def _jegyzek_betolt(self):  # ok: NINCS
         tartalom, sha = self._fajl(JEGYZEK_UTVONAL)
         tabla = _tsv_ertelmez(tartalom, JEGYZEK_UTVONAL)
         if tabla.fejlec != JEGYZEK_OSZLOPOK:

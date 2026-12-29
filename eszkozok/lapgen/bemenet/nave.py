@@ -33,7 +33,7 @@ _DONTESEK = (DONTES_TILTOTT, DONTES_KIVALASZTOTT, DONTES_KIZART)
 _HTML_KOD_RX = re.compile(r'&#(\d+)(?![\d;])')
 
 
-def _lxx_kjv_index(fajlok):
+def _lxx_kjv_index(fajlok):  # ok: NINCS
     """{Károli-vers: KJV-fejezet:vers} a Septuaginta-kiadás könyvfájljaiból (a Károli-versre az első sor; a
     zsoltárfelirat-eltolás sorai nélkül)."""
     index = {}
