@@ -546,19 +546,24 @@ def celteszt(al, szukit=None):
 # valtozas-kapu
 # ---------------------------------------------------------------------------
 
+def lf(b):
+    """A sorveg git szerinti alakja: a repoban minden fajl LF, a Windows-checkout CRLF; a ketto kozt nincs valtozas."""
+    return None if b is None else b.replace(b'\r\n', b'\n')
+
+
 def valtozasok(ref):
     """{ut: (alap bajtok|None, mostani bajtok|None)} minden eltero utra."""
     nevek = set(git('diff', '--name-only', '--no-renames', '-z', ref).decode('utf-8').split('\0'))
     nevek |= set(git('ls-files', '--others', '--exclude-standard', '-z').decode('utf-8').split('\0'))
     nevek.discard('')
-    # a sorveg-csere a `git diff`-ben nem latszik: az engedett fajlok bajtra
+    # az engedett fajlok bajtra, LF-re hozva (a magara allo CR igy is elteres)
     utak = sorted(set(lapgen_utak(ref)) | {n for n in nevek if engedett(n)})
-    alap = blobok(ref, utak, True)
+    alap = blobok(ref, utak, False)
     ki = {}
     for u in utak:
-        most = munkafa_bajtok(u)
-        if alap[u] != most:
-            ki[u] = (alap[u], most)
+        most = lf(munkafa_bajtok(u))
+        if lf(alap[u]) != most:
+            ki[u] = (lf(alap[u]), most)
     for u in nevek - set(utak):
         ki[u] = (b'', munkafa_bajtok(u))
     return ki
@@ -568,6 +573,7 @@ def kapu(valt, jz):
     """Hibalista; ures = zold. `valt`: {ut: (regi|None, uj|None)}."""
     hibak = []
     for ut, (regi, uj) in sorted(valt.items()):
+        regi, uj = lf(regi), lf(uj)
         if not engedett(ut):
             hibak.append('(a) nem engedett fájl módosult: %s' % ut)
             continue
@@ -817,7 +823,8 @@ def onteszt(ref, jz):
         ('tesztfájl módosítva', egyben(CSOMAG + 'tesztek/futtat.py', b'', b'x'), False),
         ('mérce módosítva', egyben(MERCE, b'', b'x'), False),
         ('új fájl', egyben(CSOMAG + 'uj.py', None, b'x = 1\n'), False),
-        ('sorvégcsere', egyben(ut, b, b.replace(b'\r\n', b'\n') if b'\r\n' in b else b.replace(b'\n', b'\r\n')), False),
+        ('sorvég: a teljes fájl CRLF', egyben(ut, lf(b), lf(b).replace(b'\n', b'\r\n')), True),
+        ('sorvég: magára álló CR', egyben(ut, lf(b), lf(b).replace(b'\n', b'\r', 1)), False),
     ]
     rossz = 0
     for nev, valt, zold in esetek:
