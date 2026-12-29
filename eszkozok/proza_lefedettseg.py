@@ -6,6 +6,7 @@ adat/motivum_kapcsolatok.tsv, adat/jeloltek.tsv. Nem ír adatot; a kimenet stdou
 Lefedettség: mely adatlelet nincs megnevezve a prózában (előfordulás, kapcsolat,
 motívumközi kapcsolat, nyitott jelölt). Egyenetlenség: az egy elemre jutó próza hossza
 a blokkok között. Nem ítél minőségről. A névmatch heurisztika (l. megnevezett()).
+A --kimenet meglévő fájljának kézi része (az első nem motívum-azonosítós `## ` címsortól a fájl végéig) megmarad.
 """
 import argparse
 import re
@@ -26,6 +27,8 @@ KONYV_VALTOZAT = {'Mt': ('Mát',)}
 KEVES_PROZA = 150      # karakter/elem alatt „kevés” (M0 javaslat, DT-F125a)
 ELTERES_ARANY = 4.0    # két blokk elemre jutó prózája ennyiszeres eltérés fölött jelölt
 MIN_ELEM = 3           # ennél kevesebb elemű blokkot nem hasonlítunk
+# a `## ` címsor, amely nem egy mérés címe (`## <ID>`, l. jelentes()): innen kézzel írt rész
+KEZI_CIM = re.compile(r'^## (?![A-Z]+-\d{3}[ \t]*$)', re.M)
 
 
 def tsv(nev, gyoker=GYOKER):
@@ -244,7 +247,13 @@ def main():
         out.append(szoveg)
     szoveg = '\n\n'.join(out) + '\n'
     if a.kimenet:
-        Path(a.kimenet).write_text(szoveg, encoding='utf-8', newline='\n')
+        cel = Path(a.kimenet)
+        if cel.exists():
+            regi = cel.read_text(encoding='utf-8')
+            m = KEZI_CIM.search(regi)
+            if m:
+                szoveg += '\n' + regi[m.start():]
+        cel.write_text(szoveg, encoding='utf-8', newline='\n')
     else:
         print(szoveg)
 
