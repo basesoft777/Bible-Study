@@ -6,10 +6,10 @@ When does a verse belong to a biblical motif, and when does it not? The Bible Le
 research under an open licence. These data record not only where a motif occurs, but also which passages we examined
 and why we left them out.
 
-**What is in it.** 9 motifs, among them , with 251 occurrences in all. Every occurrence rests on
+**What is in it.** 9 motifs, among them “The rippling out of the consequences of sin — curse, earth and corruption” and “Calling on the name of the Lord”, with 251 occurrences in all. Every occurrence rests on
 a word of the Hebrew or Greek text, with the corresponding word of the Károli translation beside it. The exclusions
 are just as detailed: 459 passages decided one by one and 4,154 verses rejected in groups, with
-73 reasons and a rationale.
+74 reasons and a rationale.
 
 **How.** Every motif starts with four questions, and the most important of them is this: what is the smallest
 feature without which a passage does not belong here? Candidates are brought up from the Hebrew and the Greek text
@@ -25,8 +25,8 @@ stay empty, because an empty result is a result too.
 Septuagint are included as well, together with patristic and rabbinic witnesses. The witnesses stand without
 quotation, and every source carries its licence.
 
-**Status.** The number of closed releases is 0: the lexicon page of such a motif was released under the
-current standard for a finished page and passed the reader check without error. The other motifs, 9 in
+**Status.** The number of closed releases is 2: the lexicon page of such a motif was released under the
+current standard for a finished page and passed the reader check without error. The other motifs, 7 in
 number, are earlier processing, being rewritten:
 their lexicon pages are being rewritten to the current standard, and their data stay in the package but may change
 during the rewrite. The status of each motif is part of the data, so the closed material can also be used on its

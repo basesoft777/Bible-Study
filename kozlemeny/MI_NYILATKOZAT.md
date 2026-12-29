@@ -4,7 +4,7 @@
 
 <!-- Forrásréteg, kézi szöveg (F163.1). A lapra kötése (kolofon, Módszertan) külön tétel. A [HELYŐRZŐ: …] részeket a szerző tölti ki vagy hagyja jóvá; amíg helyőrző áll benne, a szöveg nem nyilvános. -->
 
-*Állapot: 2026. november 4. A nyilatkozat a munka mai, tényleges gyakorlatát írja le, nem tervet.*
+*Állapot: 2026. november 4.; a modellek nevéről szóló mondatok és a lektori sor frissítve: 2026. december 29. A nyilatkozat a munka mai, tényleges gyakorlatát írja le, nem tervet.*
 
 ## Két réteg, két idézési egység
 
@@ -20,7 +20,7 @@ A nyílt adatmag a lexikon adatrétege: motívumok, előfordulások, kizárások
 
 ## Mit írt mesterséges intelligencia
 
-**Az értelmező szakaszok.** A motívumlapok értelmező szakaszait (Kivonat; Miért fontos ez a lelet; Értelmezés; Alkalmazás és tanítványság; Tanítói egyezés, ahol van; Módszertan és nyitott kérdések) nagy nyelvi modell írta az adatok alapján. A modell neve minden kiadott lap kolofonjában, kiadásonként szerepel (ma mindegyik kiadott lapon: `claude-opus-5-5`, Anthropic). Egy lap értelmező prózáját egy modell írja, és aki módosítja, az egészet újraolvassa.
+**Az értelmező szakaszok.** A motívumlapok értelmező szakaszait (Kivonat; Miért fontos ez a lelet; Értelmezés; Alkalmazás és tanítványság; Tanítói egyezés, ahol van; Módszertan és nyitott kérdések) nagy nyelvi modell írta az adatok alapján. A modell neve minden kiadott lap kolofonjában szerepel (Anthropic: `claude-opus-5-5`, a HAMART-001 és az ISTENTISZT-001 új kiadásán mellette `claude-opus-5-6`). Egy lap értelmező prózájának alapját egy modell írja; ha egy későbbi kiadásban másik modell javít, a kolofon mindkettőt megnevezi.
 
 **Az előfordulások besorolása.** A motívum lehetséges előfordulásait determinisztikus lekérdezések hozzák elő a héber és görög szövegből (szóegyezés, szópár egy versen belül, igealak, Septuaginta-megfelelés). Hogy egy hely a motívumhoz tartozik-e, arról MI-segített munkamenet dönt, és minden döntés indoklással rögzül: a beépített és az elutasított helyek egyaránt. A mai állapotban 792 vizsgált helyből 411 elutasítva, 255 beépítve, 126 nyitott.
 <!-- proveniencia: scope=main be54d328, előfordulás-jelöltek (jelolt_tipus=elofordulas) dontes szerint | forras=adat/jeloltek.tsv | ts=2026-11-04 -->
@@ -40,7 +40,7 @@ Az adattáblákból generált részeket (előfordulás-táblák, szótári blokk
 |---|---|---|
 | Gépi kapuk | program | minden lapon méri az olvasói hibákat (belső jelölés, angol maradék, számeltérés a szöveg és a tábla között, hiányzó forrás stb.); kiadott lapon a hibák száma nulla kell legyen |
 | Változás-ellenőrzés | külön, friss kontextusú modellfutás | a munka egy-egy lépésének változásait saját lekérdezéssel újraellenőrzi |
-| Lektori kérdéslista | a prózát írótól eltérő modell (`claude-fable-5-1`) | a próza kijelölt helyein kérdez (ellentmond-e az adatnak, érthető-e, állít-e alátámasztás nélkül); nem ír át. Eddig három motívumon futott; kérdései a következő kiadás bemenetei |
+| Lektori kérdéslista | nyelvi modell, általában a prózát írótól eltérő (`claude-fable-5-1`, `claude-fable-5-2`) | a próza kijelölt helyein kérdez (ellentmond-e az adatnak, érthető-e, állít-e alátámasztás nélkül); nem ír át. Eddig hat motívumon futott; kérdései a következő kiadás bemenetei. A HAMART-001 3. kiadásánál a lektor ugyanaz a modell volt, amelyik a javításokat írta (`claude-opus-5-6`); az ANTROP-001 következő kiadásának előkészítésekor is az a modell kérdezett, amelyik a lap szövegét írta (`claude-opus-5-5`) |
 | Határ-ellenőrzés | gépi vizsgálat és egy második modell | azt nézi, következetes-e a motívum határa, és nem hígul-e |
 | Vizuális átnézés | a szerző | a megjelenő lapot a kiadás előtt átnézi; a jóváhagyás a lap adott változatához kötött, és ha a lap változik, újra át kell nézni |
 | Lapjavítás | a szerző (vagy külső lektor) | rámutat egy helyre, a javítást jóváhagyja; a lap kolofonja a javított helyek számát és a jóváhagyókat feltünteti |
@@ -64,3 +64,4 @@ A tudományos kiadók gyakorlata szerint az MI-eszköz nem lehet szerző, haszn�
 - Elsevier: *Generative AI policies for books.* https://www.elsevier.com/de-de/about/policies-and-standards/publishing-ethics-books/generative-ai-policies
 
 <!-- proveniencia (a nyilatkozat tényei): scope=main be54d328 | forras=adat/kiadasok.tsv (proza_modell: 5/5 sor claude-opus-5-5), naplok/KIADAS_{ALVIL-001,ISTENTISZT-001,TEREMT-002}_lektor.md (lektor: claude-fable-5-1), .claude/agents/{lektor,hatar-ellenor,fuggetlen-ellenor}.md, MUNKAMENET.md C-g…C5, C-j, adat/SEMA.md 2.46, 2.48, 2.49, eszkozok/lexikon_general.py kolofon_szerzoseg; kiadói szabályok: naplok/kutatas_2026-10-27/jelentesek/Motivumlexikon_mint_kutatoi_termek.md | ts=2026-11-04 -->
+<!-- proveniencia (a modellek nevéről szóló mondatok és a lektori sor frissítése): scope=main 7c9a677ba, a lektornaplók fejsora | forras=adat/kiadasok.tsv (proza_modell), naplok/KIADAS_{ALVIL-001,ANTROP-001,HAMART-001,ISTENTISZT-001,TEREMT-001,TEREMT-002}_lektor.md, naplok/KIADAS_ISTENTISZT-001_lektor_2kiadas.md, naplok/KIADAS_HAMART-001_lektor_3kiadas.md | ts=2026-12-28 -->

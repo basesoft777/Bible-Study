@@ -43,7 +43,7 @@
 # *_TUDOMANYOS.md es *_TORZSCIKK.md fajlok egyutt) bajtra azonos;
 # kulonben a `diff -r` kimenete.
 #
-# A general.py --cel lexikon/torzscikk a lexikon/ konyvtaron kivul semmit
+# A general.py --cel lexikon_regi/torzscikk a lexikon/ konyvtaron kivul semmit
 # nem ir (a tematikus_lezart/naplok/ ala csak a --cel naplok ir, amit ez a
 # szkript nem hasznal) -- a diff -r "$MUNKA/alap/lexikon" "$MUNKA/fej/lexikon"
 # emiatt a teljes irt kimenetet lefedi, kulon tematikus_lezart-osszevetes
@@ -53,7 +53,7 @@
 #
 # Korlat, amit tudni kell -- ASZIMMETRIKUS tures: az ALAP oldal es a FEJ
 # (HEAD) oldal generalasa nem egyenrangu.
-#   - ALAP: ha a general.py --cel lexikon --ir itt kivetellel megszakad
+#   - ALAP: ha a general.py --cel lexikon_regi --ir itt kivetellel megszakad
 #     (pl. egy motivumnak nincs meg egyetlen sora sem az adat/res_forras.tsv-
 #     ben -- l. D30/TEREMT-002), a szkript ezt NEM tekinti vegzetes hibanak --
 #     a megszakadas elott mar kiirt fajlokat hasonlitja ossze, es a nem-nulla
@@ -137,10 +137,10 @@ for OLDAL in alap fej; do
 
     # A ket generalo-hivast KULON kilepokoddal figyeljuk -- ha egy compound
     # `(cmd1; cmd2)`-t egyben futtatnank, a $? csak az UTOLSO parancsra
-    # vonatkozna, es egy elszallt --cel lexikon utan egy sikeres --cel
+    # vonatkozna, es egy elszallt --cel lexikon_regi utan egy sikeres --cel
     # torzscikk csendben 0-t adna vissza (elfedve a hibat).
     ( cd "$MUNKA/$OLDAL" && PARDES_DATUM="$PARDES_DATUM" PYTHONIOENCODING=utf-8 \
-        python eszkozok/general.py --cel lexikon --ir ) >&2
+        python eszkozok/general.py --cel lexikon_regi --ir ) >&2
     [ $? -ne 0 ] && OLDAL_HIBA=1
 
     ( cd "$MUNKA/$OLDAL" && PARDES_DATUM="$PARDES_DATUM" PYTHONIOENCODING=utf-8 \

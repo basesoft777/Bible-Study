@@ -25,7 +25,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 | `vitatott_forrasok.tsv` | a vitatott pontok lektorált szakirodalma (bibliográfiai adat) | 9 |
 | `sblgnt_apparatus.tsv` | az SBL Greek New Testament kritikai apparátusa az újszövetségi helyekhez | 58 |
 | `forrasok_es_licencek.tsv` | a projekt forrásleltára: licenc és szerep a csomagban | 65 |
-| `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 459 |
+| `kodkonyv.tsv` | az oszlopok, értékek és kódok leírása (magyarul és angolul) | 460 |
 | `KODKONYV.md` | ugyanez olvasható formában |  |
 | `cc_by_sa_reteg/szemantikai_domenek.tsv` | szemantikai domének (UBS SDBH/SDGNT), **külön licenc: CC BY-SA 4.0** | 231 |
 | `cc_by_sa_reteg/OLVASSEL.md` | a külön réteg licence és forrásmegjelölése |  |
@@ -39,9 +39,9 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 
 ## Számokban
 
-- 9 motívum: 0 lezárt kiadás, 9 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
+- 9 motívum: 2 lezárt kiadás, 7 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 előfordulás és 254 felvételi döntés.
-- 635 kizárás-sor 73 okkal: 459 egyenként eldöntött hely, és 176 összesítő sor, amely 4 154 verset képvisel.
+- 635 kizárás-sor 74 okkal: 459 egyenként eldöntött hely, és 176 összesítő sor, amely 4 154 verset képvisel.
 - 86 igehely-kapcsolat, 4 motívumközi kapcsolat, 40 nyilvános szerkesztői döntés.
 - A visszhang-rétegben 231 megfelelő, 14 tanú, 9 vitatott pont és 58 apparátus-jegyzet.
 
@@ -56,12 +56,12 @@ Három kérdés lépésről lépésre, a `HAMART-001` motívumon (A bűn követk
 1. Nyisd meg az `elofordulasok.tsv`-t, és szűrd a `motivum_azonosito` oszlopot a `HAMART-001` értékre.
 2. Az eredmény 49 sor: minden sor egy igehely (`igehely`), egy vers vagy egy versszakasz.
 3. A `horgony` oszlop mondja meg, melyik héber vagy görög szón (Strong-számon vagy szókapcsolaton) áll a vers: `H0127` (10 sor), `H7843` (7 sor), `málé + chámász` (6 sor), és további 13 horgony. A `karoli_szo` oszlop a Károli-fordítás megfelelő szavát adja (például 1Móz 12:3: „megátkozom”).
-4. A motívum feldolgozási állapota a `motivumok.tsv` `feldolgozasi_allapot` oszlopában: „korábbi feldolgozás, újraírás alatt”.
+4. A motívum feldolgozási állapota a `motivumok.tsv` `feldolgozasi_allapot` oszlopában: „lezárt kiadás”.
 
 ### 2. Miért nincs benne az 1Móz 9:25?
 
 1. Nyisd meg a `kizarasok.tsv`-t, és szűrd a `motivum_azonosito` = `HAMART-001` és az `igehely` = `1Móz 9:25` értékre (`jelolt_tipus` = `elofordulas`).
-2. A `kizaras_oka` oszlop: „emberi átkozódás, nem a genezisi lánc folytatása”. Az `indoklas` oszlop teljes mondatban mondja el, miért.
+2. A `kizaras_oka` oszlop: „átkozódás vagy átok-szó más értelemben, nem a genezisi lánc folytatása”. Az `indoklas` oszlop teljes mondatban mondja el, miért.
 3. A `dontesek` oszlop (`NYD-010`) a döntés nyilvános azonosítója; a szövegét a `dontesnaplo.tsv` adja.
 
 ### 3. Átnézték-e minden helyet, ahol a motívum szavai előfordulnak?

@@ -1,4 +1,4 @@
-release_id: 2026-12-28-b8e3e871e8b27be8
+release_id: 2026-12-28-e120862fefb88a3d
 data_state_date: 2026-12-28
-content_hash_sha256: b8e3e871e8b27be8b176c46bd3acf80415c8b9d27ab284e46ac2c349433f13e8
+content_hash_sha256: e120862fefb88a3d6232d76d8a1ec6beb6f6798aa2f33320d579a087e31fe2e1
 publication_place: https://doi.org/10.5281/zenodo.24141611

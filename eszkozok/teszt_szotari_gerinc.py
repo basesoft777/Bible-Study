@@ -1268,9 +1268,15 @@ class F182LathatoHibak(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^ *- \d+\. .*$', self.lap), [])
 
     def test_cella_glosszaval(self):
-        # a lábjegyzet-jel mára a lapjavítás utáni `<sup class="lj">` alak (N177), a cella nagybetűvel kezdődik
-        self.assertIn('| Isten ellen · 1.b<sup class="lj">', self.lap)
-        self.assertIn('| Szócikk egésze — fájdalom, fáradság<sup class="lj">', self.lap)
+        # a Jelentés cella (nagybetűvel kezdődik) lábjegyzet-jel nélkül áll; a jel a sor Igazolás oszlopában van
+        for igehely, strong, cella in (('1Móz 4:7', 'H2403', 'Isten ellen · 1.b'),
+                                       ('1Móz 3:16', 'H6093', 'Szócikk egésze — fájdalom, fáradság'),
+                                       ('1Móz 5:29', 'H6093', 'Szócikk egésze — fájdalom, fáradság')):
+            sorok = [s.split('|') for s in self.lap.split('\n')
+                     if s.startswith('| [%s](#ige' % igehely) and '| %s |' % strong in s]
+            self.assertEqual(len(sorok), 1, igehely)
+            self.assertEqual(sorok[0][3].strip(), cella, igehely)
+            self.assertIn('<sup class="lj">', sorok[0][-2], igehely)
 
     def test_regi_lapon_valtozatlan(self):
         a = LG.gerinc_adat()
