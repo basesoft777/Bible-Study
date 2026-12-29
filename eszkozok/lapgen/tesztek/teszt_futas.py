@@ -14,6 +14,11 @@ from lapgen import fo
 from lapgen.megjelenites.md.iro import lap_szoveg
 from lapgen.szoveg import MotivumId
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
 
 def _szovegek(eredmeny):
     return {nezet: lap_szoveg(sorok) for nezet, sorok in eredmeny.nezetek.items()}
