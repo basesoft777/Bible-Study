@@ -39,7 +39,7 @@ Bibliai motívumok nyílt adatkészlete: a motívumok meghatározó és kizáró
 
 ## Számokban
 
-- 9 motívum: 0 lezárt kiadás, 9 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
+- 9 motívum: 2 lezárt kiadás, 7 korábbi feldolgozás, újraírás alatt; az adatuk a csomagban marad (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 előfordulás és 254 felvételi döntés.
 - 635 kizárás-sor 74 okkal: 459 egyenként eldöntött hely, és 176 összesítő sor, amely 4 154 verset képvisel.
 - 86 igehely-kapcsolat, 4 motívumközi kapcsolat, 40 nyilvános szerkesztői döntés.
@@ -56,7 +56,7 @@ Három kérdés lépésről lépésre, a `HAMART-001` motívumon (A bűn követk
 1. Nyisd meg az `elofordulasok.tsv`-t, és szűrd a `motivum_azonosito` oszlopot a `HAMART-001` értékre.
 2. Az eredmény 49 sor: minden sor egy igehely (`igehely`), egy vers vagy egy versszakasz.
 3. A `horgony` oszlop mondja meg, melyik héber vagy görög szón (Strong-számon vagy szókapcsolaton) áll a vers: `H0127` (10 sor), `H7843` (7 sor), `málé + chámász` (6 sor), és további 13 horgony. A `karoli_szo` oszlop a Károli-fordítás megfelelő szavát adja (például 1Móz 12:3: „megátkozom”).
-4. A motívum feldolgozási állapota a `motivumok.tsv` `feldolgozasi_allapot` oszlopában: „korábbi feldolgozás, újraírás alatt”.
+4. A motívum feldolgozási állapota a `motivumok.tsv` `feldolgozasi_allapot` oszlopában: „lezárt kiadás”.
 
 ### 2. Miért nincs benne az 1Móz 9:25?
 

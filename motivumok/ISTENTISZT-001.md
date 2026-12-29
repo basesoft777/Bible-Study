@@ -118,7 +118,7 @@ Ha a név nem hangzik el, a segélykiáltás a tágabb körbe tartozik; az Újsz
 
 ## 5. Alkalmazás és tanítványság
 
-<!-- INAKTÍV: 5.T Nevesített tanítói egyezés — a tanítói rész kivezetve (DT643; a 2. kiadás új lapszerkezete); a korábbi tanítói keresés fájlja: `motivumok/naplok/ISTENTISZT-001_tanitoi_kereses.md`, a régi szöveg az archivált forrásban -->
+<!-- INAKTÍV: 5.T Nevesített tanítói egyezés — a tanítói rész kivezetve (DT643; a 2. kiadás új lapszerkezete); a korábbi tanítói keresés fájlja: `archivum/ISTENTISZT-001/ISTENTISZT-001_tanitoi_kereses.md`, a régi szöveg az archivált forrásban -->
 
 <!-- INAKTÍV: 5. Alkalmazás és tanítványság — kivezetve a tudományos lapról (F17; a felhasználó, 2026-11-10: „nincs is alkalmazás”; DT756); a szöveg archívumban: `archivum/ISTENTISZT-001/ISTENTISZT-001_forrasreteg_1kiadas.md` -->
 
