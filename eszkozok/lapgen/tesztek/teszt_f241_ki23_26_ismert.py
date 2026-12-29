@@ -45,7 +45,7 @@ class Ismert(unittest.TestCase):
         """Hós 10:5: saját ok; Jel 12:16: a tematikus párhuzamok közt; az összegek egyeznek."""
         v, okok = self._okok(HAMART)
         self.assertEqual(okok['bálvány miatti gyász, nem a föld gyásza'], (1, ['Hós 10:5']))
-        self.assertIn('Jel 12:16', okok['csak tematikus párhuzam, lexikai kapcsolat nélkül'][1])
+        self.assertIn('Jel 12:16', okok['csak tematikus párhuzam, a lánc szava nélkül'][1])
         self.assertNotIn('Jel 12:16', okok['egy másik motívum tárgya'][1])
         self.assertEqual(okok['az öröklött bűnösség kérdése, amelyet ez a vizsgálat nem dönt el'], (2, ['Ef 2:1', 'Ef 2:3']))
         self.assertEqual(sum(n for n, _v in okok.values()), v.egyen)
