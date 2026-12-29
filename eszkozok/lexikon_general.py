@@ -10083,7 +10083,19 @@ def run(args, motivumok, elofordulasok, konyv_sorrend, hianyzo_konyvek):
 
     osszesitett_tisztazatlan = {}
 
+    # F241: az átállt motívum (general.ATALLT_MOTIVUMOK) lapját a régi generátor nem írhatja felül a repóban
+    repoba_ir = args.ir or os.path.normcase(os.path.realpath(kimenet_gyoker)) \
+        == os.path.normcase(os.path.realpath(os.path.join(G.ROOT, 'lexikon')))
+    if repoba_ir and not args.ellenoriz and args.id in G.ATALLT_MOTIVUMOK and getattr(args, 'cel', None) != 'mind':
+        print('  HIBA: %s átállt az új generátorra; a régi generátor nem írhatja felül a lapját (semmi nem íródott). '
+              'A lapok: python eszkozok/generalt_nezetek.py --ir' % args.id, file=sys.stderr)
+        return 2
+
     for m in motivumok:
+        if repoba_ir and not args.ellenoriz and m['id'] in G.ATALLT_MOTIVUMOK:
+            print('  %s: KIHAGYVA -- átállt az új generátorra, a régi generátor nem írja felül a lapját '
+                  '(python eszkozok/generalt_nezetek.py --ir)' % m['id'])
+            continue
         sorai = elof_id_szerint.get(m['id'], [])
         if not sorai:
             continue

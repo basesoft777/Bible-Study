@@ -4,19 +4,22 @@
 lexikon_ket_ut_meres.py -- B4 (KEZI_FOLTOK felmérés): a lexikonlap kétféle
 generálása bájtra egyezik-e.
 
-A nulláról generált lap (`general.py --cel lexikon --id <ID> --kimenet <üres>`)
-és a helyben frissített lap (ugyanez, a kimeneti könyvtárban már meglévő lappal:
+A nulláról generált lap (a belépési pont: `generalt_nezetek.lexikon_general`, a
+kiadott lap kiadás módban) és a helyben frissített lap (ugyanez, a kimeneti könyvtárban már meglévő lappal:
 a `--ir` útja) összevetése négy bemenetre: a friss kimenetre, a commitolt lapra,
 és a commitolt lap CRLF-es munkapéldányára (a core.autocrlf=true checkout esete),
 nyersen és LF-re normalizálva. A PARDES_DATUM a commitolt lap első GENERÁLT
 jelölőjének ts= dátuma (mint az E28-ban). A repóba nem ír; minden kimenet
 ideiglenes könyvtárba megy.
 
+Az új generátor (átállt motívum) a meglévő fájlt nem olvassa, ott a „helyben” ágnak nincs értelme: csak a
+`nulláról == commitolt` mérés fut.
+
 A CI-kapu az E28 (eszkozok/ellenorzes/szabalyok.py, `_e28_helyben_ag`): az csak
 a generált nézetek jegyzékének lapjain fut (adat/generalt_nezetek.tsv G01, F217); ez a szkript mind a 9 lapot méri.
 
 Futtatás: python eszkozok/lexikon_ket_ut_meres.py [ID ...]   (ID nélkül: mind)
-Lapként négy generálás, kb. 6 perc.
+Régi generátoros lapnál négy generálás (kb. 6 perc), az új generátornál egy.
 """
 
 import os
@@ -32,6 +35,10 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
+import general as G  # noqa: E402
+import generalt_nezetek as GN  # noqa: E402
+
 TS = re.compile(r'GENERÁLT[^\n]*?\bts=(\d{4}-\d{2}-\d{2})')
 CRLF, LF = b'\r\n', b'\n'
 
@@ -48,12 +55,9 @@ def general(mid, datum, kimenet, bemenet=None):
         os.makedirs(os.path.dirname(ut))
         with open(ut, 'wb') as f:
             f.write(bemenet)
-    env = dict(os.environ, PARDES_DATUM=datum, PYTHONIOENCODING='utf-8')
-    p = subprocess.run([sys.executable, os.path.join(ROOT, 'eszkozok', 'general.py'), '--cel', 'lexikon',
-                        '--id', mid, '--kimenet', kimenet], cwd=ROOT, env=env, capture_output=True)
-    if p.returncode:
-        raise RuntimeError('%s: a general.py %d kóddal állt le: %s'
-                           % (mid, p.returncode, p.stderr.decode('utf-8', 'replace')[-400:]))
+    kod, uzenet = GN.lexikon_general(mid, kimenet, datum, ROOT)
+    if kod:
+        raise RuntimeError('%s: a lapgenerátor %d kóddal állt le: %s' % (mid, kod, uzenet.strip()[-400:]))
     with open(ut, 'rb') as f:
         return f.read()
 
@@ -73,6 +77,13 @@ def meres(mid):
     commitolt = subprocess.run(['git', 'show', 'HEAD:lexikon/%s_TUDOMANYOS.md' % mid], cwd=ROOT,
                                capture_output=True, check=True).stdout
     datum = TS.search(commitolt.decode('utf-8')).group(1)
+    if G.lexikon_generator(mid, ROOT) == 'uj':
+        tmp = tempfile.mkdtemp(prefix='ketut_')
+        try:
+            friss = general(mid, datum, tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        return datum, [('nulláról == commitolt', elso_elteres(commitolt.replace(CRLF, LF), friss.replace(CRLF, LF)))]
     tk = [tempfile.mkdtemp(prefix='ketut_') for _ in range(4)]
     try:
         friss = general(mid, datum, tk[0])
@@ -94,14 +105,17 @@ def main(argv):
     hibas = 0
     for mid in argv or lap_idk():
         datum, sorok = meres(mid)
-        print('%s (PARDES_DATUM=%s)' % (mid, datum))
+        uj = G.lexikon_generator(mid, ROOT) == 'uj'
+        print('%s (PARDES_DATUM=%s, %s mód%s)' % (mid, datum, 'kiadás' if GN.kiadott(mid, ROOT) else 'munka',
+                                                 ', új generátor: helyben-ág nem értelmezett' if uj else ''))
         for cimke, el in sorok:
             print('  %-32s %s' % (cimke, 'IGEN' if el is None else 'NEM — ' + el))
             # a nulláról == commitolt csak a migrált nézeten elvárás (E28); a két út egyezése mindenhol
-            if el is not None and not cimke.startswith('nulláról'):
+            # az új generátornál ez az egyetlen mérés, ezért ott az eltérés hiba
+            if el is not None and (uj or not cimke.startswith('nulláról')):
                 hibas += 1
         sys.stdout.flush()
-    print('a két út eltérése: %d' % hibas)
+    print('eltérés: %d' % hibas)
     return 1 if hibas else 0
 
 
