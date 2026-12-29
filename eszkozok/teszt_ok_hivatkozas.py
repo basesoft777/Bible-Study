@@ -4,18 +4,22 @@
 teszt_ok_hivatkozas.py -- F241 / KU6: merce a lapgen szabaly- es szurofuggvenyeinek dontes-hivatkozasaira.
 
 Szabalyfuggveny: l. `jegyek()` (S1 szuro, S2 kapu, S3 donto szabaly). Uj hivatkozas kotott alakja a `def`
-kezdosoranak vegen: `  # ok: DT123` / `  # ok: DT123, KI23.26` / `  # ok: NINCS`.
+kezdosoranak vegen: `  # ok: DT123` / `  # ok: DT123, KI23.26` / `  # ok: F241-K17` / `  # ok: NINCS`
+(a K-tetel uj hivatkozaskent csak elotaggal jo).
 
 CLI (a repo gyokerebol):
     python eszkozok/teszt_ok_hivatkozas.py                  celteszt (0: nincs hianyzo, 1: van)
     ... --elso40        celteszt a rogzitett 40 fuggvenyre
+    ... --masodik40     celteszt a masodik rogzitett 40 fuggvenyre (az elso 40-en kivuliekbol)
+    ... --nyom <fajl>::<fuggveny> [...]      gepileg gyujtheto hivatkozas-jeloltek, itelet nelkul
+    ... --nyom-elso40 / --nyom-masodik40     ugyanez a rogzitett 40-re
     ... --valtozas      valtozas-kapu az alap commit es a munkafa kozott (2: nincs alap commit)
     ... --minden        celteszt + valtozas-kapu
-    ... --lista hianyzo|nincs|mind|elso40     TSV a stdoutra
+    ... --lista hianyzo|nincs|mind|elso40|masodik40     TSV a stdoutra
     ... --gyanus        jelentes: gepi tanu nelkuli uj hivatkozasok, es NINCS-ek gepi nyommal (nem kapu)
     ... --minta N       TSV: rogzitett minta az uj `# ok:` ertekekbol az itelo modellnek (--elso40 --minta 40: mind a 40)
     ... --onteszt       rontasproba memoriaban
-    --alap REF          alapertek: ku6-1-alap (ha nincs ilyen tag, a fuggvenylista a munkafabol jon)
+    --alap REF          alapertek: ku6-1-alap2 (ha nincs ilyen tag, a fuggvenylista a munkafabol jon)
 """
 
 import argparse
@@ -41,8 +45,10 @@ CSOMAG = 'eszkozok/lapgen/'
 sys.path.insert(0, os.path.join(ROOT, 'eszkozok'))
 import dontes_allapot  # noqa: E402  (a ⛔-jeloles egyetlen olvasoja)
 MERCE = 'eszkozok/teszt_ok_hivatkozas.py'
-ALAPTAG = 'ku6-1-alap'
+ALAPTAG = 'ku6-1-alap2'
 MAG = 20261229
+MAG2 = 20261230
+SOK_TALALAT = 8
 NINCS = 'NINCS'
 UJ_FAJTAK = ('DT', 'DT-F', 'N', 'N-F', 'D', 'KI', 'KU', 'GK', 'PR')
 EROS_FAJTAK = UJ_FAJTAK + ('K', 'O')
@@ -272,6 +278,8 @@ TOKEN = re.compile(r'(?<![A-Za-z0-9_])(F241-)?(DT-F\d+[a-z]*|N-F\d+[a-z]*|DT\d+|
 
 
 def fajta(a):
+    if a.startswith('F241-K'):
+        return 'K'
     for e in ('DT-F', 'N-F', 'DT', 'GK', 'KI', 'KU'):
         if a.startswith(e):
             return e
@@ -363,6 +371,8 @@ class Jegyzek:
     def szovege(self, az):
         """A jegyzekbeli bejegyzes szovege, vagy None, ha az azonosito nem oldhato fel."""
         f = fajta(az)
+        if az.startswith('F241-'):
+            az = az[len('F241-'):]
         if f in ('DT', 'DT-F'):
             return self.dt.get(az) or self.dt.get(self.atnevezes.get(az, '')) or self.atnevezes.get(az)
         if f in ('N', 'N-F'):
@@ -383,6 +393,10 @@ class Jegyzek:
     def uj_hiba(self, az, ut):
         """Uj `# ok:` azonosito hibaja, vagy None."""
         f = fajta(az)
+        if az.startswith('F241-K'):
+            return None if self.szovege(az) is not None else '%s: nincs a jegyzékben' % az
+        if f == 'K':
+            return '%s: puszta K-jel új hivatkozásnak nem jó; a jó alak: F241-%s' % (az, az)
         if f not in UJ_FAJTAK:
             return '%s: ez a fajta új hivatkozásnak nem jó (feladatot vagy gyenge jelölést ad, nem okot)' % az
         if f == 'PR':
@@ -399,7 +413,7 @@ class Jegyzek:
         return None
 
 
-ID_UJ = r'(?:DT-F\d+[a-z]*|N-F\d+[a-z]*|DT\d+|N\d+|D\d+|K[IU]\d+\.\d+|GK-\d+|#\d+|[KOBSFGE]\d+)'
+ID_UJ = r'(?:F241-K\d+|DT-F\d+[a-z]*|N-F\d+[a-z]*|DT\d+|N\d+|D\d+|K[IU]\d+\.\d+|GK-\d+|#\d+|[KOBSFGE]\d+)'
 OK_ALAK = re.compile(r'# ok: (NINCS|%s(?:, %s)*)' % (ID_UJ, ID_UJ))
 
 
@@ -485,8 +499,8 @@ def csoport(ut):
     return r.split('/')[0] if '/' in r else 'gyoker'
 
 
-def elso40(ref, jz):
-    """Rogzitett 40 az alapban hivatkozas nelkuli szabalyfuggvenyekbol, fajlcsoportonkent aranyosan."""
+def _hianyzo_poolok(ref, jz):
+    """{fajlcsoport: [fuggveny]} az alapban hivatkozas nelkuli szabalyfuggvenyekbol."""
     utak = lapgen_utak(ref)
     alap = blobok(ref, utak, False)
     poolok = {}
@@ -494,6 +508,11 @@ def elso40(ref, jz):
         for f in elemez(u, alap[u]):
             if f.jegyek and ertekel(f, jz)[0] in ('hianyzo', 'gyenge'):
                 poolok.setdefault(csoport(u), []).append(f.az)
+    return poolok
+
+
+def _retegzett(poolok, mag):
+    """Rogzitett, legfeljebb 40 elemu minta, fajlcsoportonkent aranyosan."""
     ossz = sum(map(len, poolok.values()))
     n = min(40, ossz)
     if not n:
@@ -502,20 +521,33 @@ def elso40(ref, jz):
     maradek = sorted(poolok, key=lambda k: (-(n * len(poolok[k]) % ossz), k))
     for k in maradek[:n - sum(kvota.values())]:
         kvota[k] += 1
-    rnd = random.Random(MAG)
+    rnd = random.Random(mag)
     ki = set()
     for k in sorted(poolok):
         ki |= set(rnd.sample(sorted(poolok[k]), kvota[k]))
     return ki
 
 
-def celteszt(al, szukit=None):
+def elso40(ref, jz):
+    """Rogzitett 40 az alapban hivatkozas nelkuli szabalyfuggvenyekbol."""
+    return _retegzett(_hianyzo_poolok(ref, jz), MAG)
+
+
+def masodik40(ref, jz):
+    """Masodik rogzitett 40, az elso 40-en kivuli hianyzokbol."""
+    poolok = _hianyzo_poolok(ref, jz)
+    elso = _retegzett(poolok, MAG)
+    return _retegzett({k: [x for x in v if x not in elso] for k, v in poolok.items()}, MAG2)
+
+
+def celteszt(al, szukit=None, cimke=''):
     t = [x for x in al.tetelek if szukit is None or x[0].az in szukit]
     db = {k: [x for x in t if x[1] == k] for k in ('van', 'nincs', 'gyenge', 'hianyzo')}
     hibas = [(x[0], h) for x in al.tetelek for h in x[3]]
     hianyzo = db['gyenge'] + db['hianyzo']
+    print('HIVATKOZÁSSAL: %d · NINCS: %d' % (len(db['van']), len(db['nincs'])))
     print('CÉLTESZT%s: %d fájl, %d függvény, %d szabályfüggvény (ebben a körben %d)'
-          % (' (első 40)' if szukit is not None else '', al.fajlok, al.osszes, len(al.tetelek), len(t)))
+          % (cimke, al.fajlok, al.osszes, len(al.tetelek), len(t)))
     print('  jegyenként: ' + ', '.join('%s=%d' % (j, sum(j in x[0].jegyek for x in t)) for j in ('S1', 'S2', 'S3')))
     print('  hivatkozással ellátott: %d; NINCS: %d; csak gyenge: %d; semmi: %d; hivatkozás nélküli összesen: %d'
           % (len(db['van']), len(db['nincs']), len(db['gyenge']), len(db['hianyzo']), len(hianyzo)))
@@ -644,6 +676,27 @@ def valtozas_kapu(ref, jz):
 NYOM_FAJTAK = ('DT', 'DT-F', 'N', 'N-F', 'D', 'KI', 'KU', 'GK')
 
 
+def blame_sorok(ref, u):
+    """{sorszam: commit} a fajl `ref`-beli allapotara."""
+    ki = git('blame', '--porcelain', ref, '--', u, ok_hiba=True) or b''
+    return {int(m.group(2)): m.group(1).decode()
+            for m in re.finditer(rb'(?m)^([0-9a-f]{40}) \d+ (\d+)', ki)}
+
+
+def uzenetek(shak):
+    """{commit: teljes uzenet}."""
+    if not shak:
+        return {}
+    be = git('log', '--no-walk=unsorted', '--stdin', '--format=%H%x00%B%x01',
+             bemenet='\n'.join(shak).encode()).decode('utf-8', 'replace')
+    er = {}
+    for r in be.split('\x01'):
+        if '\x00' in r:
+            h, b = r.split('\x00', 1)
+            er[h.strip()] = b
+    return er
+
+
 def uj_ertekek(ref, jz):
     """Az uj `# ok:` ertekek gepi tanuja: {fuggveny: (Fv, lista, tanutlan azonositok, NINCS-nyomok)}."""
     utak = lapgen_utak(None)
@@ -659,19 +712,8 @@ def uj_ertekek(ref, jz):
                     ujak.setdefault(u, []).append((f, lista))
 
     def fajl(u):
-        ki = git('blame', '--porcelain', ref, '--', u, ok_hiba=True) or b''
-        sorok = {}
-        for m in re.finditer(rb'(?m)^([0-9a-f]{40}) \d+ (\d+)', ki):
-            sorok[int(m.group(2))] = m.group(1).decode()
-        shak = sorted(set(sorok.values()))
-        uzenet = {}
-        if shak:
-            be = git('log', '--no-walk=unsorted', '--stdin', '--format=%H%x00%B%x01',
-                     bemenet='\n'.join(shak).encode()).decode('utf-8', 'replace')
-            for r in be.split('\x01'):
-                if '\x00' in r:
-                    h, b = r.split('\x00', 1)
-                    uzenet[h.strip()] = b
+        sorok = blame_sorok(ref, u)
+        uzenet = uzenetek(sorted(set(sorok.values())))
         moddoc = ast.get_docstring(ast.parse(munka[u])) or ''
         modul = os.path.basename(u)[:-3]
         er = []
@@ -740,6 +782,138 @@ def minta(ref, jz, n, szukit):
     for az in sorted(valasztott):
         ut, nev, sor, ertek, g = sorok[az]
         print('\t'.join((ut, nev, str(sor), ertek, 'igen' if g else 'nem')))
+
+
+# ---------------------------------------------------------------------------
+# nyom: gepileg gyujtheto jeloltek, itelet nelkul
+# ---------------------------------------------------------------------------
+
+NYOM_FORRASOK = ('DONTESEK.md', 'NYITOTT_FELADATOK.md', 'naplok/F241_IRANYITAS.md', 'adat/terv_taskok.tsv',
+                 'adat/terv_lepesek.tsv')
+
+
+def behozo_prk(ref):
+    """{commit: (PR-szam, merge-cim)}: a first-parent lanc melyik PR-merge-e hozta be a commitot."""
+    szulok, cim = {}, {}
+    for sor in git('log', '--format=%H%x09%P%x09%s', ref).decode('utf-8', 'replace').split('\n'):
+        if sor:
+            h, p, c = sor.split('\t', 2)
+            szulok[h], cim[h] = p.split(), c
+    lanc, h = [], git('rev-parse', ref + '^{commit}').decode().strip()
+    while h in szulok:
+        lanc.append(h)
+        h = szulok[h][0] if szulok[h] else None
+    latott, ki = set(lanc), {}
+    for m in reversed(lanc):
+        talalat = re.match(r'Merge pull request #(\d+) ', cim[m])
+        sor_ = list(szulok[m][1:])
+        if talalat:
+            ki[m] = (int(talalat.group(1)), cim[m])
+        while sor_:
+            c = sor_.pop()
+            if c in latott or c not in szulok:
+                continue
+            latott.add(c)
+            if talalat:
+                ki[c] = (int(talalat.group(1)), cim[m])
+            sor_.extend(szulok[c])
+    return ki
+
+
+def jelolt_azonositok(szovegek, jz):
+    """A szovegek uj hivatkozasnak alkalmas alaku azonositoi; DT-F / N-F a vegleges szammal."""
+    ki = set()
+    for p, a in azonositok(szovegek):
+        f = fajta(a)
+        if f == 'K' and p:
+            a = 'F241-' + a
+        elif f not in UJ_FAJTAK:
+            continue
+        veg = jz.atnevezes.get(a)
+        ki.add('%s (=%s)' % (a, veg) if veg else a)
+    return ', '.join(sorted(ki)) or '-'
+
+
+def _sor_azonosito(ut, sorok, i):
+    """A talalati sor azonositoja: tablasor kulcsa, felkover tetel, vagy a legkozelebbi elozo cim."""
+    s = sorok[i]
+    if ut.endswith('.tsv'):
+        c = s.split('\t')
+        if len(c) > 1:
+            return c[1] if re.match(r'K[IU]\d', c[1]) else '%s %s' % (c[0], c[1])
+    m = re.match(r'\|\s*((?:F241-)?[A-Z]+(?:-F)?\d+[a-z]*(?:\.\d+)?)\s*\|', s)
+    if m:
+        return m.group(1)
+    for j in range(i, -1, -1):
+        m = re.search(r'\*\*(N(?:-F)?\d+[a-z]*)(?![A-Za-z0-9])', sorok[j])
+        if m and ut.startswith(('NYITOTT', 'nyitott')):
+            return m.group(1)
+        m = re.match(r'#+\s*(.{1,40})', sorok[j])
+        if m:
+            return m.group(1).strip()
+    return '?'
+
+
+def nev_talalatok(nev, forrasok):
+    """[(fajl, sorszam, azonosito, reszlet)] a fuggvenynev szo szerinti elofordulasaira (soronkent egy)."""
+    minta = re.compile(r'(?<!\w)%s(?!\w)' % re.escape(nev))
+    ki = []
+    for ut, sorok in forrasok:
+        for i, s in enumerate(sorok):
+            m = minta.search(s)
+            if m:
+                kezd = max(0, m.start() - 80)
+                ki.append((ut, i + 1, _sor_azonosito(ut, sorok, i), s[kezd:kezd + 160].replace('\t', ' ')))
+    return ki
+
+
+def nyom(ref, jz, celok):
+    utak = lapgen_utak(ref)
+    celok = [c.replace('\\', '/') for c in celok]
+    kellenek = sorted({c.split('::')[0] for c in celok} & set(utak))
+    alap = blobok(ref, kellenek, False)
+    fvk = {f.az: f for u in kellenek for f in elemez(u, alap[u])}
+    hianyzik = [c for c in celok if c not in fvk]
+    if hianyzik:
+        raise SystemExit('--nyom: nincs ilyen függvény az alapban (alak: <fájl>::<függvény>): %s'
+                         % ', '.join(hianyzik))
+    with ThreadPoolExecutor(8) as tp:
+        blame = dict(zip(kellenek, tp.map(lambda u: blame_sorok(ref, u), kellenek)))
+    commitok = {}
+    for c in celok:
+        f = fvk[c]
+        commitok[c] = list(dict.fromkeys(blame[f.ut][i] for i in range(f.sor, f.node.end_lineno + 1)
+                                         if i in blame[f.ut]))
+    uzenet = uzenetek(sorted({h for v in commitok.values() for h in v}))
+    prk = behozo_prk(ref)
+    mappak = [os.path.relpath(p, ROOT).replace(os.sep, '/') for d in ('dontesek', 'nyitott')
+              for p in sorted(glob.glob(os.path.join(ROOT, d, 'uj', '*.md')))]
+    forrasok = [(u, szoveg(u).split('\n')) for u in list(NYOM_FORRASOK) + mappak]
+    modulok = {}
+    for u in kellenek:
+        fa = ast.parse(alap[u])
+        belul = [(n.lineno, n.end_lineno) for _, n in _fuggvenyek(fa.body)]
+        komm = [k for i, (k, _) in _kommentek(alap[u]).items() if not any(a <= i <= b for a, b in belul)]
+        modulok[u] = [ast.get_docstring(fa) or ''] + komm
+    for c in celok:
+        f = fvk[c]
+        print('=== %s (sor %d-%d)' % (c, f.sor, f.node.end_lineno))
+        print('(a)+(b) commitok:')
+        for h in commitok[c]:
+            u = uzenet.get(h, '')
+            pr = prk.get(h)
+            print('  %s  %s  %s' % (h[:9], 'PR #%d' % pr[0] if pr else 'PR: -', u.split('\n', 1)[0]))
+            print('      azonosítók: %s' % jelolt_azonositok([u], jz))
+        print('(c) függvény docstringje és kommentjei: %s' % jelolt_azonositok(f.szoveg, jz))
+        print('    modul docstringje és függvényen kívüli kommentjei: %s' % jelolt_azonositok(modulok[f.ut], jz))
+        nev = f.nev.split('.')[-1].split('#')[0]
+        t = nev_talalatok(nev, forrasok)
+        if len(t) > SOK_TALALAT:
+            print('(d) "%s": %d találat (túl általános név, nincs részletezve)' % (nev, len(t)))
+        else:
+            print('(d) "%s": %d találat' % (nev, len(t)))
+            for ut, i, az, reszlet in t:
+                print('  %s:%d  [%s]  %s' % (ut, i, az, reszlet))
 
 
 # ---------------------------------------------------------------------------
@@ -815,6 +989,9 @@ def onteszt(ref, jz):
         ('⛔-s döntés (%s%s)' % (dt_rossz, '' if ervenytelen_db else ', beültetett'), egyben(ut, b, okkal(dt_rossz)), False),
         ('nem létező PR', egyben(ut, b, okkal('#999999')), False),
         ('PR, amely a fájlt nem érintette', egyben(ut, b, okkal('#%d' % pr_rossz)), False),
+        ('helyes F241-K17', egyben(ut, b, okkal('F241-K17')), True),
+        ('puszta K17', egyben(ut, b, okkal('K17')), False),
+        ('nem létező F241-K9999', egyben(ut, b, okkal('F241-K9999')), False),
         ('puszta F241', egyben(ut, b, okkal('F241')), False),
         ('ok-komment nem szabályfüggvényen',
          egyben(nemszabaly.ut, alap[nemszabaly.ut], okkal(dt_jo, alap[nemszabaly.ut], nemszabaly.sor)), False),
@@ -852,11 +1029,17 @@ def main():
     p.add_argument('--valtozas', action='store_true')
     p.add_argument('--minden', action='store_true')
     p.add_argument('--elso40', action='store_true')
-    p.add_argument('--lista', choices=('hianyzo', 'nincs', 'mind', 'elso40'))
+    p.add_argument('--masodik40', action='store_true')
+    p.add_argument('--nyom', nargs='+', action='append', metavar='FAJL::FUGGVENY')
+    p.add_argument('--nyom-elso40', action='store_true')
+    p.add_argument('--nyom-masodik40', action='store_true')
+    p.add_argument('--lista', choices=('hianyzo', 'nincs', 'mind', 'elso40', 'masodik40'))
     p.add_argument('--gyanus', action='store_true')
     p.add_argument('--minta', type=int, metavar='N')
     p.add_argument('--onteszt', action='store_true')
     a = p.parse_args()
+    if (a.elso40 or a.lista == 'elso40') and (a.masodik40 or a.lista == 'masodik40'):
+        p.error('az első és a második 40 egyszerre nem kérhető')
 
     def feloldhato(r):
         ki = git('rev-parse', '--verify', '-q', r + '^{commit}', ok_hiba=True)
@@ -866,12 +1049,21 @@ def main():
     if a.alap and not ref:
         raise SystemExit('ismeretlen --alap: %s' % a.alap)
     jz = Jegyzek(ref or 'HEAD')
-    lista40 = None
+    lista40, cimke = None, ''
     if a.elso40 or a.lista == 'elso40':
-        lista40 = elso40(ref or 'HEAD', jz)
+        lista40, cimke = elso40(ref or 'HEAD', jz), ' (első 40)'
+    elif a.masodik40 or a.lista == 'masodik40':
+        lista40, cimke = masodik40(ref or 'HEAD', jz), ' (második 40)'
     jo = True
     if a.onteszt:
         jo = onteszt(ref or 'HEAD', jz)
+    elif a.nyom or a.nyom_elso40 or a.nyom_masodik40:
+        celok = [c for resz in a.nyom or [] for c in resz]
+        if a.nyom_elso40:
+            celok += sorted(elso40(ref or 'HEAD', jz))
+        if a.nyom_masodik40:
+            celok += sorted(masodik40(ref or 'HEAD', jz))
+        nyom(ref or 'HEAD', jz, list(dict.fromkeys(celok)))
     elif a.minta is not None:
         minta(ref or 'HEAD', jz, a.minta, lista40)
     elif a.gyanus:
@@ -881,11 +1073,12 @@ def main():
         print('fajl\tfuggveny\tsor\tjegyek\tallapot\thivatkozasok')
         for f, all_, h, _ in al.tetelek:
             if a.lista == 'mind' or (a.lista == 'hianyzo' and all_ in ('hianyzo', 'gyenge')) \
-                    or (a.lista == 'nincs' and all_ == 'nincs') or (a.lista == 'elso40' and f.az in lista40):
+                    or (a.lista == 'nincs' and all_ == 'nincs') \
+                    or (a.lista in ('elso40', 'masodik40') and f.az in lista40):
                 print('\t'.join((f.ut, f.nev, str(f.sor), f.jegyek, all_, ','.join(h))))
     elif a.valtozas or a.minden:
         if a.minden:
-            jo = celteszt(Allapot(ref, jz), lista40)
+            jo = celteszt(Allapot(ref, jz), lista40, cimke)
         if not ref:
             print('VÁLTOZÁS-KAPU: BUKÁS: nincs alap commit (%s tag hiányzik); add meg: --alap REF' % ALAPTAG)
             jo = False
@@ -894,7 +1087,7 @@ def main():
         if a.minden:
             print('ÖSSZESÍTŐ: %s' % ('ZÖLD' if jo else 'BUKÁS'))
     else:
-        jo = celteszt(Allapot(ref, jz), lista40)
+        jo = celteszt(Allapot(ref, jz), lista40, cimke)
     ki = sys.stderr if a.lista or a.minta is not None else sys.stdout
     print('scope=eszkozok/lapgen (tesztek nélkül) | forras=python %s %s; alap=%s | ts=%s'
           % (MERCE, ' '.join(sys.argv[1:]), ref or 'nincs (függvénylista a munkafából)',
