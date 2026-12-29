@@ -93,9 +93,9 @@ class Befagyasztas(unittest.TestCase):
 
 
 class Celnev(unittest.TestCase):
-    """F241.2 (N243 (2), (4)): a `--cel lexikon` az új generátor; a még át nem állt motívum commitolt lapja a régi
-    generátorral készül (visszaút, `ATALLT_MOTIVUMOK`); a régi generátor `--cel lexikon_regi` néven fut. A két generátor
-    hívását a teszt rögzíti (nem futtatja)."""
+    """F241.2 (N243 (2), (4)): a `--cel lexikon` az új generátor; az átállt motívum (`ATALLT_MOTIVUMOK`: HAMART-001,
+    ISTENTISZT-001) azzal készül, a még át nem állt motívum commitolt lapja a régi generátorral (visszaút); a régi
+    generátor `--cel lexikon_regi` néven fut. A két generátor hívását a teszt rögzíti (nem futtatja)."""
 
     def setUp(self):
         import general
@@ -119,42 +119,48 @@ class Celnev(unittest.TestCase):
         self.assertEqual(self._hiv('--cel', 'lexikon', '--id', 'NINCSLAP-001', '--kimenet', 'x', '--mod', 'kiadas'), 0)
         self.assertEqual(self.hivasok, [('uj', 'NINCSLAP-001', 'kiadas')])
 
-    def test_visszaut_a_regi_generatorra(self):
-        """A commitolt régi lap (a HAMART-001 és a befagyasztott lapok) az átállásig a régi generátorral készül."""
-        self.assertNotIn('HAMART-001', self.general.ATALLT_MOTIVUMOK)
-        self.assertEqual(self._hiv('--cel', 'lexikon', '--id', 'HAMART-001', '--kimenet', 'x'), 0)
-        self.assertEqual(self.hivasok, [('regi', ('HAMART-001',), 'lexikon')])
+    def test_az_atallt_motivumok_az_uj_generatorral(self):
+        """A valódi, módosítatlan listával: elbukik, ha valaki kiveszi a két átállt motívumot."""
+        for azonosito in ('HAMART-001', 'ISTENTISZT-001'):
+            self.hivasok = []
+            self.assertEqual(self._hiv('--cel', 'lexikon', '--id', azonosito, '--kimenet', 'x'), 0)
+            self.assertEqual(self.hivasok, [('uj', azonosito, 'munka')], azonosito)
 
-    def test_az_atallt_motivum_az_uj_generatorral(self):
-        self.general.ATALLT_MOTIVUMOK = ('HAMART-001',)
-        self.assertEqual(self._hiv('--cel', 'lexikon', '--id', 'HAMART-001', '--kimenet', 'x'), 0)
-        self.assertEqual(self.hivasok, [('uj', 'HAMART-001', 'munka')])
+    def test_visszaut_a_regi_generatorra(self):
+        """A valódi listával: az át nem állt motívum commitolt lapja (TEREMT-001) a régi generátorral készül, az
+        `--ellenoriz` és az `--ir` mód is oda jut."""
+        self.assertTrue(os.path.exists(os.path.join(kozos.GYOKER, 'lexikon', 'TEREMT-001_TUDOMANYOS.md')))
+        for mod in ((), ('--ellenoriz',), ('--ir',)):
+            self.hivasok = []
+            self._hiv('--cel', 'lexikon', '--id', 'TEREMT-001', '--kimenet', 'x', *mod)
+            self.assertEqual(self.hivasok, [('regi', ('TEREMT-001',), 'lexikon')], mod)   # a hívás célneve marad
 
     def test_a_regi_celnev(self):
         self.assertEqual(self._hiv('--cel', 'lexikon_regi', '--id', 'TEREMT-001', '--kimenet', 'x'), 0)
         self.assertEqual(self.hivasok, [('regi', ('TEREMT-001',), 'lexikon_regi')])
 
     def test_a_visszaut_ir_es_ellenoriz_modja(self):
-        """A1 független ellenőrzés: a visszaút `--ir` és `--ellenoriz` módja a régi generátorig jut (a marker-fájlos
-        élesítés útja — `CEL_FAJL` — nem a lexikoné; SEMA 2.19, az `ellenoriz.py` javítási parancsai)."""
-        for argv in (('--cel', 'lexikon_regi', '--id', 'HAMART-001', '--ellenoriz'),
-                     ('--cel', 'lexikon', '--id', 'HAMART-001', '--ellenoriz'),
-                     ('--cel', 'lexikon_regi', '--id', 'HAMART-001', '--ir')):
+        """A1 független ellenőrzés: a `--cel lexikon_regi` `--ir` és `--ellenoriz` módja átállt motívumra is a régi
+        generátorig jut (a marker-fájlos élesítés útja — `CEL_FAJL` — nem a lexikoné; SEMA 2.19)."""
+        for mod in ('--ellenoriz', '--ir'):
             self.hivasok = []
-            self._hiv(*argv)
-            self.assertEqual(self.hivasok, [('regi', ('HAMART-001',), argv[1])], argv)   # a hívás célneve marad
+            self._hiv('--cel', 'lexikon_regi', '--id', 'HAMART-001', mod)
+            self.assertEqual(self.hivasok, [('regi', ('HAMART-001',), 'lexikon_regi')], mod)
 
-    def test_id_nelkul_a_regi_generator_az_atallasig(self):
-        """`--cel lexikon` `--id` nélkül (sablon 6, MUNKAMENET C1: az összes lap) a régi generátor, amíg egy motívum
-        sem állt át; utána az új generátor `--id`-t kér."""
+    def test_id_nelkul_az_uj_generatorhoz_jut(self):
+        """`--cel lexikon` `--id` nélkül: a valódi (nem üres) listával az új generátor, `None` azonosítóval (az `--id`-t
+        maga kéri)."""
+        self._hiv('--cel', 'lexikon', '--kimenet', 'x')
+        self.assertEqual(self.hivasok, [('uj', None, 'munka')])
+
+    def test_id_nelkul_ures_listaval_a_regi_generator(self):
+        """Üres listával (amíg egy motívum sem állt át) `--id` nélkül a régi generátor fut, minden motívummal."""
+        self.general.ATALLT_MOTIVUMOK = ()
         self._hiv('--cel', 'lexikon', '--kimenet', 'x')
         self.assertEqual(len(self.hivasok), 1)
         self.assertEqual(self.hivasok[0][0], 'regi')
-        self.assertIn('HAMART-001', self.hivasok[0][1])
-        self.general.ATALLT_MOTIVUMOK = ('HAMART-001',)
-        self.hivasok = []
-        self._hiv('--cel', 'lexikon', '--kimenet', 'x')
-        self.assertEqual(self.hivasok, [('uj', None, 'munka')])
+        for azonosito in ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001'):
+            self.assertIn(azonosito, self.hivasok[0][1])
 
 
 class G01Mod(unittest.TestCase):
