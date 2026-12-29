@@ -20,7 +20,8 @@ tartalmilag változatlanok maradtak.*
 
 *v2 — 2026.09.19/20 (F6_BRIEF.md: a TUDOMÁNYOS változat mostantól
 generált vázból és kézi szakaszokból áll — `eszkozok/lexikon_general.py`,
-`python eszkozok/general.py --cel lexikon --ir`, célfájl
+`python eszkozok/general.py --cel lexikon --ir` (ma:
+`python eszkozok/generalt_nezetek.py --ir`), célfájl
 `lexikon/[ID]_TUDOMANYOS.md`. A generátor a 0., 1., 2., 3., 4., 5. és 9.
 szakaszt írja marker-blokkokként; a köztük álló szakaszok kézzel
 írandók, és a generátor nem nyúl hozzájuk. Minden generált blokk
@@ -66,7 +67,7 @@ továbbra is felhasználói jóváhagyás után, motívumonként egyesével
 
 | Fájl | Cél | Hossz-jelleg | Előállítás |
 |---|---|---|---|
-| `lexikon/[MOTÍVUM-ID]_TUDOMANYOS.md` | Teljes, minden forrást szó szerint idéző referencia-lap | Hosszú, táblázatos | **generált váz + kézi szakaszok** (`general.py --cel lexikon --ir`) |
+| `lexikon/[MOTÍVUM-ID]_TUDOMANYOS.md` | Teljes, minden forrást szó szerint idéző referencia-lap | Hosszú, táblázatos | **generált váz + kézi szakaszok** (`generalt_nezetek.py --ir`) |
 | `[MOTÍVUM-ID]_OLVASHATO.md` | Rövid, prózai, nyomtatható változat | Rövid, folyó szöveg | **kézi**, motívumonként |
 
 Ez nem opcionális kettősség — a `Bibliai_Motivumlexikon_tervezesi_
