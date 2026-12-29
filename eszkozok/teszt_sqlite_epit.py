@@ -443,6 +443,78 @@ class KjvElhelyezes(unittest.TestCase):
             'Hós 1:11', 'Hós 11:11', 'Ján 1:51', 'ApCsel 19:40', 'Róm 3:30', 'Róm 8:38', '1Kor 3:22', '2Kor 13:12'})
 
 
+class BsbElhelyezesValodiTablakon(unittest.TestCase):
+    """A BSB-versek helye a valódi konkordancia-táblákon (adatbázis nélkül): a KJV számozását követő fejezetek a KJV
+    szabályával, a többi a versmegfeleltetés MT-oszlopával kerül a Károli-vers mellé; a kihagyott versek halmaza rögzített."""
+
+    @classmethod
+    def setUpClass(cls):
+        kon = os.path.join(ROOT, 'konkordancia')
+        tmp = tempfile.mkdtemp()
+        cls.addClassCleanup(shutil.rmtree, tmp, True)
+        ep = S.Epito(ROOT, os.path.join(tmp, 'x.db'), 'teljes')
+        ep.konyvek = S.Konyvek(G.tsv_beolvas(os.path.join(kon, 'Konyv_normalizalo_tabla.tsv'))[1])
+        karoli = G.tsv_beolvas(os.path.join(kon, 'Karoli_1908.tsv'))[1]
+        cls.karoli = {r['Igehely']: list(r.values())[1] for r in karoli}
+        ep.vi = S.VersIndex(karoli)
+        ep.minta = None
+        bsb = []
+
+        def tabla(nev, oszlopok, sorok, lic, indexek=()):
+            if nev == 'bsb':
+                bsb.extend(sorok)
+            return True
+        ep.tabla = tabla
+        ep._eredeti_tokenek()   # ot_vers_strongok és grammatikai
+        ep._bsb_szamozas()
+        cls.helyek, cls.hely, cls.mod, szavak = {}, {}, {}, {}
+        for r in bsb:
+            cls.helyek.setdefault(r[0], set()).add(r[7])
+            cls.hely[r[0]], cls.mod[r[0]] = r[7], r[8]
+            szavak.setdefault(r[0], []).append(r[3])
+        cls.szo = {k: ' '.join(v) for k, v in szavak.items()}
+        cls.kihagyott = {nyers for (t, nyers, ok) in ep.norm_jelentes
+                         if t == 'bsb' and ok.startswith(('bizonytalan:', 'ütközés:'))}
+
+    def _helyen(self, igehely, step, mod, nevek):
+        self.assertEqual((self.hely.get(igehely), self.mod.get(igehely)), (step, mod), igehely)
+        for hu, en in nevek:
+            self.assertIn(hu, self.karoli[igehely])
+            self.assertIn(en, self.szo[igehely])
+
+    def test_kjv_szamozasu_fejezetek(self):
+        self._helyen('1Krón 6:1', '1Ch.6.1', 'kjv_szamozas', [('Gerson', 'Gershon'), ('Mérári', 'Merari')])
+        self._helyen('Neh 10:1', 'Neh.10.1', 'kjv_szamozas', [('Nehémiás', 'Nehemiah'), ('Sédékiás', 'Zedekiah')])
+        self._helyen('1Krón 12:10', '1Ch.12.10', 'kjv_szamozas', [('Mismanna', 'Mishmannah'), ('Jirméja', 'Jeremiah')])
+        self._helyen('3Móz 6:1', 'Lev.6.1', 'kjv_szamozas', [('Mózesnek', 'Moses')])
+
+    def test_a_javitas_elott_rossz_helyre_kerult_12_vers(self):
+        # a 12 vers mind a KJV-számozás szerinti helyén; a korábbi téves célokon ma a saját versük áll
+        for parok in (
+                ('1Krón 6:1 1Ch.6.1', '1Krón 6:22 1Ch.6.22', '1Móz 32:28 Gen.32.28', '1Sám 21:5 1Sa.21.5',
+                 '2Kir 12:7 2Ki.12.7', '2Krón 2:4 2Ch.2.4', '2Móz 22:11 Exo.22.11', '3Móz 6:1 Lev.6.1',
+                 '5Móz 23:3 Deu.23.3', 'Neh 7:70 Neh.7.70', 'Neh 7:71 Neh.7.71', 'Préd 5:4 Ecc.5.4'),
+                ('1Krón 6:16 1Ch.6.16', '1Krón 6:37 1Ch.6.37', '1Móz 32:27 Gen.32.27', '1Sám 21:4 1Sa.21.4',
+                 '2Kir 12:6 2Ki.12.6', '2Krón 2:5 2Ch.2.5', '2Móz 22:12 Exo.22.12', '3Móz 6:8 Lev.6.8',
+                 '5Móz 23:2 Deu.23.2', 'Neh 7:72 Neh.7.72', 'Préd 5:5 Ecc.5.5')):
+            for par in parok:
+                igehely, step = par.rsplit(' ', 1)
+                with self.subTest(igehely=igehely):
+                    self.assertEqual((self.hely.get(igehely), self.mod.get(igehely)), (step, 'kjv_szamozas'))
+
+    def test_heber_szamozasu_fejezetek(self):
+        self._helyen('1Sám 24:1', '1Sa.24.1', 'mt_tabla', [('Engedi', 'En-gedi')])
+        self._helyen('4Móz 30:2', 'Num.30.3', 'mt_tabla', [('fogadást', 'vow')])
+
+    def test_egy_karoli_versre_legfeljebb_egy_bsb_vers(self):
+        self.assertEqual({k: v for k, v in self.helyek.items() if len(v) > 1}, {})
+
+    def test_a_kihagyott_versek(self):
+        self.assertEqual(self.kihagyott, {
+            'Ecc.2.25', 'Hos.11.11', 'Hos.12.1', 'Hos.2.1', 'Isa.64.1', 'Isa.9.19', 'Job.17.1', 'Job.36.33',
+            'Num.30.1', 'Num.30.2', 'Pro.12.1', 'Psa.145.13'})
+
+
 class Normalizalas(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
