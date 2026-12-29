@@ -331,6 +331,8 @@ class BsbOr(unittest.TestCase):
                     'Jób 16:22\t16:22\t\tKJV\tszamlalas\t\n'
                     'Jób 17:1\t17:2\t17:2\tKEZI\tszoveg_osszevetes_f117\t\n'
                     'Jób 17:2\t17:3\t17:3\tKEZI\tszoveg_osszevetes_f117\t\n')
+        with open(os.path.join(g, 'konkordancia', 'KJV_karoli_elhelyezes.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('konyv\tkjv_vers\tkaroli_vers\tkaroli_szovegresz\tmegjegyzes\n')
         with open(os.path.join(g, 'konkordancia', 'BSB_Strongs.tsv'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('Igehely\tSzósorszám\tStrong-szám\tAngol szó\tMorfológiai kód\tAngol szó állapota\tSzámozás\n')
             for ig, st, sz in (('Job.16.22', 'H8141', 'mt'), ('Job.17.1', 'H8141', 'ellenorizetlen'),
@@ -353,6 +355,21 @@ class BsbOr(unittest.TestCase):
         self.assertTrue(ok[0][1].startswith('bizonytalan:'))
         szam = {r[0]: r[4] for r in tablak['vers_szamozas']}
         self.assertEqual(szam, {'Jób 16:22': 'mt', 'Jób 17:1': 'mt', 'Jób 17:2': 'mt'})
+
+    def test_kjv_szamozasu_fejezet_a_tartalom_szerint(self):
+        # a 6. fejezet BSB-kulcsa KJV-szám: a formulás 6:1 mindkét célhoz illik, a 6:2 csak a KJV szerintihez
+        tahot = {'3Móz 6:1': {'H1', 'H2'}, '3Móz 6:2': {'H3', 'H4'}, '3Móz 6:8': {'H1', 'H2'}, '3Móz 6:9': {'H5', 'H6'},
+                 '1Móz 2:1': {'H7'}, '1Móz 2:2': {'H8'}}
+        jeloltek = {('3Móz', '6:1'): ('3Móz 6:8', '3Móz 6:1', {'H1', 'H2'}),
+                    ('3Móz', '6:2'): ('3Móz 6:9', '3Móz 6:2', {'H3', 'H4'}),
+                    ('1Móz', '2:1'): ('1Móz 2:2', '1Móz 2:1', {'H8'})}
+        self.assertEqual(S.bsb_kjv_fejezetek(jeloltek, tahot), {('3Móz', '6')})
+
+    def test_kjv_fejezet_egyenlosegnel_es_azonos_celnal_mt(self):
+        tahot = {'A 1:1': {'H1'}, 'A 1:2': {'H1'}}
+        self.assertEqual(S.bsb_kjv_fejezetek({('A', '1:1'): ('A 1:1', 'A 1:2', {'H1'})}, tahot), set())
+        self.assertEqual(S.bsb_kjv_fejezetek({('A', '1:1'): ('A 1:1', 'A 1:1', set())}, tahot), set())
+        self.assertEqual(S.bsb_kjv_fejezetek({('A', '1:1'): ('A 9:9', 'A 1:2', set())}, tahot), set())
 
     def test_utkozes_mind_kimarad(self):
         tahot = {'Péld 12:1': {'H1', 'H2'}}
