@@ -1,4 +1,4 @@
-* **ÚJ (F214, 2026-12-29) — N-F241uvk: nyolc összevont Károli-vers mellett a Berean (BSB) csak a vers egyik felét adja, és az olvasó ezt nem jelzi.** A Károli ezekben két verset von össze; az adatbázisba csak az egyik BSB-vers kerül, a másikat a tartalmi őr (`bsb_bizonytalan`) kihagyja. Az olvasó így félrevezet: a fél angol vers teljesnek látszik. Hat eset régi, kettő (Jób 36:33, Ézs 64:1) a #1553-mal jelenik meg; előtte ott nem volt angol szöveg.
+- **N-F241uvk** — (F214, 2026-12-29) **nyolc összevont Károli-vers mellett a Berean (BSB) csak a vers egyik felét adja, és az olvasó ezt nem jelzi.** A Károli ezekben két verset von össze; az adatbázisba csak az egyik BSB-vers kerül, a másikat a tartalmi őr (`bsb_bizonytalan`) kihagyja. Az olvasó így félrevezet: a fél angol vers teljesnek látszik. Hat eset régi, kettő (Jób 36:33, Ézs 64:1) a #1553-mal jelenik meg; előtte ott nem volt angol szöveg.
 
   | Károli-vers | megvan | hiányzik | a hiányzó rész |
   |---|---|---|---|
