@@ -2,7 +2,7 @@
 
 **A szerkesztő szava:** „Előbb a Berean. Javítom a Berean-versek helyét, utána egyetlen csere; a KJV-versek addig várnak” (a szerkesztő, 2026-12-29, chat). Mért eredmény: a 21 695 BSB-versből 21 683 kerül a helyére; a javítás előtt 21 042 került volna be, ebből 12 rossz Károli-vershez.
 
-*modell: claude-opus-5-6 · ág: `claude/bsb-versek-helye` · alap: `e500e14ca` · brief nélkül, a szerkesztő közvetlen kérésére*
+*modell: claude-opus-5-6 · ág: `claude/bsb-versek-helye` · alap: `e500e14ca` · brief: a kapitány session-jegyzete (`BSB_ELHELYEZES_brief.md`, a repóban nincs), a szerkesztő közvetlen kérésére*
 
 ## 1. Az ok
 
@@ -19,13 +19,13 @@ A `BSB_Strongs.tsv` versszáma nem egységesen héber (MT): az `ellenorizetlen` 
 | elhelyezett BSB-vers | 21 422 | 21 042 | 21 683 |
 | `bsb` sor | 275 167 | 269 891 | 278 057 |
 
-A 2026-12-13-i adatbázishoz képest: elveszett 0, más helyre került 0, új 261. A javítás előttihez képest 12 vers kerül vissza a helyére, a többi tábla sorszáma nem változik (a jelentés- és a meta-tábla kivételével).
+A 2026-12-13-i adatbázishoz képest: elveszett 0, más helyre került 0, új 261. A javítás előttihez képest 12 vers kerül vissza a helyére, a többi tábla sorszáma nem változik (a jelentés- és a meta-tábla kivételével); a `vers_szamozas` 623 sorában a `szamozas` és a `szamozas_forras` értéke `nincs_adat` helyett kitöltött.
 
 *proveniencia: scope=pardes.db teljes építés, `bsb` tábla | forras=eszkozok/sqlite_epit.py --mod teljes, három adatbázis összevetve | ts=2026-12-29*
 
 ## 4. Nem fedi
 
-- 12 vers továbbra is kimarad, jelentéssorral: Préd 2:25, Hós 2:1, 11:11, 12:1, Ézs 9:19, 64:1, Jób 17:1, 36:33, Péld 12:1, 4Móz 30:1–2, Zsolt 145:13 (BSB-számok). A Károliban összevont vagy a tartalmi küszöböt el nem érő versek.
+- 12 vers továbbra is kimarad, jelentéssorral: Préd 2:25, Hós 2:1, 11:11, 12:1, Ézs 9:19, 64:1, Jób 17:1, 36:33, Péld 12:1, 4Móz 30:1–2, Zsolt 145:13 (BSB-számok). Tíz a tartalmi küszöböt nem éri el (részben a Károliban összevont versek miatt). A 4Móz 30:1–2 ütközés miatt marad ki: mindkettő a Károli 4Móz 30:1-re esne; a Num.30.2 oda való (illeszkedés 1,00), a Num.30.1 tartalma szerint a KJV 29:40. A 2026-12-13-i adatbázisban is mind a 12 hiányzott.
 - A BSB továbbra is 36 könyv; a hiányzó könyvek (2Sám, Ezsd, Dán, Újszövetség) nem tárgya a javításnak.
 - Az olvasó a fő `pardes.db` újraépítése után mutatja a változást.
 
@@ -33,7 +33,7 @@ A 2026-12-13-i adatbázishoz képest: elveszett 0, más helyre került 0, új 26
 
 - A két számozás 105 fejezetben ad más Károli-verset: 35 fejezet a KJV-t követi, 70 a hébert. Az 1601 szavazó versből egy sem illik jobban a nem választott célhoz, tehát fejezeten belüli váltás nincs; három vers mindkét célhoz egyformán illik (3Móz 6:1, 4Móz 17:1, Ez 21:1; BSB-számok).
 - Döntetlen fejezet nincs. A legszorosabb kettő (az illeszkedések összege, héber : KJV): Neh 7, 1,6 : 4,0 (4 szavazó vers) és 4Móz 30, 16,0 : 6,4 (16 vers). Hat fejezetben egyetlen vers szavaz (Jób 17, 37, Péld 12, Én 6, Ézs 8, Hós 13), mindegyik egyoldalúan.
-- A 261 új versből 33-at a Károli szövegével összevetve (mind a 17 érintett fejezetből): mind a helyén áll. A Jób 36:33 Károli-vers két verset von össze, a BSB 37:1 ennek csak a második felét adja (illeszkedés 0,60).
+- A 261 új versből 33-at a Károli szövegével összevetve (mind a 17 érintett fejezetből): mind a helyén áll. Két új vers csak félig jelenik meg, mert a Károli-vers két verset von össze: a Jób 36:33 mellett csak a BSB 37:1 áll (illeszkedés 0,60), az Ézs 64:1 mellett csak a BSB 64:2 (0,69). Hét további összevont Károli-versnél már a 2026-12-13-i adatbázisban is csak egy BSB-vers állt (4Móz 29:39, Hós 1:11, Jób 16:22, Préd 2:26, Péld 11:31, Zsolt 13:6, Ézs 9:20); az olvasó ezt nem jelzi.
 - A 2026-12-13-i adatbázisban is meglévő 21 422 vers angol szavai és Strong-számai változatlanok.
 
 *proveniencia: scope=BSB_Strongs.tsv, TAHOT_kivonat.tsv, Karoli_versmegfeleltetes.tsv, pardes.db (2026-12-13 és a javított próbaépítés) | forras=a `bsb_kjv_fejezetek` és a `bsb_bizonytalan` futtatása a teljes táblákon; a minta összevetése olvasással (manual) | ts=2026-12-29*
