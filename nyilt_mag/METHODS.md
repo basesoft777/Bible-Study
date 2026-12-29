@@ -54,7 +54,7 @@ correction are described in section 1 of `KNOWN_ISSUES.md`.
 
 A search hit never becomes an occurrence directly: every candidate receives a decision with a rationale. An accepted
 candidate goes into `elofordulasok.tsv`, the rationale of the decision into `beepitesi_dontesek.tsv` (254 rows).
-A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (73 reasons) and a rationale.
+A rejected candidate goes into `kizarasok.tsv`, with an exclusion reason (74 reasons) and a rationale.
 
 Of the exclusion rows, 459 concern a single passage each. 176 rows are summary rows: each stands for
 a group whose verses were all rejected for the same reason. The 4,154 verses of the groups are listed in
@@ -125,7 +125,7 @@ Column names and values are Hungarian; English parallel columns stand next to th
 - **Closed values:** next to every closed-vocabulary column, `…_en`, with the edited English label of the codebook.
 - **Free text** (rationale, function, the definition of the motif, the decision log): an `…_en` parallel field, a
   **machine translation** (mainly `claude-sonnet-5-5`; in a few cells `claude-opus-5-5`, `claude-opus-5-6`). The `forditas_modja` column of the row names the model and states any gap
-  (the translation is missing wholly or in part in 636 rows).
+  (the translation is missing wholly or in part in 640 rows).
 
 ## 9. Licence filtering
 

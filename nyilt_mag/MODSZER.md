@@ -52,7 +52,7 @@ használja. A nyílt adatmag maga nem tartalmaz kereszthivatkozás-adatot; a hib
 
 Keresési találatból nem lesz közvetlenül előfordulás: minden jelöltről döntés születik, indoklással. A felvett
 jelölt az `elofordulasok.tsv`-be kerül, a döntés indoklása a `beepitesi_dontesek.tsv`-be (254 sor). Az
-elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (73 ok) és indoklással.
+elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (74 ok) és indoklással.
 
 A kizárás-sorok közül 459 egy-egy helyről szól. 176 sor összesítő: egy csoportot képvisel,
 amelynek minden versét ugyanabból az okból utasítottuk el. A csoportok 4 154 versét a
@@ -122,7 +122,7 @@ Az oszlopnevek és az értékek magyarok; mellettük angol párhuzamos oszlopok 
   címkéjével.
 - **Szabad szöveg** (indoklás, funkció, a motívum meghatározása, a döntésnapló): `…_en` párhuzamos mező, **gépi
   fordítás** (főként `claude-sonnet-5-5`; kis részben `claude-opus-5-5`, `claude-opus-5-6`). A sor `forditas_modja` oszlopa megnevezi a modellt, és kimondja a hiányt
-  (636 sorban hiányzik a fordítás teljesen vagy részben).
+  (640 sorban hiányzik a fordítás teljesen vagy részben).
 
 ## 9. Licencszűrés
 

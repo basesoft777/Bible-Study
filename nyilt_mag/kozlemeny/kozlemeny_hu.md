@@ -8,7 +8,7 @@ adatrétegét. Ez az adat nemcsak azt rögzíti, hol fordul elő egy motívum, h
 
 **Mi van benne.** 9 motívum, köztük , összesen 251 előfordulással. Minden előfordulás a héber
 vagy a görög szöveg egy szaván áll, és mellette ott van a Károli-fordítás megfelelő szava. A kizárások ugyanilyen
-részletesek: 459 egyenként eldöntött hely és 4 154 csoportban elutasított vers, 73 okkal és
+részletesek: 459 egyenként eldöntött hely és 4 154 csoportban elutasított vers, 74 okkal és
 indoklással.
 
 **Hogyan.** Minden motívum négy kérdéssel indul, és a legfontosabb közülük az, hogy mi az a legkisebb jegy, amely

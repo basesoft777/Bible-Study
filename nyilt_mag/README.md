@@ -25,7 +25,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 | `vitatott_forrasok.tsv` | the peer-reviewed literature on the disputed points (bibliographic data) | 9 |
 | `sblgnt_apparatus.tsv` | the critical apparatus of the SBL Greek New Testament for the New Testament passages | 58 |
 | `forrasok_es_licencek.tsv` | the project's source inventory: licence and role in the package | 65 |
-| `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 459 |
+| `kodkonyv.tsv` | description of the columns, values and codes (Hungarian and English) | 460 |
 | `KODKONYV.md` | the same in readable form |  |
 | `cc_by_sa_reteg/szemantikai_domenek.tsv` | semantic domains (UBS SDBH/SDGNT), **separate licence: CC BY-SA 4.0** | 231 |
 | `cc_by_sa_reteg/OLVASSEL.md` | licence and attribution of the separate layer |  |
@@ -41,7 +41,7 @@ An open dataset of biblical motifs: the defining and excluding features of the m
 
 - 9 motifs. Closed releases: 0; earlier processing, being rewritten: 9, and their data stay in the package (`motivumok.tsv`, `feldolgozasi_allapot`).
 - 251 occurrences and 254 inclusion decisions.
-- 635 exclusion rows with 73 reasons: 459 passages decided one by one, and 176 summary rows standing for 4,154 verses.
+- 635 exclusion rows with 74 reasons: 459 passages decided one by one, and 176 summary rows standing for 4,154 verses.
 - 86 relations between passages, 4 relations between motifs, 40 public editorial decisions.
 - In the echo layer: 231 counterparts, 14 witnesses, 9 disputed points and 58 apparatus notes.
 
@@ -61,7 +61,7 @@ Three questions, step by step, on the motif `HAMART-001`. The numbers in the ans
 ### 2. Why is 1Móz 9:25 not included?
 
 1. Open `kizarasok.tsv` and filter on `motivum_azonosito` = `HAMART-001` and `igehely` = `1Móz 9:25` (`jelolt_tipus` = `elofordulas`).
-2. The `kizaras_oka` column: "emberi átkozódás, nem a genezisi lánc folytatása". The `indoklas` column states the reason in full.
+2. The `kizaras_oka` column: "átkozódás vagy átok-szó más értelemben, nem a genezisi lánc folytatása". The `indoklas` column states the reason in full.
 3. The `dontesek` column (`NYD-010`) is the public identifier of the decision; its text is in `dontesnaplo.tsv`.
 
 ### 3. Was every place where the words of the motif occur examined?
