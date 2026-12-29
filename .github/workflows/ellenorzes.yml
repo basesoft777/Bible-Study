@@ -48,14 +48,20 @@ jobs:
       # F218a (6. ellenorzes E1): az uj lapgenerator regresszios mercejenek hash-ore. Csak akkor fut, ha a valtozas a mercenek
       # bemenetet (a naplok/F218_referencia.tsv bármely utvonalat), a lapgeneratort vagy a merceje fajljait erinti (hash_or_kapu.py).
       # Az F217 ELOTT all: az F217 a munkafaban felulirja a lapokat, az or pedig a commitolt lapot veti ossze a mercevel (F241-KI21).
+      # A lepes maga nem bukik (kulonben az F217 es az E2-E37 kimaradna): a kodot outputba irja, a job VEGEN a
+      # "F218 merce hash-or eredmenye" lepes bukik, ha a kod nem 0 vagy az or nem futott le.
       # Csak PR-on: a main-re futo push-esemenyen a merce a szamkiosztas utan elavulhat (DONTESEK.md), ott nem bukhat.
       - name: F218 merce hash-or (az uj lapgenerator regresszios mercejenek bemenetei)
+        id: hashor
         if: always() && github.event_name == 'pull_request'
         run: |
           set +e
           python eszkozok/lapgen/hash_or_kapu.py --valtozott-lista valtozott_fajlok.txt
           K1=$?
-          if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA"; exit 1; fi
+          echo "kilepes=$K1" >> "$GITHUB_OUTPUT"
+          echo "F218 merce hash-or kilepes: $K1"
+          if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA (a job vegen a zaro lepes bukik)"; fi
+          exit 0
 
       # F217: a generalt nezeteket (lap, marker-blokkok, nyilt mag) a main-en az Action irja; itt a runner munkapeldanyan
       # ideiglenesen generalodnak (nem commitol), es a lemezt olvaso kapuk (E29, E38, E39, E1) mar a friss nezeten futnak.
@@ -177,6 +183,18 @@ jobs:
             head -c 400000 proza_allitas_kapu.md
           } >> "$GITHUB_STEP_SUMMARY"
           if [ $K1 -ne 0 ]; then head -c 20000 proza_allitas_kapu.md; echo "E41 HIBA"; exit 1; fi
+
+      # F218a: a hash-or itelete (az or a job elejen fut, l. ott). Ures kod = az or nem futott le: az is bukas.
+      - name: F218 merce hash-or eredmenye (bukas, ha az or nem 0 vagy nem futott le)
+        if: always() && github.event_name == 'pull_request'
+        env:
+          HASHOR_KILEPES: ${{ steps.hashor.outputs.kilepes }}
+        run: |
+          if [ "$HASHOR_KILEPES" != "0" ]; then
+            echo "F218 merce hash-or HIBA (kilepes: ${HASHOR_KILEPES:-nem futott le})"
+            exit 1
+          fi
+          echo "F218 merce hash-or RENDBEN."
 
   # E1 (eszkozok/ellenoriz.py --study) -- a friss generalt nezeten
   e1:
