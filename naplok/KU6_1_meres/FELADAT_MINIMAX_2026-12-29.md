@@ -26,10 +26,10 @@ def tobbsoros(elso,  # ok: DT933
 ## Mi a jó hivatkozás
 | Azonosító | Hol áll a szövege |
 |---|---|
-| `DT933`, `DT-F241dnm` | `DONTESEK.md` (egy sor egy döntés), `dontesek/uj/`; átszámozás: `adat/szamkiosztas_naplo.tsv` |
+| `DT933`, `DT1370` | `DONTESEK.md` (egy sor egy döntés), `dontesek/uj/`; átszámozás: `adat/szamkiosztas_naplo.tsv` |
 | `D55` | `naplok/F241_IRANYITAS.md`, `### D…` szakasz |
 | `KI23.26`, `KU6.1` | `adat/terv_taskok.tsv`, `adat/terv_lepesek.tsv` |
-| `N243`, `N-F218r` | `NYITOTT_FELADATOK.md`, `nyitott/uj/` |
+| `N243`, `N209` | `NYITOTT_FELADATOK.md`, `nyitott/uj/` |
 | `GK-27` | `F218_GENERATOR_UJ_A_BRIEF.md`, `naplok/F218_GENERATOR_TERKEP_SPEC_2026-11-13.md` |
 | `#1317` | beolvadt PR, amely ezt a fájlt módosította |
 

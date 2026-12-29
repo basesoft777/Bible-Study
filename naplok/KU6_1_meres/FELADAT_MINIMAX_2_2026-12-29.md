@@ -36,7 +36,7 @@ def tobbsoros(elso,  # ok: DT123
 | 1. | `DT123`, `DT-F241abc` | `DONTESEK.md` (egy sor egy döntés), `dontesek/uj/`; átszámozás: `adat/szamkiosztas_naplo.tsv` |
 | 1. | `D12` | `naplok/F241_IRANYITAS.md`, `### D…` szakasz |
 | 2. | `KI12.3`, `KU12.3` | `adat/terv_taskok.tsv`, `adat/terv_lepesek.tsv` |
-| 2. | `N123`, `N-F241a` | `NYITOTT_FELADATOK.md`, `nyitott/uj/` |
+| 2. | `N123`, `N248` | `NYITOTT_FELADATOK.md`, `nyitott/uj/` |
 | 2. | `GK-12` | `F218_GENERATOR_UJ_A_BRIEF.md`, `naplok/F218_GENERATOR_TERKEP_SPEC_2026-11-13.md` |
 | 2. | `F241-K12` (mindig előtaggal) | `naplok/F241_IRANYITAS.md`, `F241-K…` táblasor |
 | 3. | `#123` | beolvadt PR, amely ezt a fájlt módosította |
