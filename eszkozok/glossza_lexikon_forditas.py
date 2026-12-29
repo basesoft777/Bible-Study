@@ -5,11 +5,16 @@ eszkozok/glossza_lexikon_forditas.py -- F121 GLOSSZA_FORDITAS (DT-F121c: a #140 
 a lexikonoldalak "(forditasra var)" jelolesu szotari egysegeinek listaja es rogzitese.
 
   lista --id ISTENTISZT-001 [--kimenet <repon kivuli konyvtar>] [--ki <lista.tsv>]
-      A generator sajat forditas_ehhez() hivasait naplozza egy repon kivuli lexikon-renderben, igy a
+      A generator sajat forditas-keresesit (regi: forditas_ehhez; atallt motivum: lapgen Forditasok) naplozza egy
+      repon kivuli lexikon-renderben, igy a
       kulcs es a forrasszoveg pontosan az, amit a lap keres. F203 (N-F12e): a hianyzo kulcs a renderben egyedi
       jelolot kap, es csak az a kulcs kerul a listara, amelynek jeloloje a renderelt lapon all (a lapon tenylegesen
       forditatlan egyseg; a mas forrasbol -- pl. a bdb_szakasz_hu.tsv-bol -- magyarul allo vagy a lapra nem kerulo
-      hivas nem hiany). Kimenet: a --ki, kulonben <kimenet>/F121_GLOSSZA_FORDITAS_lista.tsv (a repoba csak
+      hivas nem hiany). Atallt motivumnal (uj generator) csak a B14 (adat/forditasok.tsv) keresese figyelt, a lapra
+      kerules nem merheto, ezert minden hianyzo kereses a listara kerul; az `elavult` allapotu forditas nem kesz: kulon
+      szamolva, `elavult` allapottal all a listan. Nem figyelt, ezert a 0 hianyzo NEM jelent teljesen magyar lapot: a BDB
+      magyar szovege (B18, adat/bdb_szakasz_hu.tsv), a heber szavak rovid jelentese (B15, adat/glosszak_heber_hu.tsv) es a
+      Nave-temak magyar neve (B71, adat/nave_tema_hu.tsv); ezt a futas is mindig kiirja. Kimenet: a --ki, kulonben <kimenet>/F121_GLOSSZA_FORDITAS_lista.tsv (a repoba csak
       kifejezett --ki-vel ir); ha a lap nem renderelodott (pl. nincs res_forras-sora), megall.
   A forrasszoveg-feloldo (forras_szoveg) a 13. szabaly (ellenoriz.py) forrasa is: egy feloldo, nem ket masolat.
 
@@ -17,6 +22,7 @@ Olvasas split('\\t')-bel (CLAUDE.md: a csv modul tilos).
 """
 import sys
 import os
+import re
 import hashlib
 import tempfile
 
@@ -29,6 +35,11 @@ GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KONKORDANCIA = os.path.join(GYOKER, 'konkordancia')
 LISTA_NEV = 'F121_GLOSSZA_FORDITAS_lista.tsv'      # F203: a render könyvtárában (repón kívül), hacsak a --ki mást nem mond
 JELOLO = '⟦GLF:%d⟧'                                 # F203: a hiányzó kulcs helye a renderben (csak a lista futásában)
+ELAVULT = 'elavult'                                 # az új generátor útján a jelölő helyén: van fordítás, de elavult
+KORLAT_UJ = ('  uj generator, a lista korlátja: csak a B14 (adat/forditasok.tsv) keresése figyelt, és a lapra kerülés nem '
+             'mérhető (minden hiányzó keresés a listán áll). NEM figyelt: a BDB magyar szövege (B18, '
+             'adat/bdb_szakasz_hu.tsv), a héber szavak rövid jelentése (B15, adat/glosszak_heber_hu.tsv), a Nave-témák '
+             'magyar neve (B71, adat/nave_tema_hu.tsv).')
 DBH_JELENTESEK = os.path.join(KONKORDANCIA, 'UBS_DBH_jelentesek.tsv')
 FEJLEC = ['szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forras_hossz',
           'allapot', 'forrasszoveg']
@@ -206,8 +217,10 @@ def lista_keszit(motivum_id, kimenet):
     -> {kulcs: (van_forditas, jelolo)}; a hiányzó kulcs a fordítás helyett egyedi jelölőt kap (`JELOLO`), így a renderből
     kiolvasható, hogy a hiány a lapra került-e (F203, N-F12e)."""
     sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
-    import lexikon_general as lg
     import general
+    if general.lexikon_generator(motivum_id) == 'uj':
+        return lista_keszit_uj(motivum_id, kimenet)
+    import lexikon_general as lg
     hivasok = {}
     eredeti = lg.forditas_ehhez
 
@@ -230,6 +243,51 @@ def lista_keszit(motivum_id, kimenet):
     return hivasok
 
 
+def lista_keszit_uj(motivum_id, kimenet):
+    """Az új generátor (átállt motívum): a B14 (`forditasok.tsv`) keresésének egyetlen helye a
+    `lapgen.bemenet.ubs.Forditasok` (`forditas`, `nyers`); ezt csomagolja futásidőben, és munka módban rendereli a lapot
+    (kiadás módban a hiányzó fordítás BUKÁS). -> {kulcs: (van_forditas, None | ELAVULT)}: jelölő nincs, a lapra kerülés
+    nem mérhető, ezért minden hiányzó keresés a listára kerül; az `elavult` állapotú fordítás nem kész
+    (`(False, ELAVULT)`). A B14-en kívüli fordítás nem látszik itt (`KORLAT_UJ`)."""
+    from lapgen import fo as lapgen_fo
+    from lapgen.bemenet import ubs
+    import gepsor
+    talalt = {}
+
+    def jegyez(kulcs, rang):   # rang: 0 hiányzik, 1 elavult, 2 kész
+        # a Thayer-szakasz keresése kétszer fut (kitöltött és nullák nélküli szám): egy egység
+        n = tuple(re.sub(r'^([GH])0+(?=\d)', r'\1', x) for x in kulcs)
+        # a listára a találatot adó próba kulcsa kerül (a forditasok.tsv-ben így áll a sor); hiányzónál az elsőé
+        if n not in talalt or rang > talalt[n][1]:
+            talalt[n] = (kulcs, rang)
+
+    e_forditas, e_nyers = ubs.Forditasok.forditas, ubs.Forditasok.nyers
+
+    def forditas(self, szotar, strong_kod, entry_id, jelentes_szam, mezo, hely):
+        ki = e_forditas(self, szotar, strong_kod, entry_id, jelentes_szam, mezo, hely)
+        jegyez((szotar, strong_kod, entry_id, jelentes_szam, mezo),
+               0 if ki is None else 1 if e_nyers(self, szotar, strong_kod, entry_id, jelentes_szam, mezo)[1] == ELAVULT
+               else 2)
+        return ki
+
+    def nyers(self, szotar, strong_kod, entry_id, jelentes_szam, mezo):
+        ki = e_nyers(self, szotar, strong_kod, entry_id, jelentes_szam, mezo)
+        jegyez((szotar, strong_kod, entry_id, jelentes_szam, mezo),
+               0 if not (ki and ki[0]) else 1 if ki[1] == ELAVULT else 2)
+        return ki
+
+    ubs.Forditasok.forditas, ubs.Forditasok.nyers = forditas, nyers
+    try:
+        with gepsor.Sor('glossza_lexikon_forditas.py lista --id %s (%s)' % (motivum_id, GYOKER), fej_kotes=False):
+            kod = lapgen_fo.futtat(GYOKER, motivum_id, kimenet, 'munka')
+    finally:
+        ubs.Forditasok.forditas, ubs.Forditasok.nyers = e_forditas, e_nyers
+    if kod != 0:
+        raise SystemExit('a lap nem renderelodott (%s): az uj generator %d koddal allt le -- a lista nem keszult'
+                         % (motivum_id, kod))
+    return {kulcs: (rang == 2, ELAVULT if rang == 1 else None) for kulcs, rang in talalt.values()}
+
+
 def render_szoveg(kimenet):
     """A render könyvtár szövegfájljai egybefűzve (a lista a jelölőket ebben keresi)."""
     ki = []
@@ -249,7 +307,7 @@ def latszo_hianyok(hivasok, szoveg):
     for kulcs, (van, jel) in sorted(hivasok.items()):
         if van:
             continue
-        (latszo if jel in szoveg else rejtett).append(kulcs)
+        (latszo if jel is None or jel == ELAVULT or jel in szoveg else rejtett).append(kulcs)
     return latszo, rejtett
 
 
@@ -283,11 +341,19 @@ def lista(motivum_id, kimenet=None, ki=None):
                 sor = list(kulcs) + ['', '', 'nincs_forras', '']
             else:
                 sor = list(kulcs) + [sha1(forras), str(len(forras)), 'hianyzik', forras.replace('\t', ' ')]
+            if hivasok[kulcs][1] == ELAVULT:
+                sor[FEJLEC.index('allapot')] = ELAVULT
             f.write('\t'.join(sor) + '\n')
-    print('hianyzo egyedi egyseg a lapon: %d (a lapra nem kerulo vagy mas forrasbol magyarul allo hivas: %d; lista: %s; '
-          'render: %s)' % (len(kimeneti), len(rejtett), lista_ut, kimenet))
+    elavult = sum(1 for kulcs, _f in kimeneti if hivasok[kulcs][1] == ELAVULT)
+    print('hianyzo egyedi egyseg a lapon: %d; elavult forditas (nem kesz, a listan): %d (a lapra nem kerulo vagy mas '
+          'forrasbol magyarul allo hivas: %d; lista: %s; render: %s)'
+          % (len(kimeneti) - elavult, elavult, len(rejtett), lista_ut, kimenet))
+    import general
+    if general.lexikon_generator(motivum_id) == 'uj':
+        print(KORLAT_UJ)
     for kulcs, forras in kimeneti:
-        print(' ', kulcs, '' if forras is not None else '-- nincs forrasszoveg')
+        print(' ', kulcs, '-- elavult' if hivasok[kulcs][1] == ELAVULT else '',
+              '' if forras is not None else '-- nincs forrasszoveg')
     return kimeneti
 
 

@@ -76,7 +76,9 @@
 #     hallgatja el a hibat -- egy hibas FEJ-oldali futas melletti "nulla-diff"
 #     hamis biztonsagot adna.
 
+# pipefail: csoben (pl. python | tr) a hibas tag kilepokodja nem veszhet el -- elnyelt hiba hamis RENDBEN-t adna
 set -u
+set -o pipefail
 
 ALAP=""
 PARDES_DATUM=""
@@ -125,7 +127,8 @@ fi
 PARDES_DATUM="${PARDES_DATUM:-$(date +%Y-%m-%d)}"
 
 REPO_GYOKER="$(git rev-parse --show-toplevel)" || exit 2
-FEJ="$(git -C "$REPO_GYOKER" stash create 2>/dev/null)"
+# elbukott stash create mellett a HEAD-re esnenk vissza, es a munkafa modositasa meretlen maradna
+FEJ="$(git -C "$REPO_GYOKER" stash create)" || { echo "nulladiff: VEGZETES -- a git stash create elbukott" >&2; exit 2; }
 if [ -z "$FEJ" ]; then
     FEJ="$(git -C "$REPO_GYOKER" rev-parse HEAD)" || exit 2
 fi
@@ -160,11 +163,11 @@ kimenet = sys.stdout
 sys.stdout = io.StringIO()   # az oldal moduljainak sajat kiirasa nem keveredhet a sorokba
 import general
 atallt = tuple(getattr(general, 'ATALLT_MOTIVUMOK', ()))
-try:
+merheto = False
+# csak a modul HIANYA jelent nem merheto oldalt; a meglevo modul barmely hibaja (ImportError is) vegzetes
+if os.path.exists(os.path.join(gyoker, 'eszkozok', 'generalt_nezetek.py')):
     import generalt_nezetek as gn
     merheto = hasattr(gn, 'lexikon_general') and hasattr(gn, 'lap_fajlok')
-except ImportError:
-    merheto = False
 fagyott = set()
 tabla = os.path.join(gyoker, 'adat', 'lap_befagyasztas.tsv')
 if os.path.exists(tabla):
@@ -214,6 +217,21 @@ finally:
 PYEOF
 }
 
+allapot_teljes() {
+    # $1 = oldal gyokere, $2 = lap_allapot-kimenet: minden lapnak teljes (negymezos) sora kell, kulonben a lap
+    # merés es KIHAGYVA sor nelkul kiesne
+    local LAPFAJL ID
+    for LAPFAJL in "$1"/lexikon/*_TUDOMANYOS.md; do
+        [ -e "$LAPFAJL" ] || continue
+        ID="${LAPFAJL##*/}"
+        ID="${ID%_TUDOMANYOS.md}"
+        printf '%s\n' "$2" | awk -v id="$ID" '
+            $1 == id && NF == 4 && $2 ~ /^(uj|regi|uj-nem-merheto)$/ && $3 ~ /^(fagyott|szabad)$/ &&
+                $4 ~ /^(-|[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9])$/ { megvan = 1 }
+            END { exit !megvan }' || { echo "nulladiff: hianyzo vagy csonka allapotsor: $ID" >&2; return 1; }
+    done
+}
+
 mezo() {
     # $1 = lap_allapot-kimenet, $2 = ID, $3 = mezo sorszama; hianyzo lapnal ures
     printf '%s\n' "$1" | awk -v id="$2" -v n="$3" '$1 == id { print $n }'
@@ -227,10 +245,14 @@ kihagy() {
     KIHAGYOTT+=("$1")
 }
 
-ALLAPOT_ALAP="$(lap_allapot "$MUNKA/alap")" || { echo "nulladiff: VEGZETES -- az ALAP oldal lapallapota nem olvashato" >&2; exit 2; }
-ALLAPOT_FEJ="$(lap_allapot "$MUNKA/fej")" || { echo "nulladiff: VEGZETES -- a FEJ oldal lapallapota nem olvashato" >&2; exit 2; }
+ALLAPOT_ALAP="$(lap_allapot "$MUNKA/alap")" && allapot_teljes "$MUNKA/alap" "$ALLAPOT_ALAP" \
+    || { echo "nulladiff: VEGZETES -- az ALAP oldal lapallapota nem olvashato" >&2; exit 2; }
+ALLAPOT_FEJ="$(lap_allapot "$MUNKA/fej")" && allapot_teljes "$MUNKA/fej" "$ALLAPOT_FEJ" \
+    || { echo "nulladiff: VEGZETES -- a FEJ oldal lapallapota nem olvashato" >&2; exit 2; }
 
-for ID in $(printf '%s\n%s\n' "$ALLAPOT_ALAP" "$ALLAPOT_FEJ" | awk 'NF { print $1 }' | sort -u); do
+IDK="$(printf '%s\n%s\n' "$ALLAPOT_ALAP" "$ALLAPOT_FEJ" | awk 'NF { print $1 }' | sort -u)" \
+    || { echo "nulladiff: VEGZETES -- a lapok listaja nem allt ossze" >&2; exit 2; }
+for ID in $IDK; do
     GEN_A="$(mezo "$ALLAPOT_ALAP" "$ID" 2)"
     GEN_F="$(mezo "$ALLAPOT_FEJ" "$ID" 2)"
     # az egyik oldalon nem letezo lapot a diff maga mutatja
@@ -315,7 +337,9 @@ PYEOF
 }
 
 for CSERE in "${CSEREK[@]+"${CSEREK[@]}"}"; do
-    TALALAT="$(PYTHONIOENCODING=utf-8 csere_alkalmaz "$MUNKA/alap/lexikon" "$CSERE")"
+    TALALAT="$(PYTHONIOENCODING=utf-8 csere_alkalmaz "$MUNKA/alap/lexikon" "$CSERE")" \
+        || { echo "nulladiff: VEGZETES -- a '$CSERE' csere elbukott" >&2; exit 2; }
+    TALALAT="${TALALAT//$'\r'/}"
     echo "nulladiff: csere '$CSERE': $TALALAT találat (ALAP oldal)" >&2
     if [ -z "$TALALAT" ] || [ "$TALALAT" -eq 0 ]; then
         echo "nulladiff: VEGZETES -- a '$CSERE' csere 0 találatot adott (elavult engedély a --csere listában)" >&2
@@ -328,6 +352,12 @@ for ID in "${KIHAGYOTT[@]+"${KIHAGYOTT[@]}"}"; do
 done
 
 DIFF_KIMENET="$(diff -r "$MUNKA/alap/lexikon" "$MUNKA/fej/lexikon")"
+DIFF_KOD=$?
+# a diff 2-es kodja (hianyzo vagy olvashatatlan konyvtar) ures kimenettel is jarhat
+if [ "$DIFF_KOD" -gt 1 ]; then
+    echo "nulladiff: VEGZETES -- a diff elbukott (kod $DIFF_KOD)" >&2
+    exit 2
+fi
 if [ -z "$DIFF_KIMENET" ] && [ "${#KIHAGYOTT[@]}" -gt 0 ]; then
     echo "nulladiff: RESZLEGES -- a merheto lapok azonosak, de NINCS merve: ${KIHAGYOTT[*]}" >&2
     exit 3

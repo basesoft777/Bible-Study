@@ -47,7 +47,7 @@ Ha az osztály nem egyértelmű (pl. a próza egy adatból vett számot ismétel
    - a lap többi része ellen: nem mond ellent más blokknak, ugyanazt a fogalmat ugyanazzal a szóval nevezi, a kiejtés-szabály (`sablonok/PaRDeS_gyorsreferencia.md`) és a kerek próza (1/a: teljes mondat + „Funkció:”) érvényes marad; belső szakszó nem kerül bele.
 3. **Előnézet, éles írás nélkül:** a cserét egy repón kívüli ideiglenes könyvtárba írt TSV-be teszed (`forras	regi	uj`), és
    `python eszkozok/lap_javit_proba.py --id <ID> --csere <tmp>/csere.tsv --kimenet <tmp>/proba` —
-   ez a lapot a cserével és nélküle is legenerálja, lapdiffet és olvasói kapu-számot ad. Ha a `régi` nem pontosan egyszer áll a forrásban, a szkript megáll: bővítsd az idézetet.
+   ez a lapot a cserével és nélküle is legenerálja (kiadott lapnál a cserés előnézet munka módban készül, mert a kiadáshoz új átnézés kell), lapdiffet és olvasói kapu-számot ad. Ha a `régi` nem pontosan egyszer áll a forrásban, a szkript megáll: bővítsd az idézetet.
 4. **Írás csak jóváhagyás után.** A felhasználó erre a helyre mondott jóváhagyása után a forrásfájlban a cserét az `eszkozok/szoveg_csere.py` végzi, nem kézi Edit (a sorrend-szabály: `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`, „Állítás a versről — írás közben”); generált fájlt (`lexikon/`, `# GENERÁLT:` fejlécű fájl) soha.
 
 ### 3.b Adatsor

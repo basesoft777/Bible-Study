@@ -86,6 +86,16 @@ def lexikon_general(azon, kimenet, datum, gyoker):
 '''
 
 
+SZINTAKTIKAI_HIBA = 'def lexikon_general(:\n'
+
+# a kiolvaso 0 koddal, hianyos allapottal er veget
+CSONKA = """import os, sys
+sys.__stdout__.write(%r)
+sys.__stdout__.flush()
+os._exit(0)
+"""
+
+
 def bash_ut():
     """A git saját bash-e (Windowson a PATH `bash`-e a WSL-é lehet)."""
     if sys.platform == 'win32':
@@ -99,15 +109,17 @@ def bash_ut():
 
 
 class Nulladiff(unittest.TestCase):
-    def setUp(self):
-        self.repo = tempfile.mkdtemp(prefix='nd_teszt_')
-        self._git('init', '-q')
-        self._git('config', 'user.email', 'teszt@example.invalid')
-        self._git('config', 'user.name', 'teszt')
-        self._git('config', 'core.autocrlf', 'false')
+    @classmethod
+    def setUpClass(cls):
+        # egy kozos mini-repo: minden proba a sajat commitjaiban irja ujra a hamis generatorokat
+        cls.repo = tempfile.mkdtemp(prefix='nd_teszt_')
+        for args in (('init', '-q'), ('config', 'user.email', 'teszt@example.invalid'),
+                     ('config', 'user.name', 'teszt'), ('config', 'core.autocrlf', 'false')):
+            subprocess.run(('git',) + args, cwd=cls.repo, check=True, capture_output=True)
 
-    def tearDown(self):
-        shutil.rmtree(self.repo, ignore_errors=True)
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.repo, ignore_errors=True)
 
     def _git(self, *args):
         return subprocess.run(['git'] + list(args), cwd=self.repo, check=True, capture_output=True).stdout.decode()
@@ -118,9 +130,10 @@ class Nulladiff(unittest.TestCase):
         with open(ut, 'w', encoding='utf-8', newline='\n') as f:
             f.write(szoveg)
 
-    def _commit(self, atallt=('UJ-001',), regi='a', uj='a', bukik=False, belepes=True, fagyott=()):
+    def _commit(self, atallt=('UJ-001',), regi='a', uj='a', bukik=False, belepes=True, fagyott=(), nezetek=None):
         self._ir('eszkozok/general.py', HAMIS_GENERAL % {'atallt': tuple(atallt), 'regi': regi})
         self._ir('eszkozok/generalt_nezetek.py',
+                 nezetek if nezetek is not None else
                  HAMIS_NEZETEK % {'uj': uj, 'bukik': bukik} if belepes else '# meg nincs belepesi pont\n')
         self._ir('adat/lap_befagyasztas.tsv', 'id\tok\tdontes\tdatum\n' + ''.join('%s\to\td\t-\n' % a for a in fagyott))
         for azon in ('REGI-001', 'UJ-001'):
@@ -191,6 +204,29 @@ class Nulladiff(unittest.TestCase):
         alap = self._commit()
         self._commit(bukik=True)
         self.assertEqual(self._futtat(alap)[0], 2)
+
+    def _vegzetes(self, alap, oldal):
+        kod, ki, hiba = self._futtat(alap)
+        self.assertEqual((kod, ki), (2, ''), hiba)
+        self.assertIn('%s oldal lapallapota nem olvashato' % oldal, hiba)
+        self.assertNotIn('RENDBEN', hiba)
+
+    def test_fej_oldali_szintaktikai_hiba_vegzetes(self):
+        alap = self._commit()
+        self._commit(nezetek=SZINTAKTIKAI_HIBA)
+        self._vegzetes(alap, 'FEJ')
+
+    def test_alap_oldali_szintaktikai_hiba_vegzetes(self):
+        alap = self._commit(nezetek=SZINTAKTIKAI_HIBA)
+        self._commit()
+        self._vegzetes(alap, 'ALAP')
+
+    def test_ures_es_csonka_allapot_vegzetes(self):
+        for sorok in ('', 'REGI-001 regi szabad 2026-01-02\n', 'REGI-001 regi szabad 2026-01-02\nUJ-001 uj szabad 20'):
+            with self.subTest(sorok=sorok):
+                alap = self._commit()
+                self._commit(nezetek=CSONKA % sorok)
+                self._vegzetes(alap, 'FEJ')
 
 
 if __name__ == '__main__':
