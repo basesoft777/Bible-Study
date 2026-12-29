@@ -6,14 +6,18 @@ lap_javit_proba.py -- F123.LAPJAVIT (DT-F123f): a `/lap-javit <ID>` próza-javí
 A lap a kiadás belépési pontján át generálódik (`generalt_nezetek.lexikon_general`: a motívumnak megfelelő
 generátor), a commitolt lap dátumával, egy repón kívüli ideiglenes könyvtárba: `alap/` a repó gyökeréből (csere
 nélkül: bájtra a commitolt lap), `uj/` egy ideiglenes **tükör-gyökérből** (a repó munkafa-fájljainak valódi
-másolata, nem link), amelyben a javasolt cserék (forrásfájl, régi szöveg, új szöveg) a lap kézi forrásán
+másolata, nem link; a nem követett fájlok közül csak a lap kézi forrása, a cserében megnevezett fájl és a generátor
+bemeneti jegyzékének útjai), amelyben a javasolt cserék (forrásfájl, régi szöveg, új szöveg) a lap kézi forrásán
 érvényesülnek. A kettőt veti össze: a lap minden fájljának diffje és az olvasói kapu (`olvasoi_kapu.py`)
 BUKÁS/FIGYELMEZTETÉS-száma mindkét változaton. A repóban semmit nem ír, a tükör a végén törlődik; a forrás tényleges
 javítása a parancsban, a felhasználó jóváhagyása után történik (Edit), és utána a lap `generalt_nezetek.py --ir`-rel
 generálódik.
 
-Kiadott lapnál a próza cseréje után a kiadás módú jóváhagyás-kapu (GK-27) bukik (új szerzői átnézés kell). Ilyenkor
-a szkript ezt kimondja, és az `alap`/`uj` párt **munka módban** generálja (a tükör jegyzékében), hogy a diff látsszon.
+Kiadott lapnál a próza cseréje után a kiadás módú jóváhagyás-kapu (GK-27) bukik (új nézés kell). Ilyenkor (és csak
+ilyenkor) a szkript ezt kimondja, és az `alap`/`uj` párt **munka módban** generálja (a tükör jegyzékében), hogy a diff
+látsszon; minden más hibánál (a GK-27 git-hibáinál is) a generátor üzenetével, 2-es kóddal áll meg.
+
+A `--kimenet` és a `--jelentes` a repón, a git közös könyvtárán és a repó minden munkafáján kívül lehet csak.
 
 A csere-fájl TSV (`split('\\t')`), fejléc: `forras	regi	uj`; a `forras` repó-relatív út (pl.
 `motivumok/HODIT-001.md`, `tematikus_lezart/Rafaim_tematikus.md`). A `regi` pontosan egyszer forduljon elő a
@@ -23,11 +27,12 @@ nem egyértelmű. A héber/görög/magyar szöveg ezért fájlból jön, nem par
     python eszkozok/lap_javit_proba.py --id HODIT-001 --csere <tmp>/csere.tsv --kimenet <tmp>/proba
 
 Kilépési kód: 0 = az új változaton az olvasói kapu nem ad több BUKÁS-t, mint az alapon; 1 = több BUKÁS;
-2 = hiba (nem egyértelmű csere, repón belüli kimenet, a generátor hibakódja).
+2 = hiba (nem egyértelmű csere, repón belüli kimenet vagy jelentés, a generátor hibakódja).
 """
 
 import argparse
 import difflib
+import glob
 import io
 import os
 import shutil
@@ -48,12 +53,32 @@ import olvasoi_kapu as OK  # noqa: E402
 
 GYOKER = G.ROOT
 GK27 = 'GK-27'   # a kiadás módú jóváhagyás-kapu jele a generátor üzenetében
+UJ_NEZES = 'új nézés kell'   # a kapu elavult jóváhagyásra adott bukása (lapgen/szamitas/kolofon.py)
+RES_FORRAS = 'adat/res_forras.tsv'
 
 
 class GeneratorHiba(Exception):
     def __init__(self, kod, uzenet):
         Exception.__init__(self, 'a lapgenerátor hibával állt le (kód %s): %s' % (kod, uzenet.strip()[-800:]))
         self.kod, self.uzenet = kod, uzenet
+
+
+def uj_nezes_kell(uzenet):
+    """Igaz, ha a generátor az elavult jóváhagyás miatt bukott (a „GK-27” jelet a kapu git-hibái is viselik)."""
+    return any(GK27 in s and UJ_NEZES in s for s in uzenet.splitlines())
+
+
+def repo_gyokerek(gyoker):
+    """A könyvtárak, amelyek alá a próba nem írhat: a repó, a git közös könyvtára és a repó minden munkafája."""
+    def git(*a):
+        return subprocess.run(('git',) + a, cwd=gyoker, capture_output=True, check=True).stdout.decode('utf-8')
+    ki = [gyoker, os.path.join(gyoker, git('rev-parse', '--git-common-dir').strip())]
+    return ki + [s[len('worktree '):] for s in git('worktree', 'list', '--porcelain').splitlines()
+                 if s.startswith('worktree ')]
+
+
+def kimenet_engedett(ut, gyoker):
+    return all(G.helyi_kimenet_engedett(ut, t) for t in repo_gyokerek(gyoker))
 
 
 def csere_beolvas(ut):
@@ -94,12 +119,42 @@ def generalt_lap(kimenet, motivum_id, datum, gyoker):
     return ki
 
 
-def tukor_epit(gyoker, cel):
-    """A `gyoker` munkafájlainak (követett és nem ignorált) VALÓDI másolata a `cel` alá; a `.git` csak mutató a
-    repó git-könyvtárára (a generátor kiadás módban olvassa a történetet)."""
-    p = subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=gyoker,
-                       capture_output=True, check=True)
-    for r in sorted(set(p.stdout.decode('utf-8').split('\0'))):
+def _sorok(gyoker, rel):
+    """A repó egy `#`-megjegyzéses TSV-jének sorai szótárként; hiányzó fájlnál üres."""
+    ut = os.path.join(gyoker, *rel.split('/'))
+    if not os.path.isfile(ut):
+        return []
+    with io.open(ut, encoding='utf-8') as f:
+        sorok = [s.rstrip('\r\n') for s in f if s.strip() and not s.startswith('#')]
+    return [dict(zip(sorok[0].split('\t'), s.split('\t'))) for s in sorok[1:]]
+
+
+def bemeneti_utak(gyoker, motivum_id, cserelt):
+    """A nem követett fájlok közül a tükörbe kerülhetők: a lap kézi forrása, a cserében megnevezett fájlok és a
+    generátor bemeneti jegyzékének útjai (`;` több út, `<ID>` a motívum, `*` glob, `-` nem fájl)."""
+    ki = set(cserelt)
+    ki.add('motivumok/%s.md' % motivum_id)
+    ki.update(s.get('tanulmany', '') for s in _sorok(gyoker, RES_FORRAS)
+              if s.get('id') == motivum_id and s.get('forras') == 'tanulmany')
+    for s in _sorok(gyoker, GN.BEMENETI_JEGYZEK):
+        for minta in s.get('utvonal', '').split(';'):
+            minta = minta.strip().replace('<ID>', motivum_id)
+            if '*' in minta:
+                ki.update(os.path.relpath(t, gyoker).replace(os.sep, '/')
+                          for t in glob.glob(os.path.join(glob.escape(gyoker), *minta.split('/'))))
+            elif minta and minta != '-':
+                ki.add(minta)
+    return ki
+
+
+def tukor_epit(gyoker, cel, motivum_id, cserelt):
+    """A `gyoker` követett munkafájlainak, a nem követettek közül csak a `bemeneti_utak`-nak VALÓDI másolata a `cel`
+    alá; a `.git` csak mutató a repó git-könyvtárára (a generátor kiadás módban olvassa a történetet)."""
+    def ls(*a):
+        p = subprocess.run(('git', 'ls-files', '-z') + a, cwd=gyoker, capture_output=True, check=True)
+        return set(p.stdout.decode('utf-8').split('\0'))
+    utak = ls('--cached') | (ls('--others', '--exclude-standard') & bemeneti_utak(gyoker, motivum_id, cserelt))
+    for r in sorted(utak):
         forras = os.path.join(gyoker, *r.split('/'))
         if not r or not os.path.isfile(forras):
             continue
@@ -127,6 +182,14 @@ def munka_modra(tukor):
         f.write(b'\n'.join(sorok))
 
 
+def tukor_torol(t):
+    """A tükör törlése; ha nem sikerül, az útja figyelmeztetésként kiírva (a maradék nagy lehet)."""
+    try:
+        shutil.rmtree(t)
+    except OSError as e:
+        print('FIGYELEM: az ideiglenes tükör nem törlődött, töröld kézzel: %s (%s)' % (t, e), file=sys.stderr)
+
+
 def _ir(gyoker, tartalmak):
     for r, adat in tartalmak.items():
         with open(os.path.join(gyoker, *r.split('/')), 'wb') as f:
@@ -140,13 +203,12 @@ def lapok_general(motivum_id, datum, alap_dir, uj_dir, ujak):
 
     def uj_tukor():
         t = tempfile.mkdtemp(prefix='lapjavit_tukor_')
-        if not G.helyi_kimenet_engedett(t, GYOKER):
-            shutil.rmtree(t, ignore_errors=True)
-            raise ValueError('az ideiglenes könyvtár a repón belül van: %s' % t)
         try:
-            tukor_epit(GYOKER, t)
+            if not kimenet_engedett(t, GYOKER):
+                raise ValueError('az ideiglenes könyvtár a repón belül van: %s' % t)
+            tukor_epit(GYOKER, t, motivum_id, ujak)
         except BaseException:
-            shutil.rmtree(t, ignore_errors=True)
+            tukor_torol(t)
             raise
         return t
 
@@ -161,7 +223,7 @@ def lapok_general(motivum_id, datum, alap_dir, uj_dir, ujak):
             _ir(tukor, ujak)
             uj = generalt_lap(uj_dir, motivum_id, datum, tukor)
         except GeneratorHiba as e:
-            if GK27 not in e.uzenet:
+            if not uj_nezes_kell(e.uzenet):
                 raise
             megjegyzes = ('A kiadás módú jóváhagyás-kapu (%s) bukott: a csere után a lap csak új szerzői átnézéssel '
                           'adható ki. Az alap és az új változat ezért MUNKA módban készült (a kiadás mondatai '
@@ -179,7 +241,7 @@ def lapok_general(motivum_id, datum, alap_dir, uj_dir, ujak):
         return alap, uj, megjegyzes
     finally:
         if tukor:
-            shutil.rmtree(tukor, ignore_errors=True)
+            tukor_torol(tukor)
 
 
 def kapu(kimenet, motivum_id):
@@ -228,10 +290,16 @@ def main():
     ap.add_argument('--kimenet', required=True, help='repón KÍVÜLI ideiglenes könyvtár')
     ap.add_argument('--jelentes', help='a jelentés Markdown-fájlba (alapból <kimenet>/jelentes.md)')
     a = ap.parse_args()
-    if not G.helyi_kimenet_engedett(a.kimenet, GYOKER):
-        print('HIBA: a --kimenet csak a repón kívül lehet (CLAUDE.md: a --kimenet próbák ideiglenes könyvtárba)',
-              file=sys.stderr)
-        return 2
+    for nev, ut in (('--kimenet', a.kimenet), ('--jelentes', a.jelentes)):
+        try:
+            engedett = ut is None or kimenet_engedett(ut, GYOKER)
+        except (OSError, subprocess.CalledProcessError) as e:
+            print('HIBA: a %s útja nem ellenőrizhető: %s' % (nev, e), file=sys.stderr)
+            return 2
+        if not engedett:
+            print('HIBA: a %s csak a repón, a git közös könyvtárán és a repó munkafáin kívül lehet (CLAUDE.md: a '
+                  '--kimenet próbák ideiglenes könyvtárba): %s' % (nev, ut), file=sys.stderr)
+            return 2
     cserek = csere_beolvas(a.csere)
     hibak, ujak = csere_alkalmaz(cserek)
     if hibak:

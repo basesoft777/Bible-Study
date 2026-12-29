@@ -63,7 +63,8 @@ class LapJavit(Alap):
         self.ir(LAP, '<!-- GENERÁLT: proba | ts=2026-01-02 -->\nx\n'.encode('utf-8'))
         with open(os.path.join(ROOT, *GN.JEGYZEK.split('/')), 'rb') as f:
             self.ir(GN.JEGYZEK, f.read())
-        subprocess.run(['git', 'init', '-q'], cwd=self.gy, check=True)
+        self.git('init', '-q')
+        self.git('add', GN.JEGYZEK)
         if hasattr(LJ, 'GYOKER'):   # a régi kódon nincs: ott a `general.main` tiltása buktat
             self.cserel(LJ, 'GYOKER', self.gy)
         self.cserel(LG, 'ROOT', self.gy)
@@ -73,6 +74,8 @@ class LapJavit(Alap):
         self.hivasok = []
         self.gk27 = False
         self.kod = 0
+        self.tukor_hiba = None
+        self.tukorben = []
         self.cserel(GN, 'lexikon_general', self.hamis)
 
     def ir(self, rel, adat):
@@ -80,6 +83,9 @@ class LapJavit(Alap):
         os.makedirs(os.path.dirname(ut), exist_ok=True)
         with open(ut, 'wb') as f:
             f.write(adat)
+
+    def git(self, *args):
+        subprocess.run(('git', '-c', 'core.autocrlf=false', '-c', 'user.name=t', '-c', 'user.email=t@t') + args, cwd=self.gy, check=True)
 
     def olvas(self, gyoker, rel):
         with open(os.path.join(gyoker, *rel.split('/')), 'rb') as f:
@@ -90,6 +96,11 @@ class LapJavit(Alap):
         jegyzek = self.olvas(gyoker, GN.JEGYZEK)
         munka = b'--mod munka' in jegyzek
         self.hivasok.append((azon, datum, gyoker, forras, munka))
+        if gyoker != self.gy:
+            self.tukorben = sorted(os.path.relpath(os.path.join(g, n), gyoker).replace(os.sep, '/')
+                                   for g, _, fk in os.walk(gyoker) for n in fk)
+            if self.tukor_hiba and not munka:
+                return 1, self.tukor_hiba
         if self.kod:
             return self.kod, 'BUKÁS: valami'
         if self.gk27 and not munka and b'\xc3\xbaj' in forras:
@@ -100,11 +111,12 @@ class LapJavit(Alap):
             f.write(forras.replace(b'\r\n', b'\n'))
         return 0, ''
 
-    def futtat(self, forras=FORRAS):
+    def futtat(self, forras=FORRAS, jelentes=None, kimenet=None):
         csere = os.path.join(self.ki, 'csere.tsv')
         with io.open(csere, 'w', encoding='utf-8', newline='\n') as f:
             f.write('forras\tregi\tuj\n%s\tA régi mondat.\tAz új mondat.\n' % forras)
-        self.cserel(sys, 'argv', ['x', '--id', ID, '--csere', csere, '--kimenet', os.path.join(self.ki, 'p')])
+        argv = ['x', '--id', ID, '--csere', csere, '--kimenet', kimenet or os.path.join(self.ki, 'p')]
+        self.cserel(sys, 'argv', argv + (['--jelentes', jelentes] if jelentes else []))
         ki = io.StringIO()
         with contextlib.redirect_stdout(ki), contextlib.redirect_stderr(ki):
             kod = LJ.main()
@@ -143,6 +155,113 @@ class LapJavit(Alap):
         kod, ki = self.futtat('../kint.md')
         self.assertEqual(kod, 2)
         self.assertEqual(self.hivasok, [])
+
+
+    def elutasitva(self, **kw):
+        kod, ki = self.futtat(**kw)
+        self.assertEqual(kod, 2, ki)
+        self.assertEqual(self.hivasok, [])
+
+    def test_jelentes_a_repoban_elutasitva(self):
+        elotte = self.olvas(self.gy, LAP)
+        self.elutasitva(jelentes=os.path.join(self.gy, *LAP.split('/')))
+        self.assertEqual(self.olvas(self.gy, LAP), elotte)
+        self.assertFalse(os.path.exists(os.path.join(self.ki, 'p')))
+
+    def test_git_kozos_konyvtar_elutasitva(self):
+        kozos = os.path.join(self.tmp(), 'kozos.git')
+        self.git('init', '-q', '--separate-git-dir', kozos)
+        self.elutasitva(kimenet=os.path.join(kozos, 'proba'))
+        self.elutasitva(jelentes=os.path.join(kozos, 'config'))
+
+    def test_masik_munkafa_elutasitva(self):
+        masik = os.path.join(self.tmp(), 'masik')
+        self.git('commit', '-q', '-m', 'x')
+        self.git('worktree', 'add', '-q', masik)
+        self.elutasitva(kimenet=os.path.join(masik, 'proba'))
+        self.elutasitva(jelentes=os.path.join(masik, 'j.md'))
+
+    def test_tukor_nem_kovetett_fajlbol_csak_a_bemenet(self):
+        self.ir('adat/res_forras.tsv', ('# x\nid\tres\tfejlec\tforras\ttanulmany\n%s\tk\tK\ttanulmany\t'
+                                        'tematikus_lezart/kezi.md\n' % ID).encode('utf-8'))
+        self.ir(GN.BEMENETI_JEGYZEK, b'id\tutvonal\nB49\tnaplok/KIADAS_<ID>_lektor.md\nB51\tdontesek/uj/*.md ; -\n')
+        kell = ['tematikus_lezart/kezi.md', 'naplok/KIADAS_%s_lektor.md' % ID, 'dontesek/uj/a.md', FORRAS,
+                'motivumok/%s.md' % ID]
+        nem = ['pardes.db.uj', 'naplok/egyeb.md']
+        for r in kell[:3] + kell[4:] + nem:
+            self.ir(r, b'x')
+        kod, ki = self.futtat()
+        self.assertEqual(kod, 0, ki)
+        self.assertEqual([r for r in kell if r not in self.tukorben], [])
+        self.assertEqual([r for r in nem if r in self.tukorben], [])
+
+    def test_gk27_git_hiba_nem_indit_munka_modot(self):
+        self.tukor_hiba = '  BUKÁS (%s): GK-27: git log hiba (lap): fatal: rossz' % ID
+        kod, ki = self.futtat()
+        self.assertEqual(kod, 2, ki)
+        self.assertIn('git log hiba', ki)
+        self.assertNotIn('MUNKA módban', ki)
+        self.assertEqual([h[4] for h in self.hivasok], [False, False])
+
+    def test_generatorhiba_a_tukor_utan_torli_a_tukrot(self):
+        self.tukor_hiba = 'BUKÁS: valami'
+        kod, ki = self.futtat()
+        self.assertEqual(kod, 2, ki)
+        self.assertTrue(self.tukorben)
+        self.assertFalse(os.path.exists(self.hivasok[-1][2]), 'a tükör megmaradt')
+
+    def test_sikertelen_torles_kiirja_a_tukor_utjat(self):
+        valodi = shutil.rmtree
+
+        def zarolt(ut, ignore_errors=False, **kw):
+            if 'lapjavit_tukor_' not in ut:
+                return valodi(ut, ignore_errors, **kw)
+            self.addCleanup(valodi, ut, True)
+            if not ignore_errors:
+                raise PermissionError('zárolt')
+
+        self.cserel(shutil, 'rmtree', zarolt)
+        kod, ki = self.futtat()
+        self.assertEqual(kod, 0, ki)
+        self.assertIn('nem törlődött', ki)
+        self.assertIn(self.hivasok[-1][2], ki)
+
+
+class GlosszaLista(Alap):
+    KULCS = ('Thayer', 'G0026', 'G26', 'sz1', 'forditas_hu')
+
+    def lista(self, allapot):
+        def futtat(gyoker, azon, kimenet, mod):
+            f = ubs.Forditasok(types.SimpleNamespace(forrasszoveg=lambda *a: a[2]),
+                               {self.KULCS: ('van', ''), ('UBS_DBH', 'H2398', '1', '—', 'glosszak_hu'): ('van', allapot)})
+            f.nyers(*self.KULCS)
+            f.forditas('UBS_DBH', 'H2398', '1', '—', 'glosszak_hu', None)
+            with open(os.path.join(kimenet, 'lap.md'), 'w', encoding='utf-8') as lap:
+                lap.write('x')
+            return 0
+
+        self.cserel(lapgen_fo, 'futtat', futtat)
+        self.cserel(general, 'main', tilos)
+        self.cserel(gepsor, 'Sor', lambda *a, **k: contextlib.nullcontext())
+        self.cserel(GL, 'forras_szoveg', lambda *a, **k: 'source')
+        d, ki = self.tmp(), io.StringIO()
+        with contextlib.redirect_stdout(ki):
+            GL.lista(ID, d)
+        with open(os.path.join(d, GL.LISTA_NEV), encoding='utf-8') as f:
+            sorok = [s.split('\t') for s in f.read().splitlines()[1:]]
+        return ki.getvalue(), sorok
+
+    def test_nulla_hianynal_is_kiirja_a_korlatot(self):
+        ki, sorok = self.lista('')
+        self.assertEqual(sorok, [])
+        self.assertIn('a lapon: 0', ki)
+        for nev in ('B18', 'bdb_szakasz_hu', 'B15', 'glosszak_heber_hu', 'B71', 'nave_tema_hu'):
+            self.assertIn(nev, ki)
+
+    def test_elavult_nem_kesz_kulon_szamolva_es_listan(self):
+        ki, sorok = self.lista('elavult')
+        self.assertIn('a lapon: 0; elavult forditas (nem kesz, a listan): 1', ki)
+        self.assertEqual([(s[0], s[GL.FEJLEC.index('allapot')]) for s in sorok], [('UBS_DBH', 'elavult')])
 
 
 class Glossza(Alap):
