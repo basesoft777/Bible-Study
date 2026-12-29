@@ -1654,7 +1654,8 @@ VH_ANGOL_RX = re.compile(r"\b(?:see|so|cf|Assyrian|Arabic|Syriac|Ethiopic|Aramai
                          r"cursed|curse|grief|corruption)\b|fordításra vár")
 VH_NEM_ROKON_RX = re.compile(r'^\s*(?:újhéber|targumi|Sirák|késői héber)', re.I)
 VH_KIEMELT_JO_RX = re.compile(r'(?:láncon|vizsgált verseken) kívül.*\d+%')   # kiemelt csak alapvonallal (DT-F178d, pontosítva; az új lap alakja: F270)
-VH_FORDITASOK = ((1, 'Targum'), (2, 'Vulgata'), (3, 'LXX'))
+# a LXX oszlop neve a lapon „LXX” (régi generátor) vagy „Septuaginta” (új lap): mindkét alak egy nevnek számít
+VH_FORDITASOK = ((1, 'Targum'), (2, 'Vulgata'), (3, 'LXX|Septuaginta'))
 _VH_NEM_AZONOSITOTT = None
 
 
@@ -1745,16 +1746,19 @@ def ell_visszhang(sorok):
             for i, nev in VH_FORDITASOK:
                 cella = c[i].replace('**', '')
                 mm = re.match(r'^(.*?) · (\d+)/(\d+)\b', cella)
-                if mm and len(mm.group(1).split(' · ')) >= 2 and re.search(r'\b%s: ugyanaz a szó\b' % nev, mit):
+                talalt = re.search(r'\b(%s): ugyanaz a szó\b' % nev, mit)
+                if mm and len(mm.group(1).split(' · ')) >= 2 and talalt:
                     ki.append(talalat('VISSZHANG', BUKAS, s.n, mit[:120], 'V4 „ugyanaz a szó” két lemmánál (%s): '
-                                                                         'helyesen „ugyanaz a szócsalád”' % nev))
+                                                                         'helyesen „ugyanaz a szócsalád”' % talalt.group(1)))
             for b in re.findall(r'\*\*(.+?)\*\*', mit):
                 if not VH_KIEMELT_JO_RX.search(b):
                     ki.append(talalat('VISSZHANG', BUKAS, s.n, b[:120], 'V5 kiemelt következtetés alapvonal nélkül'))
             # V6: tagmondatonként (pont és pontosvessző), a számok és a fordítók neve nélkül, a teljes táblán és a
             # cellán belül is számolva
             for mondat in re.split(r'(?<=[.;])\s+', mit.replace('**', '')):
-                kulcs = re.sub(r'\d+', '#', re.sub(r'\b(?:A|a) (?:Targum|Vulgata|LXX)\b:?', '', mondat)).strip(' .;')
+                # az új lap a fordító nevét névelő nélkül írja („Septuaginta: …”)
+                kulcs = re.sub(r'\d+', '#', re.sub(r'\b(?:A|a) (?:Targum|Vulgata|LXX|Septuaginta)\b:?|\bSeptuaginta:', '',
+                                                  mondat)).strip(' .;')
                 if len(kulcs) > 25:
                     mondatok.setdefault(kulcs, []).append(s.n)
             # V7: a LXX alapvonal-mondata a sávja szerinti: ≥ 80% „szokásos”, 40–80% „gyakori, de nem kizárólagos”,

@@ -102,6 +102,18 @@ class Rontott(unittest.TestCase):
         self.assertNotIn('V4', szabalyok(tabla(sor('A LXX: ugyanaz a szócsalád mind a 2 láncversben.',
                                                    'φθείρω (ftheiró) · καταφθείρω (kataftheiró) · 2/2'))))
 
+    def test_v4_septuaginta_alakban(self):
+        """Az új lap „Septuaginta:” jelöléssel ír; a V4 a régi „LXX:” mellett ezt is méri."""
+        cella = 'φθείρω (ftheiró) · καταφθείρω (kataftheiró) · 2/2'
+        self.assertIn('V4', szabalyok(tabla(sor('Septuaginta: ugyanaz a szó mind a 2 versben.', cella))))
+        self.assertNotIn('V4', szabalyok(tabla(sor('Septuaginta: ugyanaz a szócsalád mind a 2 versben.', cella))))
+
+    def test_v6_septuaginta_nevvel_is_egy_mondat(self):
+        """A fordító neve a V6 kulcsából a névelő nélküli „Septuaginta:” alakban is kiesik."""
+        mondat = 'ugyanaz a szó mind a 2 láncversben.'
+        self.assertIn('V6', szabalyok(tabla(sor('Septuaginta: ' + mondat), sor('A Targum: ' + mondat),
+                                            sor('A Vulgata: ' + mondat))))
+
     def test_v5_kiemelt_alapvonal_nelkul(self):
         self.assertIn('V5', szabalyok(tabla(sor('**A Targum a láncban mindkét héber szót egy szóval adja vissza.**'))))
         self.assertNotIn('V5', szabalyok(tabla(sor('**LXX: a láncon kívüli 50 versből csak 10 versben (20%) áll ez: a '
@@ -180,6 +192,11 @@ class RontottUjLap(unittest.TestCase):
         r = b.replace(regi, uj, 1)
         self.assertNotEqual(r, b, regi)
         self.assertIn(szabaly, szabalyok(r))
+
+    def test_v4_ugyanaz_a_szo_ket_lemmanal(self):
+        """A sáchat sorában két lemma áll (φθείρω · καταφθείρω)."""
+        self.rontas('| Septuaginta: egy versben más szó. |', '| Septuaginta: ugyanaz a szó mind a 6 versben. |',
+                    'V4')
 
     def test_v5_kiemelt_alapvonal_nelkul(self):
         self.rontas('| Septuaginta: egy versben más szó. |', '| **Septuaginta: egy versben más szó.** |', 'V5')
