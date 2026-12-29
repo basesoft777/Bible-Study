@@ -228,6 +228,98 @@ class T1Elavult(Alap):
         self.assertEqual(buk, [])
 
 
+SAB = 'adat/lapgen_sablonok.tsv'
+NAPLO = 'adat/szamkiosztas_naplo.tsv'
+SAB_FEJ = '\t'.join(('kulcs', 'mondat', 'parameterek', 'szakasz', 'eredet', 'dontes')) + '\n'
+NAPLO_FEJ = '\t'.join(('helyorzo', 'vegleges', 'datum', 'forras')) + '\n'
+
+
+def sab_tsv(dontes='DT-F241dnr, N-F241uvb', mondat='Mondat egy.', masik='x'):
+    return '# sablonok\n' + SAB_FEJ + '\t'.join(('a.b', mondat, '-', '1', 'uj', 'a szerkesztő szava (%s)' % dontes)) + '\n' \
+        + '\t'.join(('c.d', masik, '-', '1', 'regi', '-')) + '\n'
+
+
+def naplo_tsv(*parok):
+    return NAPLO_FEJ + ''.join('%s\t%s\t2026-12-29\tproba\n' % p for p in parok)
+
+
+class T1Szamkiosztas(Alap):
+    """F1-felmentés: a számkiosztó Action helyőrző-cseréje a lapra nem kerülő oszlopban nem kér újramérést."""
+    PAROK = (('DT-F241dnr', 'DT1427'), ('N-F241uvb', 'N383'))
+
+    def setUp(self):
+        super().setUp()
+        r = self.r
+        r.ir('eszkozok/lapgen/gen.py', r.olvas('eszkozok/lapgen/gen.py') + "SAB = '%s'\nMASIK = 'adat/masik.tsv'\n" % SAB)
+        r.ir(SAB, sab_tsv())
+        r.ir('adat/masik.tsv', 'id\tdontes\n1\tDT-F241dnr\n')
+        r.ir(NAPLO, naplo_tsv(('DT-F30a', 'DT30')))
+        r.commit('sablonok')
+        r.mer()
+
+    def kiosztas(self, parok=None, ag_parok=None, **valtozas):
+        """A main (origin/main) naplója és az ág változása; `ag_parok`: csak az ág naplójában álló párok."""
+        r = self.r
+        fej = r.git('rev-parse', 'HEAD').strip()
+        r.git('checkout', '-q', '-B', 'fo', fej)
+        r.ir(NAPLO, naplo_tsv(('DT-F30a', 'DT30'), *(self.PAROK if parok is None else parok)))
+        r.commit('szamkiosztas a main-en')
+        r.git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        r.git('checkout', '-q', 'pr')
+        if ag_parok is not None:
+            r.ir(NAPLO, naplo_tsv(('DT-F30a', 'DT30'), *ag_parok))
+        for ut, sz in valtozas.items():
+            r.ir({'sab': SAB, 'masik': 'adat/masik.tsv'}[ut], sz)
+        r.commit('csere')
+
+    def elavult(self):
+        return [u for f, _fa, _s, u in self.r.kapu()[0] if f == 'F1']
+
+    def test_zold_tiszta_szamkiosztas(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383'))
+        with unittest.mock.patch('sys.stdout', new_callable=io.StringIO) as ki:
+            self.assertEqual([], self.elavult())
+        self.assertIn(SAB, ki.getvalue())
+
+    def test_bukik_egy_betu_elteres(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383', masik='y'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_sorveg_elteres(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383') + '\n')
+        self.assertTrue(self.elavult())
+
+    def test_bukik_csere_lapra_kerulo_mezoben(self):
+        self.r.ir(SAB, sab_tsv(mondat='Lásd DT-F241dnr.'))
+        self.r.commit('helyőrző a mondatban')
+        self.r.mer()
+        self.kiosztas(sab=sab_tsv('DT1427, N383', mondat='Lásd DT1427.'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_naploban_nem_szereplo_par(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N999'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_par_csak_az_ag_naplojaban(self):
+        self.kiosztas(parok=(), ag_parok=self.PAROK, sab=sab_tsv('DT1427, N383'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_nincs_origin_main(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383'))
+        self.r.git('update-ref', '-d', 'refs/remotes/origin/main')
+        self.assertTrue(self.elavult())
+
+    def test_bukik_elotag_azonosito(self):
+        self.kiosztas(parok=(('DT-F241dn', 'DT14'), ('N-F241uvb', 'N383')), sab=sab_tsv('DT14r, N383'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_masik_lapbemenet_csereje(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383'), masik='id\tdontes\n1\tDT1427\n')
+        u = self.elavult()
+        self.assertTrue(u)
+        self.assertIn('adat/masik.tsv', u[0])
+
+
 class T2Kezi(Alap):
     def test_bukik_kezzel_irt_szam(self):
         self.r.mer(ALAP_HIBAK)
