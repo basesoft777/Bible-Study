@@ -34,6 +34,11 @@ a NYITOTT_FELADATOK.md-ben elofordulo legnagyobb N<n> (1-3 jegyu) + 1; a
 FELADATOK.md tablazatsorainak legnagyobb D<n> + 1. Kimaradt szamot nem
 hasznal ujra.
 
+Proza-ujjlenyomat (E41): a csere a forrassorokat is atirja, ezert az `adat/proza_forras.tsv` hash-ei elavulnak,
+pedig csak az azonosito valtozott. A `--ir` futas csak azoknak a soroknak irja at a hash-et, amelyek a csere elott
+frissek voltak, es amelyeknek a hash-elt sorai pontosan a regi sorok atirt alakjai; minden mas elavulas piros marad
+(FIGYELMEZTETES), az E41 szabalya nem valtozik. A `--proba` nem ir hash-et.
+
 Idempotens: helyorzo (definicios sor) nelkul nem valtoztat semmit.
 Ugyanaz a helyorzo tobb helyen definialva (F0.71): a kiosztas hibaval (2) megall, semmit nem ir.
 
@@ -317,6 +322,85 @@ def alkalmaz(gyoker, hozzarendeles, ir):
     return eredmeny
 
 
+def _proza_tabla(gyoker):
+    """(proza_allitas modul, a tabla utja), vagy None, ha nincs tabla. Az import lusta: csak ha van mit frissiteni."""
+    ut = os.path.join(gyoker, 'adat', 'proza_forras.tsv')
+    if not os.path.exists(ut):
+        return None
+    import proza_allitas as PA
+    return PA, ut
+
+
+def ujjlenyomat_elotte(gyoker, erintett):
+    """A csere ELOTT (a beolvasztas utan) hivando. `erintett`: a csereben erintett fajlok. Visszaad:
+    (elotte {sorindex: hash-elt sorok} az addig friss sorokra, piros [(sorszam, id, ok)] a mar elavultakra).
+    Csak az erintett forrasfajlu sorok szamitanak."""
+    elotte, piros = {}, []
+    tabla = _proza_tabla(gyoker) if erintett else None
+    if tabla is None:
+        return elotte, piros
+    PA, ut = tabla
+    try:
+        _, adat, _ = PA._tabla_sorok(PA._olvas(ut), PA.FRISS_FEJ)
+    except PA.FrissHiba as h:
+        return elotte, [(0, '-', 'a tabla nem olvashato: %s' % h)]
+    fr, latott = PA.Frissesseg(gyoker, os.path.join(gyoker, 'motivumok'), ut), set()
+    for i, mezok in adat:
+        if len(mezok) != len(PA.FRISS_FEJ) or mezok[2] not in erintett:
+            continue
+        try:
+            if fr.szamol(mezok, latott) != mezok[4]:
+                raise PA.FrissHiba('a hash mar a csere elott elteresben volt')
+            elotte[i] = fr.darabok(mezok[2], mezok[3])
+        except PA.FrissHiba as h:
+            piros.append((i + 1, mezok[0], str(h)))
+    return elotte, piros
+
+
+def ujjlenyomat_frissit(gyoker, hozzarendeles, elotte):
+    """Az `alkalmaz(ir=True)` UTAN: uj hash annak a sornak, amely elotte friss volt, es a hash-elt sorai most
+    pontosan a regiek `_csere_szoveg`-gel atirt alakjai. A tabla tobbi bajtja nem valtozik.
+    Visszaad: (frissitett_db, piros [(sorszam, id, ok)])."""
+    piros = []
+    if not elotte:
+        return 0, piros
+    PA, ut = _proza_tabla(gyoker)
+    sorok, adat, _ = PA._tabla_sorok(PA._olvas(ut, 'utf-8'), PA.FRISS_FEJ)
+    fr, latott = PA.Frissesseg(gyoker, os.path.join(gyoker, 'motivumok'), ut), set()
+    ujak = list(sorok)
+    for i, mezok in adat:
+        if i not in elotte:
+            continue
+        try:
+            uj_hash = fr.szamol(mezok, latott)
+            most = fr.darabok(mezok[2], mezok[3])
+        except PA.FrissHiba as h:
+            piros.append((i + 1, mezok[0], str(h)))
+            continue
+        if uj_hash == mezok[4]:
+            continue
+        vart = [_csere_szoveg(s, hozzarendeles)[0] for s in elotte[i]]
+        if mezok[2].lower().endswith('.tsv'):
+            vart = vart[:1] + sorted(vart[1:])
+        if most != vart:
+            piros.append((i + 1, mezok[0], 'a forrassor a szamcseren tul is valtozott'))
+            continue
+        veg = '\r' if sorok[i].endswith('\r') else ''
+        uj_mezok = sorok[i].rstrip('\r').split('\t')
+        uj_mezok[4] = uj_hash
+        ujak[i] = '\t'.join(uj_mezok) + veg
+    db = sum(1 for a, b in zip(sorok, ujak) if a != b)
+    if not db:
+        return 0, piros
+    for a, b in zip(sorok, ujak):
+        if a != b and (a.rstrip('\r').split('\t')[:4] != b.rstrip('\r').split('\t')[:4]
+                       or a.count('\t') != b.count('\t') or a.endswith('\r') != b.endswith('\r')):
+            raise RuntimeError('proza_forras.tsv: a hash mezon kivul mas is valtozna; semmit nem irtam')
+    with open(ut, 'wb') as fh:
+        fh.write('\n'.join(ujak).encode('utf-8'))
+    return db, piros
+
+
 def naplo_sorok(gyoker=ROOT):
     """A tabla adatsorai: [(helyorzo, vegleges, datum, forras)]. Hianyzo tabla: ures lista."""
     ut = os.path.join(gyoker, *NAPLO_FAJL.split('/'))
@@ -457,8 +541,16 @@ def main():
     print('%s kiosztas (%d helyorzo):' % ('Proba:' if a.proba else 'Kiosztas', len(hozzarendeles)))
     for h, v in hozzarendeles.items():
         print('  %s → %s' % (h, v))
-    eredmeny = alkalmaz(a.gyoker, hozzarendeles, ir=a.ir)
+    erintett = alkalmaz(a.gyoker, hozzarendeles, ir=False)
     if a.ir:
+        elotte, piros = ujjlenyomat_elotte(a.gyoker, erintett)
+    eredmeny = alkalmaz(a.gyoker, hozzarendeles, ir=True) if a.ir else erintett
+    if a.ir:
+        frissitett, piros_utana = ujjlenyomat_frissit(a.gyoker, hozzarendeles, elotte)
+        if elotte or piros:
+            print('adat/proza_forras.tsv: %d ujjlenyomat frissitve' % frissitett)
+        for sorszam, mid, ok in piros + piros_utana:
+            print('FIGYELMEZTETES: proza_forras.tsv sor %d (%s) piros marad: %s' % (sorszam, mid, ok))
         db = naplo_hozzaad(a.gyoker, hozzarendeles, datetime.date.today().isoformat())
         db += naplo_potol(a.gyoker)
         print('%s: %d uj par' % (NAPLO_FAJL, db))
@@ -466,6 +558,8 @@ def main():
           ('Erintene' if a.proba else 'Erintett', len(eredmeny), sum(eredmeny.values())))
     for f, db in sorted(eredmeny.items()):
         print('  %s (%d)' % (f, db))
+    if a.proba and eredmeny and os.path.exists(os.path.join(a.gyoker, 'adat', 'proza_forras.tsv')):
+        print('Proba: a proza_forras.tsv ujjlenyomatait csak az --ir frissiti.')
     if a.ir and a.uzenet_fajl and (eredmeny or felhasznalt):
         with open(a.uzenet_fajl, 'wb') as fh:
             fh.write((uzenet(hozzarendeles) + '\n').encode('utf-8'))
