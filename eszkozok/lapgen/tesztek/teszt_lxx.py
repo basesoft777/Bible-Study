@@ -8,13 +8,14 @@ társítását kapja (nincs újszövetségi pár: 21), és három vers külön e
 import re
 import sys
 import unittest
+from unittest import mock
 
 import kozos
 from lapgen import bemenet
 from lapgen.bemenet import lxx as lxx_be
 from lapgen.szamitas import lxx as LX
 from lapgen.szamitas import szocikkek as SZ
-from lapgen.szoveg import MotivumId, kiiras
+from lapgen.szoveg import MotivumId, Strong, kiiras
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -91,6 +92,28 @@ class Osszevetes(unittest.TestCase):
         self.assertEqual(lxx_be.ekezet_nelkul('Ἐπικατάρατος'), 'επικαταρατος')
         self.assertEqual(lxx_be.lxx_vers('Psalms (LXX) 13:1'), (13, 1))
         self.assertIsNone(lxx_be.lxx_vers('Psalms'))
+
+
+class Egyforras(unittest.TestCase):
+    """A19 (K72): ugyanarra a (vers, héber szó) párra az 5. szakasz és a fordítástábla nem adhat eltérő görög
+    megfelelőt. Rontásos próba a modell-kapun: minden társított sor görög szövege egyenként idegen szóra cserélve."""
+
+    def test_minden_tarsitott_sor_rontasara_jelez(self):
+        kapu = LX._kapu_egyforras
+        for azonosito, paros_db in (('HAMART-001', 21), ('ISTENTISZT-001', 15)):
+            with mock.patch.object(LX, '_kapu_egyforras', wraps=kapu) as figyelt:
+                b = bemenet.Bemenet(kozos.GYOKER)
+                LX.osszevetes(SZ._Forrasok(b, MotivumId(azonosito)))
+            szamito, m, nyers, motivum = figyelt.call_args.args
+            paros = [i for i, s in enumerate(m.sorok) if s.heber is not None and any(
+                v == s.vers.kod and szamito.heber_szo(s.vers, Strong(st)) == s.heber for v, st in szamito.tarsitas)]
+            self.assertEqual(len(paros), paros_db, azonosito)
+            kapu(szamito, m, nyers, motivum)   # rontás nélkül tiszta
+            for i in paros:
+                rossz = list(nyers)
+                rossz[i] = ('ἄκανθα',)
+                with self.subTest(azonosito=azonosito, vers=m.sorok[i].vers.kod), self.assertRaises(LX.KapuHiba):
+                    kapu(szamito, m, rossz, motivum)
 
 
 class ALapon(unittest.TestCase):

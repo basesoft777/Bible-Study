@@ -232,10 +232,9 @@ class Lap(unittest.TestCase):
         self.assertNotIn('Destroy', self.lathato)
         self.assertNotIn('szónézet: /szo/', self.lathato)
 
-    def test_a19_egy_forras(self):
-        self.assertEqual(LG.lxx_egyforras_ellenoriz('HAMART-001', [
-            s for s in self.lap.split('## 5. LXX-fordítói döntések', 1)[1].split('## 6.', 1)[0].split('\n')
-            if s.startswith('| ') and not s.startswith('| Igehely')]), [])
+    # A19 (az 5. szakasz és a fordítástábla ugyanazt a görög megfelelőt adja): a kész lap 5. táblája ötoszlopos, a
+    # régi `lxx_egyforras_ellenoriz` hatoszlopos sort vár, ezért itt üresen teljesült. A mérés az új generátor
+    # modelljén áll (`lapgen.szamitas.lxx._kapu_egyforras`), rontásos próbája: lapgen/tesztek/teszt_lxx.py `Egyforras`.
 
     def test_olvasoi_kapu_0_bukas(self):
         tal = K.lap_meres(self.lap)[0]
