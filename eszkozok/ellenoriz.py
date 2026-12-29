@@ -1996,7 +1996,7 @@ def szabaly27_gerinc_szocikkenkent(adat_dir):
     if hibak is None:
         return Sor(cim, 'KÉZI', megjegyzes='nincs lexikon/ könyvtár')
     return Sor(cim, _verdikt(hibak, jelentes), (len(hibak) or len(jelentes)) or None, hibak or jelentes,
-               megjegyzes='javítás: a lap újragenerálása (general.py --cel lexikon --id <ID> --ir)' if hibak else None)
+               megjegyzes='javítás: a lap újragenerálása (python eszkozok/generalt_nezetek.py --ir; átnézés: --gyoker <mappa> --id <ID> --jelentes <fájl>)' if hibak else None)
 
 
 # 28. szabaly (F123.EGYEB, a felhasznalo, 2026-11-04: „ne legyen olyan indok, hogy egyéb”, „sehol”): az 1/b. blokkban
@@ -2121,7 +2121,7 @@ def szabaly31_ures_szerkezeti_blokk(adat_dir):
     megj = ('a kutatási üres eredmény (pl. „üres blokk: javaslat” a szerepmátrixban) nem ilyen blokk, '
             'a lapon marad')
     if hibak:
-        megj = 'javítás: a lap újragenerálása (general.py --cel lexikon --id <ID> --ir); ' + megj
+        megj = 'javítás: a lap újragenerálása (python eszkozok/generalt_nezetek.py --ir; átnézés: --gyoker <mappa> --id <ID> --jelentes <fájl>); ' + megj
     return Sor(cim, _verdikt(hibak, jelentes), (len(hibak) or len(jelentes)) or None, hibak or jelentes,
                megjegyzes=megj)
 
@@ -3109,7 +3109,7 @@ def szabaly35_kozlemeny_hivatkozas(adat_dir, lex_dir=None):
             lap = f.read().replace('\r\n', '\n')
         peldak += ['%s: %s' % (nev[:-len('_TUDOMANYOS.md')], h) for h in kozlemeny_hibak(lap, lex_dir)]
     return Sor(cim, _verdikt(peldak, []), len(peldak) or None, peldak,
-               megjegyzes=('javítás: generátor + újragenerálás (python eszkozok/general.py --cel lexikon --id <ID> --ir)'
+               megjegyzes=('javítás: generátor + újragenerálás (python eszkozok/generalt_nezetek.py --ir; átnézés: --gyoker <mappa> --id <ID> --jelentes <fájl>)'
                            if peldak else 'lap: %d' % len(lapok)))
 
 
