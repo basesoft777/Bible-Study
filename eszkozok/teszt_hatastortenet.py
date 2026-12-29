@@ -3,9 +3,10 @@
 """
 teszt_hatastortenet.py -- a 9. Hatástörténet szakasz szabályai (F183, FELADATOK #183).
 
-1. A HAMART-001 lapján: a 9. Hatástörténet a 10. Értelmezés előtt, számozatlan alcímekkel; a 4.11 helyén csak mutató
-   (a visszhang-tábla egyszer áll a lapon); a „nincs szabad forrás” mondat nem áll; a régi szerkezetű nézetben
-   (`regi_szerkezetre`) a szakasz nincs.
+1. A HAMART-001 lapján: a 9. Hatástörténet a 10. Értelmezés előtt, három számozatlan alcímmel, rögzített sorrendben
+   (a harmadik: „Ókori és középkori értelmezők”, `cim.s9.tanu.kozepkori`); az ókori fordítások ószövetségi táblája
+   egyszer áll a lapon, a 9. szakaszban, a 4. szakaszban nem; a „nincs szabad forrás” mondat nem áll; a régi
+   szerkezetű nézetben (`regi_szerkezetre`) a szakasz nincs.
 2. A tanúréteg szabályai (`tanuk_lapra`): ellenőrizetlen sor nem renderel; Peshat-szintű helyen nincs tanú;
    hagyományonként helyenként legfeljebb egy.
 3. A kinyerő tábla ellenőrzője (`tanu_kinyer.ellenoriz`) jelez, ha egy helyen egy hagyománynak két ellenőrzött sora van.
@@ -30,6 +31,11 @@ import lexikon_general as LG  # noqa: E402
 import tanu_kinyer as TK  # noqa: E402
 
 LAP = os.path.join(os.path.dirname(ITT), 'lexikon', 'HAMART-001_TUDOMANYOS.md')
+SABLONOK = os.path.join(os.path.dirname(ITT), 'adat', 'lapgen_sablonok.tsv')
+# a lapon Glossa Ordinaria is tanú, ezért a harmadik alcím nem a generátor `HATAS_TANU` állandója
+HATAS_TANU_LAPON = 'Ókori és középkori értelmezők'
+# az ókori fordítások ószövetségi táblájának fejléce a lapon
+FORDITAS_FEJ = '| Héber kulcsszó · versek | Targum | Vulgata | Septuaginta | Mit mutat |'
 
 
 def tanu(igehely, hagyomany, tanu_nev, ellenorzes='claude-sonnet-5-5, 2026-11-11: kézi átnézés (ok)'):
@@ -52,18 +58,29 @@ class HamartLap(unittest.TestCase):
         j = self.lap.find('\n## 10. Értelmezés')
         self.assertTrue(0 < i < j)
         szakasz = self.lap[i:j]
-        for alcim in (LG.HATAS_OSZ, LG.HATAS_USZ, LG.HATAS_TANU):
+        with open(SABLONOK, encoding='utf-8') as f:
+            sablon = [s.split('\t') for s in f.read().split('\n')]
+        self.assertEqual([s[1] for s in sablon if s[0] == 'cim.s9.tanu.kozepkori'], [HATAS_TANU_LAPON])
+        helyek = []
+        for alcim in (LG.HATAS_OSZ, LG.HATAS_USZ, HATAS_TANU_LAPON):
             self.assertIn('\n### %s\n' % alcim, szakasz)
+            helyek.append(szakasz.find('\n### %s\n' % alcim))
+        self.assertEqual(helyek, sorted(helyek))
         # számozatlan alcímek: a szakaszban nincs „### 9.N” vagy „#### 9.N”
         self.assertFalse(re.search(r'(?m)^#{3,4} 9\.\d', szakasz))
 
-    def test_411_csak_mutato(self):
-        i = self.lap.find('#### 4.11. Visszhang: ókori fordítások')
-        j = self.lap.find('#### 4.12.', i)
-        blokk = self.lap[i:j]
-        self.assertIn('9. Hatástörténet', blokk)
-        self.assertNotIn('| Lánc-szó', blokk)
-        self.assertEqual(self.lap.count('| Lánc-szó · versek | Targum | Vulgata | LXX | Mit mutat |'), 1)
+    def test_forditas_tabla_csak_a_9_szakaszban(self):
+        self.assertEqual(self.lap.count(FORDITAS_FEJ), 1)
+        # más alakú fejléccel sem állhat második fordítás-tábla a lapon
+        self.assertEqual(self.lap.count('| Targum | Vulgata |'), 1)
+        i = self.lap.find('\n## 9. Hatástörténet')
+        j = self.lap.find('\n## 10. ', i)
+        self.assertTrue(0 < i < self.lap.find(FORDITAS_FEJ) < j)
+        a = self.lap.find('\n## 4. ')
+        b = self.lap.find('\n## 5. ', a)
+        self.assertTrue(0 < a < b)
+        self.assertNotIn('Visszhang: ókori fordítások', self.lap[a:b])
+        self.assertNotIn(FORDITAS_FEJ, self.lap[a:b])
 
     def test_nincs_hamis_glossza_mondat(self):
         self.assertNotIn('nincs szabad forrás', self.lap)
@@ -95,7 +112,7 @@ class UszAg(unittest.TestCase):
 
     def test_valtozat_mondat(self):
         self.assertIn('Jel 19:2: ἔφθειρεν', self.usz)
-        self.assertIn('A szövegváltozat ugyanabban a görög szócsaládban marad', self.usz)
+        self.assertIn('A szövegváltozat ugyanahhoz a görög szócsaládhoz tartozik: a szócsalád minden kiadásban jelen van.', self.usz)
 
 
 class TanuBlokk(unittest.TestCase):
