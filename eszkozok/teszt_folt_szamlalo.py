@@ -814,5 +814,28 @@ class KaroliParadigmaSzukitesTeszt(unittest.TestCase):
         self.assertFalse(FS.karoli_szotari_paradigma(self.h, 'hozományban', 'hoz'))
 
 
+class KaroliKu16VegzodesTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from szoto import hibrid
+        cls.h = hibrid
+        cls.h.valtozat('CK')
+
+    def test_uj_ragcsaladok(self):
+        for a, t in (('lánczot', 'lánczot'), ('unokákat', 'unokákat'),
+                     ('czédrusfából', 'czédrusfából'), ('szolgáivá', 'szolgái'),
+                     ('terítsék', 'terítsék'), ('űzzenek', 'űzze'),
+                     ('körülöttök', 'körülöttük')):
+            with self.subTest(a=a):
+                self.assertIsNotNone(FS._karoli_uj_rag(self.h, a, t))
+
+    def test_ellenpeldak(self):
+        for a, t in (('Ahira', 'Ahira'), ('ebből', 'ebből'), ('kinél', 'kinél'),
+                     ('hordd', 'hordd'), ('ötvenen', 'ötvenen'), ('kioltani', 'kioltani'),
+                     ('unokákat', 'unoka'), ('czédrusfából', 'czédrusfa')):
+            with self.subTest(a=a):
+                self.assertIsNone(FS._karoli_uj_rag(self.h, a, t))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

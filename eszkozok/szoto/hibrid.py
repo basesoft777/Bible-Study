@@ -232,7 +232,9 @@ for _a, _n in (('reám', 'én'), ('reád', 'te'), ('reánk', 'mi'), ('reátok', 
 
 # Mai alak (DT130 (2): ugyanazon szó régi és mai alakja) és kétértelmű alak (DT130 (11))
 MAI = {'mely': 'amely', 'mostan': 'most', 'leány': 'lány', 'cselekedik': 'cselekszik', 'emlékezik': 'emlékszik',
-       'férfiú': 'férfi', 'nevekedik': 'növekedik', 'minekutánna': 'miután', 'miképen': 'miképpen', 'vajjon': 'vajon'}
+       'férfiú': 'férfi', 'nevekedik': 'növekedik', 'minekutánna': 'miután', 'miképen': 'miképpen', 'vajjon': 'vajon',
+       'veszsző': 'vessző', 'köny': 'könny', 'szin': 'szín', 'sziv': 'szív',
+       'nyujt': 'nyújt', 'tanusít': 'tanúsít', 'bir': 'bír'}
 TOVABBI = {'vagy': 'van', 'ki': 'aki', 'hozzá': 'hozzá', 'reá': 'rá'}
 
 # 3. Tőváltó névszók: a rag/birtokos jel előtti tőváltozat -> szótári alak
@@ -1445,6 +1447,283 @@ def _ot_ragos(alak):
     return next(iter(jeloltek))
 
 
+# KU16: névszói tövek, a szótári alak (nem ragozott bemenet) szintjén.
+# A birtokos és többes toldalékot az esetrag előtt is felismerjük. A névi
+# tő jelölése külön történik, hogy a mondatkezdő nagybetű ne legyen elég.
+_KU16_NEVSZOK = frozenset("""
+adomány ajtófél atyafi beszéd bízó bűbáj cselekvő dadogó edény ebéd
+elbizakodottság elme elsőszülött erősség erőszakoskodó favágó felebarát
+felsőruha fügefa gondviselés gonoszság gyűlölő gyümölcs gyülekezet
+hajlék hallgató harczoló határ hely helység hirdető hó hullám hódító
+idő igazság ismerős istenfélő jegyző jóltévő jószág keresmény kicsiny
+kincs köntös követő kívánság kürtölő látó lépés marha megtartó mód
+mulató nagyanya nagybátya nap nyoszolya olajfa orcza ország pálcza
+palota paráználkodás pitvar pusztító rabló saru sátor szerzemény
+szenvedő szarvasmarha szorongató szövő sütő szövevény tanya teve
+tiszt tisztátalanság tombolás tornácz trón tömlöcz tömlöcztartó
+udvar unoka utcza út útálatosság ünneplés vádoló verő vese vélemény
+vígasság zsinagóga zsákmányoló álnokság éhező év ív öl ösvény öv
+őrző ősidő űlő öcs szék atyafi szombat szolga láncz czédrusfa
+ötvenedes vessző aggastyán alamizsna aczéltűz békó csuda czirénebeli
+czitera czédrus-deszka doktor elhívatás erdő fösvény gyepű gyászruha
+harcz hintó istálló kedvencz kemencze kemenczehamu koporsó kormánypálcza
+körtáncz kérkedő szabados szarvas mindkettő bármelyik egyik mindenik
+kilenczedik nyolczadik ötvenedes név negyednap bdelliom lapály méreg
+ólálkodó bátya próféczia mérőpálcza szappan szigony szin sörény
+szoba szóharcz sövény valóláncz zsír zsinagóga érczfazék élő veszsző üst""".split())
+_KU16_NEV = frozenset("""
+Abija Amók Benjámin Bilga Eczer Hilkija Hárim Iddó Jedaja Jójárib Lévi
+Meliku Merajóth Móadia Perecz Sebania Szallai István Kelemen Araba
+Baana Drusilla Rélája Safira Béth-Horon Béth-Seán Jakhczeél Jupiter Khéber""".split())
+_KU16_JEL = frozenset(_OT_NEV_JEL) | {
+    'é', 'éi', 'éit', 'nk', 'ink', 'im', 'id', 'tok', 'tek', 'tök', 'i',
+    'áitok', 'éitek', 'jáitok', 'jéitek', 'uk', 'ük',
+    'áid', 'éid', 'áim', 'éim', 'aké', 'eké', 'oké', 'öké', 'áké', 'éké',
+    'akéi', 'ekéi', 'okéi', 'ökéi', 'ákéi', 'ékéi',
+}
+_KU16_ESETRAG = ('nak', 'nek', 'ban', 'ben', 'tól', 'től', 'hoz', 'hez',
+                 'höz', 'ról', 'ről', 'ból', 'ből', 'nál', 'nél', 'ra', 're',
+                 'vá', 'vé', 'kká', 'kké', 'val', 'vel', 'at', 'et', 'ot', 'öt', 't', 'al', 'el')
+
+
+def _ku16_nevszoi_magok(lemma):
+    t = lemma.lower()
+    magok = {t}
+    if t.endswith(('a', 'e')):
+        # A toldalék előtt a szóvégi a/e megnyúlik. A puszta rövid
+        # tő + k nem többes számú alak, hanem külön szó is lehet.
+        magok = {t[:-1] + ('á' if t.endswith('a') else 'é')}
+    eredm = {t} | {m + j for m in magok for j in ('',) + tuple(_KU16_JEL)}
+    if t.endswith('ő'):
+        # A birtokos tőváltásban az ő/e váltakozás (a j-s személyjel
+        # előtt) más toldalékot nem enged meg a rövidült tövön.
+        eredm.update(t[:-1] + 'e' + j for j in ('je', 'jé', 'jei', 'jéig'))
+    return eredm
+
+
+_KU16_MAG = {}
+for _ku_tip, _ku_tovek in (('koz', _KU16_NEVSZOK), ('nev', _KU16_NEV)):
+    for _ku_lemma in _ku_tovek:
+        for _ku_mag in _ku16_nevszoi_magok(_ku_lemma):
+            _KU16_MAG.setdefault(_ku_mag, set()).add((_ku_lemma, _ku_tip))
+
+
+_KU16_UJ_ESET_MAG = {}
+for _ku_tip, _ku_tovek in (('koz', set(_OT_KOZ) | set(_BV_KOZ) | set(_R_KOZNEVEK)),
+                           ('nev', set(_OT_NEV) | set(_BV_NEV.values()))):
+    for _ku_lemma in _ku_tovek:
+        for _ku_mag in _ku16_nevszoi_magok(_ku_lemma):
+            _KU16_UJ_ESET_MAG.setdefault(_ku_mag, set()).add((_ku_lemma, _ku_tip))
+
+
+def _ku16_tanuk(lemma, tipus, alak):
+    """Különböző korpuszalakok, a teljes hasonulás tanúival együtt."""
+    p = lemma.lower()
+    lex = KIS if tipus != 'nev' else _OT_NEV_LEX
+    if tipus == 'ige':
+        magok = {p[:-2] if p.endswith('ik') else p}
+        veg = _OT_IGE_VEG
+    else:
+        magok = {p}
+        if p.endswith(('a', 'e')):
+            magok.add(p[:-1] + ('á' if p.endswith('a') else 'é'))
+        eset = set(_KU16_ESETRAG) - {'al', 'el'}
+        veg = _OT_NEV_VEG | eset | {j + r for j in _KU16_JEL for r in eset}
+    sajat = _helyesiras_csendes(alak.lower().removesuffix('-é'))
+    tanuk = {m + v for m in magok for v in veg
+             if m + v in lex and m + v != p and _helyesiras_csendes(m + v) != sajat}
+    if tipus == 'ige':
+        tanuk.update(a for a in _ku16_igei_alakok(lemma)
+                     if a in lex and _helyesiras_csendes(a) != sajat)
+    else:
+        for m in magok:
+            for d, b in _HAS_NEV_BETU.items():
+                if m.endswith(b):
+                    for r in ('al', 'el', 'á', 'é'):
+                        a = m[:-len(b)] + d + r
+                        if a in lex and _helyesiras_csendes(a) != sajat:
+                            tanuk.add(a)
+    return tuple({_helyesiras_csendes(a): a for a in sorted(tanuk)}.values())
+
+
+def _ku16_bizonyitek(lemma, tipus, alak):
+    lex = KIS if tipus != 'nev' else _OT_NEV_LEX
+    return bool(lex.get(lemma.lower(), 0)) or len(_ku16_tanuk(lemma, tipus, alak)) >= 2
+
+
+def _ku16_nevszoi(alak, maradek=None):
+    """Esetrag + opcionális jel. Egynél több igazolt tőnél nincs javítás."""
+    w = alak.lower().removesuffix('-é')
+    # A korábban elkülönített önálló határozószók és hibás hasonulási
+    # tőjelöltek továbbra sem kerülhetnek a névszói ágba.
+    if w in _HATAROZOSZO_VAL or w in _HASONULT_TEVES:
+        return None
+    if re.fullmatch(r'(?:huszon|harminc?z?|negyven|ötven|hatvan|hetven|nyolcz?van|kilencz?ven)(?:egy|kettő|három|négy|öt|hat|hét|nyolcz?|kilencz?)', w):
+        return None
+    parok = set()
+    for rag in _KU16_ESETRAG:
+        if not w.endswith(rag):
+            continue
+        mag = w[:-len(rag)]
+        if rag in ('kká', 'kké'):
+            mag += 'k'
+        if rag in ('al', 'el'):
+            mag = _hasonult_nevszo_mag(w)
+            if not mag:
+                continue
+        if rag in ('val', 'vel') and mag[-1:] not in _MGH:
+            continue
+        if rag == 't' and mag.endswith(('d', 'm', 'k')):
+            continue  # birtokos személyjel vagy többesjel után kötőhangzó kell
+        if rag in ('vá', 'vé') and mag[-1:] not in _MGH:
+            continue
+        if rag in ('hoz', 'hez', 'höz') and not _ot_hoz_illeszkedik(mag, rag):
+            continue
+        if maradek is not None:
+            m = maradek.lower()
+            if m not in (w, _helyesiras_csendes(w), mag, _helyesiras_csendes(mag)):
+                # Régies többes birtokos -im/-id/-imat: a korábban -i-n
+                # megállt elemzés csak a birtokos szerkezetben nyitható meg.
+                if rag not in ('at', 'et', 'ot', 'öt', 't') or not re.fullmatch(
+                        re.escape(m) + r'(?:m|d|nk|tok|tek)', mag):
+                    continue
+        # A birtokos névmást ne elemezzük köznévi tő birtokaként.
+        if any(mag == t + j for t in ('övé', 'enyém', 'tiéd', 'miénk', 'tiétek', 'övék')
+               for j in ('', 'i', 'ik', 'itok', 'itek', 'im', 'id')):
+            continue
+        parok.update(_KU16_MAG.get(mag, ()))
+        # A régi tőjegyzékeknek a korábban nem kezelt esetragok a
+        # termékeny folytatásai, nem új, egyenként felvett alakok.
+        if rag in ('ban', 'ben', 'val', 'vel', 'ból', 'ből', 'nál', 'nél',
+                   'ra', 're', 'vá', 'vé', 'kká', 'kké', 'at', 'et', 'ot', 'öt', 't'):
+            parok.update((t, k) for t, k in _KU16_UJ_ESET_MAG.get(mag, ())
+                         if k != 'koz' or len(t) > 4 or mag != t or t in KIS)
+    jeloltek = {(t, k) for t, k in parok
+                if (k != 'nev' or alak[:1].isupper()) and _ku16_bizonyitek(t, k, alak)}
+    # Egy önálló, további saját ragozott alakokkal bíró név t-vége
+    # lehet a név része; a hosszabb név nem olvasztható be egy másikba.
+    if alak[:1].isupper() and w.endswith('t') and alak in NAGY_BELUL and len(_ku16_tanuk(alak, 'nev', alak)) >= 2:
+        jeloltek = {(t, k) for t, k in jeloltek if k != 'nev'}
+    # A csak mondatkezdetben előforduló -ra/-re határozószó névszói
+    # elemzéséhez a nagybetűtől független használat is szükséges.
+    if alak[:1].isupper() and w.endswith(('ra', 're')) and w not in KIS:
+        jeloltek = {(t, k) for t, k in jeloltek if k != 'koz'}
+    return next(iter(jeloltek)) if len(jeloltek) == 1 else None
+
+
+# KU16 igei tőjegyzék: szótári alakok, köztük az ikes igék teljes
+# címszava. Csak két külön másik igealak vagy önálló címszó igazolhatja.
+_KU16_IGEK = frozenset("""
+bánt beborít botlik dicsér elégít elfeled futkos hall harczol imádkozik
+kipusztít kiált készít könyörög közeleg kényszerít káromol leomlik
+megtér merít nemz nyúlik nyujt tilt omlik pusztít születik tanusít
+terít udvarol üldöz vétkezik vásárol űz árt örököl öldököl ömlik
+gúnyolódik mosódik bedug bir dolgoztat elnyeletik felháborít kapál
+kirekesztetik lejön megutál működik némul robog sorakozik vitézkedik
+reszket hunyorgat számíttatik tévelyeg fő
+""".split())
+_KU16_IGE_RAGOK = ('nak', 'nek', 'anak', 'enek', 'ának', 'ének', 'tanak',
+                   'tenek', 'ottanak', 'ettenek', 'öttenek', 'anának',
+                   'enének', 'nának', 'nének', 'andanak', 'endenek',
+                   'ándanak', 'éndenek', 'ték', 'ták', 'ék', 'ák')
+_KU16_FELSZ_RAGOK = ('anak', 'enek', 'ák', 'ék', 'am', 'em', 'ad', 'ed',
+                     'atok', 'etek', 'on', 'en')
+
+
+def _ku16_igei_alakok(t):
+    mag = t[:-2] if t.endswith('ik') else t
+    alakok = {mag + r for r in _KU16_IGE_RAGOK}
+    if mag.endswith('t'):
+        # A mássalhangzó utáni és az -ít végű t felszólítása: ts.
+        alakok.update(mag + 's' + r for r in _KU16_FELSZ_RAGOK)
+        if mag[-2:-1] in _MGH:
+            alakok.update(mag[:-1] + 'ss' + r for r in _KU16_FELSZ_RAGOK)
+    if mag.endswith(('z', 's')):
+        alakok.update(mag + mag[-1] + r for r in _KU16_FELSZ_RAGOK)
+    alakok.update(mag + 'j' + r for r in _KU16_FELSZ_RAGOK)
+    if mag.endswith(('ol', 'el', 'öl', 'og', 'eg', 'ög')):
+        rovid = mag[:-2] + mag[-1]
+        alakok.update(rovid + r for r in _KU16_IGE_RAGOK)
+        alakok.update(rovid + 'j' + r for r in _KU16_FELSZ_RAGOK)
+    if t.endswith('mlik'):
+        for v in ('o', 'ö'):
+            alakok.update(mag[:-1] + v + 'l' + r for r in _KU16_IGE_RAGOK)
+    if mag[-1:] in _MGH:
+        alakok.update(mag + 'jj' + r for r in _KU16_FELSZ_RAGOK)
+    return alakok
+
+
+_KU16_IGE_ALAK = {}
+for _ku_ige in _KU16_IGEK:
+    for _ku_al in _ku16_igei_alakok(_ku_ige):
+        _KU16_IGE_ALAK.setdefault(_ku_al, set()).add(_ku_ige)
+# A -szik-es igék régies v/sz tövű osztálya. A tőosztály tagja csak
+# ténylegesen önálló lexikonalak lehet, az ingadozó tőhangzó szabályos.
+for _ku_ige in (t for t in KIS if t.endswith('szik') and len(t) > 5):
+    _ku_mag = _ku_ige[:-4]
+    for _ku_v in ('', 'e', 'o', 'u', 'ü', 'ö'):
+        for _ku_r in ('sznak', 'sznek', 'vának', 'vének'):
+            _KU16_IGE_ALAK.setdefault(_ku_mag + _ku_v + _ku_r, set()).add(_ku_ige)
+
+
+# A tárgyas múlt (-ták/-ték) és a régies elbeszélő múlt (-íták/-íték)
+# ellenőrzött igei tőosztálya. A többértelmű rövid tövek (pl. mérték,
+# elvették) nem tartoznak ide; a tőbizonyíték ellenőrzése változatlan.
+_KU16_TARGYAS_IGEK = frozenset("""
+elhatároz elhoz elkezd felcserél felvon hoz kivon lát megaláz
+megkérdez meglát megtagad megtalál zsákmányol akar alkot aláz
+befogad befog bejár beszél beteljesít betölt bezár borít csinál
+csúfol dicsőít dob dícsér egybehív ejt elad elbeszél elborít elfoglal
+elfog elfordít elhagy elhurczol elkerül elkészít ellep ellop ellát
+elmond elnevez elolvas elpusztít elrendel eltemet elveszít elváltoztat
+elvégez elzár elámít elítél előhoz elűz emel emleget enged erősít
+fedez fed felbérel feldúl felel felemel felindít felszed felállít
+feléget fertőztet feszít fizet fogad fog győz gyűjt gyűlöl hagy
+hallgat helyez helyreállít hint hirdet hordoz hord háborgat hány
+hív húz igazgat imád indít ingerel ismer jelent jár kap kedvel
+ken keres kerget kezd kiad kihoz kihány kiszed kivág kérdez kér
+készít kímél körülfog körüljár köszönt kötelez követ küld
+lecsendesít legeltet legyőz lehúz lerombol letép letör lever
+levezet levág leöl magasztal megcsal megcsókol megerősít megfenyít
+megfertéztet megfertőztet megfeszít megfog megfőz meggyaláz
+megháborít meghív megismer megitat megizen megkérdez megkészít
+megkötöz megkövez megmond megmos megmutat megnyer megnéz
+megparancsol megragad megsegít megsemmisít megszabadít megszeg
+megszentel megszeplősít megszámlál megszólít megtapod megtisztít
+megtud megtámad megtölt megtör megver megvizsgál megáldoz
+megéget megépít megír megízlel megöl megútál megüresít megőriz
+metél mond mos mível művel nevel nevez nyomorgat nyír prédikál
+rabol remél rendel sanyargat segít sirat szaggat szentel szenved
+szeret szerez szidalmaz szolgál szorongat számlál szétszór széttör
+szólít tagad talál tartóztat tekint teljesít temet tisztel tud
+tép tölt tör tűz utólér ver vezet visszahoz visszanyer von vág
+változtat vár végez vél vív zár zúz áldoz állít átad éget ékesít
+énekel épít ítél öltöztet önt összegyűjt összeszed összetör
+övez üldöz ültet őriz
+""".split())
+for _ku_ige in _KU16_TARGYAS_IGEK:
+    for _ku_al in _ku16_igei_alakok(_ku_ige):
+        if _ku_al.endswith(('ták', 'ték', 'tsék', 'íták', 'íték')):
+            _KU16_IGE_ALAK.setdefault(_ku_al, set()).add(_ku_ige)
+
+
+def _ku16_igei(alak, maradek):
+    w = alak.lower().removesuffix('-é')
+    m = maradek.lower()
+    if m not in (w, _helyesiras_csendes(w)) and not (w.startswith(m) and m.endswith(('zza', 'zze'))):
+        return None
+    tovek = set(_KU16_IGE_ALAK.get(w, ()))
+    # A lehetőségi képző a szótári alak része marad, az alapige külön.
+    m = re.fullmatch(r'(.{2,})(hat|het)(?:nak|nek|ának|ének|nának|nének)', w)
+    if m:
+        tovek.add(m.group(1) + m.group(2))
+    m = re.fullmatch(r'(.{2,})(has|hes)s(?:anak|enek)', w)
+    if m:
+        tovek.add(m.group(1) + m.group(2)[:-1] + 't')
+    jeloltek = {t for t in tovek if _ku16_bizonyitek(t, 'ige', alak)}
+    return next(iter(jeloltek)) if len(jeloltek) == 1 else None
+
+
 def to(alak):
     """A korábbi elemzés után az igazolt ragos tőcsaládokat is vizsgálja."""
     t = _to_alap(alak)
@@ -1474,6 +1753,19 @@ def to(alak):
             ertek, tipus = uj
             _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos ötödik kör', None))
             return ertek
+    if (_VALTOZAT in ('C', 'CK') and len(alak) > 5 and not any(n[0] in ('K', 'X') for n in _NYOM)):
+        uj = _ku16_nevszoi(alak, t)
+        ige = _ku16_igei(alak, t)
+        if uj and not ige and uj[0].lower() != t.lower():
+            ertek, tipus = uj
+            _NYOM.append(('N' if tipus == 'nev' else 'M', 'ragos KU16 névszó', None))
+            return ertek
+        if ige and not uj and ige.lower() != t.lower():
+            alap = _alapige(ige)
+            if alap and alap != ige:
+                _NYOM.append(('A', alap, None))
+            _NYOM.append(('M', 'ragos KU16 ige', None))
+            return ige
     return t
 
 
@@ -1560,7 +1852,7 @@ def _koznev_lem(w2):
 
 _SULY = {'modell_ellenorizetlen': 2, 'manual': 1, 'korpusz_strong': 0}
 # a to() szójegyzékes ragos ágainak nyom-azonosítói (Károli-írásmódú lemmát adnak)
-_SZOJEGYZEKES_AGAK = {'ragos -nak/-nek', 'ragos -ban/-ben, -val/-vel', 'ragos ötödik kör'}
+_SZOJEGYZEKES_AGAK = {'ragos -nak/-nek', 'ragos -ban/-ben, -val/-vel', 'ragos ötödik kör', 'ragos KU16 névszó', 'ragos KU16 ige'}
 
 
 def elemez(alak):

@@ -678,5 +678,45 @@ class OtodikKorBizonyitekTeszt(unittest.TestCase):
         finally:
             hibrid.KIS = eredeti
 
+class Ku16NevszoTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+
+    def test_jel_es_esetrag(self):
+        self.assertEqual(hibrid.to('Megtartónknak'), 'megtartó')
+        self.assertEqual(hibrid.to('edényeikben'), 'edény')
+
+    def test_ellenpeldak(self):
+        self.assertEqual(hibrid.to('Aczmontól'), 'Aczmontól')
+        self.assertIsNone(hibrid._ku16_nevszoi('harczol'))
+        self.assertIsNone(hibrid._ku16_nevszoi('malomkőhez'))
+
+    def test_tovabbi_esetragok(self):
+        self.assertEqual(hibrid.to('lánczot'), 'láncz')
+        self.assertEqual(hibrid.to('utczára'), 'utcza')
+        self.assertEqual(hibrid.to('szolgáivá'), 'szolga')
+        self.assertEqual(hibrid.to('szombatimat'), 'szombat')
+
+    def test_ragozott_igek(self):
+        self.assertEqual(hibrid.to('terítsék'), 'terít')
+        self.assertEqual(hibrid.to('elfeledték'), 'elfeled')
+        self.assertEqual(hibrid.to('kényszeríték'), 'kényszerít')
+        self.assertEqual(hibrid.to('Üldözzem-é'), 'üldöz')
+        self.assertEqual(hibrid.to('űzzenek'), 'űz')
+
+    def test_targyas_mult(self):
+        self.assertEqual(hibrid.to('Elhatározták'), 'elhatároz')
+        self.assertEqual(hibrid.to('megmutatták'), 'megmutat')
+        self.assertEqual(hibrid.to('mérték'), 'mérték')
+
+    def test_tovek_utkozese(self):
+        self.assertEqual(hibrid.to('patakból'), 'patak')
+        self.assertEqual(hibrid.to('Harminczöt'), 'harmincöt')
+        self.assertEqual(hibrid.to('Haggit'), 'Haggit')
+        self.assertEqual(hibrid.to('hasadt'), 'hasad')
+        self.assertEqual(hibrid.to('cselekvének'), 'cselekszik')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
