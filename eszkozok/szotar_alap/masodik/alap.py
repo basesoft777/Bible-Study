@@ -1,8 +1,8 @@
-"""F241-KU28.9 (A): a 2. javításadag alapja az 1. adag utáni szövegre: alap.py <W> <api>
+"""F241-KU28.9 (A): a 2. javításadag alapja az 1. adag utáni szövegre: alap.py <W> <api> <T>
 
 Bemenet: naplok/SZOTAR_ALAP/itelet/alap.tsv (11 096 jelzés), leletek.tsv, az 1. adag naplója. Kimenet a
 naplok/SZOTAR_ALAP/masodik/ alá: alap.tsv (megítélendő cserék; egy sor egy vagy több összevont jelzés) és elbiralt.tsv
-(ami kimarad, okkal). Adattáblát nem ír. TSV: split/join."""
+(ami kimarad, okkal). A T munkamappába csak a tiltólista-próba listája kerül. Adattáblát nem ír. TSV: split/join."""
 import collections
 import difflib
 import functools
@@ -22,6 +22,8 @@ import helyhez_kot as HK  # noqa: E402
 import itelet as I  # noqa: E402
 import lista  # noqa: E402
 import minta_epit as M  # noqa: E402
+import szures  # noqa: E402
+import tilto_elo  # noqa: E402
 
 t = HK.t
 KI = '/naplok/SZOTAR_ALAP/masodik/'
@@ -189,6 +191,15 @@ def atirasjel(regi, uj):
     return None
 
 
+MEGJEGYZES = re.compile(r'[őűŐŰ]|\b(?:az|és|jel|törlendő|helyesen|külön|után|végére|elejére|idézet|hivatkozáshoz|hiányzik|helyett|kell)\b')
+
+
+def megjegyzes(regi, uj):
+    """az olvasó magyar megjegyzése a javaslat szövegében"""
+    m = MEGJEGYZES.search(uj)
+    return m.group() if m and not MEGJEGYZES.search(regi) else None
+
+
 def _heber_parok(s):
     """a csak szóközzel vagy maqqéffel elválasztott szomszédos héber szavak mássalhangzós párjai"""
     m = [(x.start(), x.end(), B._massalhangzok(x.group())) for x in B._HEBER_SZO_RX.finditer(s)]
@@ -310,6 +321,12 @@ class Alap:
         self.lemma = {k: v[-1] for k, v in self.lemmak.items()}
         self.rov = Rovidites(self)
 
+    def vers_szavak(self, h):
+        """a vers héber szavai pontozva (prefixszel és prefix nélkül), az új alak kereséséhez"""
+        if h not in self.versszo:
+            self.versszo[h] = set(B._heber_szavak(' '.join([self.tahot.vers(h)] + [a for _st, a in self.tahot.v.get(h, ())])))
+        return self.versszo[h]
+
     def szomszed(self, strong, sorszam):
         v = self.sorrend[strong]
         i = v.index(sorszam)
@@ -413,12 +430,17 @@ class Alap:
                     ok = 'zarojel', ''
                 elif al == 'regi_all_helyben':
                     ok = 'sefaria_a_mait', ''
+                elif megjegyzes(regi, uj):
+                    ok = 'megjegyzes_a_javaslatban', megjegyzes(regi, uj)
                 else:
                     for nev, x in (('szakaszhatar', szakaszhatar(elozo, c, s, e, uj, koveto)), ('atirasjel', atirasjel(regi, uj)),
                                    ('forditott_szorend', forditott(c[s1:s] + regi + c[e:e1], c[s1:s] + uj + c[e:e1], versek + [sef]))):
                         if x:
                             ok = nev, x
                             break
+                ketto = szures.kettozes(c, s, e, regi, uj, sef) if not ok else []
+                if ketto:
+                    ok = 'kettozes', 'a csere mellett már áll: ' + ' '.join(ketto)
                 if not ok and self.rov.veszit(kulcs[0], c[:s] + uj + c[e:], sorszam=kulcs[1]):
                     ok = 'elo_javitas', 'élő rövidítés-sor tanúja veszne el'
                 if not ok and helyek is None:
@@ -434,25 +456,55 @@ class Alap:
                     helyek='; '.join(helyek), sefaria_allapot=al, sefaria_rid=rid, sefaria_idezet=sef))
         return sorok, kint
 
-    sefcache = {}
+    sefcache, versszo = {}, {}
 
 
-def main(W, API):
+def tilto_szur(A, sorok, kint, T):
+    """a tiltólistával ütköző cserék ki (memóriában, mintha minden sor átmenne): angol oldalon a sor, magyar oldalon csak a
+    párja esik ki (`hu_kint`). A szűkült listán addig ismétli, amíg új ütközés nincs."""
+    import cserelista as CS
+    os.makedirs(T, exist_ok=True)
+    csere, kizar, hu = T + '/tilto_csere.tsv', T + '/tilto_kizar.tsv', set()
+    while True:
+        L = CS.epit(A, sorok, {r['id']: ('-', '-') for r in sorok}, collections.defaultdict(lambda: '0.0'), proba=False, hu_kint=hu)
+        open(csere, 'w', encoding='utf-8', newline='').write('\t'.join(lista.OSZLOPOK) + '\n' + ''.join(
+            '\t'.join(r[o] for o in lista.OSZLOPOK) + '\n' for r in L.angol + L.magyar))
+        open(kizar, 'w').close()
+        tilto_elo.main(A.W, csere, kizar)
+        talalt = {tuple(x.split('\t')[:2]) for x in open(kizar, encoding='utf-8').read().split('\n') if x}
+        if not talalt:
+            return sorok, L
+        for r in sorok:
+            angol = (r['id'], 'angol') in talalt
+            if angol or (r['id'], 'magyar') in talalt:
+                hu.add(r['id'])
+                for i in r['leletek'].split(';'):
+                    kint.append(dict(r, id=i, allapot='kint' if angol else 'hu_kint', ok='tiltolista',
+                                     reszlet='elutasitott_cserek' if angol else 'csak a magyar párja ütközik'))
+        assert {i for i, _o in talalt} <= hu
+        sorok = [r for r in sorok if (r['id'], 'angol') not in talalt]
+
+
+def main(W, API, T):
     A = Alap(W, API)
     sorok, kint = A.epit()
+    sorok, L = tilto_szur(A, sorok, kint, T)
     os.makedirs(W + KI, exist_ok=True)
     pro = ('# proveniencia: scope=itelet/alap.tsv %d jelzése az 1. adag utáni bdb_szakaszok.tsv-n | '
            'forras=eszkozok/szotar_alap/masodik/alap.py; TAHOT, Macula, Sefaria-BDB helyi archívum | ts=2026-12-30\n' % len(A.jelzes))
     I.tsv(W + KI + 'alap.tsv', OSZLOPOK, sorok, pro)
     I.tsv(W + KI + 'elbiralt.tsv', KINT, kint, pro)
     bent = sum(len(r['leletek'].split(';')) for r in sorok)
-    assert bent + len(kint) == len(A.jelzes) == len({i for r in sorok for i in r['leletek'].split(';')} | {r['id'] for r in kint})
-    print('jelzés', len(A.jelzes), 'bent', bent, 'csere', len(sorok), 'kimarad', len(kint))
+    hu = [r for r in kint if r['allapot'] == 'hu_kint']
+    assert bent + len(kint) - len(hu) == len(A.jelzes) == len({i for r in sorok for i in r['leletek'].split(';')} | {r['id'] for r in kint})
+    print('jelzés', len(A.jelzes), 'bent', bent, 'csere', len(sorok), 'kimarad', len(kint) - len(hu))
     print('csere fajtánként', dict(collections.Counter(r['fajta'] for r in sorok).most_common()))
     print('csere utanként', dict(collections.Counter(r['ut'] for r in sorok).most_common()), 'kézi ítélet kell',
           sum(r['kezi'] != '-' for r in sorok))
     print('kimarad', dict(collections.Counter((r['allapot'], r['ok']) for r in kint).most_common()))
+    print('lista, ha minden sor átmenne: angol', len(L.angol), 'magyar', len(L.magyar), 'kihagyva',
+          dict(collections.Counter(x[1:] for x in L.kihagyott).most_common()))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

@@ -42,3 +42,14 @@ A `D:/Claude/Bible-Study/ku28-olvasas/masodik/munkafa` jegyzékében 12 `OPUS_IT
 - Az alap az 1. adag most futó visszavonásaival elavul: a beolvadás után újra kell építeni (kb. 3 perc).
 - A teljes listán a tiltólista első ütközése az egészet megállítja: előtte `beiras/tilto_elo.py` kell. A teljes `teszt_beolvaszto.py` nem futott végig (46 teszt futott le, mind zöld; egy futás közben megszakadt, külön újrafuttatva zöld).
 - A 470 üres magyar cella helye: `cserelista.py`, `nincs_magyar_cella`; a szövegek betöltése után a pár magától elkészül.
+
+## Frissítés: a végleges alap és a feladott mérés (a fenti alap-számok elavultak)
+*proveniencia: scope=itelet/alap.tsv 11 096 jelzése, az 1. adag javítóköre utáni szövegen | forras=masodik/alap.py (tilto_elo.py-jal), meres.py; claude-opus-5-6 token-számláló | ts=2026-12-30*
+
+- **Végleges alap: 8481 csere (8951 jelzés).** szorend 2689, egyeb 2444, kotojel 1571, betucsere 912, rovidites_jel 600, kodtoredek 265. Ha mind átmenne: 8478 angol és 6231 magyar listasor, a tiltólistával 0 ütközés.
+- Kimarad 2145 jelzés: élő javítást írna át 1045, zárójel 416, `kieses` 278, a hely nem található 79, rögzített alak 64, átírásjel 51, kettőzés 48, a Sefaria a mait támogatja 38, már beírva 37, ellentmondó átfedés 23, magyar megjegyzés a javaslatban 19, tiltólista 18, szakaszhatár 11, fordított szórend 9, nincs TAHOT-vers 9. További 22 jelzésnek csak a magyar párja ütközik a tiltólistával (`hu_kint`).
+- Új szűrő: az olvasó néhol magyar megjegyzést írt a javaslatba („a ׳ jel a י után”); ez mindig hibás beírás volna.
+- A végleges kérdés: 3 vers (köztük a régi és az új alak verse), 600 jel a szakaszból a hely két oldalán, a Sefaria-részlet legfeljebb 600 jel (a mérési mintában a leghosszabb 211), az indok legfeljebb tizenkét szó, 36 000 karakter kérésenként. Az utolsó kettő nélkül a mérés 2,07 USD volna.
+- A teljes ítélet várható ára 31,93 USD (293 kérés).
+- **Mérés feladva:** 480 sor és 40 csali, mag=20261235, 18 kérés, várt ára 1,96 USD, `msgbatch_01CqrMeKfdiSgVRRRk7Rw8NR`. A két korábbi mintával nincs átfedés.
+- Folytatás: `python eszkozok/szotar_alap/masodik/meres.py . D:/Claude/Bible-Study/ku28-olvasas/masodik/meres allapot`, majd `ert`; a két ellenőri tábla (`meres_ellenor_1.tsv`, `_2.tsv`) után `osszesit`. Mindhárom álválaszokon végigfutott.

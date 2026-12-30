@@ -17,8 +17,10 @@ I = AL.I
 
 MODELL = 'claude-opus-5-6'
 AR_ELO = 4, 20                          # USD / millió token (élő); a Batch a fele
-ADAG = 24000                            # karakter / kérés
-SZAKASZ_MAX = 1500                      # ennyi jel a vizsgált szakaszból a hely két oldalán
+ADAG = 36000                            # karakter / kérés
+SZAKASZ_MAX = 600                       # ennyi jel a vizsgált szakaszból a hely két oldalán
+SEF_MAX = 600                           # a Sefaria-részlet legnagyobb hossza
+VERS_N = 3                              # ennyi idézett vers
 SZALAK = 8
 UTASITAS = """A Brown–Driver–Briggs (BDB) héber–angol szótár digitális szövegének egyes helyeit vizsgálod. A szöveg gépi átvételből származik, sérülések lehetnek benne. Minden tétel egy javasolt javítás; te döntöd el, beírható-e.
 Minden tételnél kapsz:
@@ -39,8 +41,34 @@ Az eddigi hibák ilyenek voltak, ezeket minden tételnél külön nézd meg, bet
 - a betű javul, de több héber szó sorrendje fordítva marad;
 - a BDB rövidítései (׳-vel rövidített héber szavak, v., sf., cstr., Pf., Impf., "+" stb.), a számok és a latin átírás jelei (ā ē ū ǧ ʿ ʾ ṣ ḳ ṭ ḫ).
 Válasz: kizárólag egy JSON-tömb, magyarázat és kódkerítés nélkül, minden tételhez egy elemmel:
-[{"id":"…","itelet":"elfogad|elutasit","bizonyitek":"a döntő bizonyíték helye: igehely (pl. Ézs 8:22), sefaria, szakasz, szomszéd szakasz vagy nyelvtan","indok":"egy rövid magyar mondat, legalább három szó"}]"""
+[{"id":"…","itelet":"elfogad|elutasit","bizonyitek":"a döntő bizonyíték helye: igehely (pl. Ézs 8:22), sefaria, szakasz, szomszéd szakasz vagy nyelvtan","indok":"egy rövid magyar mondat, legalább három, legfeljebb tizenkét szó"}]"""
 I.UTASITAS, I.AR, I.MAXT = UTASITAS, {MODELL: (AR_ELO[0] / 2, AR_ELO[1] / 2)}, 32000
+
+
+def versek(A, r, c, s, e, uj, n=VERS_N):
+    """[(igehely, szöveg)]: a helyhez legközelebbi `n` idézett vers (idézett vers híján a szócikk versei); ha a régi (a kapu
+    keresése szerint, `kezi`) vagy a javasolt alak csak egy távolabbi versben áll, az a legtávolabbi helyére kerül"""
+    B = AL.B
+    h_ = sorted(AL.lista.hivatkozasok(c, A.mt, A.letezik), key=lambda x: max(x[0] - e, s - x[1], 0))
+    kozel = [x[2] for x in h_ if x[0] <= e + AL.lista.ABLAK and x[1] >= s - AL.lista.ABLAK]
+    tav = list(dict.fromkeys([x[2] for x in h_] + [h for h in r['helyek'].split('; ') if h]))
+    jo = list(dict.fromkeys(kozel or [x[2] for x in h_] or tav))[:n]
+    uj_szavak = {w for w in set(B._heber_szavak(uj)) - set(B._heber_szavak(r['regi'])) if len(B._massalhangzok(w)) > 1}
+    kell = []
+    for benne in ((lambda h: h in r['kezi'].split('; ')), (lambda h: bool(uj_szavak & A.vers_szavak(h)))):
+        talalt = [h for h in tav if benne(h)]
+        if talalt and not any(map(benne, jo)) and not any(map(benne, kell)):
+            kell.append(talalt[0])
+    jo = [h for h in tav if h in jo[:n - len(kell)] + kell]
+    return [(h, x) for h, x in ((h, I.vers_szoveg(A.tahot, h)) for h in jo) if x]
+
+
+def kozepre(s, n):
+    """az `s` középső, legfeljebb `n` jeles része, szóhatáron"""
+    if len(s) <= n:
+        return s
+    a = (len(s) - n) // 2
+    return s[a:a + n].split(' ', 1)[-1].rsplit(' ', 1)[0]
 
 
 def tetel(A, r, uj=None):
@@ -50,15 +78,10 @@ def tetel(A, r, uj=None):
     e = s + len(r['regi'])
     assert c[s:e] == r['regi'], r['id']
     elozo, koveto = A.szomszed(*k)
-    versek = I.kozeli_versek(A.tahot, AL.lista.hivatkozasok(c, A.mt, A.letezik), s, e)
-    if not versek:                          # nincs idézett vers: a szócikk versei, elöl, ahol a javasolt szó áll
-        szavak = set(AL.B._heber_szavak(uj or r['uj']))
-        h = sorted((h for h in r['helyek'].split('; ') if h), key=lambda h: not szavak & set(AL.B._heber_szavak(A.tahot.vers(h))))
-        versek = [(h, I.vers_szoveg(A.tahot, h)) for h in h[:I.VERS_MAX]]
     b, j = max(0, s - SZAKASZ_MAX), min(len(c), e + SZAKASZ_MAX)
     return dict(lelet=r['id'], cimszo='%s %s' % (k[0], A.lemma.get(k[0], '')), elozo=elozo[-AL.SZOMSZED:], koveto=koveto[:AL.SZOMSZED],
                 szakasz=('…' if b else '') + c[b:s] + '⟦HELY⟧' + c[e:j] + ('…' if j < len(c) else ''), mai=r['regi'], uj=uj or r['uj'],
-                versek='\n'.join('%s: %s' % v for v in versek if v[1]), regi_a_versben=r['kezi'].strip('-'), sefaria=r['sefaria_idezet'])
+                versek='\n'.join('%s: %s' % v for v in versek(A, r, c, s, e, uj or r['uj'])), regi_a_versben=r['kezi'].strip('-'), sefaria=kozepre(r['sefaria_idezet'], SEF_MAX))
 
 
 def szoveg(x):

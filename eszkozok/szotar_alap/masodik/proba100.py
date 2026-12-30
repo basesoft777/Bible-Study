@@ -31,12 +31,12 @@ def utak(r, L):
     return {r['ut']} | ({'kezi'} if r['kezi'] != '-' else set()) | L.utak.get(r['id'], set())
 
 
-def csalik(A, sorok, rng):
-    """[(alap-sor, elrontott javaslat)]: 5 elrontott javaslat és 5 ma jó (nem jelzett, Sefariával egyező) hely elrontva"""
+def csalik(A, sorok, rng, n=CSALI):
+    """[(alap-sor, elrontott javaslat)]: `n` elrontott javaslat és `n` ma jó (nem jelzett, Sefariával egyező) hely elrontva"""
     ki, rossz = [], set()
     for r in rng.sample(sorok, len(sorok)):
         x = M.ront(r['uj'], rng)
-        if len(ki) < CSALI and x and HK.szavak(x, True) not in (HK.szavak(r['uj'], True), HK.szavak(r['regi'], True)):
+        if len(ki) < n and x and HK.szavak(x, True) not in (HK.szavak(r['uj'], True), HK.szavak(r['regi'], True)):
             ki.append((r, x))
     jelzett = {(r['strong'], r['sorszam']) for r in A.L.values()}
     kulcsok = [k for k in A.cel if k not in jelzett and len(A.cel[k]) > 120]
@@ -46,7 +46,7 @@ def csalik(A, sorok, rng):
         for i in rng.sample(range(2, len(w) - 2), min(8, max(0, len(w) - 4))):
             s, e = w[i]
             a = HK.szavak(c[s:e], True)
-            if not a or not M.HEB.search(c[s:e]) and (len(rossz) < 3 or not re.search('[a-z]{4}', c[s:e])) or not \
+            if not a or not M.HEB.search(c[s:e]) and (len(rossz) < n * 3 // 5 or not re.search('[a-z]{4}', c[s:e])) or not \
                     A.kereso.keres(rids, HK.szavak(c[:s], True)[-2:] + a + HK.szavak(c[e:], True)[:2], True):
                 continue
             x = M.ront(c[s:e], rng)
@@ -56,7 +56,7 @@ def csalik(A, sorok, rng):
                 ki.append((dict(id='C%d' % len(ki), strong=k[0], sorszam=k[1], kezdet=s, regi=c[s:e], uj=x, helyek='; '.join(helyek or ()),
                                 kezi='; '.join(kezi[:6]) or '-', sefaria_idezet=AL.I.sef_reszlet(A.E, rids, c, s, e, A.sefcache)), x))
                 break
-        if len(rossz) == CSALI:
+        if len(rossz) == n:
             return ki
 
 

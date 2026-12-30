@@ -1,12 +1,15 @@
 """A 2. javításadag segédeinek tesztje, táblák nélkül: python eszkozok/szotar_alap/masodik/teszt_masodik.py"""
 import os
 import sys
+import tempfile
+import types
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alap as AL  # noqa: E402
 import kerdes as K  # noqa: E402
+import meres as MR  # noqa: E402
 
 
 def test_athelyezes():
@@ -56,10 +59,64 @@ def test_szurok():
     assert not AL.forditott('מְאֹד יִשְׂגֶּה', 'מְאֹד, יִשְׂגֶּה', vers)                    # felsorolás
 
 
+def test_megjegyzes():
+    assert AL.megjegyzes('׳עֲלֵיכֶם', 'עֲלֵיכֶם (a ׳ jel a י után: י׳)')
+    assert not AL.megjegyzes('anose);', 'a nose);') and not AL.megjegyzes('Farʿatâ', 'Farʿatá')
+
+
 def test_indok():
     assert K.tiszta('a | b :: c ;; d\t e') == 'a b c d e'
     baj = AL.B.kezi_itelet_baj('kezi: claude-opus-5-6 | 2026-12-30 | %s' % K.tiszta('A szótár nem ezt a szót idézi.'))
     assert baj is None, baj
+
+
+
+def _versek(helyek, kezi='-', uj='דָּבָר'):
+    v = {'1Móz 1:%d' % i: 'מֶלֶךְ' for i in range(1, 7)}
+    v['1Móz 1:6'] = 'דָּבָר טוֹב'
+    A = types.SimpleNamespace(mt={}, letezik=set(v), tahot=types.SimpleNamespace(vers=v.get, v={}), versszo={})
+    A.vers_szavak = lambda h: AL.Alap.vers_szavak(A, h)
+    c = 'רבר ' + '; '.join('Gen 1:%d' % i for i in range(1, 7))
+    return [h for h, _x in K.versek(A, dict(regi='רבר', kezi=kezi, helyek=helyek), c, 0, 3, uj)]
+
+
+def test_versek():
+    """három vers, a legközelebbiek; a régi és az új alak verse mindig köztük van"""
+    assert _versek('', uj='שָׁלוֹם') == ['1Móz 1:1', '1Móz 1:2', '1Móz 1:3']
+    assert _versek('') == ['1Móz 1:1', '1Móz 1:2', '1Móz 1:6']
+    assert _versek('', kezi='1Móz 1:5') == ['1Móz 1:1', '1Móz 1:5', '1Móz 1:6']
+    assert K.kozepre('aa bb cc dd ee', 8) in ('bb cc', 'cc', 'bb cc dd') and K.kozepre('aa', 8) == 'aa'
+
+
+def test_osszesit():
+    """az összesített napló a beolvasztó mért tanúján átmegy; a bukó és a kis minta nem"""
+    with tempfile.TemporaryDirectory() as d:
+        kulcs, ell = [], {1: [], 2: []}
+        for f, n, rossz in (('kotojel', 54, 2), ('szorend', 54, 4), ('kodtoredek', 30, 0)):
+            for i in range(n):
+                t, lap = '%s%d' % (f, i), i % 2 + 1
+                kulcs.append(dict.fromkeys(MR.KULCS, 'x') | dict(tid=t, lap=lap, fajta=f, uj_betu='B'))
+                ell[lap].append(dict(tid=t, itelet=['egyik_sem', 'A'][i % 2] if i < rossz else 'B', jobb='B' if i < rossz and not i % 2 else '-', indok='x'))
+        MR.I.tsv(d + '/meres_kulcs.tsv', MR.KULCS, kulcs, '')
+        for lap, S in ell.items():
+            MR.I.tsv(d + '/meres_ellenor_%d.tsv' % lap, MR.ELLENOR, S, '')
+        F, jo, ossz = MR.osszesit(d)
+        assert F['kotojel'] == [52, 54, 1] and F['szorend'] == [50, 54, 2] and jo == ['kotojel'] and ossz == (52, 54)
+        J = types.SimpleNamespace(gyoker=d, egyenkent=lambda t, s: False, lsj_kivetel=lambda t, s: False)
+        for f, vart in (('kotojel', None), ('szorend', 'mert_vak'), ('kodtoredek', 'mert_vak')):
+            h, o, _r = F[f]
+            tanu = dict(nev=MR.CS.tanu_nev(f), tabla=AL.lista.BDB, mezo='szoveg', hibafajta=f, magaban='igen', jel='-', ut='MERES.md',
+                        szkript='MERES.md', meres_naplo='MERES.md', kuszob=str(AL.B.MERT_FAJTA_KUSZOB[f]), helyes=ossz[0], osszes=ossz[1],
+                        fajta_helyes=h, fajta_osszes=o, vak_helyes=h, vak_osszes=o)
+            sor = dict(tabla=AL.lista.BDB, mezo='szoveg', ok=f, kulcs='strong=H1|sorszam=1', indok='x')
+            baj = AL.B.Jegyzek.mert_baj(J, tanu, sor['kulcs'], AL.B.mert_arany(tanu), sor)
+            assert baj is vart is None or baj.startswith(vart), (f, baj)
+        MR.I.tsv(d + '/meres_ellenor_2.tsv', MR.ELLENOR, ell[2][1:], '')
+        try:
+            MR.osszesit(d)
+            raise AssertionError('a hiányos ítélettábla átment')
+        except SystemExit:
+            pass
 
 
 if __name__ == '__main__':

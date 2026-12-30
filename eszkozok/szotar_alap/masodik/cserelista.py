@@ -7,7 +7,7 @@ import collections
 import re
 
 import alap as AL
-B, lista = AL.B, AL.lista
+B, lista, szures = AL.B, AL.lista, AL.szures
 
 DATUM = '2026-12-30'
 EREDMENY = ('kulcs', 'id', 'oldal', 'fajta', 'regi', 'uj', 'bizonyitek', 'indok')
@@ -32,8 +32,8 @@ def valtozo_resz(regi, uj):
 
 
 class Lista:
-    def __init__(self, A, meres):
-        self.A, self.meres = A, meres
+    def __init__(self, A, meres, hu_kint=()):
+        self.A, self.meres, self.hu_kint = A, meres, hu_kint
         self.angol, self.magyar, self.eredmeny, self.kihagyott = [], [], [], []
         self.utak = collections.defaultdict(set)            # id -> a magyar pár útjai
         self.mai_en = dict(A.cel)
@@ -78,6 +78,9 @@ class Lista:
         if szoveg[p:p + len(regi)] != regi:
             self.kihagyott.append((r['id'], 'angol', 'elavult'))
             return
+        if szures.kettozes(szoveg, p, p + len(regi), regi, uj, r['sefaria_idezet']):       # a szomszéd elfogadott csere után is
+            self.kihagyott.append((r['id'], 'angol', 'kettozes'))
+            return
         kulcs = 'strong=%s|sorszam=%s' % k
         pozik = B.elofordulasok(szoveg, regi)
         elof = '%d/%d' % (pozik.index(p) + 1, len(pozik))
@@ -101,6 +104,9 @@ class Lista:
     def par(self, r, k, szoveg, p, elof, kezi, biz, indok):
         """a magyar cella párja: héber szó, szám, könyvnév; vagy betűre azonos (latin betűs) szó"""
         A, regi, uj = self.A, r['regi'], r['uj']
+        if r['id'] in self.hu_kint:
+            self.kihagyott.append((r['id'], 'magyar', 'tiltolista'))
+            return
         el, meg, horgony, n = B.par_valtozas(szoveg, p, regi, uj)
         betu = None if el or meg else B.par_betu(szoveg, p, regi, uj)
         if betu:
@@ -148,6 +154,9 @@ class Lista:
                 ok = 'hu_hely_vagy_darabszam_elter'
                 continue
             q = jo[0]
+            if szures.kettozes(szov, q, q + len(resz[0]), *resz, r['sefaria_idezet']):
+                ok = 'kettozes'
+                continue
             pozik = B.elofordulasok(szov, resz[0])
             s = self.sor(r, lista.FORD, hk, 'forditas_hu', '%d/%d' % (pozik.index(q) + 1, len(pozik)), resz[0], resz[1], biz, indok,
                          'par=strong=%s|sorszam=%s#%s#%s' % (k + (elof, B.par_hash(regi, uj))))
@@ -171,8 +180,13 @@ class Lista:
             self.kihagyott.append((r['id'], 'magyar', ok))
 
 
-def epit(A, sorok, valasz, meres, proba=True):
-    L = Lista(A, meres)
+def hu_kint(W):
+    """az alap.tsv sorai (id), amelyeknek csak a magyar párja ütközik a tiltólistával"""
+    return {r['id'] for r in AL.t(W + AL.KI + 'elbiralt.tsv') if r['allapot'] == 'hu_kint'}
+
+
+def epit(A, sorok, valasz, meres, proba=True, hu_kint=()):
+    L = Lista(A, meres, hu_kint)
     for r in sorted(sorok, key=lambda r: (r['strong'], -int(r['sorszam']), -int(r['kezdet']))):
         L.egy(r, *valasz[r['id']], proba=proba)
     return L
