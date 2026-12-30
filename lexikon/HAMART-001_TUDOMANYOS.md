@@ -24,7 +24,7 @@ Hat hely a lánc szavai és a tövis–bogáncs szópár nélkül is ide tartozi
 
 ## Tartalomjegyzék
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#tartalom | forrás:  | licenc: minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#tartalom | forrás:  | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
 A szócikk szakaszai. Hogy melyik szakaszt ki írta, a Kolofon szerzőségi mondata mondja meg.<!-- olvasói -->
 
@@ -50,7 +50,7 @@ A szócikk szakaszai. Hogy melyik szakaszt ki írta, a Kolofon szerzőségi mond
 
 ## Jelmagyarázat és rövidítések
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#jelmagyarazat | forrás:  | licenc: minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#jelmagyarazat | forrás:  | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
 A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk egy jelét nem érted, itt keresd.<!-- olvasói -->
 
@@ -107,7 +107,7 @@ A szótári fordításokban a πνεῦμα (pneuma) mindig *szellem*, a ψυχ�
 
 ## 1. Döntési út
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#dontesi_ut | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, naplok/F123_teljesseg_<ID>.tsv, naplok/F123_teljesseg_<ID>_blokkok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/res_forras.tsv, motivumok/<ID>.md, adat/karoli_strong/parok_*.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#dontesi_ut | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, naplok/F123_teljesseg_<ID>.tsv, naplok/F123_teljesseg_<ID>_blokkok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/res_forras.tsv, motivumok/<ID>.md, adat/karoli_strong/parok_*.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 Ez a szakasz azt mutatja meg, hogyan jutott el a vizsgálat az igehelyekig: mit keresett, hol, mi esett ki és miért, és mi maradt. Az 1 886 megvizsgált versből 56 tartozik a motívumhoz; minden vers egyszer számít, így a számok összeadódnak.<!-- olvasói -->
 
@@ -214,7 +214,7 @@ A kérdéseket a 10. szakasz (Értelmezés) és a 11. szakasz (Módszertan és n
 
 ## 2. Előfordulások
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#elofordulasok | forrás: adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, DONTESEK.md, dontesek/uj/*.md, adat/karoli_strong/parok_*.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/tematikus_sajat_szo.tsv, adat/szotar_hu_javitas.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#elofordulasok | forrás: adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, DONTESEK.md, dontesek/uj/*.md, adat/karoli_strong/parok_*.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/tematikus_sajat_szo.tsv, adat/szotar_hu_javitas.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 A motívum 49 igehelyen fordul elő, 14 bibliai könyvben (43 ószövetségi, 6 újszövetségi hely). A helyek közül 42 biztosan, 7 kevésbé biztosan azonosítható. A motívum súlypontja Mózes első könyve (23 hely). A motívum főként ószövetségi.<!-- olvasói -->
 
@@ -652,7 +652,7 @@ Funkció: a kánon zárása: az átok megszűnik
 
 ## 3. Kizárt és vizsgált helyek
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kizart | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, naplok/F123_teljesseg_<ID>.tsv, naplok/F123_teljesseg_<ID>_blokkok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/karoli_strong/parok_*.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kizart | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, naplok/F123_teljesseg_<ID>.tsv, naplok/F123_teljesseg_<ID>_blokkok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/karoli_strong/parok_*.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 A vizsgált versek számát és megoszlását [az 1.3. pont](#13-mi-esett-ki-és-miért) adja; ez a szakasz az elutasítás okait és a vizsgált eseteket sorolja fel. A motívum minden helyére átlagosan 38 vizsgált vers jut. A leggyakoribb elutasítási ok: „a motívum tematikus szava áll, a lánc szava nélkül”.<!-- olvasói -->
 
@@ -978,7 +978,7 @@ A kereszthivatkozások alapján vizsgált 99 eset (TSK-kereszthivatkozás: 99; e
 
 ## 4. Szótári háttér
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#szocikkek | forrás: adat/licencek.tsv, adat/motivumok.tsv, adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_szakaszok.tsv, adat/thayer_forras_javitas.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/BDB_rokon_irasok.tsv, adat/lexikon_hivatkozasok.tsv, konkordancia/LSJ_teljes.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/tW_szocikkek.tsv, konkordancia/OSHL_lexikalis_index.tsv, konkordancia/SDBH_domenek.tsv, konkordancia/SDGNT_domenek.tsv, konkordancia/SDBH_SDGNT_anomaliak.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/LXX_OS/*.tsv, konkordancia/LXX_versszintu_parok.tsv, adat/lxx_dontesek.tsv, adat/visszhang_megfelelok.tsv, konkordancia/Strong_szotar.tsv, adat/szotar_szerepek.tsv, adat/funkcio_kapcsolok.tsv, adat/karoli_strong/parok_*.tsv, adat/szoto/karoli_szotari_alak.tsv, konkordancia/Nave_basokant.tsv, adat/tiltott_fordulatok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/tematikus_sajat_szo.tsv, adat/grammatikai_strongok.tsv, adat/tematikus_temak.tsv, adat/nave_tema_hu.tsv, adat/lsj_forras_javitas.tsv, adat/szotar_hu_javitas.tsv, konkordancia/Thayer_teljes.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv, adat/sece_homonim_alsor.tsv, adat/sece_javitas.tsv, eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv, adat/thayer_versszam_atvaltas.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#szocikkek | forrás: adat/licencek.tsv, adat/motivumok.tsv, adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_szakaszok.tsv, adat/thayer_forras_javitas.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/BDB_rokon_irasok.tsv, adat/lexikon_hivatkozasok.tsv, konkordancia/LSJ_teljes.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/tW_szocikkek.tsv, konkordancia/OSHL_lexikalis_index.tsv, konkordancia/SDBH_domenek.tsv, konkordancia/SDGNT_domenek.tsv, konkordancia/SDBH_SDGNT_anomaliak.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/LXX_OS/*.tsv, konkordancia/LXX_versszintu_parok.tsv, adat/lxx_dontesek.tsv, adat/visszhang_megfelelok.tsv, konkordancia/Strong_szotar.tsv, adat/szotar_szerepek.tsv, adat/funkcio_kapcsolok.tsv, adat/karoli_strong/parok_*.tsv, adat/szoto/karoli_szotari_alak.tsv, konkordancia/Nave_basokant.tsv, adat/tiltott_fordulatok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/tematikus_sajat_szo.tsv, adat/grammatikai_strongok.tsv, adat/tematikus_temak.tsv, adat/nave_tema_hu.tsv, adat/lsj_forras_javitas.tsv, adat/szotar_hu_javitas.tsv, konkordancia/Thayer_teljes.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv, adat/sece_homonim_alsor.tsv, adat/sece_javitas.tsv, eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv, adat/thayer_versszam_atvaltas.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 A motívum helyeihez tartozó szókészlet: 10 héber szó és 5 görög szó; héberül: אָבַל (ával), אֲדָמָה (adámá), אָלָה (álá), אָרַר (árar), חַטָּאת (chattát), חָמָס (chámász), עִצָּבוֹן (iccávón), קוֹץ (kóc), רַע (ra) és שָׁחַת (sáchat); görögül: διαφθείρω (diaftheiró), ἐπικατάρατος (epikataratosz), κατάρα (katara), φθείρω (ftheiró) és φθορά (fthora). A szavak szótári jelentéseit a héber rész [4.H2. pontja](#szotari-heber-2) és a görög rész [4.G2. pontja](#szotari-gorog-2) tárgyalja részletesen, elsősorban héberül a BDB, görögül a Thayer alapján.<!-- olvasói -->
 
@@ -1727,7 +1727,7 @@ A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jel
 
 **A BDB-szótár 8032. szócikke** *(H7451: 1. szócikk a 3 közül)*
 
-**A szócikk nyelvi bevezetője.** I. רַע melléknév: rossz, gonosz (a főnévtől és az ige perfectum 3. hímnemű egyes számú alakjától néha nem könnyű megkülönböztetni, és a vélemények eltérnek); — hímnemű egyes szám רַע‎ <mark class="motivumhely" title="a motívum helye: 1Móz 6:5">1Móz 6:5</mark> és máshol; רָ֑ע‎ 31:24 és máshol; többes szám רָעַים‎ 13:13 és máshol; <abbr class="rovidites" title="a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja">status constructus</abbr> רָעֵי Ez 7:24 (<abbr class="rovidites" title="C. H. Cornill">Co</abbr> törli); nőnemű egyes szám רָעָה‎ 1Móz 37:2, összesen 37-szer (ez az alak rendszerint főnév), többes szám רָעוֺת‎ 28:8, összesen 14-szer; רָעֹת‎ 41:27 (18-szor főnév); —
+**A szócikk nyelvi bevezetője.** I. רַע melléknév: rossz, gonosz (a főnévtől és az ige perfectum 3. hímnemű egyes számú alakjától néha nem könnyű megkülönböztetni, és a vélemények eltérnek); — hímnemű egyes szám רַע‎ <mark class="motivumhely" title="a motívum helye: 1Móz 6:5">1Móz 6:5</mark> és máshol; רָ֑ע‎ 31:24 és máshol; többes szám רָעִים‎ 13:13 és máshol; <abbr class="rovidites" title="a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja">status constructus</abbr> רָעֵי Ez 7:24 (<abbr class="rovidites" title="C. H. Cornill">Co</abbr> törli); nőnemű egyes szám רָעָה‎ 1Móz 37:2, összesen 37-szer (ez az alak rendszerint főnév), többes szám רָעוֺת‎ 28:8, összesen 14-szer; רָעֹת‎ 41:27 (18-szor főnév); —
 
 <details>
 <summary>1. – 10.b (12 szakasz): rossz, kellemetlen, ártalmas · rossz, kellemetlen, fájdalmat, boldogtalanságot, nyomorúságot okozó · rossz, nem tetsző · a maga nemében rossz …</summary>
@@ -2205,7 +2205,7 @@ Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, a
   - <span title="angol eredeti: Of Adam and Eve, from Eden">Ádámé és Éváé Édenből</span>: 1Móz 3:23
   - <span title="angol eredeti: Of Cain, to be “a fugitive and vagabond,”">Kainé, hogy „bujdosó és vándorló” legyen</span>: 1Móz 4:14
 
-*(forrás: Nave tárgymutatója (1897); a tematikus index döntései; a Nave-témák magyar nevei)*<!-- eredeti: *(proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001) | forras=Nave_basokant.tsv+adat/tematikus_temak.tsv+adat/nave_tema_hu.tsv (eszkozok/szerep_nave.py) | n=7 | ts=2026-12-29)* -->
+*(forrás: Nave tárgymutatója (1897); a tematikus index döntései; a Nave-témák magyar nevei)*<!-- eredeti: *(proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001) | forras=Nave_basokant.tsv+adat/tematikus_temak.tsv+adat/nave_tema_hu.tsv (eszkozok/szerep_nave.py) | n=7 | ts=2026-12-30)* -->
 
 <a id="szotari-kozos-13"></a>
 
@@ -2238,7 +2238,7 @@ A motívum 49 helye közül 48 helyen áll a motívum szavának Károli-megfelel
 - **zsaroló** (1) — zsaroló: Zsolt 74:20
 - **álnokság** (1) — álnoksága: Ez 12:19
 
-*(forrás: a motívum előfordulás-táblája; a Károli-szavak szótári alakjai)*<!-- eredeti: *(proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, karoli_szo) | forras=adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv (eszkozok/szerep_karoli.py) | n=48 | ts=2026-12-29)* -->
+*(forrás: a motívum előfordulás-táblája; a Károli-szavak szótári alakjai)*<!-- eredeti: *(proveniencia: scope=adat/elofordulasok.tsv (id=HAMART-001, karoli_szo) | forras=adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv (eszkozok/szerep_karoli.py) | n=48 | ts=2026-12-30)* -->
 
 <a id="szotari-kozos-14"></a>
 
@@ -2314,7 +2314,7 @@ A rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhe
 
 </details>
 
-*(forrás: a Károli-fordítás (1908); a STEPBible héber szövege (TAHOT); a STEPBible görög szövege (TAGNT); a motívum előfordulás-táblája; a Károli-szavak szótári alakjai)*<!-- eredeti: *(proveniencia: scope=Károli teljes (H0127: „föld”; H0779: „átkoz”) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv+TAGNT_kivonat.tsv+adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv+adat/karoli_strong (eszkozok/szerep_karoli.py) | n=2295 | ts=2026-12-29)* -->
+*(forrás: a Károli-fordítás (1908); a STEPBible héber szövege (TAHOT); a STEPBible görög szövege (TAGNT); a motívum előfordulás-táblája; a Károli-szavak szótári alakjai)*<!-- eredeti: *(proveniencia: scope=Károli teljes (H0127: „föld”; H0779: „átkoz”) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv+TAGNT_kivonat.tsv+adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv+adat/karoli_strong (eszkozok/szerep_karoli.py) | n=2295 | ts=2026-12-30)* -->
 
 <!-- GENERÁLT-VÉGE: lexikon#HAMART-001#szocikkek -->
 
@@ -2350,7 +2350,7 @@ Miért jelentős a fenti szótári anyag a motívum szempontjából.<!-- olvasó
 
 ## 5. A Septuaginta görög megfelelői
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#lxx | forrás: adat/licencek.tsv, adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/LXX_OS/*.tsv, adat/lxx_dontesek.tsv, adat/visszhang_megfelelok.tsv, konkordancia/Strong_szotar.tsv, adat/karoli_strong/parok_*.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv, adat/sece_homonim_alsor.tsv, adat/sece_javitas.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#lxx | forrás: adat/licencek.tsv, adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/LXX_OS/*.tsv, adat/lxx_dontesek.tsv, adat/visszhang_megfelelok.tsv, konkordancia/Strong_szotar.tsv, adat/karoli_strong/parok_*.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv, adat/sece_homonim_alsor.tsv, adat/sece_javitas.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 A motívum ószövetségi helyei 48 versre terjednek. A görög Ószövetség és az Újszövetség szavai két szón keresztül kapcsolódnak össze: az אָרַר (árar) és a שָׁחַת (sáchat). E szavak 14 ószövetségi versében a görög fordítás 7 versben ugyanazt a szót használja, mint az Újszövetség, 6 versben ugyanannak a szócsaládnak egy másik tagját, 1 versben mást. A többi szó görög megfelelője nem tartozik az itt vizsgált újszövetségi szavak közé (21 vers). Ez a szócikk 9 vers görög megfelelőjét nem állapítja meg. Van 3 vers, amelyben a motívum héber szavai közül egyik sem áll. A versszámozás eltérése miatt 1 verset ez a szócikk nem párosít. Ez a kapcsolat erős.<!-- olvasói -->
 
@@ -2417,7 +2417,7 @@ A motívum ószövetségi helyei 48 versre terjednek. A görög Ószövetség é
 
 ## 6. Kereszthivatkozások
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kereszthivatkozasok | forrás: adat/motivumok.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kereszthivatkozasok | forrás: adat/motivumok.tsv, adat/elofordulasok.tsv, adat/jeloltek.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 A motívum 49 helye közül 25 helyhez, a helyek 51%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen 120 utalás szerepel. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja.<!-- olvasói -->
 
@@ -2775,11 +2775,11 @@ A 120 utalásból 6 a motívum két saját helyét köti össze; ez a 49 hely k�
 
 <!-- közös forrásmegjelölés: Minden sor forrásmegjelölése (‹M1›): forrás: a motívum korábbi kereszthivatkozás-naplója; kézi szerkesztés, 2026-10-11 --><!-- eredeti: *Minden sor forrásmegjelölése (‹M1›): `scope=manual | forras=Bun_kovetkezmenyeinek_gyuruzese_kereszthivatkozas_naplo.md | ts=2026-10-11`* -->
 
-*Forrás: a vizsgált helyek döntésnaplója; a motívum előfordulás-táblája; a Treasury of Scripture Knowledge; a Károli-kereszthivatkozások.*<!-- eredeti: *Proveniencia: `scope=id:HAMART-001 | forras=adat/motivumok.tsv+adat/elofordulasok.tsv+adat/jeloltek.tsv+konkordancia/TBESG.txt+konkordancia/TBESH.txt+adat/forditasok.tsv+adat/glosszak_heber_hu.tsv+konkordancia/Karoli_versmegfeleltetes.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+adat/elutasitasi_okok.tsv+konkordancia/Konyv_normalizalo_tabla.tsv+adat/olvasoi_nevtabla.tsv+adat/lapgen_sablonok.tsv+adat/tematikus_sajat_szo.tsv+konkordancia/Karoli_KH_javitott.tsv+adat/olvasoi_indoklasok.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-29`* -->
+*Forrás: a vizsgált helyek döntésnaplója; a motívum előfordulás-táblája; a Treasury of Scripture Knowledge; a Károli-kereszthivatkozások.*<!-- eredeti: *Proveniencia: `scope=id:HAMART-001 | forras=adat/motivumok.tsv+adat/elofordulasok.tsv+adat/jeloltek.tsv+konkordancia/TBESG.txt+konkordancia/TBESH.txt+adat/forditasok.tsv+adat/glosszak_heber_hu.tsv+konkordancia/Karoli_versmegfeleltetes.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+adat/elutasitasi_okok.tsv+konkordancia/Konyv_normalizalo_tabla.tsv+adat/olvasoi_nevtabla.tsv+adat/lapgen_sablonok.tsv+adat/tematikus_sajat_szo.tsv+konkordancia/Karoli_KH_javitott.tsv+adat/olvasoi_indoklasok.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-30`* -->
 
 ## 7. Kapcsolatok
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kapcsolatok | forrás: adat/kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kapcsolatok | forrás: adat/kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
 A motívum helyei közötti 56 kapcsolat 42 igehelyet köt össze: 43 párhuzam, 7 kontraszt, 6 variáns; bizonyosság szerint 26 biztos, 30 kevésbé biztos. **Következtetés:** a motívum helyeit túlnyomórészt párhuzam köti össze: a későbbi hely ugyanazt a szót vagy szerkezetet hozza vissza, nem egy korábbi ígéretet teljesít be, és a kapcsolatok többsége kevésbé biztos.<!-- olvasói -->
 
@@ -3034,11 +3034,11 @@ A következő indoklások a kapcsolatok jellegét és bizonyosságát magyarázz
 
 *Az egyezéseket a héber és a görög szöveg, a Septuaginta és a két kereszthivatkozás-gyűjtemény (TSK, Károli) méri; az indoklás a szerkesztőé.*<!-- DT748 | scope=manual | forras=adat/jeloltek.tsv (jelolt_tipus=kapcsolat) (bizonyíték: TSK, Károli-KH, TAHOT, TAGNT, LXX; naplok/F182_kapcsolat.py); a szöveg: naplok/F125_lapjavit_kapcsolat.py (lap-javit HAMART-001, ts=2026-11-11) | ts=2026-11-10 (2026-11-10, 2026-12-28) --><!-- DT748 | scope=manual | forras=adat/jeloltek.tsv (jelolt_tipus=kapcsolat) (bizonyíték: TSK, Károli-KH, TAHOT, TAGNT, LXX; naplok/F182_kapcsolat.py); a szöveg: naplok/F125_lapjavit_kapcsolat.py (lap-javit HAMART-001, ts=2026-11-11); a funkció szövege javítva: F241-KI23.26, DT1361 | ts=2026-12-28 (2026-11-10, 2026-12-28) -->
 
-*Forrás: a kapcsolat-tábla.*<!-- eredeti: *Proveniencia: `scope=id:HAMART-001 | forras=adat/kapcsolatok.tsv+DONTESEK.md+dontesek/uj/*.md+konkordancia/Konyv_normalizalo_tabla.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-29`* -->
+*Forrás: a kapcsolat-tábla.*<!-- eredeti: *Proveniencia: `scope=id:HAMART-001 | forras=adat/kapcsolatok.tsv+DONTESEK.md+dontesek/uj/*.md+konkordancia/Konyv_normalizalo_tabla.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-30`* -->
 
 ## 8. Kapcsolódó motívumok
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kapcsolodo | forrás: adat/motivumok.tsv, adat/jeloltek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/motivum_kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_javitott.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kapcsolodo | forrás: adat/motivumok.tsv, adat/jeloltek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/motivum_kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_javitott.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
 A motívumot egy kapcsolat köti egy másik motívumhoz (Névbe vetett segítségülhívás), típusa „szomszédos”; további 1 kapcsolat megítélése nyitott. Ez a szövegközelség (ugyanaz a fejezet vagy ugyanaz a vers) tartalmi kapcsolatot még nem igazol.<!-- olvasói -->
 
@@ -3050,7 +3050,7 @@ A motívumot egy kapcsolat köti egy másik motívumhoz (Névbe vetett segítsé
 
 *Más motívumokkal való, még eldöntetlen kapcsolatok: 1 (Névbe vetett segítségülhívás: 1).*
 
-*Forrás: a motívumközi kapcsolatok táblája; a vizsgált helyek döntésnaplója.*<!-- eredeti: *Proveniencia: `scope=id:HAMART-001 | forras=adat/motivumok.tsv+adat/jeloltek.tsv+konkordancia/Karoli_versmegfeleltetes.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+adat/motivum_kapcsolatok.tsv+DONTESEK.md+dontesek/uj/*.md+konkordancia/Konyv_normalizalo_tabla.tsv+adat/olvasoi_nevtabla.tsv+konkordancia/Karoli_KH_javitott.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-29`* -->
+*Forrás: a motívumközi kapcsolatok táblája; a vizsgált helyek döntésnaplója.*<!-- eredeti: *Proveniencia: `scope=id:HAMART-001 | forras=adat/motivumok.tsv+adat/jeloltek.tsv+konkordancia/Karoli_versmegfeleltetes.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+adat/motivum_kapcsolatok.tsv+DONTESEK.md+dontesek/uj/*.md+konkordancia/Konyv_normalizalo_tabla.tsv+adat/olvasoi_nevtabla.tsv+konkordancia/Karoli_KH_javitott.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-30`* -->
 
 <!-- GENERÁLT-VÉGE: lexikon#HAMART-001#kapcsolodo -->
 
@@ -3181,7 +3181,7 @@ Hogyan készült a kutatás: a döntések, a korlátok és a nyitva maradt kérd
 
 ## 12. Irodalom és idézés
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#idezes | forrás: adat/licencek.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/vitatott_forrasok.tsv, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#idezes | forrás: adat/licencek.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/vitatott_forrasok.tsv, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
 Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból készült.<!-- olvasói -->
 
@@ -3197,7 +3197,7 @@ Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból k
 
 ## Kolofon
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kolofon | forrás: adat/licencek.tsv, adat/motivumok.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/res_forras.tsv, motivumok/<ID>.md, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, naplok/KIADAS_<ID>_lektor.md, adat/kozel_keleti_hatar.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-29 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#HAMART-001#kolofon | forrás: adat/licencek.tsv, adat/motivumok.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/res_forras.tsv, motivumok/<ID>.md, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, naplok/KIADAS_<ID>_lektor.md, adat/kozel_keleti_hatar.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
 A motívum azonosítója, kiadási állapota és felhasznált forrásai.<!-- olvasói -->
 
@@ -3221,10 +3221,10 @@ A motívum azonosítója, kiadási állapota és felhasznált forrásai.<!-- olv
 | A motívum fajtája | szerkezeti motívum |
 | Kizárás feltétele | A meghatározásnál olvasható: [Mi tartozik ide, és mi nem](#mi-tartozik-ide). |
 | A tágabb kör | A lap elején olvasható: [A tágabb kör](#a-tagabb-kor). |
-| Elkészítés dátuma | 2026-12-29 |
+| Elkészítés dátuma | 2026-12-30 |
 | Kiadás | 3 |
 | A szöveg készítéséhez használt modell | claude-opus-5-5, claude-opus-5-6 |
-| Szerkesztői átnézés és javítás | A teljes szócikket a szerkesztő átnézte (2026.12.29); az ellenőrzés során jelzett helyekről ő döntött (2026.11.11–2026.12.09). |
+| Szerkesztői átnézés és javítás | A teljes szócikket a szerkesztő átnézte (2026.12.29); az ellenőrzés során jelzett helyekről ő döntött (2026.11.11–2026.12.30). |
 | Mesterséges intelligenciával végzett ellenőrzés (claude-fable-5-2) | 43 jelzett hely (2026.11.11) |
 
 **Változásjegyzék**

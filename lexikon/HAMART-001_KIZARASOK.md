@@ -838,4 +838,4 @@ Az 1.2. pontban szereplő versszámok keresésenként:
 - **A szótárak idézőhelyei** (1 080 vers). Forrás: a BDB-szótár és a Thayer-szótár.<!-- scope=G1311+G1944+G2671+G5351+G5356+H0056+H0127+H0423+H0779+H2403+H2555+H6093+H6975+H7451+H7843 | forras=adat/bdb_vers_jelentes.tsv+adat/thayer_vers_jelentes.tsv (karoli_vers) | n=1080 | ts=2026-12-28T11:57Z -->
 - **Kereszthivatkozások** (99 vers). Forrás: a Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai; a versek listája a vizsgált helyek döntésnaplójából való.
 
-*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája); generálva: 2026-12-29.*
+*Forrás: a vizsgált helyek döntésnaplója és a teljesség-mérés csoportlistája (a nyílt adatkészletben is: a kizárások és a csoportos kizárások táblája); generálva: 2026-12-30.*
