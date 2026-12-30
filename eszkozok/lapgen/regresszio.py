@@ -126,7 +126,7 @@ def szoveget_ir(utvonal, szoveg):
         f.write(szoveg)
 
 
-def _tsv(utvonal, oszlopok):
+def _tsv(utvonal, oszlopok):  # ok: NINCS
     sorok = [s for s in _olvas(utvonal).decode('utf-8').split('\n') if s and not s.startswith('#')]
     if not sorok:
         raise MerceHiba('%s: nincs fejlécsor' % utvonal)
@@ -179,7 +179,7 @@ def _jegyzek_utvonalai(gyoker):
     return {u.strip() for s in sorok[1:] if len(s) > i for u in s[i].split(';') if u.strip()}
 
 
-def _van_adatsora(utvonal):
+def _van_adatsora(utvonal):  # ok: #1549
     """Igaz, ha a tábla létezik, és a `#`-sorokon, az üres sorokon és a fejlécen túl legalább egy adatsora van."""
     if not os.path.isfile(utvonal):
         return False
@@ -238,7 +238,7 @@ def hash_or_reszletes(gyoker=GYOKER, mod=None):
     return len(sorok) - len(megvaltozott), megvaltozott
 
 
-def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):
+def naplo_or(motivum, uj_konyvtar, gyoker=GYOKER):  # ok: #729
     """Az új generátor olvasási naplójának összevetése a referencia-táblával: minden olvasott fájlnak a
     táblában kell állnia, ugyanazzal a hash-sel. Hiányzó napló vagy eltérés MerceHiba. Visszaadja az
     összevetett fájlok számát."""
@@ -284,7 +284,7 @@ def alblokkok(sorok):
     return ki
 
 
-def szakaszol(szoveg):
+def szakaszol(szoveg):  # ok: NINCS
     """A lap szakaszai a 2. szintű címsorok szerint: [(cím, sorok)]; az első a címsor előtti rész."""
     szakaszok = [(ELOSZO, [])]
     sorok = szoveg.split('\n')
@@ -648,7 +648,7 @@ def _versek(kod):
     return [kod.strip()]
 
 
-def _szakasz_szovege(lap, sorszam):
+def _szakasz_szovege(lap, sorszam):  # ok: NINCS
     kezd = lap.find('\n## %d. ' % sorszam)
     if kezd < 0:
         return ''
@@ -656,7 +656,7 @@ def _szakasz_szovege(lap, sorszam):
     return lap[kezd:veg if veg >= 0 else len(lap)]
 
 
-def _szamolt_dontesi_ut(motivum, gyoker, bent):
+def _szamolt_dontesi_ut(motivum, gyoker, bent):  # ok: DT757, DT1333
     """(csoport, egyen, nyitva) a döntésnaplóból és a csoportlistából: minden vers egyszer számít; a két csoportban
     is álló vers az előbb álló csoportnál; az egyenként elbírált vers, ha a motívumhoz tartozik, nem számít."""
     jeloltek = [r for r in _tabla_sorai(os.path.join(gyoker, JELOLT_TSV))
@@ -701,7 +701,7 @@ def _szamolt_dontesi_ut(motivum, gyoker, bent):
     return csoport, sum(1 for d in egyen.values() if 'nyitva' not in d), nyitva
 
 
-def _szamolt_kh(gyoker, helyek):
+def _szamolt_kh(gyoker, helyek):  # ok: #797
     """(hány helyről van utalás, az utalások száma) a TSK-ból (legalább `TSK_KUSZOB` szavazat, a Károli-vers
     KJV-kulcsán, a célvers Károli-megfelelőinként) és a Károli-KH javított táblájának megerősített soraiból; a
     tartomány-igehely nem vizsgálható."""

@@ -149,7 +149,7 @@ def _utolso_vesszo(s):
     return -1
 
 
-def _logo_veg_le(s, teljes):
+def _logo_veg_le(s, teljes):  # ok: DT1333
     """A csonkolt `s` (a `teljes` szöveg eleje) visszalép, amíg a vége lógó elem. Üres vagy betű nélküli maradék
     helyett az előző alak marad."""
     while True:
@@ -412,7 +412,7 @@ class Bekezdes:
             return jelolt_hatar
         raise JeloltHiba('a pozíció (%d) a keretbe esik' % poz)
 
-    def _jelolt(self, kezd, veg):
+    def _jelolt(self, kezd, veg):  # ok: #729
         i, k = self._hol(kezd, vege=False)
         j, v = self._hol(veg, vege=True) if veg > kezd else (i, k)
         if i != j or not isinstance(self.darabok[i], Jelolt):
@@ -440,7 +440,7 @@ class Bekezdes:
         d, k, v = self._jelolt(kezd, veg)
         d.torol_lrm_is(k, v)
 
-    def futamonkent(self, f):
+    def futamonkent(self, f):  # ok: #729
         """Forrásjavítás idézet-futamonként (a futam a jelölések közti idézet); a keret nem változhat."""
         for d in self.darabok:
             if isinstance(d, Jelolt):
@@ -640,7 +640,7 @@ def karoli_szamozas(bek, terkep, karoli, b, strong):
                                                     uj + KAROLI_BELSO % eredeti))
 
 
-def _egesz(szam):
+def _egesz(szam):  # ok: NINCS
     """A hivatkozás fejezet- vagy versszáma egészként (a jelölés adata szám, nem összerakott szöveg)."""
     if not re.fullmatch(r'\d+', str(szam)):
         raise JeloltHiba('a Károli-számozás nem egész számot kapott: %r' % (szam,))
@@ -1040,7 +1040,7 @@ def mas_igetorzs(sor_k, kut_k):
     return sor_k[0] == kut_k[0] and a != b and a[:1].isupper() and b[:1].isupper()
 
 
-def pelda_ketes_szo(g, vers, strong_kod):
+def pelda_ketes_szo(g, vers, strong_kod):  # ok: DT385
     """Igaz, ha a szó a versben többször áll, és a szótár idézete nem mondja meg, melyikre gondol; a kifejezéssel
     azonosított idézet (`konfig.KIFEJEZES_PELDAHELYEK`) nem ilyen. A 2. tábla és a 4.2 kártya közös szabálya."""
     return g.token_szam(vers, strong_kod) >= 2 and (strong_kod, vers) not in konfig.KIFEJEZES_PELDAHELYEK

@@ -131,7 +131,7 @@ def _anomalia_strongok(nyers_ertek):
     return ki
 
 
-def b31_domenek(b):
+def b31_domenek(b):  # ok: NINCS
     """B31 — a szemantikai domének (a héber és a görög UBS-szótár doménjei) és az elemzetlen bejegyzések."""
     def betolt():
         heber_ut, gorog_ut, anomalia_ut = b._utvonalak('B31')
@@ -180,7 +180,7 @@ class LxxParok:
         return self._b.belso('B36', 'proveniencia', nyers) if nyers is not None else None
 
 
-    def proveniencia_szo_nelkul(self, strong):
+    def proveniencia_szo_nelkul(self, strong):  # ok: NINCS
         """A proveniencia-sor a `heber_strong=` tag nélkül (a régi 4.6 a szót kivágta), megjegyzésbe való
         proveniencia-szövegként; None, ha nincs sor."""
         nyers = self._proveniencia.get(strong.kod)
@@ -460,7 +460,7 @@ def b82_sece_javitas(b):
     return b.egyszer('B82', lambda: sece_javitas_ertelmez(b._szoveg('B82')))
 
 
-def b28_sece(b):
+def b28_sece(b):  # ok: NINCS
     """B28 — a kétnyelvű szótár (SECE) görög és héber kötete: a görög szócikk `Hebrew:`, a héber szócikk `Greek:`
     mezőjének szólistája, és a szócikkek címszava (a szócikk szövegének eleje az első zárójelig)."""
     def betolt():

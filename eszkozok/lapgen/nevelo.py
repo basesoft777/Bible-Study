@@ -60,7 +60,7 @@ def elemek(sor):
     return ki
 
 
-def nevelos(elem):
+def nevelos(elem):  # ok: DT796
     """Igaz, ha az elem kisbetűs névelővel kezdődik."""
     return bool(NEVELO_ELEM_RX.match(elem))
 

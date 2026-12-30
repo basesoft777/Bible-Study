@@ -132,7 +132,7 @@ def _indok(ny, darabok):
     return ny.s('s6.indok', darabok=tuple(indok_darab(ny, d) for d in darabok))
 
 
-def indok_cella(ny, j):
+def indok_cella(ny, j):  # ok: NINCS
     """Az „Indok” cella: elutasított helynél az ok és az indoklás (az ok elhagyva, ha az indoklás eleje maga mondja
     ki), nyitott vagy beépített helynél a döntés jele és az indoklás."""
     indok = _indok(ny, j.indok) if j.indok else None

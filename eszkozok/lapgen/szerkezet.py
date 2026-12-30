@@ -29,7 +29,7 @@ class SzerkezetHiba(BemenetHiba):
     """BUKÁS: a kész lap szerkezete hibás. A lap nem íródik ki."""
 
 
-def _lathato(sor):
+def _lathato(sor):  # ok: NINCS
     return ''.join(sor.szoveg[k:v] for k, v, f in sor.tartomanyok if f not in (MEGJEGYZES, Fajta.HORGONY, JELOLES))
 
 

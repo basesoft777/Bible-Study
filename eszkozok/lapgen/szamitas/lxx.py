@@ -146,7 +146,7 @@ class HidFok(enum.Enum):
     GYENGE = 'gyenge'
 
 
-def hid_fok(szamlalo):
+def hid_fok(szamlalo):  # ok: NINCS
     """A híd erőssége a számlálóból (a régi `lxx_hid_jelzo`); None, ha a motívumnak nincs párral bíró verse."""
     par_n = szamlalo.egyezo + szamlalo.szocsalad + szamlalo.eltero
     if not par_n:
@@ -358,7 +358,7 @@ class _Szamito:
         return False
 
 
-def _ujraminosit(szamito, sor, tokenek, nyers):
+def _ujraminosit(szamito, sor, tokenek, nyers):  # ok: NINCS
     if sor.itelet is not Itelet.ELTERO:
         return sor
     if not any(h in szamito.par for h in tokenek):
@@ -449,7 +449,7 @@ def _kapu_szavankent(modell, motivum):
                        % (motivum.kod, hianyzik))
 
 
-def _kapu_egyforras(szamito, modell, nyers_gorog, motivum):
+def _kapu_egyforras(szamito, modell, nyers_gorog, motivum):  # ok: DT932
     """F182 (A19, K72; a régi `lxx_egyforras_ellenoriz`): ugyanarra a (vers, héber szó) párra az 5. szakasz és a 4.11
     nem adhat eltérő LXX-megfelelőt. A több lemmás 4.11-sor minden részének a cellában kell állnia; az egyező sorban
     (a Septuaginta egy szava, részenkénti saját pár, N196 (b)) elég az egyiknek."""
@@ -540,7 +540,7 @@ def formula_neve_sorokbol(sorok):
     return None
 
 
-def _nev_tars(f, strong, versek, tarsulas):
+def _nev_tars(f, strong, versek, tarsulas):  # ok: NINCS
     """(a szó legerősebben társuló görög szava, hány versében áll ez a Septuaginta szövegében), vagy (None, 0)."""
     tarsak = tarsulas.tarsak(strong)
     if not tarsak:

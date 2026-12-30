@@ -56,7 +56,7 @@ def tiszta_munkafa(gyoker):
         raise R.MerceHiba('piszkos munkafa: az újraalapozás csak commitolt állapotra fut')
 
 
-def aktualis_commit(gyoker):
+def aktualis_commit(gyoker):  # ok: NINCS
     p = subprocess.run(['git', '-C', gyoker, 'rev-parse', '--short', 'HEAD'], capture_output=True)
     return p.stdout.decode('utf-8').strip() if p.returncode == 0 else 'manual'
 

@@ -549,7 +549,7 @@ def _osz(f, motivum):
                     par=_par(f, motivum) if szopar else None)
 
 
-def _par(f, motivum):
+def _par(f, motivum):  # ok: NINCS
     """A szópáros formula másik szava (a régi `par_nev`): a formula-elem második tagja."""
     for s in f.sorok:
         reszek = s.gerinc_reszek

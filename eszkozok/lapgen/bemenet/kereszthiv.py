@@ -370,7 +370,7 @@ def ajanlasbol(fo):
     return fo.startswith((_ELOTAG_TSK_KAROLI, _ELOTAG_TSK, _ELOTAG_KAROLI))
 
 
-def naplobol(fo, forras):
+def naplobol(fo, forras):  # ok: NINCS
     """Igaz, ha a jelölés forrása a motívum korábbi kereszthivatkozás-naplójának minősítése."""
     return fo.startswith('napló:') or (not fo and 'napló:' in forras)
 
@@ -434,7 +434,7 @@ def jelolt_kimarad(b, forras_mezo, igehely_kod):
                    for f in a.forrasok)
 
 
-def nem_olvasoi(szoveg):
+def nem_olvasoi(szoveg):  # ok: DT884
     """Az első olyan részlet, amely miatt a kézi szöveg nem kerülhet a lapra (belső jelölés, munkaszó, kódjel,
     egyenes idézőjel, cellahatár), vagy None. A motívum-hivatkozás (`[ID: …]`) itt hibának számít: ahol szerkezet
     lehet, a hívó előbb darabolja."""
@@ -449,7 +449,7 @@ _MAGANHANGZO = set('aáeéiíoóöőuúüű')
 _LATIN_BETU_RX = re.compile(r'[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]')
 
 
-def _nevelo(m):
+def _nevelo(m):  # ok: DT1055
     szo, kiejtes = m.group(2), m.group(3)
     alap = szo if _LATIN_BETU_RX.match(szo.lstrip('„"(')) or szo[:1].isdigit() else kiejtes
     if not alap:

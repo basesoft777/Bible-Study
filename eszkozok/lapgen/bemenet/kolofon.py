@@ -56,7 +56,7 @@ class KiadasiAdatok:
         self.kiadasok, self.atnezesek, self.javitasok = tuple(kiadasok), tuple(atnezesek), tuple(javitasok)
 
 
-def b48_kiadasi_adatok(b, motivum):
+def b48_kiadasi_adatok(b, motivum):  # ok: DT1322
     """B48 — a lap kiadásai (`kiadasok.tsv`), vizuális átnézései (`lap_atnezesek.tsv`) és javításai
     (`lap_javitasok.tsv`). Az átnézésből csak a szerző átnézésének dátuma, a javításból csak a szerző által
     jóváhagyott sor dátuma jön; az átnézés `idezet` mezője (a szerző szavai) belső nyilvántartás, nem kerül ki."""

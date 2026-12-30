@@ -183,7 +183,7 @@ def parositas_konyvtara(b):
     return b.utvonal_ertek('B54', b.jegyzek_sor('B54').utvonal.strip().rsplit('/', 1)[0])
 
 
-def b54_karoli_parok(b):
+def b54_karoli_parok(b):  # ok: DT868, #729
     """B54 — a Károli–Strong párosítás könyvenként (modell-kimenet, javaslat; minden pár használható, szűrő
     nélkül). A könyvet a fájl első adatsora nevezi meg, így a kódban fájlnév-képzés és könyvnév-alias nem áll."""
     def betolt():
@@ -445,7 +445,7 @@ class Kiejtes:
 
 
     # --- a szövegben álló szó kiejtése (a 4.2 kártya kiejtés-pótlása; a régi `kiejtes_szoveg.heber_kiejtes`) ---------
-    def _jovahagyott_szovegszo(self):
+    def _jovahagyott_szovegszo(self):  # ok: NINCS
         if not hasattr(self, '_jovahagyott'):
             d = {kiejtes_szoveg.heber_kulcs(alak): k for alak, k in self._heber_kivetelek.items()
                  if re.search(kiejtes_szoveg.HEBER, alak)}
@@ -539,7 +539,7 @@ def gorog_alak_tovek(alak):
     return frozenset(tovek)
 
 
-def gorog_gepi_atiras(szo):
+def gorog_gepi_atiras(szo):  # ok: DT426
     """A görög szó determinisztikus, betűnkénti latin átírása (a szótár átírása híján): ékezetek nélkül, a
     kettőshangzó υ-ja „u”, a szókezdő erős hehezet „h” (a kezdő ρ kivételével). A betűtábla: `konfig`."""
     nfd = unicodedata.normalize('NFD', szo)

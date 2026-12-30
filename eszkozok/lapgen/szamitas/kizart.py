@@ -364,7 +364,7 @@ def szamit(korny):
         kozos_indok=proza(kozos_indok) if kozos_indok is not None else None)
 
 
-def kapu(m):
+def kapu(m):  # ok: F241-K25
     """A szakasz kapuja: az okok versszámainak összege és a forráscsoportok versszámainak összege a kizárt versek
     száma (a vizsgálat modellje szerint)."""
     kizart = m.egyen + m.csoport + m.nyitva

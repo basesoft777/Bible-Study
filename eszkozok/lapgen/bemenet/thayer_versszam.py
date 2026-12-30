@@ -68,7 +68,7 @@ def _uj_alak(r, t):
     return '%s %d:%d-%s (%s: %d:%d-%s)' % (m.group('k'), f, v, uj, m.group('cimke'), rf, rv, regi)
 
 
-def atir(szoveg, sorok):
+def atir(szoveg, sorok):  # ok: D84
     """(új szöveg, [(sorszám, thayer_szam, ok)]) egy szakaszra. `sorok`: a szakasz táblasorai (dict)."""
     nevsor, cserek, foglalt, mondat_kesz = [], [], [], set()
     # B minta: a teljes mondatrész; a `>` törlése előtti és utáni alakot is keressük

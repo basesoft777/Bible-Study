@@ -56,7 +56,7 @@ def _nev(n):
     return TemaNev(idezet(n.angol), idezet(n.magyar) if n.magyar is not None else None)
 
 
-def szamit(f, motivum):
+def szamit(f, motivum):  # ok: DT424
     """A pont lapmodellje; None, ha a motívumnak nincs döntése a témákról, vagy egy téma sem áll a lapon."""
     index = nave_be.nave(f.b, motivum)
     if not index.dontesek:

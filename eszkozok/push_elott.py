@@ -179,6 +179,7 @@ STATIKUS_HIVASOK = [
     'eszkozok/ismert_helyi_kapu.py --kapu',
     'eszkozok/lapgen_teszt_kapu.py --kapu',
     'eszkozok/folt_kapu.py --javitoreteg',
+    'eszkozok/teszt_ok_hivatkozas.py --ci',
 ] + STATIKUS_TESZTEK
 # Futási adattól függő hívások (a workflow-ban változókkal): a szkript-útvonal egyezik.
 DINAMIKUS_SZKRIPTEK = [
@@ -1555,6 +1556,7 @@ def _kapu_futas(args):
     fut.lepes('F243 kis kapuk (kis_kapuk.py)', [PY, 'eszkozok/ellenorzes/kis_kapuk.py', '--alap', ag_alap, '--fej', fej])
     fut.lepes('F243 CLAUDE.md méretkapu (indulo_teher.py --kapu)', [PY, 'eszkozok/indulo_teher.py', '--kapu'])
     fut.lepes('F241-KI26.1 javítóréteg-kapu (folt_kapu.py --javitoreteg)', [PY, 'eszkozok/folt_kapu.py', '--javitoreteg'])
+    fut.lepes('F241-KU6.1 döntéshivatkozás-kapu (teszt_ok_hivatkozas.py --ci)', [PY, 'eszkozok/teszt_ok_hivatkozas.py', '--ci'])
     # F245: az ismert helyi bukások listája csak csökkenhet (új sor csak a main-en mért bukással; mindig fut, gyors)
     fut.lepes('F245 ismert helyi bukások listája (ismert_helyi_kapu.py --kapu)', [PY, 'eszkozok/ismert_helyi_kapu.py', '--kapu', '--alap', ag_alap])
     # F251: a lapgen ismert bukásainak listája csak a main-en mért bukással bővülhet (mindig fut, gyors)

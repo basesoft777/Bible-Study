@@ -88,7 +88,7 @@ def _hiany_mondat(ny, ellenorizetlen, rovid):
     return ny.s('s9.cella.hiany', k=_szamszo(ny, len(versek)), versek=versek)
 
 
-def _cella(ny, c, rovid):
+def _cella(ny, c, rovid):  # ok: F241-K19
     if c.fajta is CellaFajta.NINCS_FORRAS:
         return ny.s('s9.nincs_targum')
     if c.fajta is CellaFajta.NINCS_ADAT:

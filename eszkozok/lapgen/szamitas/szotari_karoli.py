@@ -247,7 +247,7 @@ class _Szamolo:
         return collections.OrderedDict((k, [lemma for lemma, _tag in v])
                                        for k, v in self.kulcsszavak_tagokkal(sorok).items())
 
-    def kulcsszavak_tagokkal(self, sorok):
+    def kulcsszavak_tagokkal(self, sorok):  # ok: DT424
         """{kombináció: [(kulcsszó, a kombináció azon tagjai, amelyekhez a B54 a kulcsszót nem nyelvtani párral
         köti)]}; a tag üres, ha a kulcsszónak nincs nem nyelvtani párja (a hely nem derül ki, F270, HF28)."""
         ki = collections.OrderedDict()

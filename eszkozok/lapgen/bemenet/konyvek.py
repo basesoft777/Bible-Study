@@ -79,7 +79,7 @@ class Konyvek:
         self.sorszam(konyv)
         return konyv in self._ujszovetsegi
 
-    def elso(self, konyv):
+    def elso(self, konyv):  # ok: NINCS
         """Igaz, ha a könyv a kánon első könyve (a tábla első sora)."""
         return self.sorszam(konyv) == 0
 
