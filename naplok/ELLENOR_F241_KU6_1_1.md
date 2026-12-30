@@ -36,7 +36,7 @@ A rontáspróbák saját ideiglenes ritka klónban futottak: `C:/Users/bases/.pa
 | 3. kérdés: a mai main | OK | – | `git merge-tree --write-tree 40cffde2f de182f8c9`: exit 0, ütközés nincs. A kapu az összefésült fán zöld, ág- és CI-szülősorrenddel is; hozzáadott új szabályfüggvénnyel exit 1, (a) |
 | 4. kérdés: a javított 11 | OK | l. a lenti táblát | `minta.py`: a függvény és a hivatkozott szöveg egymás mellett; a `NINCS`-ekre `--nyom`, a commitok teljes szövege és `git grep` |
 | 4. kérdés: véletlen 15 | OK | l. a lenti táblát | mag: `KU6.1-ellenor-1`, a maradék 69-ből |
-| D: DT-F241doz állításai | OK | `dontesek/uj/f241-minimax-dontes-hivatkozas-2.md:1` | 80 sor, 47 hivatkozás, 33 `NINCS`, 475 nyitott: mind egyezik a mérésemmel |
+| D: DT1447 állításai | OK | `dontesek/uj/f241-minimax-dontes-hivatkozas-2.md:1` | 80 sor, 47 hivatkozás, 33 `NINCS`, 475 nyitott: mind egyezik a mérésemmel |
 | code-review (`medium`) | lefutott, 4 lelet | – | hármat saját próbával igazoltam (1–3. eltérés); a negyedik (fájláthelyezés) az 1. megjegyzésben |
 | A1 | OK | `naplok/KU6_1_meres/jelentes_2026-12-29.md` | a jelentés számaihoz áll `scope/forras/ts` sor |
 | A2 | OK | `naplok/F241_KU6_1_gazda_atado_2026-12-29.md` | a 475 függvény valóban nyitott |
@@ -46,7 +46,7 @@ A rontáspróbák saját ideiglenes ritka klónban futottak: `C:/Users/bases/.pa
 | lista 2: kulcslefedettség | OK | – | a kapu 475 hiánya = a lista 475 sora |
 | lista 3: a nulla-diff hatóköre | OK | – | a lapgen kódjára szól (AST, tokenek); a generált lapokat nem mértem |
 | lista 4: adattáblák | OK | – | `git diff --numstat … -- adat konkordancia lexikon motivumok nyilt_mag`: 0 fájl, Δ = 0 |
-| lista 5: tiltások | OK | `ellenorzes.yml`, `push_elott.py`, `teszt_ok_hivatkozas.py` | a MiniMax-commitok lapgen-sorai csak `# ok:`; a kaput és a 11 javítást Claude-commit hozta, a DT-F241doz szerint |
+| lista 5: tiltások | OK | `ellenorzes.yml`, `push_elott.py`, `teszt_ok_hivatkozas.py` | a MiniMax-commitok lapgen-sorai csak `# ok:`; a kaput és a 11 javítást Claude-commit hozta, a DT1447 szerint |
 
 ## Az eltérések, súlyossági sorrendben
 1. **Egy N-tétel rendes lezárása pirosra állítja a CI-t mindenkinek.** A kapu az N-számot csak a `NYITOTT_FELADATOK.md`-ben és a `nyitott/uj/` alatt keresi, az `archivum/NYITOTT_FELADATOK_lezart.md`-ben nem. Az `_alakok  # ok: N284` egy nyitott hibára mutat: amint kijavítják és archiválják, a kapu bukik, olyan PR-on is, amely a lapgent nem érinti. Ma egy ilyen sor van, a maradék 475-tel több lehet. Javítás: az archívum beolvasása is.
@@ -97,7 +97,7 @@ A korábbi ítélettáblával összevetve a 26 sorból egy sem ütközik. A `hid
 ## Megjegyzések (nem eltérés)
 1. **Fájláthelyezés:** változatlan tartalmú, átmozgatott fájlban a `# ok: #<PR>` sorok érvénytelenné válnak, mert a PR a régi utat módosította, a listán levő függvények pedig új hiányként jelennek meg. A lista nem követheti a mozgást, ezért a szerző keresés nélküli `NINCS`-re kényszerül.
 2. **Beolvasztás után:** a már zölden lefutott, még nyitott PR-ok új szabályfüggvényei a mainen buktathatják a kaput. Beolvasztás előtt friss CI-futás kell rajtuk.
-3. **E55:** az átadó azt kéri, hogy a PR leírása ne „MiniMax-feladat” kezdetű legyen. Így az E55 nem mér ezen a PR-on, pedig 80 sorából 69-et a MiniMax írt. A 11 sor Claude-javítását a DT-F241doz fedezi, a kapu kikerülését nem; erről a kapitány döntsön.
+3. **E55:** az átadó azt kéri, hogy a PR leírása ne „MiniMax-feladat” kezdetű legyen. Így az E55 nem mér ezen a PR-on, pedig 80 sorából 69-et a MiniMax írt. A 11 sor Claude-javítását a DT1447 fedezi, a kapu kikerülését nem; erről a kapitány döntsön.
 4. **Saját hiba:** egy üres `python -` hívásom hurokba ment. A folyamatot azonosítás után leállítottam; kb. 134 MB kimenete a session ideiglenes `tasks` mappájában maradt (`bryouktcs.output`). A repót nem érintette.
 
 *A naplóba mentéskor egyetlen csere történt: a próba kitalált, ötjegyű döntésszáma helyett „DT-[nem létező]” áll (E26), 2 helyen.*

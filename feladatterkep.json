@@ -7,8 +7,8 @@
    "eszkozok/feladatterkep_kartyak.tsv"
   ],
   "belyeg": {
-   "datum": "2026-12-29",
-   "commit": "7ee5efda4"
+   "datum": "2026-12-30",
+   "commit": "2fc6fd5fc"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8741,6 +8741,16 @@
      "🟢"
     ],
     "sor": 1376
+   },
+   {
+    "id": "DT1447",
+    "feladat": "F241-KU6.1: a MiniMax második próbája és a szál zárása (2026-12-29)",
+    "kerdes": "Kapjon-e a MiniMax második próbát a lapgenerátor döntéshivatkozásaira, miután az első 40-ből 29 lett jó (küszöb 36), és mi legyen az eredménnyel?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1377
    }
   ],
   "javasolt": [],
