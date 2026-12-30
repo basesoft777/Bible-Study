@@ -1,0 +1,20 @@
+{
+  "retegek": [
+    {
+      "nev": "bdb_en",
+      "szoveg_tabla": "bdb_szakaszok.tsv",
+      "szoveg_oszlop": "szoveg",
+      "cella_kulcs": ["strong", "sorszam"],
+      "hivatkozas_tabla": "bdb_vers_jelentes.tsv",
+      "hivatkozas_oszlopok": ["strong", "sorszam", "poz", "nyers"]
+    },
+    {
+      "nev": "bdb_hu",
+      "szoveg_tabla": "bdb_szakasz_hu.tsv",
+      "szoveg_oszlop": "szoveg_hu",
+      "cella_kulcs": ["strong", "sorszam"],
+      "hivatkozas_tabla": "bdb_vers_jelentes.tsv",
+      "hivatkozas_oszlopok": ["strong", "sorszam", "poz", "nyers"]
+    }
+  ]
+}
