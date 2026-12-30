@@ -397,6 +397,8 @@ class UresHatar(unittest.TestCase):
                 (['אב', 'father אב', 'דג see דב'], 'apa אב (דג l. דב)', ['apa אב', '(דג l. דב)'], 'tanú, a sor jellel nyit'),
                 (['אב', 'father אב (compare', '3); again דג'], 'apa אב (vö. 3); ismét דג', ['apa אב (vö.', '3); ismét דג'], 'jelsor, a sor jellel nyit'),
                 (['אב', 'father אב,', 'again דג'], 'apa אב, ismét דג', ['apa אב,', 'ismét דג'], 'tanú, az előző sor jellel zár'),
+                (['אב', 'on דב,.', 'Note דג'], 'a דב,-ról. Megjegyzés דג', ['a דב,-ról.', 'Megjegyzés דג'], 'tanú, az előző sor jellel zár'),
+                (['אב', 'or דב', 'noun דג'], 'vagy דב_57 főnév דג', ['vagy דב_57', 'főnév דג'], 'tanú, az előző sor jellel zár'),
                 (['אב', 'אב passive of', 'Qal, with דג'], 'אב; a Qal szenvedője, ezzel: דג', ['אב; a', 'Qal szenvedője, ezzel: דג'], 'jelsor, a sor jellel nyit'),
                 (['אב', 'אב and', 'Dual דג'], 'אב és kettős szám דג', ['אב és', 'kettős szám דג'], 'szófajnév'),
                 (['אב', 'אב of ignorance.', 'New word דג'], 'אב a tudatlanságról. Új szó דג', ['אב a tudatlanságról.', 'Új szó דג'], 'az egyetlen mondatvég')):

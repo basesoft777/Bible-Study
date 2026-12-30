@@ -1,6 +1,6 @@
 # F241-KU28.9: folytatási pont, a beírás előkészítése (terv 6–8. lépés)
 
-**Mért lelet: a 8481 cseréből, ha mind elfogadott, 8478 angol és 6575 magyar listasor lesz; az 1120 igehely-jelzésből 55-nek van két független tanúja, 188-nak csak a TAHOT. A 470 üres magyar cella szövege nem hiányzik, a magyar párokat nem akadályozza.**
+**Mért lelet: a valódi ítéletekkel a lista 7260 angol és 5759 magyar sor; az előző, írásjel nélküli változatból (7260 + 5531) a kapu 0-t utasított el. Az 1120 igehely-jelzésből 55 kerül be, 188 egy tanúval kint marad. A 614 üres magyar cellából 553 rendeződik.**
 
 *proveniencia: scope=masodik/alap.tsv 8481 cseréje, leletek.tsv 1120 igehely-jelzése, bdb_szakasz_hu.tsv üres cellái | forras=masodik/cserelista.py, igehelyek.py, ures_hu.py, vegig.py | ts=2026-12-30*
 
@@ -13,14 +13,13 @@
 
 ## Állás
 
-- A 100 soros próba válaszaival végigfutott: 145 angol (55 igehely) és 113 magyar sor, 0 elutasítás, `KILEPES 0`, 4 perc 38 mp. Utána a listakészítő még változott (lent), azzal ez a próba nem ismétlődött.
-- Az első `--mind` futást a beolvasztó megállította: egy azonos szövegű csere már élt a cellában (`ki23_7j-02202`), és ez az egész listát elutasítja. Javítva: az ilyen csere hosszabb környezettel megy.
-- A második `--mind` futást (8533 angol, 6621 magyar sor) szintén a beolvasztó állította meg: egy csere (L00947, H0559 2: `263.1Say` → `263. 1. Say`) egy belső fej jelét írta volna át. Javítva: az ilyen csere kimarad (`belso_fej_jelet_irna_at`, 1 sor), így a mért 8478 angol sorból 8477 marad.
-- **Nincs lezárva:** a harmadik `--mind` futás, utána a 100 soros próba a végleges kóddal (`vegig_mind.log`, `vegig_proba100.log` a `D:/Claude/Bible-Study/ku28-olvasas/masodik` mappában). Ha valamelyikben nincs `KILEPES`, újra kell indítani; a `HIBA` sor az első akadályt nevezi meg.
+- `vegig_teljes2` (a valódi ítéletek: 7206 elfogadva, 1274 elutasítva, 1 az ellenőr miatt kint): 7260 angol, 5531 magyar sor, 0 elutasítás, `KILEPES 0`, 16 perc.
+- **Fut:** `vegig_teljes3` a bővített párkapuval (írásjel, szóköz; DT-F241dpv): 7260 angol, 5759 magyar sor; a beolvasztó eredménye a `vegig_teljes3.log` végén lesz.
+- A két korábbi megállító ok (már élő, azonos szövegű csere; belső fej jelét átíró csere) javítva, teszttel. A `--mind` futás ezután leállítva, mert a valódi lista végigment.
 
 ## Magyar párok (minden csere elfogadva)
 
-- 5954 angol cserének van magyar párja, 2524-nek nincs. Az új, szűkebb keresés (az írásjelek nélkül) 330 cserénél ad párt.
+- A bővített párkapuval 8477 angol és 6858 magyar sor (írásjel vagy szóköz: 248 csere; a 336 jelöltből a többi könyvnév vagy eltérő darabszám miatt esik ki). Az alábbi bontás a bővítés előtti állapot: 5954 angol cserének van magyar párja, 2524-nek nincs. Az új, szűkebb keresés (az írásjelek nélkül) 330 cserénél ad párt.
 - Nincs pár, mert: az angol szó le van fordítva 1159; a magyarban már a jó alak áll 518; csak írásjel vagy szóköz változik 521 (ebből 336 helyen a hibás alak a magyarban is betűre ott áll); más alakú héber szó vagy szám 149; eltérő hely vagy darabszám 55; nincs átvihető rész 42; egyéb 80.
 
 ## Igehelyek (`igehelyek.tsv`)
@@ -39,8 +38,21 @@ Az 597-ből: a Sefaria a mait támogatja 297 (DT-F241dpr: nem javítjuk), egy ta
 - A 188-hoz mért tanú kellene 98%-kal és legalább 50 vak hellyel. A meglévő `BDB_VERS_IGEHELY` csak a zárt listáján érvényes.
 - A véletlen egyezés esélye (a javasolt fejezet hányad részében áll a szó): a kettő tanúsoknál medián 0,05, az egy tanúsoknál 0,08.
 
-## Üres magyar cellák (`ures_hu.tsv`)
+## Üres magyar cellák: rendezve az illesztőben (DT-F241dpw)
 
-- Ma 499 ilyen cella van (30 jelnél hosszabb angollal, címsor nélkül). A szövegük a `forditasok.tsv` `teljes` sorában megvan, az illesztő az előző sorban hagyta. A listakészítő ezt a sort olvassa, ezért `nincs_magyar_cella` ok egyszer sem fordul elő.
-- A betöltés áthelyezés volna: 227 cellánál a határ egyértelmű, 272-nél nem. A rövid angolú 115 cellából 59 egyértelmű.
-- A `bdb_szakasz_hu.tsv` generált tábla: éles betöltéshez a `hu_illeszt.py`-ba kell bekötni a szabályt.
+*proveniencia: scope=bdb_szakasz_hu.tsv 614 üres cellája; 7514 szakaszonként fordított Strong ismert határai | forras=masodik/ures_hu.py lista, pontossag, kerdes | ts=2026-12-30*
+
+- A 614 üres cellából (címsor nélkül) 553 a saját szövegét kapja: a 30 jelnél hosszabb angolú 499-ből 446, a rövid 115-ből 107. Nyitva marad 61 (53 és 8).
+- A szabály: `eszkozok/bdb_jelolt/hu_illeszt.py`, `ures_hatarok`. Mind a 8090 Strong összefűzött magyar szövege betűre azonos a maival; más cella kezdete nem változott, a határkapu 0 hiba.
+- Pontosság olyan határokon, ahol a valódi hely ismert: 13 564 / 13 577 (99,90%), a többi 706 helyen a szabály nem dönt. A leggyengébb jel (az előző sor jellel zár) 98–99%.
+- A nyitva maradt 61-nél 57 helyen a határ mindkét oldalán lefordított szöveg áll, közös jel nélkül. A kérdés kész (`ures_hu.py . kerdes D:/Claude/Bible-Study/ku28-olvasas/masodik/ures`), várt ára 0,22 USD, 2 kérés; hívás nem történt.
+- A kérdést a 2. adag beírása UTÁN kell újraépíteni és feltenni: a beírás a magyar szöveget átírja, és az `itelet` lépés a megváltozott szövegű választ eldobja.
+
+### Az éles beíráskor
+
+1. `vegig.py … --ir`; utána `python eszkozok/bdb_jelolt/hu_illeszt.py --ts <nap>`. Addig ezen az ágon az `ellenoriz.py` 26. szabálya és a `teszt_hu_illeszt.py` `Kapu.test_naprakesz…` tesztje piros, mert a tábla a régi illesztővel készült.
+2. Az üres cellák név szerinti listája is újraépítendő, különben az 53. szabály elavult listasort jelez: `python -c "import sys; sys.path[:0]=['eszkozok/bdb_jelolt','eszkozok']; import folytatas_jelolt as J; J.ures_lista('.', '<nap>', True)"`.
+3. `bdb_vers_jelentes.py`, `vers_szabaly_pont.py`, `ellenoriz.py`, tesztek.
+4. Az `adat/SEMA.md` 2.32 szakaszába ez kerül: „**Az üres sor szövege (F241-KU28.9, DT-F241dpw).** Az üresen maradt sor kezdetét a két nyelv közös jelei adják (`hu_illeszt.ures_hatarok`): az egymáshoz illesztett igehelyek és héber szavak közti résben a változatlan jelek (szám, alpontbetű, igetörzs, szigla, görög szó), a szófaj neve, az írásjelek sora vagy az egyetlen mondatvég; ennek híján az `eszkozok/bdb_jelolt/ures_hatar_itelet.tsv` ítélete (`strong`, `sorszam`, `kezdet_idezet`). A szöveg az előző sorból átkerül, nem kettőződik; a `proveniencia` jelzi: `a sor kezdete: <jel>`. A kétes sor üres marad.”
+
+A lépések próbája másolaton: `D:/Claude/Bible-Study/ku28-olvasas/masodik/ures_proba.log` (vége: `KILEPES 0`; tesztenként egy sor a kilépési kóddal).

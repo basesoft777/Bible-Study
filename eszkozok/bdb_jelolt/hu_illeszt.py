@@ -588,8 +588,8 @@ def _jel_elott(s, p):
 
 
 def _jel_utan(s, p, gondolatjel):
-    """a jel után az előző sorhoz tartozó rész vége: a kötőjeles rag és a záró írásjel"""
-    m = re.match(r'-[a-záéíóöőúüű]+', s[p:])
+    """a jel után az előző sorhoz tartozó rész vége: a gyakoriságszám („_57”), a kötőjeles rag és a záró írásjel"""
+    m = re.match(r'(?:_\d+)?(?:[,.]?-[a-záéíóöőúüű]+)?', s[p:])
     p += m.end() if m else 0
     while p < len(s) and not _BETU.match(s[p]) and s[p] not in _NYITOJEL and (gondolatjel or s[p] not in '—–'):
         p += 1
