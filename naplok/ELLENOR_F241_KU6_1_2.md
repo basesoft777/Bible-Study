@@ -22,7 +22,7 @@ A rontáspróbák saját ideiglenes ritka klónban futottak, saját `origin/main
 | 1/d a próbák a régi kódon | OK | `teszt_ok_hivatkozas.py`, `_alap_probak` | a hat új próba a `40cffde2f` kódján: 4 HIBA (mind a három javítás, és a bővítés az ág alapjához mérve), 2 OK (nem létező N és PR). Az új kódon 6 OK |
 | 1/e önteszt | OK | – | `--onteszt --alap HEAD`: „39 eset, 0 hibás”; egyezik a jelentéssel. A CI-be továbbra sincs bekötve |
 | 1/f új hiány | OK | – | lemaradt ágon és CI-fán is exit 1, (a) |
-| 1/g nem létező azonosító | OK | – | DT99999, N99999, D999, KU99.9, #999999, GK-99z, F241-K999: mind exit 1, (a) és (b); az N99999 CI-fán is. Létező PR, amely nem ezt a fájlt módosította: exit 1 |
+| 1/g nem létező azonosító | OK | – | DT-[nem létező], N99999, D999, KU99.9, #999999, GK-99z, F241-K999: mind exit 1, (a) és (b); az N99999 CI-fán is. Létező PR, amely nem ezt a fájlt módosította: exit 1 |
 | 1/h kézzel bővített lista | OK | – | lemaradt ágon, a main behozása után és CI-fán is exit 1, (d). A mainen már kivett sor visszavétele: exit 1, (d), CI-fán is |
 | 1/i elavult listasor | OK | – | ágon és CI-fán is exit 1, (c); nem létező függvényre mutató sor: exit 1, (c) és (d) |
 | **1/j a rögzített minták** | **ELTÉRÉS 1** | `teszt_ok_hivatkozas.py:340`, `elso40`, `masodik40` | `--alap ku6-1-alap2 --lista elso40` és `masodik40`, összevetve az `itelet_2_proba_2026-12-29.tsv` 80 függvényével: régi kód 80/80, új kód 33/80 |
@@ -58,3 +58,5 @@ A rontáspróbák saját ideiglenes ritka klónban futottak, saját `origin/main
 3. **Az első beolvasztásig a (d) nem mér:** az `origin/main`-en még nincs lista, ezért a kapu „(d) kimarad” sort ír. A 473 sor helyességét most a (c) és a fenti összevetés adja.
 4. **A jelentés AST-mondata** a `ku6-1-alap2` alaphoz mér. Az összefésülés után a lapgen a main változásai miatt attól már eltér; a mai érvényes viszonyítás az `f2eebd974`.
 5. **Az 1. ellenőrzés maradványa:** az ideiglenes mappában ott áll a korábbi `proba` klón és négy szkript. Nem az enyém, nem töröltem.
+
+*A naplóba mentéskor egyetlen csere történt: a próba kitalált, ötjegyű döntésszáma helyett „DT-[nem létező]” áll (E26), 1 helyen.*

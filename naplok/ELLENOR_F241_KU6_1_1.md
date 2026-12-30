@@ -23,7 +23,7 @@ A rontáspróbák saját ideiglenes ritka klónban futottak: `C:/Users/bases/.pa
 | átnevezett függvény | OK | – | `_csupasz_kivetel` → `_csupasz_kiv2`: exit 1, (a) és (c) |
 | áthelyezett fájl | OK (piros), l. 1. megjegyzés | `teszt_ok_hivatkozas.py:416` | `munkaszo.py` almappába: exit 1, 20 hiba; a hiány 475 → 477 |
 | fájl a `tesztek/` alá | OK | – | exit 1, (c): 4 elavult listasor |
-| nem létező azonosító | OK | – | `# ok: DT99999`: exit 1, (a) és (b); docstringben álló DT99999: exit 1, (a) |
+| nem létező azonosító | OK | – | `# ok: DT-[nem létező]`: exit 1, (a) és (b); docstringben álló DT-[nem létező]: exit 1, (a) |
 | hiányzó / 0 bájtos / csak fejléces lista | OK | – | mindhárom exit 1 |
 | jó hivatkozás törlése | OK | – | a két DT871 törölve: exit 1, (a) |
 | listán levő függvény `NINCS`-csel, a lista érintetlen | OK | – | exit 1, (c) |
@@ -99,3 +99,5 @@ A korábbi ítélettáblával összevetve a 26 sorból egy sem ütközik. A `hid
 2. **Beolvasztás után:** a már zölden lefutott, még nyitott PR-ok új szabályfüggvényei a mainen buktathatják a kaput. Beolvasztás előtt friss CI-futás kell rajtuk.
 3. **E55:** az átadó azt kéri, hogy a PR leírása ne „MiniMax-feladat” kezdetű legyen. Így az E55 nem mér ezen a PR-on, pedig 80 sorából 69-et a MiniMax írt. A 11 sor Claude-javítását a DT-F241doz fedezi, a kapu kikerülését nem; erről a kapitány döntsön.
 4. **Saját hiba:** egy üres `python -` hívásom hurokba ment. A folyamatot azonosítás után leállítottam; kb. 134 MB kimenete a session ideiglenes `tasks` mappájában maradt (`bryouktcs.output`). A repót nem érintette.
+
+*A naplóba mentéskor egyetlen csere történt: a próba kitalált, ötjegyű döntésszáma helyett „DT-[nem létező]” áll (E26), 2 helyen.*
