@@ -26,6 +26,9 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if os.path.join(GYOKER, 'eszkozok') not in sys.path:      # az olvasó fájlútvonalról tölti be ezt a modult
+    sys.path.append(os.path.join(GYOKER, 'eszkozok'))
+from general import naplo_kivag  # noqa: E402  (a 【NAPLO】 kivágásának egyetlen szabálya, SEMA 3.10.3)
 
 # (könyvtár, minta, típus, azonosító-végződés)
 FORRASOK = (
@@ -303,6 +306,25 @@ def slug(cim):
     return s[:48] or 'szakasz'
 
 
+def olvasoi_szoveg(szoveg):
+    """A tanulmány szövege a `【NAPLO …】` blokkok nélkül (mindig belső: SEMA 3.10.3). Az index, a `tanulmany_szoveg` tábla és a
+    tanulmány-oldal ezt kapja (N403). A csak blokkot tartó sor egészen kimarad (a lista nem szakad meg), sor közben a blokk előtti
+    szóköz az írásjel előtt és a sor végén eltűnik. Kétszer futtatva ugyanazt adja. Lezáratlan blokknál a `general.ForrasHiba` jön."""
+    jel = '\x02'
+    maradek, db = naplo_kivag(re.sub('(?=【NAPL[OÓ])', jel, szoveg))
+    if not db:
+        return szoveg
+    ki = []
+    for sor in maradek.split('\n'):
+        if jel in sor:
+            if not sor.replace(jel, '').strip(' \t\r>'):
+                continue
+            sor = re.sub(r'[ \t]*\x02(?=[.,;:!?)\]]|\s*$)', '', sor)
+            sor = re.sub(r'\x02[ \t]*', '', sor)
+        ki.append(sor)
+    return '\n'.join(ki)
+
+
 def szakaszok(szoveg):
     """[(horgony, cim, szoveg)] — a `##`/`###` címsorok szerint; a bevezető rész horgonya `eleje`.
     A horgony egyedi a fájlon belül (ismétlődő címnél -2, -3 …); a /tanulmany/<id> oldal ugyanezt használja."""
@@ -351,7 +373,7 @@ def kinyer(gyoker, karoli_kulcsok):
             if tid.endswith(vegzodes):
                 tid = tid[:-len(vegzodes)]
             with open(p, encoding='utf-8') as f:
-                szoveg = f.read()
+                szoveg = olvasoi_szoveg(f.read())
             cs = elso_cimsor(szoveg)
             if not cs:
                 kihagyott.append((rel, 'nincs első címsor'))

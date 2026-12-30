@@ -103,6 +103,11 @@ class Megjelenites(unittest.TestCase):
         self.assertIn('<ul><li>egy<ul><li>beágyazott</li></ul></li><li>kettő</li></ul>', h)
         self.assertIn('<blockquote>', h)
 
+    def test_belso_blokk_nem_latszik(self):
+        # N403: a régebbi építésű adatbázis szövegében a blokk még benne lehet; a lista a blokknál nem szakad meg
+        h, _ = self.render('1. egy\n   【NAPLO: scope=TAHOT-teljes | ts=2026-12-23T17:27Z】\n2. kettő\n')
+        self.assertEqual(h, '<ol><li>egy</li><li>kettő</li></ol>')
+
     def test_a_valos_tanulmanyok_megjelennek_es_horgonyaik_megvannak(self):
         for f in ('genezis/1Moz_14_bovitett.md', 'genezis/1Moz_4v25-5v32_bovitett.md'):
             with open(GY + f, encoding='utf-8') as fh:

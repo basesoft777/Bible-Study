@@ -116,6 +116,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_gyokerok_kapuk.py',
     'eszkozok/teszt_allitas_adat.py',
     'eszkozok/teszt_hatastortenet.py',
+    'eszkozok/teszt_tanulmany_regiszter.py',
     'eszkozok/teszt_proza_allitas.py',
     'eszkozok/teszt_push_elott.py',
     'eszkozok/teszt_gepsor.py',

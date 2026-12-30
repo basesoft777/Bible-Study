@@ -173,7 +173,7 @@ A 2/a-2/e technikasor lefutott a study mind a 7 kulcsszó-sorára. A 2/f (rögz�
 | כַּעֲפַר הָאָרֶץ / ka-afar ha-árec (H6083+H0776) | ✅ | H6083 ← "por" denominatív, fordított irány; H0776 ← "szilárdnak lenni" (elveszett gyök) | 110 / 2504 | nincs önálló | nem releváns | megerősítve |
 | וַיִּבֶן...מִזְבֵּחַ (H1129+H4196) | ✅ | H1129 ← "építeni" triviális; H4196 ← "áldozni" triviális | 376 / 401 | nincs önálló | nem releváns | megerősítve |
 
-*A 2026-12-23-án javított három szám szó-előfordulás, az `n` az igehelyek száma: H5869 887, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5869 | n=827 | ts=2026-12-23T17:33Z`; H7200 1300, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7200 | n=1200 | ts=2026-12-23T17:33Z`; H6083 110, `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6083 | n=103 | ts=2026-12-23T17:33Z`.*
+*A H5869 (887), a H7200 (1300) és a H6083 (110) száma szó-előfordulás.* 【NAPLO: a három szám 2026-12-23-án javítva; az n az igehelyek száma: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H5869 | n=827 | ts=2026-12-23T17:33Z; scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7200 | n=1200 | ts=2026-12-23T17:33Z; scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H6083 | n=103 | ts=2026-12-23T17:33Z】
 
 **J4-torzítás tisztázva:** a kockázat-riport által jelzett magas ("5523 sosem idézett") szám kizárólag a יהוה (H3068) rendkívüli gyakoriságából adódik — módszertani műtermék, nem tartalmi hiányosság.
 

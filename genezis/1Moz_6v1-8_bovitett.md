@@ -234,9 +234,6 @@ A 2/a-2/e technikasor lefutott a study mind a 11 kulcsszó-sorára. 2026.09.05-i
 | מָחָה / machah (H4229) | ✅ | nincs (primitív gyök) | 36 | nincs önálló | nem releváns | megerősítve |
 | חֵן / chen (H2580) | ✅ | ← H2603 (*chanan*, "kegyelmesnek lenni") triviális | 69 | nincs önálló | nem releváns | megerősítve |
 
-**A H1121, a H1320 és a H7307 számának lekérdezése (2026-12-23; a táblázat a szó-előfordulást adja):**
-- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1121 | n=3659 | ts=2026-12-23T17:27Z` (3659 igehely, 4943 szó-előfordulás)
-- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T17:27Z` (241 igehely, 270 szó-előfordulás)
-- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:06Z` (348 igehely, 378 szó-előfordulás)
+*A H1121, a H1320 és a H7307 száma a táblázatban szó-előfordulás.* 【NAPLO: lekérdezve 2026-12-23-án: scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1121 | n=3659 | ts=2026-12-23T17:27Z (3659 igehely, 4943 szó-előfordulás); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H1320 | n=241 | ts=2026-12-23T17:27Z (241 igehely, 270 szó-előfordulás); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T17:06Z (348 igehely, 378 szó-előfordulás)】
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.

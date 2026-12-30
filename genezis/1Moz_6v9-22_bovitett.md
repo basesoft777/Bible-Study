@@ -57,10 +57,7 @@ A szakasz öt mozzanatra tagolódik: (a) Noé jellemzése (9-10. v.), (b) a föl
 | 17 | רוּחַ חַיִּים | *rúach chajjim* | H7307+H2416 | élet szelleme/lehelete |
 | 18 | בְּרִית | *brít* | H1285 | szövetség — **első előfordulás a Szentírásban** |
 
-*A 17. v. kulcsszavának lekérdezése (`lekerdez.py scan`):*
-- `scope=range:1Móz 6:17 | forras=TAHOT_kivonat.tsv | strong=H7307 | n=1 | ts=2026-12-23T15:20Z`
-- `scope=range:1Móz 6 | forras=TAHOT_kivonat.tsv | strong=H2416 | n=2 | ts=2026-12-23T15:20Z` (6:17, 6:19)
-- `scope=range:1Móz 6 | forras=TAHOT_kivonat.tsv | strong=H5315 | n=0 | ts=2026-12-23T15:20Z`
+【NAPLO: a 17. v. kulcsszavának lekérdezése (lekerdez.py scan): scope=range:1Móz 6:17 | forras=TAHOT_kivonat.tsv | strong=H7307 | n=1 | ts=2026-12-23T15:20Z; scope=range:1Móz 6 | forras=TAHOT_kivonat.tsv | strong=H2416 | n=2 | ts=2026-12-23T15:20Z (6:17, 6:19); scope=range:1Móz 6 | forras=TAHOT_kivonat.tsv | strong=H5315 | n=0 | ts=2026-12-23T15:20Z】
 
 ### Vers szerinti szöveg (eredeti / szó szerinti tükörfordítás / Károli)
 
@@ -239,10 +236,7 @@ A 2/a-2/e technikasor lefutott a study mind a 10 kulcsszó-sorára. 2026.09.05-i
 | רוּחַ חַיִּים / rúach chajjim (H7307+H2416) | ✅ (H7307 1.e: „breath of life", 1Móz 6:17; 7:15) | ← H7306 "szagolni", H2416 ← H2421 "élni", mindkettő triviális | 378 / 498 | 7:15 azonos kifejezés, 7:22 bővített alak (l. `1Moz_7v1-24`) | nem releváns | megerősítve |
 | בְּרִית / brít (H1285) | ✅ | ← "vágás értelmében" — BDB nem ad etimológiát, elutasítva (ua. mint `1Moz_15`, `1Moz_9v1-17`, `1Moz_4v1-24`) | 284 | nincs önálló | nem releváns | elutasítva |
 
-**A 17. v. sorának lekérdezései (2026-12-23):**
-- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T15:20Z` (348 vers, 378 szó)
-- `scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2416 | n=449 | ts=2026-12-23T15:20Z` (449 vers, 498 szó)
-- `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7307+H2416 | n=14 | ts=2026-12-23T15:20Z`
+【NAPLO: a 17. v. sorának lekérdezései (2026-12-23): scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H7307 | n=348 | ts=2026-12-23T15:20Z (348 vers, 378 szó); scope=TAHOT-teljes | forras=TAHOT_kivonat.tsv | strong=H2416 | n=449 | ts=2026-12-23T15:20Z (449 vers, 498 szó); scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7307+H2416 | n=14 | ts=2026-12-23T15:20Z】
 
 **Forrás-hivatkozási fegyelem:** `Strong_szotar.tsv`, `BDB_teljes_unabridged.tsv`, `TAHOT_kivonat.tsv`.
 

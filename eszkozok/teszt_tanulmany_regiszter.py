@@ -10,9 +10,11 @@ eszkozok/teszt_tanulmany_regiszter.py -- F149 M1: a tanulmány-regiszter és a v
   hivatkozás-fokozat: egyedi vers = nev, tartomány = tartomany (DT-F149b); a tartományon kívüli
                       tartomány-említés, a sorozat-kontextus és a fejléc nem kerül az indexbe
   sorozat:           hézag és átfedés figyelmeztetés
+  belső blokk:       a 【NAPLO】 sem a szövegbe, sem az indexbe nem kerül (N403); valós adaton belső sor nem marad
   valós adat:        a repó tanulmányai kinyerhetők, nincs kihagyott, a Genezis-sorozat hézag nélküli
 """
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -151,6 +153,38 @@ class Kinyero(unittest.TestCase):
                 self.assertEqual(len(s), len(oszl), nev)
 
 
+class BelsoBlokk(unittest.TestCase):
+    """N403: a `【NAPLO】` mindig belső (SEMA 3.10.3); az időbélyege (`T17:27Z`) régen igehelyként az indexbe került."""
+
+    def test_kivagas(self):
+        for be, ki in (
+                ('Szó 【NAPLO: scope=x | ts=2026-12-23T17:27Z】; más.', 'Szó; más.'),
+                ('Szó 【NAPLÓ: egy 【belső】 jel】 és más.', 'Szó és más.'),
+                ('Szó (Votes=1) 【NAPLO: x】.', 'Szó (Votes=1).'),
+                ('- egy\n   【NAPLO: x】\n- kettő', '- egy\n- kettő'),
+                ('> 【NAPLO: x】\n> idézet', '> idézet'),
+                ('Elé 【NAPLO: több\nsor】\nutána', 'Elé\nutána'),
+                ('blokk  nélkül , marad', 'blokk  nélkül , marad')):
+            self.assertEqual(T.olvasoi_szoveg(be), ki)
+            self.assertEqual(T.olvasoi_szoveg(ki), ki)
+
+    def test_lezaratlan_blokk_hiba(self):
+        with self.assertRaises(Exception):
+            T.olvasoi_szoveg('szöveg 【NAPLO: nyitva')
+
+    def test_az_idobelyeg_nem_igehely(self):
+        d = tmp_gyoker({'genezis/1Moz_14v18-20_bovitett.md':
+                        MINTA + '\n【NAPLO: scope=TAHOT-teljes | ts=2026-12-23T17:27Z; l. 1Móz 3:15】\n'})
+        try:
+            e = T.kinyer(d, KULCSOK)
+        finally:
+            shutil.rmtree(d)
+        igehelyek = {h.igehely for h in e.hivatkozasok}
+        self.assertFalse(igehelyek & {'1Móz 17:27', '1Móz 3:15'}, igehelyek)
+        self.assertIn('1Móz 14:18', igehelyek)
+        self.assertNotIn('NAPLO', e.szovegek[0][1])
+
+
 class ValosAdat(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -164,6 +198,12 @@ class ValosAdat(unittest.TestCase):
                 if f.endswith(minta):
                     self.assertIn(k + '/' + f, fajlok)
         self.assertEqual(self.e.kihagyott, [])
+
+    def test_belso_sor_nem_jut_az_olvasohoz(self):
+        # a lekérdezés nyoma a tanulmányban csak 【NAPLO】 blokkban állhat; azon kívül az olvasó is látná
+        for tid, szoveg in self.e.szovegek:
+            m = re.search(r'【|\x02|\b(?:scope|forras|ts)=\S', szoveg)
+            self.assertIsNone(m, '%s: %r' % (tid, m and szoveg[max(0, m.start() - 60):m.end() + 60]))
 
     def test_genezis_sorozat_hezagtalan(self):
         self.assertEqual([x for x in self.e.figyelmeztetesek if '1Móz' in x], [])

@@ -73,6 +73,7 @@ class Megjelenito:
     # -- blokkok ---------------------------------------------------------------------------------------------------
     def megjelenit(self, szoveg):
         """-> (Markup html, [(horgony, cim, szint)]). A `##`/`###` címsorok horgonya a `szakaszok()` horgonya."""
+        szoveg = self.T.olvasoi_szoveg(szoveg)                # a 【NAPLO】 belső: régebbi építésű adatbázisból sem jut a lapra (N403)
         horgonyok = [h for h, c, _ in self.T.szakaszok(szoveg) if not (h == 'eleje' and c == 'A tanulmány eleje')]
         self._horgonyok = iter(horgonyok)
         self.toc = []

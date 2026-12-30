@@ -143,7 +143,7 @@ Sém és Jáfet magatartása (aktív tisztelet, a szégyen elkerülése) élesen
 
 > 🔗 **Efézus 2:13** — „Most pedig a Krisztus Jézusban ti, kik egykor távol valátok, közelvalókká lettetek a Krisztus vére által."
 
-*Miért kapcsolódik:* **tematikus, nem lexikai kapocs** — ha Jáfet lakása Sém sátraiban a Sém Istenéhez tartozó közösségbe való befogadást jelenti (l. a Sod feltételét), akkor az Ef 2:13 ennek a krisztusi beteljesedése; irányjelölés: ⇒ beteljesedés (tipológiai, feltételes, nem a szöveg által explicit módon állított). A két verset a TSK kereszthivatkozás-gyűjtemény is összeköti, gyenge súllyal (Votes=1; `scope=range:1Móz 9:27 | forras=TSK_kereszthivatkozasok.tsv+Karoli_versmegfeleltetes.tsv (tsk_kulcs, KJV->Károli) | n=13 | ts=2026-12-23T15:21Z`).
+*Miért kapcsolódik:* **tematikus, nem lexikai kapocs** — ha Jáfet lakása Sém sátraiban a Sém Istenéhez tartozó közösségbe való befogadást jelenti (l. a Sod feltételét), akkor az Ef 2:13 ennek a krisztusi beteljesedése; irányjelölés: ⇒ beteljesedés (tipológiai, feltételes, nem a szöveg által explicit módon állított). A két verset a TSK kereszthivatkozás-gyűjtemény is összeköti, gyenge súllyal (Votes=1) 【NAPLO: scope=range:1Móz 9:27 | forras=TSK_kereszthivatkozasok.tsv+Karoli_versmegfeleltetes.tsv (tsk_kulcs, KJV->Károli) | n=13 | ts=2026-12-23T15:21Z】.
 
 **Összegzés:** a szakasz kereszthivatkozásai egyszerre mutatnak vissza (Ádám, a bűneset mezítelensége) és előre (a pátriárkai szövetség-formula, és a Sod feltételével a pogányok befogadása) — Noé alakja a régi és az új világrend közötti átmenetet testesíti meg, saját gyarlóságával együtt.
 
