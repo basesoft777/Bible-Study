@@ -245,6 +245,24 @@ Korábbi frissítés: 2026.09.23 (RENDER_BRIEF.md v5, 2. menet — R2.1–R2.7: 
 - **N390** — Kiadás utánra: az `eszkozok/ellenoriz.py` három javítási tanácsa (`general.py --cel lexikon --id <ID> --ir`) az új generátorra átállt HAMART-001-re és ISTENTISZT-001-re már nem használható: az új generátor csak repón kívüli `--kimenet` mappába ír, az `--ir` kapcsolót pedig nem olvassa. A lapot a main Action írja (`generalt_nezetek.py --ir`); a tanács szövege igazítandó. `scope=manual | forras=eszkozok/ellenoriz.py („javítás: … general.py --cel lexikon” üzenetek), eszkozok/lapgen/fo.py futtat() | ts=2026-12-29`
 - **N391** — `eszkozok/teszt_folt_szamlalo.py` a helyi Windows-gépen bukik. Két tesztje szimbolikus linket hoz létre a `konkordancia/` mappára, a fióknak pedig nincs hozzá joga (`OSError: [WinError 1314]`). A mainen (`4b43117fc`) is ugyanígy bukik, ezért a helyi teljes push előtti kapu mindig pirossal zár. Javaslat: ha nincs jog a link létrehozására, a két teszt kimondottan, okkal kiírva maradjon ki; a CI-ben továbbra is fusson. `scope=manual | forras=naplok/F241_ADATVEDELEM_GYORS_jelentes.md 5. szakasz | ts=2026-12-29`
 - **N392** — `eszkozok/teszt_gepsor.py` a helyi teljes push előtti kapuban 2026-12-29-én egyszer bukott (`test_valodi_folyamatok_ket_hellyel_atfedik_egymast`, `AssertionError: 1 != 2`); önállóan újrafuttatva az ágon és a mainen is zöld. Az ok nem igazolt. Feltevés: a teszt két folyamata egyszerre fűz ugyanahhoz a fájlhoz, és Windowson az egyik sor elveszhet. Előbb az okot kell próbával igazolni, utána javítani. `scope=manual | forras=naplok/F241_ADATVEDELEM_GYORS_jelentes.md 5. szakasz | ts=2026-12-29`
+- **N393** — (F214, 2026-12-29) **nyolc összevont Károli-vers mellett a Berean (BSB) csak a vers egyik felét adja, és az olvasó ezt nem jelzi.** A Károli ezekben két verset von össze; az adatbázisba csak az egyik BSB-vers kerül, a másikat a tartalmi őr (`bsb_bizonytalan`) kihagyja. Az olvasó így félrevezet: a fél angol vers teljesnek látszik. Hat eset régi, kettő (Jób 36:33, Ézs 64:1) a #1553-mal jelenik meg; előtte ott nem volt angol szöveg.
+
+  | Károli-vers | megvan | hiányzik | a hiányzó rész |
+  |---|---|---|---|
+  | 4Móz 29:39 | Num.29.39 | Num.30.1 | a vers vége: Mózes elmondja Izráel fiainak, amit az Úr parancsolt |
+  | Jób 16:22 | Job.16.22 | Job.17.1 | a vers vége: „Lelkem meghanyatlott, napjaim elfogynak, vár rám a sír” |
+  | Jób 36:33 | Job.37.1 | Job.36.33 | a vers eleje: a dörgés és a közeledő vihar |
+  | Péld 11:31 | Pro.11.31 | Pro.12.1 | a vers vége: „A ki szereti a dorgálást, szereti a tudományt…” |
+  | Préd 2:26 | Ecc.2.26 | Ecc.2.25 | a vers eleje: „Mert kicsoda ehetnék és élhetne gyönyörűségére rajtam kivül?” |
+  | Ézs 9:20 | Isa.9.20 | Isa.9.19 | a vers eleje: „Jobbkézre vág és megéhezik…”, „karjoknak húsát eszik” |
+  | Ézs 64:1 | Isa.64.2 | Isa.64.1 | a vers eleje: „Oh, vajha megszakasztanád az egeket…” |
+  | Hós 1:11 | Hos.1.11 | Hos.2.1 | a vers vége: „Mondjátok atyátokfiainak: Ammi!…” |
+
+  Mind a nyolc hiányzó fél megvan a `konkordancia/BSB_Strongs.tsv`-ben. Két lehetséges megoldás:
+  - **(a) A két fél összevonása a Károli-vers mellé: adatjavítás**, az adatbázis tartalma teljes lesz. A forrásfájl nem változik; a két fél összetartozását adatként kell megadni, és az építő (`eszkozok/sqlite_epit.py`) ezt olvassa. Az őrt nem lazítja, ha a két fél együttes Strong-halmazát méri a Károli-vershez; ezt mérni kell. A `sqlite_epit.py` lapbemenet, tehát E56-újraméréssel és adatbázis-cserével jár. Mellékhaszon: a Num.30.1 helyre kerülésével megszűnik a 4Móz 30:1 ütközése, amely ma a jól illő Num.30.2-t is kizárja.
+  - **(b) Rövid jelzés az olvasóban** („a Berean itt a versnek csak egy részét adja”): **olvasó-kód** (`eszkozok/olvaso_szerver/`). A hiányzó angol szöveg továbbra sem jelenik meg.
+
+  Állapot: a szerkesztő döntésére vár (a kapitány a két lap kiadása után teszi elé); munka addig nem indul. *(proveniencia: scope=`bsb` tábla (a 25d6fa214 próbaépítése), BSB_Strongs.tsv, Karoli_1908.tsv | forras=sqlite-lekérdezés; a hiányzó rész megnevezése a szövegek összeolvasásából (manual) | ts=2026-12-29)*
 <!-- NYITOTT-UJ-HELY -->
 
 
