@@ -16,7 +16,7 @@
 **Piros, soronként megnézendő (a tesztfutás naplói: `D:/Claude/Bible-Study/ku28-olvasas/masodik/zaras_logs`):**
 1. `ellenoriz.py`: 3 szabály sért, 10 hely: 47. (kettőzött könyvszó, 2), 49. (más könyv szava, 1), 50. (rokon nyelvi szó helye, 7). Ez adatkérdés: javítani vagy visszavonni kell.
 2. `teszt_bont` (5), `teszt_bdb_egyreteg` (2), `teszt_bdb_folytatas` (1: H1004 5 és társai), `teszt_bdb_vers_jelentes` (3: hash, Zsolt 143:1 öröklése, darabszám), `teszt_bdb_tagolas` (949 a 946 fölött), `teszt_folt_szamlalo` (2 valódi: zárójel-kivétel; 2 bukás gépi jog, WinError 1314), `teszt_hu_illeszt` (H3651 24). Az 1. adagnál ugyanezek a rögzített értékek voltak; ott soronkénti olvasás után frissültek (`../beiras/JELENTES.md` „Rögzített tesztértékek”). Olvasás nélkül értéket ne írj át: a Zsolt 143:1 és a 949 rontás is lehet.
-3. `adatvedelem_tesztek.py`: a megálláskor még futott; eredmény: `zaras_logs/adatvedelem_tesztek.log`.
+3. `adatvedelem_tesztek.py`: a megálláskor leállítva, eredménye nincs; a javítások után újra kell futtatni.
 
 **Utána:** az `origin/main` beolvasztása (a számkiosztás ott már DT1452–DT1458-ra írta az 1. adag helyőrzőit), E41 (`proza_allitas.py --frissesseg-ir`), E28 (a kiadott lapok változása soronként a szerkesztő elé), `lap_hibaszam.py`, `folt_kapu.py`, jelentés, független ellenőr (Opus), push, PR, zöld CI után `merge_kesz.py`.
 
