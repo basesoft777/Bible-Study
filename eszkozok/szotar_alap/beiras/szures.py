@@ -21,17 +21,19 @@ ELLENOR = ('T426 '                                                              
            'T079 T268 T449').split()                                            # nem eldönthető
 
 
-# Az 1. adag javítóköre (független ellenőr, 2026-12-30): a jelzés tartománya vagy javaslata itt pótolva, a Sefaria szerint.
-# id -> (a tartomány utáni, a `regi`-hez veendő szöveg, az `uj` vagy None: a javaslaté)
-KEZI = {'L01620': (' בְּאֵר מַיִם חַיִּים גַּנִּים מַעְיַן', None),          # a fordított idézet maradéka kétszer adta a verset
-        'L09013': (' נָהָר וְעַד לְמִנִּי יָבוֺא וְעָדֶיךָ', None),
-        'L10179': ('', 'נָתַתָּה … נ׳ לְהִתְנוֺסֵס')}                        # a kihagyásjel a rövidítés előtt áll
-
-
 def t(f):
     s = [x for x in open(f, encoding='utf-8', newline='').read().split('\n') if x and x[0] != '#']
     h = s[0].split('\t')
     return [dict(zip(h, x.split('\t'))) for x in s[1:]]
+
+
+# Az 1. adag javítóköre (független ellenőr, 2026-12-30): ahol a jelzés tartománya vagy javaslata a Sefaria szerint pontosítandó.
+PONTOSITAS = 'naplok/SZOTAR_ALAP/beiras/tartomany_pontositas.tsv'
+
+
+def pontositas(W):
+    """id -> (a tartomány utáni, a `regi`-hez veendő szöveg, az `uj` vagy None: a javaslaté)"""
+    return {r['id']: (r['tobb'], r['uj'] or None) for r in t(W + '/' + PONTOSITAS)}
 
 
 def helyben(cella, r):
@@ -147,6 +149,7 @@ def valogat(W):
     rossz = {r['lelet']: 'mintaban_hibas' for r in itel.values() if r['kategoria'] != 'helyes'}
     for x in ELLENOR:
         rossz.setdefault(itel[x]['lelet'], 'ellenor_hibas_vagy_eldontetlen')
+    pont = pontositas(W)
     ki = {}
     for i in sorted(H):
         r = L[i]
@@ -161,10 +164,10 @@ def valogat(W):
         k, h = int(r['kezdet']), int(r['hossz'])
         assert cella[k:k + h] == r['idezet'], (i, cella[k:k + h], r['idezet'])
         s, e, regi, uj = helyben(cella, r)
-        if i in KEZI:
-            tobb, uj_kezi = KEZI[i]
+        if i in pont:
+            tobb, uj_pont = pont[i]
             assert cella[e:e + len(tobb)] == tobb, (i, cella[e:e + len(tobb)])
-            e, regi, uj = e + len(tobb), regi + tobb, uj_kezi or uj
+            e, regi, uj = e + len(tobb), regi + tobb, uj_pont or uj
         sef = H[i]['sefaria_idezet']
         if r['fajta'] == 'kodtoredek':
             okok.append('kodtoredek')

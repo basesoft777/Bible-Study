@@ -11,6 +11,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import szures  # noqa: E402
 
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
+
 H0875 = ('beloved Song 4:15 ', 'מִן־לְבָנוֺן וְנוֺזְלִים', ' בְּאֵר מַיִם חַיִּים גַּנִּים מַעְיַן.',
          'מַעְיַן גַּנִּים בְּאֵר מַיִם חַיִּים וְנוֺזְלִים מִן־לְבָנוֺן',
          'beloved Ct 4:15 מַעְיַן גַּנִּים בְּאֵר מַיִם חַיִּים וְנוֹזְלִים מִן־לְבָנוֹן. 2. pit (= בּוֹר)')
@@ -33,7 +35,7 @@ class Kettozes(unittest.TestCase):
 
     def test_a_bovitett_tartomany_atmegy(self):
         for (elott, regi, utan, uj, sef), strong in ((H0875, 'L01620'), (H4693, 'L09013')):
-            tobb = szures.KEZI[strong][0]
+            tobb = szures.pontositas(REPO)[strong][0]
             self.assertTrue(utan.startswith(tobb), strong)
             self.assertEqual(fut(elott, regi + tobb, utan[len(tobb):], uj, sef), [], strong)
 

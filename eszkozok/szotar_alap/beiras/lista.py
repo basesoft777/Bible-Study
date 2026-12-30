@@ -13,6 +13,8 @@ sys.stderr.reconfigure(encoding='utf-8')
 ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ITT)
 sys.path.insert(0, os.path.join(ITT, '..', '..', 'beolvaszto'))
+sys.path.insert(0, os.path.join(ITT, '..', '..'))
+import bdb_konyv_javit as K  # noqa: E402
 import beolvaszt as B  # noqa: E402
 import szures  # noqa: E402
 
@@ -51,10 +53,18 @@ def mt_terkep(W):
     return ki
 
 
-KONYV = dict(B.PAR_KONYV, Micah='Mik')                    # a tábla „Micah” alakja a beolvasztó jegyzékében nincs
-KONYVEK = sorted(set(KONYV) | {'ψ'}, key=len, reverse=True)
-HIV = re.compile(r'(?<![A-Za-z])(?:(%s)\.?\s?)?(?<![\d:])(\d{1,3}):(\d{1,3})' % '|'.join(
-    re.sub(r'^([1-5])', r'\1 ?', re.escape(k)) for k in KONYVEK))
+def _kulcs(alak):
+    return re.sub(r'^([1-5]) ', r'\1', alak)
+
+
+# A könyvnevet a repó feloldója adja (bdb_konyv_javit.LEK: a normalizal.py alakjai); a beolvasztó jegyzéke a ráadás.
+# A célnév a TAHOT alakja. A többértelmű, a nem bibliai és az apokrif alak megszakítja az öröklést (nincs a KONYV-ben).
+TAHOT_NEV = {'JSir': 'Sir', 'Ám': 'Ámós'}
+NEM_FELOLD = {_kulcs(k) for k in (*K.TOBBERTELMU, *K.LANCTORO, *K.N.APOKRIF_ALIAS)}
+KONYV = {_kulcs(k): TAHOT_NEV.get(v, v) for k, v in (*B.PAR_KONYV.items(), *K.LEK.items()) if _kulcs(k) not in NEM_FELOLD}
+KONYV['ψ'] = 'Zsolt'
+HIV = re.compile(r'(?<![A-ZÀ-ÖØ-Þ])(?:(%s)\.?\s?)?(?<![\d:])(\d{1,3}):(\d{1,3})' % '|'.join(
+    re.sub(r'^([1-5])', r'\1 ?', re.escape(k)) for k in sorted(set(KONYV) | NEM_FELOLD, key=len, reverse=True)))
 
 
 def hivatkozasok(cella, mt, letezik):
@@ -62,8 +72,7 @@ def hivatkozasok(cella, mt, letezik):
     konyv, ki = None, []
     for m in HIV.finditer(cella):
         if m.group(1):
-            k = m.group(1).replace(' ', '')
-            konyv = 'Zsolt' if k == 'ψ' else KONYV.get(k)
+            konyv = KONYV.get(_kulcs(m.group(1)))
         if not konyv:
             continue
         v = '%d:%d' % (int(m.group(2)), int(m.group(3)))
