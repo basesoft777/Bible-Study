@@ -75,21 +75,47 @@ def helyben(cella,r):
     while e<len(cella) and not cella[e].isspace(): e+=1
     return s,e,cella[s:e],cella[s:k]+r['javitas']+cella[v:e]
 
-def main(W,API,KI):
-    E=sefaria(API); par=parosito(W,E)
-    cel={(r['strong'],r['sorszam']):r['szoveg'] for r in t(W+'/adat/bdb_szakaszok.tsv')}
-    L=t(W+'/naplok/SZOTAR_ALAP/olvaso/leletek.tsv'); cache={}
-    def seftok(rid,pont):
-        if (rid,pont) not in cache:
-            s=szoveg(E[rid]); T=tok(s,pont); cache[rid,pont]=(s,T,' '+' '.join(x[0] for x in T)+' ')
-        return cache[rid,pont]
-    def keres(rids,q,pont):
+class Kereso:
+    """egy cellahely (régi, új szöveg) helyhez kötött állapota a megadott Sefaria-szócikkekben"""
+    def __init__(self,E): self.E,self.cache=E,{}
+    def seftok(self,rid,pont):
+        if (rid,pont) not in self.cache:
+            s=szoveg(self.E[rid]); T=tok(s,pont); self.cache[rid,pont]=(s,T,' '+' '.join(x[0] for x in T)+' ')
+        return self.cache[rid,pont]
+    def keres(self,rids,q,pont):
         if not q: return None
         q=' '+' '.join(q)+' '
         for rid in rids:
-            s,T,j=seftok(rid,pont); p=j.find(q)
+            s,T,j=self.seftok(rid,pont); p=j.find(q)
             if p>=0: return rid,j[:p].count(' '),len(q.split())
         return None
+    def allapot(self,rids,cella,s,e,regi,uj):
+        """(állapot, rid, idézet)"""
+        pont=szavak(regi,False)==szavak(uj,False)
+        a,b=szavak(regi,pont),szavak(uj,pont)
+        if a==b: return 'csak_jel_vagy_koz','',''
+        bal,jobb=szavak(cella[:s],pont)[-2:],szavak(cella[e:],pont)[:2]
+        old={};new={}
+        for nev,l,j in(('bal',bal,[]),('jobb',[],jobb)):
+            if len(l+j)<2: continue
+            old[nev]=self.keres(rids,l+a+j,pont); new[nev]=self.keres(rids,l+b+j,pont)
+        jo=[n for n in new if new[n] and not old[n]]; rossz=[n for n in old if old[n] and not new[n]]
+        if jo and rossz: al='ellentmondo'
+        elif len(jo)==2: al='igazolt_ketoldali'
+        elif jo: al='igazolt_egyoldali'
+        elif rossz: al='regi_all_helyben'
+        elif any(new.values()): al='mindketto'
+        else: al='nincs_tanu_helyben'
+        if not al.startswith('igazolt'): return al,'',''
+        rid,p,n=new[jo[0]]; sz,T,_=self.seftok(rid,pont)
+        k0=T[max(0,p-14)][1]; k1=T[min(len(T)-1,p+n+13)][2]
+        return al,rid,re.sub(r'\s+',' ',sz[k0:k1])
+
+def main(W,API,KI):
+    E=sefaria(API); par=parosito(W,E)
+    cel={(r['strong'],r['sorszam']):r['szoveg'] for r in t(W+'/adat/bdb_szakaszok.tsv')}
+    L=t(W+'/naplok/SZOTAR_ALAP/olvaso/leletek.tsv')
+    K=Kereso(E)
     out=[]; c=collections.Counter(); m=collections.Counter()
     for r in L:
         mod,rids=par(r['strong']); rid=''; idz=''
@@ -100,26 +126,7 @@ def main(W,API,KI):
         elif r['hely'] not in('egyszer','kozelito'): al='nincs_hely'
         else:
             s,e,regi,uj=helyben(cella,r)
-            pont=szavak(regi,False)==szavak(uj,False)
-            a,b=szavak(regi,pont),szavak(uj,pont)
-            if a==b: al='csak_jel_vagy_koz'
-            else:
-                bal,jobb=szavak(cella[:s],pont)[-2:],szavak(cella[e:],pont)[:2]
-                old={};new={}
-                for nev,l,j in(('bal',bal,[]),('jobb',[],jobb)):
-                    if len(l+j)<2: continue
-                    old[nev]=keres(rids,l+a+j,pont); new[nev]=keres(rids,l+b+j,pont)
-                jo=[n for n in new if new[n] and not old[n]]; rossz=[n for n in old if old[n] and not new[n]]
-                if jo and rossz: al='ellentmondo'
-                elif len(jo)==2: al='igazolt_ketoldali'
-                elif jo: al='igazolt_egyoldali'
-                elif rossz: al='regi_all_helyben'
-                elif any(new.values()): al='mindketto'
-                else: al='nincs_tanu_helyben'
-                if al.startswith('igazolt'):
-                    rid,p,n=new[jo[0]]; sz,T,_=seftok(rid,pont)
-                    k0=T[max(0,p-14)][1]; k1=T[min(len(T)-1,p+n+13)][2]
-                    idz=re.sub(r'\s+',' ',sz[k0:k1])
+            al,rid,idz=K.allapot(rids,cella,s,e,regi,uj)
         c[al]+=1; m[mod]+=1
         out.append([r['id'],al,rid or '|'.join(rids[:6]),idz,mod])
     with open(KI,'w',encoding='utf-8',newline='') as g:

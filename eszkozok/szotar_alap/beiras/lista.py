@@ -108,16 +108,19 @@ def magyar_resz(regi, uj):
     return None if x is None or y is None or x == y else (x, y)
 
 
+def hataron(szoveg, a, resz):
+    """a `resz` az `a` helyen nem egy héber szó vagy szám belsejében áll"""
+    b = a + len(resz)
+    for belul, kivul in ((resz[0], szoveg[a - 1:a]), (resz[-1], szoveg[b:b + 1])):
+        if kivul and (B._HEBER_JEL_RX.match(kivul) and B._HEBER_JEL_RX.match(belul) or kivul.isalnum() and belul.isalnum()):
+            return False
+    return True
+
+
 def egyszer_hataron(szoveg, resz):
     """a `resz` pontosan egyszer áll a cellában, és nem egy héber szó vagy szám belsejében"""
     p = B.elofordulasok(szoveg, resz)
-    if len(p) != 1:
-        return None
-    a, b = p[0], p[0] + len(resz)
-    for belul, kivul in ((resz[0], szoveg[a - 1:a]), (resz[-1], szoveg[b:b + 1])):
-        if kivul and (B._HEBER_JEL_RX.match(kivul) and B._HEBER_JEL_RX.match(belul) or kivul.isalnum() and belul.isalnum()):
-            return None
-    return a
+    return p[0] if len(p) == 1 and hataron(szoveg, p[0], resz) else None
 
 
 def main(W, KI, kizar_ut=None):

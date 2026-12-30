@@ -2833,6 +2833,54 @@ def test_y3f_magyar_par_kapu():
 
 
 
+def test_y3h_latin_magyar_par():
+    """A `mert_par` latin betűs szónál: csak betűre azonos csere, azonos darabszámmal és hellyel; bukó próbák."""
+    B_ = B.par_betu
+    assert B_('see (qameƒ), x', 5, 'qameƒ', 'qameṣ') == ('qameƒ', 'qameṣ', 0, 1)
+    assert B_('lásd qameƒ-ban', 9, 'ƒ', 'ṣ') == ('qameƒ', 'qameṣ', 0, 1)          # a kötőjeles rag nem része
+    assert B_('a qameƒ, qameƒu, qameƒ', 17, 'qameƒ', 'qameṣ') == ('qameƒ', 'qameṣ', 1, 2)     # csak önálló szó számít
+    assert B_('x Ba- al, y', 4, '- ', '') == ('Ba- al', 'Baal', 0, 1)               # szétszakadt szó
+    assert B_('x בָּרָא y', 2, 'בָּרָא', 'בָּרָה') is None and B_('a, b', 1, ',', ';') is None
+    alap = dict(MAGABAN, nev='M1', csalad='m1')
+    par = dict(alap, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+    en_k, regi, uj = 'strong=H0001|sorszam=%s', 'qameƒ', 'qameṣ'
+    bdb_k = lambda js='sz1': 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=%s|mezo=forditas_hu' % js
+
+    def fut(en_t, hu_t, sorok, js='sz1', en2='second'):
+        with ideiglenes_repo() as g:
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', en_t), _sor('H0001', '2', '', en2)])
+            _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
+                        _sor('BDB', 'H0001', 'H1', js, 'forditas_hu', '-', hu_t)])
+            _mert_repo(g, alap, par)
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(x, 'alak') for x in (en_k % 1, en_k % 2, bdb_k(js))])
+            cserek = []
+            for i, (nyelv, sz, elof, r, u) in enumerate(sorok, 2):
+                k, tabla, mezo, tanu = (en_k % sz, BSZ_, 'szoveg', 'M1') if nyelv == 'en' else (bdb_k(js), F_, 'forditas_hu', 'M1_HU')
+                indok = 'teszt' if nyelv == 'en' else 'teszt | par=%s#%s#%s' % (en_k % sz, sorok[0][2], B.par_hash(*sorok[0][3:]))
+                cserek.append(dict(cs(r, u, elof, '%s@99.1::%s::igazol::alak' % (tanu, k), tabla, k, mezo), indok=indok, _sor=i))
+            _regi_listara(g, cserek)
+            a = B.Allapot(B.Tablak(g))
+            return a, [ok for _r, ok in B.cserek_alkalmazasa(a, cserek, 'proba', 1, B.Jegyzek.betolt(g))[1]]
+    jo = [('en', 1, '1/1', regi, uj), ('hu', 1, '1/1', regi, uj)]
+    a, el = fut('see qameƒ here', 'lásd qameƒ-ban itt', jo)
+    assert not el and not a.par_bajok(), el
+    a, el = fut('x', 'a qameƒ; b qameƒ', [('en', 2, '1/1', regi, uj), ('hu', 2, '2/2', regi, uj)], 'teljes', 'see qameƒ')
+    assert len(el) == 1 and 'a betűs szó cseréje eltér' in el[0], el                # a magyarban többször áll
+    a, el = fut('one qameƒ', 'a qameƒ; b qameƒ', [('en', 2, '1/1', regi, uj), ('hu', 2, '2/2', regi, uj)], 'teljes', 'see qameƒ')
+    assert not el and not a.par_bajok(), el                                         # `teljes`: a 2. szakaszé a 2.
+    for en_t, hu_t, sorok in (
+            ('see qameƒ here', 'lásd qameƒ', [jo[0], ('hu', 1, '1/1', regi, 'qameš')]),           # más új alak
+            ('see qameƒ here', 'lásd qamaƒ', [jo[0], ('hu', 1, '1/1', 'qamaƒ', 'qamaṣ')]),        # más régi alak
+            ('see qameƒ here', 'a qameƒ, b qameƒ', [jo[0], ('hu', 1, '1/2', regi, uj)]),          # eltérő darabszám
+            ('a qameƒ b qameƒ', 'a qameƒ b qameƒ', [('en', 1, '1/2', regi, uj), ('hu', 1, '2/2', regi, uj)])):    # más hely
+        el = fut(en_t, hu_t, sorok)[1]
+        assert len(el) == 1 and el[0].startswith('mert_par: a betűs szó cseréje eltér'), el
+    el = fut('see qameƒ 1:2', 'lásd qameƒ 1:2', [('en', 1, '1/1', 'qameƒ 1:2', 'qameṣ 1:3'), ('hu', 1, '1/1', regi, uj)])[1]
+    assert len(el) == 1 and 'nem ugyanazt a betűs szót' in el[0], el                # az angol pár számot is változtat
+    el = fut('see qameƒ here', 'lásd qameƒ, itt', [jo[0], ('hu', 1, '1/1', ',', ';')])[1]
+    assert len(el) == 1 and 'nem változtat héber szót' in el[0], el                 # puszta írásjel továbbra sem
+
+
 def test_y3d_egyenkent_atnezett():
     """Az 50 alatti vak mintát csak a zárt, lenyomatolt lista `igazolt` sora váltja ki, csak a felsorolt tanúknál."""
     nev = 'BDB_VERS_IGEHELY'

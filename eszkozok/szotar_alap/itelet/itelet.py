@@ -125,15 +125,10 @@ def elosztas(csoport, n):
     return ki
 
 
-def eloszur(A):
-    """a beíró ismert kapuinak előszűrése az alapsokaságon (írás nélkül)"""
-    alap = A.alap()
-    mt = lista.mt_terkep(A.W)
-    letezik = {x.split('\t', 1)[0] for x in open(A.W + '/konkordancia/TAHOT_kivonat.tsv', encoding='utf-8').read().split('\n')}
-    J = B.Jegyzek.betolt(A.W)
-    # élő korábbi javítások cellánként (minden szabványos napló) és az első adag beírt sorai
+def elo_sorok(W):
+    """{(strong, sorszám): élő naplósorok} a BDB-szakaszokra, minden szabványos naplóból"""
     elo = collections.defaultdict(list)
-    for u in B.szabvanyos_naplok(A.W):
+    for u in B.szabvanyos_naplok(W):
         n = B.Naplo.olvas(u)
         if n.fejmezok().get('fajta') == B.SAJAT_SORNAPLO:
             continue
@@ -141,6 +136,36 @@ def eloszur(A):
             if s['tabla'].endswith('bdb_szakaszok.tsv'):
                 k = B.kulcs_bont(s['kulcs'])
                 elo[k['strong'], k['sorszam']].append(s)
+    return elo
+
+
+def rovidites_veszit(T, cim, sorok, strong, c, uj_c):
+    """Igaz, ha a csere egy élő rövidítés-sor tanúját venné el a cellából; `cim`: a címszóhalmazok gyorsítótára"""
+    jelek = [x for x in sorok if B.ALAKI.szabaly_neve(x['tanuk']) == 'rovidites_jel']
+    if jelek and strong not in cim:
+        cim[strong] = B.cimszo_halmaz(T, strong)
+    return any(B.ALAKI.tanu_elveszett(c, cim[strong], uj_c, cim[strong], x['uj']) for x in jelek)
+
+
+def kozeli_versek(tahot, h_, s, e):
+    """[(igehely, héber szöveg)]: a hely ±ABLAK jelnyi környezetében idézett versek, ennek híján a legközelebbiek, legfeljebb
+    VERS_MAX; kantillációs jel nélkül. `h_`: a `lista.hivatkozasok` eredménye"""
+    h_ = sorted(h_, key=lambda x: max(x[0] - e, s - x[1], 0))
+    kozel = [x for x in h_ if x[0] <= e + lista.ABLAK and x[1] >= s - lista.ABLAK] or h_
+    return [(h, vers_szoveg(tahot, h)) for h in list(dict.fromkeys(x[2] for x in kozel))[:VERS_MAX]]
+
+
+def vers_szoveg(tahot, h):
+    return re.sub('[\u0591-\u05af\u05bd]', '', tahot.vers(h))
+
+
+def eloszur(A):
+    """a beíró ismert kapuinak előszűrése az alapsokaságon (írás nélkül)"""
+    alap = A.alap()
+    mt = lista.mt_terkep(A.W)
+    letezik = {x.split('\t', 1)[0] for x in open(A.W + '/konkordancia/TAHOT_kivonat.tsv', encoding='utf-8').read().split('\n')}
+    J = B.Jegyzek.betolt(A.W)
+    elo = elo_sorok(A.W)
     irt_tart = collections.defaultdict(list)
     tart = {}
     for i, r in A.L.items():
@@ -193,15 +218,8 @@ def eloszur(A):
                     f.append('elo_javitas_atir')
                     break
         strong = kulcs[0]
-        if 'elo_javitas_atir' not in f and any(B.ALAKI.szabaly_neve(x['tanuk']) == 'rovidites_jel'
-                                               for x in elo.get(kulcs, ())):
-            if strong not in cim:
-                cim[strong] = B.cimszo_halmaz(T, strong)
-            for x in elo[kulcs]:
-                if B.ALAKI.szabaly_neve(x['tanuk']) == 'rovidites_jel' and \
-                        B.ALAKI.tanu_elveszett(c, cim[strong], uj_c, cim[strong], x['uj']):
-                    f.append('elo_javitas_atir')
-                    break
+        if 'elo_javitas_atir' not in f and rovidites_veszit(T, cim, elo.get(kulcs, ()), strong, c, uj_c):
+            f.append('elo_javitas_atir')
         # 3. rögzített korábbi alak vagy teszt (tiltólista; a kizar.tsv okai)
         for x in tiltott.get(kulcs, ()):
             if x.get('uj') and x['uj'] in uj_c and x['uj'] not in c:
@@ -264,12 +282,7 @@ def epit(A):
     cache, tetelek = {}, []
 
     def tetel(csoport, fajta, ok, lid, strong, sorszam, c, s, e, mai, uj, sef):
-        # a hely közelében (±ABLAK) idézett versek, ennek híján a legközelebbiek, legfeljebb VERS_MAX; kantillációs jel nélkül
-        h_ = lista.hivatkozasok(c, mt, letezik)
-        h_.sort(key=lambda x: max(x[0] - e, s - x[1], 0))
-        kozel = [x for x in h_ if x[0] <= e + lista.ABLAK and x[1] >= s - lista.ABLAK] or h_
-        versek = [(h, re.sub('[\u0591-\u05af\u05bd]', '', tahot.vers(h)))
-                  for h in list(dict.fromkeys(x[2] for x in kozel))[:VERS_MAX]]
+        versek = kozeli_versek(tahot, lista.hivatkozasok(c, mt, letezik), s, e)
         tetelek.append(dict(csoport=csoport, fajta=fajta, ok=ok, lelet=lid, strong=strong, sorszam=sorszam,
                             cimszo='%s %s' % (strong, lemma.get(strong, '')), mai=mai, uj=uj,
                             szakasz=c[:s] + '⟦HELY⟧' + c[e:], versek='\n'.join('%s: %s' % v for v in versek if v[1]),
