@@ -73,7 +73,7 @@ class Festo:
     def __init__(self):
         self.kategoriak = {}
 
-    def jel(self, kategoria, mezo):
+    def jel(self, kategoria, mezo):  # ok: GK-08b
         jel = FESTEK_ELOTAG + mezo + FESTEK_UTOTAG
         elozo = self.kategoriak.setdefault(jel, kategoria)
         if elozo != kategoria:
@@ -131,11 +131,12 @@ class Bemenet:
         self._epitett = {}
         self._tar = {}
         self._kapu_hash = {}
+        self.takaritas = []     # a szótári idézetek írásjel-takarításának törlései (F241; `kartya.TakaritasTorles`)
         self._jegyzek = self._jegyzek_betolt()
 
     # --- jegyzék -------------------------------------------------------------
 
-    def _jegyzek_betolt(self):
+    def _jegyzek_betolt(self):  # ok: NINCS
         tartalom, sha = self._fajl(JEGYZEK_UTVONAL)
         tabla = _tsv_ertelmez(tartalom, JEGYZEK_UTVONAL)
         if tabla.fejlec != JEGYZEK_OSZLOPOK:
@@ -278,7 +279,7 @@ class Bemenet:
     def egy_utvonal(self, b_id, motivum=None):
         return self._egy_utvonal(b_id, motivum)
 
-    def _egy_utvonal(self, b_id, motivum=None):
+    def _egy_utvonal(self, b_id, motivum=None):  # ok: NINCS
         utvonalak = self._utvonalak(b_id, motivum)
         if len(utvonalak) != 1:
             raise BemenetHiba('%s: egy útvonalat vártam, %d van' % (b_id, len(utvonalak)))

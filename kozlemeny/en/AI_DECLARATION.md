@@ -4,7 +4,7 @@
 
 <!-- Source layer, hand-written text (F169.1); English version of kozlemeny/MI_NYILATKOZAT.md (F163.1). Wording is adapted, not word-for-word; the Hungarian file is authoritative in case of divergence. The [PLACEHOLDER: …] parts are to be filled in or approved by the author; while a placeholder remains, the text is not public. -->
 
-*Status: 4 November 2026. This statement describes the actual practice of the work as it stands today, not a plan.*
+*Status: 4 November 2026; the sentences naming the models and the row on the reviewer's question list updated: 29 December 2026. This statement describes the actual practice of the work as it stands today, not a plan.*
 
 ## Two layers, two units of citation
 
@@ -20,7 +20,7 @@ The open data core is the data layer of the lexicon; the lexicon itself (its int
 
 ## What AI wrote
 
-**The interpretive sections.** The interpretive sections of the motif pages (Summary; Why this finding matters; Interpretation; Application and discipleship; Named-teacher match, where present; Methodology and open questions) were written by a large language model on the basis of the data. The model's name appears in the colophon of every published page, per release (at present on every published page: `claude-opus-5-5`, Anthropic). The interpretive prose of a page is written by one model, and whoever revises it rereads the whole.
+**The interpretive sections.** The interpretive sections of the motif pages (Summary; Why this finding matters; Interpretation; Application and discipleship; Named-teacher match, where present; Methodology and open questions) were written by a large language model on the basis of the data. The model's name appears in the colophon of every published page (Anthropic: `claude-opus-5-5`; on the new releases of HAMART-001 and ISTENTISZT-001, `claude-opus-5-6` as well). The basis of a page's interpretive prose is written by one model; if another model makes corrections in a later release, the colophon names both.
 
 **The classification of occurrences.** Candidate occurrences of a motif are retrieved from the Hebrew and Greek text by deterministic queries (lexical match, word pair within a verse, verb form, Septuagint correspondence). Whether a passage belongs to the motif is decided in an AI-assisted working session, and every decision is recorded with a rationale: accepted and rejected passages alike. At present, of 792 passages examined, 411 are rejected, 255 accepted and 126 open.
 <!-- provenance: scope=main be54d328, occurrence candidates (jelolt_tipus=elofordulas) by decision | source=adat/jeloltek.tsv | ts=2026-11-04 -->
@@ -40,7 +40,7 @@ The parts generated from the data tables (occurrence tables, dictionary blocks, 
 |---|---|---|
 | Automated gates | program | measures reader-facing defects on every page (internal markup, residual English, mismatch between text and table, missing source, etc.); on a published page the number of defects must be zero |
 | Change verification | a separate model run with fresh context | re-verifies the changes of each work step with its own queries |
-| Reviewer's question list | a model other than the one that wrote the prose (`claude-fable-5-1`) | asks questions at marked places in the prose (does it contradict the data, is it comprehensible, does it assert without support); it does not rewrite. It has so far been run on three motifs; its questions are inputs to the next release |
+| Reviewer's question list | a language model, as a rule other than the one that wrote the prose (`claude-fable-5-1`, `claude-fable-5-2`) | asks questions at marked places in the prose (does it contradict the data, is it comprehensible, does it assert without support); it does not rewrite. It has so far been run on six motifs; its questions are inputs to the next release. For the 3rd release of HAMART-001 the reviewer was the same model that wrote the corrections (`claude-opus-5-6`); in preparing the next release of ANTROP-001, too, the questions came from the model that had written the page's text (`claude-opus-5-5`) |
 | Boundary check | automated analysis and a second model | examines whether the boundary of a motif is consistent and whether it is not diluting |
 | Visual review | the author | reviews the rendered page before release; approval is tied to the given version of the page and must be repeated if the page changes |
 | Page correction | the author (or an external reviewer) | points to a place and approves the correction; the page's colophon lists the number of corrected places and the approvers |
@@ -64,3 +64,4 @@ According to the practice of scholarly publishers, an AI tool cannot be an autho
 - Elsevier: *Generative AI policies for books.* https://www.elsevier.com/de-de/about/policies-and-standards/publishing-ethics-books/generative-ai-policies
 
 <!-- provenance (facts of the statement): scope=main be54d328 | source=adat/kiadasok.tsv (proza_modell: 5/5 rows claude-opus-5-5), naplok/KIADAS_{ALVIL-001,ISTENTISZT-001,TEREMT-002}_lektor.md (reviewer: claude-fable-5-1), .claude/agents/{lektor,hatar-ellenor,fuggetlen-ellenor}.md, MUNKAMENET.md C-g…C5, C-j, adat/SEMA.md 2.46, 2.48, 2.49, eszkozok/lexikon_general.py kolofon_szerzoseg; publishers' rules: naplok/kutatas_2026-10-27/jelentesek/Motivumlexikon_mint_kutatoi_termek.md | ts=2026-11-04 -->
+<!-- provenance (update of the sentences naming the models and of the reviewer row): scope=main 7c9a677ba, header lines of the reviewer logs | source=adat/kiadasok.tsv (proza_modell), naplok/KIADAS_{ALVIL-001,ANTROP-001,HAMART-001,ISTENTISZT-001,TEREMT-001,TEREMT-002}_lektor.md, naplok/KIADAS_ISTENTISZT-001_lektor_2kiadas.md, naplok/KIADAS_HAMART-001_lektor_3kiadas.md | ts=2026-12-28 -->

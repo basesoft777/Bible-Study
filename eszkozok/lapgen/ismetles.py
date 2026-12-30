@@ -108,7 +108,7 @@ def kriterium_hiba_szoveg(hibak):
     return '; '.join(reszek)
 
 
-def kriterium_kapu(sorok, kriterium_szoveg, teljes):
+def kriterium_kapu(sorok, kriterium_szoveg, teljes):  # ok: DT872
     """A kritérium kapuja a kész lapon: hibánál BUKÁS (`KapuHiba`), a lap nem íródik ki. Kritérium nélkül
     (`None`) nincs mit ellenőrizni."""
     if kriterium_szoveg is None:

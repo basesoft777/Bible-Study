@@ -431,6 +431,7 @@ Kulcs: `study_tipus` + `dataset`. A terv 4.3 mátrixa, négy study-típusra kife
   rendelkezésre. Bármely más könyvre hivatkozó „ellenőrizve" állítás ezen a dataseten hamis.
   A `KJV_Strongs_teljes.tsv` (F19) külön, `importált, javaslat` állapotú dataset, a `KJV_ASV_Strongs` sor `fajl`-mintája nem tartalmazza; az `ASV_Strongs_teljes.tsv` forráshibás és nincs a repóban (DT19, `naplok/ELLENOR_F19.md`).
   **A `KJV_teljes_szoveg.tsv` (F118, #118) a dataset leírása; a DT226 dataset-README szerepét ez a bekezdés tölti be** (a szabály még nincs a main-en, és a brief `ir` listájában nincs README; `naplok/KJV_SZOVEG_meres.md`).
+  **A KJV-versek helye a Károli mellett (F118 folytatása, 2026-12-28).** A `konkordancia/KJV_karoli_elhelyezes.tsv` (`konyv`, `kjv_vers`, `karoli_vers`, `karoli_szovegresz`, `megjegyzes`; 37 sor, `manual`) azokat a KJV-verseket helyezi el, amelyeknek a `Karoli_versmegfeleltetes.tsv` nem ad (vagy más tartalmú verset ad) helyet; a zsoltárfelirat (0. vers) a Károli-zsoltár 1. verséhez kerül. Csak a `pardes.db` `kjv` és `szoveg_kjv` tábláját rendezi (`eszkozok/sqlite_epit.py` `_kjv_cel`); a közös versmegfeleltetést nem írja felül, más fogyasztója nincs. A `karoli_szovegresz` a célvers szó szerinti részlete, teszt méri (`teszt_sqlite_epit.py` `KjvElhelyezes`).
   - **Mi ez:** a teljes KJV-szöveg versenként, a Károli melletti párhuzamos megjelenítéshez; `ajanlott`, nem lexikai forrás. Generált (`eszkozok/kjv_szoveg_import.py`, `# GENERÁLT:` fejléc), kézzel nem szerkeszthető. 66 kanonikus könyv, 31 218 sor: 31 102 vers és 116 zsoltárfelirat 0. versként. Állapot: `importált, elfogadva` (felhasználó, 2026-10-18).
   - **Oszlopok:** `Igehely` (STEP-alak, `Gen.1.1`, KJV-számozás, a felirat verse `0`; a magyar alakra a `Konyv_normalizalo_tabla.tsv` konvertál) · `Szöveg` (olvasószöveg: jelölő, lábjegyzet és `¶` nélkül) · `Szöveg_jelolt` (a dőlt betoldás `[…]`, Jézus szavai `‹…›` versenként zárva, a `¶` megmarad) · `Elotte` (a vers előtti `\s1` címsor: a Zsolt 119 22 akrosztichon-fejléce, pl. `א ALEPH.`) · `Utoirat` (a könyv utolsó verse utáni `\s1`: 14 páli utóirat, Róm 16:27 … Zsid 13:25). Az `Elotte`/`Utoirat` olvasószöveg-alakú (DT213).
   - **A két KJV-tábla viszonya:** ugyanabból a forrásból (az eBible-csomag; az F19-generátor az új csomagból bájtra a `KJV_Strongs_teljes.tsv`-t adja, `naplok/KJV_SZOVEG_M0.md`) és ugyanazzal a kulccsal. A `KJV_Strongs_teljes.tsv` szavanként a Strong-címkés szavakat hordozza (licenc: DT124/DT126), ez a tábla versenként a teljes szöveget, Strong-címke nélkül (DT210: `kozkincs`). A `KJV_Strongs_teljes` versei ⊆ e tábla versei; a különbség a 3 címke nélküli vers (Mk 9:43, Lk 6:41, Lk 17:36). Minden Strong-címkés szó megtalálható a `Szöveg`-ben; 76 összetett szó (where+in = wherein) és 8 szótöredék-címke (afrai|…+d) a `naplok/KJV_SZOVEG_szoegyezes_hiany.tsv`-ben.
@@ -816,7 +817,7 @@ magyar szótári fordítás egyetlen helye — a `lexikon_hivatkozasok.tsv`
 | `forras_hash` | szabad szöveg | ✔ | A forrásszöveg (az eredeti nyelvű, EN) SHA-1 hexdigestje (`hashlib.sha1(szoveg).hexdigest()`), UTF-8 kódolásból. Eltérés a forrás-hash és az újraszámolt hash között `ellenoriz.py`-sértés (S1.5, 13. szabály). A forrásszöveg a `lexikon_hivatkozasok.tsv` `szoveg_en`-je (UBS-nél a `UBS_DNTG_jelentesek.tsv`; **`szotar=UBS_DBH` esetén** `entry_id` = `lexid`, `jelentes_szam` = `—`, és a `konkordancia/UBS_DBH_jelentesek.tsv` `definicio_rovid` (`mezo=definicio_hu`) vagy `glosszak` (`mezo=glosszak_hu`) oszlopa, strongonként az első sor; a feloldó `eszkozok/glossza_lexikon_forditas.py` `dbh_forras_idx`, ezt importálja az `ellenoriz.py` 13. szabálya); ha ott nincs sor, és a sor `szotar ∈ {Thayer, BDB}`, `jelentes_szam=teljes`, `mezo=forditas_hu`, akkor a `konkordancia/Thayer_teljes.tsv` / `BDB_teljes_unabridged.tsv` `Teljes_szocikk` mezője (kulcs: `strong` → `Strong_padded`, az `entry_id`-nek a `Strong_eredeti`-vel kell egyeznie; F28 DT24 (b)). **Az `sz<n>` sor (F128, DT286 (1)):** a fordítónak átadott szakaszszöveg SHA-1-e: a 2.30 sor `jel` + `szoveg`-e egy szóközzel, a 2.31 `hivatkozas` / `javitva` javításaival, pe/mem csere és határtoken nélkül (`eszkozok/bdb_jelolt/szakasz_bemenet.py`, `szakaszok()[i].hash`). A 674 régi `teljes` BDB-sor a TSV-alapon marad (674/674 egyezik, F128 M0); a két alap a `jelentes_szam`-ból válik el, a TSV-cseréig (DT231 (d), DT269 (1)). |
 | `forditas_hu` | szabad szöveg | ✔ | A fordítás szövege — ugyanaz a tartalmi szabály, mint a 2.5-ben leírt `forditas_hu`-nál. |
 | `allapot` | zárt | ✔ | `kezi` (a migrált, ember által korábban jóváhagyott sorok; az F28-ban a felhasználó által jóváhagyott Opus-fordítás) \| `opus` (a teljes Thayer-/BDB-szócikk Opus-fordítása, kapukon átment, emberi jóváhagyás nélkül, l. `F28_EMELES_BRIEF.md` E4) \| `sonnet` (a teljes Thayer-/BDB-szócikk Sonnet-fordítása, kapukon átment, emberi jóváhagyás nélkül; F38, DT-F38e; **F121:** az `UBS_DBH` definíció- és `UBS_DNTG` glossza-sorok Sonnet-fordítása, a jóváhagyott v4 terminológiával, kapukon átment, DT234/DT389) \| `pilot` (az `eszkozok/fordit.py` próba-kimenete, l. `F03_FORDITAS_PILOT_BRIEF.md`) \| `elavult` (a `forras_hash` már nem egyezik, `ellenoriz.py` javaslata). **F128 (DT289):** a szakaszonként újrafordított Strong régi `teljes` sora nem törlődik, hanem `elavult` lesz, a `megjegyzes` a felváltást jelöli (`emeles.py szakasz_beir --regi-elavult`); `kezi` régi sor csak `--kezi-felulir`-ral (a H8415-ről a DT290 dönt). |
-| `modell` | szabad szöveg | | A fordító LLM modell-azonosítója (pl. `anthropic/claude-haiku-4.5`); üres, ha `allapot=kezi` és nem model-fordítás. Az F28 jóváhagyott (`kezi`) Opus-fordításainál kitöltve marad (`claude-opus-5-5`); az F38 `sonnet` soraiban a Sonnet modell-azonosítója (`claude-sonnet-5-5`). Az `emeles.py rogzit --modell` kötelező (nincs alapérték): a címke a ténylegesen fordító modellt jelöli (F38.265) — a jóváhagyás az állapotot változtatja, a provenienciát nem. |
+| `modell` | szabad szöveg | | A fordító LLM modell-azonosítója (pl. `anthropic/claude-haiku-4.5`); üres, ha `allapot=kezi` és nem model-fordítás. Az F28 jóváhagyott (`kezi`) Opus-fordításainál kitöltve marad (`claude-opus-5-5`); az F38 `sonnet` soraiban a Sonnet modell-azonosítója (`claude-sonnet-5-5`). Az `emeles.py rogzit --modell` kötelező (nincs alapérték): a címke a ténylegesen fordító modellt jelöli (F38.265) — a jóváhagyás az állapotot változtatja, a provenienciát nem. Később kiegészített fordításnál a kiegészítő modell a régi után áll: `claude-sonnet-5-5; claude-opus-5-6 (kiegészítés)` (F241-KI23.26). |
 | `datum` | `DATUM` | ✔ | A migrált soroknál a forrás utolsó tartalmi módosításának git-dátuma (a `lexikon_hivatkozasok.tsv` soraira) vagy a korábbi `forditas_ubs.proveniencia` jóváhagyási dátuma (az UBS-soroknál); új soroknál a fordítás dátuma. |
 | `terminologia_verzio` | szabad szöveg | | A 2.15 `terminologia.tsv` verziója, amellyel a fordítás készült; üres a migrált (a terminológia-tábla előtti) soroknál. |
 | `megjegyzes` | szabad szöveg | | A megszűnt `forditas_ubs.tsv` `megjegyzes` oszlopának öröksége — lábjegyzet-hivatkozás vagy a fordítói döntés indoklása. A render nem olvassa (csak emberi/archív jegyzet); üres a legtöbb sornál. |
@@ -845,7 +846,7 @@ sor forrásszövegét a szakasztáblából veszi (a `forras_hash` fenti alapja).
 
 **Thayer `sz<n>` sorok (F132, F145; DT353).** A Thayer a #132 óta szakaszonként is fordul (`eszkozok/thayer_jelolt/forditas.py`, prompt
 `forditas/prompt_v5_1.md`); az `sz<n>` sor `forras_hash`-e a `thayer_bemenet.szakaszok()[i].hash`: a 2.34 sor `jel` + `szoveg`-e egy szóközzel, a 2.38 `javitva`
-beszúrásaival. A 13. szabály (`ellenoriz.py`) a `szotar = Thayer`, `sz<n>` sor forrásszövegét ebből veszi (az `entry_id` a Strong eredeti alakja, `G86`), és a
+beszúrásaival (a `beolvasztva` sor szövege már a sorban áll, F241-KI23.4). A 13. szabály (`ellenoriz.py`) a `szotar = Thayer`, `sz<n>` sor forrásszövegét ebből veszi (az `entry_id` a Strong eredeti alakja, `G86`), és a
 nem `elavult` `sz<n>` sorok lefedettségét a BDB-vel azonos módon ellenőrzi. A CI **E19** (`szabalyok.py`) a `lexikon_hivatkozasok.tsv` `jelentes_szam = teljes`
 sorát fedettnek veszi, ha a Strongnak (szótár + strong + entry_id) a szótár összes szakaszát lefedő, nem `elavult` (`opus` / `sonnet` / `kezi`) `sz<n>` sorai vannak
 (a szakaszkészlet a 13. szabályéval azonos forrásból, a 2.30 / 2.34 táblából); részleges lefedettség nem fed.
@@ -1130,6 +1131,8 @@ Olvasás/írás: `split('	')` / `'	'.join()` (a `csv` modul tilos, l. CLAUDE.md)
 | `strong` | `er`: a token TAHOT-Strongja; `hu`: a partnerek TAHOT-Strongjai `+`-szal fűzve (üres, ha nincs partner) |
 | `bizonyossag`, `forras` | mint a `parok` táblában; token-szinten `magas`, ha a két modell ugyanazt a partnerhalmazt (vagy ugyanazt a betoldás/fordítatlan döntést) adta |
 
+**Kézi javítás (F241-KI23.26).** Egy vers téves vagy hiányzó párja a `f22/valaszok/sonnet/<könyv>_javito.jsonl` javító fájlban javul (a `modell` mezője kimondja, hogy kézi), és az újraépítés veszi át; a kész táblába közvetlenül írni tilos.
+
 **Gépi ellenőrzés** (`egyesit.py --ellenoriz`): minden token pontosan egyszer szerepel a `szavak` táblában; a
 `strong` minden értéke a TAHOT-ból levezethető; a `parok` és `szavak` szó-alakjai a forrásból. **Átnézési sor:**
 `naplok/F22_<könyv>_atnezes.tsv` (a `kezi` versek, linkek nélkül). A tábla `egyesit.py`-val újraépíthető, a két
@@ -1201,7 +1204,7 @@ Forrás: Macula Hebrew @47db250b, CC BY 4.0 (Biblica, Inc). A `morf` oszlop mind
 ### 2.23 `bdb_igehely_javitas.tsv` — a BDB-hivatkozások fejezetszám-javítótáblája (F56, FELADATOK #56, DT-F38i (c))
 
 A `konkordancia/BDB_teljes_unabridged.tsv` néhány hivatkozásának fejezetszáma az adott könyvben nem létezik (pl. `Eccl 17:10`, a Prédikátor 12 fejezetes).
-A forrásfájl **nem módosul**; a javítás ebben a táblában él, és az adatblokk (`eszkozok/bdb_adatblokk.py`, 6. szakasz) meg a fordítás (`Y [BDB: X]`) olvassa.
+A 7 igazolt javítás 2026-12-22 óta (F241-BDB1) az adatban áll (2.30, a TSV és a magyar szöveg); itt csak a 86 `jelolt_marad` sor maradt: jelölt, nem javítás.
 **Generált** (`python eszkozok/bdb_adatblokk.py --javitas-epit`), kézzel nem szerkeszthető; olvasás `split('\t')`, fejlécsor előtt `#`-sor. A tábla **javaslat-szintű**
 (gépi, a TAHOT/Károli–Strong adatából levezetett), a felhasználó az F56 M3 megállásán a fenti szabályt jóváhagyta.
 
@@ -1364,7 +1367,7 @@ fejléc. Olvasás `split('\t')`. A pardes.db-be az `adat/` tábláival együtt k
 | `konyv_feloldas` | `kiirt` (könyvvel) \| `orokolt` (könyv nélküli fejezet:vers, a megelőző könyv a szócikk elejéig visszafelé) \| `folytatas` (vesszős vers-folytatás: „Gen 18:18, 25” → 18:25; DT382 (A), felhasználó, 2026-10-28: a verstartomány után is — „1Kin 18:24-25, 26” → 18:26 —, a tartomány kibontása nélkül: a 18:25 nem sor; a tartomány utáni „, 1 Samuel …” száma könyvnév, nem folytatás; F102 (g): tartomány nélkül is — „2Chr 10:19, 2 Chronicles 10…” → nem 2Krón 10:2) \| `feloldhatatlan` (nincs megelőző könyv, vagy az örökölt könyvben nincs ilyen fejezet: `orokles_hibas`). F102 (b): ha az örökölt könyv egyfejezetes (Abd, Filem, 2Ján, 3Ján, Júd) és a hely nem 1. fejezetű, a közbeékelt egyfejezetes könyv előtti könyv öröklődik (`orokolt`, okkód `orokles_egyfejezetes`; seed-101 M092) — csak ha a TAHOT a versben hordozza a szócikk Strong-számát, különben `orokles_hibas` |
 | `mt_vers` | a feloldott MT-vers (Károli-könyvrövidítéssel; a BDB az MT számozását követi); üres a kiszűrt és a könyv nélküli sorban |
 | `karoli_vers` | a Károli-vers a `Karoli_1908.tsv` kulcsa szerint (a Siralmak `Sir`); **üres, ha nincs** (kiszűrt sor, nem létező vers, Károli-megfelelő nélkül): kitöltés nélkül |
-| `vers_feloldas` | `azonos` \| `atkulcsolt` (a Macula `karoli` oszlopa szerint más Károli-vers) \| `azonos_f85` (az F85-ben elvetett Macula-régió: azonos kulcs) \| `atkulcsolt_f85` (DT173 (b): az F85 esetlistája — `naplok/F85_esetlista.tsv`, WLC (MT) → Károli, J ≥ 0,5 — szerinti Károli-vers) \| `atkulcsolt_karoli_szoveg` (DT179, felhasználó, 2026-10-16: az Ézs 3 — MT 2:22 → K 3:1, MT 3:n → K 3:(n+1) —, forrása a Károli-szöveg (`Karoli_1908.tsv`: a Károli Ézs 3:1 az MT 2:22 szövege) és a TAHOT megerősítése, nem az F85 esetlista) \| `azonos_tahot` (a Károli-megfelelő nélküli sor az azonos számú Károli-versre került, mert a TAHOT ott hordozza a szót; okkód `karoli_tahot`) \| `atkulcsolt_bizonytalan` (a Károli-versmegfeleltetés MT-osztályú sora mást mond) \| `nem_letezo_vers` (az MT-ben nincs ilyen vers) \| `nincs_karoli` \| `usz` (újszövetségi hely, nem kulcsolva) \| üres (kiszűrt vagy könyv nélküli sor) |
+| `vers_feloldas` | `azonos` \| `atkulcsolt` (a Macula `karoli` oszlopa szerint más Károli-vers) \| `azonos_f85` (az F85-ben elvetett Macula-régió: azonos kulcs) \| `atkulcsolt_f85` (DT173 (b): az F85 esetlistája — `naplok/F85_esetlista.tsv`, WLC (MT) → Károli, J ≥ 0,5 — szerinti Károli-vers) \| `atkulcsolt_karoli_szoveg` (DT179, felhasználó, 2026-10-16: az Ézs 3 — MT 2:22 → K 3:1, MT 3:n → K 3:(n+1) —, forrása a Károli-szöveg (`Karoli_1908.tsv`: a Károli Ézs 3:1 az MT 2:22 szövege) és a TAHOT megerősítése, nem az F85 esetlista) \| `azonos_tahot` (a Károli-megfelelő nélküli sor az azonos számú Károli-versre került, mert a TAHOT ott hordozza a szót; okkód `karoli_tahot`; ugyanígy a `KAROLI_SZAMU_HELY` olyan helye, ahol a Macula más verset ad, H2555) \| `atkulcsolt_bizonytalan` (a Károli-versmegfeleltetés MT-osztályú sora mást mond) \| `atkulcsolt_verstabla`, `azonos_verstabla` (F241-KI23.7, D80: a `Karoli_versmegfeleltetes.tsv` mást mond, mint a Macula `karoli` oszlopa; a tábla számítása áll; név szerinti kivételek: a generátor `KAROLI_SZAMU_HELY` jegyzéke) \| `nem_letezo_vers` (az MT-ben nincs ilyen vers) \| `nincs_karoli` \| `usz` (újszövetségi hely, nem kulcsolva) \| üres (kiszűrt vagy könyv nélküli sor) |
 | `szakasz` | a jelentéspont szakasza: a fő címszó **saját római száma** (a forrás „I. יֶ֫תֶר noun …” fejénél `I`; ha nincs, üres), egy további homonima-címszó római száma, a szócikk **római számos fő tagolása** (`I`, `II` … — pl. „I. of man … II. of God …”; igénél a törzsön belüli, a rákövetkező törzs már a fő címszóé), vagy a jelöletlen második címszó `h:<mássalhangzó-váz>`-a. A római szakasz a jelentéspont része (F99 M2, felhasználó, 2026-10-15; az összevetés szabálya: `naplok/BDB_SZELETELO_M0.md` 9.5) |
 | `resz` | DT174 (felhasználó, 2026-10-15): a szócikk **római számos fő tagolása** (`I`, `II` …), külön a homonima-számtól: „H5704. ad III. עַד … I. preposition … 3 …” → `szakasz` `III`, `resz` `I`, `utvonal` `-/3`; igénél a tagolás a törzsön belüli, a rákövetkező törzs (Niph`al …) már a címszóé (`resz` üres). Üres, ha a helynek nincs fő része |
 | `utvonal` | a jelentéspont: `<törzs>/<jelentés>/<alpont>` (hiányzó szint `-`, mint az aranymintában); `fej` (a csomópontokon kívül: címsor, nyelvi háttér, alaktan); `tagolatlan` (a hivatkozás **szakaszában** nincs törzs, számozott jelentés vagy alpont: a hivatkozás az egész szakaszhoz tartozik; a `fej` és a `tagolatlan` a szakasz szerint dől el). A használati csoport nem része: külön oszlop (`csoport`, F103) |
@@ -1375,6 +1378,9 @@ fejléc. Olvasás `split('\t')`. A pardes.db-be az `adat/` tábláival együtt k
 | `proveniencia` | **minden sorban:** `scope=<Strong> \| forras=bdb_vers_jelentes.py (fejléc) \| ts=<nap>` (gépi; `manual` nem lehet). A kód-hash (a `bdb_szelet.py`, a `bdb_vers_jelentes.py`, a `bdb_konyv_javit.py` és a `normalizal.py` LF-re normalizált tartalmáé) és minden bemenet hash-e (BDB, Macula_heber_*, Károli-versmegfeleltetés, Karoli_1908, F85_macula_elvetve, F85_esetlista, OSHL-index, Strong_szotar, TAHOT, `bdb_forras_javitas.tsv` (DT381 (a)); ELLENOR_F99 3–4.) **csak a fájl `# forras:` fejlécsorában** áll (DT172, felhasználó, 2026-10-15; eltér a brief soronkénti `bdb_szelet@<commit>` alakjától: így egy szeletelő-javítás nem írja újra az összes sort) |
 
 | `bizonyossag` | F185 (P2): `biztos` \| `ketes:<ok>` — a jelentéspont (`szakasz`, `resz`, `utvonal`) gépi bizonyossága; `ketes`, ha (a) `jp_illesztes`: a hivatkozás nem illeszthető a 2.30 táblaszövegére (a pont az előző illesztett hivatkozásé); (b) `jp_tanu_elter`: a szeletelő (`bdb_szelet`, független tanú) fő mutatója más pontot ad (a két útvonal a szakasszal és a résszel, a nagybetűs és a zárójeles szint nélkül nem azonos, és egyik sem előtagja a másiknak); (c) `jp_hatar`: a hely egy szakasz első 3 karakterén belül vagy egy sorbelső fej előtt 3 karakteren belül áll. A sorrend (a)–(c), az első teljesülő ok áll. A `ketes` sor pontja az olvasóban és a kártyán gyenge jelölést kap (`bdb_vj_szabaly.vj_bizonytalan`) ; F185 (DT732): a forrással igazoltan téves táblapont tételes felülírása a generátor `JELENTESPONT_KEZI` táblájában (kulcs: Strong + `poz`, indok idézettel), okkód `jp_kezi`, bizonyosság `biztos`; F197 (DT776): (d) `jp_tanu_sefaria`: a harmadik tanú (2.29.1) más pontot ad — a `SEFARIA_TANU` kapcsolóval, amely **BEKAPCSOLT** (DT892, 2026-11-17: a felhasználó döntése a DT776 szerinti mintán kívüli szúrópróba után; `naplok/F197_jelentes.md` 7.); bekapcsolva a tanútól eltérő sor `ketes` (ha más ok nem áll előtte); egyezésnél és a nem linkelt versnél a bizonyosság változatlan (az egyezés nem emel: a homonima-hibát a tanú nem látja), a `jp_kezi` sort nem érinti; **N212** (a DT892 mérése, `naplok/F197_jelentes.md` 9.): a pont meghatározásakor (`TablaPont`) a 2.30 táblaszövegének négy ismétlődő szerkezeti hibaosztálya javul, a 2.30 és a vele kulcsolt fordítás-tábla változatlan: (1) a fel nem ismert törzsfej (rövidítés „Hithpa. Perfect”, köztes szó „Haph`el put an end to:”, írásmód „Pô`lel”, vessző „Tiph`el, Perfect”) új törzset nyit; (2) az „=” utáni félkövér törzsnév („kiss = **Qal**: with …”) hivatkozás, nem új törzs; (3) a szócikk fejének számozott összefoglalója („1 brier, bramble. 2 hook, ring; — absolute Hosea 9:6 8t; —”, igehely nélküli glosszák, utána a számozás 1-ről újraindul) a fejhez tartozik, nem a 2. ponthoz; (4) a fej sora az 1. jelentéssel nyit („1. proper name … 2. adjective”), az 1. jelentést a 2.30 nem bontotta ki. A javítások alkalmazásainak száma a teljes 2.30-on a `teszt_bdb_vers_jelentes.py`-ban rögzített (gépi kapu) |
+| `szakasz_sorszam` | F241-KI23.9: a 2.30 (`bdb_szakaszok.tsv`) annak a sorának `sorszam`-a, amelyben a hivatkozás áll (stabil szakaszkulcs a `strong`-gal együtt; ebből jön a szócikk is, `bdb_id`). Üres, ha a hivatkozás nem illeszthető a táblaszövegre; ilyenkor a szócikk „nem azonosítható”, a fogyasztó nem találgat, és a nyers TSV-ben nem keres. Az utolsó oszlop |
+
+**A versmegfeleltetés üres `igehely_mt` mezője (F241-KI23.13, KI23.9):** a `konkordancia/Karoli_versmegfeleltetes.tsv` üres `igehely_mt`-je azt jelenti, hogy a héber (MT) versszám **igazoltan azonos** a Károli-számmal (az igazolt versek listája: `naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv`, 20 328 vers); nem hiányzó adat, és nem „nem ellenőrzött”. Egyetlen kivétel a Neh 7:68: ott az üres mező nyitott, azonosságot nem jelent. Az összevont verseknél az azonosság az első MT-versre áll (`osszevont_versek.tsv`, ugyanott).
 
 Kulcs: `strong` + `sorszam`. Az oszlopsorrend a fejléc szerint (a `csoport` és a `csoport_jel` a `szurt` után, F103; a `bizonyossag` a `proveniencia` után, F185; olvasás oszlopnév szerint). **A jelentéspont forrása (F185, DT726 (A), orkesztrátori döntés, 2026-11-10): a szakasztábla (2.30)** — a hivatkozás a Strong táblaszövegében (soronként `jel` + `szoveg`, a sorbelső fejekkel, DT727) a hivatkozások sorrendjében, kurzorral keresve illeszkedik; a `szakasz` a sor `szakasz`-a (a jelöletlen alcímszóé `h:<váz>`), a `resz` a sor `resz`-e, az `utvonal` a pozíción érvényes fej útvonala a 2.29 alakjában (a nagybetűs csoport és a zárójeles szint nélkül, három szint; `cim`/`fej` → `fej`, tagolatlan Strongnál `tagolatlan`). A szeletelő a hivatkozást nyeri ki és oldja fel (könyv, vers), a használati csoportot adja (`csoport`: csak ahol a szeletelő csoport-csomópontja a tábla pontjával egyezik), és tanú a `bizonyossag`-hoz; jelentéspontot nem dönt. A pontosságot a vak minta méri (F185: seed-103): **188 / 200 (94,0%, Wilson 95%: 89,8–96,5%)**; a `biztos` sorokon 180 / 181 (99,4%), a `ketes` sorokon 8 / 19 *(proveniencia: scope=seed-103, valóban vak | forras=naplok/F185_jelentes.md 8., `eszkozok/olvaso_szerver/konfig/bdb_pontossag.toml` | ts=2026-11-10)*. A szám és a bontás csak itt és a módszertani dokumentációban áll; a lexikonlapra és az olvasóba nem kerül (F35, a felhasználó döntése 2026-11-10; DT733): ott a kétes pont gyenge jelölést kap („vonatkozhat”, `bdb_vj_szabaly.BIZONYTALAN_PONT`).
 
@@ -1402,10 +1408,18 @@ a `SEFARIA_TANU` kapcsolóval (bekapcsolva); az összevetés szabálya egy helye
 előtagja („Hiph.” ~ „Hiph'il”, az átírás ékezetei nélkül); a 2.29 kifejezetten törzs nélküli számozott pontja (`-/<n>`) a Sefaria-törzzsel eltérés. Szám: mindkét oldalon azonos, a hiány is (a `fej` ↔ „1.” eltérés). Betű: ha mindkettő megadja, azonos. A
 nagybetűs csoport és a zárójeles szint nem számít (a 2.29 `tanu_elter` mintája). A mérés: `naplok/F197_jelentes.md`.
 
-### 2.30 `bdb_szakaszok.tsv` — a BDB jelölt szövegrétege, szakaszonként (F107, FELADATOK #107, DT225, DT227)
+### 2.30 `bdb_szakaszok.tsv` — a BDB saját forrásadata, szakaszonként (F107, FELADATOK #107, DT225, DT227; F241-BDB1)
 
-**Generált** (`python eszkozok/bdb_jelolt/bont.py --ts <nap>`; kézzel nem szerkeszthető; azonos bemenettel és `--ts`-sel bájtra
-azonos, a `--ellenoriz` és az `eszkozok/bdb_jelolt/teszt_bont.py` ellenőrzi). A BDB-szócikkek tagolása (cím, fej, jelentéspont,
+**Gondozott forrás (F241-BDB1, a szerkesztő, 2026-12-22: „Most javító rétegeket tartunk karban. Ez meg kell szüntetni.”).** A projekt
+saját BDB-forrásadata: a javítás **közvetlenül ebben a táblában** történik, commitban, a sor `eredet` mezőjével; javítóréteg nincs, minden
+fogyasztó (nézet, fordítás bemenete, lapgen, olvasó, SQLite) ezt a szöveget olvassa, ráillesztés nélkül. A nyers forrást
+(`konkordancia/lexikonok_nyers/`) csak az import (`eszkozok/bdb_jelolt/bont.py`) olvassa; új nyers kiadásnál az import háromutas
+egyesítéssel viszi rá a változást (alap: az előző import, a sajátunk: ez a tábla), ütközésnél megáll. A 2026-12-22-i egyszeri beolvasztás
+(`archivum/bdb_egyreteg/`): a `bdb_forras_javitas.tsv` (2.31) 25 094 `javitva`/`kezi` sora (és 90 alak szerinti kiterjesztés,
+a megjelenítés szabálya); a javítások okkal és tanúval a közös naplóban (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`; a korábbi import-napló: `naplok/BDB_BEOLVASZTAS_2026-12-22.tsv`), amelyet fogyasztó nem olvas. A 2026-12-23-i szerkesztői döntés szerint az igazolatlan `res_dalet`, B78- és hivatkozáscsere nyers alakon, név szerint nyitva áll (`nyitott_cserek.tsv`, ugyanott); elvetett csere (`elutasitott_cserek.tsv`) nem írható be újra. A „[…]” a digitális forrásból kiesett idegen írású szót jelöli; név szerinti kivételei: `jel_kivetelek.tsv` (`ellenoriz.py` 50. szabály).
+Az első két sor `# GONDOZOTT FORRÁS …` és `# import-alap: …` (a nyers fájlok és a kód hash-e az utolsó importkor), a harmadik a fejléc.
+Az alábbi leírás a tagolásra (az import szabályaira) a régi alakjában érvényes. Korábban **generált** volt
+(`python eszkozok/bdb_jelolt/bont.py --ts <nap>`). A BDB-szócikkek tagolása (cím, fej, jelentéspont,
 alpont, alcímszó, `section`/`remarks`) **adatként**, a nyers forrás jelölőiből, nem a sima szövegből visszafejtve. Forrás (DT225 (c),
 felhasználó, 2026-10-18): **a szöveg és a bekezdés-tagolás** a `konkordancia/lexikonok_nyers/DictBDB.json`-ból (közkincs, DT225 (i));
 **a `bdb_id`, a szócikkhatár és a `section`/`remarks` osztály** a `konkordancia/lexikonok_nyers/BDB.lexicon`-ból, illesztéssel — a lexikon
@@ -1426,12 +1440,14 @@ találatból nem lehet közvetlenül study-sor (CLAUDE.md 2. szabály).
 | `jelolo` | `cim` \| `fej` \| `point` (félkövér szerkezeti fejjel nyíló bekezdés) \| `bekezdes` (fej nélküli bekezdés a szócikk belsejében: az útvonal az előzőé) \| `alcimszo` \| `section` / `remarks` (a lexikon osztálya; elsőbbséget kap a `point` előtt, az útvonal és a `jel` ilyenkor is a fejet írja le) |
 | `jel` | a bekezdés elején álló félkövér fej a forrás alakjában (`1`, `2. a.`, `Hiph`il A.`, `II.`); üres, ha nincs |
 | `gyakorisag` | a bekezdés `<sub>` számai vesszővel, a forrás sorrendjében (a gyakoriságszám; a `_convert_bdb.py` ezt `_N` alakban a szövegbe írta) |
-| `szoveg` | a bekezdés sima szövege a `jel` után, a `_convert_bdb.py` tisztításával, egy eltéréssel: a `<sub>` kimarad. **A nyers JSON szövege, javítás nélkül** (a `bdb_forras_javitas.tsv` javításai NEM alkalmazódnak; l. lent) |
+| `szoveg` | a bekezdés sima szövege a `jel` után, a `_convert_bdb.py` tisztításával, egy eltéréssel: a `<sub>` kimarad. **A javított szöveg** (F241-BDB1: a nyers JSON szövege a beolvasztott javításokkal; a javított sor `eredet`-e `javitott:…`) |
 | `illesztes` | a Strong illesztési kategóriája (a `bont.py` docstringje): `egyezik` (az első bekezdés szócikk-kezdet, és minden szegmens szólefedése mindkét irányban ≥ 0,90) \| `szocikk_resze` (a JSON-szegmens ≥ 0,90-re a szócikkben, de a szócikk más Strongok részét is hordozza; `bdb_id` kitöltve) \| `reszleges` \| `sikertelen` \| `csonk` (a JSON-elem csak a cím folytatása) |
 | `forras` | `DictBDB.json:<JSON-kulcs>#<blokkindex>`; a blokk a bontó blokkja: a bekezdésen belüli (és a bekezdés végi) valódi félkövér fej új blokkot nyit (DT229 (a) (3)), ezért egy JSON-bekezdés több blokk is lehet |
 | `forras_hash` | a bekezdés nyers HTML-jének SHA-256-ja, 16 jegy (az elavulás jele) |
 | `proveniencia` | `scope=<Strong> \| forras=bdb_jelolt/bont.py (fejléc) \| ts=<nap>`; a bemenetek és a kód hash-e a `# forras:` fejlécsorban (a 2.29 mintája) |
 | `belso_fejek` | F185 (DT727 (a), orkesztrátori döntés, 2026-11-10): a bekezdés **közepén** álló, félkövér nélküli fejek (a sort nem vágják; a `sorszam` és a rá kulcsolt fordítások változatlanok): `<eltolás a szoveg-ben>\|<jel>\|<útvonal>`, `;`-vel elválasztva; az útvonal a fej utáni állapot, a következő sorok ebből öröklődnek, a sor `utvonal`-a a sor eleji állapot. Csak a sorrendben várt fej (a következő betű / szám; „1” törzsállapotban, „a” számállapotban), írásjel után, utaló vagy rövidítő szó nélkül; a mid-bekezdés törzsnév mondatvég vagy „—” után, héber alak vagy alaktani szó előtt; a kereszthivatkozással tapadt betűfej („3b, c. c.”); és a 2.31 `jelolo_hianyzik` kézi sorai a horgony-sorban. Üres: nincs ilyen fej |
+| `eredet` | F241-BDB1: a sor szövegének eredete: `nyers` (az import szövege, javítás nélkül) \| `javitott:<osztály>[,<osztály>…]` (a sorba beolvasztott javítások osztályai, ábécérendben: `hivatkozas` (F34/F46 hivatkozás-javítás), `hivatkozas_kezi` (kézi vers- és könyvnév-javítás, DT381 (a)), `pe_mem`, `res_dalet`, `betu` (a pe/mem, ill. rés/dálet betűjavítás alak szerint kiterjesztve), `heber_sorrend` (a Biblia által igazolt héber szórend, DT445), `atiras`, `zarojel`, `jelolo_hianyzik` (szerkezeti: a forrásban hiányzó jelölő), `maqqef` (a rafe vagy álef helyén igazolt maqqéf), `rokon_szo` (a kiesett arab, etióp szó)); a javítás oka az import-naplóban és a git-történetben. Új javítás: a `szoveg` szerkesztése és az osztály felvétele ugyanabban a commitban |
+| `folytatas` | F241-KI23.21: a hamis szakaszhatár jele: üres (önálló szakasz) \| `zarojel` (a sor az előző szöveg nyitva hagyott zárójelét zárja) \| `utalas` (a sor egy hivatkozás jelével nyit: „see … / 6)”). A jelölt sor az előző sor folytatása: a szöveg, a sorszám és az útvonal cellája változatlan, a fogyasztó az `eszkozok/bdb_folytatas.py` függvényeivel fűzi össze. Mindig az utolsó oszlop. Jelhez szövegbeli bizonyíték és második tanú kell, és egyik felelő tanú sem mondhat ellent (`eszkozok/bdb_jelolt/folytatas_jelolt.py`; az ellentmondó, de olvasva folytatásnak talált sorok: `naplok/F241_KI23_21_JELOLES/olvasott_folytatas.tsv`, ezek a szerkesztő jóváhagyásával jelet kapnak, a lista zárt: darabszám, lenyomat, szöveg-hash); a tanú nélküli, a listán kívüli ellentmondó és a vegyes sor név szerint nyitva áll (`eszkozok/bdb_jelolt/folytatas_lista.tsv`). Az oszlopot a KI23.21 beírása vette fel; hiányzó oszlopnál egy sor sem folytatás |
 
 Kulcs: `strong` + `sorszam` (egyedi; a `strong` + `bdb_id` + `utvonal` a jelöletlen bekezdések miatt nem egyedi — a DT190 kulcsához ez döntendő).
 Állapot (F107.29, 2026-10-18): 36 621 sor; illesztés: `egyezik` 7 916, `szocikk_resze` 30, `reszleges` 94, `sikertelen` 15, `csonk` 35 Strong. A fej-felismerés szabályai (DT229 (a)): a fejet közvetlenül „)”, „,”, „;”, „]” követi → hivatkozás, nem fej; a homonima-szakasz (`szakasz`); a bekezdésen belüli fej (előtte „.”, „—”, „:”, „;” vagy „,”, utána nem „)”, „,”, „;”, „.”, „]”, törzsnév után nem szám; a bekezdés végén csak ha a következő blokk fejjel nyit); a szóköz nélküli kombinált fej („1.a.”) két token A negyedik szabály (DT230 (a), F107.29): a JSON blokk eleji feje hivatkozás, ha a `BDB.lexicon` ugyanazon szócikkében ugyanez a fej a szövegen belül, hivatkozó szó után áll; a fejsorbeli törzsnév („verb Pa`el”) a törzsállapot. Mérés (F107.29): aranyminta 411 / 425 (96,7%), a `forras_hiba` nélkül 411 / 416 (98,8%, elfogadva: DT233; a maradék: N-F107c), seed-101 9 / 13 (9 / 10), korpusz 85,4% (`naplok/F107_BDB_JELOLT_SZOVEG_naplo.md` 2.3, 4.5, 4.8).
@@ -1442,39 +1458,15 @@ következő szócikk-kezdeté (a kettévágott szócikk-kezdet összevonása, DT
 vitte). Érintett: 7 Strong (H3952, H3988, H4467, H4468, H5973, H7704, H8018; a H8018 illesztése `reszleges` helyett `egyezik`); teszt:
 `teszt_bont.F202Szocikkhatar`.
 
-**A `szoveg` és a javítótábla viszonya (DT231 (d), felhasználó, 2026-10-18):** a tábla a nyers szöveget hordozza, a javítás külön
-táblában áll (`bdb_forras_javitas.tsv`, 2.31), a `strong` + `sorszam` (+ `szo_sorszam` / `elofordulas`) kulccsal; a javított szöveg **nézet**
-(`eszkozok/bdb_jelolt/nezet_general.py`: a tábla + a `javitva` sorok), a táblát a javítás nem írja át. A `BDB_teljes_unabridged.tsv` változatlan;
-a cseréje a nézetre és az olvasók átállása külön, `/befogad`-dal felvett feladat.
+### 2.31 `bdb_forras_jelolt.tsv` — a BDB-szöveg nem javított, gyanús helyei (F107; F241-BDB1)
 
-
-### 2.31 `bdb_forras_javitas.tsv` — a BDB forráshibáinak javítótáblája (F107, FELADATOK #107, DT228)
-
-**Generált** (`python eszkozok/bdb_jelolt/forras_javit.py --ts <nap>`; kézzel nem szerkeszthető; `--ellenoriz`; teszt:
-`teszt_bont.py`). A nyers forrásban (`DictBDB.json`) is hibás helyek javítása **a nyers fájl és a szakasztábla érintése nélkül** (a
-`bdb_igehely_javitas.tsv`, 2.23 mintájára). Hibaosztály (`hiba`; F185: + `res_dalet`): **`res_dalet`** (F185 P4, DT729) — a digitalizálás rés ↔ dálet tévesztése: a 2.30 `szoveg` héber szava (teljes, szuffixumos szó, ≥ 3 mássalhangzó; a szó elején vagy végén álló rövidítő geres („׳”) megengedett, a szó belsejében nem — H0127 „׳עָפָד”), amelynek váza a belső tanú vázai között nincs, de egyetlen ר ↔ ד cserével a TAHOT teljes szavai között legalább 5-ször álló vázat ad; `szo_sorszam` a szó sorszáma a `szoveg`-ben, `forras_alak` a forrás szava, `javitott_alak` a cserélt alak (csak `javitva`); a döntés a `tanu` oszlop szerint (a belső tanúnál csak az L1 dönt, mert a jelöltet maga a vázszűrés választotta); a nézet (`nezet_general.py`) és a fordítási bemenet (`szakasz_bemenet.py`) nem alkalmazza; **`pe_mem`** — a `DictBDB.json` a dagesses pét dagesses memként írja
-(0 dagesses pe; `naplok/F107_BDB_JELOLT_SZOVEG_naplo.md` 2.2); a 2.30 `szoveg` mezőjének minden dagesses memje egy sor, a javított alak
-**szabályból** jön (a mem → pe csere), a `BDB.lexicon` csak igazol (DT225 (i)); **`hivatkozas`** — a TSV F34/F46 hivatkozás-javításai
-(DT231 (d)); **`jelolo_hianyzik`** és **`hamis_jelolo`** — kézi sorok a mindkét nyers forrásban igazolt szerkezeti forráshibákról (DT229 (b)); **`hivatkozas_kezi`** — kézi sor a forrás létező, de hibás igehelyéről (DT381 (a), felhasználó, 2026-10-28; a 2.23 csak nem létező fejezetet javít). **`heber_sorrend`** — a DictBDB.json héber kifejezéseinek szórend- és geres-hibája (N-F131y, DT445; mérés: `naplok/BDB_HEBER_SORREND_meres.md`; szabály és Biblia-próba: `eszkozok/bdb_jelolt/heber_sorrend.py`): egy sor = egy kifejezés, amelyet a szabály (R_hib) megváltoztatna; a héber alakok itt **a forrás alakjában** (nem NFD), mert a megjelenítés betű szerint cserél. F105 (DT710, 2026-11-10): ahol a bármely-vers-próba nem dönt, a kifejezés után **hivatkozott vers** (a `bdb_vers_jelentes.tsv` Károli-verse, a teljes szócikkbe a környezete szerint illesztve) dönt; a több `<heb>` elemre bontott, saját sor nélküli futam is kaphat `javitva` sort (lexikon nélküli R_hib), és a megjelenítés (`heber_sorrend_javit`) a csere után a rafe-maqqéfet (U+05BF) maqqéffé (U+05BE) oldja fel (`bdb_rovidites.maqqef_javit`). A `javitva` sort a megjelenítés (`eszkozok/bdb_rovidites.py` `heber_sorrend_javit`: a lexikonlap és az olvasó, az angol szövegben és a magyar fordításban is) és a szöveg-nézet `--heber-sorrend` kapcsolója alkalmazza; a `szakasz_bemenet.py` (a fordító bemenete és az `sz<n>` hash) **nem**. A `hivatkozas_kezi` sort a szöveg-nézet (`nezet_general.py`, `szakasz_bemenet.py`) **nem** alkalmazza (a fordító bemenete és az `sz<n>` hash változatlan); a 2.29 kinyerője (`bdb_vers_jelentes.py`) olvassa, és a feloldott verset javítja (okkód `forras_javitas`). **`atiras`** — a DictBDB.json latin betűs átírásainak betűkészlet-hibája (B3, DT581, 2026-11-03): a „®” a redukált magánhangzó (ᵉ), a „°” az álef (ʾ) torz kódja (pl. „Sh®°ôl” = Sheʾôl); egy sor = egy „®”-t tartalmazó szóalak (betű, „®”, „°”) egy előfordulása a 2.30 sorában (`elofordulas`: a `forras_alak` hányadik részszöveg-előfordulása a sor `szoveg`-ében); a javított alak **szabályból** jön („e?®” → „e”, „°” → „ʾ”), a `BDB.lexicon` csak igazol (`javitva`: a szabály szerinti alak, ʾ → ', tiszta szóként áll a lexikon bármely BDB-szócikkében; különben `jelolt_marad`, javítás nélkül). A csak „°”-t hordozó alakok (fokjel, akkád/egyiptomi átírás) kívül esnek (N89). A `javitva` sort a megjelenítés (`eszkozok/bdb_rovidites.py` `atiras_javit`, a `heber_sorrend_javit` előtt: a lexikonlap és az olvasó) részszöveg szerint alkalmazza, az angol szövegben és a magyar fordításban is (a torz alak a fordításban szó szerint, toldalékkal áll); a magyar szövegben a javított alak magyar alakja áll (`ATIRAS_MAGYAR`, DT581, felhasználó, 2026-11-03: „Seól álljon”: „Sh®°ôlban” → „Seólban”), az angolban a helyreállított átírás („Sheʾôl”); újrafordítás nincs; a szöveg-nézet és a `szakasz_bemenet.py` (a fordító bemenete és az `sz<n>` hash) **nem**. Állapot (2026-11-03): 40 sor, 33 Strong; `javitva` 37 (30 Strong, mind a Seól-család), `jelolt_marad` 3 (H2609, H6573, H7848). **Kézi `atiras` sorok** (F123.GENKOR, DT601, 2026-11-04): a betűkészlet többi torz jele (†, °, ¹, µ …; a teljes tábla visszafejtése N89) a lapon álló alakokra, `manual` proveniencia, a `forras_javit.py` `KEZI_SZOVEG` listájából: H7121 „'†or°¹n”, „†or°a¹n” → „Qorʾân” (magyarul „Korán”), H2416 „Leµi” → „Leḥi” (magyarul „Lehi”); 3 sor. **`zarojel`** (kézi, ugyanott): a digitalizálásban elveszett zárójel (mindkét nyers forrásban így áll); egy sor = a hibás részszöveg egy alakja, az angol forrásszövegé vagy — mert a fordítás más szöveg — a magyar fordításé (az `indok` megnevezi); `allapot=javitva`, `manual`; a megjelenítés (`bdb_rovidites.zarojel_javit`: a lexikonlap a gerinc vázlatsorának rövidítése ELŐTT, az olvasó a BDB-blokkban) részszöveg szerint cserél; 4 sor (H7121 Niph`al 2.b, 2.c). Első két sor `# GENERÁLT` / `# forras`, a harmadik a fejléc;
-a héber alakok NFD-ben. Olvasás `split('\t')`.
-
-| Oszlop | Jelentés |
-|---|---|
-| `strong`, `sorszam`, `bdb_id` | a 2.30 sora (kulcs) és illesztett szócikke |
-| `hiba` | a hibaosztály: `pe_mem` (generált) \| `hivatkozas` (generált; DT231 (d): a `BDB_teljes_unabridged.tsv` utólagos F34/F46 hivatkozás-javítása, amely a nyers JSON-ban nincs — a TSV és a JSON (`_convert_bdb.py` szerint) szóköz szerinti tokenjeinek eltérő szakasza) \| `jelolo_hianyzik` (a szerkezeti jelölő a nyers forrásban hiányzik: pl. a „Qal” sima szöveg) \| `hamis_jelolo` (a nyers forrás fejében téves elem áll: pl. „Niph`al 6.”, „2. g.”) \| `hivatkozas_kezi` (a forrás létező, de hibás verset idéz: pl. H8034 „26:35” → 26:25; kézi) \| `heber_sorrend` (generált; DT445) \| `atiras` (generált; DT581; kézi sor is, DT601) \| `zarojel` (kézi; DT601) |
-| `szo_sorszam` | `pe_mem`: a héber szó sorszáma a `szoveg` mezőben (1-től, NFD után a `[\u0590-\u05ff]+` szavak között); kézi sorban üres |
-| `elofordulas` | `pe_mem`: a dagesses mem sorszáma a szón belül (1-től); `heber_sorrend`: a `forras_alak` hányadik, héber betűvel vagy jellel nem határos előfordulása a sor `szoveg`-ében; `hivatkozas` és `hivatkozas_kezi`: a `forras_alak` hányadik egész-token előfordulása a Strong nézet-szövegében (a sorok `jel` + `szoveg`-e egy szóközzel; a `sorszam` az a táblasor, amelyben áll; a 2.29 kinyerője a Strong ennyiedik, ilyen fejezet:versű hivatkozását javítja); a többi kézi sorban üres |
-| `forras_alak` | `pe_mem`: a szó a JSON-ban (NFD); `hivatkozas`: a JSON-szakasz (pl. `Gen`, `Numbers 34:43;`); `hivatkozas_kezi`: a forrás fejezet:verse (`26:35`); `heber_sorrend`: a kifejezés a forrás alakjában; a többi kézi sorban a nyers JSON rövid részlete |
-| `javitott_alak` | `pe_mem`: a javított szó (NFD), csak `javitva` sorban; `hivatkozas`: a TSV-szakasz (pl. `Psa`, `Num 33:43;`); `hivatkozas_kezi`: a javított fejezet:vers (`26:25`); `heber_sorrend`: a javított alak (csak `javitva`; a többi sorban a szabály javaslata az `indok`-ban); a többi kézi sorban a várt szerkezet (útvonal, pl. `Qal/1`) |
-| `allapot` | `heber_sorrend`: `javitva` (a héber Biblia (TAHOT) igazolja a javított, írásjel és sziglum nélküli alakot, a forrásét nem; az `indok`-ban a vers; F105: vagy a hivatkozott vers igazolja, ha a bármely-vers-próba nem dönt — az `indok` ezt megnevezi —, vagy kézi sor, `manual` provenienciával: a hivatkozott verssel ütköző két korábbi `valodi_sorrend`) \| `valodi_sorrend` (a Biblia a forrás alakját igazolja: a sorrend marad) \| `jelolt_marad` (a Biblia nem dönt, vagy írásjel / sziglum áll a futamban: gépi javítás nincs). A többi osztályban: `javitva` (a pe-s alak — egy vagy a szó minden dagesses memjét cserélve — az illesztett szócikk héber szavai között áll, a mem-es nem) \| `valodi_mem` (a mem-es alak áll a szócikkben: nem hiba) \| `jelolt_marad` (egyik sem igazolt, vagy a sornak nincs `bdb_id`-je: nincs javítás) \| `kezi` (DT229 (b): kézi sor egy szerkezeti forráshibáról, amely a `DictBDB.json`-ban ÉS a `BDB.lexicon`-ban is igazolt; a sor a forrás-hibát rögzíti, a táblát nem írja át) |
-| `indok` | a döntés oka, magyarul |
-| `proveniencia` | generált sor: `scope=<Strong> \| forras=bdb_jelolt/forras_javit.py (fejléc)[…] \| ts=<nap>` (a `hivatkozas` sorban a forrásjavítás is: F34 / F46 / F46.6; a hivatkozott-vers-próbával javított `heber_sorrend` sorban: `… heber_sorrend.py R_hib + hivatkozott-vers-próba (TAHOT a bdb_vers_jelentes.tsv Károli-versén; F105) | ts=2026-11-10`); kézi sor: `manual` (a forrás és az indok az `indok` mezőben; a kézi tételek a `forras_javit.py` `KEZI`, `KEZI_HIVATKOZAS` és `KEZI_HEBER_SORREND` listájában, a `sorszam` horgony szerint keresve) |
-| `tanu` | F185 P4 (DT728, DT729; a felhasználó döntése, 2026-11-10): a tanús döntés a `pe_mem` `jelolt_marad` és a `res_dalet` sorokon, `<tanú>:<szint>:<ítélet>`, `;`-vel több tanú: `tahot/oshb` (a belső tanú: a TAHOT teljes szavai és tő-tokenjei, az OSHL lemmái és a Strong-szótár szótövei; `L1` a pontos pontozott alak, `L2` a mássalhangzó-váz, csak a legalább 3 mássalhangzós, nem töredék alakra), `sefaria-api 2026-11-10` (a Sefaria-BDB `/api/words` válasza a repón kívüli gyorsítótárból, csak ahol a belső tanú kétes; a repóba Sefaria-szöveg nem kerül, csak az ítélet); az ítélet `javit` (→ `javitva`), `marad` (a hibásnak jelölt alak létező szó; a helyet nem igazolja: `jelolt_marad`) vagy `ketes` (`jelolt_marad`); a két tanú ellentmondása `ketes`. A `ketes` is szinttel áll (az utolsó vizsgált szint; a Sefariánál `L0`: nincs illeszthető BDB-szócikk). A tanús sor proveniencia-mezője mindkét osztályban `scope=<Strong> \| forras=bdb_jelolt/forras_javit.py (fejléc) + belso_tanu.py \| ts=<nap>`. **Reprodukálhatóság:** a gyorsítótárral (`--sefaria-cache`) és anélkül is ugyanaz a tábla áll elő: gyorsítótár nélkül (vagy ha a szó nincs benne) a mai tábla rögzített Sefaria-ítélete marad (a sor kulcsa: `strong`, `sorszam`, `hiba`, `szo_sorszam`, `elofordulas`, `forras_alak`); a `teszt_bont.py` `test_javitas_ellenoriz` gyorsítótár nélkül veti össze. A szabály: `eszkozok/bdb_jelolt/belso_tanu.py`. Üres: a sor nem tanús döntésű |
-
-Összevetés: NFD, kantilláció (U+0591–U+05AF), meteg, paszek, szof pászuk és U+200E nélkül, U+05BA = U+05B9. Állapot (F107.49, 2026-10-18):
-7 202 sor (F131.3.20, 2026-10-28: + 1 `hivatkozas_kezi` = 7 203; N-F131y, 2026-11-01: + 36 252 `heber_sorrend` (`javitva` 14 976, `valodi_sorrend` 224, `jelolt_marad` 21 052; `--ts-heber-sorrend 2026-11-01`) = 43 456; F105, 2026-11-10 (`--ts-hivatkozott-vers 2026-11-10`, a meglévő `javitva` sorok változatlanok): 1 778 `jelolt_marad` → `javitva` (hivatkozott vers), 2 `valodi_sorrend` → `javitva` (kézi), + 68 új `javitva` sor a bontott futamokra; a `heber_sorrend` így `javitva` 16 824, `valodi_sorrend` 222, `jelolt_marad` 19 274; a tábla `--ts 2026-10-18`-cal újragenerálva, a többi sor változatlan): `pe_mem` 6 781 (`javitva` 3 823 (1 428 Strong), `valodi_mem` 2 402, `jelolt_marad` 556, ebből 112 `bdb_id` nélküli sorban) + `kezi` 9 (H0559 2, H0539 2, H3318, H4900, H1242, H6440 2) + `hivatkozas` 412 (mind `javitva`; forrás: F34 159 — `naplok/F34_M2_csere.tsv` JAVIT —, F46 250 — `naplok/BDB_KONYVFELOLDAS_csere.tsv` / `_kezi.tsv` —, F46.6 3 — git `6400b5a7`, „Phoenician” → „Pharaoh”, a csere-naplóban nem szerepel). **F185, 2026-11-10** (`--ts-tanu 2026-11-10`; saját számlálás a táblán): a `pe_mem` tanús döntése után `javitva` 4 046, `valodi_mem` 2 402, `jelolt_marad` 333 (a 556 `jelolt_marad`-ból 223 `javitva`); + `res_dalet` 252 (`javitva` 118, `jelolt_marad` 134); a tábla 43 824 sor. A kész fordítások érintettsége: N-F107a. A sima szöveges nézetet a `eszkozok/bdb_jelolt/nezet_general.py` állítja elő (`--pe-mem` a pe/mem javítással is); a kimenet nem a repóba és nem a `BDB_teljes_unabridged.tsv`-be íródik (DT231 (d)).
-
-
+**Jelölt, nem javítás.** A `bdb_forras_javitas.tsv` (a 2026-12-22-ig élő javítótábla) megszűnt: a javításai a 2.30 `szoveg`-ében állnak, a
+tábla és a készítője archív (`archivum/bdb_egyreteg/`, a teljes régi sémával a `forras_javit.py` docstringjében). Itt csak az maradt, amihez
+nincs igazolt javítás. **Megjelenítő és lapgenerátor nem olvassa**; a hibaszámlálók igen. Javítás: a 2.30 `szoveg` szerkesztése, és az itteni sor törlése
+ugyanabban a commitban. Oszlopok: `strong`, `sorszam` (a 2.30 kulcsa), `bdb_id`, `hiba` (`heber_sorrend` | `pe_mem` | `res_dalet` | `atiras`), `szo_sorszam`,
+`elofordulas` (a nyers szöveg szerint), `forras_alak` (a gondozott szövegben álló alak), `javitott_alak` (üres vagy javaslat), `allapot`
+(`jelolt_marad`: nem eldönthető, **nyitott maradék** | `valodi_mem`, `valodi_sorrend`: a forrás alakja helyes), `indok`, `proveniencia`, `tanu`.
+Állapot (F241-KI23.9, 2026-12-23): 20 000 `jelolt_marad`, 2402 `valodi_mem`, 82 `valodi_sorrend`. A `valodi_sorrend` csak akkor áll, ha a hivatkozott vers a TAHOT-ban **egész szavakként** igazolja a forrás rendjét (`naplok/BEOLVASZTAS/bdb_pr/valodi_sorrend_proba.tsv`). A `hiba` itt a visszaállított, igazolatlan cserék osztálya is lehet (`hivatkozas`, összetett ok).
 
 ### 2.32 `bdb_szakasz_hu.tsv` — a kész magyar BDB-fordítás illesztése a szakaszokhoz (F107, FELADATOK #107, 7. lépés)
 
@@ -1495,6 +1487,8 @@ fejléc. Olvasás `split('\t')`.
 | `proveniencia` | `scope=<Strong> \| forras=bdb_jelolt/hu_illeszt.py (fejléc) \| ts=<nap>`; `szakasz` sornál `(fejléc; sz<n> 1:1)`; szakaszos, de nem igazolt Strongnál `(fejléc; szakaszos fordítás, 1:1 nem igazolt: <ok>)`; a címszónál kezdődő szócikkfejnél `(fejléc; szócikkfej a címszónál)` |
 
 **Szócikkhatár (F202.1, C1; N147, N100, K56).** A horgonyos illesztésben a jelölő nélküli szócikkfej (a sor `bdb_id`-je más, mint az előző soré) a magyar szövegben a forrás címszó-előtagjánál kezdődik: az előző és a következő illesztett pozíció között keresve (a következő fej csak az előző fej horgonya után), több találatnál az első tagolásjel („. ”, „; ”, „) ”, „— ” …) utáni, különben az utolsó. Ha a forrássor nem héber címszóval nyit, vagy a magyarban nincs meg, a sor szöveg nélkül marad, és az `ellenoriz.py` 27. szabálya jelenti. A tételes `SZOCIKKHATAR_KEZI` (F182, DT761) üres: a három HAMART-tételt az általános szabály bájtra azonosan vágja. Mérés: a szócikkhatáron át elnyelt sor (`hu_illeszt.szocikkhatar_jelentesek`, minden Strongra) 316 / 191 Strong → 13 / 7 (a 2.30 töredék-javítása után 4 / 3, F202.2); felső korlát: `teszt_hu_illeszt.SzocikkhatarValos`.
+
+**A határ két tanúja (F241-KI23.21).** A jelölő-illesztés után a generátor (`hu_illeszt.tanus_hatarok`) a teljes szócikken egymáshoz illeszti az angol és a magyar szöveg igehelyeit (fejezet:vers) és héber szavait. Az a határ, amely a két szomszédos tanú közti részen kívül esik, vagy hiányzik, pedig a sor új szócikket vagy útvonalat nyit, a sor saját jeléhez, ill. a szócikkfej címszavához kerül, ha az ott egyértelmű (a `proveniencia` jelzi: `határ az igehelyek és a héber szavak szerint`); különben a szöveg a helyén marad, név szerint nyitva (`HATAR_KIVETEL`). Kapu: `python eszkozok/bdb_jelolt/hu_illeszt.py --hatar-kapu` (üres cella új szakasznál, másik szakaszba csúszott igehely vagy héber szó); lista írás nélkül: `--hatar-lista UT`. Az azonos szócikk és útvonal alatti üres folytatássor nem hiba: a szövege az előző sorban áll, a fogyasztó a szakaszt összefűzi.
 
 Állapot (F107.38, 2026-10-18; DT232 (d): a magyar jelölő-felismerés bővítése az illesztőben — törzsnév mindkét oldalon a bontó törzslistájából, a forrás alakjában, a magyaros alakokkal és a raggal, kulcs a kanonikus név (`Hithpa'el`, `Pe'al`); betű j-től csak tagolásjel után, a szám utáni „k.” nem; a kérdőjel utáni szám): 674 Strong, 9 664 sor; soronként `illeszkedik` 6 395, `horgonnyal` 202, `elakad` 606, `jelolo_nelkul` 2 461 (F107.34: 6 210 / 271 / 618 / 2 565). Strong-szinten a kapu szigorú illesztőjével (a kapu regexei, mint a kiinduló mérés) változatlanul `illeszkedik` 380, `tagolatlan` 94, `elakad` 200 (kiinduló: 355 / 89 / 230); horgonnyal kiegészítve `illeszkedik` 409, `horgonnyal` 85, `elakad` 98, `tagolatlan` 82 (F107.34: 385 / 105 / 101 / 83). A maradék `elakad` Strongok a #38 következő adagjában szakaszonként újrafordítandók (DT232 (c); lista: N-F107b, `naplok/F107_BDB_JELOLT_SZOVEG_naplo.md` 7.1); kézi illesztés nincs.
 
@@ -1529,8 +1523,10 @@ másik a `cel_id`/`cel_igehely` egyik eleme.
 
 ### 2.34 `thayer_szakaszok.tsv` — a Thayer jelölt szövegrétege, szakaszonként (F132, FELADATOK #132, DT327–b)
 
-**Generált** (`python eszkozok/thayer_jelolt/bont.py --ts <nap>`; kézzel nem szerkeszthető; azonos bemenettel és `--ts`-sel bájtra
-azonos, a `--ellenoriz` és az `eszkozok/thayer_jelolt/teszt_bont.py` ellenőrzi). Forrás (DT327 (b), felhasználó, 2026-10-25):
+**Generált, majd javítva** (`python eszkozok/thayer_jelolt/bont.py --ts <nap>`; kézzel nem szerkeszthető). F241-KI23.4 óta a
+`szoveg` mezőbe a közös beolvasztón jóváhagyott javítások (és a 2.38 beszúrásai) is bekerültek (napló:
+`naplok/BEOLVASZTAS/thayer/naplo.tsv`), ezért a tábla nem egyezik a bontó kimenetével: a `--ellenoriz` eltérést jelez, a bontó
+beolvasztott táblát nem ír felül; a nyers egyezés próbái (`eszkozok/thayer_jelolt/teszt_bont.py`) a bontó kimenetén mérnek. Forrás (DT327 (b), felhasználó, 2026-10-25):
 **a szerkezet** (bekezdéshatár, fej, útvonal) a `konkordancia/lexikonok_nyers/Thayer.lexicon`-ból (`Lexicon(Topic, Definition)`, HTML;
 a formázási réteg licence nem tisztázott, ezért innen csak szerkezet és azonosító jön, szöveg nem); **a szöveg** a
 `konkordancia/Thayer_teljes.tsv` `Teljes_szocikk`-jéből, illesztéssel (a szakasz szövege a TSV-szöveg szelete). Egy sor = a szócikk egy
@@ -1551,8 +1547,8 @@ lehet közvetlenül study-sor (CLAUDE.md 2. szabály).
 | `sorszam` | a szakasz sorszáma a szócikkben (1-től; az 1. a cím). Az F186 óta a bekezdésen belüli fej új szakaszt nyit, ezért az érintett szócikkekben a későbbi szakaszok sorszáma eltolódott (a tételes lista: `naplok/F186_jelentes.md` 9.5) |
 | `utvonal` | `<felső>/<szám>/<betű>`, a hiányzó szint `-` (pl. `-/1/-`, `II/1/a`, `A.I/2/-`); a felső szint a nagybetűs fej (`A.`, sima szöveg, csak a sorban következő betű) és a római fej (`<span class="lexheading">I.</span>`) ponttal; különleges: `cim` (a `<b>G… — …</b>` címsor; újabb címsor a fejállapotot törli), `fej` (a cím után, az első fej előtti bekezdés). Fej nélküli szakasz az előző útvonalát örökli |
 | `jel` | a szakasz elején álló fej a forrás alakjában (`1.`, `a.`, `I.`, `A.`, a bekezdésen belüli fejnél `a:` is); üres, ha nincs. **Bekezdés eleji fej** (`bont.fej_felismer`): a félkövér szám/betű, a római `lexheading`, a sorban következő nagybetű; nem fej a félkövér jelölő, amelyet „)”, „,”, „;”, „]”, kettőzött betű („bb.”) vagy „at the end)”, „above)”, „below)” követ — a forrás kereszthivatkozás közepén tört bekezdést (F186 K2, K2b; G4151 „**b.** bb.;”, G1909 „**c.**)):”, G1519 „**d.** at the end):”). F203 (N126): betűjelölőnél nem fej továbbá, ha (K2c) szám vagy felsorolt utalás („and d.”) követi, vagy az utána álló első 80 nem címke karakterben, a kettőspont előtt, a bekezdésben nem nyitott „)” áll („**d.** Br. an d. Gal., p. 194ff):”, „**b.** (aa.)),”); és (K2d) ha az első fej előtti bekezdés vége felé nyílt kerek zárójel még nyitva van, és a következő három bekezdés egyikében lezárul (zárójeles etimológia, G0536 „(from ἀπάρχομαι: **a.** … **b.** …)”). Számjelölőre a K2c (3) és a K2d nem vonatkozik (`bont.hamis_fej`). **Bekezdésen belüli fej** (F186 K1, `bont.belso_fejek`; az F132 M1 feltevése, hogy ilyen nincs, csak a félkövér fejre igaz): a kisbetű (`a.`, `a:`, `i.:`) vagy a szám (`2.`) a bekezdés belsejében, ha a sorrendben várt következő jelölő (betű: az aktuális utáni — i után k is, a Thayer a „j”-t kihagyja (K1c) — vagy `a`; szám: az aktuális utáni vagy `1`), és nem hivatkozás vagy rövidítés: betűnél utána nem áll szám, egybetűs (kis- vagy nagybetűs) rövidítés („a. d.”, „i. e.”, „d. N. T.”), „below/above/at the end”, „)”, „,”, „;”, és nem a bekezdés vége; előtte nem számjegy, „§”, „(”; az előző szó nem rövidítés vagy utalás („cf.”, „see”, „p.”, „an”, római szám …; a „Rec.” F203 óta nem kizáró, K1d); nem felsorolt utalás („1 a. and c.”); és nincs nyitott zárójelen belül (K1b: a „,” és a „to” előzmény a második kör óta nem kizáró, „applied to a. the O. T. prophets”); számnál előtte mondatzáró írásjel és szóköz, utána szóköz és szó áll, de nem római szám, és a szám előtti szó nem egybetűs rövidítés („c. 1.”, „N. 1.”). Mérés: `naplok/F186_jelentes.md` |
-| `szoveg` | a bekezdés szövege a `jel` után, a `Thayer_teljes.tsv` szövegéből (a szóközök összevonva, tab nélkül); `sikertelen` illesztésnél üres (explicit hiány). **Nyers:** a `thayer_forras_javitas.tsv` (2.38) beszúrásai nem kerülnek bele; a javított szöveg nézet (`thayer_bemenet.szakaszok`) |
-| `illesztes` | a Strong illesztési kategóriája: `egyezik` (a bekezdések szóközök nélküli szövege sorban, hézag és maradék nélkül kiadja a TSV szövegét) \| `javitassal` (így van, de csak a 2.38 `javitva` sorainak beszúrásával: a határok pontosak, a `szoveg` nyers; DT333 (2)) \| `reszleges` (nem így: a határok a difflib egyező blokkjain át vetülnek a TSV-szövegre; a szöveg közelítő) \| `sikertelen` (a TSV-ben nincs ilyen Strong) |
+| `szoveg` | a bekezdés szövege a `jel` után, a `Thayer_teljes.tsv` szövegéből (a szóközök összevonva, tab nélkül); `sikertelen` illesztésnél üres (explicit hiány). A 2.38 `beolvasztva` beszúrásai és a KI23.4 javításai benne állnak; a `javitva` beszúrás nézet (`thayer_bemenet.szakaszok`) |
+| `illesztes` | a Strong illesztési kategóriája: `egyezik` (a bekezdések szóközök nélküli szövege sorban, hézag és maradék nélkül kiadja a TSV szövegét) \| `javitassal` (így van, de csak a 2.38 `javitva`/`beolvasztva` sorainak beszúrásával: a határok pontosak; DT333 (2)) \| `reszleges` (nem így: a határok a difflib egyező blokkjain át vetülnek a TSV-szövegre; a szöveg közelítő) \| `sikertelen` (a TSV-ben nincs ilyen Strong) |
 | `forras` | `Thayer.lexicon:<Topic>#<sorszam>` (a szerkezet helye; a `#` után a szakasz sorszáma) |
 | `forras_hash` | a szakasz nyers HTML-jének SHA-256-ja, 16 jegy (az elavulás jele) |
 | `proveniencia` | `scope=<Strong> \| forras=thayer_jelolt/bont.py (fejléc) \| ts=<nap>`; a bemenetek és a kód hash-e a `# forras:` fejlécsorban (a 2.29 mintája) |
@@ -1668,10 +1664,15 @@ KIRALY-001 G0813 → G0540): a gerincszavakban előforduló jelölt 90 (az `educ
 **Generált** (`python eszkozok/thayer_jelolt/forras_javit.py --ts <nap>`; kézzel nem szerkeszthető; `--ellenoriz`; teszt:
 `eszkozok/thayer_jelolt/teszt_bont.py`, `Javitas`). A DT327 (b) szerint a Thayer-szakasz szövege a `Thayer_teljes.tsv`-ből jön; ahol a
 TSV a `Thayer.lexicon`-hoz képest egy összefüggő szövegrészt elveszít (a TSV-konverzió hibája), a hiányzó szöveg ebben a táblában áll,
-**a nyers fájlok és a szakasztábla (2.34) `szoveg` mezőjének érintése nélkül**. A bontó a táblát csak a szakaszhatárokhoz olvassa (az
-illesztés `javitassal`); a javított szöveg **nézet**: `eszkozok/thayer_jelolt/thayer_bemenet.szakaszok` (a fordítás bemenete, a
+**a nyers fájlok érintése nélkül**. A 15 sor F241-KI23.4 óta `beolvasztva`: a beszúrás a 2.34 `szoveg` mezőjében áll, a
+szakasznézet (`thayer_bemenet.szakaszok`) és a lapgen B20 nem szúrja be újra; a teljes (nyers) szócikk nézete
+(`olvaso_szerver/lekerdezesek.thayer`) és a bontó határkeresése a `javitva` és a `beolvasztva` sort is használja. A bontó (az
+illesztés `javitassal`); a `javitva` sorral javított szöveg **nézet**: `eszkozok/thayer_jelolt/thayer_bemenet.szakaszok` (a fordítás bemenete, a
 `forras_hash` alapja, a sigla-gyűjtés szövege). A hiányzó szöveg forrása a lexikon bekezdésének címkék nélküli szövege (`bont.sima`):
-sima szöveg, szerkezeti jelölés nélkül. Első két sor `# GENERÁLT` / `# forras` (a két bemenet és a kód hash-e), a harmadik a fejléc.
+sima szöveg, szerkezeti jelölés nélkül. A címkét nem nyitó „<” (`bont.CSUPASZ`) mögötti szöveg is benne áll (F241-KI23.26, DT1340: a
+szűrő korábban ezt is eldobta; 12 szakasz 16 helye és a G4404, G4406 címszóneve a 2.34-ben és a fordításban név szerinti engedéllyel pótolva,
+napló: `naplok/BEOLVASZTAS/thayer_potlas/naplo.tsv`). A lexikonmodul saját címkéiben álló szöveg (címszónév, évszám, igehely) a többi helyen
+ma is hiányzik: külön ok, `THAYER-MODULCIMKE-SZOVEG` (2.88). A név szerint javított TSV-szócikk (`forras_javit.TSV_JAVITVA`: G2671) nem lyuk. Első két sor `# GENERÁLT` / `# forras` (a két bemenet és a kód hash-e), a harmadik a fejléc.
 Olvasás `split('\t')`. Egy sor = egy lyuk.
 
 | Oszlop | Jelentés |
@@ -1681,14 +1682,14 @@ Olvasás `split('\t')`. Egy sor = egy lyuk.
 | `tsv_poz` | a beszúrás helye a `Thayer_teljes.tsv` `Teljes_szocikk` mezőjében (karakterindex: a lyuk előtti utolsó nem-szóköz karakter után) |
 | `sor_poz` | a beszúrás helye a 2.34 sorának `szoveg` mezőjében (karakterindex) — a nézet ezt használja |
 | `elotte`, `utana` | a sor `szoveg`-ének legfeljebb 20 karaktere a beszúrás előtt és után (igazolás: a nézet eltérésnél ValueError-ral megáll) |
-| `javitott_alak` | a beszúrt szöveg: a lexikonbekezdés sima szövege a lyuk előtti utolsó nem-szóköz karakter utántól a lyuk utolsó karakteréig |
+| `javitott_alak` | a beszúrt szöveg: a lexikonbekezdés sima szövege a lyuk előtti utolsó nem-szóköz karakter utántól a lyuk utolsó karakteréig; `beolvasztva` sorban a 2.34-be írt alak |
 | `hossz` | a beszúrt szöveg hossza szóközök nélkül |
-| `allapot` | `javitva` (mindhárom gépi feltétel teljesül: a lexikon és a TSV eltérése egyetlen törlés egyetlen bekezdés belsejében; a beszúrással a Strong illesztése `egyezik`; a javított sor szóközök nélkül = a lexikonbekezdés szövege) \| `jelolt_marad` (nem teljesül: nincs javítás, a bontó `reszleges`-t ír) |
+| `allapot` | `javitva` (mindhárom gépi feltétel teljesül: a lexikon és a TSV eltérése egyetlen törlés egyetlen bekezdés belsejében; a beszúrással a Strong illesztése `egyezik`; a javított sor szóközök nélkül = a lexikonbekezdés szövege) \| `beolvasztva` (a `javitva` sor, amelynek szövege a 2.34 `szoveg` mezőjébe került; a generátor `BEOLVASZTOTT` kulcsai) \| `jelolt_marad` (nem teljesül: nincs javítás, a bontó `reszleges`-t ír) |
 | `indok` | a döntés oka, magyarul |
 | `proveniencia` | `scope=<Strong> \| forras=thayer_jelolt/forras_javit.py (fejléc) \| ts=<nap>` |
 
-Kulcs: `strong` + `sorszam`. Állapot (F132.11, 2026-10-25): 15 sor, mind `javitva` (G0260, G0575, G0846, G1100, G1909, G2675, G3536,
-G3563, G4151, G4404, G4405, G4406, G4407, G5132, G5567), 2 715 karakter szóközök nélkül; `jelolt_marad` 0. A `Thayer_teljes.tsv`
+Kulcs: `strong` + `sorszam`. Állapot (F241-KI23.4): 15 sor, mind `beolvasztva` (F132.11, 2026-10-25: `javitva`) (G0260, G0575, G0846, G1100, G1909, G2675, G3536,
+G3563, G4151, G4404, G4405, G4406, G4407, G5132, G5567), 3 084 karakter szóközök nélkül (a DT1340 előtt 2 715); `jelolt_marad` 0. A `Thayer_teljes.tsv`
 változatlan.
 
 ---
@@ -1741,6 +1742,12 @@ entry_id szerint rendezve állnak; a szkript írás előtt összeveti a meglév�
 
 **Gyorsítótár (K7):** azonos (`glossza_en`, szófaj) párra egyszer fordul a modell; az eredmény a pár minden sorába kerül. **Elakadók:** a kapun kétszer elbukó sor nem kerül a táblába, hanem a `naplok/GLOSSZA_FORDITAS_elakad.tsv`-be. **Licenc:** a TBESH CC BY 4.0, a fordítás származtatott mű, a `fo` kiválasztása a TAHOT-ot is használja; az `sqlite_epit.py` `ADAT_LICENC`-bejegyzése (`glosszak_heber_hu: ['TBESH', 'TAHOT', 'projekt_adat']`) bekerült (DT346 K8, F140.138), így a tábla a TBESH (CC BY 4.0) forrásjelölésével töltődik a `pardes.db`-be.
 
+
+### 2.29.2 `bdb_jp_kezi.tsv` — kézzel igazolt jelentéspont (F241-KI23.7)
+
+Kulcs: `strong` + `poz` (a hivatkozás helye a BDB-szócikkben). Mezők: `szakasz`, `resz`, `utvonal` (a jelentéspont), `indok`
+(a forrás idézetével), `proveniencia`. A `bdb_vers_jelentes.py` olvassa: a sor `jp_kezi` okkódot kap, a bizonyossága `biztos`.
+Ha egy kulcs nem talál sort a táblában, a generátor megáll.
 
 ### 2.40 `szotar_szakasz_cimke.tsv` — szótári szakaszcímkék és a kutatói jelentésszám leképezése (F131, FELADATOK #131, DT372–d)
 
@@ -1812,6 +1819,8 @@ Olvasás `split('\t')`.
 
 Kulcs: `id` + `forras` + `tema_id`. A `kivalasztott` és a `kizart` sor a mai jelöltek közé tartozik (különben a döntés elavult;
 teszt: `eszkozok/teszt_szerep_nave.py`). Állapot (2026-11-04): 71 sor — ISTENTISZT-001 22 (4 tiltott, 8 kivalasztott, 10 kizart); ALVIL-001 37 (3 tiltott, 4 kivalasztott, 30 kizart); ANTROP-001 12 (0 tiltott, 4 kivalasztott, 8 kizart) (DT677).
+
+**Altétel kizárása (F241-KI23.26).** A `tema_id` `NAVE-<szám>|<angol altétel>` alakban egy altétel sorára is szólhat, `kizart` döntéssel: az altétel sora a lapon kimarad, a téma, a versszáma és a többi altétel nem változik. Olvassa: `eszkozok/lapgen/szamitas/szotari_nave.py`.
 
 ### 2.42 `nave_tema_hu.tsv` — a Nave-témák és -altételek magyar neve (ISTENTISZT-001 arany lap, 2026-10-29)
 
@@ -2316,7 +2325,7 @@ nem a lap sora: a lapra csak e tábla ellenőrzött sora kerül (CLAUDE.md 2. sz
 | `hagyomany` | `gorog` \| `latin` \| `szir` \| `rabbinikus`; helyenként hagyományonként legfeljebb egy ellenőrzött sor |
 | `tanu` | a szerző (magyar névalak, ahol van) vagy a rabbinikus mű |
 | `mu` | a mű címe (a forrás alakjában); szerkesztői döntéssel olvasói (magyar) alakban is állhat (D44 (2), P5), ekkor a `proveniencia` és az `ellenorzes` a forrás alakjára szól. Latin cím, ha Clavis-szám (CPL, CPG) igazolja, a számmal és a forrás-URL-lel a `proveniencia` toldásában; különben a forrás alakja (DT1143, a szerkesztő: „Latin, különben eredeti”). A `tanu_kinyer.py` újrafuttatása a kézzel javított címet a forrás alakjára írná vissza. |
-| `kor` | a forrás szerinti kor (`N. sz.`; a HCF éve zárójelben); a forrás nélkül üres — emlékezetből nem tölthető |
+| `kor` | a felhasznált tanúindex évszáma szerinti század (`N. sz.`; a HCF éve zárójelben), így ugyanaz a szerző egy századot kap; hogy az év a szerző életének melyik adata, a repó nem mondja meg (DT1370 #4); ahol a repó évet nem ad, üres, a lapon „nincs adat” — emlékezetből nem tölthető |
 | `kapcsolat` | egy mondat, **saját szavakkal, idézet nélkül**: mit lát a tanú; a `gepi` sornál a lánc magversei |
 | `forras` | `hcf` (HistoricalChristianFaith metaadat + a helyi szöveg olvasása) \| `sefaria` (Sefaria-szöveg olvasása) \| `glossa` (a Glossa Ordinaria jegyzete, `konkordancia/Glossa_Ordinaria.tsv`) \| `chain_lineage` (tényadat) |
 | `forras_url` | a forrás helye (a `chain_lineage` sornál a lekérdezés JSON-végpontja) |
@@ -2584,6 +2593,8 @@ nem névtábla-elem: kézi próza, a cellakezdő alakja az adatban a végleges a
 
 **A Kolofon nevei (S8d, DT911).** A `kiadasi_adat` a lap idézési adatainak egyetlen helye (T8; DT911 1.): `szerzo`, `lexikon_cim`, `kanonikus_alap` (a webcím alapja: a szócikk állandó címe `<alap>/<ID>`, a kiadásé `<alap>/<ID>/<kiadás>`), `nyilt_mag_doi`, `karoli_strong_doi`; a „Hogyan idézd” bekezdés és a forrássorok DOI-ja innen jön, sablonszövegben nem áll. A névcsere (N220) ezeknek a soroknak a cseréje. Az `azonossag_tipus` a `motivumok.tsv` `azonossag_tipusa` értékének neve a Kolofon táblacellájában (a lap eleji olvasói mondat az `azonossag` típus).
 
+**A `kereses_tematikus` típus (F241-KI23.26).** Azok a keresett szavak, amelyek nem a motívum lánc-szavai, egy mondatrészben, ahogy az 1.1 pont mondatában állnak („három tematikus szóra: …”); a `kulcs` a motívum. Csak annak a motívumnak kell sor, amelynek a szókeresése ilyen szót is nézett (a mérés forrássora a `motivumok/[ID].md`-ben); sor híján az 1.1 mondata változatlan (`d11.targy`, ill. `d11.targy.tematikus`).
+
 **A kézi rések forrásnevei (S8b).** A rés kézi forrássorában („*Proveniencia: … | forras=… | …*”) nevezett adatfájl a jegyzéken (2.66) át a `forras` típus nevét kapja (kulcs: a B-azonosító). A `kezi_forrasfajl` a generátor által nem olvasott, de a szerző lekérdezésében nevezett fájl neve (kulcs: a fájl útvonala, ahogy a forrássorban áll). Sor híján a generálás megáll.
 
 **A 3. szakasz nevei (S9a, F218.12).** `vizsgalt_csoport` (`tsk`, `karoli`, `kereses`, `szerkesztoi`): a vizsgált hely jelölésének forráscsoportja a tábla címében és a jelölés forrása sorban („A szavak keresése”, „Szerkesztői felvetés” — a régi lap cseréi szerint, betűre). `halo_kereses` (`strong`, `karoli`, `szotar`, `szopar`, `lxx_tobblet`, `lxx_hid`): a teljesség-mérés hálójának olvasói neve a „Miért került a vizsgálatba” cellában. `korpusz` (`TAHOT`, `TAGNT`): a keresés szövegkorpusza a jegyzetben. Az `ok_cella` a 3. szakaszban is él (az ok a cella elején; 45 sor). **Az `ok_leiras_cella` típus:** az elutasítási ok megjegyzésének (`elutasitasi_okok.tsv` `megjegyzes`) táblacella eleji alakja a 3. szakasz okainak táblájában, a névelővel kezdődő megjegyzésnél; a kulcs az ok címkéje. Az alak a megjegyzéstől csak a kezdőbetűben térhet el, és a kulcsnak megjegyzéssel bíró okra kell mutatnia (a betöltő kapuja: `bemenet/nyelv.py` `ok_leiras_cellaalakok`; eltérésnél BemenetHiba). A melléklet és a Döntési út a megjegyzést változatlanul közli. **A `kereses_megszoritas` típus (S9c, DT926):** a 3. szakasz szókeresés-jegyzetében a keresés megszorítása (pl. „Hif'íl-alakok”); a kulcs a döntésnapló (`jeloltek.tsv`) `forras_kereses` mezőjének `scan:` része a Strong-számok és a zárójeles átírás nélkül, az olvasói név a jegyzetben álló alak. Ismeretlen megszorításnál a bemeneti réteg BemenetHiba-val megáll (`bemenet/vizsgalt.py`).
@@ -2749,8 +2760,11 @@ csomagjának változáslistájába kerülnek.
 ### 2.75 `lsj_forras_javitas.tsv` — az LSJ pótszöveg-soraihoz rendelt döntés (F0.43, 2026-11-24)
 
 A `konkordancia/LSJ_teljes.tsv` az Eliran Wong-modulból származik; a mérés (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24.md`) szerint
-942 sora nem LSJ-szöveg, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani megjegyzés). A nyers
-tábla érintetlen marad (kimeneti csere nincs); ez a tábla Strong-számonként döntést rögzít, az `lsj` tábla építésekor
+942 sora a beírás előtt nem LSJ-szöveg volt, hanem a modul készítőjének pótszövege (név-helyőrző, Strong-mondat, nyelvtani
+megjegyzés). A 241 KI23.3 beírása óta a nyers tábla cellái részben javítottak: 249 szócikk a Perseus-LSJ szövegét kapta (13 cellában a forrás hibás előtagja, egyben hiányzó szóköze javítva, DT1408;
+visszavonható napló: `naplok/BEOLVASZTAS/lsj/`); a többi cella, a helykitöltőké is, a modul szövege. Ez a
+tábla Strong-számonként döntést rögzít (a beírt cellák sora is megmarad: a `jelzes` és a döntés innen jön), az `lsj` tábla
+építésekor
 (`eszkozok/sqlite_epit.py`) alkalmazódik (a `nincs_szocikk` sor üres szöveggel marad az `lsj` táblában: az olvasó így tudja, hogy döntött sor), külön db-tábla nem lesz belőle. A tábla a `eszkozok/lsj_forras_javit.py --keszit`
 kimenete, a kézi kizárásokat a szkript `KEZI_KIZART` és `KEZI_ELFOGADOTT` listája rögzíti.
 
@@ -2759,7 +2773,7 @@ kimenete, a kézi kizárásokat a szkript `KEZI_KIZART` és `KEZI_ELFOGADOTT` li
 | `strong` | `G####` (a nyers tábla `Strong_padded` oszlopa); kulcs |
 | `tipus` | `perseus_csere`: a Strong lemmájával azonos kulcsú Perseus-LSJ-szócikk szövege kerül a szócikk helyére; `perseus_szulo`: a szónak (határozó, ragozott vagy összetett alak) nincs önálló szócikke, a szülőszócikk szövege kerül a helyére, a `jelzes` mondattal elöl; `nincs_szocikk`: az olvasó nem mutat szöveget, hanem azt mondja, hogy az LSJ-ben nincs megfelelő szócikk |
 | `osztaly` | a #864 mérés osztálya (`naplok/LSJ_HIBAOSZTALYOK_2026-11-24_strongok.tsv`): `A1_…`–`A5_…` (pótszöveg, F0.43), `B1_…`–`B3_…`, `V_vizsgalando` (téves kötés, F0.44) |
-| `modul_hash` | a nyers modul-szöveg SHA-256-jának első 16 jegye: ha a nyers sor megváltozik, az építés megáll |
+| `modul_hash` | a nyers tábla cellájának SHA-256-ából az első 16 jegy (a modul szövege; a KI23.3 által beírt sornál a beírt szöveg, a kiürítettnél az üres szöveg lenyomata): ha a nyers sor megváltozik, az építés megáll |
 | `perseus_kulcs`, `perseus_azonosito` | a Perseus-szócikk kulcsa és `fájl#azonosító`-ja (a `perseus_*` sorokban); homográfoknál `;`-vel |
 | `modszer` | `gepi_lemma_egyezes` (pontos, ékezettel egyező lemma), `kezi_lemma_valtozat` (kézzel elfogadott írásmód-változat), `gepi_nincs_lemma_egyezes`, `gepi_csonka_szocikk` (a Perseus-forrás csonka), `kezi_kizaras` (a lemma egyezik, de más szó vagy más személy szócikke); a 2. osztály soraiban a szerkesztői döntés (`naplok/LSJ_B_DONTESEK_2026-11-24.tsv`): `dontes_pontos`, `dontes_szulo`, `dontes_nincs` |
 | `szoveg` | a Perseus-szöveg (`perseus_csere`, `perseus_szulo`): CC BY-SA 4.0, Perseus Digital Library; módosítás: a jelölés eltávolítása és a szóközök az írásjelek körül |
@@ -2802,11 +2816,11 @@ vagy nem növekvő darabszámon, az üres `ok` / `dontes_ref` / `proveniencia` m
 
 Kézi tábla. A 4.2 szótári kártya magyar szövege (és a belőle vett glosszák, a 2.1 tábla Jelentés-cellája is) a BDB
 szakaszfordításából (`bdb_szakasz_hu.tsv`, B18) és a Thayer szakaszfordításából (`forditasok.tsv` `sz<n>` sorai, B14)
-jön. A forrás egyes helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”,
+jön. A Thayer 708 sora F241-KI23.4-ben a forrásszövegbe olvadt (`naplok/BEOLVASZTAS/thayer/naplo.tsv`): a tábla ma csak
+BDB-sorokat tart, a gerinc a B78-at csak a BDB-re alkalmazza. A forrás egyes helyein a digitalizálás vagy a fordítás nyers maradéka áll (feloldatlan rövidítés, „[ET]”, „,;”,
 betű+szám+görög tapadás, nyitva maradt zárójel, a következő szócikk átcsúszott utalója). A forrástáblák nem íródnak át
 (DT28); a javítás ennek a táblának a pontos egyezésű cseréje, amelyet a lapgenerátor a szöveg betöltésekor
-kötelezően alkalmaz (`eszkozok/lapgen/bemenet/szotar_javitas.py`, B78; a gerinc `kartya_fa` és `thayer_fa`
-függvénye), a `Jegyzek.forrasszoveg` határa előtt. A javított szöveg a forrás szövegeként idéződik tovább.
+kötelezően alkalmaz (`eszkozok/lapgen/bemenet/szotar_javitas.py`, B78; a gerinc `kartya_fa` függvénye), a `Jegyzek.forrasszoveg` határa előtt. A javított szöveg a forrás szövegeként idéződik tovább.
 
 | Oszlop | Tartalom |
 |---|---|
@@ -2841,7 +2855,7 @@ hiányzó tábla vagy sor kiadási mód (bukik). Oka: a szerkesztő szava („m�
 
 | Oszlop | Tartalom |
 |---|---|
-| `kapcsolo` | a kapu azonosítója (`hash_or` · `szamlalo_pontossag` · `kemeny_csere`: az 500 ezres kötelező session-csere hookja, `eszkozok/kemeny_csere_or.py`; itt `bukik` = kényszer, `figyelmeztet` vagy hiányzó sor = nincs kényszer) |
+| `kapcsolo` | a kapu azonosítója (`hash_or` · `szamlalo_pontossag` · `javitoreteg`: a javítóréteg-kapu, `eszkozok/folt_kapu.py --javitoreteg`, F241-KI26.1: betöltés és megjelenítés között nincs adatjavítás, nincs cikkazonosítós feltétel, a javítótábla üres, nincs elszámolatlan mérés (`eszkozok/elszamolas/`); kivétel csak a `JAVITORETEG_KIVETEL` zárt listán, a tartalom ujjlenyomatával · `kemeny_csere`: az 500 ezres kötelező session-csere hookja, `eszkozok/kemeny_csere_or.py`; itt `bukik` = kényszer, `figyelmeztet` vagy hiányzó sor = nincs kényszer) |
 | `mod` | `figyelmeztet` (munka mód: az eltérés FIGYELMEZTETÉS, kilépési kód 0) · `bukik` (kiadási mód: BUKÁS) |
 | `meddig` | a feltétel, amikor a sor `bukik`-re vált (szabad szöveg, kötelező) |
 | `szerkeszto_szava` | a szerkesztő szava szó szerint, idézőjelben (kötelező) |
@@ -3256,13 +3270,13 @@ változatlan tartalommal került át.
 |---|---|
 | `strong` | a szócikk Strong-kódja, nullával kitöltve (`G2671`, `H0423`; `^[GH]\d{4}$`), a SECE `Strong_padded` oszlopa szerint |
 | `forras_alak` | a megfelelő-lista egy eleme úgy, ahogy a forrásban áll: `,` mentén bontva, a szélső szóköz nélkül, **NFC-normalizálás nélkül** (a generátor nyersen hasonlít; a SECE görög kötetének elemei közt nem NFC alak is van) |
-| `javitott_alak` | a lapra kerülő alak; nem üres, és nem azonos a `forras_alak`-kal |
+| `javitott_alak` | a lapra kerülő alak; nem azonos a `forras_alak`-kal. **Üres:** kivétel, az elem a listából kimarad (2026-12-28, DT1370 #21); ilyenkor az `indoklas` mondja ki a mért okot |
 | `indoklas` | miért hibás a forrás alakja, és mi igazolja a javítást (nem üres) |
 | `proveniencia` | `scope=… \| forras=… \| ts=…` vagy `manual` |
 
 Az első sor `#` megjegyzés. **Kulcs:** `strong` + `forras_alak`. **Betöltő:** `eszkozok/lapgen/bemenet/szotari.py`
 `sece_javitas_ertelmez(szoveg)` (tiszta függvény; a lapgen a `b82_sece_javitas`-on át, a folt-számláló a tábla saját
-olvasásával hívja): hibás fejléc, mezőszám vagy Strong-kód, üres, szóközzel szegélyezett vagy változatlan alak, üres
+olvasásával hívja): hibás fejléc, mezőszám vagy Strong-kód, üres forrásalak, szóközzel szegélyezett vagy változatlan alak, üres
 indoklás, hibás proveniencia és ismétlődő kulcs `BemenetHiba`. A folt-kapu leltárában (`eszkozok/folt_kapu.py`
 `LELTAR_TABLAK`) áll, ezért minden új sor az `adat/javitosor_ok.tsv`-ben okhoz kötve mehet be (2.89, E49). Teszt:
 `eszkozok/lapgen/tesztek/teszt_sece_javitas.py`. **Mit nem mér:** hogy a javított alak helyes-e (az `indoklas` és
@@ -3570,8 +3584,9 @@ F1 **elavult a mérés** (a `fej` óta a fejig lapbemenet vagy mérő változott
 nincs mérés, pedig lap változhatott, vagy kész KI16-ok áll mérés nélkül); F2 **kézi a szám** (a szám nem a találatlistáé, a
 lista hiányzik vagy más fejre szól, a proveniencia nem a gépé, a sorszám 1-nél kisebb; `--elonezet-gyoker`-rel: a lapon
 újraszámolt szám vagy a lap sha256-ja eltér, a mérő modulja hiányzik); F3 **nő a szám** (bármely pár száma nagyobb, mint az
-alap táblájában; kivétel sem engedi); F4 **kint maradt egy kész ok** (a kiadandó lapon a kész ok száma nem 0, és kivétel sem
-takarja, vagy több, mint a kivétel `db`-je; a 0-s pár kivétele felesleges, az is F4); F5 **nincs indoka a kivételnek**
+alap táblájában; kivétel sem engedi); F4 **kint maradt egy kész ok** (a nulla-mérce két lapjának (2.106)
+egyikén a kész ok száma nem 0, és kivétel sem takarja, vagy több, mint a kivétel `db`-je; a 0-s pár kivétele felesleges, az
+is F4); F5 **nincs indoka a kivételnek**
 (2.106); F6 **egy PR-ban a mérő és a javítás** (a diff mérőt és lapbemenetet is ír); F7 **hibás a séma** (fejléc, mezőszám,
 értékkészlet, kettős kulcs, hiányzó pár, több fej vagy laponként több sha; a kivételtábla hiánya is).
 **Lapbemenet (tág definíció; a szűkítés KU6-jelölt, a KI16.9-ig nem szűkül):** `eszkozok/lapgen/` (a tesztek és a `.md`
@@ -3615,8 +3630,9 @@ repóban hiányzik az `eszkozok/lap_hibaszam.py`, HIBA; a változáslista nélk�
 
 ### 2.106 `lap_hibaszam_kivetelek.tsv` — az E56 kivételei a kiadandó lapon (F241-KI16.4, D53, 2026-12-21)
 
-**Kézi** tábla, csak döntéssel. Egy sor azt mondja ki, hogy a kiadandó lapon (HAMART-001, ISTENTISZT-001) egy kész ok
-legfeljebb `db` találata a kiadásban maradhat. A kivétel nem nulla: a szám a 2.105-ben változatlanul áll, a pár állapota
+**Kézi** tábla, csak döntéssel. Egy sor azt mondja ki, hogy a nulla-mérce egyik lapján egy kész ok legfeljebb `db` találata
+a kiadásban maradhat. A nulla-mérce két lapja (F241 D112): a két kiadandó lap, HAMART-001 és ISTENTISZT-001; a TEREMT-001 és az
+ANTROP-001 mért, de nem mércelap (D113). A kivétel nem nulla: a szám a 2.105-ben változatlanul áll, a pár állapota
 `KIVÉTEL`, nem `KÉSZ`; a kész állapot csak kivétel nélkül áll (a 0-s pár kivételsora F4). A többi mért
 lapra kivétel nem áll: ott a szám nem nőhet (F3), kivétellel sem. A fájl fejléccel, üresen is áll (a hiánya F7). Az első
 sorok `#` megjegyzések.
@@ -3624,7 +3640,7 @@ sorok `#` megjegyzések.
 | Oszlop | Tartalom |
 |---|---|
 | `ok_id` | a 2.105 14 okának egyike |
-| `lap` | `HAMART-001` vagy `ISTENTISZT-001` |
+| `lap` | a nulla-mérce két lapjának egyike: `HAMART-001` vagy `ISTENTISZT-001` |
 | `db` | ennyi találatot takar (pozitív egész); ha a szám nagyobb, F4 |
 | `dontes` | a kivételt jóváhagyó döntés: `DT<n>` vagy ágon `DT-F<n><betűk>`; ha nincs, `-` |
 | `szerkeszto_idezet` | a szerkesztő szó szerinti mondata „…” idézőjelben; ha nincs, `-`. Gépileg csak az alak ellenőrizhető (a szó szerintiség nem): az idézőjelen belül legalább 15 nem szóköz jel és legalább 3 szó |
@@ -3642,9 +3658,9 @@ proveniencia, a kétszer álló kulcs, a nem `-` és nem csak DT-számokból ál
 „…” idézetből álló `szerkeszto_idezet`. Az idézet gépi minimuma: legalább 15 nem szóköz jel és 3 legalább kétbetűs szó.
 A hibás sor semmit nem takar.
 
-**A `--ki18-kapu` (KI16-K; a szerkesztő, 2026-12-22: „Igen, add át”)** akkor zöld, ha a két kiadandó lapon a javítatlan hibaszám 0,
-minden kivétel igazolt és a lapon jelölt (F9; lap nélkül nem igazolható), és mind a 14 ok számlálója `teljes` hatókörű (F8). Ha
-az ok a teljes forráson nem 0, de a lapon igen, az ok `nyitott`, a lap ettől kiadható. **Mit nem mér:** a `hibaokok.tsv` többi oka
+**A `--ki18-kapu` (KI16-K; a szerkesztő, 2026-12-22: „Igen, add át”)** akkor zöld, ha a nulla-mérce két lapja mért, és a javítatlan
+hibaszámuk 0, minden kivétel igazolt és a lapon jelölt (F9; lap nélkül nem igazolható), és mind a 14 ok számlálója `teljes`
+hatókörű (F8). Ha az ok a teljes forráson nem 0, de a lapon igen, az ok `nyitott`, a lap ettől kiadható. **Mit nem mér:** a `hibaokok.tsv` többi oka
 laponként nem mért, ezért a kapu nem ítél róluk.
 
 ### 2.107 `naplok/KU12_meres/task_kontextus.tsv` — a task-szintű mérési napló (F241-KU12.4, 2026-12-22)
@@ -3701,6 +3717,27 @@ változatlan. `indulhat <szál> <task> --keret <mai heti %> [--ut] [--szabad-gb]
 `tetel`, `allapot`, `ok`, `commit`; `allapot`: `atment` / `alap_bukas` / `bukott`); kilépés 0, ha van adatsor, nincs `bukott`,
 minden `alap_bukas` sor `ok`-a nem üres és nem `-`, a `tetel` nem ismétlődik, és minden sor `commit`-ja ugyanaz a 40 hexes, a
 repóban létező hash; különben 1, okonként egy sorral. **Teszt:** `eszkozok/teszt_terv_taskok.py`, `eszkozok/teszt_terv_futtat.py`.
+
+### 2.NN `thayer_versszam_atvaltas.tsv` — a Thayer versszám-átváltásai (241 KI23.4, 2026-12-24)
+
+**Generált** (`python naplok/BEOLVASZTAS/thayer/versszam_tabla.py`, `--ellenoriz`; kézzel nem szerkeszthető). A futásidejű
+fogyasztók (a `vers_jelentes.py` és a lapgen) csak ezt a táblát olvassák, a `naplok/` alól semmit. Az első két sor
+`# GENERÁLT: …` és `# forras: …`, a harmadik a fejléc. Olvasás `split('\t')`. Licenc: projekt_adat.
+
+| Oszlop | Jelentés |
+|---|---|
+| `strong`, `sorszam` | a `thayer_vers_jelentes.tsv` kulcsa (2.35) |
+| `szakasz` | a hivatkozást tartalmazó szakasz (`thayer_szakaszok.tsv` `sorszam`) |
+| `fajta` | `szamozas` (csak a Károli-vers változik), `nincs_link` (a `karoli_vers` üres), `hamis_vers` (igazoltan hamis „:1” versszám), `hamis_filemon` (a Filemon-átkulcsolás téves eredménye); a két utóbbinál a `konyv`, `fejezet`, `vers` is javul |
+| `thayer_szam` | a mai `konyv fejezet:vers` a táblában; a `vers_jelentes.py` eltérésnél megáll |
+| `thayer_uj` | a javított szám (`hamis_vers`, `hamis_filemon`), különben üres |
+| `karoli_vers` | a beírandó Károli-vers; `nincs_link`: üres |
+| `cikk_alak` | a cikkben kiírandó alak („Zsolt 34:13 (Septuaginta-számozás: 33:13)”); a `hamis_*` sornál üres |
+| `mondatresz_ma`, `mondatresz_uj` | a B minta 25 helye: a cikkben a teljes mondatrész cserélődik; a `mondatresz_ma` a `>` jel törlése előtti alak |
+| `proveniencia` | `scope=<Strong>:<sorszám> \| forras=… \| ts=…` |
+
+**Kulcs:** `strong` + `sorszam`. Nincs benne a `nyitott` és a `valtozatlan` sor. **Teszt:**
+`eszkozok/thayer_jelolt/teszt_vers_jelentes.py`, `eszkozok/lapgen/tesztek/teszt_thayer_versszam.py`.
 
 ## 3. Integritási szabályok
 
@@ -4006,6 +4043,8 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | 49 | A BDB-hivatkozás előtt nem áll más könyv szava, angolul és magyarul (F240.L7) |
 | 50 | A BDB kiesett rokon nyelvi szavának helye jelölt, árva írásjel nincs, angolul és magyarul (F240.L8) |
 | 51 | Az új besoroló minden vizsgált jelöltsoron, a régivel egyezően (DT1028, F241r) |
+| 52 | Jelöletlen hamis BDB-szakaszhatár (K1, F241-KI23.21) |
+| 53 | Üres magyar BDB-cella csak névvel és okkal (K2, F241-KI23.21) |
 
 **CI-szabályok** (`.github/workflows/ellenorzes.yml`)
 
@@ -4061,7 +4100,7 @@ kanonikus helyén áll (`CLAUDE.md`, „Ezt olvasd”); ez a lista az azonosít�
 | E53 | HIBA | szabálymaradék-kapu (D44): az új vagy változott döntésfájl (`dontesek/uj/*.md`) `Régi alak: „…”` sorában bejelentett régi szöveg a PR utáni `CLAUDE.md`, `MUNKAMENET.md`, `IRANY.md`, `.claude/commands/*.md` állapotban sehol nem áll (kivétel csak a „…” idézeten belüli előfordulás: történeti idézet); bejelentés nélkül, de szabályfájlból törölt sorral FIGYELMEZTETÉS | `eszkozok/ellenorzes/szabalyok.py` |
 | E54 | HIBA | vitatott-forrás lenyomat-kapu (D44): az `adat/vitatott_forrasok.tsv` az `origin/main`-hez képest új, vagy `osszefoglalo`/`ellenorzes` mezőjében változott sorának, ha az `ellenorzes` nem üres, az `ellenorzes` mezője `[összefoglaló-lenyomat: <8 hex>]` jelölést hordoz, amely az `osszefoglalo` UTF-8 SHA-256-jának első 8 jegye (`eszkozok/vitatott_lenyomat.py`); a változatlan régi sor mentes (SEMA 2.58) | `eszkozok/ellenorzes/szabalyok.py` |
 | E55 | HIBA | MiniMax-jelölés kapu (F241-NEGY-KAPU): a MiniMax-feladatnak jelölt PR-ban (`minimax` címke vagy a leírás első sora `MiniMax-feladat`) a kódot (`eszkozok/**/*.py`, tesztfájlokon kívül) vagy adatsort (`adat/**/*.tsv`, `konkordancia/**/*.tsv`) érintő commit üzenete `Co-Authored-By: MiniMax-M4` sort hordoz; a Claude-commit csak a mérce fájljain (tesztek, `naplok/**/*.tsv`) lehet | `eszkozok/ellenorzes/szabalyok.py` |
-| E56 | HIBA | lapszintű hibaszám kapu (F241-KI16.4, D53): ha a diff lapbemenetet (tág: `eszkozok/lapgen/`, a lapkód és importjai, `motivumok/`, `konkordancia/`, az `adat/lapgen_bemenetek.tsv` aktív útjai, a lapkód említette `adat/` fájl), mérőt (`eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai) vagy a kapu fájljait (a két tábla, `adat/hibaokok.tsv`, `lapmeres/`) érinti, HIBA: F1 a mért fej óta lapbemenet vagy mérő változott, vagy nincs mérés, pedig lap változhatott (a KI16.5 előtt: „a KI16.5 alapmérés hiányzik”; kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma nőtt a `futtat.py` diff-alapjához képest (ha a mérő az alap óta változott, az alap lapjain az új mérővel újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, `adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 nem `teljes` hatókörű a számláló | `eszkozok/ellenorzes/szabalyok.py` |
+| E56 | HIBA | lapszintű hibaszám kapu (F241-KI16.4, D53): ha a diff lapbemenetet (tág: `eszkozok/lapgen/`, a lapkód és importjai, `motivumok/`, `konkordancia/`, az `adat/lapgen_bemenetek.tsv` aktív útjai, a lapkód említette `adat/` fájl), mérőt (`eszkozok/ki16_szamlalo/`, `naplok/KI16_meres/` adatfájljai) vagy a kapu fájljait (a két tábla, `adat/hibaokok.tsv`, `lapmeres/`) érinti, HIBA: F1 a mért fej óta lapbemenet vagy mérő változott, vagy nincs mérés, pedig lap változhatott (a KI16.5 előtt: „a KI16.5 alapmérés hiányzik”; kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma nőtt a `futtat.py` diff-alapjához képest (ha a mérő az alap óta változott, az alap lapjain az új mérővel újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; hiányzó vagy hibás újramérés: HIBA); F4 kész ok a nulla-mérce két lapján (HAMART-001, ISTENTISZT-001) találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, `adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 nem `teljes` hatókörű a számláló | `eszkozok/ellenorzes/szabalyok.py` |
 <!-- GENERÁLT-VÉGE: szabalyok.py --kapulista -->
 
 ---

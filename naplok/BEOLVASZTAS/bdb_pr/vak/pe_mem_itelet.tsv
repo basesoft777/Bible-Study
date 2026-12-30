@@ -1,0 +1,101 @@
+vak_azon	A	B	jobb	bizonyitek
+pe_mem-001	jo	hibas	A	2Móz 29:33: אֲשֶׁר כֻּפַּר בָּהֶם; a B fordított sorrend és מ
+pe_mem-002	jo	hibas	A	1Móz 3:19: בְּזֵעַת אַפֶּיךָ תֹּאכַל לֶחֶם; a B fordított sorrend és מ
+pe_mem-003	hibas	hibas	A	Jób 42:14 הַפּוּךְ, tehát פּוּךְ a helyes; az A csak a zárót téveszti (ח), a B a פ-t is
+pe_mem-004	hibas	hibas	B	Dán 6:11 כַּוִּין פְּתִיחָן; a B szóköze a szót kettévágja (כַּ וִּין), az A sorrendje és betűje is rossz
+pe_mem-005	hibas	hibas	B	Sefaria פרר: „NH פַּר, פָּרָה = BH”; a B betűi jók, a két szó sorrendje fordított
+pe_mem-006	hibas	jo	B	Sefaria: פַּת v. פתת
+pe_mem-007	hibas	jo	B	Bír 3:22 הַפַּרְשְׁדֹנָה
+pe_mem-008	jo	hibas	A	Jób 9:32; 22:4: בַּמִּשְׁפָּט
+pe_mem-009	jo	hibas	A	Ezsd 7:19: פָּלְחָן
+pe_mem-010	hibas	hibas	B	Sefaria פֵּאָה: פְּאַת קָדִ֫ים(ה) East side; a B-ben a záró zárójel helyén pont-jel (U+05C5) áll
+pe_mem-011	hibas	jo	B	Ez 12:14: אֲגַפָּיו
+pe_mem-012	hibas	jo	B	a gyök פגל; Sefaria פִּגּוּל
+pe_mem-013	jo	hibas	A	Ézs 65:4 ketív פרק, Sefaria: „מְרַק פִּגֻּלִים (Kt פרק)”; a szócikk maga [פָּרָק]
+pe_mem-014	hibas	jo	B	פניים a Péld 3:15 ketívje, utalás a פְּנִינִים szócikkre; פָּנִים l. פנה
+pe_mem-015	jo	hibas	A	1Móz 8:19 למשפחתיהם; Sefaria לְ: לְמִשְׁפְּחֹתֵיהֶם
+pe_mem-016	hibas	hibas	A	Sefaria שֶׁבַע: (= שׁ׳ פְּעָמִים); az A-ban a geres a שׁ-tól a פ elé szakadt
+pe_mem-017	hibas	jo	B	Sefaria לְ: הִפִּיל allot (Józs 13:6)
+pe_mem-018	hibas	jo	B	1Sám 6:18 הַפְּרָזִי
+pe_mem-019	hibas	hibas	A	a gyök צפה; az A betűi jók, de a záró vessző szerint a két alak sorrendje fordított (מִצְפֶּה, מִצְפָּה)
+pe_mem-020	jo	hibas	A	Dán 2:37 תָּקְפָּא
+pe_mem-021	hibas	hibas	B	Sefaria רנן: (+ פָּצַח רִנָּה), Ézs 54:1; a B פ-je jó, de a sorrend fordított, a szavak tapadnak, ח helyett ך
+pe_mem-022	jo	hibas	A	1Krón 12:6 (12:5) הַחֲרִיפִי; vö. Neh 7:24 חָרִיף
+pe_mem-023	jo	hibas	A	a szócikk פַּרְוָר, targumi פַּרְוָורָא; מ-mel nincs ilyen szó
+pe_mem-024	jo	hibas	A	Ézs 5:24 יִרְפֶּה
+pe_mem-025	hibas	jo	B	Sefaria בְּ: כְּפַעַם בְּפַעַם
+pe_mem-026	hibas	hibas	A	Jer 23:40 חֶרְפַּת עוֹלָם; az A פ-je jó, de ח helyett ה
+pe_mem-027	jo	hibas	A	1Sám 6:18 כֹּפֶר הַפְּרָזִי
+pe_mem-028	hibas	jo	B	Sefaria: מִשְׁפָּט v. שׁפט
+pe_mem-029	hibas	jo	B	Józs 13:26 הַמִּצְפֶּה
+pe_mem-030	hibas	jo	B	2Móz 29:14 פִּרְשׁוֹ
+pe_mem-031	hibas	hibas	B	Jób 41:11, Sefaria הלך: מִפִּיו לַפִּידִים יַהֲלֹכוּ; a B betűi jók, sorrendje fordított
+pe_mem-032	hibas	hibas	A	Sefaria פְּנִימָה: מִפּ׳ 1Kir 6:19, 21; az A-ban a geres a szó elé került
+pe_mem-033	hibas	hibas	A	Zsolt 36:7, Sefaria תְּהוֹם: מִשְׁפָּטֶיךָ ת׳ רַבָּה; az A-ban a geres elszakadt, a szó a ת mögé került
+pe_mem-034	hibas	hibas	A	Péld 3:25, Sefaria: אל־תירא מִפַּחַד פ׳; az A פ-je és kötőjele jó, de fordított sorrend és ח/ד helyett ה/ר
+pe_mem-035	jo	hibas	A	a gyök פרך
+pe_mem-036	jo	hibas	A	3Móz 1:8 פָּדֶר
+pe_mem-037	jo	hibas	A	Ám 9:11 פִּרְצֵיהֶן
+pe_mem-038	hibas	jo	B	1Móz 22:24 פִּילַגְשׁוֹ
+pe_mem-039	hibas	jo	B	Ézs 33:9 הֶחְפִּיר
+pe_mem-040	hibas	jo	B	4Móz 14:44 וַיַּעְפִּלוּ לַעֲלוֹת
+pe_mem-041	jo	hibas	A	3Móz 11:13; 5Móz 14:12 הַפֶּרֶס
+pe_mem-042	hibas	hibas	B	מִקְצוֺעַ, פִּנָּה = sarok; a B betűi jók, de a vessző rossz helyen áll és a szóköz hiányzik
+pe_mem-043	jo	hibas	A	1Sám 25:10 הַמִּתְפָּרְצִים
+pe_mem-044	jo	hibas	A	a gyök פרט; arámi פְּרִיטָא aprópénz
+pe_mem-045	hibas	hibas	B	Sefaria צָפוֹן: פְּאַת צ׳ north side; a B-ben a geres a צ-től elszakadt, a sorrend fordított
+pe_mem-046	hibas	jo	B	Jób 40:8 מִשְׁפָּטִי; Sefaria פרר: מִשְׁפָּט Jb 40:8
+pe_mem-047	jo	hibas	A	Jer 46:2 פַּרְעֹה נְכוֹ
+pe_mem-048	jo	hibas	A	utalás a שֻׁפִּים / שׁפף alá
+pe_mem-049	jo	hibas	A	utalás a פְּלֹנִי / פלה alá; Dán 8:13 פַּלְמוֹנִי
+pe_mem-050	hibas	jo	B	a szövegkörnyezet maga írja: „but פָנָה is intransitive”
+pe_mem-051	jo	hibas	A	a gyök שׁפף
+pe_mem-052	hibas	jo	B	Ez 34:19 וּמִרְפַּשׂ רַגְלֵיכֶם; az A a vers másik szava (מִרְמַס)
+pe_mem-053	jo	hibas	A	Sir 3:59 מִשְׁפָּטִי
+pe_mem-054	jo	hibas	A	a gyök צפר; Jer 17:1 צִפֹּרֶן
+pe_mem-055	hibas	hibas	A	1Móz 41:45 פַּעְנֵחַ; az A פ-je jó, de ח helyett ה
+pe_mem-056	hibas	hibas	B	Sefaria קָדִים: read מִפּ׳ ק׳ וְעַד פ׳ יָמָּה (Ez 48:1); a B-ben a geres a szó elé került
+pe_mem-057	hibas	hibas	A	3Móz 26:30, Sefaria: וְנָתַתִּי פִּגְרֵיכֶם עַל־פִּגְרֵי גִלּוּלֵיכֶם; az A betűi jók, sorrendje fordított
+pe_mem-058	hibas	hibas	B	1Kir 22:10 גֹּרֶן פֶּתַח שַׁעַר שֹׁמְרוֹן; a B-ben a פֶּתַח és שַׁעַר közül hiányzik a szóköz
+pe_mem-059	hibas	jo	B	1Sám 3:14 יִתְכַּפֵּר
+pe_mem-060	hibas	hibas	A	Jer 2:24, Sefaria פֶּרֶא: Baer פֶּרֶה; az A פ-je jó, de ה helyett ך
+pe_mem-061	hibas	jo	B	הַפִּסְגָּה (Piszga), pl. 4Móz 21:20
+pe_mem-062	hibas	hibas	B	a gyök פלא; Sefaria címszava פְּלִי; a B betűi jók, a záró vessző szerint a két alak sorrendje fordított
+pe_mem-063	hibas	jo	B	Bír 3:22 וַיֵּצֵא הַפַּרְשְׁדֹנָה
+pe_mem-064	jo	hibas	A	3Móz 5:21 בְּפִקָּדוֹן
+pe_mem-065	hibas	jo	B	a gyök שׁפח
+pe_mem-066	hibas	hibas	B	Bír 6:39, Sefaria פַּעַם: רַק־הַפּ׳; a B-ben a geres a szó elé került
+pe_mem-067	hibas	hibas	B	Ézs 13:2 הַר־נִשְׁפֶּה; a B-ben a kötőjel helyén rafe, a két szó tapad
+pe_mem-068	hibas	jo	B	4Móz 26:23 לְפֻוָה, Φουαει
+pe_mem-069	hibas	hibas	B	2Krón 25:23, Sefaria: שׁ׳ הַפּוֹנֶה; a B-ben a szóköz hiányzik a hivatkozás előtt
+pe_mem-070	hibas	hibas	A	a címszó פֶּן־; az A-ban a kötőjel helyén rafe áll
+pe_mem-071	jo	hibas	A	1Móz 41:36 פִּקָּדוֹן
+pe_mem-072	hibas	hibas	A	Sefaria פִּנָּה: הַפּ׳ הַגְּבֹהוֹת Zof 1:16; az A-ban a geres a szó elé került
+pe_mem-073	hibas	hibas	B	Bír 12:3, Sefaria כַּף: וָאָשִׂימָה נַפְשִׁי בְכַפִּי; a B betűi jók, de a két szó tapad és a sorrend fordított
+pe_mem-074	jo	hibas	A	1Sám 7:5 הַמִּצְפָּתָה
+pe_mem-075	hibas	jo	B	Ez 17:6 פֹּארוֹת (a holam helye a szöveg betűkészlet-szokása)
+pe_mem-076	hibas	hibas	A	2Kir 9:37, Sefaria שָׂדֶה: עַל־פְּנֵי הַשּׂ׳; az A פ-je jó, de az עַל csonka (לַ), a kötőjel helyén rafe
+pe_mem-077	jo	hibas	A	Zsolt 40:6 עָצְמוּ מִסַּפֵּר
+pe_mem-078	hibas	hibas	B	1Móz 49:4 פַּחַז כַּמַּיִם; a B sorrendje jó, de a záró ם külön szakadt
+pe_mem-079	jo	hibas	A	Ézs 51:7; Zof 2:8 חֶרְפָּה
+pe_mem-080	hibas	hibas	A	utalás a פִּלֶגֶשׁ szócikkre; az A פ-je jó, de ג helyett נ
+pe_mem-081	hibas	hibas	A	Zsolt 5:3, Sefaria פלל: אֶתְפַּלָּל; az A-ban az את kettőzött
+pe_mem-082	jo	hibas	A	Sefaria: פֶּרֶה v. פֶּרֶא
+pe_mem-083	hibas	jo	B	2Kir 23:11 בַּפַּרְוָרִים
+pe_mem-084	hibas	jo	B	5Móz 14:7 הַפַּרְסָה הַשְּׁסוּעָה
+pe_mem-085	jo	hibas	A	utalás a פִּיק szócikkre
+pe_mem-086	hibas	jo	B	Sefaria: מִשְׂפָּח v. שׂפח
+pe_mem-087	jo	hibas	A	Jer 2:19 פַּחְדָּתִי
+pe_mem-088	hibas	hibas	B	Jób 20:26, Sefaria לֹא: אֵשׁ לֹא נֻפָּח; a B פ-je jó, de ח helyett ך
+pe_mem-089	hibas	hibas	A	Zsolt 56:8 javítása פַּלֶּס־ („weigh”); az A-ban a kötőjel helyén rafe áll
+pe_mem-090	hibas	hibas	A	Zsolt 56:8 עַל־אָוֶן אֵין פַּלֶּט־; az A sorrendje jó, a záró kötőjel helyén rafe áll
+pe_mem-091	hibas	hibas	B	Sefaria címszava פְּלַטְיָ֫הוּ, Φαλτιας; a B betűi jók, a záró vessző szerint a két alak sorrendje fordított
+pe_mem-092	hibas	jo	B	1Móz 45:12 פִי הַמְדַבֵּר
+pe_mem-093	hibas	jo	B	1Sám 6:18 כֹּפֶר הַפְּרָזִי
+pe_mem-094	hibas	hibas	B	a gyök ספח: a jó alak nyelvileg סִפֵּחַ; a B פ-je jó, de ס helyett מ áll
+pe_mem-095	hibas	hibas	B	Sefaria: II. פַּ֫חַד (Jób 40:17 פַּחְדּוֹ), palmürai פחד; a B-ben ח helyett ה
+pe_mem-096	hibas	jo	B	a מִן szócikke, a rövid alak מִ + kettőzés
+pe_mem-097	hibas	hibas	B	1Móz 46:13 פֻוָּה, Bír 10:1 פּוּאָה; a B betűi jók, Sefaria címszava פּוּאָה, a két alak sorrendje fordított
+pe_mem-098	hibas	jo	B	פֶּלֶג (csatorna), a „compare” párja אֲרֻבָּה
+pe_mem-099	hibas	hibas	A	Sefaria címszava צִפּוֹר; az A betűi jók, a záró vessző szerint a két alak sorrendje fordított
+pe_mem-100	hibas	jo	B	Ez 31:6 סְעַפֹּתָיו

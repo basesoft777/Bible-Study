@@ -1,0 +1,88 @@
+azon	valasz	biztos	masik_is_jo	indok
+T2001	1	igen	nem	Birtokos szerkezet, a vers is így hozza: מאכל תאוה.
+T2002	2	igen	nem	Birtokos szerkezet: a תרומת alak után áll a birtokszó.
+T2003	2	igen	nem	A vers sorrendje: זיז שדי, birtokos szerkezet.
+T2004	2	igen	nem	A vers sorrendje: ספר כריתת, birtokos szerkezet.
+T2005	2	igen	nem	Ige, majd a חג המצות szerkezet; az 1. alak a birtokos szerkezetet fordítja meg.
+T2006	2	igen	nem	A vers sorrendje: עמי התעבות האלה.
+T2007	1	igen	nem	A vers sorrendje: לא יתנבא ... טוב כי אם רע.
+T2008	2	igen	nem	A vers sorrendje: בתולת בת מצרים, és a környező sor mintája is ez.
+T2009	1	nem	igen	Javasolt olvasat idézett vers nélkül; az ige–alany sorrend a szokásosabb, de a fordítottja is lehetséges.
+T2010	1	igen	nem	Ige és tárgya, a versek is így hozzák: עשה שלום.
+T2011	2	igen	nem	A vers sorrendje: וימלך לבי עלי.
+T2012	2	igen	nem	Birtokos szerkezet: a מי alak áll elöl.
+T2013	2	igen	nem	Ez 5:1 szövege: חרב חדה תער הגלבים; az 1. alak nyelvtanilag sem áll meg.
+T2014	1	igen	igen	Szótári alakú ige és tárgya; a Péld 6:14 tárgy–ige sorrendje miatt a másik sem lehetetlen.
+T2015	2	igen	nem	Az alany (az Úr) után a vers sorrendje: פרש ענן למסך.
+T2016	2	igen	nem	Az elöljáró a főnév előtt áll: מעל הכפרת.
+T2017	1	igen	nem	Ige, majd a bővítmény, a vers is így hozza.
+T2018	1	igen	nem	A vers sorrendje: היתה ... לקדשו.
+T2019	2	igen	nem	A helynév sorrendje a versben: עלמן דבלתימה.
+T2020	1	igen	nem	Dán 2:2 felsorolásának sorrendje: חרטמים, אשפים, מכשפים.
+T2021	1	igen	nem	A vers sorrendje: יחזק במעוזי.
+T2022	1	igen	nem	A vers sorrendje: גלומי תכלת ורקמה.
+T2023	2	igen	nem	A vers sorrendje: מברכיך ברוך.
+T2024	1	igen	nem	Az állandó szópár: דר ודר; a kötőszós tag a második.
+T2025	1	igen	nem	A vers sorrendje: אשר את, a környezet példája is ez.
+T2026	2	igen	nem	Jób 4:16 szövege: תמונה לנגד עיני.
+T2027	2	igen	nem	A vers sorrendje: וישבו טירותיהם בך.
+T2028	2	igen	nem	1Móz 35:16 így kezdi: ויהי עוד; a וגו׳ a végén áll.
+T2029	2	igen	nem	A vers sorrendje: ige, a személy ל-lel, majd לשלום.
+T2030	1	igen	nem	4Móz 11:33 szövege: הבשר עודנו בין שניהם ואף י׳ חרה בעם.
+T2031	1	igen	nem	Az állandó kifejezés: נתן חן בעיני, a versek is ezt a sorrendet adják.
+T2032	2	igen	nem	Szótári rend: ige, tárgy, majd באש; az 1. alak pontosan ennek a fordítottja.
+T2033	1	igen	nem	A vers sorrendje: פתח שער החרסית.
+T2034	2	igen	nem	Birtokos szerkezet: אשדת הפסגה, előtte az elöljáró.
+T2035	2	igen	nem	A vers sorrendje: ונתתים לזעוה לכל ממלכות הארץ.
+T2036	2	igen	nem	A vers sorrendje: משמרת מצות יהוה.
+T2037	2	igen	nem	A vers sorrendje: איש שר ושפט; az איש a másik főnév előtt áll.
+T2038	1	igen	nem	A vers sorrendje: ועטה את ארץ מצרים.
+T2039	1	igen	nem	Jer 20:1 szövege: והוא פקיד נגיד בבית י׳, az angol fordítás is ezt követi.
+T2040	1	igen	nem	A jelző a főnév után áll, a vers is így hozza: בנים כחשים.
+T2041	1	igen	nem	A vers sorrendje: עלות מחים, birtokos szerkezet.
+T2042	2	igen	nem	Jób 38:30 szövege: כאבן מים יתחבאו.
+T2043	2	igen	nem	Ige, majd a כסא דוד birtokos szerkezet, ahogy a versben.
+T2044	2	igen	nem	A vers sorrendje: עריצי גוים, birtokos szerkezet.
+T2045	2	igen	nem	A vers sorrendje: ותורתך אמת.
+T2046	1	igen	nem	A vers sorrendje: וילך ... הלוך ובכה.
+T2047	2	igen	nem	Birtokos szerkezet, a sor többi tagjában is a יער áll elöl.
+T2048	2	igen	nem	Az állandó kifejezés: שוב שבות, ige és tárgya.
+T2049	1	igen	nem	A vers sorrendje: ועם זה; az elöljáró áll elöl.
+T2050	1	igen	nem	A vers sorrendje: ige, majd כצדקי; szótári rendben is ez.
+T2051	1	igen	nem	A vers sorrendje: גיד ברזל, birtokos szerkezet.
+T2052	2	igen	nem	A vers sorrendje: מות ימות, a főnévi igenév áll elöl.
+T2053	1	igen	nem	Eszt 4:14 szövege: מי יודע אם; a kérdő tagmondat kötőszava az ige után áll.
+T2054	2	igen	nem	A vers sorrendje: הסתו עבר.
+T2055	2	igen	nem	A vers sorrendje: תורה, חקות, עדות.
+T2056	2	igen	nem	1Kir 10:12 szövege: לא בא כן עצי אלמגים.
+T2057	2	igen	nem	A vers sorrendje: ועללתי בעפר קרני.
+T2058	2	igen	nem	A tagadószó a melléknévi igenév előtt áll: דרך לא סלולה (Jer 18:15).
+T2059	2	igen	nem	A vers sorrendje: יהוה שלום, a sor többi neve is így épül.
+T2060	1	igen	nem	1Móz 49:9 szövege: וכלביא מי יקימנו.
+T2061	2	igen	nem	Ez 48:1 szövege: פאת קדים הים; a פאת birtokos alak elöl áll.
+T2062	1	igen	nem	Józs 3:16 szövege: הרחק מאד, majd a מן elöljáró.
+T2063	1	igen	nem	A vers sorrendje: ידעה מועדיה.
+T2064	1	igen	nem	A vers sorrendje: דרך אלם השער, birtokos lánc.
+T2065	1	igen	nem	A vers sorrendje: עד תם, a kihagyás jele a végén áll.
+T2066	2	igen	nem	A vers sorrendje: שירד על.
+T2067	2	igen	nem	A vers sorrendje: שנאה תעורר מדנים.
+T2068	2	igen	nem	A vers sorrendje: השיבו נשים אשדדיות.
+T2069	1	igen	nem	A vers sorrendje: ספר המקנה, birtokos szerkezet.
+T2070	1	igen	nem	A vers sorrendje: מקטרת מור, a וגו׳ a végén áll.
+T2071	2	igen	nem	A vers (5Móz 2:11) sorrendje: אף הם.
+T2072	2	igen	nem	A vers sorrendje: שאר כנותיו, birtokos szerkezet.
+T2073	1	igen	nem	A kérdőszó áll elöl: הלוא זה דוד, a וגו׳ a végén.
+T2074	1	igen	nem	A vers sorrendje: ואלה הוסד שלמה לבנות.
+T2075	1	igen	nem	A javítandó כמו עת sorrendjét követi, és az angol „as now” is ezt adja.
+T2076	1	igen	nem	A vers sorrendje: מטה בני בנימן.
+T2077	2	igen	nem	A vers sorrendje: מי יודע.
+T2078	1	igen	nem	Az állandó kifejezés sorrendje: איש ... רעהו, a vers is így hozza.
+T2079	1	igen	nem	Ige, tárgy, birtokos: a vers sorrendje is אשיב את שבותם.
+T2080	1	igen	nem	A vers sorrendje: אש לפניו תלך.
+T2081	2	igen	nem	1Sám 26:20 szövege: אל יפל דמי ארצה מנגד פני י׳.
+T2082	2	igen	nem	Birtokos szerkezet: נדיבי העם (4Móz 21:18).
+T2083	2	igen	nem	A vers sorrendje: לעשתרת אלהי צדנים לכמוש אלהי מואב.
+T2084	1	igen	nem	A tagadószó áll elöl; az 1. alak a Jób 20:20 mondatrendjét követi.
+T2085	1	igen	nem	A vers sorrendje: ותשא ... ויתנו את קולם ויבכו.
+T2086	1	igen	nem	A vers sorrendje: הלך דרך, a jelentés (utazó) is ezt kívánja.
+T2087	2	igen	nem	A vers sorrendje: ייראו מיהוה, a וגו׳ a végén áll.

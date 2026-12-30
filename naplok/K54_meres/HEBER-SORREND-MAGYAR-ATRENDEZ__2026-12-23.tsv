@@ -1,0 +1,31 @@
+# HEBER-SORREND-MAGYAR-ATRENDEZ (F241-KI23.9): a teljes mai populáció (29), friss Opus-olvasó egyenkénti ítélete (claude-opus-5-6); a részletek: naplok/BEOLVASZTAS/bdb_pr/nyitott_szorend_atrendez.tsv; ts=2026-12-23
+lap	sor	csoport	itelet	reteg	bizonyitek
+adat/bdb_szakasz_hu.tsv	H0183|sz4 #1	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet: a ház áll elöl. A TAHOT-kivonat versszáma 5:21.
+adat/bdb_szakasz_hu.tsv	H0520|sz3 #2	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A számnév a versben a mértékszó után áll.
+adat/bdb_szakasz_hu.tsv	H1285|sz6 #3	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Istennév, a בעל áll elöl; ugyanott az אל ברית ma már jó sorrendű.
+adat/bdb_szakasz_hu.tsv	H1330|sz2 #4	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet. Mellékesen: mindkét cellában Jer 8:13 áll a 18:13 helyett.
+adat/bdb_szakasz_hu.tsv	H1612|sz2 #5	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet. Mellékesen: mindkét cellában Én 8:9 áll a 7:9 helyett.
+adat/bdb_szakasz_hu.tsv	H1980|sz21 #6	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A cella saját szövege is azt mondja, hogy a két infinitivus az ige előtt áll.
+adat/bdb_szakasz_hu.tsv	H1980|sz33 #7	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A melléknévi igenév a versben megelőzi az igét. A 43:2 más igealakot használ, azt a cella nem idézi.
+adat/bdb_szakasz_hu.tsv	H1984|sz24 #8	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet. Az utána álló zárójeles csoport (יִשְׂמַח לֵב מְבַקְשֵׁי י׳) mindkét nyelven külön is kevert.
+adat/bdb_szakasz_hu.tsv	H2389|sz5 #9	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Teljesen megfordított szósor. Mellékesen: mindkét cellában 31:11 áll a 32:11 helyett.
+adat/bdb_szakasz_hu.tsv	H2742|sz5 #10	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet.
+adat/bdb_szakasz_hu.tsv	H3092|sz12 #11	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet, helynév.
+adat/bdb_szakasz_hu.tsv	H3486|sz2 #12	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A vers egyértelmű, a kötőszó is a második tagon áll. A Sefaria-kivonatban nincs יָשֵׁשׁ címszó; a זָקֵן² cikk csak közvetve támogat.
+adat/bdb_szakasz_hu.tsv	H3499|sz4 #13	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Teljesen megfordított szósor. A Jer 36:9 hivatkozás a Sefariában is így áll, de a szókapcsolat a 39:9-ben van.
+adat/bdb_szakasz_hu.tsv	H3789|sz7 #14	HEBER-SORREND-MAGYAR-ATRENDEZ	ÁLPOZITÍV	forras	Két külön hely, álpár: a magyar „׳כ ל követi” = כתב + ל elöljáró (sz7), az angolban ugyanott „׳כ followed by ל”; az angol ל׳ כ׳ az sz5-ben a לֻחֹת כְּתֻבִים rövidítése.
+adat/bdb_szakasz_hu.tsv	H3856|sz6 #15	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Az igenév megelőzi a tárgyát. A Sefaria-kivonatban nincs meg a cikk (לָהַהּ), így csak a vers tanú.
+adat/bdb_szakasz_hu.tsv	H4148|sz4 #16	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A kötőszós tag a második. Mellékesen: mindkét cellában Ez 1:2 áll a Péld 1:2 helyett.
+adat/bdb_szakasz_hu.tsv	H4985|sz6 #17	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Az ige megelőzi az alanyt.
+adat/bdb_szakasz_hu.tsv	H5002|sz4 #18	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A TAHOT-ban mind a hat hivatkozott helyen (Ámós 8:9, 11 is) ez a sorrend áll.
+adat/bdb_szakasz_hu.tsv	H5048|sz6 #19	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Az azonos helyet hasonlítva (5Móz 31:11) az angolban ma נגד (כל) ישׂראל áll, ez a versek sorrendje; a gépi pár angol fele a 2Móz 34:10-ből való, az mindkét nyelven jó. A Sefariában a zárójeles כל a נגד elé csúszott, de a נגד ott is megelőzi az ישׂראל-t. A Józs 8:35-ben נֶגֶד כָּל קְהַל יִשְׂרָאֵל áll.
+adat/bdb_szakasz_hu.tsv	H5315|sz13 #20	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Szótári szókapcsolat (ige + tárgy); a versekben is az ige áll elöl, közte az את tárgyjel.
+adat/bdb_szakasz_hu.tsv	H5384|sz2 #21	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet. A Sefaria-kivonatban nincs meg a BDB נָשֶׁה cikke; a גִּיד cikk csak azt igazolja, hogy a גיד itt birtokos szerkezetű alak, tehát elöl áll.
+adat/bdb_szakasz_hu.tsv	H5399|sz2 #22	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet.
+adat/bdb_szakasz_hu.tsv	H5750|sz6 #23	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A kérdőszós tag áll elöl. Mellékesen: az angolban utána 2Chron 43:27; 45:3 áll Gen helyett.
+adat/bdb_szakasz_hu.tsv	H5769|sz14 #24	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Az angol a gyűjtőágon ע עד ׳חק volt, ma עד ע ׳חק: az alak változott, de továbbra is rossz (a עד ע׳ belső sorrendje helyreállt, a חק a végén maradt).
+adat/bdb_szakasz_hu.tsv	H5771|sz6 #25	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Ige + tárgy. Zsolt 79:8: אַל תִּזְכָּר לָנוּ עֲוֹנֹת, tehát a ל az ige után áll; a zárójeles ל helye a Sefariában (elöl) és a cellákban (hátul) eltér, ez nem érinti az ítéletet.
+adat/bdb_szakasz_hu.tsv	H6965|sz76 #26	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A vonatkozó kötőszó megelőzi az igét. A 27. tétellel azonos cella, egyben javítandó.
+adat/bdb_szakasz_hu.tsv	H6965|sz76 #27	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	A 12:5-ben nincs בּוֹ (יִבְחַר יְהוָה אֱלֹהֵיכֶם); a teljes formula a 12:11-ben áll, a 17:8-ban אֱלֹהֶיךָ בּוֹ. A 26. tétellel azonos cella.
+adat/bdb_szakasz_hu.tsv	H7307|sz23 #28	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet. Mellékesen: előtte mindkét nyelven וְנוּנִים רוּחַ áll, a Sefariában רוּחַ זְנוּנִים (Hós 4:12; 5:4).
+adat/bdb_szakasz_hu.tsv	H8267|sz5 #29	HEBER-SORREND-MAGYAR-ATRENDEZ	VALÓDI	forras	Birtokos szerkezet. Mellékesen: előtte a שׁ ׳ענה mindkét nyelven fordított (Sefaria: ענה שׁ׳).

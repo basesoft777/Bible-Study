@@ -25,7 +25,7 @@ _HIV_OSZLOPOK = ('strong', 'szotar')
 _LSJ_OSZLOPOK = ('Strong_padded', 'Teljes_szocikk')
 _LSJ_JAV_OSZLOPOK = ('strong', 'tipus', 'modul_hash', 'jelzes')
 _LSJ_JAV_TIPUSOK = ('perseus_csere', 'perseus_szulo', 'nincs_szocikk')
-LSJ_SZULO = 'perseus_szulo'
+LSJ_SZULO, LSJ_CSERE = 'perseus_szulo', 'perseus_csere'
 _LXX_OSZLOPOK = ('igehely', 'gorog_strong', 'tipus', 'bizonyossag')
 _STRONG_RX = re.compile(r'\bG(\d+)\b')
 _GOROG_STRONG_RX = re.compile(r'^G\d{4}$')
@@ -77,6 +77,11 @@ class Lsj:
             return None
         return self._b.kezi('B77', 'jelzes', sor['jelzes'])
 
+    def sajat_szocikk(self, strong):  # ok: DT961
+        """Igaz, ha a szónak a forrás-javítás szerint (B77, `perseus_csere`) önálló LSJ-szócikke van."""
+        sor = self._javitasok.get(strong.kod)
+        return sor is not None and sor['tipus'] == LSJ_CSERE and strong.kod in self._szocikkek
+
 
 def b26_lsj(b):
     """B26 (és a B77-en át a forrás-javítás döntései) — az LSJ teljes szövege Strong-szám szerint (l. a modul
@@ -110,7 +115,7 @@ class LxxDontesek:
         return self._index.get(vers_kod, ())
 
 
-def b37_lxx_dontesek(b):
+def b37_lxx_dontesek(b):  # ok: DT23
     """B37 — az LXX-fordítói döntések, a megjelenő bizonyosság és típus szűrőjével (a régi `lxx_dontesek_index`)."""
     tabla = b._tabla('B37', oszlopok=_LXX_OSZLOPOK)
     i, g, t, bz = (tabla.oszlop(o) for o in _LXX_OSZLOPOK)
@@ -196,7 +201,7 @@ def _b24_ben_irott(irott, strong, nyelv, megj):
     return True if m is None or None in sorszamok else _ROMAI[m.group(1)] in sorszamok
 
 
-def _eleje(mezo, ertek, olvasoi, b_id='B38'):
+def _eleje(mezo, ertek, olvasoi, b_id='B38'):  # ok: #729
     if not ertek.startswith(olvasoi):
         raise BemenetHiba('%s: a(z) `%s` mező olvasói része nem a mező eleje („%s”): a forrásban javítandó'
                           % (b_id, mezo, ertek[:80]))
@@ -238,7 +243,7 @@ class Visszhang:
         self.van_forditas, self.rokon = van_forditas, rokon
 
 
-def _alakok(b, sor, kiejtes, hely):
+def _alakok(b, sor, kiejtes, hely):  # ok: N284
     """Az írott alakok a kiejtéssel (a régi `_hatter_sorok` szabálya): a pontozatlan héber alak kiejtés nélkül áll
     (a vokalizációját az adat nem adja, F194); a pontozott héber alak gépi kiejtést kap (B13); a nem héber írású
     alak a sor kiejtés-mezőjének első kiejtését."""

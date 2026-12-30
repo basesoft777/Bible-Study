@@ -45,6 +45,34 @@ import BDB_FORDITAS_zaras3 as Z3  # noqa: E402
 from BDB_FORDITAS_zaras3 import KEZI3, MEGJ3, SZELLEM_KOVETELT, alkalmaz, szellem_ellenorzes  # noqa: E402
 
 JEL = 'F38 BDB_FORDITAS'
+# F241-KI23.7: a jellista (`rovidites_jel.tsv`) a „׳י” jelét a szó végére tette; a 2026-10-i naplószkriptek rögzített szövegei
+# (`naplok/BDB_FORDITAS_*.py`) a régi jelhelyet írják. {strong: (a naplószkript alakja, a mai alak)}, a cseresorokból levezetve:
+# naplok/BEOLVASZTAS/foproba/VART_ERTEKEK.tsv
+KI237 = {
+    'H3847': ('az ׳י Szelleme felöltözte Gedeont',
+              'az י׳ Szelleme felöltözte Gedeont'),
+    'H5117': ('az ׳י Szelleméről 4Móz 11:25-26',
+              'az י׳ Szelleméről 4Móz 11:25-26'),
+    'H5307': ('a ׳י Szelleme 11:5',
+              'a י׳ Szelleme 11:5'),
+    'H8033': ('RVm from there [from heaven], (from) the Shepherd (׳י), the Stone (Rock) of Israel,',
+              'RVm from there [from heaven], (from) the Shepherd (י׳), the Stone (Rock) of Israel,'),
+}
+
+
+def mai_jel(strong, szoveg):
+    """A naplószkript szövege a mai jelhellyel; a KI237-ben álló szónál a régi alak elmaradása hiba."""
+    if strong not in KI237:
+        return szoveg
+    regi, uj = KI237[strong]
+    if regi not in szoveg:
+        raise AssertionError('elavult KI237 tétel: %s' % strong)
+    return szoveg.replace(regi, uj)
+
+
+def szellem_mai_jellel():
+    return mock.patch.dict(SZELLEM_KOVETELT, {k: [(szo, mai_jel(k, ctx)) for szo, ctx in SZELLEM_KOVETELT[k]]
+                                              for k in KI237 if k in SZELLEM_KOVETELT})
 
 
 def f38_sorok():
@@ -81,8 +109,9 @@ class Szellem(unittest.TestCase):
         sorok = {r['strong']: r for r in f38_sorok()}
         for strong, pont, regi, uj, _ in SZELLEM:
             hu = sorok[E.strong_padded(strong)]['forditas_hu']
-            self.assertEqual(hu.count(uj), 1, (strong, pont))
-            self.assertEqual(hu.count(regi), 0, (strong, pont))
+            self.assertEqual(hu.count(mai_jel(strong, uj)), 1, (strong, pont))
+            for r in {regi, regi.replace('׳י', 'י׳')}:                    # a kisbetűs alak egyik jelhellyel sem áll
+                self.assertEqual(hu.count(r), 0, (strong, pont))
 
 
 class Kapuk(unittest.TestCase):
@@ -133,8 +162,9 @@ class DTF38f(unittest.TestCase):
             if strong in ('H3772', 'H4397'):
                 continue  # a DT-F38g (1), (4) felulirta: l. test_dtf38g_kezi_javitasok
             hu = sorok[strong]['forditas_hu']
-            self.assertEqual(hu.count(uj), 1, strong)
-            self.assertEqual(hu.count(regi), 0, strong)
+            self.assertEqual(hu.count(mai_jel(strong, uj)), 1, strong)
+            for r in {regi, regi.replace('׳י', 'י׳')}:                    # az elvetett szöveg egyik jelhellyel sem áll
+                self.assertEqual(hu.count(r), 0, strong)
 
     def test_nincs_szocikkszintu_spirit_kivetel(self):
         for r in f38_sorok():
@@ -181,7 +211,8 @@ class DTF38g(unittest.TestCase):
 
     def test_szellem_tabla_nagybetus_helyei(self):
         hu = {r['strong']: r['forditas_hu'] for r in f38_sorok()}
-        hibak, osszes = szellem_ellenorzes(hu)
+        with szellem_mai_jellel():
+            hibak, osszes = szellem_ellenorzes(hu)
         self.assertEqual(hibak, [])
         self.assertEqual(osszes, sum(len(v) for v in SZELLEM_KOVETELT.values()))
 
@@ -222,6 +253,8 @@ class Zaras3Idempotencia(unittest.TestCase):
             alkalmaz('regi regi', 'regi', 'uj')
 
     def test_ir_ketszer_futtatva_nem_duplikal(self):
+        # F241: a zaras3 (egyszeri, 2026-10-es szkript) a kapuit a NYERS angol BDB-vel futtatja; a magyar szöveg a KI23.9 óta a
+        # gondozott adat/bdb_szakaszok.tsv-t követi, ezért itt a kapu ki van váltva: ez a próba csak az ismételt írást méri.
         ix = {n: i for i, n in enumerate(E.FORDITASOK_FEJLEC)}
         with open(E.FORDITASOK_UT, encoding='utf-8', newline='') as fh:
             jelen = fh.read()
@@ -257,7 +290,9 @@ class Zaras3Idempotencia(unittest.TestCase):
             with open(lis, 'w', encoding='utf-8', newline='') as fh:
                 fh.write(elo_lista)
             ered = []
-            with mock.patch.object(E, 'FORDITASOK_UT', tab), mock.patch.object(Z3, 'KIMENET', lis),                     mock.patch.object(sys, 'argv', ['zaras3.py', '--ir']):
+            with mock.patch.object(E, 'FORDITASOK_UT', tab), mock.patch.object(Z3, 'KIMENET', lis), \
+                    mock.patch.object(K, 'kapuk_futtat', lambda *x, **k: []), \
+                    mock.patch.object(sys, 'argv', ['zaras3.py', '--ir']), szellem_mai_jellel():
                 for _ in range(3):
                     with contextlib.redirect_stdout(io.StringIO()):
                         Z3.main()

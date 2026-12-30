@@ -96,9 +96,10 @@ class VizsgaltSor:
     `ok_ismetles`: az indoklás eleje maga kimondja-e az okot; `jegyzet_nyers`: a jegyzet megjegyzésének nyers
     szövege (a régi lábjegyzet alakja: a forrás-mező, az indoklás proveniencia-farka és a döntés nyoma), belső
     szövegként; `osszevonas_kulcs`: a sorok
-    összevonásának kulcsa (azonos kulcsú, egymást követő versek egy sorba kerülnek)."""
+    összevonásának kulcsa (azonos kulcsú, egymást követő versek egy sorba kerülnek); `sajat_indok`: az elutasított sor
+    indoklása többet mond, mint az ok közös címkéje és leírása (a melléklet kiírja; DT-F241dnm)."""
     __slots__ = ('igehely', 'versek', 'dontes', 'csoport', 'jeloles', 'jegyzet', 'indok', 'osszesito',
-                 'szerkesztoi_zaro', 'ok', 'ok_ismetles', 'jegyzet_nyers', 'osszevonas_kulcs', 'lapra')
+                 'szerkesztoi_zaro', 'ok', 'ok_ismetles', 'jegyzet_nyers', 'osszevonas_kulcs', 'lapra', 'sajat_indok')
 
 
 def nyom_lapra(dontes_ref):
@@ -246,12 +247,22 @@ def indoklas_bontas(szoveg):
 
 def _indoklas(b, olvasoi, szoveg, igehely):
     """(összesítő versszám vagy None, szerkesztői záró mondat volt-e, az indoklás darabjai, a lapra kerülő szöveg).
-    A lapra kerülő szöveg az olvasói alak, ha van (B76, D15), különben a szókincs-kapun átmenő indoklás."""
+    A lapra kerülő szöveg az olvasói alak, ha van (B76, D15), különben a szókincs-kapun átmenő indoklás. Egyetlen
+    versre szóló összesítő sornál a B76 a teljes (előtagos) indoklás hash-ére kulcsolt egyes számú alakot adhat: a
+    közös indoklás-szöveg a többversű sorokon többes számú marad (DT-F241dno, 11.)."""
+    teljes = szoveg
     osszesito, zaro, szoveg = indoklas_bontas(szoveg)
     if not szoveg.strip():
         return osszesito, zaro, (), None
+    if osszesito == 1 and olvasoi.van(teljes):
+        szoveg = teljes
     lathato, b_id, mezo = olvasoi.lapra(szoveg, igehely)
     return osszesito, zaro, kh._indok(b, lathato, igehely, b_id, mezo), (lathato, b_id, mezo)
+
+
+def _norma(szoveg):
+    """Összevetési kulcs: a záró pont és a kis- és nagybetű nem különbség."""
+    return szoveg.strip().rstrip('.').casefold()
 
 
 def vizsgalt_sorok(b, motivum):
@@ -291,6 +302,8 @@ def vizsgalt_sorok(b, motivum):
         v.dontes, v.csoport, v.jeloles, v.jegyzet, v.indok = dontes, csoport, jeloles, jegyzet, indok
         v.osszesito, v.szerkesztoi_zaro, v.ok = osszesito, zaro, ok
         v.lapra = (lapra + (igehely_kod,)) if lapra else None
+        v.sajat_indok = bool(ok is not None and lapra) and _norma(lathato) not in {
+            _norma(x.ertek) for x in (ok.cimke, ok.megjegyzes) if x is not None}
         # az összesítő sornál is (Z13, O53): ott az ok különben a cellában kétszer állt
         v.ok_ismetles = bool(ok is not None and indok and (kh.cimke_ismetles(ok.cimke.ertek, lathato)
                                                            or kh.cimke_tartalom_ismetles(ok.cimke.ertek, lathato)))

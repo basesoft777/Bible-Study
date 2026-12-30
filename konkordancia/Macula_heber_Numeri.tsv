@@ -7164,7 +7164,7 @@ o040090210042	NUM 9:21!4	4Móz 9:21	identitas	rendben	עָנָן֙	עָנָן	H6
 o040090210051	NUM 9:21!5	4Móz 9:21	identitas	rendben	מֵ	מִן	H4480	4480	igen	R	preposition	from	ἀφ’	G0575	ἀφ’	
 o040090210052	NUM 9:21!5	4Móz 9:21	identitas	rendben	עֶ֣רֶב	עֶרֶב	H6153	6153	igen	Ncmsa	noun	evening	ἑσπέρας	G2073	ἑσπέρας	
 o040090210061	NUM 9:21!6	4Móz 9:21	identitas	rendben	עַד	עַד	H5704	5704	igen	R	preposition	until	ἕως	G2193	ἕως	
-o040090210071	NUM 9:21!7	4Móz 9:21	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o040090210071	NUM 9:21!7	4Móz 9:21	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o040090210081	NUM 9:21!8	4Móz 9:21	identitas	rendben	וְ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o040090210082	NUM 9:21!8	4Móz 9:21	identitas	rendben	נַעֲלָ֧ה	עָלָה	H5927	5927	igen	VNq3ms	verb	it.was.taken.up	ἀναβῇ	G0305	ἀναβῇ	
 o040090210091	NUM 9:21!9	4Móz 9:21	identitas	rendben	הֶֽ	הַ		1886a	javaslat:funkcio_kod	Td	particle	the	ἡ	G3588	ἡ	
@@ -10437,7 +10437,7 @@ o040140400011	NUM 14:40!1	4Móz 14:40	identitas	rendben	וַ	וְ		2050b	javasla
 o040140400012	NUM 14:40!1	4Móz 14:40	identitas	rendben	יַּשְׁכִּ֣מוּ	שָׁכַם	H7925	7925	igen	Vhw3mp	verb	they.rose.early	ὀρθρίσαντες		ὀρθρίσαντες	
 o040140400021	NUM 14:40!2	4Móz 14:40	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o040140400021ה	NUM 14:40!2	4Móz 14:40	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o040140400022	NUM 14:40!2	4Móz 14:40	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o040140400022	NUM 14:40!2	4Móz 14:40	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o040140400031	NUM 14:40!3	4Móz 14:40	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o040140400032	NUM 14:40!3	4Móz 14:40	identitas	rendben	יַּֽעֲל֥וּ	עָלָה	H5927	5927	igen	Vqw3mp	verb	they.went.up	ἀνέβησαν	G0305	ἀνέβησαν	
 o040140400041	NUM 14:40!4	4Móz 14:40	identitas	rendben	אֶל	אֶל	H0413	0413	igen	R	preposition	to	εἰς	G1519	εἰς	
@@ -15748,7 +15748,7 @@ o040220130012	NUM 22:13!1	4Móz 22:13	identitas	rendben	יָּ֤קָם	קוּם	
 o040220130021	NUM 22:13!2	4Móz 22:13	identitas	rendben	בִּלְעָם֙	בִּלְעָם	H1109	1109	igen	Np	noun	Balaam	βαλααμ	G0903	βαλααμ	
 o040220130031	NUM 22:13!3	4Móz 22:13	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o040220130031ה	NUM 22:13!3	4Móz 22:13	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o040220130032	NUM 22:13!3	4Móz 22:13	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o040220130032	NUM 22:13!3	4Móz 22:13	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o040220130041	NUM 22:13!4	4Móz 22:13	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o040220130042	NUM 22:13!4	4Móz 22:13	identitas	rendben	יֹּ֨אמֶר֙	אָמַר	H0559	0559	igen	Vqw3ms	verb	he.said	εἶπεν	G2036	εἶπεν	
 o040220130051	NUM 22:13!5	4Móz 22:13	identitas	rendben	אֶל	אֶל	H0413	0413	igen	R	preposition	to	τοῖς	G3588	τοῖς	
@@ -15929,7 +15929,7 @@ o040220210012	NUM 22:21!1	4Móz 22:21	identitas	rendben	יָּ֤קָם	קוּם	
 o040220210021	NUM 22:21!2	4Móz 22:21	identitas	rendben	בִּלְעָם֙	בִּלְעָם	H1109	1109	igen	Np	noun	Balaam	βαλααμ	G0903	βαλααμ	
 o040220210031	NUM 22:21!3	4Móz 22:21	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o040220210031ה	NUM 22:21!3	4Móz 22:21	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o040220210032	NUM 22:21!3	4Móz 22:21	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o040220210032	NUM 22:21!3	4Móz 22:21	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o040220210041	NUM 22:21!4	4Móz 22:21	identitas	rendben	וַֽ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o040220210042	NUM 22:21!4	4Móz 22:21	identitas	rendben	יַּחֲבֹ֖שׁ	חָבַשׁ	H2280	2280	igen	Vqw3ms	verb	he.saddled	ἐπέσαξεν		ἐπέσαχεν	rahlfs_igazolt
 o040220210051	NUM 22:21!5	4Móz 22:21	identitas	rendben	אֶת	אֵת	H0853	0853	igen	To	particle	(et)				
@@ -16414,7 +16414,7 @@ o040220410011	NUM 22:41!1	4Móz 22:41	identitas	rendben	וַ	וְ		2050b	javasla
 o040220410012	NUM 22:41!1	4Móz 22:41	identitas	rendben	יְהִ֣י	הָיָה	H1961	1961	igen	Vqw3ms	verb	it.was	ἐγενήθη	G1096	ἐγενήθη	
 o040220410021	NUM 22:41!2	4Móz 22:41	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o040220410021ה	NUM 22:41!2	4Móz 22:41	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o040220410022	NUM 22:41!2	4Móz 22:41	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o040220410022	NUM 22:41!2	4Móz 22:41	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o040220410031	NUM 22:41!3	4Móz 22:41	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o040220410032	NUM 22:41!3	4Móz 22:41	identitas	rendben	יִּקַּ֤ח	לָקַח	H3947	3947	igen	Vqw3ms	verb	he.took	παραλαβὼν	G3880	παραλαβὼν	
 o040220410041	NUM 22:41!4	4Móz 22:41	identitas	rendben	בָּלָק֙	בָּלָק	H1111	1111	igen	Np	noun	Balak	βαλακ	G0904	βαλακ	
@@ -19405,7 +19405,7 @@ o040280040031	NUM 28:4!3	4Móz 28:4	identitas	rendben	אֶחָ֖ד	אֶחָד	H0
 o040280040041	NUM 28:4!4	4Móz 28:4	identitas	rendben	תַּעֲשֶׂ֣ה	עָשָׂה	H6213	6213	igen	Vqi2ms	verb	you.will.offer	ποιήσεις	G4160	ποιήσεις	
 o040280040051	NUM 28:4!5	4Móz 28:4	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o040280040051ה	NUM 28:4!5	4Móz 28:4	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o040280040052	NUM 28:4!5	4Móz 28:4	identitas	rendben	בֹּ֑קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o040280040052	NUM 28:4!5	4Móz 28:4	identitas	rendben	בֹּ֑קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o040280040061	NUM 28:4!6	4Móz 28:4	identitas	rendben	וְ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o040280040062	NUM 28:4!6	4Móz 28:4	identitas	rendben	אֵת֙	אֵת	H0853	0853	igen	To	particle	(et)				
 o040280040071	NUM 28:4!7	4Móz 28:4	identitas	rendben	הַ	הַ		1886a	javaslat:funkcio_kod	Td	particle	the	τὸν	G3588	τὸν	

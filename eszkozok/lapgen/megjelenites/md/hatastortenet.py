@@ -88,7 +88,7 @@ def _hiany_mondat(ny, ellenorizetlen, rovid):
     return ny.s('s9.cella.hiany', k=_szamszo(ny, len(versek)), versek=versek)
 
 
-def _cella(ny, c, rovid):
+def _cella(ny, c, rovid):  # ok: F241-K19
     if c.fajta is CellaFajta.NINCS_FORRAS:
         return ny.s('s9.nincs_targum')
     if c.fajta is CellaFajta.NINCS_ADAT:
@@ -186,7 +186,9 @@ def _osz_bevezeto(ny, o, keret):
         kovet = ny.s('s9.osz.szopar.kovet', nevek=kovetok) if kovetok else ny.s('s9.osz.szopar.kovet.nincs')
         if o.par is None:
             raise KapuHiba('9.: a szópáros formula másik szava nem azonosítható')
-        return ny.s('s9.osz.bevezeto.szopar', ige=_szo_nev(ny, o.sorok[0].szo), par=_szo_nev(ny, o.par),
+        # arány nélküli táblánál a bevezető sem ígéri a mérést (DT-F241dnm, #25)
+        return ny.s('s9.osz.bevezeto.szopar.arany_nelkul' if not o.aranyos[0] and o.mind_elteres
+                    else 's9.osz.bevezeto.szopar', ige=_szo_nev(ny, o.sorok[0].szo), par=_szo_nev(ny, o.par),
                     n=len(o.sorok[0].versek), kovet=kovet)
     p = dict(konyv=ny.nev(_LANC_KONYV, o.mag_hely.konyv), n=len(o.sorok), d=keret.rend.sorszam(DONTESI_UT),
              p=ALPONT_FORRASOK, mag=o.mag_hely, elso=o.mag_elso, utolso=o.mag_utolso,
@@ -249,7 +251,16 @@ def _osz(iro, ny, o, keret):
             if bs.betoldok else ny.s('jel.nincs')
         iro.tabla_sor(((ny.s('s9.betoldas.cim'), SORTORES, hely),) + tuple(cellak) + (mit,))
     iro.ures()
-    iro.sor(ny.s('s9.osz.lab', sz=round(konfig.ALAPVONAL_SZOKASOS * 100), r=round(konfig.ALAPVONAL_RITKA * 100)))
+    van, nincs = o.aranyos
+    if not van and o.mind_elteres:
+        # az oszlop csak azt írja ki, ami van: ha egy versben sem jelez más szót, a lábjegyzet sem ígéri (DT-F241dnz)
+        if any(m.lxx.mas for s in o.sorok for m in s.mondatok if m.lxx is not None):
+            iro.sor(ny.s('s9.osz.lab.arany_nelkul'))
+        else:
+            iro.sor(ny.s('s9.osz.lab.arany_nelkul.hiany', sz=keret.rend.sorszam(LXX)))
+    else:
+        iro.sor(ny.s('s9.osz.lab.resz' if nincs else 's9.osz.lab', sz=round(konfig.ALAPVONAL_SZOKASOS * 100),
+                     r=round(konfig.ALAPVONAL_RITKA * 100)))
     iro.ures()
     link = ny.s('s9.szakasz_link', sz=keret.rend.sorszam(LXX), horgony=K.szakasz_horgony(keret, LXX))
     iro.sor(ny.s('s9.osz.meres', link=link))
@@ -271,6 +282,8 @@ def _usz(iro, ny, u):
     if not szopar and u.mag_hely is None:
         raise KapuHiba('9.: az újszövetségi tábla a lánc ószövetségi táblája nélkül nem nevezheti meg a láncot')
     konyv = ny.nev(_LANC_KONYV, u.mag_hely.konyv) if not szopar else None
+    # az ószövetségi tábla versei a lánc magjából (1Móz 3–9), nem a könyv egészéből valók (DT-F241dnm, #15)
+    kor = ny.s('s9.usz.kor', mag=u.mag_hely, elso=u.mag_elso, utolso=u.mag_utolso) if not szopar else None
     n, e = len(u.sorok), u.egyezo
     # a záró mondat nulla esete (e == 0) külön sor: „a Vulgata egyiknél sem …”, nem „közülük 0 esetében” (DT-F280b, HF112);
     # a nulla sorban nincs `e` paraméter
@@ -288,24 +301,24 @@ def _usz(iro, ny, u):
     elif any(h not in u.tematikus for h in u.szo_nelkul):   # nem tematikus szó nélküli kapcsolat is (DT1028, F241r)
         if egy:
             bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul.egy' if e else 's9.usz.bevezeto.szo_nelkul.egy.elter',
-                            helyek=u.szo_nelkul, konyv=konyv)
+                            helyek=u.szo_nelkul, kor=kor)
         else:
             bevezeto = ny.s('s9.usz.bevezeto.szo_nelkul' if e else 's9.usz.bevezeto.szo_nelkul.nulla',
-                            helyek=u.szo_nelkul, konyv=konyv, **szamok)
+                            helyek=u.szo_nelkul, kor=kor, **szamok)
     elif u.tematikus:
         if egy:
             bevezeto = ny.s('s9.usz.bevezeto.tematikus.egy' if e else 's9.usz.bevezeto.tematikus.egy.elter',
-                            helyek=u.tematikus, konyv=konyv)
+                            helyek=u.tematikus, kor=kor)
         else:
             bevezeto = ny.s('s9.usz.bevezeto.tematikus' if e else 's9.usz.bevezeto.tematikus.nulla',
-                            helyek=u.tematikus, konyv=konyv, **szamok)
+                            helyek=u.tematikus, kor=kor, **szamok)
     elif n == 1:   # egy szócsalád: a „közül 1 esetében” keret helyett (az integrátori átolvasás B része)
         bevezeto = ny.s('s9.usz.bevezeto.egy' if e else 's9.usz.bevezeto.egy.elter', konyv=konyv)
     else:
         bevezeto = ny.s('s9.usz.bevezeto' if e else 's9.usz.bevezeto.nulla', konyv=konyv, **szamok)
     K.olvasoi_bekezdes(iro, bevezeto)
     fejlec = (ny.s('s9.usz.fejlec.szo'), ny.s('s9.usz.fejlec.vulgata'), ny.s('s9.usz.fejlec.valtozat'),
-              ny.s('s9.usz.fejlec.lxx.szopar') if szopar else ny.s('s9.usz.fejlec.lxx', konyv=konyv),
+              ny.s('s9.usz.fejlec.lxx.szopar') if szopar else ny.s('s9.usz.fejlec.lxx', kor=kor),
               ny.s('s9.usz.fejlec.mit'))
     iro.tabla_sor(fejlec)
     iro.tabla_elvalaszto(len(fejlec))
@@ -332,7 +345,7 @@ def _usz(iro, ny, u):
         csal = ny.s('s9.usz.csalad', c=s.csalad) if s.csalad is not None else None
         if s.mit is UszMit.EGYEZO:
             mit = ny.s('s9.usz.mit.egyezo.szopar', db=s.osz_db, csal=csal) if szopar \
-                else ny.s('s9.usz.mit.egyezo', konyv=konyv, db=s.osz_db, csal=csal)
+                else ny.s('s9.usz.mit.egyezo', db=s.osz_db, csal=csal)
         elif s.mit is UszMit.RESZBEN:
             if szopar and s.hianyzo_latin:   # HF48: a görög szócsalád verseinek egy része nem ellenőrzött latin
                 k = s.hianyzo_latin
@@ -341,7 +354,7 @@ def _usz(iro, ny, u):
                            on=s.osz_n, rag=ny.nev('szamrag', szam_rag(s.osz_n)), hiany=hiany)
             else:
                 mit = ny.s('s9.usz.mit.reszben.szopar', n=s.n, nn=s.nn, csal=csal, db=s.osz_db, on=s.osz_n) if szopar \
-                        else ny.s('s9.usz.mit.reszben', n=s.n, nn=s.nn, csal=csal, konyv=konyv, db=s.osz_db, on=s.osz_n)
+                        else ny.s('s9.usz.mit.reszben', n=s.n, nn=s.nn, csal=csal, kor=kor, db=s.osz_db, on=s.osz_n)
         elif s.mit is UszMit.CSAK_USZ:
             mit = ny.s('s9.usz.mit.csak_usz', n=s.n, nn=s.nn, csal=csal)
         else:
@@ -354,7 +367,7 @@ def _usz(iro, ny, u):
         raise KapuHiba('9.: a Peshitta forrás-állapotára (%s) nincs mondat' % u.peshitta.value)
     peshitta = ny.s(_PESHITTA[u.peshitta])
     iro.sor(ny.s('s9.usz.lab.szopar', peshitta=peshitta) if szopar
-            else ny.s('s9.usz.lab', konyv=konyv, peshitta=peshitta))
+            else ny.s('s9.usz.lab', kor=kor, peshitta=peshitta))
     iro.ures()
 
 
@@ -424,8 +437,9 @@ def _tanuk(iro, ny, tk):
             kor = t.kor
             if kor is None and t.forras is TanuForras.GLOSSA:
                 kor = ny.s('s9.tanu.kor.glossa')   # a Glossa Ordinaria kora (F241.Z16, O108)
-            ki = ny.s('s9.tanu.ki.kor', tanu=t.tanu, mu=mu, hagyomany=hagyomany, kor=kor) if kor is not None \
-                else ny.s('s9.tanu.ki', tanu=t.tanu, mu=mu, hagyomany=hagyomany)
+            if kor is None:   # az adattábla nem ad évet: a hiány kimondva (DT-F241dnm, #4)
+                kor = ny.s('s9.tanu.kor.nincs')
+            ki = ny.s('s9.tanu.ki.kor', tanu=t.tanu, mu=mu, hagyomany=hagyomany, kor=kor)
             if t.forras is TanuForras.CHAIN_LINEAGE:
                 mit = ny.s('s9.tanu.mit.egyutt', kapcsolat=t.kapcsolat)
             elif len(t.targyalt) == 1:
@@ -447,10 +461,26 @@ def _tanuk(iro, ny, tk):
         iro.ures()
 
 
+RABBINIKUS = 'rabbinikus'
+
+
+def _bevezeto(ny, tanuk):
+    """A szakasz bevezetője: az értelmezők mondata csak a táblában tényleg szereplő hagyományokat nevezi meg (DT-F241dnm,
+    #26); tanú nélkül a mondat elmarad. Ha a tanútábla címe „Ókori és középkori értelmezők” (`tanuk.glossa`), és
+    rabbinikus meg keresztény hagyomány is szerepel, a mondat is a középkort nevezi meg (DT-F241dno, 9.)."""
+    szerepel = {t.hagyomany.ertek for t in tanuk.sorok}
+    mondatok = [ny.s('s9.bevezeto')]
+    if szerepel:
+        mindketto = 's9.bevezeto.mindketto.kozepkori' if tanuk.glossa else 's9.bevezeto.mindketto'
+        mondatok.append(ny.s('s9.bevezeto.rabbinikus' if szerepel == {RABBINIKUS} else
+                             mindketto if RABBINIKUS in szerepel else 's9.bevezeto.kereszteny'))
+    return ny.s('s4.mondatok', mondatok=tuple(mondatok))
+
+
 def megjelenit(iro, modell, keret, forrasok):
     ny, m = keret.ny, modell
     K.szakasz_cim(iro, keret, AZONOSITO)
-    K.olvasoi_bekezdes(iro, ny.s('s9.bevezeto'))
+    K.olvasoi_bekezdes(iro, _bevezeto(ny, m.tanuk))
     if m.osz is not None:
         _osz(iro, ny, m.osz, keret)
     if m.usz is not None:

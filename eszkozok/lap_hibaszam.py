@@ -18,7 +18,7 @@ A kapu megbukik (a terv 5. pontja), ha
   F2 kézi a szám: a tábla száma nem egyezik a gép írta találatlistával (vagy a lapon újraszámolt számmal / sha256-tal);
   F3 nő a szám: bármely (ok, lap) száma nagyobb, mint az alapon; ha a mérő az alap óta változott, az alap lapjainak az új
      mérővel újramért számához mérünk (`--alap-ujramer`; nincs vagy hibás újramérés: BUKÁS), a mérés javulása nem romlás;
-  F4 kint maradt egy kész ok: a két kiadandó lapon (HAMART-001, ISTENTISZT-001) a kész ok találata nem 0, és kivétel
+  F4 kint maradt egy kész ok: a nulla-mérce két lapján (D112: HAMART-001, ISTENTISZT-001) a kész ok találata nem 0, és kivétel
      sem takarja (a kivétel nem nulla: a lap állapota KIVÉTEL, nem KÉSZ; 0-s számú pár kivétele felesleges, az is F4);
   F5 nincs indoka a kivételnek: a kivétel DT-száma nincs a döntések közt, és a szerkesztő „…” idézett mondata sem áll;
   F6 egy PR-ban a mérő és a javítás: ugyanaz a diff írja a mérőt és a lapbemenetet;
@@ -91,6 +91,17 @@ KIJARAT = ('python eszkozok/lap_hibaszam.py --generalj --elonezet-gyoker <repón
            'python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <ugyanaz a mappa> --fej HEAD, '
            'végül a tábla (adat/lap_hibaszam.tsv) és a találatlista (naplok/KI16_meres/lapmeres/) commitja')
 
+# F1-felmentés (számkiosztás): a számkiosztó Action a helyőrzőket végleges számra cseréli lapbemenetben is. Kimondott,
+# állandó lista: {fájl: (a fejléc, a lapra nem kerülő proveniencia-oszlop neve)}. A `dontes` oszlopot a lapgen beolvassa,
+# de a `SablonSor` nem veszi át (`lapgen/bemenet/nyelv.py`, `b66_sablonok`), így nem kerül a lapra.
+NEM_LAPRA_MEZOK = {
+    'adat/lapgen_sablonok.tsv': (('kulcs', 'mondat', 'parameterek', 'szakasz', 'eredet', 'dontes'), 'dontes'),
+}
+SZAMNAPLO = 'adat/szamkiosztas_naplo.tsv'
+SZAMNAPLO_OSZLOPOK = ('helyorzo', 'vegleges', 'datum', 'forras')
+SZAMNAPLO_REF = 'refs/remotes/origin/main'   # a párok csak a main-ből jöhetnek, a munkafából vagy az ágból soha
+HELYORZO_RX = re.compile(r'(?<!\w)(?:DT|N)-F[0-9A-Za-z]+(?!\w)')   # csak teljes azonosító
+
 TABLA_OSZLOPOK = ('ok_id', 'lap', 'szam', 'fej', 'lap_sha256', 'proveniencia')
 KIVETEL_OSZLOPOK = ('ok_id', 'lap', 'db', 'dontes', 'szerkeszto_idezet', 'indok', 'osztaly', 'besorolta', 'jeloles',
                    'proveniencia')
@@ -98,6 +109,8 @@ LISTA_OSZLOPOK = ('lap', 'sor', 'ok_id', 'idezet')
 ALAP_UJRA_OSZLOPOK = ('ok_id', 'lap', 'szam_regi_mero', 'szam_uj_mero')
 
 LAPOK_KIADANDO = ('HAMART-001', 'ISTENTISZT-001')
+# F241 D112 (a D98 négy lapja helyett): a nulla-mérce a két kiadandó lapra szól (F4, a kivételtábla F7-e, F9, a --ki18-kapu).
+LAPOK_MERCE = LAPOK_KIADANDO
 MOTIVUMOK = 'adat/motivumok.tsv'
 NEM_GENERALHATO = 'NEM_GENERALHATO.tsv'          # a lapok mappájában
 KIMARADT_OSZLOPOK = ('lap', 'ok')
@@ -203,6 +216,70 @@ def valtozott_fajlok(root, alap, fej='HEAD'):
     if ki is None:
         raise GitHiba('a diff nem számolható: %s..%s' % (mb.strip(), fej))
     return [utvonal(x) for x in ki.split('\n') if x.strip()]
+
+
+def git_szoveg_pontos(root, ref, ut):
+    """A fájl tartalma a `ref` commitban, szigorú UTF-8 dekódolással (a két szöveg egyezése = bájtazonosság); None, ha
+    nem olvasható."""
+    try:
+        return subprocess.check_output(['git', 'cat-file', 'blob', '%s:%s' % (ref, ut)], cwd=root,
+                                       stderr=subprocess.DEVNULL).decode('utf-8')
+    except (subprocess.CalledProcessError, OSError, UnicodeDecodeError):
+        return None
+
+
+# ----------------------------------------------------------------------------- F1: számkiosztás-felmentés
+def _naplo_sorok(szoveg):
+    """A számkiosztási napló (helyőrző, végleges, dátum, forrás) sorai halmazként; None, ha a fejléc hibás."""
+    sorok = [tuple(m) for _n, m in tsv(szoveg)]
+    if not sorok or sorok[0] != SZAMNAPLO_OSZLOPOK:
+        return None
+    return {m for m in sorok[1:] if len(m) == len(SZAMNAPLO_OSZLOPOK)}
+
+
+def uj_szamparok(root, mert_fej):
+    """{helyőrző: végleges} az origin/main naplójának a mért fej óta felvett soraiból; a kétértelmű helyőrző kimarad.
+    None, ha az origin/main vagy a napló nem olvasható."""
+    fo = rev(root, SZAMNAPLO_REF)
+    if fo is None:
+        return None
+    mai = git_szoveg_pontos(root, fo, SZAMNAPLO)
+    regi = git_szoveg_pontos(root, mert_fej, SZAMNAPLO)
+    if mai is None or regi is None:
+        return None
+    mai, regi = _naplo_sorok(mai), _naplo_sorok(regi)
+    if mai is None or regi is None:
+        return None
+    jeloltek = {}
+    for m in mai - regi:
+        jeloltek.setdefault(m[0], set()).add(m[1])
+    return {h: next(iter(v)) for h, v in jeloltek.items() if len(v) == 1}
+
+
+def csak_szamkiosztas(root, ut, mert_fej, fej):
+    """Igaz, ha az `ut` lapbemenet mért fejbeli változata a lapra nem kerülő oszlopában a helyőrzőket végleges számra
+    cserélve bájtra azonos a fejbelivel. Minden kétség (nem listázott fájl, eltérő fejléc, olvashatatlan napló) hamis."""
+    if ut not in NEM_LAPRA_MEZOK:
+        return False
+    fejlec, oszlop = NEM_LAPRA_MEZOK[ut]
+    regi, uj = git_szoveg_pontos(root, mert_fej, ut), git_szoveg_pontos(root, fej, ut)
+    parok = uj_szamparok(root, mert_fej)
+    if regi is None or uj is None or not parok:
+        return False
+    sorok = regi.split('\n')
+    idx = None
+    for i, sor in enumerate(sorok):
+        if not sor or sor.startswith('#'):
+            continue
+        mezok = sor.split('\t')
+        if idx is None:     # az első adatsor a fejléc; az oszlopot név szerint keressük
+            if tuple(mezok[:-1] + [mezok[-1].rstrip('\r')]) != fejlec:
+                return False
+            idx = fejlec.index(oszlop)
+        elif len(mezok) == len(fejlec):
+            mezok[idx] = HELYORZO_RX.sub(lambda m: parok.get(m.group(0), m.group(0)), mezok[idx])
+            sorok[i] = '\t'.join(mezok)
+    return idx is not None and '\n'.join(sorok) == uj
 
 
 # ----------------------------------------------------------------------------- fájlok
@@ -370,8 +447,10 @@ def _importok(szoveg):
     return ki
 
 
-def import_lezart(root):
-    """Az `eszkozok/` alatti .py fájlok, amelyeket a lapkód (közvetlenül vagy áttételesen) importál, a lapkóddal együtt."""
+def import_lezart(root, kezdo_e=None):
+    """Az `eszkozok/` alatti .py fájlok, amelyeket a lapkód (közvetlenül vagy áttételesen) importál, a lapkóddal együtt.
+    `kezdo_e(út)`: más kezdőhalmaz (F241-KI26.1: a javítóréteg-kapu az olvasót is innen indítja); alap: `lapkod_e`."""
+    kezdo_e = kezdo_e or lapkod_e
     eszk = os.path.join(root, 'eszkozok')
     kezdo = []
     for d, _al, fs in os.walk(eszk):
@@ -379,7 +458,7 @@ def import_lezart(root):
             continue
         for f in fs:
             ut = _relut(root, os.path.join(d, f))
-            if lapkod_e(ut):
+            if kezdo_e(ut):
                 kezdo.append(ut)
     latott, sor = set(kezdo), list(kezdo)
     while sor:
@@ -719,9 +798,9 @@ def kivetel_ertelmez(szoveg, dt_ismert=None):
         if d['ok_id'] not in OKOK:
             hibak.append(('F7', n, 'ismeretlen ok: %r' % d['ok_id']))
             jo = False
-        if d['lap'] not in LAPOK_KIADANDO:
-            hibak.append(('F7', n, 'kivétel csak a kiadandó lapra (%s) állhat, nem %r: a többi lapon a szám nem nőhet, '
-                                   'kivétellel sem' % (', '.join(LAPOK_KIADANDO), d['lap'])))
+        if d['lap'] not in LAPOK_MERCE:
+            hibak.append(('F7', n, 'kivétel csak a nulla-mérce lapjaira (%s) állhat, nem %r: a többi lapon a szám nem nőhet, '
+                                   'kivétellel sem' % (', '.join(LAPOK_MERCE), d['lap'])))
             jo = False
         if not re.fullmatch(r'[1-9][0-9]*', d['db']):
             hibak.append(('F7', n, 'a `db` pozitív egész kell legyen (a kivétel nem nulla), nem %r' % d['db']))
@@ -1078,6 +1157,11 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             b('F1', TABLA, 0, 'a mért fej óta a diff nem számolható')
         else:
             uj = [f for f in d.split('\n') if f.strip() and (lapbemenet_e(f.strip(), lb) or mero_e(f.strip()))]
+            felmentett = [f for f in uj if csak_szamkiosztas(root, utvonal(f), tabla_fej, fej_hash)]
+            if felmentett:
+                print('F1: számkiosztás miatt felmentve (csak a lapra nem kerülő proveniencia-oszlop helyőrzői cserélődtek, '
+                      'origin/main naplója szerint): %s' % ', '.join(felmentett))
+                uj = [f for f in uj if f not in felmentett]
             if uj:
                 b('F1', TABLA, 0, 'a mért fej (%s) óta lapbemenet vagy mérő változott (%s%s): újramérés kell. Kijárat: %s'
                   % (tabla_fej[:7], ', '.join(uj[:3]), ', …' if len(uj) > 3 else '', KIJARAT))
@@ -1121,9 +1205,16 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             allapot[(o, l)] = 'KIVÉTEL'
         else:
             allapot[(o, l)] = 'NYITOTT'
-            if o in kesz and l in LAPOK_KIADANDO:
-                b('F4', TABLA, n, 'a kész ok (%s) a kiadandó %s lapon %d találatot mutat%s' % (
+            if o in kesz and l in LAPOK_MERCE:
+                b('F4', TABLA, n, 'a kész ok (%s) a nulla-mércés %s lapon %d találatot mutat%s' % (
                     o, l, szam, ', több, mint a kivétel (%s)' % k[1]['db'] if k else ', és nincs rá kivétel'))
+
+    # a KI18 előtt a mérce minden lapja mért (a ki nem mért lap nem 0)
+    if ki18:
+        for l in LAPOK_MERCE:
+            if l not in mertek:
+                b('F4', TABLA, 0, 'a nulla-mércés %s lap nincs mérve (kimaradt vagy nincs a motívumok közt): a „nem tudom” '
+                                  'nem zöld' % l)
 
     # F8/F9 (KI16-K): a mérés hatóköre és a kivétel jelölése
     if ki18:
@@ -1438,7 +1529,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='F241-KI16.4: a lapszintű hibaszám kapuja (E56).')
     mod = ap.add_mutually_exclusive_group(required=True)
     mod.add_argument('--kapu', action='store_true', help='a hét bukási feltétel (terv 5. pont)')
-    mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: a két kiadandó lapon mind a 14 ok 0 vagy igazolt, jelölt kivétel, teljes hatókörű méréssel')
+    mod.add_argument('--ki18-kapu', action='store_true', help='a KI18 előfeltétele: a nulla-mérce két lapján mind a 14 ok 0 vagy igazolt, jelölt kivétel, teljes hatókörű méréssel')
     mod.add_argument('--meres', action='store_true', help='minden generálható lap mérése; írja a táblát, a találatlistát és a kimaradt-listát')
     mod.add_argument('--generalj', action='store_true', help='a HEAD minden motívumának lapja az --elonezet-gyoker mappába (lapgen, 3–4 GB)')
     mod.add_argument('--alap-ujramer', action='store_true', help='F3 mérőváltozásnál: az alap lapjainak újramérése a fej mérőjével')

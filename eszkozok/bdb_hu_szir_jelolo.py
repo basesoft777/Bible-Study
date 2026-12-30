@@ -10,16 +10,15 @@ szóként álló „Arabic”-féle alakok nélkül) csak akkor kap jelölőt, h
 sorozatával (`bdb_rokon_kieses.en_seq`); ekkor minden nyelvnév után, ahol az angol jelölt és a magyar nem, „ […]” áll;
 a forrás saját üres „[]” zárójele érintetlen marad. Ahol a sorozat nem egyezik (a fordító a nyelvnevet is elhagyta), nincs javítás: a sor
 a listán marad, a hely a Sefaria-körre vár.
-A `forras_hash` nem változik (az angol forrás ugyanaz), csak a `forditas_hu`.
+F241-KI23.9: az angol pár a gondozott `adat/bdb_szakaszok.tsv` (a nyers TSV archívum). Az `--ir` ág kivezetve: megáll; a
+javítás a közös beolvasztóval megy (eszkozok/beolvaszto/beolvaszt.py).
 
-    python eszkozok/bdb_hu_szir_jelolo.py        # száraz
-    python eszkozok/bdb_hu_szir_jelolo.py --ir   # adat/forditasok.tsv + bdb_szakasz_hu.tsv újragenerálás
-I/O: split('\t') / '\t'.join (csv modul nélkül); írás előtt sor-összevetés.
+    python eszkozok/bdb_hu_szir_jelolo.py        # mérés (írás nincs)
+I/O: split('\t') (csv modul nélkül).
 """
 import argparse
 import os
 import re
-import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -28,7 +27,7 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bdb_jelolt'))
+import bdb_konyvketto_javit as KK  # noqa: E402
 import bdb_rokon_kieses as R  # noqa: E402
 
 NEV = re.compile(r'(?<![\w^.-])(?:ó-|észak-|új)?(arab|etióp|szír)([a-záéíóöőúüű]*)(?![\w-])', re.I)
@@ -52,54 +51,55 @@ def jelol(hu, en_seq):
     return uj, db
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--ir', action='store_true')
-    a = ap.parse_args()
-    import szakasz_bemenet as sb
-    tsv = {s.split('\t')[0]: s.split('\t')[2] for s in R.tsv_sorok()[1:] if s}
-    fsor = R.ford_sorok()
-    fej = next(s for s in fsor if s.startswith('szotar\t')).split('\t')
+def angol_parok(sorok):
+    """A gondozott szövegből: {(strong, `sz<n>` vagy 'teljes'): angol szöveg}; `sorok`: (strong, sorszám, szöveg)."""
+    ki, egesz = {}, {}
+    for st, n, t in sorok:
+        ki[st, 'sz%s' % n] = t
+        egesz.setdefault(st, []).append((int(n), t))
+    for st, v in egesz.items():
+        ki[st, 'teljes'] = ' '.join(t for _n, t in sorted(v))
+    return ki
+
+
+def meres(ford, parok):
+    """(a javítható sorok [(strong, szakasz, új szöveg, beszúrás-darab)], a nem egyeztethetők [(strong, szakasz)]).
+    `ford`: a forditasok.tsv sorai (fejléccel)."""
+    fej = next(s for s in ford if s.startswith('szotar\t')).rstrip('\r').split('\t')
     ix = {n: i for i, n in enumerate(fej)}
-    szak, valt, marad, db_ossz = {}, 0, [], 0
-    uj_sorok = list(fsor)
-    for i, s in enumerate(fsor):
+    javithato, marad = [], []
+    for s in ford:
         if not s.startswith('BDB\t'):
             continue
-        p = s.split('\t')
+        p = s.rstrip('\r').split('\t')
         if p[ix['allapot']] == 'elavult':
             continue
         st, j = p[ix['strong']], p[ix['jelentes_szam']]
         if not (j.startswith('sz') or j == 'teljes'):
             continue          # jelentés-szintű sor (2.c, 3 …): az angol párja nem a teljes szócikk, a mérés műterméke
-        if j.startswith('sz'):
-            if st not in szak:
-                szak[st] = {'sz%d' % x['sorszam']: x['szoveg'] for x in (sb.szakaszok(st) or [])}
-            en = szak[st].get(j, '')
-        else:
-            en = tsv.get(st, '')
-        seq = R.en_seq(en)
+        seq = R.en_seq(parok.get((st, j), ''))
         if sum(1 for _n, jl in seq if jl) <= p[ix['forditas_hu']].count(R.JELOLO):
             continue
         r = jelol(p[ix['forditas_hu']], seq)
         if r is None:
             marad.append((st, j))
-            continue
-        p[ix['forditas_hu']] = r[0]
-        uj_sorok[i] = '\t'.join(p)
-        valt += 1
-        db_ossz += r[1]
-    print('javított sor: %d (beszúrt jelölő %d); nincs javítás (a nyelvnév-sorozat nem egyezik): %d %s' % (valt, db_ossz, len(marad), marad))
-    if not a.ir:
-        return
-    if len(uj_sorok) != len(fsor) or any(x != y and x.split('\t')[:5] != y.split('\t')[:5] for x, y in zip(fsor, uj_sorok)):
-        sys.exit('kulcs- vagy sorszám-eltérés; nem írom')
-    with open(R.FORD, 'w', encoding='utf-8', newline='') as f:
-        f.write('\n'.join(uj_sorok))
-    r = subprocess.run([sys.executable, os.path.join(R.GYOKER, 'eszkozok', 'bdb_jelolt', 'hu_illeszt.py'), '--ts', R.HU_ILLESZT_TS],
-                       cwd=R.GYOKER, capture_output=True, text=True, encoding='utf-8')
-    if r.returncode:
-        sys.exit('hu_illeszt hiba:\n%s' % r.stderr[-2000:])
+        else:
+            javithato.append((st, j, r[0], r[1]))
+    return javithato, marad
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--ir', action='store_true', help='kivezetve: megáll, a javítás helyét megnevezve')
+    a = ap.parse_args()
+    if a.ir:
+        KK.ir_tiltas('bdb_hu_szir_jelolo.py')
+    with open(os.path.join(R.GYOKER, 'adat', 'forditasok.tsv'), encoding='utf-8', newline='') as f:
+        ford = f.read().split('\n')
+    javithato, marad = meres(ford, angol_parok(KK.gondozott_sorok()))
+    print('javítható sor: %d (beszúrandó jelölő %d): %s' % (len(javithato), sum(x[3] for x in javithato),
+                                                         [x[:2] for x in javithato]))
+    print('nincs javítás (a nyelvnév-sorozat nem egyezik): %d %s' % (len(marad), marad))
 
 
 if __name__ == '__main__':

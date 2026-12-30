@@ -1,0 +1,4 @@
+# fej=640fa1e83a57a724f598ec36f91edc54330a51e9 | scope=ISTENTISZT-001, TEREMT-001, ANTROP-001, HAMART-001 | forras=python eszkozok/lap_hibaszam.py --meres (eszkozok/ki16_szamlalo/{generator,adat,proza}.py) | ts=2026-12-29T21:33:45Z
+lap	sor	ok_id	idezet
+ISTENTISZT-001	824	BDB-VERSHIV	שִׁמְךָ‎ 1Móz 32:8
+ISTENTISZT-001	1048	USZ-ONOMA	- **név** (16) — nevét, nevén: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz

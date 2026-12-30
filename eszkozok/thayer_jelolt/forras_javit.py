@@ -16,6 +16,8 @@ Egy sor = egy lyuk (`hiba = tsv_szovegvesztes`). Feltétel (`allapot = javitva`)
   3. a beszúrással a Strong illesztése `egyezik` (`bont.illeszt_javitassal`), a beszúrás egy sor belsejébe esik, és a javított
      sor szövege (szóközök nélkül, `jel`-lel) = a lexikonbekezdés sima szövege (szóközök nélkül).
 Ha bármelyik nem teljesül: `jelolt_marad` (nincs javítás, a sor indoka a hibát mondja; a bontó `reszleges`-t ír).
+A `BEOLVASZTOTT` kulcsú lyuk szövege a `thayer_szakaszok.tsv`-be olvadt (F241-KI23.4): a sor `beolvasztva`, a
+`javitott_alak` a szakaszba írt szóközös alak (napló: naplok/BEOLVASZTAS/thayer/naplo.tsv); a szakasznézet nem szúrja be.
 
   python eszkozok/thayer_jelolt/forras_javit.py [--ts NAP] [--ellenoriz]
 TSV: split('\\t') / '\\t'.join, csv modul nélkül.
@@ -57,6 +59,27 @@ def nows(s):
     return WS.sub('', s)
 
 
+# a szakasztáblába beolvasztott lyukak (F241-KI23.4): (Strong, sorszám)
+BEOLVASZTOTT = frozenset((
+    ('G0260', '4'), ('G0575', '13'), ('G0846', '23'), ('G1100', '4'), ('G1909', '49'), ('G2675', '5'), ('G3536', '2'),
+    ('G3563', '4'), ('G4151', '6'), ('G4404', '2'), ('G4405', '4'), ('G4406', '4'), ('G4407', '2'), ('G5132', '5'),
+    ('G5567', '4')))
+
+
+# a `Thayer_teljes.tsv` név szerint javított szócikkei: az eltérésük a lexikontól szándékos javítás, nem lyuk (DT-F241dlz 11.)
+TSV_JAVITVA = {'G2671': 'a szórend és az ἀρά ékezete javítva (naplok/BEOLVASZTAS/ketlap/naplo.tsv)'}
+
+
+def elnyelt_szoveg(d):
+    """Az indok toldata: a lexikon címkét nem nyitó „<” jele mögötti sima szöveg, amelyet a TSV-konverzió címkének vett és eldobott; a
+    beszúrásban benne áll (`bont.CSUPASZ`, F241-KI23.26)."""
+    elnyelt = [' '.join(d[m.end():].split('<', 1)[0].split()) for m in bont.CSUPASZ.finditer(d)]
+    if not elnyelt:
+        return ''
+    return '; a „<” jel mögötti, a konverzióban eldobott sima szöveg is a beszúrásban áll (%d hely): %s' % (
+        len(elnyelt), ', '.join('„%s”' % x if x else '(csak szóköz)' for x in elnyelt))
+
+
 def lyuk(sp, topic, d, tsv_szoveg, ts):
     """Egy `reszleges` Strong javítósora (dict), a modul docstringjének 1–3. feltétele szerint."""
     prov = 'scope=%s | forras=thayer_jelolt/forras_javit.py (fejléc) | ts=%s' % (sp, ts)
@@ -71,6 +94,9 @@ def lyuk(sp, topic, d, tsv_szoveg, ts):
         ures['indok'] = 'a lexikon és a TSV eltérése nem egyetlen törlés (%d művelet)' % len(ops)
         return ures
     _, a1, a2, b1, _ = ops[0]
+    # azonos jel a lyuk két szélén (G4406: „πρωι[), early … Rain])), Jam”): a lyuk a lehető legkorábbi helyen kezdődik
+    while a1 and b1 and L[a1 - 1] == L[a2 - 1]:
+        a1, a2, b1 = a1 - 1, a2 - 1, b1 - 1
     cum = [0]
     for x in darabok:
         cum.append(cum[-1] + len(x))
@@ -98,8 +124,8 @@ def lyuk(sp, topic, d, tsv_szoveg, ts):
             'elotte': sor[max(0, p - KORNYEZET):p], 'javitott_alak': al, 'utana': sor[p:p + KORNYEZET], 'hossz': str(len(nows(al))),
             'allapot': 'javitva',
             'indok': 'a TSV a lexikon %s#%d bekezdéséből %d karaktert (szóközök nélkül) veszít, egyetlen törlésként; a beszúrással '
-                     'a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkék nélküli szövege'
-                     % (topic, k + 1, len(nows(al))),
+                     'a Strong illesztése egyezik, és a sor szövege (szóközök nélkül) = a lexikonbekezdés címkeszűrt szövege'
+                     % (topic, k + 1, len(nows(al))) + elnyelt_szoveg(d),
             'proveniencia': prov}
 
 
@@ -108,12 +134,15 @@ def general(ts):
     tsv = bont.tsv_beolvas()
     ki = []
     for sp, (topic, d) in lex.items():
-        if sp not in tsv:
+        if sp not in tsv or sp in TSV_JAVITVA:
             continue
         kat, _ = bont.illeszt(bont.szerkezet(d), tsv[sp])
         if kat != 'reszleges':
             continue
         r = lyuk(sp, topic, d, tsv[sp], ts)
+        if r['allapot'] == 'javitva' and (sp, r['sorszam']) in BEOLVASZTOTT:
+            r['allapot'] = 'beolvasztva'
+            r['indok'] += '; a szöveg a thayer_szakaszok.tsv-be olvadt (F241-KI23.4, F241-KI23.26)'
         for m in FEJLEC:
             if '\t' in r[m] or '\n' in r[m]:
                 raise ValueError('tab/sortörés: %s %s' % (sp, m))
@@ -138,8 +167,8 @@ def main():
     a = ap.parse_args()
     ts = a.ts or (bont.fajl_ts(KI_UT) if a.ellenoriz and os.path.exists(KI_UT) else None) or datetime.date.today().isoformat()
     sorok = general(ts)
-    jav = [r for r in sorok if r['allapot'] == 'javitva']
-    print('lyuk: %d; javitva: %d (%d karakter szóközök nélkül); jelolt_marad: %d'
+    jav = [r for r in sorok if r['allapot'] in ('javitva', 'beolvasztva')]
+    print('lyuk: %d; javitva/beolvasztva: %d (%d karakter szóközök nélkül); jelolt_marad: %d'
           % (len(sorok), len(jav), sum(int(r['hossz']) for r in jav), len(sorok) - len(jav)))
     for r in sorok:
         print('  %s #%s %s %s' % (r['strong'], r['sorszam'], r['allapot'], r['hossz'] or r['indok']))

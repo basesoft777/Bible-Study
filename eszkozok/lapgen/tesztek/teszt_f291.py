@@ -61,7 +61,7 @@ class SeceKiejtes(unittest.TestCase):
         def tablaban(_x):
             raise AssertionError('a motívum szavánál a szólista alakja nem kerülhet a táblába')
         fake = SimpleNamespace(
-            sece=SimpleNamespace(megfelelok=lambda strong: ('ἐπικαλέομαι',)),
+            sece=SimpleNamespace(megfelelok=lambda strong: ('ἐπικαλέομαι',), kivetel=lambda strong: None),
             parosul=lambda alak, masik: (g,), sajat=frozenset((g,)),
             f=SimpleNamespace(szo=lambda st: motszo if st == g else SimpleNamespace(alak='קָרָא', kiejtes='kárá'),
                               tablaban=tablaban, versek=(), jelentes=lambda st: 'j',

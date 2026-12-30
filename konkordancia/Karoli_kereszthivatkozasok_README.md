@@ -70,7 +70,7 @@ nyitott, tényleges összevetéssel eldöntendő kérdés.
 |---|---|
 | Feldolgozott versek (teljes Biblia) | 31 168 |
 | Versek, amikhez van kereszthivatkozás | 19 817 |
-| Generált sorok (= összes kereszthivatkozás) | 32 407 |
+| Generált sorok (= összes kereszthivatkozás) | 32 407 (a KI23.3 rövidítése óta a táblában 23 979) |
 | Fájlméret | ~1,1 MB |
 
 **Validáció — Gen.1.1:** pontosan **8** kereszthivatkozás generálódott, számjegyre
@@ -88,13 +88,19 @@ fájlból — nincs üres sor.
 
 ## Forráshiba: másolt jegyzet-listák (N-F156a, 2026-11-02)
 
-A tábla a forrás XML-hez **hű**: az `eszkozok/karoli_kh_osis_konverzio.py` (a fenti módszer újraírása) a HunKar
-commit `0e244494dd190e4a6b132c1afddfa307e73792f8` `hunkaroli_rev.osis.xml`-jéből mind a 32 407 sort a jelenlegi táblával soronként
+A generált (nyers) tábla a forrás XML-hez **hű**: az `eszkozok/karoli_kh_osis_konverzio.py` (a fenti módszer újraírása) a HunKar
+commit `0e244494dd190e4a6b132c1afddfa307e73792f8` `hunkaroli_rev.osis.xml`-jéből mind a 32 407 sort a nyers táblával soronként
 azonosan állítja elő (0 eltérés). A hiba a **forrásban** van: sok vershez a jegyzet másik vers listáját hordozza (pl. `Act.2.18`–`2.47`
-= `Act.7.5`–`7.34` listái). Az eredeti, helyes listák ebből a forrásból nem nyerhetők vissza, ezért a főtábla változatlan (nyers-hű), a
+= `Act.7.5`–`7.34` listái). Az eredeti, helyes listák ebből a forrásból nem nyerhetők vissza, ezért a főtábla akkor változatlan maradt (nyers-hű), a
 gyanús forrásversek a `Karoli_kereszthivatkozasok_gyanus.tsv`-ben állnak (`eszkozok/karoli_kh_gyanus_general.py`; osztály `blokk`:
 konstans eltolású másolat-blokk, a legerősebb bizonyíték; `egyedi`: nagyobb hamis-pozitív kockázat). **A fogyasztók a gyanús
 forrásverseket kihagyják** (`eszkozok/karoli_kh_szuro.py`). Jelentés: `naplok/N_F156a_jelentes.md`.
+
+**Frissítés (KI23.3): a főtábla rövidült.** A MEK 00161 által meg nem erősített sorok kikerültek, a megerősített MEK-sorok
+bekerültek: a `Karoli_kereszthivatkozasok.tsv` ma 23 979 sor (13 132 forrásvers), a változás soronként visszavonható
+(`naplok/BEOLVASZTAS/karoli_kh/naplo.tsv`). A nyers HunKar-tábla a git-objektumból olvasható
+(`eszkozok/karoli_kh_mek.py` `hunkar_nyers`, SHA-256-tal ellenőrizve; teljes git-történet kell hozzá); a másolt
+jegyzet-listákat mérő eszközök ezt olvassák.
 
 **Frissítés (F177, 2026-11-09): a karantén megszűnt.** A fogyasztók a MEK 00161 kiadással összevetett, háromszintű
 `konkordancia/Karoli_KH_javitott.tsv`-ből szűrnek (`eszkozok/karoli_kh_szuro.py`: a `megerositett` szint jut át, a `kiesik` és

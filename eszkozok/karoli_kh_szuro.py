@@ -3,8 +3,10 @@
 """
 karoli_kh_szuro.py -- a Károli-KH fogyasztók közös szűrője (N-F156a, DT-F156q; F177-től a javított táblából).
 
-A `konkordancia/Karoli_kereszthivatkozasok.tsv` a forráshoz hű (nyers) tábla, de a forrásverseinek egy része másik vers
-listáját hordozta (N-F156a). Az F177 óta a MEK 00161 kiadással mint második tanúval összevetett, háromszintű
+A `konkordancia/Karoli_kereszthivatkozasok.tsv` a 241 KI23.3 óta nem a forráshoz hű (nyers) tábla: a nem megerősített és a
+kettőzött sorok törölve, a csak a MEK-ben álló megerősített sorok beszúrva (visszavonható napló:
+`naplok/BEOLVASZTAS/karoli_kh/`). A nyers HunKar-tábla git-objektum (`karoli_kh_mek.HUNKAR_BLOB`); forrásverseinek egy része
+másik vers listáját hordozta (N-F156a). Az F177 óta a MEK 00161 kiadással mint második tanúval összevetett, háromszintű
 `konkordancia/Karoli_KH_javitott.tsv` az irányadó: a fogyasztók ezen a modulon át csak a `megerositett` szintű sort
 veszik át; a `kiesik` és a `jelolt` nem jut a lapra / az indexbe (a `jelolt` a jelöltlistán marad).
 

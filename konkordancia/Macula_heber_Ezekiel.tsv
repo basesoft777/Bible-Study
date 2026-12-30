@@ -5420,7 +5420,7 @@ o260120080041	EZK 12:8!4	Ez 12:8	identitas	rendben	אֵלַ֖	אֶל	H0413	0413	
 o260120080042	EZK 12:8!4	Ez 12:8	identitas	rendben	י	הוּא		2967a	javaslat:funkcio_kod	Sp1cs	suffix	me	με	G3165	με	
 o260120080051	EZK 12:8!5	Ez 12:8	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o260120080051ה	EZK 12:8!5	Ez 12:8	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o260120080052	EZK 12:8!5	Ez 12:8	identitas	rendben	בֹּ֥קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o260120080052	EZK 12:8!5	Ez 12:8	identitas	rendben	בֹּ֥קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o260120080061	EZK 12:8!6	Ez 12:8	identitas	rendben	לֵ	לְ		3807a	javaslat:funkcio_kod	R	preposition	(cmp)				
 o260120080062	EZK 12:8!6	Ez 12:8	identitas	rendben	אמֹֽר	אָמַר	H0559	0559	igen	Vqc	verb		λέγων	G3004	λέγων	
 o260120090011	EZK 12:9!1	Ez 12:9	identitas	rendben	בֶּן	בֵּן	H1121	1121	igen	Ncmsc	noun	O.son	υἱὲ	G5207	υἱὲ	
@@ -14073,7 +14073,7 @@ o260240180031	EZK 24:18!3	Ez 24:18	identitas	rendben	הָ	הַ		1886a	javaslat:f
 o260240180032	EZK 24:18!3	Ez 24:18	identitas	rendben	עָם֙	עַם	H5971	5971	igen	Ncmsa	noun	people	λαὸν	G2992	λαὸν	
 o260240180041	EZK 24:18!4	Ez 24:18	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o260240180041ה	EZK 24:18!4	Ez 24:18	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o260240180042	EZK 24:18!4	Ez 24:18	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o260240180042	EZK 24:18!4	Ez 24:18	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o260240180051	EZK 24:18!5	Ez 24:18	identitas	rendben	וַ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o260240180052	EZK 24:18!5	Ez 24:18	identitas	rendben	תָּ֥מָת	מוּת	H4191	4191	igen	Vqw3fs	verb	she.died	ἀπέθανεν	G0599	ἀπέθανεν	
 o260240180061	EZK 24:18!6	Ez 24:18	identitas	rendben	אִשְׁתִּ֖	אִשָּׁה	H0802	0802	igen	Ncfsc	noun	wife	γυνή	G1135	γυνή	
@@ -14085,7 +14085,7 @@ o260240180081	EZK 24:18!8	Ez 24:18	identitas	rendben	וָ	וְ		2050b	javaslat:f
 o260240180082	EZK 24:18!8	Ez 24:18	identitas	rendben	אַ֥עַשׂ	עָשָׂה	H6213	6213	igen	Vqw1cs	verb	I.did	ἐποίησα	G4160	ἐποίησα	
 o260240180091	EZK 24:18!9	Ez 24:18	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o260240180091ה	EZK 24:18!9	Ez 24:18	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o260240180092	EZK 24:18!9	Ez 24:18	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o260240180092	EZK 24:18!9	Ez 24:18	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o260240180101	EZK 24:18!10	Ez 24:18	identitas	rendben	כַּ	כְּ		3509a	javaslat:funkcio_kod	R	preposition	just	ὃν	G3739	ὃν	
 o260240180102	EZK 24:18!10	Ez 24:18	identitas	rendben	אֲשֶׁ֥ר	אֲשֶׁר	H0834	0834	igen	Tr	particle	as	τρόπον	G5158	τρόπον	
 o260240180111	EZK 24:18!11	Ez 24:18	identitas	rendben	צֻוֵּֽיתִי	צָוָה	H6680	6680	igen	VPp1cs	verb	I.had.been.commanded				

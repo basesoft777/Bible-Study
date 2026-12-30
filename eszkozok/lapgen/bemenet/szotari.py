@@ -131,7 +131,7 @@ def _anomalia_strongok(nyers_ertek):
     return ki
 
 
-def b31_domenek(b):
+def b31_domenek(b):  # ok: NINCS
     """B31 — a szemantikai domének (a héber és a görög UBS-szótár doménjei) és az elemzetlen bejegyzések."""
     def betolt():
         heber_ut, gorog_ut, anomalia_ut = b._utvonalak('B31')
@@ -180,7 +180,7 @@ class LxxParok:
         return self._b.belso('B36', 'proveniencia', nyers) if nyers is not None else None
 
 
-    def proveniencia_szo_nelkul(self, strong):
+    def proveniencia_szo_nelkul(self, strong):  # ok: NINCS
         """A proveniencia-sor a `heber_strong=` tag nélkül (a régi 4.6 a szót kivágta), megjegyzésbe való
         proveniencia-szövegként; None, ha nincs sor."""
         nyers = self._proveniencia.get(strong.kod)
@@ -295,8 +295,14 @@ def nfc(szoveg):
 class Sece:
     """A kétnyelvű szótár (SECE): szavanként a másik nyelvi megfelelők listája, és a szócikkek címszavai."""
 
-    def __init__(self, b, megfelelok, cimszavak, alsorok):
+    def __init__(self, b, megfelelok, cimszavak, alsorok, kivetelek=None):
         self._b, self._megfelelok, self.cimszavak, self.alsorok = b, megfelelok, cimszavak, alsorok
+        self._kivetelek = kivetelek or {}
+
+    def kivetel(self, strong):
+        """(a forrás listájának elemszáma, a javítás által kivett elemek száma) a szóra, ha a javítás (B82, üres
+        javított alak) vett ki elemet; különben None (DT-F241dno, 3.)."""
+        return self._kivetelek.get(strong.kod)
 
     def alsor(self, gorog_strong, heber_strong):
         """Forrásolt G–H → B15 alsor-kapcsolat; hiányzó kapcsolatnál None, default fallback marad."""
@@ -314,8 +320,10 @@ class Sece:
 def sece_javitas_ertelmez(szoveg):
     """A SECE-javítótábla (SEMA 2.95) szövegéből {(Strong, a forrás alakja): a javított alak}. Tiszta függvény (fájlt
     nem nyit): a lapgen a B82-n át, a folt-számláló a tábla saját olvasásával hívja. A `#`-sorok és az üres sorok
-    kimaradnak; a mezők `split('\\t')`-vel, változatlanul (a kulcs a SECE-listaelem pontos alakja). Hibás fejléc,
-    mezőszám, Strong-szám, üres vagy azonos alak, üres indoklás, hibás proveniencia és ismétlődő kulcs: BemenetHiba."""
+    kimaradnak; a mezők `split('\\t')`-vel, változatlanul (a kulcs a SECE-listaelem pontos alakja). Az üres
+    `javitott_alak` kivétel: az elem a listából kimarad (DT-F241dnm, #21), ezért ilyenkor is kötelező az indoklás. Hibás
+    fejléc, mezőszám, Strong-szám, üres forrásalak, azonos vagy szóközzel szegélyezett alak, üres indoklás, hibás
+    proveniencia és ismétlődő kulcs: BemenetHiba."""
     fejlec, ki = None, {}
     for n, sor in enumerate(szoveg.split('\n'), 1):
         sor = sor.rstrip('\r')
@@ -332,8 +340,8 @@ def sece_javitas_ertelmez(szoveg):
         strong, forras_alak, javitott, indoklas, proveniencia = mezok
         if not _SECE_JAVITAS_STRONG_RX.match(strong):
             raise BemenetHiba('B82 %d. sor: hibás Strong-szám: %r' % (n, strong))
-        if not forras_alak or forras_alak != forras_alak.strip() or not javitott or javitott != javitott.strip():
-            raise BemenetHiba('B82 %d. sor: üres vagy szóközzel kezdődő/végződő alak: %r' % (n, sor))
+        if not forras_alak or forras_alak != forras_alak.strip() or javitott != javitott.strip():
+            raise BemenetHiba('B82 %d. sor: üres forrásalak, vagy szóközzel kezdődő/végződő alak: %r' % (n, sor))
         if forras_alak == javitott:
             raise BemenetHiba('B82 %d. sor: a javított alak azonos a forrás alakjával: %r' % (n, sor))
         if not indoklas.strip():
@@ -447,15 +455,16 @@ def pontcim_itelet_ertelmez(szoveg):
 
 
 def b82_sece_javitas(b):
-    """B82 — a SECE szólistájának forráshibái: {(Strong, a forrás alakja): a javított alak} (SEMA 2.95)."""
+    """B82 — a SECE szólistájának forráshibái: {(Strong, a forrás alakja): a javított alak; üres: az elem kimarad}
+    (SEMA 2.95)."""
     return b.egyszer('B82', lambda: sece_javitas_ertelmez(b._szoveg('B82')))
 
 
-def b28_sece(b):
+def b28_sece(b):  # ok: NINCS
     """B28 — a kétnyelvű szótár (SECE) görög és héber kötete: a görög szócikk `Hebrew:`, a héber szócikk `Greek:`
     mezőjének szólistája, és a szócikkek címszava (a szócikk szövegének eleje az első zárójelig)."""
     def betolt():
-        megfelelok, cimszavak = {}, []
+        megfelelok, cimszavak, kivetelek = {}, [], {}
         javitas = b82_sece_javitas(b)
         for utvonal in b._utvonalak('B28'):
             tabla = b._tabla('B28', utvonal=utvonal, oszlopok=_SECE_OSZLOPOK)
@@ -466,14 +475,20 @@ def b28_sece(b):
                 if not m:
                     continue
                 lista = []
-                for elem in m.group(1).split(','):
-                    elem = javitas.get((sor[st], elem.strip()), elem.strip())
-                    if elem and elem not in lista:
+                forras = [e.strip() for e in m.group(1).split(',') if e.strip()]
+                kivett = 0
+                for nyers in forras:
+                    elem = javitas.get((sor[st], nyers), nyers)
+                    if not elem:
+                        kivett += 1
+                    elif elem not in lista:
                         lista.append(elem)
+                if kivett:
+                    kivetelek[sor[st]] = (len(forras), kivett)
                 if lista:
                     megfelelok[sor[st]] = tuple(lista)
         alsorok = b81_sece_homonim_alsor(b)
-        return Sece(b, megfelelok, tuple(cimszavak), alsorok)
+        return Sece(b, megfelelok, tuple(cimszavak), alsorok, kivetelek)
     return b.egyszer('B28', betolt)
 
 

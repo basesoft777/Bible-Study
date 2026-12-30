@@ -1,0 +1,242 @@
+From 26dba007dac90bab6f8066adf8501f6beb26c206 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 16:05:48 +0100
+Subject: [PATCH 10/13] =?UTF-8?q?F241-KI23.4:=20a=20hi=C3=A1nyjel=20magyar?=
+ =?UTF-8?q?=C3=A1zata=20a=20Thayer-sz=C3=B3cikk=20v=C3=A9g=C3=A9n=20a=20ci?=
+ =?UTF-8?q?kkben=20=C3=A9s=20az=20olvas=C3=B3ban=20(72=20sz=C3=B3cikk),=20?=
+ =?UTF-8?q?saj=C3=A1t=20tesztekkel?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ adat/lapgen_sablonok.tsv                         |  1 +
+ eszkozok/lapgen/bemenet/kartya_lap.py            |  4 +-
+ eszkozok/lapgen/bemenet/thayer_versszam.py       |  6 +++
+ eszkozok/lapgen/megjelenites/md/kartya.py        |  3 ++
+ eszkozok/lapgen/szamitas/kartya.py               |  3 +-
+ eszkozok/lapgen/tesztek/teszt_thayer_versszam.py | 17 ++++++++
+ eszkozok/olvaso_szerver/blokkok.py               |  3 ++
+ eszkozok/olvaso_szerver/konfig/feliratok.tsv     |  1 +
+ eszkozok/olvaso_szerver/teszt_thayer_hianyjel.py | 51 ++++++++++++++++++++++++
+ 9 files changed, 87 insertions(+), 2 deletions(-)
+ create mode 100644 eszkozok/olvaso_szerver/teszt_thayer_hianyjel.py
+
+diff --git a/adat/lapgen_sablonok.tsv b/adat/lapgen_sablonok.tsv
+index eea3e82ed590e00f242836f130fc3ef17f651aad..2b9aee49c11acfcd90c05e836c3e2892995188c7 100644
+--- a/adat/lapgen_sablonok.tsv
++++ b/adat/lapgen_sablonok.tsv
+@@ -553,6 +553,7 @@ s4.p2.olv.sor.csak_parhuzam	- {jel} — a szótár csak párhuzamot közöl	jel:
+ s4.p2.olv.sor.forditasra_var	- {jel} — *(magyar fordítás nélkül)*	jel:lathato	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+ s4.p2.pont.fej_eleje	a szócikk eleje — {glossza}	glossza:lathato	4.2	bdb_olvasoi_reteg (F187)	-
+ s4.p2.app.thayer_forras	*A magyar szöveg a Thayer-szótár szakaszonkénti fordításából (a lexikon fordítástáblája; szerkesztői döntés).*	-	4.2	gerinc_blokk; olvasoi_atiras	-
++s4.p2.app.hianyjel	A […] helyen a forrásszövegből kiesett egy igehely.	-	4.2	uj	a szerkesztő, 2026-12-23 („Igen, jó így”; 241 KI23.4)
+ s4.p2.app.teljes.gorog	*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/{strong}) · forrás: a Thayer-szótár*	strong:strong	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+ s4.p2.ubs	**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** {elemek| · }	elemek:lista(lathato)	4.2	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+ s4.p2.ubs.nincs	**UBS-domének (Louw–Nida):** *a forrás nem tárgyalja*	-	4.2	ubs_domensor (NEM_TARGYALJA)	-
+diff --git a/eszkozok/lapgen/bemenet/kartya_lap.py b/eszkozok/lapgen/bemenet/kartya_lap.py
+index 05e68eda3b50cef8e23557362a6cb68917e7eb7e..e6f680302d51d039eccca4e07e6d5b0af5bb74f9 100644
+--- a/eszkozok/lapgen/bemenet/kartya_lap.py
++++ b/eszkozok/lapgen/bemenet/kartya_lap.py
+@@ -21,6 +21,7 @@ import szotari_glossza
+ 
+ from lapgen.bemenet import gerinc as gerinc_be
+ from lapgen.bemenet import kartya as K
++from lapgen.bemenet import thayer_versszam
+ from lapgen.bemenet.jelolt import Jelolt, JeloltHiba
+ from lapgen.szoveg import Igehely, Strong
+ 
+@@ -127,6 +128,7 @@ class Kartya:
+     # (vers, Tartomany, PontNev, a tartomány igehelye)
+     tartomany_pontok: Tuple[Tuple[Igehely, object, PontNev, Igehely], ...] = ()
+     takaritas: Tuple[Tuple[str, object], ...] = ()     # (a szakasz jele, K.TakaritasTorles): amit az írásjel-takarítás törölt
++    hianyjel: bool = False                  # a Thayer szócikk magyar szövegében „[…]” áll (241 KI23.4)
+ 
+ 
+ # --- segédek -------------------------------------------------------------------------------------------------
+@@ -1011,7 +1013,7 @@ def thayer_kartya(k, strong, kut_kulcsok, versek):
+     nem_idezett, nem_tart = tartomany_bontas(k, nem_idezett, versek)
+     return Kartya(strong, SZOTAR_THAYER, olvasoi, helyein, nem_idezett, tartomanyban, pont_nelkul, tuple(app), (),
+                   tuple(sorted(elavult, key=lambda x: int(x[2:]))), nem_idezett_tartomanyban=nem_tart,
+-                  tartomany_pontok=tart_pontok, takaritas=tuple(torlesek))
++                  tartomany_pontok=tart_pontok, takaritas=tuple(torlesek), hianyjel=thayer_versszam.van_hianyjel([fej] + sz['szakaszok']))
+ 
+ 
+ def kiejtes_menet(kartyak, latott, kiejto, bdb_jelek):
+diff --git a/eszkozok/lapgen/bemenet/thayer_versszam.py b/eszkozok/lapgen/bemenet/thayer_versszam.py
+index b24e382689304fa4cb87a8363c655f6a44780514..edd45d05443a4edb2f620f1c70d33e8977af2793 100644
+--- a/eszkozok/lapgen/bemenet/thayer_versszam.py
++++ b/eszkozok/lapgen/bemenet/thayer_versszam.py
+@@ -9,6 +9,7 @@ törlődik. Ami nem illeszthető egyértelműen, az érintetlen marad, és az `a
+ import re
+ 
+ B_ID = 'B85'
++HIANYJEL = '[…]'   # a beolvasztott Thayer-szövegben egy kiesett igehely jele (241 KI23.4)
+ _OSZLOPOK = ('strong', 'sorszam', 'szakasz', 'thayer_szam', 'karoli_vers', 'cikk_alak', 'mondatresz_ma', 'mondatresz_uj')
+ _NAGY = 'A-ZÁÉÍÓÖŐÚÜŰ'
+ _KONYV = r'(?:[1-5] ?)?[%s][^\W\d_]*' % _NAGY
+@@ -150,6 +151,11 @@ def atir(szoveg, sorok):
+     return szoveg, nevsor
+ 
+ 
++def van_hianyjel(szakaszok):
++    """Igaz, ha a szócikk szakaszainak (`thayer_fa` sorai, a harmadik tag a magyar szöveg) valamelyikében hiányjel áll."""
++    return any(HIANYJEL in (s[2] or '').replace('(%s)' % HIANYJEL, '') for s in szakaszok if s)     # a „([…])” nem igehely
++
++
+ def _tabla(b):
+     def betolt():
+         ki = {}
+diff --git a/eszkozok/lapgen/megjelenites/md/kartya.py b/eszkozok/lapgen/megjelenites/md/kartya.py
+index a3a2f152697f5640bc16596b81bbe2dcb5a77f2e..efc7305f1b2c3c9e303f81c1022c36d17e3295be 100644
+--- a/eszkozok/lapgen/megjelenites/md/kartya.py
++++ b/eszkozok/lapgen/megjelenites/md/kartya.py
+@@ -251,6 +251,9 @@ def kartya(iro, ny, kartya, szo, szo_iras, allapot_fn):
+         iro.ures()
+     for elem in kartya.apparatus:
+         _app_elem(iro, ny, elem, kartya, szo_fn)
++    if kartya.hianyjel:   # 241 KI23.4: a Thayer-szócikk végén egyszer
++        iro.sor(ny.s('s4.p2.app.hianyjel'))
++        iro.ures()
+     if kartya.megjegyzes:
+         reszek = tuple(ny.s('s4.p2.app.tartomany', vers=m.vers, jel=m.jel, kezdo=m.kezdo, veg=m.veg, nyers=m.nyers,
+                             folytatas=m.folytatas) for m in kartya.megjegyzes)
+diff --git a/eszkozok/lapgen/szamitas/kartya.py b/eszkozok/lapgen/szamitas/kartya.py
+index ef883da640c2a33b21e6814548035afdaf12ae9b..b215b3daaa47c71f0e7d1f6a7b16917054101d20 100644
+--- a/eszkozok/lapgen/szamitas/kartya.py
++++ b/eszkozok/lapgen/szamitas/kartya.py
+@@ -195,6 +195,7 @@ class Kartya:
+     # F241-K55 (D23): a lap többverses helyének nem idézett verse (a hely, a vers), ha a hely másik versét a szótár idézi
+     nem_idezett_tartomanyban: Tuple[Tuple[Igehely, Igehely], ...] = ()
+     tartomany_helyek: Tuple[TartomanyHely, ...] = ()     # a `tartomanyban` versei tartományonként és pontonként
++    hianyjel: bool = False                              # a Thayer-kártya végén a hiányjel magyarázata (241 KI23.4)
+ 
+ 
+ # --- a bemenet eredményéből a lapmodell ----------------------------------------------------------------------------
+@@ -311,7 +312,7 @@ def modell(b, k, ubs=None, forras=None):
+         megjegyzes=tuple(Megjegyzes(vers, _l(jel), t.kezdo_vers, t.veg, _l(t.nyers), _l(t.folytatas_idezet))
+                          for vers, t, jel in k.megjegyzes),
+         ubs=ubs, forras=forras, nem_idezett_tartomanyban=k.nem_idezett_tartomanyban,
+-        tartomany_helyek=_tartomany_helyek(k))
++        tartomany_helyek=_tartomany_helyek(k), hianyjel=k.hianyjel)
+ 
+ 
+ def ubs_sor(f, strong):
+diff --git a/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py b/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
+index cea30ce797747fceeee938aab712989384329a84..e476b2777e000d92a6b8748d5bb7a8e17db79df0 100644
+--- a/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
++++ b/eszkozok/lapgen/tesztek/teszt_thayer_versszam.py
+@@ -115,5 +115,22 @@ class Alkalmaz(unittest.TestCase):
+         self.assertIsNone(T.alkalmaz(b, 'G0001', '2', None))
+ 
+ 
++class Hianyjel(unittest.TestCase):
++    """A kártya végi magyarázat feltétele és a sablonsor (241 KI23.4)."""
++
++    def test_felismeres(self):
++        sz = lambda hu: (('', '-/1/-'), '1', hu, 'en', 'sz2')
++        self.assertTrue(T.van_hianyjel([sz('Mt 1:1; […];'), None]))
++        self.assertTrue(T.van_hianyjel([None, sz(None), sz('a, […];')]))
++        self.assertFalse(T.van_hianyjel([None, sz(None), sz('[sic] [...] …'), sz('Jóel 2:32 ([…])')]))
++
++    def test_sablonsor_szo_szerint(self):
++        gyoker = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
++        with open(os.path.join(gyoker, 'adat', 'lapgen_sablonok.tsv'), encoding='utf-8') as f:
++            sor = [x for x in f.read().split('\n') if x.startswith('s4.p2.app.hianyjel\t')]
++        self.assertEqual(len(sor), 1)
++        self.assertEqual(sor[0].split('\t')[1], 'A […] helyen a forrásszövegből kiesett egy igehely.')
++
++
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/eszkozok/olvaso_szerver/blokkok.py b/eszkozok/olvaso_szerver/blokkok.py
+index 2718bb7a4d5361fee36099b785de97571550e0b7..dfac7f3b9787927934e46363e289ec36c0b4bcb2 100644
+--- a/eszkozok/olvaso_szerver/blokkok.py
++++ b/eszkozok/olvaso_szerver/blokkok.py
+@@ -2374,6 +2374,7 @@ THAYER_MERT_PONTOSSAG = 'Mért pontosság (%s, %s): %s%% (95%%-os konfidencia-in
+     _szazalek(100.0 * THAYER_PONTOSSAG['talalt'] / THAYER_PONTOSSAG['minta']),
+     _szazalek(THAYER_PONTOSSAG['ci_also']), _szazalek(THAYER_PONTOSSAG['ci_felso']))
+ _TH_SZ = re.compile(r'^sz(\d+)$')
++_TH_HIANYJEL = '[…]'   # a beolvasztott Thayer-szövegben egy kiesett igehely jele (241 KI23.4)
+ _TH_REF = re.compile(r'(?:(?<![\w])(?:[1-3]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{1,5}\.?\s)?(?<![\d:])(\d{1,3}):(\d{1,3})(?:\s*[-–]\s*\d{1,3})?')
+ _TH_FOLYT = re.compile(r'\s*,\s*(\d{1,3})(?![\d:]|\s?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]{0,6}\.?\s?\d)(?:\s*[-–]\s*\d{1,3})?')
+ 
+@@ -2511,6 +2512,8 @@ def _r_magyar_gorog(d, K):
+     ki += Markup('<ol class="szk-jelentesek">%s</ol>') % test
+     if egyeb_hu:
+         ki += Markup('').join(Markup('<p class="szk-szoveg jsz">%s</p>') % escape(t) for t in egyeb_hu)
++    if any(_TH_HIANYJEL in t.replace('(%s)' % _TH_HIANYJEL, '') for t in list(hu.values()) + egyeb_hu):   # 241 KI23.4: a szócikk végén egyszer; a „([…])” nem igehely
++        ki += Markup('<p class="szk-szoveg">%s</p>') % F('szk.hianyjel')
+     return Markup('<div class="szk" data-nezet="olvaso">%s</div>') % ki
+ 
+ 
+diff --git a/eszkozok/olvaso_szerver/konfig/feliratok.tsv b/eszkozok/olvaso_szerver/konfig/feliratok.tsv
+index df4aedc09e2a55b772be0216fcb9592cb3fdcd2f..081f81fa25a045dc3d59acd81f4e3aeb1f54be2e 100644
+--- a/eszkozok/olvaso_szerver/konfig/feliratok.tsv
++++ b/eszkozok/olvaso_szerver/konfig/feliratok.tsv
+@@ -154,3 +154,4 @@ domen.glossza	Glossza
+ domen.hivatkozas	Hivatkozás	
+ domen.kod_sugo	doménkód: %(kod)s	
+ lsj.nincs_szocikk	A használt LSJ-forrásban (Perseus) ehhez a szóhoz nincs önálló szócikk.	
++szk.hianyjel	A […] helyen a forrásszövegből kiesett egy igehely.	
+diff --git a/eszkozok/olvaso_szerver/teszt_thayer_hianyjel.py b/eszkozok/olvaso_szerver/teszt_thayer_hianyjel.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c254adbde677c4d9819d46305f1fbb244486a7c
+--- /dev/null
++++ b/eszkozok/olvaso_szerver/teszt_thayer_hianyjel.py
+@@ -0,0 +1,51 @@
++"""241 KI23.4: a Thayer-kártyán a „[…]” jelet tartalmazó szócikk végén egyszer áll a hiányjel magyarázata.
++
++Futtatás: python eszkozok/teszt_futtat.py --fajl teszt_thayer_hianyjel (DB nem kell: memóriabeli sqlite).
++"""
++import os
++import sqlite3
++import sys
++import unittest
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++D = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, D)
++
++import blokkok  # noqa: E402
++
++MONDAT = 'A […] helyen a forrásszövegből kiesett egy igehely.'
++
++
++class Hianyjel(unittest.TestCase):
++    def html(self, *szovegek):
++        con = sqlite3.connect(':memory:')
++        con.execute('CREATE TABLE forditasok (szotar TEXT, strong TEXT, jelentes_szam TEXT, forditas_hu TEXT, mezo TEXT)')
++        con.execute('CREATE TABLE thayer_szakaszok (strong TEXT, sorszam TEXT, utvonal TEXT, jel TEXT, szoveg TEXT)')
++        for n, t in enumerate(szovegek, 1):
++            con.execute('INSERT INTO forditasok VALUES (?,?,?,?,?)', ('Thayer', 'G1311', 'sz%d' % n, t, 'x'))
++            con.execute('INSERT INTO thayer_szakaszok VALUES (?,?,?,?,?)', ('G1311', str(n), '-/%d/-' % n, '%d.' % n, 'en'))
++
++        class K:
++            pass
++
++        class Kozos:
++            slug = {}
++        k = K()
++        k.con, k.strong, k.ig, k.kozos = con, 'G1311', None, Kozos()
++        return str(blokkok._r_magyar_gorog(blokkok._f_magyar_gorog(k), k))
++
++    def test_egyszer_a_szocikk_vegen(self):
++        h = self.html('egy; […]; vége', 'kettő; […]; vége')
++        self.assertEqual(h.count(MONDAT), 1)
++        self.assertGreater(h.index(MONDAT), h.rindex('kettő'))
++
++    def test_jel_nelkul_nincs(self):
++        self.assertNotIn(MONDAT, self.html('egy [sic] ... vége', 'Jóel 2:32 ([…])'))
++
++
++if __name__ == '__main__':
++    unittest.main()
+-- 
+2.50.0
+

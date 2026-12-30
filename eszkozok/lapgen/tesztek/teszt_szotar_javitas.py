@@ -176,6 +176,10 @@ class ValosTabla(unittest.TestCase):
         self.assertEqual(tuple(sorok[0]), SJ.OSZLOPOK)
         forras = _forras_sorok()
         tabla = [tuple(s) for s in sorok[1:] if s and s != ['']]
+        # a Thayer javításai a forrásszövegbe valók (F241-KI23.4): a két közvetlen csere a cellába ment, a G1105 sz2 a mai
+        # szövegen marad (vak ítélet), tehát Thayer-javítósor nem lehet
+        self.assertEqual(sorted((s[1], s[2]) for s in tabla if s[0] == 'Thayer'),
+                         [])
         jav = SJ.b78_szotar_hu_javitas(_B(tabla))
         for kulcs in jav.kulcsok():
             with self.subTest(kulcs=kulcs):

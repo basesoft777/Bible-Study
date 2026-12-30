@@ -1,0 +1,99 @@
+# A TEREMT-001 csoportos sorainak versei, a javított taglistával: a szám és a tagok egyeznek; a `parositas_igazolja` a Károli–eredeti szópár (- : a csoportnak nincs egy szava, vagy bizonytalan)
+# proveniencia: scope=adat/jeloltek.tsv összesítő sorai × taglista | forras=naplok/F123_teljesseg_<ID>_blokkok.tsv + adat/karoli_strong/parok_*.tsv | ts=2026-12-27
+id	sor_igehely	blokk	sor_versszama	vers	karoli_szoalak	parositott_strong	a_blokk_strongja	parositas_igazolja	a_motivum_szava_a_versben	indoklas
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	1Kir 4:29	mély	H7341	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	3Móz 10:4	mélyen	-	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	Jób 4:16	mély	H1827	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	Jób 13:5	mélyen	H2790	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	Péld 30:19	mély	H3820	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	Zsolt 139:15	mélyében	H8482+H9003	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Kir 4:29	osztálytalan:mély/bizonytalan	7	Ézs 42:17	mélyen	H1322	-	-	nincs	A Károliban ezekben a versekben is »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Bír 4:21	osztálytalan:mély/H7290	1	Bír 4:21	mélyen	H7290	H7290	igen	nincs	Itt a »mély« a héber רָדַם (rádam) fordítása.
+TEREMT-001	1Kor 2:10	G0899/G0899	5	1Kor 2:10	mélységeit	G0899	G0899	igen	nincs	Ezekben a versekben a »mély«, illetve »mélység« a görög βάθος (bathosz) fordítása.
+TEREMT-001	1Kor 2:10	G0899/G0899	5	Luk 5:4	mélyre	G0899+G1519	G0899	igen	nincs	Ezekben a versekben a »mély«, illetve »mélység« a görög βάθος (bathosz) fordítása.
+TEREMT-001	1Kor 2:10	G0899/G0899	5	Mk 4:5	mélyen	G0899	G0899	igen	nincs	Ezekben a versekben a »mély«, illetve »mélység« a görög βάθος (bathosz) fordítása.
+TEREMT-001	1Kor 2:10	G0899/G0899	5	Mt 13:5	mélyen	G0899	G0899	igen	nincs	Ezekben a versekben a »mély«, illetve »mélység« a görög βάθος (bathosz) fordítása.
+TEREMT-001	1Kor 2:10	G0899/G0899	5	Róm 11:33	mélysége	G0899	G0899	igen	nincs	Ezekben a versekben a »mély«, illetve »mélység« a görög βάθος (bathosz) fordítása.
+TEREMT-001	Ef 3:18	G0899/bizonytalan	1	Ef 3:18	mélysége	G5311	-	-	nincs	A Károliban itt is »mélység« áll, de a versben nincs ott az ἄβυσσος (abüsszosz).
+TEREMT-001	1Móz 2:21	H8639	6	1Móz 2:21	mély	H8639	H8639	igen	nincs	Ezekben a versekben a »mély« a héber תַּרְדֵּמָה (tardémá) fordítása.
+TEREMT-001	1Móz 2:21	H8639	6	1Móz 15:12	mély	H8639	H8639	igen	nincs	Ezekben a versekben a »mély« a héber תַּרְדֵּמָה (tardémá) fordítása.
+TEREMT-001	1Móz 2:21	H8639	6	1Sám 26:12	mély	H8639	H8639	igen	nincs	Ezekben a versekben a »mély« a héber תַּרְדֵּמָה (tardémá) fordítása.
+TEREMT-001	1Móz 2:21	H8639	6	Jób 4:13	mély	H8639	H8639	igen	nincs	Ezekben a versekben a »mély« a héber תַּרְדֵּמָה (tardémá) fordítása.
+TEREMT-001	1Móz 2:21	H8639	6	Jób 33:15	mély	H8639	H8639	igen	nincs	Ezekben a versekben a »mély« a héber תַּרְדֵּמָה (tardémá) fordítása.
+TEREMT-001	1Móz 2:21	H8639	6	Ézs 29:10	mély	H8639	H8639	igen	nincs	Ezekben a versekben a »mély« a héber תַּרְדֵּמָה (tardémá) fordítása.
+TEREMT-001	1Sám 17:49	H2883	2	1Sám 17:49	mélyede	H2883	H2883	igen	nincs	A Károliban ezekben a versekben is »mélyed«, »mély« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	1Sám 17:49	H2883	2	Zsolt 69:3	Mély; örvénybe	H4325+H4688+H9003	H2883	nem	nincs	A Károliban ezekben a versekben is »mélyed«, »mély« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	2Kor 11:25	G1037	1	2Kor 11:25	mélységben	G1037+G1722	G1037	igen	nincs	Itt a »mélység« a görög βυθός (büthosz) fordítása.
+TEREMT-001	2Sám 22:16	osztálytalan:örvény	2	2Sám 22:16	örvényei	H0650	-	-	nincs	A Károliban ezekben a versekben is »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	2Sám 22:16	osztálytalan:örvény	2	Zsolt 140:11	örvényekbe	H4113+H9003	-	-	nincs	A Károliban ezekben a versekben is »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	2Sám 22:17	osztálytalan:mélység/bizonytalan	5	2Sám 22:17	mélységes	H7227	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott sem a תְּהוֹם (tehóm), sem az ἄβυσσος (abüsszosz).
+TEREMT-001	2Sám 22:17	osztálytalan:mélység/bizonytalan	5	Jób 11:7	mélységét	H2714	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott sem a תְּהוֹם (tehóm), sem az ἄβυσσος (abüsszosz).
+TEREMT-001	2Sám 22:17	osztálytalan:mélység/bizonytalan	5	Jób 40:8	mélységes	H2934	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott sem a תְּהוֹם (tehóm), sem az ἄβυσσος (abüsszosz).
+TEREMT-001	2Sám 22:17	osztálytalan:mélység/bizonytalan	5	Róm 8:38	mélység	-	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott sem a תְּהוֹם (tehóm), sem az ἄβυσσος (abüsszosz).
+TEREMT-001	2Sám 22:17	osztálytalan:mélység/bizonytalan	5	Zsolt 86:13	mélységes	H8482	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott sem a תְּהוֹם (tehóm), sem az ἄβυσσος (abüsszosz).
+TEREMT-001	Zsolt 63:10	osztálytalan:mélység/H8482	3	Ez 31:18	mélység	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Zsolt 63:10	osztálytalan:mélység/H8482	3	Zsolt 63:10	mélységeibe	H8482+H9003	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Zsolt 63:10	osztálytalan:mélység/H8482	3	Ézs 44:23	mélységei	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 6:3	mélységeknek	H0650+H9005	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 31:12	mélységében	H0650+H9003	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 32:6	mélységek	H0650	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 34:13	mélységekben	H0650+H9003	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 35:8	mélységed	H0650+H9021	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 36:4	mélységeknek	H0650+H9005	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	Ez 6:3	osztálytalan:mélység/H0650	7	Ez 36:6	mélységeknek	H0650+H9005	H0650	igen	nincs	Ezekben a versekben a »mélység« a héber אָפִיק (áfík) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	3Móz 13:3	mélyebben	H6013+H9006	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	3Móz 13:4	mélyebben	H4480+H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	3Móz 13:25	mélyebben	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	3Móz 13:30	mélyebben	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	3Móz 13:31	mélyebben	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	3Móz 13:34	mélyebben	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	Ez 23:32	mély	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	Péld 18:4	Mély	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	Péld 20:5	Mély	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	Péld 22:14	Mély	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:3	H6013/H6013	11	Péld 23:27	mély	H6013	H6013	igen	nincs	Ezekben a versekben a »mély« a héber עָמֹק (ámók) fordítása.
+TEREMT-001	3Móz 13:32	H6013/bizonytalan	3	3Móz 13:32	mélyebbé	H6013	-	-	nincs	A Károliban ezekben a versekben is »mélységes« vagy »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	3Móz 13:32	H6013/bizonytalan	3	Jób 11:8	Mélyebb	H6013	-	-	nincs	A Károliban ezekben a versekben is »mélységes« vagy »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	3Móz 13:32	H6013/bizonytalan	3	Préd 7:24	mélységes	H6013	-	-	nincs	A Károliban ezekben a versekben is »mélységes« vagy »mély« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	ApCsel 20:9	G0901/G0901	1	ApCsel 20:9	mély	G0901	G0901	igen	nincs	Itt a »mély« a görög βαθύς (bathüsz) fordítása.
+TEREMT-001	Jel 2:24	G0901/bizonytalan	1	Jel 2:24	mélységeit	-	-	-	nincs	A Károliban itt is »mélység« áll, de a versben nincs ott az ἄβυσσος (abüsszosz).
+TEREMT-001	Dán 2:22	H5994	1	Dán 2:22	mély	H5994+H9010	H5994	igen	nincs	Itt a »mély« az arámi עֲמִיק (amík) fordítása.
+TEREMT-001	Ez 23:34	osztálytalan:fenékig	3	Ez 23:34	fenékig	H4680	-	-	nincs	A Károliban ezekben a versekben is »fenék« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Ez 23:34	osztálytalan:fenékig	3	Jób 6:17	fenékig	H4725+H9006+H9028	-	-	nincs	A Károliban ezekben a versekben is »fenék« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Ez 23:34	osztálytalan:fenékig	3	Zsolt 137:7	fenékig	H3247+H5704+H9009	-	-	nincs	A Károliban ezekben a versekben is »fenék« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Ez 26:20	H0953/H8482	5	Ez 26:20	mélységek	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Ez 26:20	H0953/H8482	5	Ez 31:14	mélység	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Ez 26:20	H0953/H8482	5	Ez 31:16	mélység	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Ez 26:20	H0953/H8482	5	Ez 32:18	mélységek	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Ez 26:20	H0953/H8482	5	Ez 32:24	mélységek	H8482	H8482	igen	nincs	Ezekben a versekben a »mélység« a héber תַּחְתִּי (tachtí) fordítása.
+TEREMT-001	Zsolt 88:7	H0953/bizonytalan	3	Péld 1:12	mélységbe	H0953	-	-	nincs	A Károliban ezekben a versekben is »mélység«, »mély« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 88:7	H0953/bizonytalan	3	Zsolt 88:7	Mély; örvények	H4688+H8482	-	-	nincs	A Károliban ezekben a versekben is »mélység«, »mély« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 88:7	H0953/bizonytalan	3	Ézs 14:15	mélységébe	H0413+H3411	-	-	nincs	A Károliban ezekben a versekben is »mélység«, »mély« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Ez 27:34	H4615	2	Ez 27:34	mélységébe	H4615+H9003	H4615	igen	nincs	Ezekben a versekben a »mélység« a héber מַעֲמַקִּים (maamakkím) fordítása.
+TEREMT-001	Ez 27:34	H4615	2	Zsolt 130:1	mélységből	H4615+H9006	H4615	igen	nincs	Ezekben a versekben a »mélység« a héber מַעֲמַקִּים (maamakkím) fordítása.
+TEREMT-001	Hós 9:9	H6009/H6009	4	Hós 9:9	Mélyen	H6009	H6009	igen	nincs	Ezekben a versekben a »mély« a héber עָמַק (ámak) fordítása.
+TEREMT-001	Hós 9:9	H6009/H6009	4	Jer 49:8	mélyen	H6009	H6009	igen	nincs	Ezekben a versekben a »mély« a héber עָמַק (ámak) fordítása.
+TEREMT-001	Hós 9:9	H6009/H6009	4	Jer 49:30	mélyen	H6009	H6009	igen	nincs	Ezekben a versekben a »mély« a héber עָמַק (ámak) fordítása.
+TEREMT-001	Hós 9:9	H6009/H6009	4	Ézs 30:33	mélyen	H6009	H6009	igen	nincs	Ezekben a versekben a »mély« a héber עָמַק (ámak) fordítása.
+TEREMT-001	Zsolt 92:6	H6009/bizonytalan	3	Zsolt 92:6	mélységesek	H6009	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 92:6	H6009/bizonytalan	3	Ézs 7:11	mélységben	H7585	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 92:6	H6009/bizonytalan	3	Ézs 29:15	mélységesen	H6009	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »mélységes« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Ján 4:11	G5421	1	Ján 4:11	mély	G0901+G1510	G5421	nem	nincs	A Károliban itt is »mély« áll, de a versben nincs ott az ἄβυσσος (abüsszosz).
+TEREMT-001	Jób 12:22	H6757	1	Jób 12:22	mélységes	H6013	H6757	nem	nincs	A Károliban itt is »mélységes« áll, de a versben nincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Jób 41:31	H4688/H4688	5	Jób 41:31	mély	H4688	H4688	igen	nincs	Ezekben a versekben a »mélység«, illetve »mély« a héber מְצוֹלָה (mecólá) fordítása. A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσο
+TEREMT-001	Jób 41:31	H4688/H4688	5	Mik 7:19	mélységébe	H4688+H9003	H4688	igen	nincs	Ezekben a versekben a »mélység«, illetve »mély« a héber מְצוֹלָה (mecólá) fordítása. A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσο
+TEREMT-001	Jób 41:31	H4688/H4688	5	Neh 9:11	mélységbe	H4688+H9003	H4688	igen	nincs	Ezekben a versekben a »mélység«, illetve »mély« a héber מְצוֹלָה (mecólá) fordítása. A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσο
+TEREMT-001	Jób 41:31	H4688/H4688	5	Zsolt 68:23	mélységéből	H4688+H9006	H4688	igen	nincs	Ezekben a versekben a »mélység«, illetve »mély« a héber מְצוֹלָה (mecólá) fordítása. A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσο
+TEREMT-001	Jób 41:31	H4688/H4688	5	Zsolt 107:24	mélységben	H4688+H9003	H4688	igen	nincs	Ezekben a versekben a »mélység«, illetve »mély« a héber מְצוֹלָה (mecólá) fordítása. A Jób 41:31-ben a görög fordítás erre a szóra az ἄβυσσο
+TEREMT-001	Jón 2:4	H4688/bizonytalan	2	Jón 2:4	mélységbe; örvényeid	H4688+H4867+H9021	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Jón 2:4	H4688/bizonytalan	2	Zak 10:11	örvényei	H3605+H4688	-	-	nincs	A Károliban ezekben a versekben is »mélység« vagy »örvény« áll, de egyikben sincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Luk 6:48	G0900	1	Luk 6:48	mélyre	G0900	G0900	igen	nincs	Itt a »mély« a görög βαθύνω (bathünó) fordítása.
+TEREMT-001	Mt 18:6	G2670	1	Mt 18:6	mélységébe	G1722+G3989	G2670	nem	nincs	A Károliban itt is »mélység« áll, de a versben nincs ott az ἄβυσσος (abüsszosz).
+TEREMT-001	Péld 9:18	H6012	1	Péld 9:18	mélyébe	H6012+H9003	H6012	igen	nincs	A Károliban itt is »mély« áll, de a versben nincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Péld 25:3	H6011	1	Péld 25:3	mélységre	H6011+H9005	H6011	igen	nincs	Itt a »mélység« a héber עֹמֶק (ómek) fordítása.
+TEREMT-001	Zsolt 7:16	H7845	1	Zsolt 7:16	mélyre	-	H7845	nem	nincs	A Károliban itt is »mély« áll, de a versben nincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 69:16	H0875	1	Zsolt 69:16	örvény	H4688	H0875	nem	nincs	A Károliban itt is »örvény« áll, de a versben nincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 95:4	H4278	1	Zsolt 95:4	mélységei	H4278	H4278	igen	nincs	A Károliban itt is »mélység« áll, de a versben nincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Zsolt 106:43	H4355	1	Zsolt 106:43	mélyebben	-	H4355	nem	nincs	A Károliban itt is »mély« áll, de a versben nincs ott a תְּהוֹם (tehóm).
+TEREMT-001	Ézs 44:27	H6683	1	Ézs 44:27	mélységnek	H6683+H9005	H6683	igen	nincs	Itt a »mélység« a héber צוּלָה (cúlá) fordítása. A Septuaginta többlete: a görög fordítás itt az ἄβυσσος szót használja, a héber szövegben v
+TEREMT-001	Jób 42:8	szotar	1	Jób 42:8	BDB H8415 sorszam 27 (-/5)	-	-	-	nincs	adathiba: a szótár a tehóm szócikkében a Zsolt 42:8-at idézi, a feldolgozás a könyv nevét elhagyta, és a hivatkozás a Jób 42:8-ra került. A 

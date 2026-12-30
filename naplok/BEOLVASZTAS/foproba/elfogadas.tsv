@@ -1,0 +1,18 @@
+# A minőségőr elfogadandó párjai lépésenként, a mért értékkel (MINOSEGOR.md). `jovahagyta`: a kapitány neve és napja; „-” mellett az éles menet megáll. Más értéknél a minőségőr maga áll meg
+lepes	par	ertek	indok	jovahagyta
+elo	bdb_pr:M4	90197-fbfdf940	örökölt (KI23.9, #1456): a rögzített átemelt BDB-napló; vak mintái a naplok/BEOLVASZTAS/bdb_pr/vak alatt állnak, a minőségőr mintafájlja (2105 sor) nem készült	kapitány (local_fbf4409b), 2026-12-27
+elo	bdb_pr:M5	3736-01e38b64	örökölt (KI23.9): a gyűjtőág BDB-szórendje a Macula szomszédpárjain kívül; a beírandó listák egyik sort sem írták	kapitány (local_fbf4409b), 2026-12-27
+elo	lancon_kivul:M2:adat/bdb_forras_jelolt.tsv	22455-af543cc8	örökölt (KI23.9): új jelölttábla, a naplója nem naplóalakú	kapitány (local_fbf4409b), 2026-12-27
+elo	lancon_kivul:M2:adat/szotar_hu_javitas.tsv	861-344bb727	örökölt (KI23.9): a beolvasztott javítósorok kivétele a javítótáblából, naplósor nélkül	kapitány (local_fbf4409b), 2026-12-27
+elo	listak:M4	1112-7022d235	örökölt (KI23.9): a bdb_pr segédlistái; saját mintájuk (317 sor) nincs	kapitány (local_fbf4409b), 2026-12-27
+elo	listak:M5	276-c2726cbf	örökölt (KI23.9): a bdb_pr:M5 része, ugyanazok a sorok a segédlista láncán is	kapitány (local_fbf4409b), 2026-12-27
+elo	sece:M4	212-4108cde6	örökölt (KI23.2, KI23.11): a megítélt minta (150 jó, 0 hiba) régebbi a mai soroknál, mert a KI23.11 később írt	kapitány (local_fbf4409b), 2026-12-27
+elo	versszam:M4	975-63f5a638	örökölt (KI23.13): a megítélt minta régebbi a mai soroknál, mert a KI23.9 később írt	kapitány (local_fbf4409b), 2026-12-27
+elo	versszam:M5	13-b948a3af	örökölt: a bdb_pr:M5 része, a versszám-lánc szakaszain	kapitány (local_fbf4409b), 2026-12-27
+a	lancon_kivul:M2:konkordancia/Karoli_kereszthivatkozasok.tsv	13730-693ea8f2	a kereszthivatkozás-tábla négy kettőzött sorának törlése: a kulcsképzés kettős sort nem tud soronként naplózni; a kapitány a KI23.3-ban elfogadta (A_SZAL_JAVITAS.md, (c))	a kapitány (local_c98d89a4), a szerkesztő felhatalmazásával, 2026-12-28
+b	thayer:M3	84228/95678	a 15 beszúrás 90 görög szavából 75 ismert alak; nélkülük az arány pontosan a régi (KI23.4, 5. pont)	a kapitány, a szerkesztő felhatalmazásával, 2026-12-27
+c	bdb_igehely:M5	5890-905be0e0	a C szórendsorai, amelyekre a Macula egy versen belül nem ad szomszédpárt; a sorok tanúja a Sefaria-BDB és az idézett vers (tanúkapu: 0 elutasított), a Macula ellen szóló 179 pár egyenként átnézve, mind jó (pirosak/m5_itelet.tsv); a korábbi 5890-865e7376-tól csak a H0834, H0413, H4421 kilenc sora tér el, a kivett és a javított listasorok	a kapitány (local_25ab985b), a szerkesztő felhatalmazásával, 2026-12-27
+jel	ki23_7:M5	3-b1143e29	a H3334/4 két tanús kivételcseréje a három táblában (KI23.7, 5. pont)	a kapitány (local_c98d89a4), a szerkesztő felhatalmazásával, 2026-12-28
+jel	ki23_7j:M5	18-dbdcc849	a jel új helye miatt a mérő más szópárt lát, szórend nem változik: a 17 387 csere egyike sem változtat betűsort; a 18 sor nyolc szó: H3053, H5704, H6083, H6419, H6605, H6677, H7218, és a H3334 (ez a két tanús kivételcsere); a korábbi 18-04bc359e-től egyetlen sor tér el, a H7218 „teljes” magyar cellája, amelyből két téves Jahve-csere kimaradt	a kapitány (local_5b786a89), a szerkesztő felhatalmazásával, 2026-12-28
+jel	ki23_7k:M5	2-e712ba57	a jellista két helye (H5704/5, H6605/3) a „[…]” jel mellett; a 293 csere egyike sem változtat betűsort	a kapitány (local_c98d89a4), a szerkesztő felhatalmazásával, 2026-12-28
+ismert	ismert_szotar:M1	1-dd893833	a H8034/9 hivatkozása Ézs 56:5 helyett Ézs 56:6 (az ismert lista 193. sora; tanú: Sefaria, TAHOT, Károli): a régi hely igazoltnak számított, az új a helyes	a kapitány (local_25ab985b), a szerkesztő felhatalmazásával, 2026-12-28

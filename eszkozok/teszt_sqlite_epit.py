@@ -19,6 +19,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -64,6 +65,27 @@ def modosit(gyoker, fajl, fn):
     ki = sorok[:i + 1] + ['\t'.join(r) for r in adat if r != ['']]
     with open(p, 'w', encoding='utf-8', newline='') as f:
         f.write('\n'.join(ki) + '\n')
+
+
+MINTA_ID = 'MINTA-999'          # nem létező motívum: soha nem befagyasztott
+
+
+def minta_ressorok(LG):
+    """A minta-motívum teljes rés-készlete: mind `adat` forrású, rögzített mondattal; a fejlécek az éles tábla szerint."""
+    fejlec = {res: s['fejlec'] for (_id, res), s in LG.res_forras_sorok().items()}
+    return [{'id': MINTA_ID, 'res': res, 'fejlec': fejlec[res], 'forras': 'adat', 'tanulmany': 'Mintamondat: %s.' % res}
+            for res in LG.RES_SORREND]
+
+
+def minta_lap(gyoker, LG, sorok):
+    """A `sorok` szerint kitöltött lexikonlap a `gyoker` alatt, a generátor szakaszhatáraival."""
+    res = {s['res']: s for s in sorok}
+    ki = ['# Minta']
+    for fajta, ertek in LG._BOUNDARY_SLOTS:
+        ki += [ertek] if fajta == 'lit' else [res[ertek]['fejlec'], res[ertek]['tanulmany']]
+    os.makedirs(os.path.join(gyoker, 'lexikon'))
+    with open(os.path.join(gyoker, 'lexikon', '%s_TUDOMANYOS.md' % MINTA_ID), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n\n'.join(ki) + '\n')
 
 
 def sertett_szabalyok(sertesek):
@@ -192,16 +214,31 @@ class Negativ(unittest.TestCase):
         self.futtat(m, '10')
 
     def test_11_res_forras_egyezes(self):
-        # a 11. szabály a befagyasztott lapot kihagyja (F212.3): a mutáció az első nem befagyasztott, nem `lap` forrású sorra kerül
-        import lap_befagyasztas as LB
-        fagy = LB.befagyasztott_idk()
+        # a 11. szabály a befagyasztott lapot kihagyja (F212.3), és ma mind a 9 motívum befagyasztott: a mérés saját,
+        # nem létező motívum réssoraira és ideiglenes lapjára fut (az éles tábla és lap nem kell hozzá)
+        def futas(rontott):
+            tmp = tempfile.mkdtemp()
+            try:
+                masolat(tmp)
+                sorok = minta_ressorok(LG)
+                minta_lap(tmp, LG, sorok)
+                if rontott:
+                    sorok = [dict(s, tanulmany='Más mondat.') if s['res'] == 'ertelmezes' else s for s in sorok]
+                modosit(tmp, 'res_forras.tsv',
+                        lambda f, r: r.__setitem__(slice(None), [[s[c] for c in f] for s in sorok]))
+                cache = {(s['id'], s['res']): s for s in sorok}
+                with mock.patch.object(E, 'ROOT', tmp), mock.patch.object(LG, '_res_forras_cache', cache):
+                    return next(s for s in S.integritas(os.path.join(tmp, 'adat'))[0] if s.cim.startswith('11.'))
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
 
-        def m(t):
-            def fn(f, r):
-                sor = next(x for x in r if len(x) == len(f) and x[f.index('id')] not in fagy and x[f.index('forras')] != 'lap')
-                sor[f.index('tanulmany')] = 'tematikus_lezart/NINCS_ILYEN.md'
-            modosit(t, 'res_forras.tsv', fn)
-        self.futtat(m, '11')
+        import lexikon_general as LG
+        self.assertNotIn(MINTA_ID, LG.BEFAGYASZTOTT)
+        jo = futas(False)
+        self.assertEqual(jo.verdict, 'RENDBEN', jo.sor_szoveg())
+        rossz = futas(True)
+        self.assertEqual(rossz.verdict.split(' ', 1)[0], 'SÉRTÉS', rossz.sor_szoveg())
+        self.assertEqual(rossz.peldak, ['%s / ertelmezes -- eltér a tábla + tanulmány szerint elvárttól' % MINTA_ID])
 
     def test_az_epites_a_10_szabaly_serteskor_is_megall(self):
         tmp = tempfile.mkdtemp()
@@ -294,6 +331,8 @@ class BsbOr(unittest.TestCase):
                     'Jób 16:22\t16:22\t\tKJV\tszamlalas\t\n'
                     'Jób 17:1\t17:2\t17:2\tKEZI\tszoveg_osszevetes_f117\t\n'
                     'Jób 17:2\t17:3\t17:3\tKEZI\tszoveg_osszevetes_f117\t\n')
+        with open(os.path.join(g, 'konkordancia', 'KJV_karoli_elhelyezes.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('konyv\tkjv_vers\tkaroli_vers\tkaroli_szovegresz\tmegjegyzes\n')
         with open(os.path.join(g, 'konkordancia', 'BSB_Strongs.tsv'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('Igehely\tSzósorszám\tStrong-szám\tAngol szó\tMorfológiai kód\tAngol szó állapota\tSzámozás\n')
             for ig, st, sz in (('Job.16.22', 'H8141', 'mt'), ('Job.17.1', 'H8141', 'ellenorizetlen'),
@@ -316,6 +355,21 @@ class BsbOr(unittest.TestCase):
         self.assertTrue(ok[0][1].startswith('bizonytalan:'))
         szam = {r[0]: r[4] for r in tablak['vers_szamozas']}
         self.assertEqual(szam, {'Jób 16:22': 'mt', 'Jób 17:1': 'mt', 'Jób 17:2': 'mt'})
+
+    def test_kjv_szamozasu_fejezet_a_tartalom_szerint(self):
+        # a 6. fejezet BSB-kulcsa KJV-szám: a formulás 6:1 mindkét célhoz illik, a 6:2 csak a KJV szerintihez
+        tahot = {'3Móz 6:1': {'H1', 'H2'}, '3Móz 6:2': {'H3', 'H4'}, '3Móz 6:8': {'H1', 'H2'}, '3Móz 6:9': {'H5', 'H6'},
+                 '1Móz 2:1': {'H7'}, '1Móz 2:2': {'H8'}}
+        jeloltek = {('3Móz', '6:1'): ('3Móz 6:8', '3Móz 6:1', {'H1', 'H2'}),
+                    ('3Móz', '6:2'): ('3Móz 6:9', '3Móz 6:2', {'H3', 'H4'}),
+                    ('1Móz', '2:1'): ('1Móz 2:2', '1Móz 2:1', {'H8'})}
+        self.assertEqual(S.bsb_kjv_fejezetek(jeloltek, tahot), {('3Móz', '6')})
+
+    def test_kjv_fejezet_egyenlosegnel_es_azonos_celnal_mt(self):
+        tahot = {'A 1:1': {'H1'}, 'A 1:2': {'H1'}}
+        self.assertEqual(S.bsb_kjv_fejezetek({('A', '1:1'): ('A 1:1', 'A 1:2', {'H1'})}, tahot), set())
+        self.assertEqual(S.bsb_kjv_fejezetek({('A', '1:1'): ('A 1:1', 'A 1:1', set())}, tahot), set())
+        self.assertEqual(S.bsb_kjv_fejezetek({('A', '1:1'): ('A 9:9', 'A 1:2', set())}, tahot), set())
 
     def test_utkozes_mind_kimarad(self):
         tahot = {'Péld 12:1': {'H1', 'H2'}}
@@ -340,6 +394,125 @@ class BsbOr(unittest.TestCase):
             kod = f.read()
         for nev in ('kezi_mt_or', 'VersmegfKeziMt'):
             self.assertNotIn(nev, kod)
+
+
+class KjvElhelyezes(unittest.TestCase):
+    """A KJV minden verse és zsoltárfelirata létező Károli-vers mellé kerül, a szövegösszevetéssel elhelyezett versek a megadott
+    helyre (a teljes táblákon, adatbázis nélkül). A többi vers tartalmi egyezését ez a teszt nem méri."""
+
+    @classmethod
+    def setUpClass(cls):
+        kon = os.path.join(ROOT, 'konkordancia')
+        ep = S.Epito.__new__(S.Epito)
+        ep.konk = kon
+        cls.cel = staticmethod(ep._kjv_cel())
+        konyvek = S.Konyvek(G.tsv_beolvas(os.path.join(kon, 'Konyv_normalizalo_tabla.tsv'))[1])
+        cls.karoli = {r['Igehely']: list(r.values())[1] for r in G.tsv_beolvas(os.path.join(kon, 'Karoli_1908.tsv'))[1]}
+        cls.versek = []
+        for r in G.tsv_beolvas(os.path.join(kon, 'KJV_teljes_szoveg.tsv'))[1]:
+            m = S.STEP_IGEHELY_RE.match(r['Igehely'])
+            cls.versek.append((konyvek.step_hu[m.group(1)], int(m.group(2)), int(m.group(3))))
+        cls.tabla = G.tsv_beolvas(os.path.join(kon, 'KJV_karoli_elhelyezes.tsv'))[1]
+
+    def test_egy_vers_sem_marad_ki(self):
+        self.assertEqual(len(self.versek), 31218)
+        self.assertEqual([v for v in self.versek if self.cel(*v)[0] not in self.karoli], [])
+
+    def test_kjv_nelkul_maradt_karoli_versek(self):
+        # 4 feliratos zsoltár 2. verse (a KJV felirata egyben az 1. vershez kerül), két Károli-versre oszló KJV-versek
+        van = {self.cel(*v)[0] for v in self.versek}
+        self.assertEqual(set(self.karoli) - van, {
+            'Zsolt 51:2', 'Zsolt 52:2', 'Zsolt 54:2', 'Zsolt 60:2',
+            '1Sám 20:43', '1Kir 22:44', 'Ján 1:39', '3Ján 1:15', 'Jel 12:18'})
+
+    def test_az_elhelyezo_tabla_szovegresze_a_celversben_all(self):
+        self.assertEqual(len(self.tabla), 37)
+        kjv = {(k, '%d:%d' % (f, v)) for k, f, v in self.versek}
+        for r in self.tabla:
+            self.assertIn((r['konyv'], r['kjv_vers']), kjv)
+            self.assertEqual(self.cel(r['konyv'], *map(int, r['kjv_vers'].split(':')))[0], '%s %s' % (r['konyv'], r['karoli_vers']))
+            self.assertIn(r['karoli_szovegresz'], self.karoli['%s %s' % (r['konyv'], r['karoli_vers'])])
+
+    def test_ket_vers_csak_osszevont_karoli_versre_kerul(self):
+        hely = {}
+        for v in self.versek:
+            if v[2]:
+                hely.setdefault(self.cel(*v)[0], []).append(v)
+        self.assertEqual({k for k, v in hely.items() if len(v) > 1}, {
+            '4Móz 29:39', 'Jób 16:22', 'Jób 36:33', 'Zsolt 13:6', 'Péld 11:31', 'Préd 2:26', 'Ézs 9:20', 'Ézs 64:1',
+            'Hós 1:11', 'Hós 11:11', 'Ján 1:51', 'ApCsel 19:40', 'Róm 3:30', 'Róm 8:38', '1Kor 3:22', '2Kor 13:12'})
+
+
+class BsbElhelyezesValodiTablakon(unittest.TestCase):
+    """A BSB-versek helye a valódi konkordancia-táblákon (adatbázis nélkül): a KJV számozását követő fejezetek a KJV
+    szabályával, a többi a versmegfeleltetés MT-oszlopával kerül a Károli-vers mellé; a kihagyott versek halmaza rögzített."""
+
+    @classmethod
+    def setUpClass(cls):
+        kon = os.path.join(ROOT, 'konkordancia')
+        tmp = tempfile.mkdtemp()
+        cls.addClassCleanup(shutil.rmtree, tmp, True)
+        ep = S.Epito(ROOT, os.path.join(tmp, 'x.db'), 'teljes')
+        ep.konyvek = S.Konyvek(G.tsv_beolvas(os.path.join(kon, 'Konyv_normalizalo_tabla.tsv'))[1])
+        karoli = G.tsv_beolvas(os.path.join(kon, 'Karoli_1908.tsv'))[1]
+        cls.karoli = {r['Igehely']: list(r.values())[1] for r in karoli}
+        ep.vi = S.VersIndex(karoli)
+        ep.minta = None
+        bsb = []
+
+        def tabla(nev, oszlopok, sorok, lic, indexek=()):
+            if nev == 'bsb':
+                bsb.extend(sorok)
+            return True
+        ep.tabla = tabla
+        ep._eredeti_tokenek()   # ot_vers_strongok és grammatikai
+        ep._bsb_szamozas()
+        cls.helyek, cls.hely, cls.mod, szavak = {}, {}, {}, {}
+        for r in bsb:
+            cls.helyek.setdefault(r[0], set()).add(r[7])
+            cls.hely[r[0]], cls.mod[r[0]] = r[7], r[8]
+            szavak.setdefault(r[0], []).append(r[3])
+        cls.szo = {k: ' '.join(v) for k, v in szavak.items()}
+        cls.kihagyott = {nyers for (t, nyers, ok) in ep.norm_jelentes
+                         if t == 'bsb' and ok.startswith(('bizonytalan:', 'ütközés:'))}
+
+    def _helyen(self, igehely, step, mod, nevek):
+        self.assertEqual((self.hely.get(igehely), self.mod.get(igehely)), (step, mod), igehely)
+        for hu, en in nevek:
+            self.assertIn(hu, self.karoli[igehely])
+            self.assertIn(en, self.szo[igehely])
+
+    def test_kjv_szamozasu_fejezetek(self):
+        self._helyen('1Krón 6:1', '1Ch.6.1', 'kjv_szamozas', [('Gerson', 'Gershon'), ('Mérári', 'Merari')])
+        self._helyen('Neh 10:1', 'Neh.10.1', 'kjv_szamozas', [('Nehémiás', 'Nehemiah'), ('Sédékiás', 'Zedekiah')])
+        self._helyen('1Krón 12:10', '1Ch.12.10', 'kjv_szamozas', [('Mismanna', 'Mishmannah'), ('Jirméja', 'Jeremiah')])
+        self._helyen('3Móz 6:1', 'Lev.6.1', 'kjv_szamozas', [('Mózesnek', 'Moses')])
+
+    def test_a_javitas_elott_rossz_helyre_kerult_12_vers(self):
+        # a 12 vers mind a KJV-számozás szerinti helyén; a korábbi téves célokon ma a saját versük áll
+        for parok in (
+                ('1Krón 6:1 1Ch.6.1', '1Krón 6:22 1Ch.6.22', '1Móz 32:28 Gen.32.28', '1Sám 21:5 1Sa.21.5',
+                 '2Kir 12:7 2Ki.12.7', '2Krón 2:4 2Ch.2.4', '2Móz 22:11 Exo.22.11', '3Móz 6:1 Lev.6.1',
+                 '5Móz 23:3 Deu.23.3', 'Neh 7:70 Neh.7.70', 'Neh 7:71 Neh.7.71', 'Préd 5:4 Ecc.5.4'),
+                ('1Krón 6:16 1Ch.6.16', '1Krón 6:37 1Ch.6.37', '1Móz 32:27 Gen.32.27', '1Sám 21:4 1Sa.21.4',
+                 '2Kir 12:6 2Ki.12.6', '2Krón 2:5 2Ch.2.5', '2Móz 22:12 Exo.22.12', '3Móz 6:8 Lev.6.8',
+                 '5Móz 23:2 Deu.23.2', 'Neh 7:72 Neh.7.72', 'Préd 5:5 Ecc.5.5')):
+            for par in parok:
+                igehely, step = par.rsplit(' ', 1)
+                with self.subTest(igehely=igehely):
+                    self.assertEqual((self.hely.get(igehely), self.mod.get(igehely)), (step, 'kjv_szamozas'))
+
+    def test_heber_szamozasu_fejezetek(self):
+        self._helyen('1Sám 24:1', '1Sa.24.1', 'mt_tabla', [('Engedi', 'En-gedi')])
+        self._helyen('4Móz 30:2', 'Num.30.3', 'mt_tabla', [('fogadást', 'vow')])
+
+    def test_egy_karoli_versre_legfeljebb_egy_bsb_vers(self):
+        self.assertEqual({k: v for k, v in self.helyek.items() if len(v) > 1}, {})
+
+    def test_a_kihagyott_versek(self):
+        self.assertEqual(self.kihagyott, {
+            'Ecc.2.25', 'Hos.11.11', 'Hos.12.1', 'Hos.2.1', 'Isa.64.1', 'Isa.9.19', 'Job.17.1', 'Job.36.33',
+            'Num.30.1', 'Num.30.2', 'Pro.12.1', 'Psa.145.13'})
 
 
 class Normalizalas(unittest.TestCase):

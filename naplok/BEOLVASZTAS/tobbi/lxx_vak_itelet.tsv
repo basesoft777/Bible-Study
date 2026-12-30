@@ -1,0 +1,82 @@
+# GENERÁLT: lxx_vak_minta.py osszesit | scope=80 LXX-token (mag 2304) | forras=független Opus-ítélő, manual | ts=2026-12-23
+tetel	csoport	xml_id	uj_itelet	regi_itelet	megjegyzes
+L01	irhato	o230370360122	jo	hibas	
+L02	irhato	o020120100091	jo	hibas	
+L03	irhato	o020290390052	jo	hibas	
+L04	egyeb	o040320170101	jo	hibas	az ἄγε megmerevedett felszólító alak (indulatszó), az ἀγάγωμεν az ἄγω aor. coni.
+L05	irhato	o070190270032	jo	hibas	
+L06	irhato	o140200200022	jo	hibas	
+L07	egyeb	o010240350102	jo	hibas	
+L08	egyeb	o150070170081	jo	hibas	
+L09	irhato	o040220410022	jo	hibas	
+L10	irhato	o010190270032	jo	hibas	
+L11	irhato	o100110140022	jo	hibas	
+L12	irhato	o030240030111	jo	hibas	
+L13	egyeb	o110010250051	jo	hibas	
+L14	irhato	o040090210071	jo	hibas	
+L15	irhato	o060070140022	jo	hibas	
+L16	irhato	o020090130062	jo	hibas	
+L17	egyeb	o130120410202	jo	hibas	
+L18	irhato	o150030030162	jo	hibas	
+L19	egyeb	o230430050071	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἄξω az ἄγω futuruma
+L20	irhato	o240480330091	jo	hibas	a görög szó πρωΐ, de a héber párja (שָׁבַת) nem ezt jelenti: a párosítás kérdéses, a görög szótári szó nem
+L21	irhato	o230280190062	jo	hibas	
+L22	irhato	o020160130083	jo	hibas	
+L23	irhato	o020100130182	jo	hibas	
+L24	egyeb	o140040040051	jo	hibas	
+L25	egyeb	o030130020162	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἀχθήσεται az ἄγω pass. futuruma
+L26	irhato	o120100090022	jo	hibas	
+L27	egyeb	o010440320111	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἀγάγω az ἄγω aor. coni.
+L28	irhato	o020240040082	jo	hibas	
+L29	irhato	o190920030022	jo	hibas	
+L30	egyeb	o180380320071	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἄξεις az ἄγω futuruma
+L31	irhato	o010400060042	jo	hibas	
+L32	egyeb	o180120230032	jo	hibas	participium („elveszítő”), itt nem tulajdonnév
+L33	irhato	o090200350022	jo	hibas	
+L34	irhato	o200270140052	jo	hibas	
+L35	egyeb	o200240110021	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἀγομένους az ἄγω pass. participiuma
+L36	irhato	o020080160062	jo	hibas	
+L37	irhato	o110030210022	jo	hibas	
+L38	irhato	o050160070102	jo	hibas	
+L39	irhato	o010280180032	jo	hibas	
+L40	irhato	o070190080022	jo	hibas	
+L41	irhato	o110170060062	jo	hibas	
+L42	egyeb	o040290230031	jo	hibas	
+L43	egyeb	o200140060011	jo	hibas	alakra a ζήτησις többes accusativusa is lehetne, de itt ige: „keresel” (fut. 2. sz.)
+L44	egyeb	o230520040142	jo	hibas	az ἤχθησαν az ἄγω pass. aoristosa; a héber párja (הוּא) nem felel meg neki, a párosítás kérdéses
+L45	irhato	o010260310022	jo	hibas	
+L46	egyeb	o140020150082	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἄξομεν az ἄγω futuruma
+L47	egyeb	o140290220022	jo	hibas	
+L48	irhato	o090250220142	jo	hibas	
+L49	egyeb	o010320060031	jo	hibas	Boáz neve írható hasonlóan, de itt ökrökről van szó
+L50	irhato	o180010050102	jo	hibas	
+L51	irhato	o280070060101	jo	hibas	
+L52	irhato	o360030050072	jo	hibas	
+L53	irhato	o010440030012	jo	hibas	
+L54	irhato	o040220210032	jo	hibas	
+L55	egyeb	o130150260121	jo	hibas	
+L56	irhato	o120070090192	jo	hibas	
+L57	egyeb	o040290260031	jo	hibas	
+L58	egyeb	o020210370111	jo	hibas	
+L59	egyeb	o240110190041	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἀγόμενον az ἄγω pass. participiuma
+L60	irhato	o020270210141	jo	hibas	
+L61	egyeb	o010410260021	jo	hibas	Boáz neve írható hasonlóan, de itt tehenekről van szó
+L62	irhato	o090190020122	jo	hibas	
+L63	irhato	o010210140032	jo	hibas	
+L64	egyeb	o330010150031	jo	hibas	az ἄγε megmerevedett felszólító alak, az ἀγάγω az ἄγω aor. coni.
+L65	irhato	o230280190072	jo	hibas	
+L66	egyeb	o110010090042	jo	hibas	
+L67	egyeb	o140300240081	jo	hibas	
+L68	irhato	o260240180092	jo	hibas	
+L69	irhato	o040220130032	jo	hibas	
+L70	irhato	o260240180042	jo	hibas	
+L71	irhato	o020160070012	jo	hibas	
+L72	irhato	o260120080052	jo	hibas	
+L73	egyeb	o010410030031	jo	hibas	Boáz neve írható hasonlóan, de itt tehenekről van szó
+L74	egyeb	o230220130051	jo	hibas	
+L75	irhato	o090030150042	jo	hibas	
+L76	egyeb	o040290130071	jo	hibas	
+L77	irhato	o010220030032	jo	hibas	
+L78	irhato	o140020030172	jo	hibas	
+L79	irhato	o070200190042	jo	hibas	
+L80	egyeb	o200140040021	jo	hibas	Boáz neve írható hasonlóan, de itt ökrökről van szó

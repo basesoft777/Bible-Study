@@ -39,9 +39,9 @@ def cimke_sor(szotar, strong, szakasz, ljsz='', cimke='', bdb_id=''):
             'megjegyzes': ''}
 
 
-def vj_sor(strong, sorszam, vers, utvonal, szurt='0', okkod='', mt_vers=None):
+def vj_sor(strong, sorszam, vers, utvonal, szurt='0', okkod='', mt_vers=None, szakasz_sorszam=''):
     return {'strong': strong, 'sorszam': str(sorszam), 'karoli_vers': vers, 'mt_vers': vers if mt_vers is None else mt_vers,
-            'utvonal': utvonal, 'szurt': szurt, 'okkod': okkod}
+            'utvonal': utvonal, 'szurt': szurt, 'okkod': okkod, 'szakasz_sorszam': szakasz_sorszam}
 
 
 def adat(cimkek=(), vj=(), bdb_sz=None, bdb_hu=None):
@@ -457,7 +457,7 @@ class ValodiAdat(unittest.TestCase):
         self.assertNotIn('gyanú', cella + ik)
         self.assertIn('BDB-példa', ik)
         self.assertIn('„26:35”', ik)
-        self.assertIn('adat/bdb_forras_javitas.tsv', ik)
+        self.assertIn('adat/bdb_szakaszok.tsv', ik)
         self.assertIn('DT381 (a)', ik)
 
     def test_1kir_18_25_26_bdb_pelda(self):
@@ -789,7 +789,7 @@ def _szocikk_adat():
           'II. אָב noun the second head word 1 second meaning of the word Gen 2:2')
     a = adat(bdb_sz=bdb_sz, bdb_hu=bdb_hu)
     a['bdb_en'] = {'H9999': en}
-    r = dict(vj_sor('H9999', 2, '1Móz 2:2', '-/1'), poz=str(LG._lapit(en).index('Gen 2:2')), okkod='', nyers='Gen 2:2')
+    r = dict(vj_sor('H9999', 2, '1Móz 2:2', '-/1', szakasz_sorszam='5'), poz=str(LG._lapit(en).index('Gen 2:2')), nyers='Gen 2:2')
     a['bdb_vj'][('H9999', '1Móz 2:2')] = [r]
     return a, r
 
@@ -806,15 +806,19 @@ class SzocikkKulcs(unittest.TestCase):
         self.assertEqual(szocikkek[1]['szakaszok'][0][2], '1 második jelentés 1Móz 2:2')
         self.assertEqual(elnyelt, {('BDB2', 'fej'): ('BDB1', '-/1/-')})
 
-    def test_peldahely_szocikke_a_helybol(self):
-        # az útvonal (`-/1`) mindkét szócikkben áll: a hely (`poz`) dönt
+    def test_peldahely_szocikke_a_szakaszkulcsbol(self):
+        # az útvonal (`-/1`) mindkét szócikkben áll: a `szakasz_sorszam` sorának szócikke dönt, nem a nyers szöveg
         a, r = _szocikk_adat()
         self.assertEqual(LG.bdb_vers_szocikk(a, 'H9999', r), ('BDB2', ''))
         self.assertEqual(LG.szakasz_kulcs_jel(a, 'BDB', 'H9999', ('BDB2', '-/1/-')), 'BDB2 1')
-        # hely nélkül nem választ
-        b, ok = LG.bdb_vers_szocikk(dict(a, bdb_en={}, _bdb_kezdet={}, _bdb_poz_ok={}), 'H9999', r)
+        self.assertEqual(LG.bdb_vers_szocikk(dict(a, bdb_en={}, _bdb_kezdet={}), 'H9999', r), ('BDB2', ''))
+        # üres kulccsal nem választ
+        b, ok = LG.bdb_vers_szocikk(a, 'H9999', dict(r, szakasz_sorszam=''))
         self.assertIsNone(b)
         self.assertIn('BDB1, BDB2', ok)
+        # nem létező sorra mutató kulcs (elavult 2.29): hiba
+        with self.assertRaises(LG.GerincHiba):
+            LG.bdb_vers_szocikk(a, 'H9999', dict(r, szakasz_sorszam='99'))
 
     def test_gerinc_blokk(self):
         a, _r = _szocikk_adat()
@@ -841,7 +845,7 @@ class SzocikkKulcs(unittest.TestCase):
                          ['BDB2716', 'BDB2717', 'BDB2718', 'BDB2719', 'BDB2721', 'BDB9522', 'BDB9523'])
         egyes = sorted(k for s in szocikkek for k, *_x in s['szakaszok'] if k[1] == '-/1/-')
         self.assertEqual(egyes, [('BDB2718', '-/1/-'), ('BDB2721', '-/1/-'), ('BDB9522', '-/1/-')])
-        # az 1Móz 2:7 a חַיִּים (BDB2721) `1`-ében: a 2.29 `-/1` útvonala három szócikkben áll, a hely dönt
+        # az 1Móz 2:7 a חַיִּים (BDB2721) `1`-ében: a 2.29 `-/1` útvonala három szócikkben áll, a szakaszkulcs dönt
         r = next(x for x in a['bdb_vj'][('H2416', '1Móz 2:7')] if x['utvonal'] == '-/1')
         self.assertEqual(LG.bdb_vers_szocikk(a, 'H2416', r)[0], 'BDB2721')
 
@@ -1010,12 +1014,20 @@ class KetreteguBdbKartya(unittest.TestCase):
                          ['a BDB nyomtatott igehelye hibás'])
 
     def test_bizonytalan_okkod_valodi_adat(self):
-        # a táblában a H1802 2Móz 2:6 sora `forras_hiba` okkódú (Qal): a 4.2-ben gyenge szinten áll
+        # a táblában a H5591 Jón 1:4 sora `forras_hiba` okkódú: a 4.2-ben gyenge szinten áll
         a = LG.gerinc_adat()
-        szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', 'H1802', [elo('2Móz 2:6', '', strong='H1802', entry='')],
-                                             {'bdb_kartya': True, 'fl': {}})[0])
-        sor = next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
-        self.assertRegex(sor, r'2Móz 2:6 → Qal[^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
+
+        def sor(strong, hely):
+            szov = '\n\n'.join(LG.gerinc_blokk(a, 'BDB', strong, [elo(hely, '', strong=strong, entry='')],
+                                                 {'bdb_kartya': True, 'fl': {}})[0])
+            return next(s for s in szov.split('\n\n') if s.startswith('**A motívum helyein:**'))
+
+        self.assertRegex(sor('H5591', 'Jón 1:4'),
+                         r'Jón 1:4 → [^·]*\*\(vonatkozhat; a hivatkozás bizonytalan: a BDB nyomtatott igehelye hibás\)\*')
+        # F241-KI23.5 (ki23_5.tsv IG2 H1802 sz3): a BDB „2:6”-ja 2Móz 2:16; a 2:6 nincs idézve, a 2:16 erős
+        self.assertEqual(sor('H1802', '2Móz 2:6'),
+                         '**A motívum helyein:** a szótár egyiket sem idézi. A szótár ezt a helyet nem idézi: 2Móz 2:6.')
+        self.assertEqual(sor('H1802', '2Móz 2:16'), '**A motívum helyein:** 2Móz 2:16 → Qal — merít.')
 
     def test_h7843_valodi_adat(self):
         # ELLENOR_F104 1.: a H7843 Hiph'il magyar bontása az „1 singular”-t pontnak vette (a szövegben 1 hely maradt); a
@@ -1048,41 +1060,20 @@ class KetreteguBdbKartya(unittest.TestCase):
 
 
 class F185BetuJavitas(unittest.TestCase):
-    """F185 P4: a 2.31 pe/mem és rés/dálet javításai megjelenítéskor mindkét nyelvre (`bdb_rovidites.betu_javit`, a
-    `heber_sorrend_javit` része): a bekapcsolt ág a függvény szintjén és a generátorban (a kapcsolót a teszt kapcsolja be);
-    kikapcsolva (DT-F185f, `lexikon_general.BDB_BETU_JAVIT`) a generátor kimenete a régi."""
-
-    def test_betu_javit_pontos_token(self):
-        import bdb_rovidites as BR
-        t = {'H0127': {'מְּנֵי': 'פְּנֵי'}}
-        self.assertEqual(BR.betu_javit('vö. még מְּנֵי הָא׳', 'H0127', t), 'vö. még פְּנֵי הָא׳')
-        self.assertEqual(BR.betu_javit('הַמְּנֵיכֶם', 'H0127', t), 'הַמְּנֵיכֶם')      # nem egész token: marad
-
-    def test_heber_sorrend_javit_bekapcsolva(self):
-        import bdb_rovidites as BR
-        self.assertEqual(BR.heber_sorrend_javit('vö. még מְּנֵי הָא׳', 'H0127'), 'vö. még פְּנֵי הָא׳')
-        self.assertEqual(BR.heber_sorrend_javit('(מִן־הָא ׳עָפָד)', 'H0127'), '(מִן־הָא ׳עָפָר)')
-        self.assertEqual(BR.heber_sorrend_javit('vö. még מְּנֵי הָא׳', 'H0127', betu=False), 'vö. még מְּנֵי הָא׳')
+    """F185 P4: a pe/mem és rés/dálet javítások az adatban vannak (`adat/bdb_szakaszok.tsv`, F241-BDB1): a generátor kimenete
+    minden motívumnál a javított alakot adja."""
 
     def _blokk(self, mid=None):
         return '\n'.join(LG.gerinc_blokk(LG.gerinc_adat(), 'BDB', 'H0127', [elo('1Móz 2:7', '', strong='H0127', entry='H0127')],
                                           {'id': mid, 'fl': {}} if mid else None)[0])
 
-    def test_h0127_blokk_magyar_bekapcsolva(self):
-        # F182 (2. fázis, F25): a kapcsoló motívumhalmaz; a HAMART-001 lapján bekapcsolva
-        szov = self._blokk('HAMART-001')
-        self.assertIn('(מִן־הָא ׳עָפָר)', szov)            # a HAMART-001 1606. sorának esete (rés/dálet)
-        self.assertNotIn('עָפָד', szov)
-        self.assertIn('vö. még פְּנֵי הָא׳', szov)           # a 1616. sor esete (pe/mem)
-        self.assertNotIn('מְּנֵי', szov)
-
-    def test_kapcsolo_kikapcsolva_hatastalan(self):
-        # DT731 (b): a régi lapokon kikapcsolva; a kimenet a régi (az E28 újragenerálás nélkül zöld)
-        self.assertEqual(LG.BDB_BETU_JAVIT, frozenset({'HAMART-001', 'ISTENTISZT-001'}))
-        self.assertFalse(LG.bdb_betu_javit_aktiv('ANTROP-001'))
-        szov = self._blokk('ANTROP-001')
-        self.assertIn('עָפָד', szov)
-        self.assertIn('מְּנֵי', szov)
+    def test_h0127_blokk_a_javitott_alakokkal(self):
+        for mid in ('HAMART-001', 'ANTROP-001'):
+            szov = self._blokk(mid)
+            self.assertIn('(עָפָר מִן־הָא׳)', szov)        # HAMART-001 1606. sor; F241-KI23.9: Sefaria „(עָפָר מִן־הָא׳)” és 1Móz 2:7
+            self.assertNotIn('עָפָד', szov)
+            self.assertIn('vö. még פְּנֵי הָא׳', szov)       # a 1616. sor esete (pe/mem)
+            self.assertNotIn('מְּנֵי', szov)
 
 
 class F187KartyaJavitasok(unittest.TestCase):
@@ -1189,6 +1180,23 @@ class F187KartyaJavitasok(unittest.TestCase):
         self.assertEqual(LG.thayer_csak_alak('Platón és Hérodotosz használja'), 'a szótár csak párhuzamot közöl')
         self.assertEqual(LG.thayer_csak_alak('Pf. 3 sing.'), 'a szótár csak alakot közöl')
 
+    def test_thayer_beagyazott_idezojel(self):
+        # F241-KI23.4: a mondatba ágyazott rövid „…” ugyanúgy nem vágja el a meghatározást, mint a '…'
+        for szoveg, vart in (
+                ("2. kamra, különösen %sbelső kamra%s: Mt 6:6", 'kamra, különösen „belső kamra”'),
+                ("d. betegségtől %sdown%s lévő, betegen fekvő személyre vonatkozóan: Mt 8:15",
+                 'betegségtől „down” lévő, betegen fekvő személyre vonatkozóan'),
+                ("ὁ, %saz öröm fia%s: ApCsel 1:1", None)):                     # rövid kifejezés a görög után: nem meghatározás
+            self.assertEqual(LG.thayer_glossza('2', '', szoveg % ('„', '”')), vart)
+            self.assertEqual((LG.thayer_glossza('2', '', szoveg % ("'", "'")) or '').replace("'", ''),
+                             (vart or '').replace('„', '').replace('”', ''))
+        self.assertEqual(LG.thayer_fej_glossza('χρυσίου, τό; aranypénz, „arany”: 1Pét 1:18'), 'aranypénz, „arany”')
+        # a meghatározást közlő idézet határ és tartalék marad; a szakasz belsejében idézett teljes mondat nem jelentés
+        self.assertEqual(LG.thayer_glossza('6', '', '6. „az istentelen sokaság; az Istentől elidegenedett emberek egész tömege”'),
+                         'az istentelen sokaság')
+        self.assertIsNone(LG.thayer_glossza('', '', 'ὁ λόγος jelentése ἔργον, „Nektek jut az a kiváltság, hogy az embereknek '
+                                                    'átadjátok az élethez szükséges hatásokat mind”: Mt 5:13'))
+
     def test_thayer_fej_glossza(self):
         self.assertEqual(LG.thayer_fej_glossza('ἐπικατάρατον (ἐπικαταράομαι x), csak bibliai és egyházi használatban: átkozott, '
                                                'utálatos: Ján 7:49'), 'átkozott, utálatos')
@@ -1260,9 +1268,15 @@ class F182LathatoHibak(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^ *- \d+\. .*$', self.lap), [])
 
     def test_cella_glosszaval(self):
-        # a lábjegyzet-jel mára a lapjavítás utáni `<sup class="lj">` alak (N177), a cella nagybetűvel kezdődik
-        self.assertIn('| Isten ellen · 1.b<sup class="lj">', self.lap)
-        self.assertIn('| Szócikk egésze — fájdalom, fáradság<sup class="lj">', self.lap)
+        # a Jelentés cella (nagybetűvel kezdődik) lábjegyzet-jel nélkül áll; a jel a sor Igazolás oszlopában van
+        for igehely, strong, cella in (('1Móz 4:7', 'H2403', 'Isten ellen · 1.b'),
+                                       ('1Móz 3:16', 'H6093', 'Szócikk egésze — fájdalom, fáradság'),
+                                       ('1Móz 5:29', 'H6093', 'Szócikk egésze — fájdalom, fáradság')):
+            sorok = [s.split('|') for s in self.lap.split('\n')
+                     if s.startswith('| [%s](#ige' % igehely) and '| %s |' % strong in s]
+            self.assertEqual(len(sorok), 1, igehely)
+            self.assertEqual(sorok[0][3].strip(), cella, igehely)
+            self.assertIn('<sup class="lj">', sorok[0][-2], igehely)
 
     def test_regi_lapon_valtozatlan(self):
         a = LG.gerinc_adat()

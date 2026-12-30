@@ -544,7 +544,83 @@ def alcimek(sorok):
     return ki
 
 
+# a lap saját pontja: „4.H2. pontja” (a `#### 4.H2.` című pont), tartományban is: „4.G1–4.G7. pontjában”
+PONT_KOD_RX = re.compile(r'(?:(\d+\.[A-Z])(\d+)\.?\s*[–-]\s*)?(\d+\.[A-Z])$')
+
+
+def pont_cimek(sorok):
+    """{'4.H2': 'Részletes szócikk', ...}: a lap betűjeles pontjainak címei."""
+    ki = {}
+    for s in sorok:
+        if s.fajta == 'cim':
+            m = re.match(r'#{3,6}\s+(\d+\.[A-Z]\d+)\.\s*(.*)', s.szoveg.strip())
+            if m:
+                ki.setdefault(m.group(1), m.group(2))
+    return ki
+
+
+def pont_kodok(elotte, szam):
+    """A „N. pont” előtti szövegből a hivatkozott saját pont(ok) kódja, tartománynál mindegyik; [] ha nem betűjeles."""
+    m = PONT_KOD_RX.search(elotte)
+    if not m:
+        return []
+    tol_elo, tol, elo = m.groups()
+    if tol is None:
+        return [elo + szam]
+    if tol_elo == elo and int(tol) < int(szam):
+        return [elo + str(k) for k in range(int(tol), int(szam) + 1)]
+    return [tol_elo + tol, elo + szam]
+
+
+# „a héber rész 4.H2.”, „a görög 4.G2.”: a részt megnevező szó a kód előtt; a H a héber, a G a görög rész betűje
+RESZ_SZO_RX = re.compile(r'\b(héber|görög)(?:\s+rész\w*)?\s+\[?$', re.I)
+RESZ_BETU = {'héber': 'H', 'görög': 'G'}
+# „a Thayer 4.G2. pontja”: a szótár saját számozása, nem a lap pontja
+IDEGEN_PONT_RX = re.compile(r'\b(?:BDB|Thayer|LSJ|Gesenius|TBESH|TBESG|szótár)(?:-\w+)?(?:\s+(?:szótár|lexikon|szócikk)\w*)?'
+                            r'\s+\[?$')
+SAJAT_LINK_RX = re.compile(r'\[([^\]]*\d+\.[A-Z]\d+\.?\s*pont[^\]]*)\]\(#([^)\s]*)\)')
+HORGONY_RX = re.compile(r'<a id="([^"]+)"></a>')
+
+
+def pont_horgonyok(sorok):
+    """{'4.H2': {horgony, …}}: a betűjeles pont címéhez tartozó horgonyok: a cím előtti és a címsorban álló
+    `<a id="…">`, és a címsor szövegéből képzett horgony."""
+    ki, var = {}, []
+    for s in sorok:
+        nyers = s.nyers.strip()
+        sajat = HORGONY_RX.findall(nyers)
+        if s.fajta == 'cim':
+            cim = s.szoveg.strip().lstrip('#').strip()
+            m = re.match(r'(\d+\.[A-Z]\d+)\.', cim)
+            if m:
+                slug = re.sub(r'[^\w\- ]', '', cim.lower()).replace(' ', '-')
+                ki.setdefault(m.group(1), set(var + sajat + [slug]))
+            var = []
+        elif sajat and not HORGONY_RX.sub('', nyers).strip():
+            var.extend(sajat)
+        elif nyers:
+            var = []
+    return ki
+
+
+def pont_eltevesztes(elotte):
+    """Miért nem a lap saját pontjára mutat a betűjeles utalás a „N. pont” előtti szöveg alapján; None, ha rendben."""
+    m = PONT_KOD_RX.search(elotte)
+    tol_elo, _tol, elo = m.groups()
+    eleje = elotte[:m.start()]
+    if tol_elo is not None and tol_elo[-1] != elo[-1]:
+        return 'a tartomány két vége más betűjű pont (%s…, %s…)' % (tol_elo, elo)
+    resz = RESZ_SZO_RX.search(eleje)
+    if resz and elo[-1] != RESZ_BETU[resz.group(1).lower()]:
+        return 'a „%s” résznév és a pont betűje (%s) nem egyezik' % (resz.group(1), elo[-1])
+    if IDEGEN_PONT_RX.search(eleje):
+        return 'egy szótár saját pontszámozása, nem a lap pontja'
+    return None
+
+
 def ell_pont(sorok):
+    pontok = pont_cimek(sorok)
+    horgonyok = pont_horgonyok(sorok)
     cimek = szakasz_cimek(sorok)
     alc = alcimek(sorok)
     ki = []
@@ -552,8 +628,28 @@ def ell_pont(sorok):
     for s in sorok:
         if not s.olvasoi:
             continue
+        for m in SAJAT_LINK_RX.finditer(s.nyers):   # a link a megnevezett pont címéhez vigyen
+            celok = [horgonyok[k] for k in re.findall(r'\d+\.[A-Z]\d+', m.group(1)) if k in horgonyok]
+            if celok and not any(m.group(2) in c for c in celok):
+                ki.append(talalat('PONT', BUKAS, s.n, m.group(0),
+                                  '„%s”: a link (#%s) nem a megnevezett pont címéhez visz' % (m.group(1), m.group(2))))
         for m in rx.finditer(s.szoveg):
             szam, nev = m.group(1), m.group(2)
+            kodok = pont_kodok(s.szoveg[:m.start()], szam)
+            if kodok:   # a lap saját pontja: csak akkor nem találat, ha a cél címként tényleg ott van
+                hianyzo = [k for k in kodok if k not in pontok]
+                teves = pont_eltevesztes(s.szoveg[:m.start()])
+                if teves:
+                    ki.append(talalat('PONT', BUKAS, s.n, kornyezet(s.szoveg, m),
+                                      '„%s. pont”: %s' % (kodok[-1], teves)))
+                elif hianyzo:
+                    ki.append(talalat('PONT', BUKAS, s.n, kornyezet(s.szoveg, m),
+                                      '„%s. pont”: a lapon nincs %s. pont' % (kodok[-1], ', '.join(hianyzo))))
+                elif nev and nev.lower() not in pontok[kodok[-1]].lower():
+                    ki.append(talalat('PONT', BUKAS, s.n, kornyezet(s.szoveg, m),
+                                      '„%s. pont, %s”: a lap %s. pontja „%s”' % (kodok[-1], nev, kodok[-1],
+                                                                                 pontok[kodok[-1]])))
+                continue
             if (s.szakasz, szam) in alc and not nev:
                 continue  # a szakasz saját számozott alpontja (pl. a Szótári háttér „2. pont”-ja)
             if szam not in cimek:
@@ -660,10 +756,11 @@ def ell_nyers_jel(sorok):
     return ki
 
 
-# első személyű többes számú múlt idejű igealak (a névutós személyragos alakok nélkül: alattuk, közöttük …)
+# első személyű többes számú múlt idejű igealak (a névutós személyragos alakok nélkül: alattuk, közöttük, köztük …)
 MI_HANG_RX = re.compile(r'(?<![\w-])([a-záéíóöőúüű]+(?:[lnrsztv]t|tt)(?:ük|uk|ünk|unk))(?![\w-])')
-MI_HANG_KIVETEL = {'alattuk', 'felettük', 'fölöttük', 'közöttük', 'között', 'mellettük', 'előttük', 'mögöttük',
-                   'körülöttük', 'helyettük', 'miattuk', 'értük', 'velük', 'nélkülük', 'rajtuk', 'bennük', 'tőlük'}
+MI_HANG_KIVETEL = {'alattuk', 'felettük', 'fölöttük', 'közöttük', 'köztük', 'között', 'mellettük', 'előttük', 'mögöttük',
+                   'körülöttük', 'helyettük', 'miattuk', 'értük', 'velük', 'nélkülük', 'rajtuk', 'bennük', 'tőlük',
+                   'szerintük'}
 IDEZET_KI_RX = re.compile(r'„[^”]*”|"[^"]*"|\*[^*]+\*')
 
 
@@ -831,7 +928,8 @@ def ell_helyorzo(sorok):
 # névtöredék jele; a nagybetűs „A”/„Az” mondatkezdő listaelem (pl. a Nyitott kérdések pontjai), az megengedett.
 # A szabály és az elembontás egy helyen áll (`lapgen/nevelo.py`, F241.5b, D16 (c)); a lapgen a cella típusa szerint
 # méri (az idézet és a jóváhagyott kézi kifejezés nem mérődik). Itt, a Markdown-szövegen a cella típusa nem látszik:
-# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik.
+# ha a mérő a kész lap fajta-térképét átadja (`lap_meres(..., mentes=...)`), a mentes elem itt sem mérődik. A kiírt lapnál a
+# térkép a lap mellett áll (`<ID>_nevelo.tsv`; `lap_nevelo_mentes`); nélküle minden névelős elem mérődik.
 from lapgen import nevelo as _nevelo  # noqa: E402
 NEVELO_ELEM_RX = _nevelo.NEVELO_ELEM_RX
 # a kész lap fajta-térképéből: (sorszám, a névelő helye a sorban) → igaz, ha a kapu nem méri; None: mindent mér
@@ -1189,6 +1287,61 @@ def illeszt(q, v, qi, vi, kihagy, keret):
     return qi > 0 and kihagy < keret and illeszt(q, v, qi, vi + 1, kihagy + 1, keret)
 
 
+# a mondat maga nevezi meg az idézet helyét: „…” (Ézs 24:18; vö. …): a záró idézőjel utáni zárójel első tétele
+MEGNEVEZETT_RX = re.compile(r' *\(([^();]*?) *(?:;|\)|vö\.)')
+KAROLI_TABLA = 'konkordancia/Karoli_1908.tsv'
+_KAROLI_CACHE = {}
+
+
+def karoli_konyvek(gyoker=None):
+    """{könyv: [(fejezet, vers, szöveg), ...]} a Károli-táblából (split('\t'), nem csv)."""
+    import lekerdez as L
+    ut = os.path.join(gyoker or GYOKER, *KAROLI_TABLA.split('/'))
+    kulcs = (ut, os.path.getmtime(ut))
+    if kulcs not in _KAROLI_CACHE:
+        konyvek_ = {}
+        with open(ut, 'r', encoding='utf-8') as f:
+            next(f, None)
+            for sor in f:
+                mezok = sor.rstrip('\n').split('\t')
+                if len(mezok) < 2:
+                    continue
+                try:
+                    konyv, fej, vers = L.parse_igehely(mezok[0])
+                except ValueError:
+                    continue
+                konyvek_.setdefault(konyv, []).append((fej, vers, mezok[1]))
+        _KAROLI_CACHE.clear()
+        _KAROLI_CACHE[kulcs] = konyvek_
+    return _KAROLI_CACHE[kulcs]
+
+
+def karoli_vers_szoveg(igehely, gyoker=None):
+    """Az igehely (vers vagy tartomány) Károli-versei egybefűzve; üres, ha nem oldható fel. Az E34 is ezt hívja."""
+    import lekerdez as L
+    try:
+        rng = L.parse_range(igehely)
+    except ValueError:
+        return ''
+    konyv = rng[1]
+    return ' '.join(sz for fej, vers, sz in karoli_konyvek(gyoker).get(konyv, []) if L.in_range(rng, konyv, fej, vers))
+
+
+def idezet_forrasa(szoveg, veg, hely, vers, gyoker=None):
+    """(igehely, normalizált Károli-szöveg), amellyel a `veg`-nél záruló idézet összevetendő: a zárójelben megnevezett
+    vers, ha van és feloldható (puszta fejezet és fejezeteken átnyúló tartomány nem); különben a kapott `hely` és
+    `vers`. Az E34 is ezt hívja.
+
+    Kimondott korlátok (DT-F241dlz 4.): a szöveggel, zárójelen kívül megnevezett hely („a fenti vers”) nem számít; az
+    idézetből elhagyott szó (pl. egy tiltás „ne” szava) a szóegyeztetés tűrésén belül nem tűnik fel; a „vö.” nélküli
+    párhuzamos hely az idézet forrásának számít, ezért a fölötte álló vers helyes idézete is jelzést kaphat."""
+    m = MEGNEVEZETT_RX.match(szoveg, veg)
+    nev = m.group(1).strip().replace('–', '-') if m else ''
+    fejezetek_kozott = re.search(r'-.*:', nev)   # „1:1-66:24”: ilyen tartományban bármi megtalálható
+    nevezett = normal_szoveg(karoli_vers_szoveg(nev, gyoker)) if ':' in nev and not fejezetek_kozott else ''
+    return (nev, nevezett) if nevezett else (hely, vers)
+
+
 def ell_idezet(sorok):
     ki = []
     for ige, _, karoli, proza in blokkok_1a(sorok):
@@ -1204,12 +1357,14 @@ def ell_idezet(sorok):
                 idez = m.group(2) or m.group(3)
                 if len(normal_szoveg(idez).split()) < 3:
                     continue
-                if karoli_egyezik(idez, kn):
+                hely, vers = idezet_forrasa(s.szoveg, m.end(), '', kn)
+                if karoli_egyezik(idez, vers):
                     continue
                 if re.search(r'saját fordítás|sajat forditas|szó szerint:|ford\.\s*:', s.szoveg, re.I):
                     continue
-                ki.append(talalat('IDEZET', BUKAS, s.n, '%s: „%s”' % (ige, idez),
-                                  'az idézet nem a fölötte álló Károli-vers szövege, és nincs „saját fordítás” jelölés'))
+                uzenet = ('az idézet nem a megnevezett versben (%s) álló Károli-szöveg, és nincs „saját fordítás” jelölés' % hely if hely
+                          else 'az idézet nem a fölötte álló Károli-vers szövege, és nincs „saját fordítás” jelölés')
+                ki.append(talalat('IDEZET', BUKAS, s.n, '%s: „%s”' % (ige, idez), uzenet))
     return ki
 
 
@@ -1499,7 +1654,8 @@ VH_ANGOL_RX = re.compile(r"\b(?:see|so|cf|Assyrian|Arabic|Syriac|Ethiopic|Aramai
                          r"cursed|curse|grief|corruption)\b|fordításra vár")
 VH_NEM_ROKON_RX = re.compile(r'^\s*(?:újhéber|targumi|Sirák|késői héber)', re.I)
 VH_KIEMELT_JO_RX = re.compile(r'(?:láncon|vizsgált verseken) kívül.*\d+%')   # kiemelt csak alapvonallal (DT-F178d, pontosítva; az új lap alakja: F270)
-VH_FORDITASOK = ((1, 'Targum'), (2, 'Vulgata'), (3, 'LXX'))
+# a LXX oszlop neve a lapon „LXX” (régi generátor) vagy „Septuaginta” (új lap): mindkét alak egy nevnek számít
+VH_FORDITASOK = ((1, 'Targum'), (2, 'Vulgata'), (3, 'LXX|Septuaginta'))
 _VH_NEM_AZONOSITOTT = None
 
 
@@ -1530,6 +1686,7 @@ def _vh_cellak(t):
 # alakú, a sávmondat a cellában vagy a tábla alatti jegyzetben („(a) Ez a szokásos fordítás, …”) áll
 VH_JEGYZET_RX = re.compile(r'^\(([a-z])\)\s+(.+)$')
 VH_JEGYZETJEL_RX = re.compile(r'\(([a-z])\)')
+VH_JEGYZETJEL_ELOL_RX = re.compile(r'((?:\([a-z]\)(?:\s+|$))+)(.*)$', re.S)
 VH_UJ_SAVOK = ((80, 'szokásos fordítás'), (40, 'gyakori, de nem kizárólagos'), (0, 'szokásostól eltérő'))
 
 
@@ -1540,6 +1697,20 @@ def _vh_jegyzetek(sorok):
         m = VH_JEGYZET_RX.match(s.szoveg.strip()) if s.fajta != 'tabla' else None
         if m:
             ki.setdefault(s.alszakasz, {})[m.group(1)] = m.group(2)
+    return ki
+
+
+def _vh_mondatok(cella):
+    """A cella mondatai. A mondat pontja után álló jegyzetjel („… is ez a szó áll. (a)”) az előtte álló mondathoz tartozik
+    (DT-F241dmm 2.); a jel utáni szöveg új mondat."""
+    ki = []
+    for resz in re.split(r'(?<=\.)\s+', cella):
+        m = VH_JEGYZETJEL_ELOL_RX.match(resz) if ki else None
+        if m:
+            ki[-1] += ' ' + m.group(1).strip()
+            resz = m.group(2)
+        if resz:
+            ki.append(resz)
     return ki
 
 
@@ -1575,21 +1746,24 @@ def ell_visszhang(sorok):
             for i, nev in VH_FORDITASOK:
                 cella = c[i].replace('**', '')
                 mm = re.match(r'^(.*?) · (\d+)/(\d+)\b', cella)
-                if mm and len(mm.group(1).split(' · ')) >= 2 and re.search(r'\b%s: ugyanaz a szó\b' % nev, mit):
+                talalt = re.search(r'\b(%s): ugyanaz a szó\b' % nev, mit)
+                if mm and len(mm.group(1).split(' · ')) >= 2 and talalt:
                     ki.append(talalat('VISSZHANG', BUKAS, s.n, mit[:120], 'V4 „ugyanaz a szó” két lemmánál (%s): '
-                                                                         'helyesen „ugyanaz a szócsalád”' % nev))
+                                                                         'helyesen „ugyanaz a szócsalád”' % talalt.group(1)))
             for b in re.findall(r'\*\*(.+?)\*\*', mit):
                 if not VH_KIEMELT_JO_RX.search(b):
                     ki.append(talalat('VISSZHANG', BUKAS, s.n, b[:120], 'V5 kiemelt következtetés alapvonal nélkül'))
             # V6: tagmondatonként (pont és pontosvessző), a számok és a fordítók neve nélkül, a teljes táblán és a
             # cellán belül is számolva
             for mondat in re.split(r'(?<=[.;])\s+', mit.replace('**', '')):
-                kulcs = re.sub(r'\d+', '#', re.sub(r'\b(?:A|a) (?:Targum|Vulgata|LXX)\b:?', '', mondat)).strip(' .;')
+                # az új lap a fordító nevét névelő nélkül írja („Septuaginta: …”)
+                kulcs = re.sub(r'\d+', '#', re.sub(r'\b(?:A|a) (?:Targum|Vulgata|LXX|Septuaginta)\b:?|\bSeptuaginta:', '',
+                                                  mondat)).strip(' .;')
                 if len(kulcs) > 25:
                     mondatok.setdefault(kulcs, []).append(s.n)
             # V7: a LXX alapvonal-mondata a sávja szerinti: ≥ 80% „szokásos”, 40–80% „gyakori, de nem kizárólagos”,
             # < 40% kiemelt „más szót választ”
-            for mondat in re.split(r'(?<=\.)\s+', mit.replace('**', '')):
+            for mondat in _vh_mondatok(mit.replace('**', '')):
                 uj = 'vizsgált verseken kívül' in mondat
                 pcts = [int(x) for x in re.findall(r'(\d+)%', mondat)] if ('láncon kívül' in mondat or uj) else []
                 if not pcts:
@@ -1851,6 +2025,29 @@ def lap_meres(szoveg, kh=True, atvett=True, arany=True, mentes=None):
     return csoportosit(ki, sorok), megj
 
 
+LAP_VEG = '_TUDOMANYOS.md'
+
+
+def lap_nevelo_mentes(ut):
+    """A `<ID>_TUDOMANYOS.md` lap mellett álló névelő-térkép (`lapgen.nevelo.terkep_szoveg`) mint a `lap_meres` `mentes`
+    paramétere; None, ha nincs térkép."""
+    from lapgen import konfig as LK
+    konyvtar, nev = os.path.split(ut)
+    if not nev.endswith(LAP_VEG):
+        return None
+    terkep = os.path.join(konyvtar, LK.NEVELO_FAJLNEV % nev[:-len(LAP_VEG)])
+    if not os.path.exists(terkep):
+        return None
+    with open(terkep, encoding='utf-8') as t, open(ut, encoding='utf-8') as f:
+        return _nevelo.terkep_mentes(t.read(), f.read())
+
+
+def lap_fajl_meres(ut):
+    """Egy kiírt lap mérése (`lap_meres`), a lap melletti névelő-térképpel."""
+    with open(ut, encoding='utf-8') as f:
+        return lap_meres(f.read(), mentes=lap_nevelo_mentes(ut))
+
+
 LEXIKON_KONYVTAR = os.path.join(GYOKER, 'lexikon')
 
 
@@ -1858,8 +2055,7 @@ def motivum_meres(mid):
     ut = os.path.join(LEXIKON_KONYVTAR, mid + '_TUDOMANYOS.md')
     if not os.path.exists(ut):
         return None, ['nincs lexikon/%s_TUDOMANYOS.md' % mid]
-    with open(ut, encoding='utf-8') as f:
-        return lap_meres(f.read())
+    return lap_fajl_meres(ut)
 
 
 def osszesit(talalatok):

@@ -1,0 +1,201 @@
+diff --git a/eszkozok/olvaso_pilot/db_meres.py b/eszkozok/olvaso_pilot/db_meres.py
+index 6237de6a1..03d847b08 100644
+--- a/eszkozok/olvaso_pilot/db_meres.py
++++ b/eszkozok/olvaso_pilot/db_meres.py
+@@ -143,7 +143,10 @@ def _bdb_hu(con, strong):
+     nevek = ('jelentes_szam', 'mezo', 'forditas_hu', 'allapot', 'modell', 'datum')
+     sorok = [dict(zip(nevek, r)) for r in con.execute(
+         "SELECT jelentes_szam, mezo, forditas_hu, allapot, modell, datum FROM forditasok WHERE szotar='BDB' AND strong=? ORDER BY rowid", (strong,))]
+-    szoveg = strong_magyar_sorok(sorok)[0]
++    sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'olvaso_szerver'))
++    from lekerdezesek import atcsuszott_szakaszok      # F241-D97: az elrejtett szakasz itt sem számít (a D2 ezt veti össze)
++    rejtett = {'sz%s' % n for st, n in atcsuszott_szakaszok() if st == strong}
++    szoveg = strong_magyar_sorok([r for r in sorok if r['jelentes_szam'] not in rejtett])[0]
+     return szoveg.replace('\\n', '\n') if szoveg else None
+ 
+ 
+@@ -307,7 +310,10 @@ def hasonlit_szo(con, l, db=None):
+                 if l.get('bdb_alias') and 'alias' not in d else '')
+     ki['bdb_angol'] = (l['bdb_hu'] is not None or (l['bdb_en'] or '') == d['bdb_en'],
+                        len(l['bdb_en'] or ''), len(d['bdb_en']), alias_ok)
+-    ki['bdb_magyar'] = (l['bdb_hu'] == d['bdb_hu'], len(l['bdb_hu'] or ''), len(d['bdb_hu'] or ''), alias_ok)
++    sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'olvaso_szerver'))
++    from lekerdezesek import atcsuszott_nelkul
++    l_hu = atcsuszott_nelkul(l.get('strong'), l['bdb_hu'])         # F241-D97: a pilot TSV-szövege is az elrejtettek nélkül
++    ki['bdb_magyar'] = (l_hu == d['bdb_hu'], len(l_hu or ''), len(d['bdb_hu'] or ''), alias_ok)
+     ki['elofordulas'] = ((l['elofordulas'], l['konyvek_szama']) == (d['elofordulas'], d['konyvek']),
+                          (l['elofordulas'], l['konyvek_szama']), (d['elofordulas'], d['konyvek']), '')
+     ki['karoli_alakok'] = ((l['karoli_osszes'], l['karoli_magas']) == (d['karoli_osszes'], d['karoli_magas']) and
+diff --git a/eszkozok/olvaso_szerver/lekerdezesek.py b/eszkozok/olvaso_szerver/lekerdezesek.py
+index 2efb58ea6..4360d38c1 100644
+--- a/eszkozok/olvaso_szerver/lekerdezesek.py
++++ b/eszkozok/olvaso_szerver/lekerdezesek.py
+@@ -10,6 +10,7 @@ Az adatok a #60 pilot (`eszkozok/olvaso_pilot/db_meres.py`: `db_vers`, `db_szo`,
+ vannak átírva; a D2-egyezést a `teszt_olvaso_szerver.py` méri.
+ """
+ import contextlib
++import os
+ import re
+ import sqlite3
+ import threading
+@@ -49,6 +50,47 @@ def _helyorzok(n):
+     return ','.join('?' * n)
+ 
+ 
++# ---------------------------------------------------------------------------------------------------------------------
++# átcsúszott utaló (F241-D97: „Maradjon elrejtve”)
++# ---------------------------------------------------------------------------------------------------------------------
++# A lap és az olvasó EGY adatból rejt: az `adat/szotar_hu_javitas.tsv` (B78, SEMA 2.77) üres `javitott_alak`-ú BDB-sora egy teljes
++# szakaszt jelöl (a következő szócikk átcsúszott utalója). Az olvasó ezt a szakaszt angolul és magyarul sem adja; a tábla szövege nem
++# változik. Az „üres javítás = teljes szakasz” feltételt a `teszt_atcsuszott.py` ellenőrzi az adaton.
++ATCSUSZOTT_TSV = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'adat',
++                              'szotar_hu_javitas.tsv')
++_ATCSUSZOTT = []
++
++
++def _atcsuszott():
++    """{(strong, sorszám szövegként): a szakasz magyar szövege a javítótáblából}; folyamatonként egyszer olvasva."""
++    if not _ATCSUSZOTT:
++        with open(ATCSUSZOTT_TSV, encoding='utf-8') as f:
++            sorok = [x.rstrip('\r\n').split('\t') for x in f if not x.startswith('#')]
++        sorok = [dict(zip(sorok[0], x)) for x in sorok[1:]]
++        _ATCSUSZOTT.append({(r['strong'], r['kulcs']): r['hibas_alak'] for r in sorok
++                            if r['szotar'] == 'BDB' and not r['javitott_alak'].strip()})
++    return _ATCSUSZOTT[0]
++
++
++def atcsuszott_szakaszok():
++    """{(strong, sorszám szövegként)} az elrejtendő BDB-szakaszok."""
++    return frozenset(_atcsuszott())
++
++
++def atcsuszott_nelkul(strong, szoveg):
++    """A szakaszokból összefűzött magyar szöveg az elrejtett szakaszok nélkül (a TSV-ből készült D2-mérce összevetéséhez)."""
++    for (st, _n), farok in sorted(_atcsuszott().items(), key=lambda x: -int(x[0][1])):
++        if st == strong and szoveg:
++            szoveg = szoveg.replace(' ' + farok, '')
++    return szoveg
++
++
++def _lathato(sorok):
++    """A szakasztábla sorai (dict, `strong` és `sorszam` mezővel) az elrejtettek nélkül."""
++    rejtett = atcsuszott_szakaszok()
++    return [r for r in sorok if (r['strong'], str(r['sorszam'])) not in rejtett]
++
++
+ def _in(con, sql_elo, sql_uto, lista, elo_param=(), uto_param=(), csomag=400):
+     """`sql_elo (?,?,...) sql_uto` lekérdezés `lista` elemeire csomagokban; az eredménysorok összefűzve."""
+     ki = []
+@@ -795,7 +837,7 @@ def _szakasz_szovegek(con, strongok):
+     except sqlite3.OperationalError as e:
+         raise RuntimeError('a gondozott `bdb_szakaszok` tábla nem olvasható (%s): az adatbázist újra kell építeni '
+                            '(eszkozok/sqlite_epit.py); a nyers BDB-szöveg nem adható helyette' % e) from e
+-    sorok = [dict(zip(oszl, sor)) for sor in sorok]
++    sorok = _lathato([dict(zip(oszl, sor)) for sor in sorok])
+     helyek = {}
+     szamos = sorted({r['strong'] for r in sorok if r.get('gyakorisag')})
+     if szamos and con.execute("SELECT 1 FROM sqlite_master WHERE name='bdb'").fetchone():
+@@ -830,7 +872,7 @@ def bdb_szakasz_sorok(con, s):
+     """F33 (F182): a BDB-szócikk szakasztáblájának sorai (`adat/bdb_szakaszok.tsv`, SEMA 2.30) — a tagolás egyetlen forrása
+     (`bdb_tagolas`). None, ha a tábla hiányzik (régebbi adatbázis)."""
+     try:
+-        return _sorok_dict(con.execute('SELECT * FROM bdb_szakaszok WHERE strong=?', (s,)))
++        return _lathato(_sorok_dict(con.execute('SELECT * FROM bdb_szakaszok WHERE strong=?', (s,))))
+     except sqlite3.OperationalError:
+         return None
+ 
+@@ -841,7 +883,7 @@ def bdb_szakasz_hu_sorok(con, s):
+         sorok = _sorok_dict(con.execute('SELECT * FROM bdb_szakasz_hu WHERE strong=?', (s,)))
+     except sqlite3.OperationalError:
+         return None
+-    return {r['sorszam']: r for r in sorok}
++    return {r['sorszam']: r for r in _lathato(sorok)}
+ 
+ 
+ def bdb_vers_jelentes(con, s):
+@@ -909,7 +951,8 @@ def _bdb_magyar_sorok(con, s):
+     else:
+         forras = con.execute("SELECT jelentes_szam, mezo, forditas_hu, allapot, modell, datum FROM forditasok WHERE szotar='BDB' AND strong=? "
+                              "ORDER BY rowid", (s,))
+-    sorok = [dict(zip(nevek, r)) for r in forras]
++    rejtett = {'sz%s' % n for st, n in atcsuszott_szakaszok() if st == s}
++    sorok = [r for r in (dict(zip(nevek, r)) for r in forras) if r['jelentes_szam'] not in rejtett]
+     return _osszefuzo()(sorok)
+ 
+ 
+diff --git a/eszkozok/olvaso_szerver/teszt_atcsuszott.py b/eszkozok/olvaso_szerver/teszt_atcsuszott.py
+new file mode 100644
+index 000000000..ad071b66c
+--- /dev/null
++++ b/eszkozok/olvaso_szerver/teszt_atcsuszott.py
+@@ -0,0 +1,70 @@
++"""teszt_atcsuszott.py — F241-D97: az átcsúszott utaló (üres `javitott_alak`-ú BDB-sor az `adat/szotar_hu_javitas.tsv`-ben) az
++olvasóban sem angolul, sem magyarul nem látszik; a többi szakasz változatlan. Adatbázis nélkül fut (memóriabeli sqlite a TSV-kből)."""
++import os
++import sqlite3
++import sys
++import unittest
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++D = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, D)
++import lekerdezesek as q  # noqa: E402
++
++GY = os.path.dirname(os.path.dirname(D))
++
++
++def tsv(rel):
++    with open(os.path.join(GY, rel), encoding='utf-8') as f:
++        sorok = [x.rstrip('\r\n').split('\t') for x in f if not x.startswith('#')]
++    return sorok[0], sorok[1:]
++
++
++class Atcsuszott(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.rejtett = q.atcsuszott_szakaszok()
++        strongok = {st for st, _n in cls.rejtett}
++        cls.con = sqlite3.connect(':memory:')
++        cls.adat = {}
++        for nev, rel in (('bdb_szakaszok', 'adat/bdb_szakaszok.tsv'), ('bdb_szakasz_hu', 'adat/bdb_szakasz_hu.tsv'),
++                         ('forditasok', 'adat/forditasok.tsv')):
++            fej, sorok = tsv(rel)
++            sorok = [x for x in sorok if x[fej.index('strong')] in strongok]
++            cls.con.execute('CREATE TABLE %s (%s)' % (nev, ','.join('"%s"' % o for o in fej)))
++            cls.con.executemany('INSERT INTO %s VALUES (%s)' % (nev, ','.join('?' * len(fej))), sorok)
++            cls.adat[nev] = [dict(zip(fej, x)) for x in sorok]
++
++    def test_az_ures_javitas_teljes_szakaszt_fed(self):
++        fej, sorok = tsv('adat/szotar_hu_javitas.tsv')
++        hu = {(r['strong'], r['sorszam']): r['szoveg_hu'] for r in self.adat['bdb_szakasz_hu']}
++        ures = [r for r in (dict(zip(fej, x)) for x in sorok) if r['szotar'] == 'BDB' and not r['javitott_alak'].strip()]
++        self.assertTrue(ures)
++        for r in ures:
++            self.assertEqual(hu[(r['strong'], r['kulcs'])].strip(), r['hibas_alak'].strip(), (r['strong'], r['kulcs']))
++
++    def test_a_d97_szakaszai_rejtettek(self):
++        self.assertLessEqual({('H8415', '10'), ('H8415', '11'), ('H6340', '7')}, self.rejtett)
++
++    def test_angolul_es_magyarul_sem_latszik(self):
++        angol = {(r['strong'], r['sorszam']): r['szoveg'] for r in self.adat['bdb_szakaszok']}
++        magyar = {(r['strong'], r['sorszam']): r['szoveg_hu'] for r in self.adat['bdb_szakasz_hu']}
++        for st, n in self.rejtett:
++            self.assertNotIn(n, {str(r['sorszam']) for r in q.bdb_szakasz_sorok(self.con, st)})
++            self.assertNotIn(n, {str(k) for k in q.bdb_szakasz_hu_sorok(self.con, st)})
++            self.assertNotIn(angol[(st, n)].strip(), q.bdb_angol(self.con, st))
++            self.assertNotIn(magyar[(st, n)].strip(), q.bdb_magyar(self.con, st))
++
++    def test_a_tobbi_szakasz_megmarad(self):
++        for st in {st for st, _n in self.rejtett}:
++            minden = [r for r in self.adat['bdb_szakaszok'] if r['strong'] == st]
++            db = sum((st, r['sorszam']) not in self.rejtett for r in minden)
++            self.assertEqual(len(q.bdb_szakasz_sorok(self.con, st)), db)
++            self.assertLess(db, len(minden))
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

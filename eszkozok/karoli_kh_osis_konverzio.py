@@ -3,7 +3,9 @@
 """
 karoli_kh_osis_konverzio.py -- a HunKar OSIS XML Károli-kereszthivatkozásainak kinyerése a `konkordancia/Karoli_kereszthivatkozasok.tsv`
 formátumába (N-F156a). A tábla eredeti generálása (v24, 2026-08-24, 1a4d46a8) chat-menet volt, a szkript nem került a repóba;
-ez a szkript a README módszerleírása szerint újraírja, és `--osszevet` módban sor-sorról összeveti a meglévő táblával.
+ez a szkript a README módszerleírása szerint újraírja, és `--osszevet` módban sor-sorról összeveti a NYERS táblával
+(`karoli_kh_mek.hunkar_nyers`: a mai fájl, amíg változatlan, a KI23.3 rövidítése után a rögzített git-objektum). A mai
+(rövidített) tábla épségét a sornapló ellenőrzi (`naplok/BEOLVASZTAS/tobbi/sornaplo.py ellenoriz`).
 
 A nyers forrás NINCS a repóban (adatként kezelendő, nem futtatható): github.com/krisek/HunKar, `hunkaroli_rev.osis.xml`,
 commit 0e244494dd190e4a6b132c1afddfa307e73792f8, Public Domain (hunkar.conf). Az útvonal argumentum.
@@ -71,17 +73,22 @@ def sorok(xml):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('xml')
-    ap.add_argument('--osszevet', action='store_true', help='sor-sorról összeveti a meglévő táblával')
+    ap.add_argument('--osszevet', action='store_true', help='sor-sorról összeveti a nyers HunKar-táblával')
     ap.add_argument('--ki', help='kimeneti TSV (a repó gyökeréhez képest vagy abszolút)')
     a = ap.parse_args()
     uj = sorok(a.xml)
     print('forrásból kinyert sor: %d' % len(uj))
     if a.osszevet:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # `-I` alatt a saját mappa nincs az úton
+        import karoli_kh_mek
         with open(os.path.join(GYOKER, KH), encoding='utf-8') as f:
-            reg = f.read().split('\n')
-        fej, reg = reg[0], [s.rstrip('\r') for s in reg[1:] if s]
+            mai = f.read().split('\n')
+        fej, mai = mai[0].rstrip('\r'), [s.rstrip('\r') for s in mai[1:] if s]
+        reg = ['\t'.join(m) for m in karoli_kh_mek.hunkar_nyers()]
+        if mai != reg:
+            print('a mai tábla (%d sor) nem a nyers HunKar-tábla: az összevetés a git-objektummal történik' % len(mai))
         kul = [(i + 2, x, y) for i, (x, y) in enumerate(zip(reg, uj)) if x != y]
-        print('meglévő tábla: %d sor; fejléc egyezik: %s; eltérő sor: %d; hossz egyezik: %s'
+        print('nyers tábla: %d sor; fejléc egyezik: %s; eltérő sor: %d; hossz egyezik: %s'
               % (len(reg), fej == FEJLEC, len(kul), len(reg) == len(uj)))
         for i, x, y in kul[:10]:
             print('  %d: %r != %r' % (i, x, y))

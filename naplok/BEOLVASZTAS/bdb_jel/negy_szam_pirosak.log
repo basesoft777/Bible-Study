@@ -1,0 +1,779 @@
+# a négy szám nem jó sorai (mérő: zarolista.py@894f6db08 --negy-belso) | ki23_7h, ki23_7k, ki23_7j | ts=2026-12-26; a ki23_7j és a ki23_7k az első teljes futáson, a H0558 azóta javítva
+olvaso ki23_7h-00003 BDB H0423: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7k-00087 BDB H2008: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7k-00313 BDB H0646: H a beírt részlet a helyén nem látszik: '[…],&'; ott: 'a[…],és', várt: 'a[…],&'
+olvaso ki23_7j-00001 BDB H0006: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-00115 BDB H0120: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-00123 BDB H0123: H a hely környezete látszik, a hely nem mérhető be
+angol ki23_7j-00265 BDB H0226: H a mai cella: (') — ׳א Gen 4:15', ') — א׳ Gen 4:15')
+olvaso ki23_7j-00266 BDB H0226: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-00289 BDB H0241: H a beírt részlet a helyén nem látszik: 'א׳'; ott: 'byל);א׳הֵבִיאל׳23:2;as', várt: 'byל);א׳הֵבִיא׳ל23:2;as'
+angol ki23_7j-00395 BDB H0354: H a mai cella: ('). — ׳א absolute Deut', '). — א׳ absolute Deut')
+olvaso ki23_7j-00403 BDB H0357: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-00458 BDB H0413: H a beírt részlet a helyén nem látszik: 'י׳'; ott: 'me;י׳עֵינֵיאֶלפֿ׳', várt: 'me;י׳עֵינֵי׳אֶלפֿ'
+olvaso ki23_7j-00484 BDB H0430: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'א׳אדניצבאות,י׳,אלתיי׳,א׳צבאותא׳,יהא׳,אלי׳א׳,צבאותי׳,א׳צבאותא׳,יהוה'
+olvaso ki23_7j-00485 BDB H0430: R a kivett részlet a helyén még áll: 'א׳'; ott: 'א׳אדניצבאות,י׳,אלתיי׳,א׳צבאותא׳,יהא׳,אלי׳א׳,צבאותי׳,א׳צבאותא׳,יהוה', várt: 'א׳אדניצבאות,י׳,אלתיי׳,א׳צבאותא,׳יהא,׳אל׳י׳א,צבאותי׳,א׳צבאותא׳,יהוה'
+olvaso ki23_7j-00499 BDB H0430: H a megjelenítő átírja a környezetet, a csere nem igazolható: '23:23,א׳יִשְׁעִיא׳,ישועתי'
+cikk ki23_7j-00620 BDB H0558: H lapgen: BemenetHiba: B78: sor 883 (BDB H0558 2): a hibás alak a forrásszövegben 0-szer áll (pontosan egyszer kell): 'ַצְיָ֫הוּ, tulajdonnév, hímnemű (׳י volt' — a javítósor elavult (a forrás változott) vagy nem egyértelmű
+olvaso ki23_7j-00807 BDB H0702: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'א׳א׳פָנִים'
+angol ki23_7j-00856 BDB H0734: H a mai cella: (') — ׳א absolute Psa', ') — א׳ absolute Psa')
+angol ki23_7j-00915 BDB H0776: H a mai cella: (') — ׳א absolute 1:24', ') — א׳ absolute 1:24')
+olvaso ki23_7j-01086 BDB H0935: H a megjelenítő átírja a környezetet, a csere nem igazolható: ',בּ׳בִבְרִיתבּ׳,בְאָלָה('
+olvaso ki23_7j-01128 BDB H0998: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-01220 BDB H1004: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בּ׳בָּנָהלְי׳,2'
+olvaso ki23_7j-01270 BDB H1032: H a környező szavak több helyre illenek
+olvaso ki23_7j-01429 BDB H1242: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'לַבּ׳לַבּ׳,'
+olvaso ki23_7j-01431 BDB H1242: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בַּבּ׳בַּבּ׳'
+olvaso ki23_7j-01637 BDB H1486: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-01760 BDB H1595: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-01832 BDB H1697: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';ד׳אתי׳2'
+olvaso ki23_7j-01842 BDB H1697: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-01973 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-02188 BDB H1974: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'toה׳פקדֶשׁי׳,'
+olvaso ki23_7j-02298 BDB H1984: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'of)נַפְשִׁיבי׳׃י׳תִּתְהַלֵּל'
+olvaso ki23_7j-02534 BDB H2197: H a megjelenítő átírja a környezetet, a csere nem igazolható: '(ofי׳);ז׳י׳'
+angol ki23_7j-02655 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02655 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02656 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02656 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02657 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02657 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02658 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02658 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02659 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02659 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02660 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02660 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02661 BDB H2256: H nem egyértelmű hely
+olvaso ki23_7j-02661 BDB H2256: H nem egyértelmű hely
+angol ki23_7j-02751 BDB H2344: H a mai cella: (') — ׳ח absolute Gen', ') — ח׳ absolute Gen')
+olvaso ki23_7j-02807 BDB H2388: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-02937 BDB H2428: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'גִּבּוֺר,p.150);בְּנֵי׳(הַ)ח׳בֶּןֿ(הַ)ח,'
+olvaso ki23_7j-02941 BDB H2428: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-02984 BDB H2470: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03021 BDB H2490: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03063 BDB H2513: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03159 BDB H2568: H a megjelenítő átírja a környezetet, a csere nem igazolható: ',ח׳ח׳שְׁקָלִים3:47;ח׳הַסְּרָנִים'
+olvaso ki23_7j-03469 BDB H2764: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03669 BDB H2896: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03743 BDB H2966: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03839 BDB H3045: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-03871 BDB H3068: H a helynek nincs bemérhető környezete
+olvaso ki23_7j-04090 BDB H3245: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-04120 BDB H3290: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-04261 BDB H3458: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'י׳שָׁמַערגו׳),16:15.1611t.'
+olvaso ki23_7j-04491 BDB H3615: H a hely környezete látszik, a hely nem mérhető be
+angol ki23_7j-04687 BDB H3733: H nem egyértelmű hely
+olvaso ki23_7j-04687 BDB H3733: H nem egyértelmű hely
+olvaso ki23_7j-04745 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-04787 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-04950 BDB H3899: H a megjelenítő átírja a környezetet, a csere nem igazolható: '(לי׳)ל׳אִשֶּׁה'
+olvaso ki23_7j-04994 BDB H3929: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-05215 BDB H4124: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-05507 BDB H4310: R a kivett részlet a helyén még áll: '׳י'; ott: '.,י׳צ׳יְעָצָהּ),33:14(', várt: '.,י׳׳ציְעָצָהּ),33:14('
+olvaso ki23_7j-05577 BDB H4383: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-05748 BDB H4483: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-05808 BDB H4519: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-05846 BDB H4541: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-05984 BDB H4605: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'למ׳למ׳='
+olvaso ki23_7j-06140 BDB H4672: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-06144 BDB H4672: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-06262 BDB H4726: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'ofwife;||אֵשֶׁת).Angoleredetispringofwater:a;figurative,ofחַיִּיםמ׳מַיִםי׳,'
+olvaso ki23_7j-06463 BDB H4864: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'מ׳משֶׁה(י׳)עֶבֶד2'
+olvaso ki23_7j-06576 BDB H4916: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-06872 BDB H5034: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-07093 BDB H5157: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-07102 BDB H5158: R a kivett szó a másik nyelvben még áll: 'נ'
+olvaso ki23_7j-07272 BDB H5262: R a kivett részlet a helyén még áll: 'נ׳'; ott: ':נ׳הִסִּיךְנ׳,נָסַךְ(', várt: ':נ׳הִסִּיךְנ,׳נָסַךְ('
+olvaso ki23_7j-07369 BDB H5312: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-07468 BDB H5358: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-07534 BDB H5402: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-07606 BDB H5422: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-07870 BDB H5612: H a hely környezete látszik, a hely nem mérhető be
+angol ki23_7j-07904 BDB H5640: H nem egyértelmű hely
+olvaso ki23_7j-07904 BDB H5640: H nem egyértelmű hely
+olvaso ki23_7j-07987 BDB H5674: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-08280 BDB H5800: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-08569 BDB H5945: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-08985 BDB H6203: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בְּע׳יָָֽדְךָוגו׳'
+olvaso ki23_7j-09061 BDB H6213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-09170 BDB H6293: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-09723 BDB H6635: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'ofי׳);י׳י׳,א׳צ׳שְׁמוֺ'
+olvaso ki23_7j-09724 BDB H6635: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'ofי׳);י׳י׳,א׳צ׳שְׁמוֺ'
+angol ki23_7j-09728 BDB H6635: H a mai cella: ('as proper name Sebaoth: י׳ ׳י, צבאות Sebaoth (Lord of hosts, Vrss, owing to Qr אֲדֹנָי, but this never construct אֲדֹנֵי; al. י׳ of hosts, but', 'as proper name Sebaoth: י׳ ׳י, צבאות Sebaoth (Lord of hosts, Vrss, owing to Qr אֲדֹנָי, but this never construct אֲדֹנֵי; al. י׳ of hosts, but')
+angol ki23_7j-09729 BDB H6635: H a mai cella: ('as proper name Sebaoth: י׳ ׳י, צבאות Sebaoth (Lord of hosts, Vrss, owing to Qr אֲדֹנָי, but this never construct אֲדֹנֵי; al. י׳ of hosts, but', 'as proper name Sebaoth: י׳ ׳י, צבאות Sebaoth (Lord of hosts, Vrss, owing to Qr אֲדֹנָי, but this never construct אֲדֹנֵי; al. י׳ of hosts, but')
+angol ki23_7j-09730 BDB H6635: H a mai cella: ('as proper name Sebaoth: י׳ ׳י, צבאות Sebaoth (Lord of hosts, Vrss, owing to Qr אֲדֹנָי, but this never construct אֲדֹנֵי; al. י׳ of hosts, but', 'as proper name Sebaoth: י׳ ׳י, צבאות Sebaoth (Lord of hosts, Vrss, owing to Qr אֲדֹנָי, but this never construct אֲדֹנֵי; al. י׳ of hosts, but')
+olvaso ki23_7j-09732 BDB H6635: H a megjelenítő átírja a környezetet, a csere nem igazolható: ':י׳י׳,צבאות'
+olvaso ki23_7j-09778 BDB H6664: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';מאֹזְנֵיצ׳;צ׳בַּתצ׳,הִיןצ׳,אֵיפַתצ׳,אַבְנֵי'
+olvaso ki23_7j-09779 BDB H6664: R a kivett részlet a helyén még áll: 'צ׳'; ott: ';מאֹזְנֵיצ׳;צ׳בַּתצ׳,הִיןצ׳,אֵיפַתצ׳,אַבְנֵי', várt: ';מאֹזְנֵיצ׳;צ׳בַּתצ,׳הִיןצ׳,אֵיפַתצ׳,אַבְנֵי'
+olvaso ki23_7j-09782 BDB H6664: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'צ׳פְּרִי,soLXXWe'
+olvaso ki23_7j-09816 BDB H6680: H a megjelenítő átírja a környezetet, a csere nem igazolható: '111:9;צ׳אֲשֶׁרי׳הַדָּבָרוֶה,'
+olvaso ki23_7j-09874 BDB H6731: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10142 BDB H6908: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10535 BDB H7107: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10597 BDB H7126: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10763 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10773 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+angol ki23_7j-10847 BDB H7223: H nem egyértelmű hely
+olvaso ki23_7j-10847 BDB H7223: H nem egyértelmű hely
+angol ki23_7j-10848 BDB H7223: H nem egyértelmű hely
+olvaso ki23_7j-10848 BDB H7223: H nem egyértelmű hely
+angol ki23_7j-10850 BDB H7223: H nem egyértelmű hely
+olvaso ki23_7j-10850 BDB H7223: H nem egyértelmű hely
+angol ki23_7j-10851 BDB H7223: H nem egyértelmű hely
+olvaso ki23_7j-10851 BDB H7223: H nem egyértelmű hely
+angol ki23_7j-10852 BDB H7223: H nem egyértelmű hely
+olvaso ki23_7j-10852 BDB H7223: H nem egyértelmű hely
+olvaso ki23_7j-10893 BDB H7236: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10978 BDB H7301: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-10992 BDB H7307: R a kivett részlet a helyén még áll: '׳ר'; ott: ')=ר׳י׳רָעָה19:9;ר׳א׳16:23=רוּחַהָרָעָה16:23,', várt: ')=ר׳׳ירָעָה19:9;ר׳׳א16:23=רוּחַהָרָעָה16:23,'
+olvaso ki23_7j-10993 BDB H7307: R a kivett részlet a helyén még áll: '׳ר'; ott: ')=ר׳י׳רָעָה19:9;ר׳א׳16:23=רוּחַהָרָעָה16:23,', várt: ')=ר׳׳ירָעָה19:9;ר׳׳א16:23=רוּחַהָרָעָה16:23,'
+olvaso ki23_7j-11003 BDB H7308: H a környező szavak több helyre illenek
+angol ki23_7j-11031 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-11031 BDB H7323: H nem egyértelmű hely
+angol ki23_7j-11033 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-11033 BDB H7323: H nem egyértelmű hely
+angol ki23_7j-11035 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-11035 BDB H7323: H nem egyértelmű hely
+angol ki23_7j-11115 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11115 BDB H7368: H nem egyértelmű hely
+angol ki23_7j-11117 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11117 BDB H7368: H nem egyértelmű hely
+angol ki23_7j-11119 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11119 BDB H7368: H nem egyértelmű hely
+angol ki23_7j-11121 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11121 BDB H7368: H nem egyértelmű hely
+angol ki23_7j-11123 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11123 BDB H7368: H nem egyértelmű hely
+angol ki23_7j-11127 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11127 BDB H7368: H nem egyértelmű hely
+angol ki23_7j-11129 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11129 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-11162 BDB H7393: H a megjelenítő átírja a környezetet, a csere nem igazolható: ':ד׳רפָרָשִׁיםצֶמֶד׳ר׳חֲמוֺרגָּמֶל'
+olvaso ki23_7j-11246 BDB H7456: H a hely környezete látszik, a hely nem mérhető be
+angol ki23_7j-11264 BDB H7462: H nem egyértelmű hely
+olvaso ki23_7j-11264 BDB H7462: H nem egyértelmű hely
+olvaso ki23_7j-11383 BDB H7565: H a megjelenítő átírja a környezetet, a csere nem igazolható: ':ר׳ר׳אֵשׁ'
+olvaso ki23_7j-11436 BDB H7592: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-11437 BDB H7592: R a kivett szó a másik nyelvben még áll: 'singular'
+olvaso ki23_7j-11449 BDB H7592: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-11450 BDB H7596: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-11462 BDB H7604: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-11479 BDB H7613: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-11481 BDB H7617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-11497 BDB H7621: H a megjelenítő átírja a környezetet, a csere nem igazolható: '14:26(י׳שְׁבֻעַתLXX);'
+olvaso ki23_7j-11603 BDB H7651: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'שׁ׳שׁ׳'
+olvaso ki23_7j-11712 BDB H7701: H a hely környezete látszik, a hely nem mérhető be
+angol ki23_7j-11765 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-11765 BDB H7725: H nem egyértelmű hely
+angol ki23_7j-11767 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-11767 BDB H7725: H nem egyértelmű hely
+angol ki23_7j-11773 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-11773 BDB H7725: H nem egyértelmű hely
+angol ki23_7j-11775 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-11775 BDB H7725: H nem egyértelmű hely
+angol ki23_7j-11777 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-11777 BDB H7725: H nem egyértelmű hely
+angol ki23_7j-11849 BDB H7737: H nem egyértelmű hely
+olvaso ki23_7j-11849 BDB H7737: H nem egyértelmű hely
+angol ki23_7j-11890 BDB H7760: H nem egyértelmű hely
+olvaso ki23_7j-11890 BDB H7760: H nem egyértelmű hely
+angol ki23_7j-11891 BDB H7760: H nem egyértelmű hely
+olvaso ki23_7j-11891 BDB H7760: H nem egyértelmű hely
+olvaso ki23_7j-11951 BDB H7814: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12155 BDB H7939: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12189 BDB H7965: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'שׁ׳עשׂחל׳'
+olvaso ki23_7j-12246 BDB H7980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12248 BDB H7980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12367 BDB H8052: H a megjelenítő átírja a környezetet, a csere nem igazolható: ')51:46;שׁ׳תָּבוֺאאֶלשֿׁ׳'
+olvaso ki23_7j-12404 BDB H8064: H a megjelenítő átírja a környezetet, a csere nem igazolható: '18:8מ׳חָרִים),שׁ׳עַמּוּדֵי'
+olvaso ki23_7j-12406 BDB H8064: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'י׳הֲיַעֲשֶׂהא׳בַּשּׁ׳2'
+olvaso ki23_7j-12479 BDB H8085: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'TargumLXXשׁ׳כִּי||2'
+olvaso ki23_7j-12492 BDB H8085: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12598 BDB H8138: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12614 BDB H8147: H a megjelenítő átírja a környezetet, a csere nem igazolható: '7:2;44:2726t.;שׁ׳שׁ׳'
+olvaso ki23_7j-12713 BDB H8210: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12719 BDB H8213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-12937 BDB H8337: H a megjelenítő átírja a környezetet, a csere nem igazolható: '16th24:14;25:23+,שׁ׳יוֺםע׳2'
+olvaso ki23_7j-13163 BDB H8467: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13273 BDB H8548: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'LXXתּ׳חֻקַּתCo'
+olvaso ki23_7j-13314 BDB H8573: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13330 BDB H8580: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13332 BDB H8582: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13476 BDB H8668: H a megjelenítő átírja a környezetet, a csere nem igazolható: '5:1,ת׳עשׂהי׳1'
+olvaso ki23_7j-13512 BDB H9005: H a megjelenítő átírja a környezetet, a csere nem igazolható: '),38:20י׳י׳,להושׁיעניis('
+magyar ki23_7j-13513 BDB H7121: H nem egyértelmű hely
+olvaso ki23_7j-13513 BDB H7121: H nem egyértelmű hely
+magyar ki23_7j-13514 BDB H7121: H nem egyértelmű hely
+olvaso ki23_7j-13514 BDB H7121: H nem egyértelmű hely
+magyar ki23_7j-13515 BDB H7121: H nem egyértelmű hely
+olvaso ki23_7j-13515 BDB H7121: H nem egyértelmű hely
+magyar ki23_7j-13516 BDB H7121: H nem egyértelmű hely
+olvaso ki23_7j-13516 BDB H7121: H nem egyértelmű hely
+magyar ki23_7j-13517 BDB H7121: H nem egyértelmű hely
+olvaso ki23_7j-13517 BDB H7121: H nem egyértelmű hely
+olvaso ki23_7j-13540 BDB H1121: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13554 BDB H8414: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'עַל־תּ׳בָּטוֺחַ(párhuzamban:וְדַבֶּר־שָׁוְא);='
+olvaso ki23_7j-13567 BDB H8415: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13596 BDB H3678: H a megjelenítő átírja a környezetet, a csere nem igazolható: '93:2;103:19(הֵכִיןכ׳;párhuzamban:מַלְכוּת);כ׳כְבוֺדֶ֑ךָ'
+olvaso ki23_7j-13618 BDB H8034: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13668 BDB H2403: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13684 BDB H0430: H a megjelenítő átírja a környezetet, a csere nem igazolható: '23:23,א׳יִשְׁעִיא׳,ישועתי'
+olvaso ki23_7j-13699 BDB H0430: H a megjelenítő átírja a környezetet, a csere nem igazolható: '37:4,17).Aא׳אדניצבאות,י׳,אלתיי׳,א׳צבאותא׳,יהא׳,אלי׳א׳,צבאותי׳,א׳צבאותא׳,יהוה'
+olvaso ki23_7j-13700 BDB H0430: R a kivett részlet a helyén még áll: 'א׳'; ott: '37:4,17).Aא׳אדניצבאות,י׳,אלתיי׳,א׳צבאותא׳,יהא׳,אלי׳א׳,צבאותי׳,א׳צבאותא׳,יהוה', várt: '37:4,17).Aא׳אדניצבאות,י׳,אלתיי׳,א׳צבאותא,׳יהא,׳אל׳י׳א,צבאותי׳,א׳צבאותא׳,יהוה'
+olvaso ki23_7j-13722 BDB H2416: H a megjelenítő átírja a környezetet, a csere nem igazolható: '21:8;חקּותח׳Ez33:15;תּוצאותח׳'
+olvaso ki23_7j-13723 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13724 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13727 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13728 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13729 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13731 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13733 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13734 BDB H2416: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13740 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13745 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13746 BDB H5315: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';vö.4a);בלאדעתנ׳לאטוב'
+olvaso ki23_7j-13747 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13748 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13749 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13752 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13753 BDB H5315: H a megjelenítő átírja a környezetet, a csere nem igazolható: '15:4;צרתנ׳a'
+olvaso ki23_7j-13756 BDB H5315: H a megjelenítő átírja a környezetet, a csere nem igazolható: ':געלהנ׳a'
+olvaso ki23_7j-13761 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13764 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13765 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13775 BDB H5315: H a megjelenítő átírja a környezetet, a csere nem igazolható: '40:14-15,לקחנ׳1'
+olvaso ki23_7j-13776 BDB H5315: H a megjelenítő átírja a környezetet, a csere nem igazolható: '29:10;שׁאלנ׳1'
+olvaso ki23_7j-13795 BDB H0413: H a beírt részlet a helyén nem látszik: 'י׳'; ott: ';י׳עֵינֵיאֶל׳־פ׳י', várt: ';י׳עֵינֵי׳אֶלפֿ׳י'
+olvaso ki23_7j-13796 BDB H3605: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13807 BDB H0834: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13810 BDB H9005: H a megjelenítő átírja a környezetet, a csere nem igazolható: '-e),38:20י׳י׳,להושׁיעני('
+olvaso ki23_7j-13821 BDB H3808: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13826 BDB H3588: H a beírt részlet a helyén nem látszik: 'י׳'; ott: '', várt: 'י׳'
+olvaso ki23_7j-13827 BDB H3588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13828 BDB H3588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13829 BDB H3588: H a beírt részlet a helyén nem látszik: 'י׳'; ott: ',15:5(a', várt: 'י׳-át,15:5(a'
+olvaso ki23_7j-13830 BDB H3588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13831 BDB H3588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13832 BDB H3588: H a megjelenítő átírja a környezetet, a csere nem igazolható: '14:39כִּימוֺתיָמוּת(אִםיֶֿשְׁנוֺבְּיוֺנָתָןבְּנִי)חַיי׳כִּי25:34;2'
+olvaso ki23_7j-13833 BDB H3588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13834 BDB H3588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13842 BDB H6213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13848 BDB H6213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13849 BDB H6213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13856 BDB H6213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13860 BDB H6213: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13864 BDB H0935: H a környező szavak több helyre illenek
+magyar ki23_7j-13892 BDB H0776: H a mai cella: (') — ׳א status absolutus', ') — א׳ status absolutus')
+olvaso ki23_7j-13893 BDB H3117: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13894 BDB H3117: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13895 BDB H3117: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13898 BDB H3117: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13901 BDB H3117: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13937 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13938 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13942 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13944 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13951 BDB H1004: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'חֲתַןבּ׳א׳),9:7-8,9;10:10-11,21:13;'
+olvaso ki23_7j-13954 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13955 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13956 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13973 BDB H1004: H a beírt részlet a helyén nem látszik: 'בּ׳'; ott: '', várt: 'aבּ׳'
+olvaso ki23_7j-13975 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13978 BDB H1004: H a megjelenítő átírja a környezetet, a csere nem igazolható: '(10)בֵּיתי׳='
+olvaso ki23_7j-13979 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13993 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13997 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-13998 BDB H1004: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14015 BDB H5414: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';párhuzamban:י׳מִמִּשְׁכַּןפְנֵיהֶםוַיַּסֵּבּוּ);'
+olvaso ki23_7j-14016 BDB H5414: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14024 BDB H5414: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14044 BDB H5971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14051 BDB H5971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14054 BDB H5971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14055 BDB H5971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14072 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14074 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14075 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14077 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14079 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14080 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14083 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14085 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14088 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14091 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14093 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14103 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14105 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14109 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14114 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14117 BDB H1980: H a beírt részlet a helyén nem látszik: 'י׳'; ott: '6:27;(β)בְּ', várt: '6:27;(β)aי׳'
+olvaso ki23_7j-14119 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14121 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14127 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14128 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14131 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14134 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14136 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14141 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14156 BDB H1697: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';ד׳אתי׳2'
+olvaso ki23_7j-14162 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14164 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14166 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14168 BDB H7200: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'ák13:aכְּבוֺדי׳-'
+olvaso ki23_7j-14169 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14170 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14175 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14176 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14177 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14178 BDB H7200: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14183 BDB H4480: H a beírt részlet a helyén nem látszik: 'י׳'; ott: 'ate', várt: 'י׳ate'
+olvaso ki23_7j-14185 BDB H4480: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14187 BDB H4480: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14199 BDB H8085: H a környező szavak több helyre illenek
+olvaso ki23_7j-14219 BDB H5892: H a környező szavak több helyre illenek
+olvaso ki23_7j-14267 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14270 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14271 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14272 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14274 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14275 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14276 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14277 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14280 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14281 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14286 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14288 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14289 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14291 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-14293 BDB H7725: H a mai cella: ('( visszatérni az életbe); az (emberi) porról, שׁ׳ עַל־הָאָרֶץ Préd 12:7; a leheletről, שׁ׳ אֶל־הָאֱלֹהַים 12:7. b. a halálból való feléledésről, שׁ׳ לְבֵיתוֺ Jób 7:10, abszolút használatban 10:21 (ellentéte הָלַךְ), 16:22 (ua.), Péld 2:19; továbbá אֶל személlyel 2Sám 12:23. 5 átvitt értelemben az emberi kapcsolatokról: a. visszatérni a vezérhez, a királyhoz, אֶל személlyel, Bír 11:8; 1Kir 12:27 (a versben kétszer); az elbocsátott feleséghez Jer 3:1 (ellentéte הלד). b. = úgy változni, hogy közeledjék (szándékban, vágyban), אֶלֿ személlyel Jer 15:9 (a versben kétszer). c. fordulni, azaz folyamodni valakihez, ל személlyel Zsolt 119:79. d. visszatérni egy testi állapotba Jób 33:25 (dologgal ל); egy állapotba vagy életmódba, dologgal ל Ézs 23:17; Ez 16:55 (a versben 3-szor); Neh 9:17; Zsolt 85:9 dologgal עַל Jer 11:10, הֲלוֺם Zsolt 73:10 (de romlott); ב Jer 8:6 (Du שָׁט-t olvas שָׁב helyett). e. abszolút használatban = megváltoztatni a cselekvés irányát; jóról rosszra, וַיִּמְרָראבּוֺ וַיָּשָׁב 2Kir 24:1; Jer 34:11, 16; rosszról jóra 34:15; így a puszta שׁ׳ Jób 6:29 (a versben kétszer) (valószínűleg; olv. וְשׁוּבוּ, így Di Da Bu és mások; más értelmezések De Du és mások). f. passzív participium = elforduló, idegenkedő, שׁוּבֵי מִלְחָמָה Mik 2:8 (> We Now שְׁבִי hadizsákmány). 6 átvitt értelemben, különösen a szellemi kapcsolatokról: a. elfordulni Istentől, = elpártolni, מֵאַחֲרֵי י׳ 4Móz 14:43 (J), 1Sám 15:11; 1Kir 9:6 (שׁוֺב תְּשֻׁב֫וּן), Jer 3:19; 4Móz 32:15; Józs 22:16, 18, 23, 29 (mind P); abszolút használatban (rendszerint igével) Bír 2:19; 8:33; Józs 23:12 (RD), Jer 8:4; Zsolt 78:41; 2Krón 7:19. b. a י׳-ról, elfordulni, מֵאַחֲרֵי személlyel 5Móz 23:15. c. visszatérni Istenhez (= bűnbánattal keresni), ׳אֶליֿ Hós 6:1; 7:10; 14:3; Jer 3:7; 1Kir 8:33, 48 (בְּכָל־לֵבָב), és még 18-szor; אֶל־אֱלֹהִים Hós 5:4; Zsolt', '( visszatérni az életbe); az (emberi) porról, שׁ׳ עַל־הָאָרֶץ Préd 12:7; a leheletről, שׁ׳ אֶל־הָאֱלֹהַים 12:7. b. a halálból való feléledésről, שׁ׳ לְבֵיתוֺ Jób 7:10, abszolút használatban 10:21 (ellentéte הָלַךְ), 16:22 (ua.), Péld 2:19; továbbá אֶל személlyel 2Sám 12:23. 5 átvitt értelemben az emberi kapcsolatokról: a. visszatérni a vezérhez, a királyhoz, אֶל személlyel, Bír 11:8; 1Kir 12:27 (a versben kétszer); az elbocsátott feleséghez Jer 3:1 (ellentéte הלד). b. = úgy változni, hogy közeledjék (szándékban, vágyban), אֶלֿ személlyel Jer 15:9 (a versben kétszer). c. fordulni, azaz folyamodni valakihez, ל személlyel Zsolt 119:79. d. visszatérni egy testi állapotba Jób 33:25 (dologgal ל); egy állapotba vagy életmódba, dologgal ל Ézs 23:17; Ez 16:55 (a versben 3-szor); Neh 9:17; Zsolt 85:9 dologgal עַל Jer 11:10, הֲלוֺם Zsolt 73:10 (de romlott); ב Jer 8:6 (Du שָׁט-t olvas שָׁב helyett). e. abszolút használatban = megváltoztatni a cselekvés irányát; jóról rosszra, וַיִּמְרָראבּוֺ וַיָּשָׁב 2Kir 24:1; Jer 34:11, 16; rosszról jóra 34:15; így a puszta שׁ׳ Jób 6:29 (a versben kétszer) (valószínűleg; olv. וְשׁוּבוּ, így Di Da Bu és mások; más értelmezések De Du és mások). f. passzív participium = elforduló, idegenkedő, שׁוּבֵי מִלְחָמָה Mik 2:8 (> We Now שְׁבִי hadizsákmány). 6 átvitt értelemben, különösen a szellemi kapcsolatokról: a. elfordulni Istentől, = elpártolni, מֵאַחֲרֵי י׳ 4Móz 14:43 (J), 1Sám 15:11; 1Kir 9:6 (שׁוֺב תְּשֻׁב֫וּן), Jer 3:19; 4Móz 32:15; Józs 22:16, 18, 23, 29 (mind P); abszolút használatban (rendszerint igével) Bír 2:19; 8:33; Józs 23:12 (RD), Jer 8:4; Zsolt 78:41; 2Krón 7:19. b. a י׳-ról, elfordulni, מֵאַחֲרֵי személlyel 5Móz 23:15. c. visszatérni Istenhez (= bűnbánattal keresni), ׳אֶליֿ Hós 6:1; 7:10; 14:3; Jer 3:7; 1Kir 8:33, 48 (בְּכָל־לֵבָב), és még 18-szor; אֶל־אֱלֹהִים Hós 5:4; Zsolt')
+magyar ki23_7j-14294 BDB H7725: H a mai cella: ('( visszatérni az életbe); az (emberi) porról, שׁ׳ עַל־הָאָרֶץ Préd 12:7; a leheletről, שׁ׳ אֶל־הָאֱלֹהַים 12:7. b. a halálból való feléledésről, שׁ׳ לְבֵיתוֺ Jób 7:10, abszolút használatban 10:21 (ellentéte הָלַךְ), 16:22 (ua.), Péld 2:19; továbbá אֶל személlyel 2Sám 12:23. 5 átvitt értelemben az emberi kapcsolatokról: a. visszatérni a vezérhez, a királyhoz, אֶל személlyel, Bír 11:8; 1Kir 12:27 (a versben kétszer); az elbocsátott feleséghez Jer 3:1 (ellentéte הלד). b. = úgy változni, hogy közeledjék (szándékban, vágyban), אֶלֿ személlyel Jer 15:9 (a versben kétszer). c. fordulni, azaz folyamodni valakihez, ל személlyel Zsolt 119:79. d. visszatérni egy testi állapotba Jób 33:25 (dologgal ל); egy állapotba vagy életmódba, dologgal ל Ézs 23:17; Ez 16:55 (a versben 3-szor); Neh 9:17; Zsolt 85:9 dologgal עַל Jer 11:10, הֲלוֺם Zsolt 73:10 (de romlott); ב Jer 8:6 (Du שָׁט-t olvas שָׁב helyett). e. abszolút használatban = megváltoztatni a cselekvés irányát; jóról rosszra, וַיִּמְרָראבּוֺ וַיָּשָׁב 2Kir 24:1; Jer 34:11, 16; rosszról jóra 34:15; így a puszta שׁ׳ Jób 6:29 (a versben kétszer) (valószínűleg; olv. וְשׁוּבוּ, így Di Da Bu és mások; más értelmezések De Du és mások). f. passzív participium = elforduló, idegenkedő, שׁוּבֵי מִלְחָמָה Mik 2:8 (> We Now שְׁבִי hadizsákmány). 6 átvitt értelemben, különösen a szellemi kapcsolatokról: a. elfordulni Istentől, = elpártolni, מֵאַחֲרֵי י׳ 4Móz 14:43 (J), 1Sám 15:11; 1Kir 9:6 (שׁוֺב תְּשֻׁב֫וּן), Jer 3:19; 4Móz 32:15; Józs 22:16, 18, 23, 29 (mind P); abszolút használatban (rendszerint igével) Bír 2:19; 8:33; Józs 23:12 (RD), Jer 8:4;', '( visszatérni az életbe); az (emberi) porról, שׁ׳ עַל־הָאָרֶץ Préd 12:7; a leheletről, שׁ׳ אֶל־הָאֱלֹהַים 12:7. b. a halálból való feléledésről, שׁ׳ לְבֵיתוֺ Jób 7:10, abszolút használatban 10:21 (ellentéte הָלַךְ), 16:22 (ua.), Péld 2:19; továbbá אֶל személlyel 2Sám 12:23. 5 átvitt értelemben az emberi kapcsolatokról: a. visszatérni a vezérhez, a királyhoz, אֶל személlyel, Bír 11:8; 1Kir 12:27 (a versben kétszer); az elbocsátott feleséghez Jer 3:1 (ellentéte הלד). b. = úgy változni, hogy közeledjék (szándékban, vágyban), אֶלֿ személlyel Jer 15:9 (a versben kétszer). c. fordulni, azaz folyamodni valakihez, ל személlyel Zsolt 119:79. d. visszatérni egy testi állapotba Jób 33:25 (dologgal ל); egy állapotba vagy életmódba, dologgal ל Ézs 23:17; Ez 16:55 (a versben 3-szor); Neh 9:17; Zsolt 85:9 dologgal עַל Jer 11:10, הֲלוֺם Zsolt 73:10 (de romlott); ב Jer 8:6 (Du שָׁט-t olvas שָׁב helyett). e. abszolút használatban = megváltoztatni a cselekvés irányát; jóról rosszra, וַיִּמְרָראבּוֺ וַיָּשָׁב 2Kir 24:1; Jer 34:11, 16; rosszról jóra 34:15; így a puszta שׁ׳ Jób 6:29 (a versben kétszer) (valószínűleg; olv. וְשׁוּבוּ, így Di Da Bu és mások; más értelmezések De Du és mások). f. passzív participium = elforduló, idegenkedő, שׁוּבֵי מִלְחָמָה Mik 2:8 (> We Now שְׁבִי hadizsákmány). 6 átvitt értelemben, különösen a szellemi kapcsolatokról: a. elfordulni Istentől, = elpártolni, מֵאַחֲרֵי י׳ 4Móz 14:43 (J), 1Sám 15:11; 1Kir 9:6 (שׁוֺב תְּשֻׁב֫וּן), Jer 3:19; 4Móz 32:15; Józs 22:16, 18, 23, 29 (mind P); abszolút használatban (rendszerint igével) Bír 2:19; 8:33; Józs 23:12 (RD), Jer 8:4;')
+magyar ki23_7j-14295 BDB H7725: H a mai cella: ('( visszatérni az életbe); az (emberi) porról, שׁ׳ עַל־הָאָרֶץ Préd 12:7; a leheletről, שׁ׳ אֶל־הָאֱלֹהַים 12:7. b. a halálból való feléledésről, שׁ׳ לְבֵיתוֺ Jób 7:10, abszolút használatban 10:21 (ellentéte הָלַךְ), 16:22 (ua.), Péld 2:19; továbbá אֶל személlyel 2Sám 12:23. 5 átvitt értelemben az emberi kapcsolatokról: a. visszatérni a vezérhez, a királyhoz, אֶל személlyel, Bír 11:8; 1Kir 12:27 (a versben kétszer); az elbocsátott feleséghez Jer 3:1 (ellentéte הלד). b. = úgy változni, hogy közeledjék (szándékban, vágyban), אֶלֿ személlyel Jer 15:9 (a versben kétszer). c. fordulni, azaz folyamodni valakihez, ל személlyel Zsolt 119:79. d. visszatérni egy testi állapotba Jób 33:25 (dologgal ל); egy állapotba vagy életmódba, dologgal ל Ézs 23:17; Ez 16:55 (a versben 3-szor); Neh 9:17; Zsolt 85:9 dologgal עַל Jer 11:10, הֲלוֺם Zsolt 73:10 (de romlott); ב Jer 8:6 (Du שָׁט-t olvas שָׁב helyett). e. abszolút használatban = megváltoztatni a cselekvés irányát; jóról rosszra, וַיִּמְרָראבּוֺ וַיָּשָׁב 2Kir 24:1; Jer 34:11, 16; rosszról jóra 34:15; így a puszta שׁ׳ Jób 6:29 (a versben kétszer) (valószínűleg; olv. וְשׁוּבוּ, így Di Da Bu és mások; más értelmezések De Du és mások). f. passzív participium = elforduló, idegenkedő, שׁוּבֵי מִלְחָמָה Mik 2:8 (> We Now שְׁבִי hadizsákmány). 6 átvitt értelemben, különösen a szellemi kapcsolatokról: a. elfordulni Istentől, = elpártolni, מֵאַחֲרֵי י׳ 4Móz 14:43', '( visszatérni az életbe); az (emberi) porról, שׁ׳ עַל־הָאָרֶץ Préd 12:7; a leheletről, שׁ׳ אֶל־הָאֱלֹהַים 12:7. b. a halálból való feléledésről, שׁ׳ לְבֵיתוֺ Jób 7:10, abszolút használatban 10:21 (ellentéte הָלַךְ), 16:22 (ua.), Péld 2:19; továbbá אֶל személlyel 2Sám 12:23. 5 átvitt értelemben az emberi kapcsolatokról: a. visszatérni a vezérhez, a királyhoz, אֶל személlyel, Bír 11:8; 1Kir 12:27 (a versben kétszer); az elbocsátott feleséghez Jer 3:1 (ellentéte הלד). b. = úgy változni, hogy közeledjék (szándékban, vágyban), אֶלֿ személlyel Jer 15:9 (a versben kétszer). c. fordulni, azaz folyamodni valakihez, ל személlyel Zsolt 119:79. d. visszatérni egy testi állapotba Jób 33:25 (dologgal ל); egy állapotba vagy életmódba, dologgal ל Ézs 23:17; Ez 16:55 (a versben 3-szor); Neh 9:17; Zsolt 85:9 dologgal עַל Jer 11:10, הֲלוֺם Zsolt 73:10 (de romlott); ב Jer 8:6 (Du שָׁט-t olvas שָׁב helyett). e. abszolút használatban = megváltoztatni a cselekvés irányát; jóról rosszra, וַיִּמְרָראבּוֺ וַיָּשָׁב 2Kir 24:1; Jer 34:11, 16; rosszról jóra 34:15; így a puszta שׁ׳ Jób 6:29 (a versben kétszer) (valószínűleg; olv. וְשׁוּבוּ, így Di Da Bu és mások; más értelmezések De Du és mások). f. passzív participium = elforduló, idegenkedő, שׁוּבֵי מִלְחָמָה Mik 2:8 (> We Now שְׁבִי hadizsákmány). 6 átvitt értelemben, különösen a szellemi kapcsolatokról: a. elfordulni Istentől, = elpártolni, מֵאַחֲרֵי י׳ 4Móz 14:43')
+olvaso ki23_7j-14295 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-14296 BDB H7725: H a mai cella: ('(és בּוֺא), 1Kir 18:43; Jer 40:5 (', '(és בּוֺא), 1Kir 18:43; Jer 40:5 (')
+magyar ki23_7j-14297 BDB H7725: H a mai cella: ('1Sám 26:25; 29:4; 1Kir 19:15 (és ה- locativus), 1Móz 33:16 (J; לְדַרְכּוֺ, és ua.), Zsolt 7:8 (י׳-ról), és még 25-ször; ל személlyel Ruth 1:10 (לְעַמֵךְ); הés máshol? 1Móz 44:13 (J), 2Móz 4:20-21, (R), 13:17 (E), és még 5-ször; שָׁם (= שָׁ֫מָּה) Jer 22:27; helyhatározói tárgyesettel továbbá Hós 8:13; 9:3; 1Sám 18:2; 2Sám 3:27; 15:27 (és בְּשָׁלוֺם), 2Kir 2:25 (és מִן helyhatározó), és még 15-ször; tárgyeset דֶּרֶךָ Ez 46:9; személyre vonatkozó tárgyeset 4Móz 10:36; אַחֲרֵי személlyel Ruth 1:15; abszolút használatban 2Sám 3:16; 19:16 (és בּוֺא), 1Kir 18:43; Jer 40:5 (', '1Sám 26:25; 29:4; 1Kir 19:15 (és ה- locativus), 1Móz 33:16 (J; לְדַרְכּוֺ, és ua.), Zsolt 7:8 (י׳-ról), és még 25-ször; ל személlyel Ruth 1:10 (לְעַמֵךְ); הés máshol? 1Móz 44:13 (J), 2Móz 4:20-21, (R), 13:17 (E), és még 5-ször; שָׁם (= שָׁ֫מָּה) Jer 22:27; helyhatározói tárgyesettel továbbá Hós 8:13; 9:3; 1Sám 18:2; 2Sám 3:27; 15:27 (és בְּשָׁלוֺם), 2Kir 2:25 (és מִן helyhatározó), és még 15-ször; tárgyeset דֶּרֶךָ Ez 46:9; személyre vonatkozó tárgyeset 4Móz 10:36; אַחֲרֵי személlyel Ruth 1:15; abszolút használatban 2Sám 3:16; 19:16 (és בּוֺא), 1Kir 18:43; Jer 40:5 (')
+olvaso ki23_7j-14298 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14301 BDB H7725: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14309 BDB H0259: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14315 BDB H0259: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14316 BDB H3947: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14317 BDB H3947: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14339 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14344 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14346 BDB H5869: H a megjelenítő átírja a környezetet, a csere nem igazolható: '31:23;בֵּיןע׳=a'
+olvaso ki23_7j-14347 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14348 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14351 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14352 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14356 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14358 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14362 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14363 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14364 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14366 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14368 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14371 BDB H8141: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'שׁ׳שׁ׳5'
+olvaso ki23_7j-14376 BDB H7971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14381 BDB H7971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14382 BDB H7971: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14426 BDB H8147: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';שׁ׳שׁ׳'
+olvaso ki23_7j-14430 BDB H4872: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'P(י׳צִוָּתאֶתמֿ׳כַּאֲשֶׁר'
+olvaso ki23_7j-14439 BDB H1870: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'וְשָֽׁמְרוּד׳י׳לַעֲשׂוֺתצְדָקָהוּמִשְׁפָּ֑ט1'
+olvaso ki23_7j-14477 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14478 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14479 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14484 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14489 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14493 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14526 BDB H7218: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14527 BDB H7218: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14529 BDB H7218: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14535 BDB H7218: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14539 BDB H7218: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-14558 BDB H7760: H a mai cella: ('Bö Toy és mások הִקְדִּימוּ); participium מֵשִׂים Jób 4:20 = Qal (לֵב) שׂום (Jób 4:23b), de a szólás kétséges, és a szöveg talán romlott, l. Me Nöl.c. Hophal imperfectum 3. hímnemű egyes szám וַּיּוּשׂם 1Móz 24:33 Qr (Kt ויישׂם Ges§ 73f) enni tettek eléje (לְפָנָיו), vö. OlMBAk. 1870, 389 Köi. 435, akik az 50:26-ban is וַיוּשַׂם-t olvasnak: múmiakoporsóba (ב) helyezték (az ᵑ0 וַיִּישֶׂם helyett), Di (ed. 4.5.6) ezt megengedi. שׂוּמָה (van d. H. שׂימה Kt) talán nőnemű főnév: a balszerencse jele, komor tekintet; — 2Sám 13:32, így EwG', 'Bö Toy és mások הִקְדִּימוּ); participium מֵשִׂים Jób 4:20 = Qal (לֵב) שׂום (Jób 4:23b), de a szólás kétséges, és a szöveg talán romlott, l. Me Nöl.c. Hophal imperfectum 3. hímnemű egyes szám וַּיּוּשׂם 1Móz 24:33 Qr (Kt ויישׂם Ges§ 73f) enni tettek eléje (לְפָנָיו), vö. OlMBAk. 1870, 389 Köi. 435, akik az 50:26-ban is וַיוּשַׂם-t olvasnak: múmiakoporsóba (ב) helyezték (az ᵑ0 וַיִּישֶׂם helyett), Di (ed. 4.5.6) ezt megengedi. שׂוּמָה (van d. H. שׂימה Kt) talán nőnemű főnév: a balszerencse jele, komor tekintet; — 2Sám 13:32, így EwG')
+magyar ki23_7j-14559 BDB H7760: H a mai cella: ('(gyöke שׁמם, vö. pl. 1Kir 9:8), így Klo Kmp Kit Benz. 5. a. egy dolgot vagy személyt (tárgyeset) valamivé tenni, átalakítani valamivé (ל), Józs 6:18 (J) a tábort לְחֵרֶם tenni, Mik 1:6 Samáriát לְעִיִ tenni, 1Móz 21:13, 18; (E), 2Móz 14:21 (JE), Mik 4:7 (mindkettő jó értelemben), Ézs 28:17; 42:15-16, összesen 12-szer Ézsaiásnál (25:2 olv. עִיר a מֵעִיר helyett Vrss. Comm.), Jer 2:7, összesen 8-szor Jeremiásnál, és még 14-szer és Bír 1:28 robotra fogták a kánaániakat; וְיָשֵׂם לְדֶרֶךְ פְּעָמָיו Zsolt 85:14 lépteit úttá teszi (így RV Hup Che Dr, de az értelem homályos; De Bae: figyel az útra (לֵב elhagyva); Schr Hup-Now olvasata וְיִשְׁמֹר ד׳); 2 tárgyesettel Józs 8:28 (J), 1Sám 11:11; Mik 1:7; 1Kir 5:23 (praegnans עַד helyhatározóval), és még 29-szer. b. tenni, alkotni, 2 tárgyesettel, 1Sám 8:1; 18:13 ( és ל személy) 22:7 (ל לְבֻלְּכֶם, a tárgyesetről; vagy', '(gyöke שׁמם, vö. pl. 1Kir 9:8), így Klo Kmp Kit Benz. 5. a. egy dolgot vagy személyt (tárgyeset) valamivé tenni, átalakítani valamivé (ל), Józs 6:18 (J) a tábort לְחֵרֶם tenni, Mik 1:6 Samáriát לְעִיִ tenni, 1Móz 21:13, 18; (E), 2Móz 14:21 (JE), Mik 4:7 (mindkettő jó értelemben), Ézs 28:17; 42:15-16, összesen 12-szer Ézsaiásnál (25:2 olv. עִיר a מֵעִיר helyett Vrss. Comm.), Jer 2:7, összesen 8-szor Jeremiásnál, és még 14-szer és Bír 1:28 robotra fogták a kánaániakat; וְיָשֵׂם לְדֶרֶךְ פְּעָמָיו Zsolt 85:14 lépteit úttá teszi (így RV Hup Che Dr, de az értelem homályos; De Bae: figyel az útra (לֵב elhagyva); Schr Hup-Now olvasata וְיִשְׁמֹר ד׳); 2 tárgyesettel Józs 8:28 (J), 1Sám 11:11; Mik 1:7; 1Kir 5:23 (praegnans עַד helyhatározóval), és még 29-szer. b. tenni, alkotni, 2 tárgyesettel, 1Sám 8:1; 18:13 ( és ל személy) 22:7 (ל לְבֻלְּכֶם, a tárgyesetről; vagy')
+olvaso ki23_7j-14559 BDB H7760: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14570 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14571 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14572 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14573 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14574 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14576 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14577 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14580 BDB H3967: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14600 BDB H5674: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14601 BDB H5674: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14607 BDB H0120: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14624 BDB H1419: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14692 BDB H6680: H a megjelenítő átírja a környezetet, a csere nem igazolható: '111:9;צ׳אֲשֶׁרי׳הַדָּבָרוֶה,2'
+magyar ki23_7j-14701 BDB H6635: H a mai cella: ('15:16; Zsolt 89:9; י׳ אֱלֹהֵי צְבָאֹת אֱלֹהֵי יִשְׂרָאֵל Jer 35:17; 38:17; 44:7; 2Sám 7:27 = 1Krón 17:24; Ézs 21:10; 37:16; Ézsaiás; az első אֱלֹהֵי elhagyva Jer 7:3, 21 összesen 30-szor Jeremiásnál; Sof 2:9; י׳ אלהים צ׳ אלהי ישׂראל Zsolt 59:6 (אלהים a י׳ változata); י׳ ׳י, ׳א ׳צ שְׁמוֺ a seregek Istene az ő neve Ámós 4:13; 5:27, később י׳ צ׳ שְׁמוֺ-ra rövidülve Ézs 47:4; 48:2; 51:15; 54:5; Jer 10:16; 31:35 összesen 6-szor Jeremiásnál c. tulajdonnévként: Sebaoth: י׳ ׳י, צבאות Sebaoth (a seregek Ura, Vrss, a Qr אֲדֹנָי miatt, de ez soha nem status constructus אֲדֹנֵי; mások: a seregek י׳-ja, de', '15:16; Zsolt 89:9; י׳ אֱלֹהֵי צְבָאֹת אֱלֹהֵי יִשְׂרָאֵל Jer 35:17; 38:17; 44:7; 2Sám 7:27 = 1Krón 17:24; Ézs 21:10; 37:16; Ézsaiás; az első אֱלֹהֵי elhagyva Jer 7:3, 21 összesen 30-szor Jeremiásnál; Sof 2:9; י׳ אלהים צ׳ אלהי ישׂראל Zsolt 59:6 (אלהים a י׳ változata); י׳ ׳י, ׳א ׳צ שְׁמוֺ a seregek Istene az ő neve Ámós 4:13; 5:27, később י׳ צ׳ שְׁמוֺ-ra rövidülve Ézs 47:4; 48:2; 51:15; 54:5; Jer 10:16; 31:35 összesen 6-szor Jeremiásnál c. tulajdonnévként: Sebaoth: י׳ ׳י, צבאות Sebaoth (a seregek Ura, Vrss, a Qr אֲדֹנָי miatt, de ez soha nem status constructus אֲדֹנֵי; mások: a seregek י׳-ja, de')
+magyar ki23_7j-14702 BDB H6635: H a mai cella: ('16; 6:8; 1Kir 19:10, 14; Jer 5:14; 15:16; Zsolt 89:9; י׳ אֱלֹהֵי צְבָאֹת אֱלֹהֵי יִשְׂרָאֵל Jer 35:17; 38:17; 44:7; 2Sám 7:27 = 1Krón 17:24; Ézs 21:10; 37:16; Ézsaiás; az első אֱלֹהֵי elhagyva Jer 7:3, 21 összesen 30-szor Jeremiásnál; Sof 2:9; י׳ אלהים צ׳ אלהי ישׂראל Zsolt 59:6 (אלהים a י׳ változata); י׳ ׳י, ׳א ׳צ שְׁמוֺ a seregek Istene az ő neve Ámós 4:13; 5:27, később י׳ צ׳ שְׁמוֺ-ra rövidülve Ézs 47:4; 48:2; 51:15; 54:5; Jer 10:16; 31:35 összesen 6-szor Jeremiásnál c. tulajdonnévként: Sebaoth: י׳ ׳י, צבאות Sebaoth (a seregek Ura, Vrss, a Qr אֲדֹנָי miatt, de ez soha nem status constructus אֲדֹנֵי; mások: a seregek י׳-ja, de', '16; 6:8; 1Kir 19:10, 14; Jer 5:14; 15:16; Zsolt 89:9; י׳ אֱלֹהֵי צְבָאֹת אֱלֹהֵי יִשְׂרָאֵל Jer 35:17; 38:17; 44:7; 2Sám 7:27 = 1Krón 17:24; Ézs 21:10; 37:16; Ézsaiás; az első אֱלֹהֵי elhagyva Jer 7:3, 21 összesen 30-szor Jeremiásnál; Sof 2:9; י׳ אלהים צ׳ אלהי ישׂראל Zsolt 59:6 (אלהים a י׳ változata); י׳ ׳י, ׳א ׳צ שְׁמוֺ a seregek Istene az ő neve Ámós 4:13; 5:27, később י׳ צ׳ שְׁמוֺ-ra rövidülve Ézs 47:4; 48:2; 51:15; 54:5; Jer 10:16; 31:35 összesen 6-szor Jeremiásnál c. tulajdonnévként: Sebaoth: י׳ ׳י, צבאות Sebaoth (a seregek Ura, Vrss, a Qr אֲדֹנָי miatt, de ez soha nem status constructus אֲדֹנֵי; mások: a seregek י׳-ja, de')
+magyar ki23_7j-14703 BDB H6635: H a mai cella: ('2Sám 5:10; Ámós 5:14-15, 16; 6:8; 1Kir 19:10, 14; Jer 5:14; 15:16; Zsolt 89:9; י׳ אֱלֹהֵי צְבָאֹת אֱלֹהֵי יִשְׂרָאֵל Jer 35:17; 38:17; 44:7; 2Sám 7:27 = 1Krón 17:24; Ézs 21:10; 37:16; Ézsaiás; az első אֱלֹהֵי elhagyva Jer 7:3, 21 összesen 30-szor Jeremiásnál; Sof 2:9; י׳ אלהים צ׳ אלהי ישׂראל Zsolt 59:6 (אלהים a י׳ változata); י׳ ׳י, ׳א ׳צ שְׁמוֺ a seregek Istene az ő neve Ámós 4:13; 5:27, később י׳ צ׳ שְׁמוֺ-ra rövidülve Ézs 47:4; 48:2; 51:15; 54:5; Jer 10:16; 31:35 összesen 6-szor Jeremiásnál c. tulajdonnévként: Sebaoth: י׳ ׳י, צבאות Sebaoth (a seregek Ura, Vrss, a Qr אֲדֹנָי miatt, de ez soha nem status constructus אֲדֹנֵי; mások: a seregek י׳-ja, de', '2Sám 5:10; Ámós 5:14-15, 16; 6:8; 1Kir 19:10, 14; Jer 5:14; 15:16; Zsolt 89:9; י׳ אֱלֹהֵי צְבָאֹת אֱלֹהֵי יִשְׂרָאֵל Jer 35:17; 38:17; 44:7; 2Sám 7:27 = 1Krón 17:24; Ézs 21:10; 37:16; Ézsaiás; az első אֱלֹהֵי elhagyva Jer 7:3, 21 összesen 30-szor Jeremiásnál; Sof 2:9; י׳ אלהים צ׳ אלהי ישׂראל Zsolt 59:6 (אלהים a י׳ változata); י׳ ׳י, ׳א ׳צ שְׁמוֺ a seregek Istene az ő neve Ámós 4:13; 5:27, később י׳ צ׳ שְׁמוֺ-ra rövidülve Ézs 47:4; 48:2; 51:15; 54:5; Jer 10:16; 31:35 összesen 6-szor Jeremiásnál c. tulajdonnévként: Sebaoth: י׳ ׳י, צבאות Sebaoth (a seregek Ura, Vrss, a Qr אֲדֹנָי miatt, de ez soha nem status constructus אֲדֹנֵי; mások: a seregek י׳-ja, de')
+olvaso ki23_7j-14704 BDB H6635: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14705 BDB H6635: H a megjelenítő átírja a környezetet, a csere nem igazolható: ':י׳י׳,צבאות'
+olvaso ki23_7j-14706 BDB H6635: H a megjelenítő átírja a környezetet, a csere nem igazolható: ');י׳י׳,א׳צ׳שְׁמוֺa'
+olvaso ki23_7j-14724 BDB H8104: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14737 BDB H4672: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14746 BDB H4672: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14748 BDB H7227: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14749 BDB H7227: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14750 BDB H7227: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14774 BDB H5307: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14775 BDB H5307: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14782 BDB H5307: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14786 BDB H5307: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14794 BDB H5307: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14799 BDB H7969: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14803 BDB H7969: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14842 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14844 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14850 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14851 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14856 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14857 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14858 BDB H4310: R a kivett részlet a helyén még áll: '׳י'; ott: ',י׳צ׳יְעָצָהּ),33:14(l.33:15k.),37:23;41:2,4;60:8;63:1;', várt: ',י׳׳ציְעָצָהּ),33:14(l.33:15k.),37:23;41:2,4;60:8;63:1;'
+olvaso ki23_7j-14889 BDB H3701: H a környező szavak több helyre illenek
+olvaso ki23_7j-14904 BDB H7651: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14906 BDB H7651: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14908 BDB H7651: H a környező szavak több helyre illenek
+olvaso ki23_7j-14911 BDB H7651: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14918 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14921 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14922 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14923 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14925 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14927 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14929 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14931 BDB H2091: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14948 BDB H7307: R a kivett részlet a helyén még áll: '׳ר'; ott: ')=ר׳י׳רָעָה19:9;ר׳א׳16:23=רוּחַהָרָעָה16:23,vö.הָרוּחַ1', várt: ')=ר׳׳ירָעָה19:9;ר׳׳א16:23=רוּחַהָרָעָה16:23,vö.הָרוּחַ1'
+olvaso ki23_7j-14949 BDB H7307: R a kivett részlet a helyén még áll: '׳ר'; ott: ')=ר׳י׳רָעָה19:9;ר׳א׳16:23=רוּחַהָרָעָה16:23,vö.הָרוּחַ1', várt: ')=ר׳׳ירָעָה19:9;ר׳׳א16:23=רוּחַהָרָעָה16:23,vö.הָרוּחַ1'
+olvaso ki23_7j-14957 BDB H1129: H a megjelenítő átírja a környezetet, a csere nem igazolható: '3:2(לְשֵׁםי׳)6:7(a'
+olvaso ki23_7j-14958 BDB H1129: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14959 BDB H1129: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14960 BDB H1129: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14961 BDB H1129: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-14975 BDB H8179: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15003 BDB H3290: H a megjelenítő átírja a környezetet, a csere nem igazolható: '24:6(א׳יַע׳aיַע׳'
+olvaso ki23_7j-15028 BDB H0168: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15032 BDB H2568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15034 BDB H2568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15037 BDB H2568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15038 BDB H2568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15040 BDB H2568: H a megjelenítő átírja a környezetet, a csere nem igazolható: ',ח׳ח׳שְׁקָלִים3:47;ח׳הַסְּרָנִים'
+olvaso ki23_7j-15042 BDB H2568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15075 BDB H1288: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15081 BDB H1288: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15082 BDB H1288: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15086 BDB H6086: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15112 BDB H0702: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15115 BDB H0702: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15116 BDB H0702: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15133 BDB H4940: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15160 BDB H3899: H a megjelenítő átírja a környezetet, a csere nem igazolható: '(לי׳)ל׳אִשֶּׁה3'
+olvaso ki23_7j-15206 BDB H2388: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15207 BDB H2388: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15210 BDB H3881: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15214 BDB H3881: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15222 BDB H3772: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15224 BDB H3772: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15295 BDB H0068: R a kivett részlet a helyén még áll: '׳הָא'; ott: '4:1(WeDr);הָא׳הָאָ֑זֶל20:19,', várt: '4:1(WeDr);הָאָ֑זֶלהָא׳20:19,'
+olvaso ki23_7j-15305 BDB H0068: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15309 BDB H0068: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15310 BDB H0068: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15314 BDB H0068: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15315 BDB H0068: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15351 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15354 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15355 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15356 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15361 BDB H2617: H a megjelenítő átírja a környezetet, a csere nem igazolható: '3:3;14:22;16:6;20:28;עשׂהח׳ואמת1'
+olvaso ki23_7j-15363 BDB H2617: H a megjelenítő átírja a környezetet, a csere nem igazolható: '20:31;עשׂהח׳'
+olvaso ki23_7j-15364 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15365 BDB H2617: H a megjelenítő átírja a környezetet, a csere nem igazolható: '2:9,17;היטיבח׳'
+olvaso ki23_7j-15368 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15382 BDB H2428: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15387 BDB H2398: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15388 BDB H2398: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15389 BDB H2398: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15395 BDB H7965: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'שׁ׳עשׂחל׳'
+olvaso ki23_7j-15408 BDB H4639: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15410 BDB H4639: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15414 BDB H4639: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15479 BDB H2233: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15519 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15523 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15529 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15530 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15533 BDB H3789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15575 BDB H8337: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15579 BDB H4264: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15595 BDB H1242: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15597 BDB H1242: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'לַבּ׳לַבּ׳,'
+olvaso ki23_7j-15598 BDB H1242: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בַּבּ׳בַּבּ׳'
+olvaso ki23_7j-15624 BDB H7901: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15630 BDB H0157: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15635 BDB H3254: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15652 BDB H6662: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15741 BDB H7626: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15742 BDB H7626: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15755 BDB H7626: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15767 BDB H0241: H a beírt részlet a helyén nem látszik: 'א׳'; ott: 'ל);א׳הֵבִיאל׳23:2;', várt: 'ל);א׳הֵבִיא׳ל23:2;'
+olvaso ki23_7j-15774 BDB H0352: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-15823 BDB H7223: H a mai cella: ('melléknév Ges Hi Kn); (2) helyre 1Móz 33:2 (J); (3) fokozatra, rangra, Eszt 1:14.', 'melléknév Ges Hi Kn); (2) helyre 1Móz 33:2 (J); (3) fokozatra, rangra, Eszt 1:14.')
+magyar ki23_7j-15824 BDB H7223: H a mai cella: ('melléknév Ges Hi Kn); (2) helyre 1Móz 33:2 (J); (3) fokozatra, rangra, Eszt 1:14.', 'melléknév Ges Hi Kn); (2) helyre 1Móz 33:2 (J); (3) fokozatra, rangra, Eszt 1:14.')
+magyar ki23_7j-15825 BDB H7223: H a mai cella: ('melléknév Ges Hi Kn); (2) helyre 1Móz 33:2 (J); (3) fokozatra, rangra, Eszt 1:14.', 'melléknév Ges Hi Kn); (2) helyre 1Móz 33:2 (J); (3) fokozatra, rangra, Eszt 1:14.')
+magyar ki23_7j-15826 BDB H7223: H a mai cella: ('máshol, שֹׁן- - 2Móz 12:15 és máshol, רִישׁוֺן Jób 8:8, status constructus רִאשׁוֺן 15:7 Qr (Kt ראישון és így mindig a kéziratban, a Samaritánus Pentateuchusban, l. Köii. 1, 225 n); nőnemű רִאשֹׁנָה Bír 20:37 és máshol (Józs 21:10 Kt ראישנה l. fent); hímnemű többes szám רִאשֹׁנִים 2Móz 34:1 és máshol, nőnemű többes szám רִאשֹׁנוֺת Ézs 41:22 és máshol, stb.; — 1 korábbi: a. időben, kettő közül a korábbi 1Móz 25:25 (J), 41:20 (E), 5Móz 10:1-2, 3, 4, 10; 24:4, vö. Hós 2:9; 3Móz 4:21; 9:15 (mindkettő P), Bír 20:39; 2Kir 1:14; Hag 2:3, 9; Ezsd 3:12 és máshol; általánosabban korábbi, előbbi, 4Móz 21:26 (JE), Mik 4:8; 2Kir 17:34, 40; Zak 1:4; 7:7, 12; 8:11; Neh 5:15; Préd 7:10 [BDB: Préd 17:10]; Zsolt 79:8 és máshol; כָּעֵת הָ ר׳ Ézs 8:23; ר הָ דויד ׳דִּבְרֵי 1Krón 29:29 Dávid tettei, a korábbiak és a későbbiek (הָאַחֲדֹנִים), vö. 2Krón 9:29; 12:15; 16:11; 20:34; 25:26; 26:22; 28:26; 35:27; az aratás korai napjai 2Sám 21:9; רִאשֹׁנִים főnévként: korábbi személyek, ősök, régi idők emberei, 5Móz 19:14; 3Móz 26:45 (H), Préd 1:11 (ellentétben: אַחֲרֹנִים); (תָ)רִאשֹׁנוֺת főnévként: a korábbi dolgok, azaz a múltbeli események Ézs 41:22; 43:9, 18; 46:9; 48:3, korábbi jövendölések 42:9. b. helyre vonatkozóan: kettő közül az első, élen járó 2Sám 18:27. 2 első: a. időben, הַמַּכָּה הָ ר׳ 1Sám 14:14 az első vérengzés (az általános mészárlást megelőzően); וְלֹא־הָיָה דְּבָרִי ר׳ 2Sám 19:44 nem az én szavam volt-e az első? ר׳ a személy alanyával állítmányi helyzetben 2Sám 19:21 elsőként jöttem, vö. talán Ézs 41:27 (beszúrva אָמַרְתִּי Ges De', 'máshol, שֹׁן- - 2Móz 12:15 és máshol, רִישׁוֺן Jób 8:8, status constructus רִאשׁוֺן 15:7 Qr (Kt ראישון és így mindig a kéziratban, a Samaritánus Pentateuchusban, l. Köii. 1, 225 n); nőnemű רִאשֹׁנָה Bír 20:37 és máshol (Józs 21:10 Kt ראישנה l. fent); hímnemű többes szám רִאשֹׁנִים 2Móz 34:1 és máshol, nőnemű többes szám רִאשֹׁנוֺת Ézs 41:22 és máshol, stb.; — 1 korábbi: a. időben, kettő közül a korábbi 1Móz 25:25 (J), 41:20 (E), 5Móz 10:1-2, 3, 4, 10; 24:4, vö. Hós 2:9; 3Móz 4:21; 9:15 (mindkettő P), Bír 20:39; 2Kir 1:14; Hag 2:3, 9; Ezsd 3:12 és máshol; általánosabban korábbi, előbbi, 4Móz 21:26 (JE), Mik 4:8; 2Kir 17:34, 40; Zak 1:4; 7:7, 12; 8:11; Neh 5:15; Préd 7:10 [BDB: Préd 17:10]; Zsolt 79:8 és máshol; כָּעֵת הָ ר׳ Ézs 8:23; ר הָ דויד ׳דִּבְרֵי 1Krón 29:29 Dávid tettei, a korábbiak és a későbbiek (הָאַחֲדֹנִים), vö. 2Krón 9:29; 12:15; 16:11; 20:34; 25:26; 26:22; 28:26; 35:27; az aratás korai napjai 2Sám 21:9; רִאשֹׁנִים főnévként: korábbi személyek, ősök, régi idők emberei, 5Móz 19:14; 3Móz 26:45 (H), Préd 1:11 (ellentétben: אַחֲרֹנִים); (תָ)רִאשֹׁנוֺת főnévként: a korábbi dolgok, azaz a múltbeli események Ézs 41:22; 43:9, 18; 46:9; 48:3, korábbi jövendölések 42:9. b. helyre vonatkozóan: kettő közül az első, élen járó 2Sám 18:27. 2 első: a. időben, הַמַּכָּה הָ ר׳ 1Sám 14:14 az első vérengzés (az általános mészárlást megelőzően); וְלֹא־הָיָה דְּבָרִי ר׳ 2Sám 19:44 nem az én szavam volt-e az első? ר׳ a személy alanyával állítmányi helyzetben 2Sám 19:21 elsőként jöttem, vö. talán Ézs 41:27 (beszúrva אָמַרְתִּי Ges De')
+magyar ki23_7j-15827 BDB H7223: H a mai cella: ('רִאשׁוֺן182 melléknév: korábbi, első, vezető (az i az eredeti a-ból emelkedett, l. √); — status absolutus ר׳ Hós 2:19 és máshol, שֹׁן- - 2Móz 12:15 és máshol, רִישׁוֺן Jób 8:8, status constructus רִאשׁוֺן 15:7 Qr (Kt ראישון és így mindig a kéziratban, a Samaritánus Pentateuchusban, l. Köii. 1, 225 n); nőnemű רִאשֹׁנָה Bír 20:37 és máshol (Józs 21:10 Kt ראישנה l. fent); hímnemű többes szám רִאשֹׁנִים 2Móz 34:1 és máshol, nőnemű többes szám רִאשֹׁנוֺת Ézs 41:22 és máshol, stb.; — 1 korábbi: a. időben, kettő közül a korábbi 1Móz 25:25 (J), 41:20 (E), 5Móz 10:1-2, 3, 4, 10; 24:4, vö. Hós 2:9; 3Móz 4:21; 9:15 (mindkettő P), Bír 20:39; 2Kir 1:14; Hag 2:3, 9; Ezsd 3:12 és máshol; általánosabban korábbi, előbbi, 4Móz 21:26 (JE), Mik 4:8; 2Kir 17:34, 40; Zak 1:4; 7:7, 12; 8:11; Neh 5:15; Préd 7:10 [BDB: Préd 17:10]; Zsolt 79:8 és máshol; כָּעֵת הָ ר׳ Ézs 8:23; ר הָ דויד ׳דִּבְרֵי 1Krón 29:29 Dávid tettei, a korábbiak és a későbbiek (הָאַחֲדֹנִים), vö. 2Krón 9:29; 12:15; 16:11; 20:34; 25:26; 26:22; 28:26; 35:27; az aratás korai napjai 2Sám 21:9; רִאשֹׁנִים főnévként: korábbi személyek, ősök, régi idők emberei, 5Móz 19:14; 3Móz 26:45 (H), Préd 1:11 (ellentétben: אַחֲרֹנִים); (תָ)רִאשֹׁנוֺת főnévként: a korábbi dolgok, azaz a múltbeli események Ézs 41:22; 43:9, 18; 46:9; 48:3, korábbi jövendölések 42:9. b. helyre vonatkozóan: kettő közül az első, élen járó 2Sám 18:27. 2 első: a. időben, הַמַּכָּה הָ ר׳ 1Sám 14:14 az első vérengzés (az általános mészárlást megelőzően); וְלֹא־הָיָה דְּבָרִי ר׳ 2Sám 19:44 nem az én szavam volt-e az első? ר׳ a személy alanyával állítmányi helyzetben 2Sám 19:21 elsőként jöttem, vö. talán Ézs 41:27 (beszúrva אָמַרְתִּי Ges De', 'רִאשׁוֺן182 melléknév: korábbi, első, vezető (az i az eredeti a-ból emelkedett, l. √); — status absolutus ר׳ Hós 2:19 és máshol, שֹׁן- - 2Móz 12:15 és máshol, רִישׁוֺן Jób 8:8, status constructus רִאשׁוֺן 15:7 Qr (Kt ראישון és így mindig a kéziratban, a Samaritánus Pentateuchusban, l. Köii. 1, 225 n); nőnemű רִאשֹׁנָה Bír 20:37 és máshol (Józs 21:10 Kt ראישנה l. fent); hímnemű többes szám רִאשֹׁנִים 2Móz 34:1 és máshol, nőnemű többes szám רִאשֹׁנוֺת Ézs 41:22 és máshol, stb.; — 1 korábbi: a. időben, kettő közül a korábbi 1Móz 25:25 (J), 41:20 (E), 5Móz 10:1-2, 3, 4, 10; 24:4, vö. Hós 2:9; 3Móz 4:21; 9:15 (mindkettő P), Bír 20:39; 2Kir 1:14; Hag 2:3, 9; Ezsd 3:12 és máshol; általánosabban korábbi, előbbi, 4Móz 21:26 (JE), Mik 4:8; 2Kir 17:34, 40; Zak 1:4; 7:7, 12; 8:11; Neh 5:15; Préd 7:10 [BDB: Préd 17:10]; Zsolt 79:8 és máshol; כָּעֵת הָ ר׳ Ézs 8:23; ר הָ דויד ׳דִּבְרֵי 1Krón 29:29 Dávid tettei, a korábbiak és a későbbiek (הָאַחֲדֹנִים), vö. 2Krón 9:29; 12:15; 16:11; 20:34; 25:26; 26:22; 28:26; 35:27; az aratás korai napjai 2Sám 21:9; רִאשֹׁנִים főnévként: korábbi személyek, ősök, régi idők emberei, 5Móz 19:14; 3Móz 26:45 (H), Préd 1:11 (ellentétben: אַחֲרֹנִים); (תָ)רִאשֹׁנוֺת főnévként: a korábbi dolgok, azaz a múltbeli események Ézs 41:22; 43:9, 18; 46:9; 48:3, korábbi jövendölések 42:9. b. helyre vonatkozóan: kettő közül az első, élen járó 2Sám 18:27. 2 első: a. időben, הַמַּכָּה הָ ר׳ 1Sám 14:14 az első vérengzés (az általános mészárlást megelőzően); וְלֹא־הָיָה דְּבָרִי ר׳ 2Sám 19:44 nem az én szavam volt-e az első? ר׳ a személy alanyával állítmányi helyzetben 2Sám 19:21 elsőként jöttem, vö. talán Ézs 41:27 (beszúrva אָמַרְתִּי Ges De')
+magyar ki23_7j-15849 BDB H7462: H a mai cella: ("táplálkozz biztonságban (Bae; I.רעה; táplálkozz (az ő) hűségéből AmRV); participium רֹעֶה כְסִילִים Péld 13:20 aki bolondokkal társul, így ר׳ זֹלְלְים 28:7, ר׳ זוֺנוֺת 29:3 (Thes és mások ezeket képes értelműnek tartják az I. רעה szóból, l. 2b). Hithpael 2. hímnemű egyes szám אַל־תִּתְרַע אֶת־בַּעַל אָ֑ף Péld 22:24 ne köss társulást haragos emberrel; talán 3. nőnemű többes szám תִּתְרָעֶינָה Ézs 11:7 is (LagOr. i. 21; Deceased Wife's Sister 399 Brd Du Che Hpt) tehén és medve egymás társai lesznek; + infinitivus constructus הִתְרָעֹת Péld 18:24 (Toy, הִתְרֹעֵעַ helyett ᵑ0) vannak [יֵשׁ, אִישׁ helyett] (csupán) társnak való barátok (l. II. רעע a vége felé). [רָעָה] denominativum ige Piel: különleges barát; — perfectum 3. hímnemű egyes szám מֵרֵעֵהוּ אֲשֶׁר רֵעָה לוֺ Bír 14:20 társa, aki a 'vőfélye' (GFM) volt. רעה (a következő √-je; vö. bibliai héber III. רעה).", "táplálkozz biztonságban (Bae; I.רעה; táplálkozz (az ő) hűségéből AmRV); participium רֹעֶה כְסִילִים Péld 13:20 aki bolondokkal társul, így ר׳ זֹלְלְים 28:7, ר׳ זוֺנוֺת 29:3 (Thes és mások ezeket képes értelműnek tartják az I. רעה szóból, l. 2b). Hithpael 2. hímnemű egyes szám אַל־תִּתְרַע אֶת־בַּעַל אָ֑ף Péld 22:24 ne köss társulást haragos emberrel; talán 3. nőnemű többes szám תִּתְרָעֶינָה Ézs 11:7 is (LagOr. i. 21; Deceased Wife's Sister 399 Brd Du Che Hpt) tehén és medve egymás társai lesznek; + infinitivus constructus הִתְרָעֹת Péld 18:24 (Toy, הִתְרֹעֵעַ helyett ᵑ0) vannak [יֵשׁ, אִישׁ helyett] (csupán) társnak való barátok (l. II. רעע a vége felé). [רָעָה] denominativum ige Piel: különleges barát; — perfectum 3. hímnemű egyes szám מֵרֵעֵהוּ אֲשֶׁר רֵעָה לוֺ Bír 14:20 társa, aki a 'vőfélye' (GFM) volt. רעה (a következő √-je; vö. bibliai héber III. רעה).")
+olvaso ki23_7j-15870 BDB H6942: H a környező szavak több helyre illenek
+olvaso ki23_7j-15897 BDB H1875: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15900 BDB H1875: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15901 BDB H1875: H a környező szavak több helyre illenek
+olvaso ki23_7j-15902 BDB H1875: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15903 BDB H1875: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15928 BDB H1984: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15929 BDB H1984: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15931 BDB H1984: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15932 BDB H1984: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15933 BDB H1984: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15976 BDB H6666: H a megjelenítő átírja a környezetet, a csere nem igazolható: ',párhuzamban:י׳צִדְקַתמשׁפטים,5'
+olvaso ki23_7j-15977 BDB H6666: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-15984 BDB H6726: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'צ׳ישֶׁבֶת׳הַהרצֿ,בַּתצֿ׳,,'
+olvaso ki23_7j-16034 BDB H8130: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16059 BDB H2490: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16095 BDB H5158: H a megjelenítő átírja a környezetet, a csere nem igazolható: '18:4(נ׳נֹבֵּעַ;párhuzamban:מַיִםעֲמֻקִים);'
+olvaso ki23_7j-16104 BDB H4605: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16110 BDB H4605: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16111 BDB H4605: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16130 BDB H7122: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16131 BDB H7122: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16133 BDB H7122: H a megjelenítő átírja a környezetet, a csere nem igazolható: ');חרדלִק׳2'
+olvaso ki23_7j-16159 BDB H1568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16160 BDB H1568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16162 BDB H1568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16164 BDB H1568: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16181 BDB H0637: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16223 BDB H7931: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16226 BDB H2396: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16252 BDB H2534: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16265 BDB H7993: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16267 BDB H7993: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16269 BDB H7993: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16270 BDB H7993: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16299 BDB H0216: H a környező szavak több helyre illenek
+olvaso ki23_7j-16300 BDB H0216: H a környező szavak több helyre illenek
+olvaso ki23_7j-16318 BDB H6664: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16323 BDB H6664: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';מאֹזְנֵיצ׳;צ׳בַּתצ׳,הִיןצ׳,אֵיפַתצ׳,אַבְנֵי3'
+olvaso ki23_7j-16324 BDB H6664: R a kivett részlet a helyén még áll: 'צ׳'; ott: ';מאֹזְנֵיצ׳;צ׳בַּתצ׳,הִיןצ׳,אֵיפַתצ׳,אַבְנֵי3', várt: ';מאֹזְנֵיצ׳;צ׳בַּתצ,׳הִיןצ׳,אֵיפַתצ׳,אַבְנֵי3'
+olvaso ki23_7j-16326 BDB H7393: H a környező szavak több helyre illenek
+olvaso ki23_7j-16327 BDB H7393: H a megjelenítő átírja a környezetet, a csere nem igazolható: ':ד׳רפָרָשִׁיםצֶמֶד׳ר׳חֲמוֺרגָּמֶל'
+olvaso ki23_7j-16436 BDB H8267: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16447 BDB H8083: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16452 BDB H8083: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16453 BDB H8083: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16463 BDB H5162: H a megjelenítő átírja a környezetet, a csere nem igazolható: '3:9;חוּסEz24:14;נ׳לא,párhuzamban:נשׂבע'
+magyar ki23_7j-16493 BDB H7323: H a mai cella: ('Kt ארוצם).', 'Kt ארוצם).')
+magyar ki23_7j-16494 BDB H7323: H a mai cella: ('Kt ארוצם).', 'Kt ארוצם).')
+magyar ki23_7j-16495 BDB H7323: H a mai cella: ('Kt ארוצם).', 'Kt ארוצם).')
+olvaso ki23_7j-16496 BDB H3722: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16514 BDB H6996: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16535 BDB H7097: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16573 BDB H1197: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16574 BDB H1197: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16575 BDB H1197: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16603 BDB H6588: H a megjelenítő átírja a környezetet, a csere nem igazolható: '24:20;בְּרֹבפ׳'
+olvaso ki23_7j-16604 BDB H6588: H a megjelenítő átírja a környezetet, a csere nem igazolható: '59:4;פ׳עלינוEz33:10;כבדעליהפ׳'
+olvaso ki23_7j-16606 BDB H6588: H a megjelenítő átírja a környezetet, a csere nem igazolható: '33:9;34:6;לאפ׳'
+olvaso ki23_7j-16607 BDB H6588: H a megjelenítő átírja a környezetet, a csere nem igazolható: '(vö.עון2),בְּלִיפ׳'
+olvaso ki23_7j-16612 BDB H6588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16613 BDB H6588: H a megjelenítő átírja a környezetet, a csere nem igazolható: '5:6(?);יֹסִיףעלחטאתופ׳'
+olvaso ki23_7j-16616 BDB H6588: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16618 BDB H1847: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16634 BDB H2220: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16639 BDB H2220: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16644 BDB H2220: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16646 BDB H2220: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16657 BDB H3742: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16671 BDB H5797: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16672 BDB H5797: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16673 BDB H5797: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16769 BDB H8074: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16796 BDB H3092: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16798 BDB H3092: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16823 BDB H7896: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16834 BDB H3083: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16837 BDB H3083: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-16868 BDB H0226: H a mai cella: (') — ׳א 1Móz 4:15', ') — א׳ 1Móz 4:15')
+olvaso ki23_7j-16968 BDB H2470: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-16969 BDB H2470: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17023 BDB H5324: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17024 BDB H5324: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17028 BDB H4217: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17056 BDB H2790: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17092 BDB H3844: H a megjelenítő átírja a környezetet, a csere nem igazolható: '35:2;60:13;וְשָׁבל׳לְכַרְמֶל29:17ׅpárhuzamban:ל׳יַרְכְּתֵי(יַעַר'
+olvaso ki23_7j-17101 BDB H7673: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17102 BDB H7673: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17169 BDB H4116: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'מהר);—aוּמ׳קָרוֺבמְאדי׳,יוֺם'
+olvaso ki23_7j-17172 BDB H2506: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17175 BDB H2506: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17176 BDB H2506: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17177 BDB H2506: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17243 BDB H5262: R a kivett részlet a helyén még áll: 'נ׳'; ott: ':נ׳הִסִּיךְנ׳,נָסַךְ(l.', várt: ':נ׳הִסִּיךְנ,׳נָסַךְ(l.'
+magyar ki23_7j-17289 BDB H2256: H a mai cella: ('21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', '21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+magyar ki23_7j-17290 BDB H2256: H a mai cella: ('חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', 'חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+magyar ki23_7j-17291 BDB H2256: H a mai cella: ('חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', 'חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+magyar ki23_7j-17292 BDB H2256: H a mai cella: ('(|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', '(|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+magyar ki23_7j-17293 BDB H2256: H a mai cella: ('40:25; Eszt 1:6; a fogság vagy alávetettség jelképe 1Kir 20:31-32, képletesen a gonoszok csapdájáról Jób 18:10 (|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', '40:25; Eszt 1:6; a fogság vagy alávetettség jelképe 1Kir 20:31-32, képletesen a gonoszok csapdájáról Jób 18:10 (|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+magyar ki23_7j-17294 BDB H2256: H a mai cella: ('Józs 17:5 5-ször; חֶבְלֵי Zsolt 116:3 2-szer + 18:5 (olvasandó משׁברי l. alább); suffixummal הֲבָלָ֑יִךְ Ézs 33:23; חֲבָלָיו 33:20; — 1 kötél, hajókötél, amelyen embereket eresztettek le Józs 2:15 (JE), Jer 38:6, 11, 12, 13, vagy köveket vonszoltak 2Sám 17:13; a sátrakról Ézs 33:20; a hajó kötélzete 33:23; kötözésre Ez 27:24; Jób 40:25; Eszt 1:6; a fogság vagy alávetettség jelképe 1Kir 20:31-32, képletesen a gonoszok csapdájáról Jób 18:10 (|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', 'Józs 17:5 5-ször; חֶבְלֵי Zsolt 116:3 2-szer + 18:5 (olvasandó משׁברי l. alább); suffixummal הֲבָלָ֑יִךְ Ézs 33:23; חֲבָלָיו 33:20; — 1 kötél, hajókötél, amelyen embereket eresztettek le Józs 2:15 (JE), Jer 38:6, 11, 12, 13, vagy köveket vonszoltak 2Sám 17:13; a sátrakról Ézs 33:20; a hajó kötélzete 33:23; kötözésre Ez 27:24; Jób 40:25; Eszt 1:6; a fogság vagy alávetettség jelképe 1Kir 20:31-32, képletesen a gonoszok csapdájáról Jób 18:10 (|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+magyar ki23_7j-17295 BDB H2256: H a mai cella: ('3:4 +, חֵ֫בֶל Józs 19:29; suffixummal חַבְלוֺ Jób 18:10; többes szám חֲבָלִים 2Sám 8:2 10-szer + Ez 47:13; Jób 21:7 l. alább; constructus חַבְלֵי Józs 17:5 5-ször; חֶבְלֵי Zsolt 116:3 2-szer + 18:5 (olvasandó משׁברי l. alább); suffixummal הֲבָלָ֑יִךְ Ézs 33:23; חֲבָלָיו 33:20; — 1 kötél, hajókötél, amelyen embereket eresztettek le Józs 2:15 (JE), Jer 38:6, 11, 12, 13, vagy köveket vonszoltak 2Sám 17:13; a sátrakról Ézs 33:20; a hajó kötélzete 33:23; kötözésre Ez 27:24; Jób 40:25; Eszt 1:6; a fogság vagy alávetettség jelképe 1Kir 20:31-32, képletesen a gonoszok csapdájáról Jób 18:10 (|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de', '3:4 +, חֵ֫בֶל Józs 19:29; suffixummal חַבְלוֺ Jób 18:10; többes szám חֲבָלִים 2Sám 8:2 10-szer + Ez 47:13; Jób 21:7 l. alább; constructus חַבְלֵי Józs 17:5 5-ször; חֶבְלֵי Zsolt 116:3 2-szer + 18:5 (olvasandó משׁברי l. alább); suffixummal הֲבָלָ֑יִךְ Ézs 33:23; חֲבָלָיו 33:20; — 1 kötél, hajókötél, amelyen embereket eresztettek le Józs 2:15 (JE), Jer 38:6, 11, 12, 13, vagy köveket vonszoltak 2Sám 17:13; a sátrakról Ézs 33:20; a hajó kötélzete 33:23; kötözésre Ez 27:24; Jób 40:25; Eszt 1:6; a fogság vagy alávetettség jelképe 1Kir 20:31-32, képletesen a gonoszok csapdájáról Jób 18:10 (|| מַלְכֻּדְתּוֺ), amelyet a gonoszok állítottak Zsolt 140:6 (|| פַּה); 119:61 gonosz emberek kötelei körülvettek engem; a gonoszról, akit בחבלי חַטָּאתוֺ tart Péld 5:22; ח׳ הָשָּׁ֑וְא Ézs 5:18 a gonoszság kötelei (hajókötelei) (|| כַּעֲבוֺת הָעֲגָלָה); a nyomorúság köteleiről (עֹ֑נִי) Jób 36:8 (|| וִקִּים); így חֶבְלֵי מָוֶת (valószínűleg) Zsolt 116:3, חֶבְלֵי שׁאוֺל 18:6 = 2Sám 22:6 (|| מוֺקְשֵׁי מָוֶת); — a חֶבְלֵי מות helyett Zsolt 18:5 olvasandó מִשְׁבְּרֵי, l. 2Sám 22:5 és || נַחֲלֵי בְלִיַּעַל, De Che Bae; vonszolni בְּחַבְלֵי אָדָם Hós 11:4 (azaz emberségesen, kedvesen); az élet kötelének חֶבֶל הַכֶּסֶף Préd 12:6. 2 mérőkötél, zsinór ח׳ מִדָּה Zak 2:5; így ח׳ egyedül 2Sám 8:2 (3-szor a versben); Ámós 7:17; Mik 2:5; Zsolt 78:55; képletesen (a kedvezményezett életről) 16:6; általában az ember részéről, sorsáról Jób 21:17 ᵑ7 Thes Add. Ew Di és mások szerint, de')
+olvaso ki23_7j-17295 BDB H2256: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-17363 BDB H0734: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-17372 BDB H0734: H a mai cella: (') — ׳א status absolutus', ') — א׳ status absolutus')
+olvaso ki23_7j-17385 BDB H5553: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-17407 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17407 BDB H7368: H nem egyértelmű hely
+magyar ki23_7j-17408 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17408 BDB H7368: H nem egyértelmű hely
+magyar ki23_7j-17409 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17409 BDB H7368: H nem egyértelmű hely
+magyar ki23_7j-17410 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17410 BDB H7368: H nem egyértelmű hely
+magyar ki23_7j-17411 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17411 BDB H7368: H nem egyértelmű hely
+magyar ki23_7j-17413 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17413 BDB H7368: H nem egyértelmű hely
+magyar ki23_7j-17414 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17414 BDB H7368: H nem egyértelmű hely
+olvaso ki23_7j-17674 BDB H3458: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'י׳שָׁמַערגו׳),16:15.16'
+olvaso ki23_7j-17738 BDB H2167: H a környező szavak több helyre illenek
+olvaso ki23_7j-17739 BDB H2167: H a környező szavak több helyre illenek
+olvaso ki23_7j-17784 BDB H4186: H a környező szavak több helyre illenek
+olvaso ki23_7j-17902 BDB H5203: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18046 BDB H4131: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18079 BDB H3068: H a helynek nincs bemérhető környezete
+olvaso ki23_7j-18167 BDB H1004: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בּ׳בָּנָהלְי׳,2'
+olvaso ki23_7j-18170 BDB H1004: H a környező szavak több helyre illenek
+olvaso ki23_7j-18288 BDB H0259: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18295 BDB H0259: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-18327 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-18327 BDB H7725: H nem egyértelmű hely
+magyar ki23_7j-18328 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-18328 BDB H7725: H nem egyértelmű hely
+magyar ki23_7j-18331 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-18331 BDB H7725: H nem egyértelmű hely
+magyar ki23_7j-18332 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-18332 BDB H7725: H nem egyértelmű hely
+magyar ki23_7j-18333 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-18333 BDB H7725: H nem egyértelmű hely
+olvaso ki23_7j-18477 BDB H7227: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18478 BDB H7227: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18512 BDB H8064: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18513 BDB H8064: H a megjelenítő átírja a környezetet, a csere nem igazolható: '),vö.י׳הֲיַעֲשֶׂהא׳בַּשּׁ׳2'
+olvaso ki23_7j-18527 BDB H7651: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'שׁ׳שׁ׳'
+olvaso ki23_7j-18560 BDB H2568: H a megjelenítő átírja a környezetet, a csere nem igazolható: ',ח׳ח׳שְׁקָלִים3:47;ח׳הַסְּרָנִים'
+olvaso ki23_7j-18589 BDB H0702: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'א׳א׳פָנִים'
+olvaso ki23_7j-18648 BDB H4639: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18680 BDB H8337: H a megjelenítő átírja a környezetet, a csere nem igazolható: '16.24:14;25:23ésmáshol,שׁ׳יוֺםע׳2'
+olvaso ki23_7j-18688 BDB H1242: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'לַבּ׳לַבּ׳,'
+olvaso ki23_7j-18689 BDB H1242: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בַּבּ׳בַּבּ׳'
+olvaso ki23_7j-18713 BDB H7626: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18745 BDB H1984: H a megjelenítő átírja a környezetet, a csere nem igazolható: ')נַפְשִׁיבי׳׃י׳תִּתְהַלֵּל'
+olvaso ki23_7j-18768 BDB H4605: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'למ׳למ׳='
+magyar ki23_7j-18804 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-18804 BDB H7323: H nem egyértelmű hely
+magyar ki23_7j-18805 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-18805 BDB H7323: H nem egyértelmű hely
+magyar ki23_7j-18806 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-18806 BDB H7323: H nem egyértelmű hely
+olvaso ki23_7j-18829 BDB H2220: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18901 BDB H2506: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-18986 BDB H1653: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19037 BDB H7098: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19087 BDB H8668: H a megjelenítő átírja a környezetet, a csere nem igazolható: '5:1,ת׳עשׂהי׳1'
+olvaso ki23_7j-19102 BDB H6203: H a környező szavak több helyre illenek
+olvaso ki23_7j-19162 BDB H4643: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19189 BDB H8426: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'párhuzamban:ת׳זָבַח׃נדרים'
+olvaso ki23_7j-19220 BDB H3629: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'párhuzamban:כ׳כֹּחֵן׃לֵבוָלֵב11:20vö.'
+olvaso ki23_7j-19230 BDB H5175: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';párhuzamban:שְׁפִיפֹן);נ׳הֲמַת'
+olvaso ki23_7j-19288 BDB H7621: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19289 BDB H7621: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19298 BDB H8573: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19351 BDB H1032: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'בּ׳חֹרֹןבּ׳,חֹרוֺן,ésa'
+olvaso ki23_7j-19352 BDB H1032: H a környező szavak több helyre illenek
+olvaso ki23_7j-19358 BDB H2942: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19380 BDB H6539: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19455 BDB H8052: H a megjelenítő átírja a környezetet, a csere nem igazolható: ')51:46;שׁ׳תָּבוֺאאֶלשֿׁ׳Ez7:26;שׁ׳יְבַהֲלֻהוּ'
+olvaso ki23_7j-19569 BDB H6597: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19591 BDB H0343: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19618 BDB H5397: H a környező szavak több helyre illenek
+olvaso ki23_7j-19626 BDB H5591: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19647 BDB H6672: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-19665 BDB H2344: H a mai cella: (') — ׳ח önálló 1Móz', ') — ח׳ önálló 1Móz')
+olvaso ki23_7j-19725 BDB H1639: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19802 BDB H2486: H a megjelenítő átírja a környezetet, a csere nem igazolható: '20:20(ח׳ח׳),'
+magyar ki23_7j-19859 BDB H7737: H nem egyértelmű hely
+olvaso ki23_7j-19859 BDB H7737: H nem egyértelmű hely
+olvaso ki23_7j-19912 BDB H7080: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19928 BDB H7950: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-19995 BDB H6718: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20057 BDB H4726: H a megjelenítő átírja a környezetet, a csere nem igazolható: ',חַיִּיםמ׳מַיִםי׳'
+olvaso ki23_7j-20156 BDB H4885: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20185 BDB H6087: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20236 BDB H2789: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20240 BDB H2814: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-20246 BDB H3733: H nem egyértelmű hely
+olvaso ki23_7j-20246 BDB H3733: H nem egyértelmű hely
+olvaso ki23_7j-20258 BDB H4553: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20281 BDB H5937: H a környező szavak több helyre illenek
+olvaso ki23_7j-20291 BDB H6723: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20296 BDB H7195: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20318 BDB H0750: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20319 BDB H0750: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20340 BDB H4864: H a környező szavak több helyre illenek
+olvaso ki23_7j-20347 BDB H6205: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20359 BDB H6731: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20375 BDB H7423: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20425 BDB H4628: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-20432 BDB H5640: H nem egyértelmű hely
+olvaso ki23_7j-20432 BDB H5640: H nem egyértelmű hely
+olvaso ki23_7j-20445 BDB H5916: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20520 BDB H3999: R a kivett részlet a helyén még áll: '׳י'; ott: 'BuDi);י׳לַמּ׳יָשָׁ֑ב', várt: 'BuDi);י׳׳לַמּיָשָׁ֑ב'
+olvaso ki23_7j-20536 BDB H5732: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20561 BDB H8316: H a környező szavak több helyre illenek
+olvaso ki23_7j-20576 BDB H1156: H a környező szavak több helyre illenek
+olvaso ki23_7j-20577 BDB H1156: H a környező szavak több helyre illenek
+magyar ki23_7j-20688 BDB H0354: H a mai cella: ('). — ׳א status absolutus', '). — א׳ status absolutus')
+olvaso ki23_7j-20787 BDB H7081: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20797 BDB H7308: H a környező szavak több helyre illenek
+olvaso ki23_7j-20807 BDB H7757: H a megjelenítő átírja a környezetet, a csere nem igazolható: '3:5,שׁ׳נִגְּלוּונו׳'
+olvaso ki23_7j-20846 BDB H3857: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-20848 BDB H4066: H a megjelenítő átírja a környezetet, a csere nem igazolható: '(párhuzamban:ריב);מ׳שׁלּח'
+olvaso ki23_7j-20968 BDB H3800: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-21145 BDB H5861: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-21146 BDB H5970: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-21271 BDB H0732: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-21348 BDB H7565: H a környező szavak több helyre illenek
+olvaso ki23_7j-21351 BDB H7776: H a környező szavak több helyre illenek
+olvaso ki23_7j-21400 BDB H4302: H a környező szavak több helyre illenek
+olvaso ki23_7j-21404 BDB H4371: H a megjelenítő átírja a környezetet, a csere nem igazolható: '31:28מ׳זַהֲרֵמֹתָ֫לי׳és'
+olvaso ki23_7j-21474 BDB H7711: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-21562 BDB H4693: R a kivett részlet a helyén még áll: 'מ׳'; ott: '37:25;מ׳וְעָרֵיאַשּׁוּרמ׳וּלְמִנִּינָהָרוְעַדלְמִנִּייָבוֺאוְעָדֶיךָ', várt: '37:25;מוְעָרֵי׳אַשּׁוּרמ׳וּלְמִנִּינָהָרוְעַדלְמִנִּייָבוֺאוְעָדֶיךָ'
+magyar ki23_7j-21838 BDB H7585: H nem egyértelmű hely
+olvaso ki23_7j-21838 BDB H7585: H nem egyértelmű hely
+olvaso ki23_7j-21867 BDB H2123: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-21995 BDB H6843: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-22000 BDB H6986: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-22015 BDB H7697: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-22061 BDB H1015: H a környező szavak több helyre illenek
+olvaso ki23_7j-22081 BDB H1974: H a környező szavak több helyre illenek
+olvaso ki23_7j-22084 BDB H2106: H a megjelenítő átírja a környezetet, a csere nem igazolható: '.;וגו׳כְּז׳בְּנוֺתֵינוּ'
+olvaso ki23_7j-22095 BDB H2489: H a környező szavak több helyre illenek
+olvaso ki23_7j-22197 BDB H5023: H a környező szavak több helyre illenek
+olvaso ki23_7j-22201 BDB H5115: H a környező szavak több helyre illenek
+olvaso ki23_7j-22288 BDB H7635: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-22314 BDB H8273: H a környező szavak több helyre illenek
+olvaso ki23_7j-22422 BDB H8108: H a megjelenítő átírja a környezetet, a csere nem igazolható: ';—לְפִיי׳שִׁיתָהשׁ׳'
+olvaso ki23_7j-22572 BDB H5340: H a hely környezete látszik, a hely nem mérhető be
+olvaso ki23_7j-22592 BDB H1278: H a hely környezete látszik, a hely nem mérhető be
+magyar ki23_7j-22746 BDB H0922: H nem egyértelmű hely
+olvaso ki23_7j-22746 BDB H0922: H nem egyértelmű hely

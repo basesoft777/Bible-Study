@@ -1,0 +1,21 @@
+diff --git a/naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv b/naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv
+index b69858092..62432da87 100644
+--- a/naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv
++++ b/naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv
+@@ -4,7 +4,7 @@ H0386	2	angol	w^§ 162 b = Arabic comparative and super	2. csoport: a Sefaria fo
+ H0549	3	angol	oas, modern Arabic Nahr Barad'. 2. the r	2. csoport: a Sefaria folyamatos szöveget ír	Gr. Chrysorrhoas, mod. Arabic Nahr Baradâ. the region
+ H1350	22	angol	n י֯, after Syriac analogy, Lag^Symm. ii	2. csoport: a Sefaria folyamatos szöveget ír	in י—, after Syriac analogy, Lag Symm . ii. 101
+ H1414	2	angol	down (ᵑ7^J; Syriac (rare); Biblical Hebr	2. csoport: a Sefaria folyamatos szöveget ír	hew down (𝔗 J ; Syriac (rare); BH cut);—
+-H1558	2	angol	n Jerusalem Syriac PS^731) Gen 39:5 ׳י b	2. csoport, a 17 között: az idézetben 5 szón belül nincs idegen írás	ܓܠܰܠ in Jerus. Syriac PS 731 ) Gn 39:5 י׳ b
++H1558	2	angol	n Jerusalem Syriac PS^731) Gen 39:5 י׳ b	2. csoport, a 17 között: az idézetben 5 szón belül nincs idegen írás	ܓܠܰܠ in Jerus. Syriac PS 731 ) Gn 39:5 י׳ b
+ H1566	4	angol	eaning from Arabic b; shew the teeth, th	2. csoport: a Sefaria folyamatos szöveget ír	Heb. meaning from Arabic b; shew the teeth, then
+ H1566	4	angol	el (compare Arabic conjugation III), but	2. csoport: a Sefaria folyamatos szöveget ír	Heb. meaning from Arabic b; shew the teeth, then
+ H1639	5	angol	lt. compare Arabic swallow, compare Ew s	2. csoport: a Sefaria folyamatos szöveget ír	appropriate; Schult. comp. Arabic swallow, cf. Ew saugst zu d
+@@ -31,6 +31,7 @@ H6031	4	angol	el oppress; Syriac Ethpe`el humble onese	2. csoport: a Sefaria fol
+ H6137	2	angol	, Mandaean, Arabic (Levy gives Talmud [A	2. csoport: a Sefaria folyamatos szöveget ír	NH Syriac Mand. Arabic (Levy gives Talm. [Aramaic]
+ H6151	2	angol	ᵑ7 (often); Syriac (rare); see Biblical 	2. csoport: a Sefaria folyamatos szöveget ír	vb. mix (𝔗 (often); Syriac (rare); v. BH I. ערב)
+ H6192	2	angol	 1873, 279 (Syriac Dreschtafel) who comp	2. csoport: a Sefaria folyamatos szöveget ír	Ethnol. 1873, 279 (Syriac Dreschtafel) who cp. عَرَمَ str
++H6307	3	angol	dd¹n of Arabic geography), see Nö^l.c.	hamis jel: a mondat nélküle ép (DT-F241kibdbe 3.)	nincs Sefaria-szócikk
+ H6466	2	angol	amaic; פעל; Syriac in derived species an	2. csoport: a Sefaria folyamatos szöveget ír	Old Aramaic פעל; Syriac in der. spec. and deriv.
+ H6504	2	angol	eparate; so Syriac in derived species an	2. csoport: a Sefaria folyamatos szöveget ír	divide, separate; so Syriac in der. spec. and deriv.
+ H6573	2	angol	a, command, Arabic frasasti, command, pa	2. csoport: a Sefaria folyamatos szöveget ír	praśaṃsana, praśāsana, command, Arabic frasasti, command, patisêṅhan

@@ -143,7 +143,10 @@ def _bdb_hu(con, strong):
     nevek = ('jelentes_szam', 'mezo', 'forditas_hu', 'allapot', 'modell', 'datum')
     sorok = [dict(zip(nevek, r)) for r in con.execute(
         "SELECT jelentes_szam, mezo, forditas_hu, allapot, modell, datum FROM forditasok WHERE szotar='BDB' AND strong=? ORDER BY rowid", (strong,))]
-    szoveg = strong_magyar_sorok(sorok)[0]
+    sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'olvaso_szerver'))
+    from lekerdezesek import atcsuszott_szakaszok      # F241-D97: az elrejtett szakasz itt sem számít (a D2 ezt veti össze)
+    rejtett = {'sz%s' % n for st, n in atcsuszott_szakaszok() if st == strong}
+    szoveg = strong_magyar_sorok([r for r in sorok if r['jelentes_szam'] not in rejtett])[0]
     return szoveg.replace('\\n', '\n') if szoveg else None
 
 
@@ -307,7 +310,10 @@ def hasonlit_szo(con, l, db=None):
                 if l.get('bdb_alias') and 'alias' not in d else '')
     ki['bdb_angol'] = (l['bdb_hu'] is not None or (l['bdb_en'] or '') == d['bdb_en'],
                        len(l['bdb_en'] or ''), len(d['bdb_en']), alias_ok)
-    ki['bdb_magyar'] = (l['bdb_hu'] == d['bdb_hu'], len(l['bdb_hu'] or ''), len(d['bdb_hu'] or ''), alias_ok)
+    sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'olvaso_szerver'))
+    from lekerdezesek import atcsuszott_nelkul
+    l_hu = atcsuszott_nelkul(l.get('strong'), l['bdb_hu'])         # F241-D97: a pilot TSV-szövege is az elrejtettek nélkül
+    ki['bdb_magyar'] = (l_hu == d['bdb_hu'], len(l_hu or ''), len(d['bdb_hu'] or ''), alias_ok)
     ki['elofordulas'] = ((l['elofordulas'], l['konyvek_szama']) == (d['elofordulas'], d['konyvek']),
                          (l['elofordulas'], l['konyvek_szama']), (d['elofordulas'], d['konyvek']), '')
     ki['karoli_alakok'] = ((l['karoli_osszes'], l['karoli_magas']) == (d['karoli_osszes'], d['karoli_magas']) and

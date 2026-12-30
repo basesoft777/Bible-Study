@@ -71,6 +71,12 @@ FEJLEC = ['strong', 'sorszam', 'utvonal', 'jel', 'szoveg', 'illesztes', 'forras'
 
 HATAR = re.compile(r'</?p\b[^>]*>|</?div\b[^>]*>')
 TAG = re.compile(r'<[^>]+>')
+# F241-KI23.26 (DT-F241dmi): a modulban a „<” helyenként nem címkét nyit („πρωι< (cf. Iota, at the end))”, „<ERROR/BIBLE:): <ref0 …”):
+# mögötte sima szöveg áll a következő címkéig, amelyet a `TAG` (és a TSV-konverzió) eldobna. Itt csak a jel esik ki, a szöveg marad.
+CSUPASZ = re.compile(r'<(?![/a-zA-Z])|<ERROR/BIBLE:(?=[^<>]*<)')
+# a modul címszó-hivatkozása (`<TOPIC:Rain>`), ha nem követi látható szöveg; a `sima` csak a csupasz „<” utáni részben adja vissza (ott
+# a TSV-ből kiesett rész vége); a többi helyen (N-F241uui) a TSV-vel együtt hiányzik
+CIMSZO = re.compile(r'<TOPIC:([^<>]+)>(?!\s*<span class="topic">)')
 CIM = re.compile(r'^\s*<b>G\d+')
 FEJ_ROMAI = re.compile(r'^\s*<span class="lexheading">((?:VIII|VII|VI|IV|IX|III|II|V|X|I)\.)</span>')
 FEJ_B = re.compile(r'^\s*<b>(\d{1,2}\.|[a-z]\.)</b>')
@@ -176,7 +182,11 @@ def kod_hash():
 
 
 def sima(raw):
-    """A bekezdés sima szövege: címkék nélkül, entitások feloldva, a szóközök összevonva."""
+    """A bekezdés sima szövege: címkék nélkül, entitások feloldva, a szóközök összevonva; a címkét nem nyitó „<” mögötti szöveg (`CSUPASZ`)
+    és a benne álló címszónév (`CIMSZO`) megmarad."""
+    m = CSUPASZ.search(raw)
+    if m:
+        raw = raw[:m.start()] + CSUPASZ.sub('', CIMSZO.sub(r'\1', raw[m.start():]))
     return WS.sub(' ', html.unescape(TAG.sub('', raw))).strip()
 
 
@@ -504,17 +514,22 @@ def sor_szoveg(jel, s):
     return tisztit(jel_levag(jel, s.strip()))
 
 
-def javitas_beolvas(ut=JAV_UT):
-    """-> {Strong: [(tsv_poz, alak, sorszam, sor_poz)]} a javítótábla `javitva` soraiból (SEMA 2.38); {} ha a fájl nincs."""
-    ki = {}
+def javitas_sorok(ut=JAV_UT):
+    """A javítótábla (SEMA 2.38) sorai szótárként; [] ha a fájl nincs."""
     if not ut or not os.path.exists(ut):
-        return ki
+        return []
     with open(ut, encoding='utf-8', newline='') as f:
-        sorok = [x for x in f.read().split('\n') if x and not x.startswith('#')]
+        sorok = [x.rstrip('\r') for x in f.read().split('\n') if x.rstrip('\r') and not x.startswith('#')]
     fej = sorok[0].split('\t')
-    for x in sorok[1:]:
-        r = dict(zip(fej, x.split('\t')))
-        if r['allapot'] == 'javitva':
+    return [dict(zip(fej, x.split('\t'))) for x in sorok[1:]]
+
+
+def javitas_beolvas(ut=JAV_UT):
+    """-> {Strong: [(tsv_poz, alak, sorszam, sor_poz)]} a javítótábla `javitva` és `beolvasztva` soraiból (SEMA 2.38); {} ha
+    a fájl nincs. A határkeresés mindkettőt használja: a nyers TSV-ben a beszúrás mindkét állapotnál hiányzik."""
+    ki = {}
+    for r in javitas_sorok(ut):
+        if r['allapot'] in ('javitva', 'beolvasztva'):
             ki.setdefault(r['strong'], []).append((int(r['tsv_poz']), r['javitott_alak'], int(r['sorszam']), int(r['sor_poz'])))
     return ki
 
@@ -663,6 +678,11 @@ def main():
             return 1
         print('azonos: %s' % KI_UT)
         return 0
+    # F241-KI23.4: a szakasztáblába beolvasztott javításokat az újragenerálás felülírná
+    if any(r['allapot'] == 'beolvasztva' for r in javitas_sorok(JAV_UT)):
+        print('NEM írva: %s beolvasztott javításokat tartalmaz (adat/thayer_forras_javitas.tsv `beolvasztva`); az '
+              'újragenerálás felülírná őket' % KI_UT)
+        return 1
     with open(KI_UT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(szoveg)
     print('írva: %s' % KI_UT)

@@ -49,9 +49,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 GYOKER = NM.GYOKER
 KIMENET = 'nyilt_karoli_strong'
 # a concept DOI (2026-11-15): a verzió-DOI nem áll a fájlokban; a verziót a szám jelöli (1.0)
-DOI = '10.5281/zenodo.24141883'
-DOI_MODERN = '10.5281/zenodo.24141949'
-DOI_MAG = '10.5281/zenodo.24141611'                      # a motívum-adatmag concept DOI-ja (a nyilt_mag/ nem változik)
+DOI = NM.DOI_KAROLI_STRONG
+DOI_MODERN = NM.DOI_KAROLI_MODERN
+DOI_MAG = NM.DOI_MAG                                     # a motívum-adatmag concept DOI-ja
 KANONIKUS_HELY = 'https://doi.org/' + DOI
 CIM_HU = 'Károli 1908 – Strong szóillesztés'
 CIM_EN = 'Károli 1908 – Strong word alignment'

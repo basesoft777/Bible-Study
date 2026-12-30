@@ -1,0 +1,3 @@
+# a KI22.3 hatókörén kívüli két jelölt; strong, forras_alak, javitott_alak, forrás
+G2192	עָמַד	עֻמָּה	KI23.11 két vak olvasó: hiba.
+G0402	עָלַע	עָלָה	KI23.11 két vak olvasó: hiba.

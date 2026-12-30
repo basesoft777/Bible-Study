@@ -1,0 +1,83 @@
+diff --git a/adat/lapgen_sablonok.tsv b/adat/lapgen_sablonok.tsv
+index d05674d1a..ddf6f50c1 100644
+--- a/adat/lapgen_sablonok.tsv
++++ b/adat/lapgen_sablonok.tsv
+@@ -282,6 +282,7 @@ s4.p3.bevezeto.heber	A héber szavakhoz kapcsolódó teológiai szócikkek magya
+ s4.p3.bevezeto.gorog	A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a teljes szócikkek a hivatkozásoknál olvashatók. Felhasználási feltétel: {licenc}.	licenc:lathato	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+ s4.p3.sor	**{szo}** — {reszek| · } · [szó-lap](/szo/{strong})	szo:lathato, reszek:lista(lathato), strong:strong	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+ s4.p3.sor.cikkek	**{szo}** — kapcsolódó szócikkek: {reszek| · } · [szó-lap](/szo/{strong})	szo:lathato, reszek:lista(lathato), strong:strong	4.3	uj	a szerkesztő, 2026-12-27 („Igen, az olvasás előtt”; F241-KI23.26, 15. pont; DT-F241isma, a kapitány továbbította)
++s4.p3.sor.cikkek.egy	**{szo}** — kapcsolódó szócikk: {resz} · [szó-lap](/szo/{strong})	szo:lathato, resz:lathato, strong:strong	4.3	uj	szerkesztői döntés (az integrátor, a felhasználó felhatalmazásával), 2026-12-28 (F241-KI23.26, 22. pont)
+ s4.p3.cim	*{cim}*	cim:lathato	4.3	_gerinc_tw	-
+ s4.p3.cim.var	*{cim}* *(magyar fordítása itt még nem szerepel)*	cim:lathato	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+ s4.p3.cim.felulvizsgalat	*{cim}* *(a magyar fordítás itt még nem végleges)*	cim:lathato	4.3	uj	a szerkesztő, 2026-11-25 („Igen, jóváhagyom”; 218c 1. gyökér, sablon_dontes_v2)
+diff --git a/eszkozok/lapgen/megjelenites/md/szocikkek.py b/eszkozok/lapgen/megjelenites/md/szocikkek.py
+index 43c61a2df..c5faae839 100644
+--- a/eszkozok/lapgen/megjelenites/md/szocikkek.py
++++ b/eszkozok/lapgen/megjelenites/md/szocikkek.py
+@@ -145,9 +145,14 @@ def _teologiai(iro, ny, szakasz, resz, keret):
+             reszek = [ny.s('s4.p3.nincs')]
+         if sor.twot is not None and sor.cimek:
+             reszek.append(ny.s('s4.p3.twot', szamok=sor.twot) if sor.twot else ny.s('s4.p3.twot.nincs'))
+-        # a „kapcsolódó szócikkek:” csak ott áll, ahol van szócikkcím (a „nem szerepel” és a „csak szám” mondat elé nem kerül)
+-        _bekezdes(iro, ny.s('s4.p3.sor.cikkek' if sor.cimek else 's4.p3.sor', szo=szo_iras(ny, sor.szo),
+-                            reszek=tuple(reszek), strong=sor.szo.strong))
++        # a „kapcsolódó szócikkek:” csak ott áll, ahol van szócikkcím (a „nem szerepel” és a „csak szám” mondat elé nem kerül);
++        # egyetlen szócikknél egyes szám (F275): a részek (cím, TWOT-szám) egy mezőben, ugyanazzal az elválasztóval
++        if len(sor.cimek) == 1:
++            _bekezdes(iro, ny.s('s4.p3.sor.cikkek.egy', szo=szo_iras(ny, sor.szo),
++                                resz=ny.s('e2.ubs.tokenek', tokenek=tuple(reszek)), strong=sor.szo.strong))
++        else:
++            _bekezdes(iro, ny.s('s4.p3.sor.cikkek' if sor.cimek else 's4.p3.sor', szo=szo_iras(ny, sor.szo),
++                                reszek=tuple(reszek), strong=sor.szo.strong))
+ 
+ 
+ def _domen(iro, ny, szakasz, resz, keret):
+diff --git a/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
+index dbcaf8445..d114129a4 100644
+--- a/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
++++ b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
+@@ -5,10 +5,12 @@ Futtatás: python eszkozok/lapgen/tesztek/futtat.py f241_ki23_26_ismert
+ """
+ import sys
+ import unittest
++from types import SimpleNamespace
+ 
+ import kozos
+ from lapgen import bemenet, fo
+ from lapgen.bemenet import gerinc as gerinc_be
++from lapgen.megjelenites.md import szocikkek
+ from lapgen.szamitas import dontesi_ut, lxx, szotari_nave
+ from lapgen.szamitas import szocikkek as SZ
+ from lapgen.szoveg import MotivumId, kiiras
+@@ -84,6 +86,31 @@ class Ismert(unittest.TestCase):
+         self.assertIn('— kapcsolódó szócikkek: {reszek', self.ny.s.sor('s4.p3.sor.cikkek').mondat)
+         self.assertNotIn('kapcsolódó szócikkek', self.ny.s.sor('s4.p3.sor').mondat)
+ 
++    def test_22_egyetlen_szocikknel_egyes_szam(self):
++        """0 szócikkcím: `s4.p3.sor`; 1: `s4.p3.sor.cikkek.egy` (a cím és a TWOT-szám egy mezőben); 2: `s4.p3.sor.cikkek`."""
++        ny, sorok = self.ny, []
++        alap = next(s for r in SZ.szamit(self._korny(HAMART)).nyelvek for s in r.teologiai if s.cimek and s.twot)
++        cim = alap.cimek[0]
++
++        class Iro:
++            def sor(self, szoveg, *a):
++                sorok.append(_sz(szoveg))
++
++            def ures(self):
++                pass
++
++        for cimek in ((), (cim,), (cim, cim)):
++            sorok.clear()
++            resz = SimpleNamespace(nyelv=szocikkek.Nyelv.HEBER, tw_licenc=ny.s('jel.nincs'),
++                                   teologiai=(SimpleNamespace(szo=alap.szo, cimek=cimek, twot=alap.twot),))
++            szocikkek._teologiai(Iro(), ny, '4.3', resz, None)
++            mondat = sorok[-1]
++            self.assertEqual(('kapcsolódó szócikk: ' in mondat, 'kapcsolódó szócikkek: ' in mondat),
++                             (len(cimek) == 1, len(cimek) == 2), mondat)
++            if len(cimek) == 1:
++                cimszoveg, twot = _sz(szocikkek._tw_cim(ny, cim)), _sz(ny.s('s4.p3.twot', szamok=alap.twot))
++                self.assertIn('kapcsolódó szócikk: %s · %s · [szó-lap](/szo/' % (cimszoveg, twot), mondat)
++
+     def test_19_a_szakasz_ket_cimkeje(self):
+         g = gerinc_be.gerinc(self.b)
+         self.assertEqual(g.cimke('BDB', 'H0423', ('BDB472', '-/3/-')).ertek, 'átok (Istentől vagy emberektől)')

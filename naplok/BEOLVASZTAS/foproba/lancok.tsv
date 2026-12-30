@@ -1,0 +1,11 @@
+# Lépésenként: az utómérendő és visszajátszandó naplók (naplónként külön folyamat), és a láncok, amelyekből a minőségőr vak mintát kér
+lepes	utomeres	minta
+elo	-	-
+a	lsj lxx lxx_hid karoli_kh	lsj lxx lxx_hid karoli_kh versmegf_javitas
+b	thayer	thayer
+c	bdb_igehely bdb_pr	bdb_igehely
+jel	bdb_igehely bdb_pr ki23_7 ki23_7h ki23_7j ki23_7k nev_engedely	atvaltas bdb_pr ki23_7 ki23_7h ki23_7j ki23_7k nev_engedely
+adatok	ki16_7 thayer bdb_igehely bdb_pr ki23_7j ki23_7k nev_engedely	ki16_7
+ismert	ismert_szotar thayer bdb_igehely bdb_pr ki23_7j ki23_7k ki16_7 nev_engedely	ismert_szotar
+jeloles	lsj lxx lxx_hid karoli_kh thayer bdb_pr bdb_igehely ki23_7 ki23_7h ki23_7j ki23_7k ki16_7 ismert_szotar nev_engedely	jeloles
+proza	-	ismert_lap

@@ -135,6 +135,14 @@ def _tahot_szavak(tokenek, nyelvtani):
     return ki
 
 
+def _kjv_jel(szamok, fej, vers):
+    """Az eltérő KJV-versszám jelzése; a zsoltárfelirat a forrásban a 0. vers, az olvasó „felirat”-ként látja."""
+    versek = [s for s in szamok if not s.endswith(':0')]
+    if versek == ['%d:%d' % (fej, vers)]:
+        return ''
+    return 'KJV ' + ', '.join(versek or ['felirat'])
+
+
 def _kjv_szavak(szoveg, cimkek, nyelvtani):
     """A KJV versszövegébe illeszti a Strong-címkés szavakat (sorrendben, szóhatáron); a nem illeszthető címke kimarad."""
     ki, pos = [], 0
@@ -223,7 +231,7 @@ def fejezet_versek(con, kozos, b, kk, fej, karoli_versek, karoli_szavak, szofaj_
             reszek = szoveg[ig]
             sz = ' '.join(s for _, s in reszek)
             szam = [r[0].split('.', 1)[-1].replace('.', ':') for r in reszek]
-            jel = '' if szam == ['%d:%d' % (fej, v)] else 'KJV ' + ', '.join(szam)
+            jel = _kjv_jel(szam, fej, v)
             ws = _kjv_szavak(sz, cimke.get(ig, []), ny)
             ki.append({'vers': v, 'ig': ig, 'link': True, 'szavak': ws, 'szoveg': sz, 'jel': jel})
         return ki

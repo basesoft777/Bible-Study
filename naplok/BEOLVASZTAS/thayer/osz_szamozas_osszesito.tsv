@@ -1,0 +1,611 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/osz_szamozas.py — kézzel nem szerkesztendő
+# scope=adat/thayer_vers_jelentes.tsv ÓSZ-sorai | forras=Karoli_versmegfeleltetes.tsv, ures_igazolt.tsv, LXX_OS, thayer_szakaszok.tsv, forditasok.tsv | ts=2026-12-23
+hatokor	mero	ertek
+osszes	alap_merheto	4742
+osszes	alap_nincs_lxx	23
+osszes	alap_talalt	3740
+osszes	cikk_nincs_karoli_jel	12
+osszes	cikk_szam_valtozatlan_de_elter	639
+osszes	cikk_szam_valtozatlan_jo	5068
+osszes	deuterokanonikus_hivatkozas_en	1985
+osszes	elter_biztos	485
+osszes	elter_ketes	164
+osszes	eltolas|felirat_vers|heber=angol=karoli	4
+osszes	eltolas|felirat_vers|heber=karoli	21
+osszes	eltolas|felirat_vers|heber=lxx=karoli	31
+osszes	eltolas|felirat_vers|lxx	197
+osszes	eltolas|felirat_vers|nem_eldontheto	54
+osszes	eltolas|felirat_vers|osszes	307
+osszes	eltolas|zsoltar_lxx_fejezet|heber=angol=karoli	14
+osszes	eltolas|zsoltar_lxx_fejezet|heber=karoli	21
+osszes	eltolas|zsoltar_lxx_fejezet|lxx	344
+osszes	eltolas|zsoltar_lxx_fejezet|nem_eldontheto	78
+osszes	eltolas|zsoltar_lxx_fejezet|osszes	457
+osszes	jeloletlen_en_biztos	470
+osszes	jeloletlen_en_ketes	164
+osszes	jeloletlen_hu_biztos	470
+osszes	jeloletlen_hu_ketes	164
+osszes	lapgen_peldahely_mas_vers	477
+osszes	olvaso_egyforma_jo	4624
+osszes	olvaso_egyforma_nincs_link	140
+osszes	olvaso_egyforma_teves_cel	1
+osszes	olvaso_elnyelt_hivatkozas	147
+osszes	olvaso_hamis_folytatas_link	25
+osszes	olvaso_jo_biztos	4891
+osszes	olvaso_mas_konyv	1
+osszes	olvaso_nincs_link	159
+osszes	olvaso_nincs_vers_nincs_link	2
+osszes	olvaso_nyitott	192
+osszes	olvaso_teves_cel_biztos	477
+osszes	olvaso_vitas_jo	267
+osszes	olvaso_vitas_nincs_link	17
+osszes	olvaso_vitas_nyitott	192
+osszes	olvaso_vitas_teves_cel	476
+osszes	osz	5719
+osszes	par_es_szo	24
+osszes	par_es_szo_egyezik	24
+osszes	par_lxx_elso	16
+osszes	par_lxx_masodik	12
+osszes	rend|angol	12
+osszes	rend|angol=karoli	124
+osszes	rend|heber=angol=karoli	72
+osszes	rend|heber=karoli	28
+osszes	rend|heber=lxx	8
+osszes	rend|heber=lxx=angol	42
+osszes	rend|heber=lxx=angol=karoli	1
+osszes	rend|heber=lxx=karoli	36
+osszes	rend|karoli	9
+osszes	rend|lxx	422
+osszes	rend|lxx=angol	1
+osszes	rend|nem_eldontheto	197
+osszes	szam_egyforma	4765
+osszes	szam_nincs_vers	2
+osszes	szam_vitas	952
+osszes	usz_sor	58960
+osszes	vitas_biztos	755
+osszes	vitas_ketes	197
+osszes	zarojeles_par	28
+konyv:1Móz	egyforma	584
+konyv:1Móz	elter_biztos	2
+konyv:1Móz	elter_ketes	2
+konyv:1Móz	jeloletlen_en	3
+konyv:1Móz	jeloletlen_hu	3
+konyv:1Móz	olvaso_jo	541
+konyv:1Móz	olvaso_nincs_link	49
+konyv:1Móz	olvaso_nyitott	1
+konyv:1Móz	olvaso_teves_cel	2
+konyv:1Móz	osz	593
+konyv:1Móz	rend|angol=karoli	5
+konyv:1Móz	rend|heber=lxx	1
+konyv:1Móz	rend|lxx	1
+konyv:1Móz	rend|nem_eldontheto	2
+konyv:1Móz	vitas	9
+konyv:2Móz	egyforma	384
+konyv:2Móz	elter_biztos	6
+konyv:2Móz	elter_ketes	14
+konyv:2Móz	jeloletlen_en	18
+konyv:2Móz	jeloletlen_hu	18
+konyv:2Móz	olvaso_jo	374
+konyv:2Móz	olvaso_nincs_link	29
+konyv:2Móz	olvaso_nyitott	14
+konyv:2Móz	olvaso_teves_cel	6
+konyv:2Móz	osz	423
+konyv:2Móz	rend|angol=karoli	14
+konyv:2Móz	rend|heber=angol=karoli	4
+konyv:2Móz	rend|lxx	6
+konyv:2Móz	rend|nem_eldontheto	15
+konyv:2Móz	vitas	39
+konyv:3Móz	egyforma	211
+konyv:3Móz	elter_ketes	2
+konyv:3Móz	jeloletlen_en	2
+konyv:3Móz	jeloletlen_hu	2
+konyv:3Móz	olvaso_jo	191
+konyv:3Móz	olvaso_nincs_link	27
+konyv:3Móz	olvaso_nyitott	2
+konyv:3Móz	osz	220
+konyv:3Móz	rend|angol=karoli	7
+konyv:3Móz	rend|nem_eldontheto	2
+konyv:3Móz	vitas	9
+konyv:4Móz	egyforma	219
+konyv:4Móz	elter_biztos	1
+konyv:4Móz	elter_ketes	2
+konyv:4Móz	jeloletlen_en	3
+konyv:4Móz	jeloletlen_hu	3
+konyv:4Móz	olvaso_jo	225
+konyv:4Móz	olvaso_nyitott	2
+konyv:4Móz	olvaso_teves_cel	1
+konyv:4Móz	osz	228
+konyv:4Móz	rend|angol=karoli	3
+konyv:4Móz	rend|heber=angol=karoli	1
+konyv:4Móz	rend|heber=lxx	1
+konyv:4Móz	rend|karoli	2
+konyv:4Móz	rend|nem_eldontheto	2
+konyv:4Móz	vitas	9
+konyv:5Móz	egyforma	361
+konyv:5Móz	elter_ketes	11
+konyv:5Móz	jeloletlen_en	11
+konyv:5Móz	jeloletlen_hu	11
+konyv:5Móz	olvaso_jo	377
+konyv:5Móz	olvaso_nyitott	12
+konyv:5Móz	osz	389
+konyv:5Móz	rend|angol=karoli	15
+konyv:5Móz	rend|heber=angol=karoli	1
+konyv:5Móz	rend|nem_eldontheto	12
+konyv:5Móz	vitas	28
+konyv:Józs	egyforma	121
+konyv:Józs	elter_biztos	1
+konyv:Józs	jeloletlen_en	1
+konyv:Józs	jeloletlen_hu	1
+konyv:Józs	olvaso_jo	121
+konyv:Józs	olvaso_nyitott	3
+konyv:Józs	olvaso_teves_cel	1
+konyv:Józs	osz	125
+konyv:Józs	rend|lxx	1
+konyv:Józs	rend|nem_eldontheto	3
+konyv:Józs	vitas	4
+konyv:Bír	egyforma	143
+konyv:Bír	olvaso_jo	143
+konyv:Bír	osz	143
+konyv:Ruth	egyforma	26
+konyv:Ruth	olvaso_jo	26
+konyv:Ruth	osz	26
+konyv:1Sám	egyforma	163
+konyv:1Sám	elter_ketes	3
+konyv:1Sám	jeloletlen_en	3
+konyv:1Sám	jeloletlen_hu	3
+konyv:1Sám	olvaso_jo	155
+konyv:1Sám	olvaso_nincs_link	14
+konyv:1Sám	olvaso_nyitott	6
+konyv:1Sám	osz	175
+konyv:1Sám	rend|angol=karoli	3
+konyv:1Sám	rend|heber=lxx=angol=karoli	1
+konyv:1Sám	rend|heber=lxx=karoli	2
+konyv:1Sám	rend|nem_eldontheto	6
+konyv:1Sám	vitas	12
+konyv:2Sám	egyforma	134
+konyv:2Sám	elter_ketes	2
+konyv:2Sám	jeloletlen_en	2
+konyv:2Sám	jeloletlen_hu	2
+konyv:2Sám	olvaso_jo	133
+konyv:2Sám	olvaso_nincs_link	2
+konyv:2Sám	olvaso_nyitott	2
+konyv:2Sám	osz	137
+konyv:2Sám	rend|angol=karoli	1
+konyv:2Sám	rend|nem_eldontheto	2
+konyv:2Sám	vitas	3
+konyv:1Kir	egyforma	118
+konyv:1Kir	elter_biztos	12
+konyv:1Kir	elter_ketes	3
+konyv:1Kir	jeloletlen_en	13
+konyv:1Kir	jeloletlen_hu	13
+konyv:1Kir	olvaso_jo	118
+konyv:1Kir	olvaso_nincs_link	9
+konyv:1Kir	olvaso_nyitott	4
+konyv:1Kir	olvaso_teves_cel	11
+konyv:1Kir	osz	142
+konyv:1Kir	rend|angol=karoli	5
+konyv:1Kir	rend|heber=angol=karoli	2
+konyv:1Kir	rend|lxx	12
+konyv:1Kir	rend|nem_eldontheto	5
+konyv:1Kir	vitas	24
+konyv:2Kir	egyforma	115
+konyv:2Kir	olvaso_jo	111
+konyv:2Kir	olvaso_nincs_link	5
+konyv:2Kir	osz	116
+konyv:2Kir	rend|angol=karoli	1
+konyv:2Kir	vitas	1
+konyv:1Krón	egyforma	86
+konyv:1Krón	elter_ketes	2
+konyv:1Krón	jeloletlen_en	2
+konyv:1Krón	jeloletlen_hu	2
+konyv:1Krón	olvaso_jo	83
+konyv:1Krón	olvaso_nincs_link	5
+konyv:1Krón	olvaso_nyitott	2
+konyv:1Krón	osz	90
+konyv:1Krón	rend|angol=karoli	2
+konyv:1Krón	rend|nem_eldontheto	2
+konyv:1Krón	vitas	4
+konyv:2Krón	egyforma	111
+konyv:2Krón	elter_biztos	1
+konyv:2Krón	olvaso_jo	112
+konyv:2Krón	olvaso_nincs_link	7
+konyv:2Krón	olvaso_teves_cel	1
+konyv:2Krón	osz	120
+konyv:2Krón	rend|angol=karoli	8
+konyv:2Krón	rend|heber=lxx	1
+konyv:2Krón	vitas	9
+konyv:Ezsd	egyforma	7
+konyv:Ezsd	olvaso_jo	7
+konyv:Ezsd	osz	7
+konyv:Neh	egyforma	71
+konyv:Neh	elter_ketes	2
+konyv:Neh	jeloletlen_en	2
+konyv:Neh	jeloletlen_hu	2
+konyv:Neh	olvaso_jo	74
+konyv:Neh	olvaso_nyitott	2
+konyv:Neh	osz	76
+konyv:Neh	rend|angol=karoli	3
+konyv:Neh	rend|nem_eldontheto	2
+konyv:Neh	vitas	5
+konyv:Eszt	egyforma	66
+konyv:Eszt	olvaso_jo	66
+konyv:Eszt	osz	66
+konyv:Jób	egyforma	209
+konyv:Jób	elter_biztos	8
+konyv:Jób	elter_ketes	5
+konyv:Jób	jeloletlen_en	13
+konyv:Jób	jeloletlen_hu	13
+konyv:Jób	olvaso_jo	216
+konyv:Jób	olvaso_nincs_link	3
+konyv:Jób	olvaso_nyitott	4
+konyv:Jób	olvaso_teves_cel	6
+konyv:Jób	osz	229
+konyv:Jób	rend|heber=lxx=angol	8
+konyv:Jób	rend|karoli	7
+konyv:Jób	rend|nem_eldontheto	5
+konyv:Jób	vitas	20
+konyv:Zsolt	egyforma	25
+konyv:Zsolt	elter_biztos	344
+konyv:Zsolt	elter_ketes	78
+konyv:Zsolt	jeloletlen_en	414
+konyv:Zsolt	jeloletlen_hu	414
+konyv:Zsolt	olvaso_jo	91
+konyv:Zsolt	olvaso_nincs_link	4
+konyv:Zsolt	olvaso_nyitott	81
+konyv:Zsolt	olvaso_teves_cel	341
+konyv:Zsolt	osz	517
+konyv:Zsolt	rend|heber=angol=karoli	14
+konyv:Zsolt	rend|heber=karoli	21
+konyv:Zsolt	rend|heber=lxx=karoli	31
+konyv:Zsolt	rend|lxx	344
+konyv:Zsolt	rend|nem_eldontheto	82
+konyv:Zsolt	vitas	492
+konyv:Péld	egyforma	221
+konyv:Péld	elter_biztos	9
+konyv:Péld	jeloletlen_en	9
+konyv:Péld	jeloletlen_hu	9
+konyv:Péld	olvaso_jo	250
+konyv:Péld	olvaso_nincs_link	1
+konyv:Péld	olvaso_nyitott	12
+konyv:Péld	olvaso_teves_cel	8
+konyv:Péld	osz	271
+konyv:Péld	rend|heber=angol=karoli	29
+konyv:Péld	rend|heber=lxx=angol	9
+konyv:Péld	rend|nem_eldontheto	12
+konyv:Péld	vitas	50
+konyv:Préd	egyforma	24
+konyv:Préd	elter_biztos	18
+konyv:Préd	elter_ketes	5
+konyv:Préd	jeloletlen_en	23
+konyv:Préd	jeloletlen_hu	23
+konyv:Préd	olvaso_jo	24
+konyv:Préd	olvaso_nincs_link	1
+konyv:Préd	olvaso_nyitott	5
+konyv:Préd	olvaso_teves_cel	17
+konyv:Préd	osz	47
+konyv:Préd	rend|heber=lxx=angol	18
+konyv:Préd	rend|nem_eldontheto	5
+konyv:Préd	vitas	23
+konyv:Ézs	egyforma	526
+konyv:Ézs	elter_biztos	9
+konyv:Ézs	elter_ketes	3
+konyv:Ézs	jeloletlen_en	12
+konyv:Ézs	jeloletlen_hu	12
+konyv:Ézs	olvaso_jo	529
+konyv:Ézs	olvaso_nyitott	4
+konyv:Ézs	olvaso_teves_cel	9
+konyv:Ézs	osz	542
+konyv:Ézs	rend|angol=karoli	3
+konyv:Ézs	rend|heber=lxx	2
+konyv:Ézs	rend|heber=lxx=angol	7
+konyv:Ézs	rend|nem_eldontheto	4
+konyv:Ézs	vitas	16
+konyv:Jer	egyforma	188
+konyv:Jer	elter_biztos	58
+konyv:Jer	elter_ketes	20
+konyv:Jer	jeloletlen_en	77
+konyv:Jer	jeloletlen_hu	77
+konyv:Jer	olvaso_jo	212
+konyv:Jer	olvaso_nyitott	23
+konyv:Jer	olvaso_teves_cel	58
+konyv:Jer	osz	293
+konyv:Jer	rend|angol=karoli	5
+konyv:Jer	rend|heber=angol=karoli	19
+konyv:Jer	rend|lxx	58
+konyv:Jer	rend|nem_eldontheto	23
+konyv:Jer	vitas	105
+konyv:JSir	egyforma	18
+konyv:JSir	olvaso_jo	18
+konyv:JSir	osz	18
+konyv:Ez	egyforma	223
+konyv:Ez	elter_ketes	1
+konyv:Ez	jeloletlen_en	1
+konyv:Ez	jeloletlen_hu	1
+konyv:Ez	olvaso_jo	229
+konyv:Ez	olvaso_nyitott	1
+konyv:Ez	osz	230
+konyv:Ez	rend|angol=karoli	5
+konyv:Ez	rend|heber=angol=karoli	1
+konyv:Ez	rend|nem_eldontheto	1
+konyv:Ez	vitas	7
+konyv:Dán	egyforma	114
+konyv:Dán	elter_biztos	1
+konyv:Dán	elter_ketes	6
+konyv:Dán	jeloletlen_en	7
+konyv:Dán	jeloletlen_hu	7
+konyv:Dán	nincs_vers	1
+konyv:Dán	olvaso_jo	128
+konyv:Dán	olvaso_nincs_link	1
+konyv:Dán	olvaso_nyitott	6
+konyv:Dán	olvaso_teves_cel	1
+konyv:Dán	osz	136
+konyv:Dán	rend|angol=karoli	6
+konyv:Dán	rend|heber=angol=karoli	1
+konyv:Dán	rend|heber=karoli	7
+konyv:Dán	rend|lxx=angol	1
+konyv:Dán	rend|nem_eldontheto	6
+konyv:Dán	vitas	21
+konyv:Hós	egyforma	33
+konyv:Hós	elter_biztos	12
+konyv:Hós	elter_ketes	1
+konyv:Hós	jeloletlen_en	13
+konyv:Hós	jeloletlen_hu	13
+konyv:Hós	olvaso_jo	39
+konyv:Hós	olvaso_nincs_link	1
+konyv:Hós	olvaso_nyitott	1
+konyv:Hós	olvaso_teves_cel	11
+konyv:Hós	osz	52
+konyv:Hós	rend|angol	12
+konyv:Hós	rend|angol=karoli	5
+konyv:Hós	rend|heber=lxx=karoli	1
+konyv:Hós	rend|nem_eldontheto	1
+konyv:Hós	vitas	19
+konyv:Jóel	egyforma	20
+konyv:Jóel	elter_biztos	2
+konyv:Jóel	jeloletlen_en	2
+konyv:Jóel	jeloletlen_hu	2
+konyv:Jóel	nincs_vers	1
+konyv:Jóel	olvaso_jo	43
+konyv:Jóel	olvaso_nincs_link	1
+konyv:Jóel	olvaso_nyitott	2
+konyv:Jóel	olvaso_teves_cel	2
+konyv:Jóel	osz	48
+konyv:Jóel	rend|angol=karoli	23
+konyv:Jóel	rend|heber=lxx	2
+konyv:Jóel	rend|nem_eldontheto	2
+konyv:Jóel	vitas	27
+konyv:Ámós	egyforma	54
+konyv:Ámós	olvaso_jo	54
+konyv:Ámós	osz	54
+konyv:Abd	egyforma	6
+konyv:Abd	olvaso_jo	6
+konyv:Abd	osz	6
+konyv:Jón	egyforma	27
+konyv:Jón	elter_ketes	1
+konyv:Jón	jeloletlen_en	1
+konyv:Jón	jeloletlen_hu	1
+konyv:Jón	olvaso_jo	29
+konyv:Jón	olvaso_nyitott	1
+konyv:Jón	osz	30
+konyv:Jón	rend|heber=lxx=karoli	2
+konyv:Jón	rend|nem_eldontheto	1
+konyv:Jón	vitas	3
+konyv:Mik	egyforma	32
+konyv:Mik	olvaso_jo	38
+konyv:Mik	osz	38
+konyv:Mik	rend|angol=karoli	6
+konyv:Mik	vitas	6
+konyv:Náh	egyforma	8
+konyv:Náh	elter_biztos	1
+konyv:Náh	elter_ketes	1
+konyv:Náh	jeloletlen_en	2
+konyv:Náh	jeloletlen_hu	2
+konyv:Náh	olvaso_jo	11
+konyv:Náh	olvaso_nyitott	1
+konyv:Náh	olvaso_teves_cel	1
+konyv:Náh	osz	13
+konyv:Náh	rend|angol=karoli	3
+konyv:Náh	rend|heber=lxx	1
+konyv:Náh	rend|nem_eldontheto	1
+konyv:Náh	vitas	5
+konyv:Hab	egyforma	19
+konyv:Hab	olvaso_jo	19
+konyv:Hab	osz	19
+konyv:Sof	egyforma	22
+konyv:Sof	olvaso_jo	21
+konyv:Sof	olvaso_teves_cel	1
+konyv:Sof	osz	22
+konyv:Hag	egyforma	8
+konyv:Hag	olvaso_jo	8
+konyv:Hag	osz	8
+konyv:Zak	egyforma	50
+konyv:Zak	olvaso_jo	51
+konyv:Zak	osz	51
+konyv:Zak	rend|angol=karoli	1
+konyv:Zak	vitas	1
+konyv:Mal	egyforma	18
+konyv:Mal	olvaso_jo	18
+konyv:Mal	olvaso_nyitott	1
+konyv:Mal	osz	19
+konyv:Mal	rend|nem_eldontheto	1
+konyv:Mal	vitas	1
+kezi30	egyezik	22
+kezi30	nyitott_helyes	8
+lap:ALVIL-001	lathato_nem_elter	6
+lap:ALVIL-001	lathato_nincs_sor	3
+lap:ALVIL-001	lathato_osz	9
+lap:ALVIL-001	thayer_strong	1
+lap:ANTROP-001	korlat_elter_biztos	4
+lap:ANTROP-001	korlat_karoli_vers_mas	4
+lap:ANTROP-001	lathato_elter_biztos	2
+lap:ANTROP-001	lathato_elter_jeloletlen	2
+lap:ANTROP-001	lathato_nem_elter	28
+lap:ANTROP-001	lathato_nincs_sor	4
+lap:ANTROP-001	lathato_osz	34
+lap:ANTROP-001	thayer_strong	4
+lap:HAMART-001	korlat_elter_biztos	1
+lap:HAMART-001	korlat_karoli_vers_mas	1
+lap:HAMART-001	lathato_elter_biztos	1
+lap:HAMART-001	lathato_elter_jeloletlen	1
+lap:HAMART-001	lathato_nem_elter	5
+lap:HAMART-001	lathato_osz	6
+lap:HAMART-001	thayer_strong	5
+lap:ISTENTISZT-001	korlat_elter_ketes	3
+lap:ISTENTISZT-001	lathato_elter_jeloletlen	3
+lap:ISTENTISZT-001	lathato_elter_ketes	3
+lap:ISTENTISZT-001	lathato_nem_elter	4
+lap:ISTENTISZT-001	lathato_nincs_sor	3
+lap:ISTENTISZT-001	lathato_osz	10
+lap:ISTENTISZT-001	thayer_strong	1
+lap:TEREMT-001	thayer_strong	0
+lap:TEREMT-002	thayer_strong	0
+szabaly_zarojelesekkel_egyutt:Jer	lxx egyezik/megkulonbozteto	58/76
+szabaly_zarojelesekkel_egyutt:Jer_25-51	lxx egyezik/megkulonbozteto	58/72
+szabaly_zarojelesekkel_egyutt:Zsolt	lxx egyezik/megkulonbozteto	372/396
+szabaly_zarojelesekkel_egyutt:Zsolt_10-146	lxx egyezik/megkulonbozteto	340/364
+szabaly:1Kir	lxx egyezik/megkulonbozteto	12/17
+szabaly:1Kir	heber egyezik/megkulonbozteto	2/17
+szabaly:1Kir	angol egyezik/megkulonbozteto	5/17
+szabaly:1Krón	lxx egyezik/megkulonbozteto	0/2
+szabaly:1Krón	heber egyezik/megkulonbozteto	0/2
+szabaly:1Krón	angol egyezik/megkulonbozteto	2/2
+szabaly:1Móz	lxx egyezik/megkulonbozteto	2/7
+szabaly:1Móz	heber egyezik/megkulonbozteto	1/7
+szabaly:1Móz	angol egyezik/megkulonbozteto	5/7
+szabaly:1Sám	lxx egyezik/megkulonbozteto	3/6
+szabaly:1Sám	heber egyezik/megkulonbozteto	3/6
+szabaly:1Sám	angol egyezik/megkulonbozteto	4/6
+szabaly:2Kir	lxx egyezik/megkulonbozteto	0/1
+szabaly:2Kir	heber egyezik/megkulonbozteto	0/1
+szabaly:2Kir	angol egyezik/megkulonbozteto	1/1
+szabaly:2Krón	lxx egyezik/megkulonbozteto	1/9
+szabaly:2Krón	heber egyezik/megkulonbozteto	1/9
+szabaly:2Krón	angol egyezik/megkulonbozteto	8/9
+szabaly:2Móz	lxx egyezik/megkulonbozteto	6/22
+szabaly:2Móz	heber egyezik/megkulonbozteto	3/22
+szabaly:2Móz	angol egyezik/megkulonbozteto	16/22
+szabaly:2Sám	lxx egyezik/megkulonbozteto	0/1
+szabaly:2Sám	heber egyezik/megkulonbozteto	0/1
+szabaly:2Sám	angol egyezik/megkulonbozteto	1/1
+szabaly:3Móz	lxx egyezik/megkulonbozteto	0/5
+szabaly:3Móz	heber egyezik/megkulonbozteto	0/5
+szabaly:3Móz	angol egyezik/megkulonbozteto	5/5
+szabaly:4Móz	lxx egyezik/megkulonbozteto	1/4
+szabaly:4Móz	heber egyezik/megkulonbozteto	2/4
+szabaly:4Móz	angol egyezik/megkulonbozteto	3/4
+szabaly:5Móz	lxx egyezik/megkulonbozteto	0/16
+szabaly:5Móz	heber egyezik/megkulonbozteto	1/16
+szabaly:5Móz	angol egyezik/megkulonbozteto	16/16
+szabaly:Dán	lxx egyezik/megkulonbozteto	1/14
+szabaly:Dán	heber egyezik/megkulonbozteto	8/14
+szabaly:Dán	angol egyezik/megkulonbozteto	7/14
+szabaly:Ez	lxx egyezik/megkulonbozteto	0/5
+szabaly:Ez	heber egyezik/megkulonbozteto	1/5
+szabaly:Ez	angol egyezik/megkulonbozteto	5/5
+szabaly:Hós	lxx egyezik/megkulonbozteto	1/15
+szabaly:Hós	heber egyezik/megkulonbozteto	1/12
+szabaly:Hós	angol egyezik/megkulonbozteto	14/15
+szabaly:Jer	lxx egyezik/megkulonbozteto	58/76
+szabaly:Jer	heber egyezik/megkulonbozteto	14/76
+szabaly:Jer	angol egyezik/megkulonbozteto	18/73
+szabaly:Jer_25-51	lxx egyezik/megkulonbozteto	58/72
+szabaly:Jer_25-51	heber egyezik/megkulonbozteto	14/72
+szabaly:Jer_25-51	angol egyezik/megkulonbozteto	14/69
+szabaly:Jóel	lxx egyezik/megkulonbozteto	2/3
+szabaly:Jóel	heber egyezik/megkulonbozteto	2/3
+szabaly:Jóel	angol egyezik/megkulonbozteto	1/3
+szabaly:Jón	lxx egyezik/megkulonbozteto	2/2
+szabaly:Jón	heber egyezik/megkulonbozteto	2/2
+szabaly:Jón	angol egyezik/megkulonbozteto	0/2
+szabaly:Józs	lxx egyezik/megkulonbozteto	1/1
+szabaly:Józs	heber egyezik/megkulonbozteto	0/1
+szabaly:Józs	angol egyezik/megkulonbozteto	0/1
+szabaly:Mik	lxx egyezik/megkulonbozteto	0/4
+szabaly:Mik	heber egyezik/megkulonbozteto	0/4
+szabaly:Mik	angol egyezik/megkulonbozteto	4/4
+szabaly:Neh	lxx egyezik/megkulonbozteto	0/3
+szabaly:Neh	heber egyezik/megkulonbozteto	0/3
+szabaly:Neh	angol egyezik/megkulonbozteto	3/3
+szabaly:Náh	lxx egyezik/megkulonbozteto	1/4
+szabaly:Náh	heber egyezik/megkulonbozteto	1/4
+szabaly:Náh	angol egyezik/megkulonbozteto	3/4
+szabaly:Zak	lxx egyezik/megkulonbozteto	0/1
+szabaly:Zak	heber egyezik/megkulonbozteto	0/1
+szabaly:Zak	angol egyezik/megkulonbozteto	1/1
+szabaly:Zsolt	lxx egyezik/megkulonbozteto	342/347
+szabaly:Zsolt	heber egyezik/megkulonbozteto	30/347
+szabaly:Zsolt	angol egyezik/megkulonbozteto	3/347
+szabaly:Zsolt_10-146	lxx egyezik/megkulonbozteto	316/321
+szabaly:Zsolt_10-146	heber egyezik/megkulonbozteto	5/321
+szabaly:Zsolt_10-146	angol egyezik/megkulonbozteto	3/321
+szabaly:Ézs	lxx egyezik/megkulonbozteto	2/5
+szabaly:Ézs	heber egyezik/megkulonbozteto	2/5
+szabaly:Ézs	angol egyezik/megkulonbozteto	3/5
+csoport_teendo:zsoltar	atvaltas	403
+csoport_teendo:zsoltar	nincs_link	2
+csoport_teendo:zsoltar	valtozatlan	40
+csoport_teendo:zsoltar	nyitott	3
+csoport_teendo:egyeb_konyv	atvaltas	186
+csoport_teendo:egyeb_konyv	nincs_link	4
+csoport_teendo:egyeb_konyv	valtozatlan	61
+csoport_teendo:egyeb_konyv	nyitott	8
+link:egyeb_konyv	ketes_link_kiesik	4
+link:egyeb_konyv	ketes_link_kiesik|olvaso_nyitott	4
+link:egyeb_konyv	ma_nem_linkel_de_fog	11
+link:egyeb_konyv	teves_link_megszunik	178
+link:zsoltar	ketes_link_kiesik	2
+link:zsoltar	ketes_link_kiesik|olvaso_nyitott	2
+link:zsoltar	ma_nem_linkel_de_fog	4
+link:zsoltar	teves_link_megszunik	399
+cikk_alak_cimke	Septuaginta-számozás	481
+cikk_alak_cimke	héber-számozás	2
+cikk_alak_cimke	angol-számozás	12
+cikk:HAMART-001	G5356:1 Zsolt 102:4	atvaltas | Zsolt 103:4 (Septuaginta-számozás: 102:4)
+cikk:ISTENTISZT-001	G1941:34 Zsolt 3:2	valtozatlan | Zsolt 3:2
+cikk:ISTENTISZT-001	G1941:35 Zsolt 6:2	valtozatlan | Zsolt 6:2
+cikk:ISTENTISZT-001	G1941:36 Zsolt 7:2	valtozatlan | Zsolt 7:2
+szabaly:Zsolt	elfogadva	lxx
+szabaly:Zsolt_10-146	elfogadva	lxx
+atvaltas	egyetlen_jelolt_miatt_biztos	32
+atvaltas	itelet|atvaltas	589
+atvaltas	itelet|marad	78
+atvaltas	itelet|nincs_link	6
+atvaltas	itelet|nyitott	11
+atvaltas	ketes_marad	17
+atvaltas	ketes_marad_egyetlen_jelolttel	1
+atvaltas	ketes_marad_szabalyos_csoportban	5
+atvaltas	ketes_szaballyal_eldontve	70
+atvaltas	ketes_szaballyal_valtozik	66
+atvaltas	ketes_vitas	197
+atvaltas	ketes_zarojeles_masodik_szam	7
+atvaltas	kettos_masodik_egyezik|egyik_sem	4
+atvaltas	kettos_masodik_egyezik|heber	20
+atvaltas	kettos_masodik_egyezik|heber=angol	8
+atvaltas	kettos_zsolt_par	32
+atvaltas	kezi_olvasas_miatt_ketes	2
+atvaltas	olvaso_nyitott192_eldontve	69
+atvaltas	olvaso_nyitott192_marad	123
+atvaltas	par_ket_sor	22
+atvaltas	par_tag_a_masikbol	1
+atvaltas	valtozik_mai_ures	12
+atvaltas	valtozik_osszes	589
+atvaltas	valtozik_rend|angol	12
+atvaltas	valtozik_rend|egyik_sem	45
+atvaltas	valtozik_rend|heber=angol	2
+atvaltas	valtozik_rend|heber=lxx	13
+atvaltas	valtozik_rend|heber=lxx=angol	50
+atvaltas	valtozik_rend|lxx	467
+atvaltas	zarojeles_masodik_szam_sor	66
+atvaltas	zarojeles_szam_nem_egyezik	2
+minta_nemzsolt	alaphalmaz_biztos_teves	136
+minta_nemzsolt	jo	40
+th_folyt:teljes_hu	elnyelt_javitva	555
+th_folyt:teljes_hu	elnyelt_ma	556
+th_folyt:teljes_hu	hamis_token_javitas_utan	2
+th_folyt:teljes_hu	hamis_token_ma	600
+th_folyt:teljes_hu	valodi_elveszik	0
+th_folyt:osz	olvaso_elnyelt_hivatkozas	147 -> 0
+th_folyt:osz	olvaso_nincs_link	159 -> 12
+th_folyt:osz	olvaso_hamis_folytatas_link	25 -> 0
+th_folyt:osz	olvaso_jo_biztos	4891 -> 5035
+th_folyt:osz	olvaso_teves_cel_biztos	477 -> 477

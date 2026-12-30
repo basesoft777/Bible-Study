@@ -45,6 +45,24 @@ jobs:
         id: diff
         uses: ./.github/actions/diff
 
+      # F218a (6. ellenorzes E1): az uj lapgenerator regresszios mercejenek hash-ore. Csak akkor fut, ha a valtozas a mercenek
+      # bemenetet (a naplok/F218_referencia.tsv bármely utvonalat), a lapgeneratort vagy a merceje fajljait erinti (hash_or_kapu.py).
+      # Az F217 ELOTT all: az F217 a munkafaban felulirja a lapokat, az or pedig a commitolt lapot veti ossze a mercevel (F241-KI21).
+      # A lepes maga nem bukik (kulonben az F217 es az E2-E37 kimaradna): a kodot outputba irja, a job VEGEN a
+      # "F218 merce hash-or eredmenye" lepes bukik, ha a kod nem 0 vagy az or nem futott le.
+      # Csak PR-on: a main-re futo push-esemenyen a merce a szamkiosztas utan elavulhat (DONTESEK.md), ott nem bukhat.
+      - name: F218 merce hash-or (az uj lapgenerator regresszios mercejenek bemenetei)
+        id: hashor
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          set +e
+          python eszkozok/lapgen/hash_or_kapu.py --valtozott-lista valtozott_fajlok.txt
+          K1=$?
+          echo "kilepes=$K1" >> "$GITHUB_OUTPUT"
+          echo "F218 merce hash-or kilepes: $K1"
+          if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA (a job vegen a zaro lepes bukik)"; fi
+          exit 0
+
       # F217: a generalt nezeteket (lap, marker-blokkok, nyilt mag) a main-en az Action irja; itt a runner munkapeldanyan
       # ideiglenesen generalodnak (nem commitol), es a lemezt olvaso kapuk (E29, E38, E39, E1) mar a friss nezeten futnak.
       # A main gepi commitjanak futasaban (push, bot) nem general: ott a commitolt vegallapot a merce (E28/E35 szigoru,
@@ -150,17 +168,6 @@ jobs:
             head -c 900000 tanulmany_audit.md
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # F218a (6. ellenorzes E1): az uj lapgenerator regresszios mercejenek hash-ore. Csak akkor fut, ha a valtozas a mercenek
-      # bemenetet (a naplok/F218_referencia.tsv bármely utvonalat), a lapgeneratort vagy a merceje fajljait erinti (hash_or_kapu.py).
-      # Csak PR-on: a main-re futo push-esemenyen a merce a szamkiosztas utan elavulhat (DONTESEK.md), ott nem bukhat.
-      - name: F218 merce hash-or (az uj lapgenerator regresszios mercejenek bemenetei)
-        if: always() && github.event_name == 'pull_request'
-        run: |
-          set +e
-          python eszkozok/lapgen/hash_or_kapu.py --valtozott-lista valtozott_fajlok.txt
-          K1=$?
-          if [ $K1 -ne 0 ]; then echo "F218 merce hash-or HIBA"; exit 1; fi
-
       # F200.7 (N-F200d, DT-F200e; a felhasznalo: "ez menjen most"): a proza-allitas kapu gatlo. Az ELTÉR-sor (gepi iteleet) HIBA
       # az uj formaju kezi forrasokon (motivumok/<ID>.md); a regi formaju forras kimarad, a kimenet kimondja. A kezi lista
       # (jelzes) es a "kezi" sorok jelentes marad. A merese es oka: naplok/F200_HIBA_SZINT_MERES.md.
@@ -176,6 +183,18 @@ jobs:
             head -c 400000 proza_allitas_kapu.md
           } >> "$GITHUB_STEP_SUMMARY"
           if [ $K1 -ne 0 ]; then head -c 20000 proza_allitas_kapu.md; echo "E41 HIBA"; exit 1; fi
+
+      # F218a: a hash-or itelete (az or a job elejen fut, l. ott). Ures kod = az or nem futott le: az is bukas.
+      - name: F218 merce hash-or eredmenye (bukas, ha az or nem 0 vagy nem futott le)
+        if: always() && github.event_name == 'pull_request'
+        env:
+          HASHOR_KILEPES: ${{ steps.hashor.outputs.kilepes }}
+        run: |
+          if [ "$HASHOR_KILEPES" != "0" ]; then
+            echo "F218 merce hash-or HIBA (kilepes: ${HASHOR_KILEPES:-nem futott le})"
+            exit 1
+          fi
+          echo "F218 merce hash-or RENDBEN."
 
   # E1 (eszkozok/ellenoriz.py --study) -- a friss generalt nezeten
   e1:
@@ -408,6 +427,9 @@ jobs:
           # F196: az allitas-adat kapu es a kovetelmenylista-kapu tesztjei (a kapuk maguk jelentes modban futnak, fent)
           python eszkozok/teszt_gyokerok_kapuk.py
           K7=$?
+          # F241 (DT-F241dmp, dmv): az allitas-adat kapu lappal kozos szabalyai es az uj lap mert szamai
+          python eszkozok/teszt_allitas_adat.py
+          K29=$?
           # F183: a 9. Hatastortenet szakasz szabalyai, a tanureteg es a vitatott pontok szakirodalma (ELLENOR_F183 5.)
           python eszkozok/teszt_hatastortenet.py
           K8=$?
@@ -469,7 +491,13 @@ jobs:
           # F241: az alagens-varakozas kapuja (varakozas_or.py)
           python eszkozok/teszt_varakozas_or.py
           K28=$?
-          if [ "$K28" != "0" ] || [ "$K27" != "0" ] || [ "$K26" != "0" ] || [ "$K25" != "0" ] || [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
+          # F241: a szamkiosztas a proza-ujjlenyomatokat (adat/proza_forras.tsv) is frissiti, csak a sajat csereje miatt
+          python eszkozok/teszt_szamkiosztas_ujjlenyomat.py
+          K30=$?
+          # F241-KU6.1: a lapgen szabalyfuggvenyeinek dontes-hivatkozasa (`# ok:`); a nyitott hianyok listaja csak szukulhet
+          python eszkozok/teszt_ok_hivatkozas.py --ci
+          K31=$?
+          if [ "$K31" != "0" ] || [ "$K30" != "0" ] || [ "$K29" != "0" ] || [ "$K28" != "0" ] || [ "$K27" != "0" ] || [ "$K26" != "0" ] || [ "$K25" != "0" ] || [ "$K24" != "0" ] || [ "$K23" != "0" ] || [ "$K22" != "0" ] || [ "$K2" != "0" ] || [ "$K3" != "0" ] || [ "$K4" != "0" ] || [ "$K5" != "0" ] || [ "$K6" != "0" ] || [ "$K7" != "0" ] || [ "$K8" != "0" ] || [ "$K9" != "0" ] || [ "$K10" != "0" ] || [ "$K11" != "0" ] || [ "$K12" != "0" ] || [ "$K13" != "0" ] || [ "$K14" != "0" ] || [ "$K15" != "0" ] || [ "$K16" != "0" ] || [ "$K17" != "0" ] || [ "$K18" != "0" ] || [ "$K19" != "0" ] || [ "$K20" != "0" ] || [ "$K21" != "0" ]; then KILEPES=1; else KILEPES=0; fi
           echo "kilepes=$KILEPES" >> "$GITHUB_OUTPUT"
           exit $KILEPES
 
@@ -653,6 +681,8 @@ jobs:
         run: python eszkozok/teszt_lapgen_helyszam.py
       - name: F294 folt-kapu (E49) teszt
         run: python eszkozok/teszt_folt_kapu.py
+      - name: F241-KI26.1 javitoreteg-kapu
+        run: python eszkozok/folt_kapu.py --javitoreteg
       - name: F241 bemenet-teljesseg kapu teszt
         run: python eszkozok/teszt_bemenet_teljesseg.py
       - name: F241 ures szakasz kapu teszt

@@ -1,0 +1,47 @@
+# F241 főpróba, jeloles lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: 458e61923075122380df2adbea17ce813f0e7846 | ts=2026-12-27
+meres	allapot	eredmeny	mp
+folytatas_teszt	jó	kód 0; K1, K2, határkapu, öt szakasz: RENDBEN	3
+lenyomat	jó	kód 0; jeloles: 28 tábla, eltérő 0	1
+olvaso_bdb	jó	kód 0; vizsgált szócikk: 8090; jelzés: 350 (200 szócikk), ebből ismert: 350, új: 0; megjelenítési hiba: 0	192
+sornaplo_vissza	jó	kód 0; OK	3
+utomeres.bdb_igehely	jó	kód 0; RENDBEN	741
+utomeres.bdb_pr	jó	kód 0; RENDBEN	934
+utomeres.ismert_szotar	jó	kód 0; RENDBEN	94
+utomeres.karoli_kh	jó	kód 0; RENDBEN	4
+utomeres.ki16_7	jó	kód 0; RENDBEN	96
+utomeres.ki23_7	jó	kód 0; RENDBEN	620
+utomeres.ki23_7h	jó	kód 0; RENDBEN	632
+utomeres.ki23_7j	jó	kód 0; RENDBEN	173
+utomeres.ki23_7k	jó	kód 0; RENDBEN	101
+utomeres.lsj	jó	kód 0; RENDBEN	68
+utomeres.lxx	jó	kód 0; RENDBEN	66
+utomeres.lxx_hid	jó	kód 0; RENDBEN	3
+utomeres.nev_engedely	jó	kód 0; RENDBEN	102
+utomeres.thayer	jó	kód 0; RENDBEN	750
+utomeres_archivum_nelkul.bdb_igehely	jó	kód 0; RENDBEN	743
+utomeres_archivum_nelkul.bdb_pr	jó	kód 0; RENDBEN	934
+utomeres_archivum_nelkul.ismert_szotar	jó	kód 0; RENDBEN	96
+utomeres_archivum_nelkul.karoli_kh	jó	kód 0; RENDBEN	3
+utomeres_archivum_nelkul.ki16_7	jó	kód 0; RENDBEN	96
+utomeres_archivum_nelkul.ki23_7	jó	kód 0; RENDBEN	617
+utomeres_archivum_nelkul.ki23_7h	jó	kód 0; RENDBEN	632
+utomeres_archivum_nelkul.ki23_7j	jó	kód 0; RENDBEN	171
+utomeres_archivum_nelkul.ki23_7k	jó	kód 0; RENDBEN	107
+utomeres_archivum_nelkul.lsj	jó	kód 0; RENDBEN	66
+utomeres_archivum_nelkul.lxx	jó	kód 0; RENDBEN	65
+utomeres_archivum_nelkul.lxx_hid	jó	kód 0; RENDBEN	4
+utomeres_archivum_nelkul.nev_engedely	jó	kód 0; RENDBEN	98
+utomeres_archivum_nelkul.thayer	jó	kód 0; RENDBEN	767
+vers_jelentes_teszt	jó	kód 0; OK	12
+visszajatszas.bdb_igehely	jó	kód 0; EGYEZIK: 1 napló, 12906 sor, 7807 változott cella	510
+visszajatszas.bdb_pr	jó	kód 0; EGYEZIK: 1 napló, 72659 sor, 34014 változott cella	708
+visszajatszas.ismert_szotar	jó	kód 0; EGYEZIK: 1 napló, 27 sor, 10 változott cella	8
+visszajatszas.ki16_7	jó	kód 0; EGYEZIK: 1 napló, 47 sor, 22 változott cella	10
+visszajatszas.ki23_7	jó	kód 0; EGYEZIK: 1 napló, 6 sor, 6 változott cella	458
+visszajatszas.ki23_7h	jó	kód 0; EGYEZIK: 1 napló, 3 sor, 3 változott cella	466
+visszajatszas.ki23_7j	jó	kód 0; EGYEZIK: 1 napló, 22697 sor, 13165 változott cella	86
+visszajatszas.ki23_7k	jó	kód 0; EGYEZIK: 1 napló, 424 sor, 415 változott cella	12
+visszajatszas.lsj	jó	kód 0; EGYEZIK: 1 napló, 249 sor, 249 változott cella	4
+visszajatszas.lxx	jó	kód 0; EGYEZIK: 1 napló, 89 sor, 89 változott cella	7
+visszajatszas.nev_engedely	jó	kód 0; EGYEZIK: 1 napló, 5 sor, 5 változott cella	9
+visszajatszas.thayer	jó	kód 0; EGYEZIK: 1 napló, 3727 sor, 2532 változott cella	494

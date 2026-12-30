@@ -1,0 +1,235 @@
+# proveniencia: scope=a teljes BDB, 8090 szócikk | forras=osszevet.py + adat/bdb_vers_jelentes.tsv@0129e4679c8e, adat/bdb_szakaszok.tsv@8ada515d0081, adat/bdb_szakasz_hu.tsv@1e509b77cb29, adat/forditasok.tsv@65893c40c63e, konkordancia/Karoli_versmegfeleltetes.tsv@f6f93dbc8232 | ts=2026-12-26
+csoport	strong	sorszam	poz	nyers	mt_vers	karoli_regi	karoli_uj	feloldas_regi	feloldas_uj	okkod_regi	okkod_uj	tahot_a_regi_versben	tahot_az_uj_versben	motivum_helye	sor_hash
+A: a verstábla eltérő számot ad	H0006	100	2162	Eccl 5:13	Préd 5:13	—	Préd 5:14	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	31f21876bae15ebff0aeb9446ee7eed91fe0ca6f
+A: a verstábla eltérő számot ad	H0157	34	1073	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	ac25d9851b2b3d973993e1b9687bbc8e3865ba71
+A: a verstábla eltérő számot ad	H0157	103	2632	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	d1cf0a52d5f2870452463e70217859a18e8275f1
+B: a verstábla azonos számot ad	H0260	5	220	Hosea 13:15	Hós 13:15	—	Hós 13:15	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	c4dd7d151d577a519bac222349014bdaa093f3f4
+A: a verstábla eltérő számot ad	H0309	19	946	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	8eedea8c4cd65574d63695280dad06181f606c3d
+A: a verstábla eltérő számot ad	H0398	58	1626	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	5b022caf5f9b6890d1f34ea0728d12d94b8c7a0e
+A: a verstábla eltérő számot ad	H0430	210	4848	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	ca6dc59d969056e0b04591943ce7160295686c7f
+A: a verstábla eltérő számot ad	H0517	23	605	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	7b6bbddd35a909263384cda3c50237c266f08aef
+B: a verstábla azonos számot ad	H0669	2	128	Hosea 13:15	Hós 13:15	—	Hós 13:15	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	acd16ca701d33951e8f5be564e127bcef91b38e7
+B: a verstábla azonos számot ad	H0669	13	328	50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	56342698abdcfd67278435d6062263eca3417ef1
+A: a verstábla eltérő számot ad	H0834	249	10883	5:4	Préd 5:4	Préd 5:4	Préd 5:5	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	d8ced90ca1379f12e478d10397bf551b32286bfe
+A: a verstábla eltérő számot ad	H0834	439	17478	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	a1f15b3995cdef7dffe18664ac5d067e90b3c67c
+A: a verstábla eltérő számot ad	H0834	440	17497	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	21cd4c525174180c0da6587352ef1ec89fd84d94
+B: a verstábla azonos számot ad	H0834	458	17910	Song 5:2	Én 5:2	—	Én 5:2	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	75a09345f4fb65d5f1a77b353b0ecafbf26f5e2f
+A: a verstábla eltérő számot ad	H0834	526	19805	5:15	Préd 5:15	Préd 5:15	Préd 5:16	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	nem	—	e782fd13ccc404df218972ea4ac6739eebbc87bc
+B: a verstábla azonos számot ad	H0834	527	19855	Song 5:9	Én 5:9	—	Én 5:9	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	1a6cbfdaddc84d68a79bd36bcea0ca4c30126240
+A: a verstábla eltérő számot ad	H0834	531	20108	5:15	Préd 5:15	Préd 5:15	Préd 5:16	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	nem	—	ddd73021f6b6fe19faae6efe107991c97d74ba3b
+B: a verstábla azonos számot ad	H0834	542	20473	5:2	Én 5:2	—	Én 5:2	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	bba14b41d43e21d9536f36789f47ba0275273fbe
+A: a verstábla eltérő számot ad	H0834	547	20799	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	65b55b15829a71af7c9ab664cceb41d258b19b64
+A: a verstábla eltérő számot ad	H0834	554	21055	Eccl 5:4	Préd 5:4	Préd 5:4	Préd 5:5	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	24768307d51133d8ca64c83d536d858bee147f6d
+B: a verstábla azonos számot ad	H0905	77	2494	35:16	2Móz 35:16	2Móz 35:15	2Móz 35:16	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	igen	igen	—	cc62756f4925266ed0218d7068e242f36fde8255
+A: a verstábla eltérő számot ad	H0926	56	1941	Eccl 5:1	Préd 5:1	—	Préd 5:2	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1b3cd0dff84e00b6fd4d2fafac777d72ac2dbe39
+A: a verstábla eltérő számot ad	H0935	170	5197	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	cca7394c713a04da5948984476740a241a751ebf
+A: a verstábla eltérő számot ad	H0935	171	5208	5:15	Préd 5:15	Préd 5:15	Préd 5:16	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	c9a7995df0b7d5d13feaf813da6ddc8337aab24b
+B: a verstábla azonos számot ad	H0954	50	1252	Hosea 13:15	Hós 13:15	—	Hós 13:15	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	681d8f602fb39ed86ead6a917be780eab92a7487
+A: a verstábla eltérő számot ad	H0990	51	1546	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	014597bfaeba492de1440d1d7792a37e1ba0a6fd
+B: a verstábla azonos számot ad	H0996	20	867	Hosea 13:15	Hós 13:15	—	Hós 13:15	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	82e6ceb901d499a234779cbe841c8fe3e9e86676
+B: a verstábla azonos számot ad	H1121	4	673	5:32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	a4fb2d9cb8311b98f2ab69e30296493ad91c3a12
+B: a verstábla azonos számot ad	H1121	564	13317	Gen 5:32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	b03e0bcc0f45f3a9ee0b0d7c3750c6665c2560d8
+A: a verstábla eltérő számot ad	H1167	22	727	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e217e5952e58f252cd5935a332a988705a14068f
+A: a verstábla eltérő számot ad	H1167	23	745	5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	3530fd6828609b65c172242824261bb7dceac899
+B: a verstábla azonos számot ad	H1167	90	3095	13:1	Hós 13:1	—	Hós 13:1	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	98b977327f66d747f1b2b72f3ac5c09a4e885146
+B: a verstábla azonos számot ad	H1167	131	3648	13:1	Hós 13:1	—	Hós 13:1	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	c6647b1b4109b40ef84f1ea07506350086adc488
+B: a verstábla azonos számot ad	H1290	17	670	50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	17f2e21b5bd0dc9aae1fbd420b280c1a09001946
+B: a verstábla azonos számot ad	H1314	4	197	Song 5:1	Én 5:1	—	Én 5:1	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	9690b0c9468db4eed79e3156217e9bdd65006a6d
+B: a verstábla azonos számot ad	H1314	32	960	5:1	Én 5:1	—	Én 5:1	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	e401066a96ab0c5a493e2120cf306cdbabcd07cb
+A: a verstábla eltérő számot ad	H1320	100	1680	5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	f486fc2612f61192c0e8670ab68922c67b3fb01f
+A: a verstábla eltérő számot ad	H1364	5	168	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	2671a360201db7e95502fd435336c3aebc46158c
+A: a verstábla eltérő számot ad	H1364	36	882	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e3021bec01cfbf488db11adf58c88f88f352a2b3
+B: a verstábla azonos számot ad	H1431	58	1424	Song 5:15	Én 5:13	—	Én 5:13	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	ea2e3bac8d6ea767e167f29022f335a65bc48ca7
+B: a verstábla azonos számot ad	H1431	63	1534	Song 5:13	Én 5:13	—	Én 5:13	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	5cb60bf858c87eb44e1aacf984aab2ae65ca5327
+A: a verstábla eltérő számot ad	H1498	3	127	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1ae23b3eb478c9a68c54842874ec50cad5db3b81
+A: a verstábla eltérő számot ad	H1498	10	410	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1cc7557360cb30aa1b2f7d66783e67ea9e5d5458
+B: a verstábla azonos számot ad	H1551	2	230	Song 5:14	Én 5:14	—	Én 5:14	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	4740d39b1ab955e39a6d612dd472e0082044a173
+A: a verstábla eltérő számot ad	H1571	225	5802	5:18	Préd 5:18	—	Préd 5:19	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	4434ade86449303d5c41596e8c2e52bdacff840e
+A: a verstábla eltérő számot ad	H1581	29	1118	Neh 7:68	Neh 7:68	Neh 7:68	Neh 7:69	atkulcsolt_bizonytalan	atkulcsolt_verstabla	tobb_karoli_vers	—	nem	igen	—	d5c99b2a1acb2d247cc1aa72454f3ff89e581080
+A: a verstábla eltérő számot ad	H1581	39	1339	Neh 7:68	Neh 7:68	Neh 7:68	Neh 7:69	atkulcsolt_bizonytalan	atkulcsolt_verstabla	tobb_karoli_vers	—	nem	igen	—	20d906ae388311dd374847ca76f014fa669be6ca
+A: a verstábla eltérő számot ad	H1697	285	7144	Eccl 5:2	Préd 5:2	Préd 5:2	Préd 5:3	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	38075825b7fac10af14bf73f2edae7eea82627b8
+A: a verstábla eltérő számot ad	H1892	60	2394	5:6	Préd 5:6	—	Préd 5:7	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	b86bf80e71d47860e8a7f44b3118f8c7d383062a
+A: a verstábla eltérő számot ad	H1931	19	1694	Eccl 5:8	Préd 5:8	—	Préd 5:9	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	dab187aff9007bbe58b1b101605fa99a75f2bb4c
+A: a verstábla eltérő számot ad	H1931	254	12130	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	ba7c837c0f323d302d72dc4e20b56ab0332ca697
+A: a verstábla eltérő számot ad	H1980	15	887	Eccl 5:15	Préd 5:15	Préd 5:15	Préd 5:16	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	2356eea063e3fbd083bba2b7fa64f5689fc837c3
+A: a verstábla eltérő számot ad	H1980	246	7698	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	ea2a63156320fead7b10aaaebba7e44d7f0bab66
+A: a verstábla eltérő számot ad	H1980	586	24676	5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1bf00d931af5f4766532c6c6426733f40310da71
+A: a verstábla eltérő számot ad	H1980	966	40049	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	fc48b4f5e52de53cdc6e64480b8a15408712bf0e
+A: a verstábla eltérő számot ad	H1980	1024	42799	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	b01f0d9281cb967b62cc5dfea2469817142273eb
+A: a verstábla eltérő számot ad	H1995	98	2700	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	165d000b96ec2e7e165737dd0cb191ddd9ce7273
+B: a verstábla azonos számot ad	H2063	171	6529	35:4	2Móz 35:4	—	2Móz 35:4	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	63556803d93f3bf60bf2749be94c05a76de51830
+B: a verstábla azonos számot ad	H2063	197	6875	Song 5:16	Én 5:16	—	Én 5:16	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	e7628ab826af034800589a57af77ec2f85cde184
+A: a verstábla eltérő számot ad	H2077	59	1252	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	7d4d2d8a9fe3f797b9f13ebbe48139a23e9981f3
+A: a verstábla eltérő számot ad	H2077	153	4534	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	7b35e2595fb75214fecd60f72c085b6c3991f35a
+A: a verstábla eltérő számot ad	H2090	5	130	5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	b959d06e82ac52aa1d0a548cdf1d7372d62925cf
+A: a verstábla eltérő számot ad	H2090	6	136	5:18	Préd 5:18	—	Préd 5:19	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	a9e5ea5abe9f968616a96fe86e706e785eebbc65
+A: a verstábla eltérő számot ad	H2142	130	4508	Eccl 5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	28e6603c86ca018996430489d23d77efa24fdfe0
+A: a verstábla eltérő számot ad	H2254	39	2490	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	8fae703227c8d07ceaf51de971a5b574cc02e1d6
+A: a verstábla eltérő számot ad	H2398	239	5976	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	28ee8299333fec0aef6a430c0dab895c7eb74f87
+A: a verstábla eltérő számot ad	H2398	290	6989	Eccl 5:4	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	d03be57042cf532267ec87fb4969c79ba43e08de
+A: a verstábla eltérő számot ad	H2416	395	8430	5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	367528c977ce3a29852def2d7a4e669b0c6d676f
+A: a verstábla eltérő számot ad	H2416	396	8436	5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	37c1545ca7e1d0c5a3640e573f95518afbeaf23d
+A: a verstábla eltérő számot ad	H2470	16	540	Eccl 5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e47236f81567b2fd60e0e082ed77d6f03d5e48a9
+A: a verstábla eltérő számot ad	H2470	62	1648	Eccl 5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	49e18f23eb6fed38c272406401b18f31d085662c
+A: a verstábla eltérő számot ad	H2470	63	1659	5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	aab115dcc0dfe8bf2d5444d27dac7714e9e74aec
+A: a verstábla eltérő számot ad	H2472	15	304	Eccl 5:2	Préd 5:2	—	Préd 5:3	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	f466c4657617fd6551989f51f7c6694306fca4c1
+A: a verstábla eltérő számot ad	H2472	16	314	5:6	Préd 5:6	—	Préd 5:7	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	7fd1071e9af992f90ffe61c489db9ec1b61a986a
+A: a verstábla eltérő számot ad	H2483	5	119	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e9196364c6ab6fafaeb169f91f6ff8f7d1ba3191
+A: a verstábla eltérő számot ad	H2483	23	486	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	deb4ca78e1e62a33fe678d58ee8e961abfd5a595
+A: a verstábla eltérő számot ad	H2506	74	2557	5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	5bf4b201a3914d36b05878b538d6dd408db6cc06
+A: a verstábla eltérő számot ad	H2506	75	2563	5:18	Préd 5:18	Préd 5:18	Préd 5:19	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	68019bf235b547434be44570a7ad38a91c75970f
+B: a verstábla azonos számot ad	H2526	1	125	Gen 5:32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	3a6b7c42ac40de468c003d78352b3ae1206688d3
+A: a verstábla eltérő számot ad	H2543	54	1377	Neh 7:68	Neh 7:68	Neh 7:68	Neh 7:69	atkulcsolt_bizonytalan	atkulcsolt_verstabla	tobb_karoli_vers	—	nem	igen	—	4065ff71b54d1d3298163dd213af33963830d1c6
+B: a verstábla azonos számot ad	H2568	63	2420	, 32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	24df331a59f674c6256d7b5f57b893025cf34619
+A: a verstábla eltérő számot ad	H2656	12	451	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	caa93bfacbe858f37a529e275098bfc90afd7e7a
+A: a verstábla eltérő számot ad	H2656	45	1515	5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	b1c7ff0db7d533690f7405d72ca6f16239751019
+A: a verstábla eltérő számot ad	H2822	63	1195	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	3143977c7deb13794c5ccf1be9865487d39a09c4
+A: a verstábla eltérő számot ad	H2896	191	4830	5:4	Préd 5:4	—	Préd 5:5	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	5df3b2909b30fe03984f39e8a00fdc45a8927da3
+A: a verstábla eltérő számot ad	H2896	193	4939	5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	2d6c3ffa78a511c6f985b2cf131ee2eb9d3c75c4
+A: a verstábla eltérő számot ad	H2896	288	6339	5:4	Préd 5:4	—	Préd 5:5	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	b3b631ee4bcf6e24c6fbce8c56297d5249db6184
+A: a verstábla eltérő számot ad	H2896	510	11271	Eccl 5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	c91504a16f14a9603aa8664cde5c014faf29d637
+A: a verstábla eltérő számot ad	H2896	525	11619	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	992a88eeb1f0851ec74093bb5fe3f79c88ff0e27
+A: a verstábla eltérő számot ad	H3045	199	6828	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	ebe151a88c8497b08a9419edba54c807e522ee24
+A: a verstábla eltérő számot ad	H3053	4	241	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	a4d22e35864db32a720a87423925a9e8d295fe03
+B: a verstábla azonos számot ad	H3086	4	220	Psa 13:2	Zsolt 13:2	—	Zsolt 13:2	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	b153484c8bea211e3f5c9281e5bb3f001a30a336
+A: a verstábla eltérő számot ad	H3117	278	6974	Eccl 5:17	Préd 5:17	Préd 5:17	Préd 5:18	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	3b739da4421808f9d386e5b4673fbda98bcec532
+A: a verstábla eltérő számot ad	H3117	279	6985	5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	91ccb30190aa917f8656f220c0c7f7195446d92a
+B: a verstábla azonos számot ad	H3205	67	2119	50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	0bc30398b99910eb94dcb93ee68454cc1595e38d
+B: a verstábla azonos számot ad	H3205	196	5470	Gen 50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	e7ae42dec44ee8a4f917bf459d74670d92eacd04
+A: a verstábla eltérő számot ad	H3205	235	6462	Eccl 5:13	Préd 5:13	—	Préd 5:14	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	4d5b73a323b74128cb2aa0c1e2aaec62f6e89e54
+A: a verstábla eltérő számot ad	H3254	195	5029	Numbers 25:19	4Móz 25:19	—	4Móz 26:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	9653f6f23ef258363002f1e54546b27e8fed5552
+B: a verstábla azonos számot ad	H3315	8	177	5:32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	134544151bdc31d1c60a7922a6029d0fbb4d10dd
+A: a verstábla eltérő számot ad	H3318	243	7450	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	8f85393dafca24abea90a8ce2ef96586c458f52d
+A: a verstábla eltérő számot ad	H3318	642	17554	Eccl 5:1	Préd 5:1	—	Préd 5:2	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	4b99a8ed843113847ee0e46e3b7215dd4ba5cf79
+B: a verstábla azonos számot ad	H3334	6	341	Hosea 13:12	Hós 13:12	—	Hós 13:12	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	2fbe33b523170a0b5f55fc79b21a00370e1a1d89
+B: a verstábla azonos számot ad	H3334	13	635	Hosea 13:12	Hós 13:12	—	Hós 13:12	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	edcf8e6232bb4f877e98da0972c73ab4a7f9fa9b
+A: a verstábla eltérő számot ad	H3372	248	3861	Eccl 5:6	Préd 5:6	—	Préd 5:7	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	54b37aa35293bf1d6d8583fc95f95bbbedd4c0f9
+A: a verstábla eltérő számot ad	H3426	49	3194	5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	29ba913aeefc61bb9152a655ec00837f069eabd0
+A: a verstábla eltérő számot ad	H3462	6	375	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	cba77e55e2812eeb302854f95b08c20db2576294
+A: a verstábla eltérő számot ad	H3462	14	500	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	afaa5e5742f82d1fb1a0a6db0ddd9785e71ead96
+A: a verstábla eltérő számot ad	H3504	4	211	5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1b5286e5dd36a523874d90f65bcb5cb2fd64a5b7
+A: a verstábla eltérő számot ad	H3504	8	389	5:8	Préd 5:8	—	Préd 5:9	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	edd39cf323e1b1bb7fe80d4917fc08b405d28426
+A: a verstábla eltérő számot ad	H3588	572	19600	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	5f00733221cbbbbe3b749070dc0bfef021adeddf
+B: a verstábla azonos számot ad	H3595	15	601	35:16	2Móz 35:16	2Móz 35:15	2Móz 35:16	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	ef1a2b55d62da07d28993649361b0a1db51c604c
+A: a verstábla eltérő számot ad	H3605	211	8168	Eccl 5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	9411de646a6720b94e49eb95e8ea4899b282e001
+A: a verstábla eltérő számot ad	H3605	302	10747	Eccl 5:8	Préd 5:8	—	Préd 5:9	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	3d3c6fdeded058647f636e4a0c4b208e5bcf188b
+A: a verstábla eltérő számot ad	H3651	227	6642	Eccl 5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	c41d35536cf1b3f3f577e8e4bcf713dd11151122
+B: a verstábla azonos számot ad	H3653	13	606	35:16	2Móz 35:16	2Móz 35:15	2Móz 35:16	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	072f919ef00eb0790e995eee9e2958c5371a9a49
+A: a verstábla eltérő számot ad	H3707	2	120	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	f3a46c3ba822149f6c79e42f77d5b2733b6bdb74
+A: a verstábla eltérő számot ad	H3707	9	291	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	0436c91863970e0d5c015c4cbffd6ea540a82c84
+A: a verstábla eltérő számot ad	H3708	30	806	5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	218c49d314d56304dca0f91a061743266b12f898
+A: a verstábla eltérő számot ad	H3788	3	236	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	195934a753e6015b27bbc426a9a8657e4081385f
+A: a verstábla eltérő számot ad	H3820	391	7313	5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	413988ba7ff801efcc24834781d336f06101196c
+A: a verstábla eltérő számot ad	H3972	14	697	Eccl 5:14	Préd 5:14	Préd 5:14	Préd 5:15	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	fa184893e0ddc46b8f38ce541ffdf79caf3e9e8a
+A: a verstábla eltérő számot ad	H4046	17	463	Numbers 25:19	4Móz 25:19	—	4Móz 26:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	cc8e9cd96d2c0ac066920905d22e5bf69997a248
+A: a verstábla eltérő számot ad	H4082	15	725	5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	3e38a93c07ccd2ed43b94cce1b692a6275c8125f
+A: a verstábla eltérő számot ad	H4100	42	1725	5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	6aa62f8c31280390ea10e957acc7f99a06e8b343
+A: a verstábla eltérő számot ad	H4100	43	1731	5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	7913ab152b4d6c4d7387403cf9311a487cbfcefc
+A: a verstábla eltérő számot ad	H4100	331	11251	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	cf11f0cb9f3fcdcddea379cb3fe6cb9b69f4edff
+A: a verstábla eltérő számot ad	H4116	48	1649	Eccl 5:1	Préd 5:1	—	Préd 5:2	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	0313cdfe527b4e83443cdf4267bd2f6e93db3777
+B: a verstábla azonos számot ad	H4196	56	2351	35:16	2Móz 35:16	2Móz 35:15	2Móz 35:16	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	igen	igen	—	05bdaead56a208b6c713c1c8db4f2ae523c50445
+A: a verstábla eltérő számot ad	H4310	258	7764	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	c9d860fe147c3008230843e709252e355c5e4cf8
+B: a verstábla azonos számot ad	H4346	4	322	35:16	2Móz 35:16	2Móz 35:15	2Móz 35:16	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	nem	—	6763c2a54a925c5800dd05fd85fb2cf1c92939ba
+B: a verstábla azonos számot ad	H4353	1	101	Gen 50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	6d051a0d02deef2394f74d2c0096b650b79d5cda
+A: a verstábla eltérő számot ad	H4397	44	934	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	9cf1ff9b875aed15275a045b53e460fe2db6b97b
+B: a verstábla azonos számot ad	H4480	71	3447	Isa 4:6	Ézs 4:6	—	Ézs 4:6	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	c1ca85fdffaedb785d2bc005c232ad68b59d5d8d
+B: a verstábla azonos számot ad	H4480	186	9085	Hosea 13:2	Hós 13:2	—	Hós 13:2	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	07bbdb8b8c58906334f8c50fb777f41a1b3d4e5d
+B: a verstábla azonos számot ad	H4480	551	21406	Hosea 13:4	Hós 13:4	—	Hós 13:4	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	2b8e035f551c2c902453d2e45022781eaa2a57db
+B: a verstábla azonos számot ad	H4480	730	27701	Song 5:10	Én 5:10	—	Én 5:10	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	316df664188e13aed730b4e10342451cd47ba71a
+A: a verstábla eltérő számot ad	H4480	738	28245	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	9cf0d913c654da9a7284710ad132fdea7e59d144
+A: a verstábla eltérő számot ad	H4480	901	33626	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	855aedb3b8a4783396311da97cf7dd044c95b911
+B: a verstábla azonos számot ad	H4519	12	394	50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	2f9b6543476ba79c659e70fcf9cbc1db550bdcdd
+B: a verstábla azonos számot ad	H4519	82	1873	Gen 50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	c18291b79794ed6299d7848bbd31ea2f07bf0077
+A: a verstábla eltérő számot ad	H4557	40	1283	5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	91d14c2e043eb84819cc11baed42bdb491b15cf2
+A: a verstábla eltérő számot ad	H4592	3	136	Eccl 5:1	Préd 5:1	—	Préd 5:2	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	18500528bb10b1e113d42c30835e7d10f6c178af
+A: a verstábla eltérő számot ad	H4592	46	1777	Eccl 5:1	Préd 5:1	—	Préd 5:2	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	920dcc7fc83b9d3b3636e1da1aa6d98f085f11f7
+A: a verstábla eltérő számot ad	H4966	2	179	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	71910831b34fa088b41aa05a25d4e49408732797
+A: a verstábla eltérő számot ad	H4966	13	789	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1ffdd478c3fcbecf3e758bc819394077d77bd631
+B: a verstábla azonos számot ad	H4984	215	6853	Exod 35:21	2Móz 35:21	—	2Móz 35:21	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	69a5028ce0f6c5f0a93944d073fb687aa521bad5
+B: a verstábla azonos számot ad	H4984	216	6865	, 26	2Móz 35:26	—	2Móz 35:26	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	c56cc86c725b2047ed02868008b3381c35717dea
+B: a verstábla azonos számot ad	H4984	220	7033	Hosea 13:1	Hós 13:1	—	Hós 13:1	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	0636fd5c52275470f843563ec657c715643da1db
+A: a verstábla eltérő számot ad	H4991	7	323	5:18	Préd 5:18	—	Préd 5:19	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	8757abc5f10c95482d02174c8883f9b1d3d75bb5
+A: a verstábla eltérő számot ad	H5087	8	364	Eccl 5:4	Préd 5:4	Préd 5:4	Préd 5:5	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	f5c7eb020f757634ab76de9b19432792aafcfe0b
+A: a verstábla eltérő számot ad	H5087	29	699	Eccl 5:4	Préd 5:4	Préd 5:4	Préd 5:5	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	fbb1fdb2f6996331caa8362e55004327affade49
+A: a verstábla eltérő számot ad	H5087	34	784	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	059ab5a868161742205963ef77c12adaf354c538
+A: a verstábla eltérő számot ad	H5087	42	966	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	d5fa8c045c06bff40b8cc7486e4d5c6cf5b897a6
+A: a verstábla eltérő számot ad	H5088	45	788	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	0bacd5c91c6cf5f1c13f227dde0c721982fa7980
+A: a verstábla eltérő számot ad	H5117	117	4668	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	7253d43b595509cc60740f2c0073aeafa17ea0a4
+A: a verstábla eltérő számot ad	H5117	192	7187	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	a46c63cc48b34e2a8bb0b70363949689951479dc
+A: a verstábla eltérő számot ad	H5233	5	512	5:18	Préd 5:18	—	Préd 5:19	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	dd0ac94233b48541ed1f8fb827e6f39f12d9a62d
+A: a verstábla eltérő számot ad	H5647	31	1622	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	eaced010ee15e1b0b54e54d369cd5cf7eaace749
+A: a verstábla eltérő számot ad	H5647	200	4618	Eccl 5:8	Préd 5:8	—	Préd 5:9	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e1224c9318f64caeb1c37d55a8e1b37625f77773
+A: a verstábla eltérő számot ad	H5647	207	4809	Eccl 5:8	Préd 5:8	—	Préd 5:9	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	cc2abd7fb9589e7b8fa2f01ffecc0ad6755a4b20
+A: a verstábla eltérő számot ad	H5920	66	3209	Eccl 5:1	Préd 5:1	—	Préd 5:2	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	c539206e8ffb72e02c651c2d9bdb493fd0cc119d
+B: a verstábla azonos számot ad	H5920	492	16775	Exod 35:22	2Móz 35:22	—	2Móz 35:22	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	10ff97d42e87e3ca53856830ecb2bb380b127759
+B: a verstábla azonos számot ad	H5920	537	18084	Isa 4:5	Ézs 4:5	—	Ézs 4:5	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	083b631fcbeea8bb6f801a74cd751f3b4281ca35
+B: a verstábla azonos számot ad	H5920	722	23509	Song 5:4	Én 5:4	—	Én 5:4	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	bbd73cc26567c56562b8340c0cc43fa5cf18b4a0
+A: a verstábla eltérő számot ad	H5920	1216	36875	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	313dcea41d24852bf55eea32d1d670ad38a53db1
+B: a verstábla azonos számot ad	H5930	101	2777	35:16	2Móz 35:16	2Móz 35:15	2Móz 35:16	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	c0e3de3ac98dd584cf7a603bebb32b8a49a364b0
+A: a verstábla eltérő számot ad	H5980	1	214	Eccl 5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	047c48202af19049991f81095016f13a166dc582
+A: a verstábla eltérő számot ad	H5980	30	1712	Eccl 5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	0db6568e589a04811730904bbc34f9839583153a
+A: a verstábla eltérő számot ad	H5998	11	571	Eccl 5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e8baa03f3e52f352c7ef7cff2dcab9595e0b44e7
+A: a verstábla eltérő számot ad	H5998	14	633	5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	3a01da1fbbad2f13046d4b09c5db1a55f6ea0840
+A: a verstábla eltérő számot ad	H5999	45	1067	5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	12a7f88b70e602eda9633885234b0c9da41d76cd
+A: a verstábla eltérő számot ad	H5999	46	1073	5:18	Préd 5:18	Préd 5:18	Préd 5:19	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	9982aa1817ad4292361650f9e2c01800b19160f3
+A: a verstábla eltérő számot ad	H5999	54	1135	5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1ce77a41173a104a26c10145a8a42eb172a03102
+A: a verstábla eltérő számot ad	H6030	110	4069	Eccl 5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	2e197cdc2d68e444311bf6b9e47d850aad7e477e
+A: a verstábla eltérő számot ad	H6045	4	163	5:2	Préd 5:2	—	Préd 5:3	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e3fb621e48330c56515ea20e4658a5db69789a2a
+A: a verstábla eltérő számot ad	H6045	9	379	5:12	Préd 5:13	—	Préd 5:14	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	bc65f2f73b3ef13fbd7ca03ea5af16dade851943
+A: a verstábla eltérő számot ad	H6174	18	475	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	cc186f2238f0a8421bcbb90e25b235c8710b26af
+A: a verstábla eltérő számot ad	H6233	4	114	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	94f5ea6316d6f13a84a3d2ee249ec21d521d4eec
+A: a verstábla eltérő számot ad	H6233	11	207	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	a6fa1a5abc462e674484443e1a46b4967095c4f9
+B: a verstábla azonos számot ad	H6259	2	150	Est 3:14	Eszt 3:14	—	Eszt 3:14	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	f23a47950b2cfef17ae8a8cfc9f9d1e71deb5bd8
+B: a verstábla azonos számot ad	H6509	38	1936	Hosea 13:15	Hós 13:15	—	Hós 13:15	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	a7ac2f5206cc1cfbcb374a9d196a01c9322a9878
+A: a verstábla eltérő számot ad	H6664	22	699	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	9930d33ca9f5a9b347b026d012c223a9f3c9be37
+A: a verstábla eltérő számot ad	H6903	27	1552	Eccl 5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	cd19a647dd77ce2ccc2ab76782cd6007e68b640b
+B: a verstábla azonos számot ad	H6986	4	182	Hosea 13:14	Hós 13:14	—	Hós 13:14	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	c47d7a4e0f0d4c1cdf5ff8286c8c4d5328a0cf27
+B: a verstábla azonos számot ad	H6994	222	4932	35:2	2Móz 35:2	—	2Móz 35:2	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	4dc637a82e3e122cdb22fe07f6e27e2fdcc8a7a9
+A: a verstábla eltérő számot ad	H7107	18	501	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	5a7a6a8af46df942d1a9e28fd75b2115912b1ec0
+A: a verstábla eltérő számot ad	H7110	35	524	Eccl 5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	343c470221824049d211d69677d1117fba7fbd2c
+A: a verstábla eltérő számot ad	H7126	7	831	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	a4ff7f45fe1e432d831ef68efb4072068db0779e
+A: a verstábla eltérő számot ad	H7126	64	2165	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	b56ed668344688f1b6faa4e5063309fb16c4fd08
+A: a verstábla eltérő számot ad	H7200	138	4325	Eccl 5:17	Préd 5:17	—	Préd 5:18	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	00ad49bcd0f8a6d446d1d05b9052030ce8ed3759
+A: a verstábla eltérő számot ad	H7212	1	76	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	e2162bcabb794ccfa81015bc9a5276ad01b98154
+A: a verstábla eltérő számot ad	H7231	20	1182	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	65f72fe9affb03426e500cfdfdcf5f2587fdfd1e
+A: a verstábla eltérő számot ad	H7235	45	1333	Eccl 5:10	Préd 5:10	—	Préd 5:11	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	74fbefa27ff97a081d539ca4170bf1ed9d91816f
+A: a verstábla eltérő számot ad	H7235	168	5262	5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	01e7eb5a2d75a26c22695b48a46ba33155a46c86
+A: a verstábla eltérő számot ad	H7235	182	5592	5:6	Préd 5:6	—	Préd 5:7	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	8198e7059ef43c6f3971f6cfd2ad73048ade38de
+A: a verstábla eltérő számot ad	H7235	183	5597	5:16	Préd 5:16	—	Préd 5:17	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1fd851c1507abf5c85aef2cfae53c4374b1ffcbc
+A: a verstábla eltérő számot ad	H7235	198	6020	Eccl 5:11	Préd 5:11	Préd 5:11	Préd 5:12	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	2fa04e47f0f324b63518bfa4957350cd73343d24
+A: a verstábla eltérő számot ad	H7307	109	2869	5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	d6f1192281eac9e0e45997795351846f54f00279
+B: a verstábla azonos számot ad	H7307	229	6840	35:5	2Móz 35:5	—	2Móz 35:5	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	5f72f6af710eff8e1ba7460ec7b6d1ae3d03d075
+B: a verstábla azonos számot ad	H7307	230	6846	, 22	2Móz 35:22	—	2Móz 35:22	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	68f494ce6ed38c1d6dd8ce8b848e492b0732a031
+A: a verstábla eltérő számot ad	H7326	13	489	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	54ea74726319bf04c4602e093a9b179f2b02e9b3
+A: a verstábla eltérő számot ad	H7451	33	1105	5:13	Préd 5:13	Préd 5:13	Préd 5:14	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	26866122b155969783e8cfa1cd514f54fc6cef83
+A: a verstábla eltérő számot ad	H7451	362	7891	Eccl 5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	24faeb340802194c13fd067e0dfb68d06b474477
+A: a verstábla eltérő számot ad	H7451	366	8017	5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	9e021071a1a4cf0f7b1e1b185ff650c4853bd728
+A: a verstábla eltérő számot ad	H7451	367	8023	5:15	Préd 5:15	—	Préd 5:16	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	a46e5707bc93b78b76d9126bd84f4b85179279fd
+B: a verstábla azonos számot ad	H7534	49	1440	Isa 4:1	Ézs 4:1	—	Ézs 4:1	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	023483780ba6ce48dcb6f0735ff0b8fd5bcea047
+A: a verstábla eltérő számot ad	H7646	54	1940	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	01b2ce347065247e01f1ff097f48b712d6f55622
+A: a verstábla eltérő számot ad	H7647	8	163	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	2895c56f9a37f0ac41fa9193afe8e4a4b8e18ec6
+A: a verstábla eltérő számot ad	H7684	5	224	Eccl 5:5	Préd 5:5	—	Préd 5:6	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	9b4c5449b9304ec4fb43714381882f94df6bab9f
+A: a verstábla eltérő számot ad	H7725	178	4937	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	2595b842254ab8b98cb484a0cc7b6d75b4064934
+A: a verstábla eltérő számot ad	H7725	185	5152	Eccl 5:14	Préd 5:14	—	Préd 5:15	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	4a47ad458904661e338313a0169e4b7525abbea4
+A: a verstábla eltérő számot ad	H7980	8	635	Eccl 5:18	Préd 5:18	—	Préd 5:19	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	c5d097d454b43bb1d48ef27d3e116ba83ec79669
+A: a verstábla eltérő számot ad	H7999	13	1365	Eccl 5:3	Préd 5:3	—	Préd 5:4	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	f6b1aefd2bbe51ff21e0f5006fcc5f4aa5014a8a
+B: a verstábla azonos számot ad	H8029	1	162	Gen 50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	bb9759b3b65073f448cbaedfc94732690f8eb4ae
+B: a verstábla azonos számot ad	H8035	1	64	Gen 5:32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	f1f2afc855efe4ad65b688d4322831471f240a85
+A: a verstábla eltérő számot ad	H8057	24	504	Eccl 5:19	Préd 5:19	—	Préd 5:20	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	eee663bb831e719b8735d2a8ce1d709d8766d7dd
+A: a verstábla eltérő számot ad	H8104	14	1023	Eccl 5:12	Préd 5:12	—	Préd 5:13	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	8ed53a9d793fbceecb24800f9a5a6a09b28e5863
+A: a verstábla eltérő számot ad	H8104	44	1954	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	88bada61749f933ae3f6500e6257b8da0bba6f53
+A: a verstábla eltérő számot ad	H8104	100	3715	Ecclesiastes 4:17	Préd 4:17	—	Préd 5:1	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	0c7b7554f38d45f6c66dff2a892e1e8d5d2632da
+A: a verstábla eltérő számot ad	H8142	15	298	Eccl 5:11	Préd 5:11	—	Préd 5:12	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	6357d0666692001aa2ce75ae8335548361a80ebc
+A: a verstábla eltérő számot ad	H8393	50	1282	Eccl 5:9	Préd 5:9	—	Préd 5:10	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1ee00c7f9e252137687f8b965dd7f00672f66258
+A: a verstábla eltérő számot ad	H8539	2	175	Eccl 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	fb0918d31d0fd80882f4a9cf3327f70b086b79ff
+A: a verstábla eltérő számot ad	H8539	11	424	Exod 5:7	Préd 5:7	—	Préd 5:8	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	igen	—	1621dfec2ca0e662521ccfa41d271621b14ea066
+B: a verstábla azonos számot ad	H9000	42	2768	Gen 5:32	1Móz 5:32	1Móz 5:31	1Móz 5:32	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	nem	—	1bb0c7bbc1cfba58ed259d5920ade3de34ba5ac2
+A: a verstábla eltérő számot ad	H9000	145	5356	Eccl 5:6	Préd 5:6	—	Préd 5:7	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	b2b05657c3dc9a455c4f5c57703b8041291ebf84
+B: a verstábla azonos számot ad	H9000	218	7662	Exod 35:22	2Móz 35:22	—	2Móz 35:22	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	c49d371a205bc452aaeda3fb9df2fcc656036bc8
+B: a verstábla azonos számot ad	H9000	284	9365	3:14	Eszt 3:14	—	Eszt 3:14	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	5912bc10f83aa7e440cbca867e3a15a127e6f178
+A: a verstábla eltérő számot ad	H9000	303	9734	Eccl 5:2	Préd 5:2	—	Préd 5:3	nincs_karoli	atkulcsolt_verstabla	nincs_karoli	—	nem	nem	—	117a2c3eed4b78eb0f3522cdaf7c3e1ef018660c
+B: a verstábla azonos számot ad	H9005	482	13230	Gen 50:23	1Móz 50:23	1Móz 50:22	1Móz 50:23	atkulcsolt	azonos_verstabla	tobb_karoli_vers	—	nem	igen	—	2fa8263cfca02a9bf30e7551337278ed231e4e82
+A: a verstábla eltérő számot ad	H9005	770	19964	Eccl 5:11	Préd 5:11	Préd 5:11	Préd 5:12	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	1309514afc27b5822d061d977fc82ecf7eeeec2a
+A: a verstábla eltérő számot ad	H9005	801	21205	Eccl 5:12	Préd 5:12	Préd 5:12	Préd 5:13	azonos_tahot	atkulcsolt_verstabla	karoli_tahot	—	igen	igen	—	dcb7c6c6d5043e253d51eab2daf65ec41feaad4b
+B: a verstábla azonos számot ad	H9005	983	26318	Song 5:4	Én 5:4	—	Én 5:4	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	2329e9252c66c7bde0e638a2298175fd276cd26d
+B: a verstábla azonos számot ad	H9009	118	6822	Hosea 13:3	Hós 13:3	—	Hós 13:3	nincs_karoli	azonos_verstabla	nincs_karoli	—	nem	nem	—	ca9e00194ce6295f19d97dd5361ab7fcd0b0ee70

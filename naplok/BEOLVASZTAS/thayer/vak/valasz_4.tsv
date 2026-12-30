@@ -1,0 +1,177 @@
+# scope=vak ítélet | modell=claude-opus-5-6 | ts=2026-12-23
+sorszam	jobb	masik_hibas	jobb_hibatlan	alap	indok
+1001	A	igen	igen	TAHOT 1Móz 38:25	a kifejezés természetes olvasási rendje ez
+1002	B	igen	igen	TAHOT 1Kir 8:16	ige/melléknév + elöljáró a természetes rend
+1003	B	igen	igen	TAHOT 5Móz 32:21	a kifejezés természetes olvasási rendje ez
+1004	B	igen	igen	TAHOT 5Móz 8:3	ige/melléknév + elöljáró a természetes rend
+1005	B	igen	igen	TAGNT Filem 1:11; Fil 1:11	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1006	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1007	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1008	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1009	B	igen	nem	TAHOT 2Krón 15:3	birtokos szerkezet; a pontozás hibás, a versben אֱלֹהֵי áll
+1010	B	igen	igen	TAGNT Filem 1:13; Fil 1:13	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1011	A	igen	igen	TAGNT Filem 1:20; Fil 1:20	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1012	A	igen	nem	szövegkörnyezet	birtokos szerkezet; záró mem helyett he áll (helyesen הָעולָם)
+1013	B	igen	igen	TAGNT Filem 1:10; Fil 1:10	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1014	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1015	B	igen	igen	TAHOT 2Móz 40:2	a versben „egyen a hónapnak”; a másik „egy hónap” volna; ל elmarad
+1016	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1017	A	igen	igen	TAHOT 1Krón 28:4	ige + elöljáró; a versben a ragozott בי elöl áll
+1018	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1019	B	igen	igen	TAGNT Filem 1:14; Fil 1:14	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1020	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1021	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1022	A	igen	igen	TAHOT 1Kir 9:11	birtokos szerkezet: a birtok áll elöl
+1023	B	igen	igen	TAGNT Filem 1:9; Fil 1:9	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1024	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1025	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1026	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1027	B	nem	igen	TAHOT 5Móz 19:15	ige + elöljáró, a σταθῇ ἐπί rendje; a versben fordítva is olvasható
+1028	B	igen	igen	TAGNT Filem 1:1; Fil 1:1	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1029	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1030	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1031	B	igen	igen	TAHOT 4Móz 10:10	birtokos szerkezet: a birtok áll elöl
+1032	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1033	A	igen	nem	szövegkörnyezet	főnév + névelős jelző; a pontozás hibás (helyesen הָעולָם)
+1034	B	igen	igen	TAGNT Filem 1:22; Fil 1:22	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1035	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1036	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1037	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1038	B	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1039	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1040	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1041	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1042	B	igen	igen	TAHOT 4Móz 34:11	birtokos szerkezet: a birtok áll elöl
+1043	A	igen	igen	TAHOT 2Kir 9:7	a kifejezés természetes olvasási rendje ez
+1044	A	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1045	B	igen	igen	TAGNT Filem 1:17; Fil 1:17	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1046	B	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1047	B	igen	igen	TAGNT Filem 1:16; Fil 1:16	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1048	A	igen	igen	TAHOT 4Móz 31:40	birtokos szerkezet: a birtok áll elöl
+1049	B	igen	igen	TAHOT Zsolt 60:5	birtokos szerkezet: a birtok áll elöl
+1050	B	igen	igen	TAHOT Ézs 16:5	birtokos szerkezet: a birtok áll elöl
+1051	B	igen	igen	TAHOT 1Móz 24:10	birtokos szerkezet: a birtok áll elöl
+1052	A	igen	igen	TAHOT Ámós 6:1	birtokos szerkezet: a birtok áll elöl
+1053	A	igen	igen	TAGNT Filem 1:21; Fil 1:21	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1054	A	igen	igen	TAHOT Zak 3:2	a kifejezés természetes olvasási rendje ez
+1055	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1056	A	igen	igen	TAHOT 1Móz 9:6	ige + tárgy a természetes rend
+1057	A	igen	igen	szövegkörnyezet	állandó kapcsolat: עַל־דְּבַר; a kötőjel is ezt kívánja
+1058	B	igen	igen	TAGNT Filem 1:2; Fil 1:2	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1059	B	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1060	A	igen	igen	TAHOT Ézs 11:2	ige/melléknév + elöljáró a természetes rend
+1061	B	igen	nem	szövegkörnyezet	ige + tárgy; a תְּורָה pontozásában fölös svá
+1062	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1063	B	igen	igen	TAHOT Ézs 28:16	birtokos szerkezet: a birtok áll elöl
+1064	A	igen	igen	TAHOT 1Móz 24:11	birtokos szerkezet: a birtok áll elöl
+1065	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1066	B	igen	igen	TAGNT Filem 1:3; Fil 1:3	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1067	A	igen	igen	TAGNT Filem 1:3; Fil 1:3	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1068	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1069	B	igen	igen	TAGNT Filem 1:9; Fil 1:9	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1070	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1071	B	igen	igen	TAGNT Filem 1:22; Fil 1:22	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1072	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1073	A	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1074	B	igen	igen	TAGNT Filem 1:24; Fil 1:24	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1075	B	igen	igen	TAHOT Bír 6:29	a kifejezés természetes olvasási rendje ez
+1076	B	igen	igen	TAHOT Dán 11:31	a kifejezés természetes olvasási rendje ez
+1077	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1078	A	igen	igen	TAHOT Dán 9:22	ige + tárgy a természetes rend
+1079	A	igen	igen	TAHOT Péld 23:6	birtokos szerkezet: a birtok áll elöl
+1080	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1081	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1082	A	igen	igen	TAGNT Filem 1:5; Fil 1:5	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1083	A	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1084	A	igen	igen	TAGNT Filem 1:8; Fil 1:8	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1085	B	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1086	A	igen	igen	TAGNT Filem 1:22; Fil 1:22	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1087	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1088	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1089	B	igen	nem	szövegkörnyezet	ige + tárgy + elöljáró; hibás pontozás (helyesen בְּרִית)
+1090	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1091	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1092	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1093	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1094	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1095	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1096	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1097	A	igen	igen	TAGNT Filem 1:15; Fil 1:15	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1098	B	igen	igen	TAGNT Filem 1:18; Fil 1:18	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1099	B	igen	igen	TAHOT Zsolt 119:32	ige + tárgy a természetes rend
+1100	B	nem	igen	TAHOT Hab 1:5	a vers a főnevet előbb hozza; ige + tárgy szótári rendként elfogadható
+1101	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1102	B	igen	igen	TAGNT Filem 1:19; Fil 1:19	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1103	B	igen	igen	TAGNT Filem 1:22; Fil 1:22	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1104	B	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1105	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1106	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1107	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1108	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1109	A	igen	igen	TAHOT Ézs 29:10	birtokos szerkezet: a birtok áll elöl
+1110	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1111	B	igen	igen	szövegkörnyezet	a „fordítva” szó a kimenni–bejönni sorrendet kívánja
+1112	B	igen	igen	TAHOT Zsolt 89:2	a kifejezés természetes olvasási rendje ez
+1113	A	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1114	B	igen	igen	TAGNT Filem 1:6; Fil 1:6	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1115	A	igen	igen	TAHOT Zsolt 22:11	a kifejezés természetes olvasási rendje ez
+1116	A	igen	igen	TAHOT Sof 2:3	birtokos szerkezet: a birtok áll elöl
+1117	A	igen	igen	TAGNT Filem 1:13; Fil 1:13	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1118	B	igen	igen	TAGNT Filem 1:13; Fil 1:13	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1119	B	igen	igen	TAGNT Fil 1:18; Filem 1:18	a szakasz εἴτε-ről szól: Fil 1:18 εἴτε… εἴτε; Filemonban csak εἰ
+1120	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1121	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1122	B	igen	igen	TAGNT Filem 1:13; Fil 1:13	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1123	B	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1124	A	igen	igen	TAHOT 1Móz 26:31	a kifejezés természetes olvasási rendje ez
+1125	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1126	A	igen	igen	TAGNT Filem 1:6; Fil 1:6	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1127	A	igen	igen	TAHOT 4Móz 18:22	a kifejezés természetes olvasási rendje ez
+1128	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1129	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1130	A	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1131	B	igen	igen	TAGNT Filem 1:4; Fil 1:4	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1132	A	igen	igen	TAHOT Zsolt 106:20	ige/melléknév + elöljáró a természetes rend
+1133	A	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1134	A	igen	igen	TAHOT 2Kir 25:18	birtokos szerkezet: a birtok áll elöl
+1135	B	igen	igen	TAHOT Jer 38:7	a kifejezés természetes olvasási rendje ez
+1136	A	igen	igen	TAGNT Filem 1:4; Fil 1:4	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1137	A	igen	igen	TAGNT Filem 1:7; Fil 1:7	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1138	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1139	A	igen	igen	TAHOT 2Krón 30:18	ige + tárgy a természetes rend
+1140	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1141	A	igen	igen	TAHOT Jób 14:1	birtokos szerkezet: a birtok áll elöl
+1142	A	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1143	A	igen	igen	TAHOT 1Sám 12:22	a kifejezés természetes olvasási rendje ez
+1144	A	igen	igen	TAHOT Józs 1:4	birtokos szerkezet: a birtok áll elöl
+1145	B	igen	igen	TAHOT Ézs 10:15	a kifejezés természetes olvasási rendje ez
+1146	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1147	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1148	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1149	B	igen	igen	TAHOT 4Móz 19:9	birtokos szerkezet: a birtok áll elöl
+1150	B	igen	igen	TAGNT Filem 1:12; Fil 1:12	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1151	B	igen	igen	TAHOT 2Móz 21:17	a kifejezés természetes olvasási rendje ez
+1152	B	igen	igen	TAHOT Bír 6:23	a kifejezés természetes olvasási rendje ez
+1153	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1154	A	igen	igen	szövegkörnyezet	állandó elöljárós kifejezés: valami mellett
+1155	A	igen	igen	TAGNT Filem 1:5; Fil 1:5	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1156	A	igen	igen	TAHOT 3Móz 21:9	a kifejezés természetes olvasási rendje ez
+1157	B	igen	igen	TAHOT 2Móz 6:6	a kifejezés természetes olvasási rendje ez
+1158	A	igen	igen	TAHOT 1Krón 27:22	birtokos szerkezet: a birtok áll elöl
+1159	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1160	B	igen	igen	TAHOT Ézs 51:8	a kifejezés természetes olvasási rendje ez
+1161	B	igen	igen	szövegkörnyezet	ige/melléknév + elöljáró a természetes rend
+1162	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1163	A	igen	igen	TAHOT Eszt 3:4	a kifejezés természetes olvasási rendje ez
+1164	A	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1165	B	igen	igen	szövegkörnyezet	a kifejezés természetes olvasási rendje ez
+1166	egyforma	nem	igen	szövegkörnyezet	három önálló ige felsorolása, a sorrend közömbös
+1167	A	igen	igen	TAGNT Filem 1:20; Fil 1:20	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1168	B	igen	igen	szövegkörnyezet	ige + tárgy a természetes rend
+1169	A	igen	igen	TAHOT Ézs 8:14	birtokos szerkezet: a birtok áll elöl
+1170	B	igen	igen	TAGNT Filem 1:25; Fil 1:25	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1171	A	igen	igen	TAHOT 3Móz 18:8	birtokos szerkezet: a birtok áll elöl
+1172	A	igen	igen	TAHOT 2Kir 23:10	birtokos szerkezet: a birtok áll elöl
+1173	A	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl
+1174	A	igen	igen	TAGNT Filem 1:21; Fil 1:21	a címszó, illetve az idézett szerkezet csak a Filemon-versben áll
+1175	B	igen	igen	szövegkörnyezet	birtokos szerkezet: a birtok áll elöl

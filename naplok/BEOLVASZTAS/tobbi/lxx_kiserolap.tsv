@@ -1,0 +1,236 @@
+# GENERÁLT: naplok/BEOLVASZTAS/tobbi/szaraz_proba.py | scope=adat/lxx_strong_javitas.tsv × konkordancia/Macula_heber_*.tsv | forras=LXX_versszintu_parok.tsv + TAGNT_kivonat.tsv + LXX_OS/*.tsv | ts=2026-12-23
+xml_id	tabla	karoli	ref	gorog_lxx	alak_norm	regi	uj	ok	allapot	tanu_csaladok	lxx_parok_azonos_heber	regi_alak_proba	regi_tagnt_db	regi_lxx_os_db	regi_helyek
+o300070110101	konkordancia/Macula_heber_Amos.tsv	Ámós 7:11	AMO 7:11!10	ἀχθήσεται	αχθησεται	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o300070170221	konkordancia/Macula_heber_Amos.tsv	Ámós 7:17	AMO 7:17!22	ἀχθήσεται	αχθησεται	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o070090330022	konkordancia/Macula_heber_Birak.tsv	Bír 9:33	JDG 9:33!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o070190080022	konkordancia/Macula_heber_Birak.tsv	Bír 19:8	JDG 19:8!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o070190270032	konkordancia/Macula_heber_Birak.tsv	Bír 19:27	JDG 19:27!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o070200190042	konkordancia/Macula_heber_Birak.tsv	Bír 20:19	JDG 20:19!4	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o270020270162	konkordancia/Macula_heber_Daniel.tsv	Dán 2:27	DAN 2:27!16	δήλωσις	δηλωσισ	G1212		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o270030130141	konkordancia/Macula_heber_Daniel.tsv	Dán 3:13	DAN 3:13!14	ἤχθησαν	ηχθησαν	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o270080260033	konkordancia/Macula_heber_Daniel.tsv	Dán 8:26	DAN 8:26!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o050080150012	konkordancia/Macula_heber_Deuteronomium.tsv	5Móz 8:15	DEU 8:15!1	ἀγαγόντος	αγαγοντοσ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o050160070102	konkordancia/Macula_heber_Deuteronomium.tsv	5Móz 16:7	DEU 16:7!10	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o050280670012	konkordancia/Macula_heber_Deuteronomium.tsv	5Móz 28:67	DEU 28:67!1	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o170020090092	konkordancia/Macula_heber_Eszter.tsv	Eszt 2:9	EST 2:9!9	σμῆγμα	σμηγμα	G3395		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o020080160062	konkordancia/Macula_heber_Exodus.tsv	2Móz 8:20	EXO 8:16!6	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020090130062	konkordancia/Macula_heber_Exodus.tsv	2Móz 9:13	EXO 9:13!6	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o020100130182	konkordancia/Macula_heber_Exodus.tsv	2Móz 10:13	EXO 10:13!18	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020120100051	konkordancia/Macula_heber_Exodus.tsv	2Móz 12:10	EXO 12:10!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020120100091	konkordancia/Macula_heber_Exodus.tsv	2Móz 12:10	EXO 12:10!9	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020120380072	konkordancia/Macula_heber_Exodus.tsv	2Móz 12:38	EXO 12:38!7	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o020160070012	konkordancia/Macula_heber_Exodus.tsv	2Móz 16:7	EXO 16:7!1	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020160080102	konkordancia/Macula_heber_Exodus.tsv	2Móz 16:8	EXO 16:8!10	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020160120133	konkordancia/Macula_heber_Exodus.tsv	2Móz 16:12	EXO 16:12!13	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o020160130083	konkordancia/Macula_heber_Exodus.tsv	2Móz 16:13	EXO 16:13!8	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020160210032	konkordancia/Macula_heber_Exodus.tsv	2Móz 16:21	EXO 16:21!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020210370111	konkordancia/Macula_heber_Exodus.tsv	2Móz 22:1	EXO 21:37!11	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o020240040082	konkordancia/Macula_heber_Exodus.tsv	2Móz 24:4	EXO 24:4!8	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020270210141	konkordancia/Macula_heber_Exodus.tsv	2Móz 27:21	EXO 27:21!14	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o020280300062	konkordancia/Macula_heber_Exodus.tsv	2Móz 28:30	EXO 28:30!6	δήλωσιν	δηλωσιν	G1212		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o020290390052	konkordancia/Macula_heber_Exodus.tsv	2Móz 29:39	EXO 29:39!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020300070062	konkordancia/Macula_heber_Exodus.tsv	2Móz 30:7	EXO 30:7!6	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o020340030133	konkordancia/Macula_heber_Exodus.tsv	2Móz 34:3	EXO 34:3!13	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o020360030212	konkordancia/Macula_heber_Exodus.tsv		EXO 36:3!21	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o260120080052	konkordancia/Macula_heber_Ezekiel.tsv	Ez 12:8	EZK 12:8!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o260120130072	konkordancia/Macula_heber_Ezekiel.tsv	Ez 12:13	EZK 12:13!7	ἄξω	αξω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o260160400012	konkordancia/Macula_heber_Ezekiel.tsv	Ez 16:40	EZK 16:40!1	ἄξουσιν	αξουσιν	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o260180160072	konkordancia/Macula_heber_Ezekiel.tsv	Ez 18:16	EZK 18:16!7	ἅρπαγμα	αρπαγμα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260180180061	konkordancia/Macula_heber_Ezekiel.tsv	Ez 18:18	EZK 18:18!6	ἅρπαγμα	αρπαγμα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260190030081	konkordancia/Macula_heber_Ezekiel.tsv	Ez 19:3	EZK 19:3!8	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260190060081	konkordancia/Macula_heber_Ezekiel.tsv	Ez 19:6	EZK 19:6!8	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260200350012	konkordancia/Macula_heber_Ezekiel.tsv	Ez 20:35	EZK 20:35!1	ἄξω	αξω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o260220250071	konkordancia/Macula_heber_Ezekiel.tsv	Ez 22:25	EZK 22:25!7	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260220270051	konkordancia/Macula_heber_Ezekiel.tsv	Ez 22:27	EZK 22:27!5	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260220290061	konkordancia/Macula_heber_Ezekiel.tsv	Ez 22:29	EZK 22:29!6	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o260240180042	konkordancia/Macula_heber_Ezekiel.tsv	Ez 24:18	EZK 24:18!4	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o260240180092	konkordancia/Macula_heber_Ezekiel.tsv	Ez 24:18	EZK 24:18!9	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o260300180181	konkordancia/Macula_heber_Ezekiel.tsv	Ez 30:18	EZK 30:18!18	ἀχθήσονται	αχθησονται	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o260450230081	konkordancia/Macula_heber_Ezekiel.tsv	Ez 45:23	EZK 45:23!8	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o260460120102	konkordancia/Macula_heber_Ezekiel.tsv	Ez 46:12	EZK 46:12!10	ἀνοίξει	ανοιξει	G0457	G0455	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	Ef 6:19
+o230050110032	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 5:11	ISA 5:11!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230170140061	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 17:14	ISA 17:14!6	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230210120041	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 21:12	ISA 21:12!4	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230220130051	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 22:13	ISA 22:13!5	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o230280190062	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 28:19	ISA 28:19!6	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230280190072	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 28:19	ISA 28:19!7	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230300010031	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 30:1	ISA 30:1!3	ἀποστάται	αποσταται	G3848		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o230300240023	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 30:24	ISA 30:24!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o230370360122	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 37:36	ISA 37:36!12	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230380130031	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 38:13	ISA 38:13!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o230410120011	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 41:12	ISA 41:12!1	ζητήσεις	ζητησεισ	G2214	G2212	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	3	0	1Tim 6:4; 2Tim 2:23; Tit 3:9
+o230420160012	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 42:16	ISA 42:16!1	ἄξω	αξω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o230420220151	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 42:22	ISA 42:22!15	ἅρπαγμα	αρπαγμα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o230430050071	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 43:5	ISA 43:5!7	ἄξω	αξω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o230430090131	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 43:9	ISA 43:9!13	ἀγαγέτωσαν	αγαγετωσαν	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o230460020101	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 46:2	ISA 46:2!10	ἤχθησαν	ηχθησαν	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o230490220142	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 49:22	ISA 49:22!14	ἄξουσιν	αξουσιν	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o230520040142	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 52:4	ISA 52:4!14	ἤχθησαν	ηχθησαν	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o230600110131	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 60:11	ISA 60:11!13	ἀγομένους	αγομενουσ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o230610080071	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 61:8	ISA 61:8!7	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o230660200012	konkordancia/Macula_heber_Ezsaias.tsv	Ézs 66:20	ISA 66:20!1	ἄξουσιν	αξουσιν	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o150030030162	konkordancia/Macula_heber_Ezsdras.tsv	Ezsd 3:3	EZR 3:3!16	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o150060170061	konkordancia/Macula_heber_Ezsdras.tsv	Ezsd 6:17	EZR 6:17!6	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o150070170081	konkordancia/Macula_heber_Ezsdras.tsv	Ezsd 7:17	EZR 7:17!8	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o150080350091	konkordancia/Macula_heber_Ezsdras.tsv	Ezsd 8:35	EZR 8:35!9	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o010130050082	konkordancia/Macula_heber_Genezis.tsv	1Móz 13:5	GEN 13:5!8	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o010190270032	konkordancia/Macula_heber_Genezis.tsv	1Móz 19:27	GEN 19:27!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010200080032	konkordancia/Macula_heber_Genezis.tsv	1Móz 20:8	GEN 20:8!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o010200140042	konkordancia/Macula_heber_Genezis.tsv	1Móz 20:14	GEN 20:14!4	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o010210140032	konkordancia/Macula_heber_Genezis.tsv	1Móz 21:14	GEN 21:14!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010210270042	konkordancia/Macula_heber_Genezis.tsv	1Móz 21:27	GEN 21:27!4	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o010220030032	konkordancia/Macula_heber_Genezis.tsv	1Móz 22:3	GEN 22:3!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o010240350102	konkordancia/Macula_heber_Genezis.tsv	1Móz 24:35	GEN 24:35!10	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o010240540092	konkordancia/Macula_heber_Genezis.tsv	1Móz 24:54	GEN 24:54!9	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010260310022	konkordancia/Macula_heber_Genezis.tsv	1Móz 26:31	GEN 26:31!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010280180032	konkordancia/Macula_heber_Genezis.tsv	1Móz 28:18	GEN 28:18!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010320010032	konkordancia/Macula_heber_Genezis.tsv	1Móz 31:55	GEN 32:1!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o010320060031	konkordancia/Macula_heber_Genezis.tsv	1Móz 32:5	GEN 32:6!3	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o010330130093	konkordancia/Macula_heber_Genezis.tsv	1Móz 33:13	GEN 33:13!9	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o010380250021	konkordancia/Macula_heber_Genezis.tsv	1Móz 38:25	GEN 38:25!2	ἀγομένη	αγομενη	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o010400060042	konkordancia/Macula_heber_Genezis.tsv	1Móz 40:6	GEN 40:6!4	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010410020061	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:2	GEN 41:2!6	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o010410030031	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:3	GEN 41:3!3	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o010410040022	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:4	GEN 41:4!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o010410080022	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:8	GEN 41:8!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o010410180061	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:18	GEN 41:18!6	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o010410190031	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:19	GEN 41:19!3	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o010410200022	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:20	GEN 41:20!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o010410260021	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:26	GEN 41:26!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o010410270022	konkordancia/Macula_heber_Genezis.tsv	1Móz 41:27	GEN 41:27!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o010420370121	konkordancia/Macula_heber_Genezis.tsv	1Móz 42:37	GEN 42:37!12	ἀγάγω	αγαγω	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o010430090071	konkordancia/Macula_heber_Genezis.tsv	1Móz 43:9	GEN 43:9!7	ἀγάγω	αγαγω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o010440030012	konkordancia/Macula_heber_Genezis.tsv	1Móz 44:3	GEN 44:3!1	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o010440320111	konkordancia/Macula_heber_Genezis.tsv	1Móz 44:32	GEN 44:32!11	ἀγάγω	αγαγω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o350030170191	konkordancia/Macula_heber_Habakuk.tsv	Hab 3:17	HAB 3:17!19	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o280070060101	konkordancia/Macula_heber_Hoseas.tsv	Hós 7:6	HOS 7:6!10	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o240110190041	konkordancia/Macula_heber_Jeremias.tsv	Jer 11:19	JER 11:19!4	ἀγόμενον	αγομενον	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o240200050232	konkordancia/Macula_heber_Jeremias.tsv	Jer 20:5	JER 20:5!23	ἄξουσιν	αξουσιν	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o240200160122	konkordancia/Macula_heber_Jeremias.tsv	Jer 20:16	JER 20:16!12	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o240210120072	konkordancia/Macula_heber_Jeremias.tsv	Jer 21:12	JER 21:12!7	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o240250090152	konkordancia/Macula_heber_Jeremias.tsv	Jer 25:9	JER 25:9!15	ἄξω	αξω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o240350020072	konkordancia/Macula_heber_Jeremias.tsv	Jer 35:2	JER 35:2!7	ἄξεις	αξεισ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o240430100112	konkordancia/Macula_heber_Jeremias.tsv	Jer 43:10	JER 43:10!11	ἄξω	αξω	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o240480330091	konkordancia/Macula_heber_Jeremias.tsv	Jer 48:33	JER 48:33!9	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o180010050102	konkordancia/Macula_heber_Job.tsv	Jób 1:5	JOB 1:5!10	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o180110050062	konkordancia/Macula_heber_Job.tsv	Jób 11:5	JOB 11:5!6	ἀνοίξει	ανοιξει	G0457	G0455	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	Ef 6:19
+o180120140091	konkordancia/Macula_heber_Job.tsv	Jób 12:14	JOB 12:14!9	ἀνοίξει	ανοιξει	G0457	G0455	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	Ef 6:19
+o180120230032	konkordancia/Macula_heber_Job.tsv	Jób 12:23	JOB 12:23!3	ἀπολλύων	απολλυων	G0623	G0622	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	Jel 9:11
+o180260130071	konkordancia/Macula_heber_Job.tsv	Jób 26:13	JOB 26:13!7	ἀποστάτην	αποστατην	G3848		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o180380200021	konkordancia/Macula_heber_Job.tsv	Jób 38:20	JOB 38:20!2	ἀγάγοις	αγαγοισ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o180380320071	konkordancia/Macula_heber_Job.tsv	Jób 38:32	JOB 38:32!7	ἄξεις	αξεισ	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o180410060041	konkordancia/Macula_heber_Job.tsv	Jób 41:14	JOB 41:6!4	ἀνοίξει	ανοιξει	G0457	G0455	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	Ef 6:19
+o180420080051	konkordancia/Macula_heber_Job.tsv	Jób 42:8	JOB 42:8!5	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o320030070102	konkordancia/Macula_heber_Jonas.tsv	Jón 3:7	JON 3:7!10	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o060070140022	konkordancia/Macula_heber_Jozsue.tsv	Józs 7:14	JOS 7:14!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o060080100032	konkordancia/Macula_heber_Jozsue.tsv	Józs 8:10	JOS 8:10!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o060220160201	konkordancia/Macula_heber_Jozsue.tsv	Józs 22:16	JOS 22:16!20	ἀποστάτας	αποστατασ	G3848		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o060220190201	konkordancia/Macula_heber_Jozsue.tsv	Józs 22:19	JOS 22:19!20	ἀποστάται	αποσταται	G3848		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o110010090042	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 1:9	1KI 1:9!4	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o110010190021	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 1:19	1KI 1:19!2	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o110010250051	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 1:25	1KI 1:25!5	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o110030210022	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 3:21	1KI 3:21!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o110050030051	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 4:23	1KI 5:3!5	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o110050280152	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 5:14	1KI 5:28!15	φόρου	φορου	G5410	G5411	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	ApCsel 28:15
+o110070250051	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 7:25	1KI 7:25!5	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o110120180082	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 12:18	1KI 12:18!8	φόρου	φορου	G5410	G5411	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	ApCsel 28:15
+o110170060062	konkordancia/Macula_heber_Kiralyok_1.tsv	1Kir 17:6	1KI 17:6!6	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o120030200022	konkordancia/Macula_heber_Kiralyok_2.tsv	2Kir 3:20	2KI 3:20!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o120070090192	konkordancia/Macula_heber_Kiralyok_2.tsv	2Kir 7:9	2KI 7:9!19	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o120090200093	konkordancia/Macula_heber_Kiralyok_2.tsv	2Kir 9:20	2KI 9:20!9	ἄγων	αγων	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o120100090022	konkordancia/Macula_heber_Kiralyok_2.tsv	2Kir 10:9	2KI 10:9!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o130090270113	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 9:27	1CH 9:27!11	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o130090270122	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 9:27	1CH 9:27!12	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o130120410202	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 12:40	1CH 12:41!20	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o130150260121	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 15:26	1CH 15:26!12	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o130160400082	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 16:40	1CH 16:40!8	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o130210230142	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 21:23	1CH 21:23!14	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o130290210101	konkordancia/Macula_heber_Kronikak_1.tsv	1Krón 29:21	1CH 29:21!10	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140020030172	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 2:4	2CH 2:3!17	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o140020150082	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 2:16	2CH 2:15!8	ἄξομεν	αξομεν	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140020150151	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 2:16	2CH 2:15!15	ἄξεις	αξεισ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140040040051	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 4:4	2CH 4:4!5	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140040150052	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 4:15	2CH 4:15!5	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140050060111	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 5:6	2CH 5:6!11	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140100180082	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 10:18	2CH 10:18!8	φόρου	φορου	G5410	G5411	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	ApCsel 28:15
+o140150110081	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 15:11	2CH 15:11!8	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140180020112	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 18:2	2CH 18:2!11	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o140200200022	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 20:20	2CH 20:20!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o140290210021	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 29:21	2CH 29:21!2	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o140290220022	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 29:22	2CH 29:22!2	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o140300240081	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 30:24	2CH 30:24!8	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o140350080192	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 35:8	2CH 35:8!19	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o140350090162	konkordancia/Macula_heber_Kronikak_2.tsv	2Krón 35:9	2CH 35:9!16	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o030050230072	konkordancia/Macula_heber_Leviticus.tsv	3Móz 6:4	LEV 5:23!7	ἅρπαγμα	αρπαγμα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o030060130172	konkordancia/Macula_heber_Leviticus.tsv	3Móz 6:20	LEV 6:13!17	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o030080080092	konkordancia/Macula_heber_Leviticus.tsv	3Móz 8:8	LEV 8:8!9	δήλωσιν	δηλωσιν	G1212		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o030130020162	konkordancia/Macula_heber_Leviticus.tsv	3Móz 13:2	LEV 13:2!16	ἀχθήσεται	αχθησεται	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o030240030111	konkordancia/Macula_heber_Leviticus.tsv	3Móz 24:3	LEV 24:3!11	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o390010130101	konkordancia/Macula_heber_Malakias.tsv	Mal 1:13	MAL 1:13!10	ἁρπάγματα	αρπαγματα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o330010150031	konkordancia/Macula_heber_Mikeas.tsv	Mik 1:15	MIC 1:15!3	ἀγάγω	αγαγω	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o340030110081	konkordancia/Macula_heber_Nahum.tsv	Náh 3:11	NAM 3:11!8	ζητήσεις	ζητησεισ	G2214	G2212	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	3	0	1Tim 6:4; 2Tim 2:23; Tit 3:9
+o040070870022	konkordancia/Macula_heber_Numeri.tsv	4Móz 7:87	NUM 7:87!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	2	0	Mt 1:5
+o040090210071	konkordancia/Macula_heber_Numeri.tsv	4Móz 9:21	NUM 9:21!7	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o040110160182	konkordancia/Macula_heber_Numeri.tsv	4Móz 11:16	NUM 11:16!18	ἄξεις	αξεισ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o040110220022	konkordancia/Macula_heber_Numeri.tsv	4Móz 11:22	NUM 11:22!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o040140400022	konkordancia/Macula_heber_Numeri.tsv	4Móz 14:40	NUM 14:40!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o040220130032	konkordancia/Macula_heber_Numeri.tsv	4Móz 22:13	NUM 22:13!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o040220210032	konkordancia/Macula_heber_Numeri.tsv	4Móz 22:21	NUM 22:21!3	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o040220400042	konkordancia/Macula_heber_Numeri.tsv	4Móz 22:40	NUM 22:40!4	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o040220410022	konkordancia/Macula_heber_Numeri.tsv	4Móz 22:41	NUM 22:41!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o040230010141	konkordancia/Macula_heber_Numeri.tsv	4Móz 23:1	NUM 23:1!14	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o040230290141	konkordancia/Macula_heber_Numeri.tsv	4Móz 23:29	NUM 23:29!14	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o040280040052	konkordancia/Macula_heber_Numeri.tsv	4Móz 28:4	NUM 28:4!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o040280110061	konkordancia/Macula_heber_Numeri.tsv	4Móz 28:11	NUM 28:11!6	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040280190051	konkordancia/Macula_heber_Numeri.tsv	4Móz 28:19	NUM 28:19!5	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040280270061	konkordancia/Macula_heber_Numeri.tsv	4Móz 28:27	NUM 28:27!6	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290130071	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:13	NUM 29:13!7	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290170031	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:17	NUM 29:17!3	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290200031	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:20	NUM 29:20!3	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290230031	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:23	NUM 29:23!3	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290260031	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:26	NUM 29:26!3	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290290031	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:29	NUM 29:29!3	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040290320031	konkordancia/Macula_heber_Numeri.tsv	4Móz 29:32	NUM 29:32!3	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o040310330012	konkordancia/Macula_heber_Numeri.tsv	4Móz 31:33	NUM 31:33!1	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o040310380013	konkordancia/Macula_heber_Numeri.tsv	4Móz 31:38	NUM 31:38!1	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o040310440012	konkordancia/Macula_heber_Numeri.tsv	4Móz 31:44	NUM 31:44!1	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o040320170101	konkordancia/Macula_heber_Numeri.tsv	4Móz 32:17	NUM 32:17!10	ἀγάγωμεν	αγαγωμεν	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o200070220071	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 7:22	PRO 7:22!7	ἄγεται	αγεται	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o200140040021	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 14:4	PRO 14:4!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o200140060011	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 14:6	PRO 14:6!1	ζητήσεις	ζητησεισ	G2214	G2212	masik_lemma	nem_eldontheto	lxx	nem	nem_eldontheto	3	0	1Tim 6:4; 2Tim 2:23; Tit 3:9
+o200180020072	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 18:2	PRO 18:2!7	ἄγεται	αγεται	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o200190030071	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 19:3	PRO 19:3!7	αἰτιᾶται	αιτιαται	G4256		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o200240110021	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 24:11	PRO 24:11!2	ἀγομένους	αγομενουσ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o200270140052	konkordancia/Macula_heber_Peldabeszedek.tsv	Péld 27:14	PRO 27:14!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o210120090121	konkordancia/Macula_heber_Predikator.tsv	Préd 12:11	ECC 12:9!12	κόσμιον	κοσμιον	G2887		nincs_strong	nincs_strong	-	-	nem_eldontheto	1	0	1Tim 3:2
+o090010190022	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 1:19	1SA 1:19!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o090030150042	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 3:15	1SA 3:15!4	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o090060120022	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 6:12	1SA 6:12!2	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o090090190152	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 9:19	1SA 9:19!15	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o090110050052	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 11:5	1SA 11:5!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o090190020122	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 19:2	1SA 19:2!12	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o090200350022	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 20:35	1SA 20:35!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o090250220142	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 25:22	1SA 25:22!14	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o090250340222	konkordancia/Macula_heber_Samuel_1.tsv	1Sám 25:34	1SA 25:34!22	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o100030230061	konkordancia/Macula_heber_Samuel_2.tsv	2Sám 3:23	2SA 3:23!6	ἤχθησαν	ηχθησαν	G0033	G0071	masik_lemma	egytanus	lxx	nem	hibas	0	0	-
+o100110140022	konkordancia/Macula_heber_Samuel_2.tsv	2Sám 11:14	2SA 11:14!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o100130040092	konkordancia/Macula_heber_Samuel_2.tsv	2Sám 13:4	2SA 13:4!9	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-
+o100140100052	konkordancia/Macula_heber_Samuel_2.tsv	2Sám 14:10	2SA 14:10!5	ἄξεις	αξεισ	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o100200240032	konkordancia/Macula_heber_Samuel_2.tsv	2Sám 20:24	2SA 20:24!3	φόρου	φορου	G5410	G5411	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	1	0	ApCsel 28:15
+o100240220132	konkordancia/Macula_heber_Samuel_2.tsv	2Sám 24:22	2SA 24:22!13	βόες	βοεσ	G1003	G1016	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	2	0	Mt 1:5
+o250010050131	konkordancia/Macula_heber_Siralmak.tsv	Sir 1:5	LAM 1:5!13	ἀγόμεναι	αγομεναι	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o360030050072	konkordancia/Macula_heber_Sofonias.tsv	Sof 3:5	ZEP 3:5!7	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o360030050082	konkordancia/Macula_heber_Sofonias.tsv	Sof 3:5	ZEP 3:5!8	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190370100052	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 37:10	PSA 37:10!5	ζητήσεις	ζητησεισ	G2214	G2212	masik_lemma	nem_eldontheto	-	-	nem_eldontheto	3	0	1Tim 6:4; 2Tim 2:23; Tit 3:9
+o190450160041	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 45:16	PSA 45:16!4	ἀχθήσονται	αχθησονται	G0033	G0071	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o190500090041	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 50:9	PSA 50:9!4	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o190510210111	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 51:21	PSA 51:21!11	μόσχους	μοσχουσ	G2353	G3448	masik_lemma	tanu_nelkul	-	-	hibas	0	0	-
+o190550180022	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 55:18	PSA 55:18!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190590170052	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 59:17	PSA 59:17!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190620110043	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 62:11	PSA 62:11!4	ἅρπαγμα	αρπαγμα	G0725		nincs_strong	nincs_strong	-	-	hibas	0	0	-
+o190880140053	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 88:14	PSA 88:14!5	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190900050042	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 90:5	PSA 90:5!4	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190900060012	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 90:6	PSA 90:6!1	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190900140022	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 90:14	PSA 90:14!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o190920030022	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 92:3	PSA 92:3!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	egytanus	stepbible	-	hibas	0	0	-
+o191430080022	konkordancia/Macula_heber_Zsoltarok.tsv	Zsolt 143:8	PSA 143:8!2	πρωὶ	πρωι	G5459	G4404	masik_lemma	irhato	lxx+stepbible	nem	hibas	0	0	-

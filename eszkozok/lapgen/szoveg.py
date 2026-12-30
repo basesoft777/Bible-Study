@@ -443,7 +443,7 @@ class Lathato:
     __format__ = None
 
 
-def proza(kezi):
+def proza(kezi):  # ok: DT823
     """A kézi forrás egy rése vagy prózamezője, változatlanul."""
     if not isinstance(kezi, Kezi):
         raise SzovegHiba('proza(): csak Kezi értékből készülhet, nem ebből: %s' % type(kezi).__name__)
@@ -611,7 +611,7 @@ def _nevelovel(kulcs, nev, szegmensek, modosito, masik_szoveg=None):
     return [(Fajta.SABLON, nevelo_szo + ' ')] + szegmensek
 
 
-def sablon(sor, **parameterek):
+def sablon(sor, **parameterek):  # ok: DT823
     """A sablontábla egy sora, kötött típusú paraméterekkel. Nyers `str` paraméter nem adható át.
 
     Helyőrzők a mondatban: `{nev}`; skalárnál `{nev|a}` / `{nev|A}` névelőt tesz elé; listánál a
@@ -693,7 +693,7 @@ def sablon(sor, **parameterek):
 _NYOM_ERTEK_HOSSZ = 200
 
 
-def _osztaly(tipus, ertek):
+def _osztaly(tipus, ertek):  # ok: #1035
     """A paraméter értékosztálya a nyomhoz: szám/tizedes és lista esetén `0` / `1` / `tobb` (negatív: `neg`)."""
     if tipus in ('szam', 'tizedes'):
         return 'neg' if ertek < 0 else '0' if ertek == 0 else '1' if ertek == 1 else 'tobb'

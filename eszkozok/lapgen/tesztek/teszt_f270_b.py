@@ -28,9 +28,11 @@ class B1_SajtohibasHely(unittest.TestCase):
             kutatoi_szakasz=lambda szotar, strong, kulcs: None)
 
     def test_forrasjavitas_a_cimke_a_karoli_vers(self):
-        sor = {'utvonal': '1', 'sorszam': 3, 'nyers': '26:35', 'okkod': 'forras_javitas', 'vers_feloldas': ''}
+        # a magyar szöveg a gondozott számot (`mt_vers`) hordozza: a forrás hibás „26:35”-je nem keresendő
+        sor = {'utvonal': '1', 'sorszam': 3, 'nyers': '26:35', 'okkod': 'forras_javitas', 'vers_feloldas': '',
+               'mt_vers': '1Móz 26:25'}
         p = K.bdb_pontok(self._g(sor), 'H8034', ['1Móz 26:25'], {}, self.FA)
-        self.assertEqual(p.celok[('B1', '1')], [('1Móz 26:35', 3, '1Móz 26:25')])
+        self.assertEqual(p.celok[('B1', '1')], [('1Móz 26:25', 3)])
 
     def test_kozonseges_hely_valtozatlan(self):
         sor = {'utvonal': '1', 'sorszam': 3, 'nyers': 'Jób 41:32', 'okkod': '', 'vers_feloldas': ''}

@@ -1,0 +1,51 @@
+vak_azon	A	B	jobb	bizonyitek
+massalhangzos-001	jo	hibas	A	2Krón 8:16; Sefaria BDB04010 עד־היום; a hivatkozás előtti szóköz mindkét alakban hiányzik
+massalhangzos-002	hibas	jo	B	2Kir 12:5 כסף נפשות ערכו; Sefaria BDB07635
+massalhangzos-003	hibas	jo	B	2Krón 31:2; Sefaria BDB10493 שערי מחנות י׳
+massalhangzos-004	hibas	hibas	A	1Móz 2:5 שיח השדה; a ח alól hiányzik a patah
+massalhangzos-005	jo	hibas	A	Ez 24:6; Sefaria BDB00210
+massalhangzos-006	jo	hibas	A	1Sám 28:23; Sefaria BDB08018
+massalhangzos-007	jo	hibas	A	1Kir 9:27 אנשי אניות
+massalhangzos-008	hibas	jo	B	Zsolt 26:8; Sefaria BDB04348
+massalhangzos-009	hibas	hibas	A	Zsolt 89:14; Sefaria BDB07152 תעז ידך; a י alatt kettőzött qámec
+massalhangzos-010	hibas	jo	B	2Móz 22:1; Sefaria BDB02168
+massalhangzos-011	hibas	hibas	B	2Móz 19:6; Sefaria BDB05448 ממלכת כהנים; a ה alatt felesleges qámec
+massalhangzos-012	hibas	jo	B	Jer 10:10 קצפו; a szócikk (קצף) ragos alakja
+massalhangzos-013	hibas	jo	B	Neh 8:3; Sefaria BDB03880
+massalhangzos-014	hibas	hibas	A	3Móz 6:21; Sefaria BDB10146 ומרק ושטף במים; a második ו-ban felesleges dages
+massalhangzos-015	hibas	hibas	B	Jer 35:4; Sefaria BDB06855 שמר הסף; a ר-en felesleges holem
+massalhangzos-016	hibas	jo	B	Zsolt 78:23 שחקים ממעל
+massalhangzos-017	hibas	jo	B	1Sám 17:6; Sefaria BDB04750
+massalhangzos-018	hibas	hibas	A	Ez 20:28; Sefaria BDB07529 כל־עץ עבת; az ע alatt patah áll céré helyett
+massalhangzos-019	jo	hibas	A	2Móz 6:28; Sefaria BDB03880
+massalhangzos-020	hibas	jo	B	1Móz 49:4; Sefaria BDB00471 אל־תותר
+massalhangzos-021	hibas	jo	B	Péld 28:4; Sefaria BDB02421
+massalhangzos-022	hibas	jo	B	Zsolt 145:14; Sefaria BDB02723
+massalhangzos-023	hibas	hibas	B	Én 2:12; Sefaria BDB02675 עת הזמיר; az ע alatt patah áll céré helyett
+massalhangzos-024	hibas	jo	B	2Móz 23:3; Sefaria BDB02303
+massalhangzos-025	hibas	hibas	A	Préd 3:20; Sefaria BDB02413; a sorrend jó, de הָיֶה a הָיָה helyett, és felesleges dages az első ה-ban
+massalhangzos-026	jo	hibas	A	Zsolt 93:1; Sefaria BDB03771
+massalhangzos-027	jo	hibas	A	4Móz 5:22; Sefaria BDB00870 המים המאררים
+massalhangzos-028	hibas	hibas	A	1Sám 14:43; Sefaria BDB03716 טעם טעמתי; a sorrend jó, de טָעִם a טָעֹם helyett
+massalhangzos-029	hibas	jo	B	Préd 9:3; Sefaria BDB04791
+massalhangzos-030	jo	hibas	A	Ézs 7:4; Sefaria BDB00194
+massalhangzos-031	hibas	jo	B	1Sám 10:22; Sefaria BDB07052
+massalhangzos-032	hibas	hibas	B	Bír 16:9; Sefaria BDB09203 בהריחו אש; a ב alól hiányzik a patah
+massalhangzos-033	hibas	hibas	B	Dán 10:5; Sefaria BDB00258 כתם א׳; a szegol a כ elé csúszott
+massalhangzos-034	jo	hibas	A	1Sám 10:3; Sefaria BDB10715
+massalhangzos-035	jo	hibas	A	Hab 1:6 משכנות לא־לו
+massalhangzos-036	hibas	hibas	B	Jób 38:22; Sefaria BDB10222 אצרות ש׳ (holem); az א alatt hirik áll
+massalhangzos-037	hibas	hibas	A	1Kir 7:50; Sefaria BDB06854 הספות; a ס-ból hiányzik a dages (B-ben ráadásul מ áll פ helyett)
+massalhangzos-038	jo	hibas	A	2Móz 28:31; Sefaria BDB05630
+massalhangzos-039	hibas	jo	B	Hós 11:4; Sefaria BDB00171
+massalhangzos-040	hibas	jo	B	Ézs 22:5; Sefaria BDB02379 יום מ׳ Is 22:5; az 1Sám könyvnév téves
+massalhangzos-041	hibas	jo	B	Péld 29:8; Sefaria BDB04925
+massalhangzos-042	hibas	jo	B	Jób 18:5; Sefaria BDB06061
+massalhangzos-043	hibas	jo	B	4Móz 7:11; Sefaria BDB03880
+massalhangzos-044	jo	hibas	A	Ézs 66:20 הר קדשי ירושלם
+massalhangzos-045	hibas	hibas	B	Hós 6:8; Sefaria BDB07562; a sorrend jó, de az ע-n felesleges holem
+massalhangzos-046	hibas	jo	B	Péld 8:12; Sefaria BDB02665
+massalhangzos-047	hibas	jo	B	Én 4:5; Sefaria BDB10698
+massalhangzos-048	hibas	jo	B	1Móz 8:7 יצוא ושוב
+massalhangzos-049	hibas	hibas	A	Ézs 24:3; Sefaria BDB01424 הבוק תבוק; a sorrend jó, de a ת-ből hiányzik a dages
+massalhangzos-050	hibas	hibas	A	5Móz 33:7; Sefaria BDB09307 ידיו רב לו; felesleges dages a záró ו-ban (B-ben ד helyett ר)

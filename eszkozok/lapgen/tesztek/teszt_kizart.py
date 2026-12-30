@@ -18,6 +18,8 @@ from kozos import MINTALAPOK
 from lapgen import bemenet, fo, konfig
 from lapgen.bemenet import vizsgalt as vizsgalt_be
 from lapgen.bemenet.jegyzek import BemenetHiba
+from lapgen.bemenet import dontes as dontes_be
+from lapgen.bemenet import kereszthiv as kh_be
 from lapgen.ertekek import JelolesFajta, VizsgaltCsoport, VizsgaltJegyzetFajta
 from lapgen.megjelenites.md.iro import MEGJEGYZES
 from lapgen.szamitas import kizart as SZ
@@ -58,14 +60,20 @@ def _jeloltek(azonosito):
         sorok = [s.rstrip('\r\n') for s in f if s.strip() and not s.startswith('#')]
     fej = sorok[0].split('\t')
     return [r for r in (dict(zip(fej, s.split('\t'))) for s in sorok[1:])
-            if r['id'] == azonosito and r['jelolt_tipus'] == 'elofordulas' and r['dontes'] in ('elutasítva', 'nyitva')]
+            if r['id'] == azonosito and r['jelolt_tipus'] == 'elofordulas' and r['dontes'] in ('elutasítva', 'nyitva')
+            and ' | elvetett_utalas=' not in r['forras_kereses']]   # a lapról kimaradó sor (F241-KI23.26)
 
 
-def _csoport(forras):
-    """A forráscsoport a forrás-mező elejéből (a teszt saját, egyszerű szabálya)."""
+def _csoport(forras, igehely=None, b=None):
+    """A forráscsoport a forrás-mező elejéből (a teszt saját, egyszerű szabálya). A Károli-jelölésű sort a közös
+    kereszthivatkozás-tábla sorolja be (F241-KI23.26): Károli, ha a megerősített szint igazolja, különben TSK."""
     fo_resz = forras.split(' | ')[0]
     if fo_resz.startswith(('TSK/Károli-KH', 'Károli-KH')):
-        return VizsgaltCsoport.KAROLI
+        if b is None:
+            return VizsgaltCsoport.KAROLI
+        forrasvers = kh_be._ajanlas(fo_resz.split('; napló')[0], bemenet.b63_konyvek(b)).forrasok[0]
+        return VizsgaltCsoport.KAROLI if kh_be.karoli_igazolja(b, forrasvers, dontes_be.tartomany_versei(igehely)) \
+            else VizsgaltCsoport.TSK
     if fo_resz.startswith('TSK'):
         return VizsgaltCsoport.TSK
     if fo_resz.startswith(('négyforrásos audit', 'tematikus:', 'napló:')):
@@ -82,10 +90,11 @@ class Szamlalok(unittest.TestCase):
     def test_a_tablak_sorai_a_dontesnaplo_sorai_csoportonkent(self):
         """Forráscsoportonként a tábla döntésnapló-sorainak száma a teszt saját számlálása, mindkét mintalapon."""
         for azonosito in MINTALAPOK:
-            modell = SZ.szamit(_Korny(azonosito))
+            korny = _Korny(azonosito)
+            modell = SZ.szamit(korny)
             vart = {}
             for r in _jeloltek(azonosito):
-                c = _csoport(r['forras_kereses'])
+                c = _csoport(r['forras_kereses'], r['igehely'], korny.b)
                 vart[c] = vart.get(c, 0) + 1
             self.assertEqual({t.csoport: t.sorok_szama for t in modell.tablak}, vart, azonosito)
             self.assertEqual(modell.sorok_szama, len(_jeloltek(azonosito)), azonosito)
@@ -151,6 +160,33 @@ class Szamlalok(unittest.TestCase):
                 cel = next(ok for ok in modell.okok
                            if kiiras(ok.ok).szoveg == 'csak az egyik szó vagy más szó áll a versben')
                 self.assertEqual([h.kod for h in cel.peldak], ['1Kir 1:12', '1Kir 1:29'])
+
+
+class AzonosIndok(unittest.TestCase):
+    """F241-KI23.26 (4. folt): egy motívum két összesítő sora nem hordozhatja ugyanazt a fordítás-indokot (ugyanaz a
+    fordított szó ugyanannak az eredeti szónak a fordítása; az egyes és a többes számú alak azonosnak számít): az ilyen
+    sorok egy sorba vonandók, összeadott versszámmal. Csak a két mintalapra."""
+
+    _INDOK_RX = re.compile(r'^Összesítő sor \d+ versre \([^)]*\): (?:Itt|Ezekben a versekben) (?:a|az) »([^«]+)« '
+                           r'a (?:héber|görög) (\S+) \([^)]*\) fordítása')
+    def _csoportok(self, azonosito):
+        ki = {}
+        for r in _jeloltek(azonosito):
+            m = self._INDOK_RX.match(unicodedata.normalize('NFC', r['indoklas']))
+            if not m:
+                continue
+            blokk = re.search(r'blokk=([^),\s]+)', r['forras_kereses'])
+            kulcs = (azonosito, m.group(1).lower(), m.group(2))
+            ki.setdefault(kulcs, []).append(blokk.group(1) if blokk else r['igehely'])
+        return ki
+
+    def test_egy_forditas_indok_egy_osszesito_sorban(self):
+        for azonosito in MINTALAPOK:
+            csoportok = self._csoportok(azonosito)
+            if azonosito == 'HAMART-001':
+                self.assertGreater(len(csoportok), 10, 'a minta nem talál fordítás-indokot')
+            tobb = {k: tuple(sorted(v)) for k, v in csoportok.items() if len(v) > 1}
+            self.assertEqual(tobb, {}, azonosito)
 
 
 class Jeloles(unittest.TestCase):

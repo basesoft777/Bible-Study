@@ -219,6 +219,10 @@ class Negativ(unittest.TestCase):
         sorok = ['| [1Móz 1:2](#ige) | x | H0922: *(nincs címke: tagolatlan)* | f | Peshat |',
                  '| [1Móz 4:26](#ige) | x | H8034: *(nincs hozzárendelés)* ⓘ | f | Drash |']
         self.jelez(lap(tabla_sorok=sorok), 'HIANYJEL', K.FIGY)
+        # mindkét jel külön is jelez: a valódi lapon már egyik sem áll, a kapu erejét csak ez a minta méri
+        for sor, jel in zip(sorok, ('nincs címke: tagolatlan', 'nincs hozzárendelés')):
+            uz = [t['uzenet'] for t in self.jelez(lap(tabla_sorok=[sor]), 'HIANYJEL', K.FIGY)]
+            self.assertTrue(any(jel in u for u in uz), (jel, uz))
 
     def test_T11_manual_a_prozaban(self):
         self.jelez(lap(kivonat='A tagolás (nyelvtani értelmezés, `manual`) szerint.'), 'BELSO')
@@ -383,6 +387,79 @@ class Pozitiv(unittest.TestCase):
         self.nincs(lap(egy_a=egy_a), 'ATIRAS_VALT')
 
 
+class SajatPontEsMegnevezettIdezet(unittest.TestCase):
+    """F241-KI23.26: a lap saját pontjára mutató utalás és a mondatban megnevezett vers idézete nem találat."""
+
+    # a horgonyok a generált lap alakja szerint (a horgony száma nem a pont száma)
+    PONTOK = ('## 4. Szótári háttér\n\n<a id="szotari-gorog-1"></a>\n\n#### 4.G1. Alapjelentés\n\nx\n\n'
+              '<a id="szotari-gorog-2"></a>\n\n#### 4.G2. Részletes szócikk\n\ny\n\n'
+              '<a id="szotari-heber-2"></a>\n\n#### 4.H2. Részletes szócikk\n\nz\n')
+    EGY_A = ('**Ézs 24:5-6**\n*A föld megfertőztetett lakosai alatt, mert áthágták a törvényeket.*\n'
+             'A fejezet az özönvíz képével folytatódik: %s Ennyi.')
+
+    def pont(self, mondat):
+        return [t for t in meres(lap(kivonat=mondat, tobbi=self.PONTOK)) if t['azonosito'] == 'PONT']
+
+    def test_letezo_sajat_pont_nem_talalat(self):
+        for mondat in ('A héber rész [4.H2. pontja](#szotari-heber-2) és a görög rész 4.G2. pontja tárgyalja.',
+                       'Szótári adatai a görög rész 4.G1–4.G2. pontjában állnak.'):
+            self.assertEqual(self.pont(mondat), [], mondat)
+
+    def test_nem_letezo_sajat_pont_bukik(self):
+        for mondat, hiany in (('Lásd a 4.H9. pontot.', '4.H9'), ('Lásd a 4.K2. pontban.', '4.K2'),
+                              ('A 4.G1–4.G4. pontjában állnak.', '4.G3, 4.G4')):
+            t = self.pont(mondat)
+            self.assertEqual([x['sulyossag'] for x in t], [K.BUKAS], mondat)
+            self.assertIn('nincs %s. pont' % hiany, t[0]['uzenet'])
+
+    def test_rossz_pontra_mutato_utalas_bukik(self):
+        for mondat, ok in (('A héber rész 4.G2. pontja tárgyalja.', 'betűje (G)'),
+                           ('A görög 4.H2. pontja tárgyalja.', 'betűje (H)'),
+                           ('Lásd a [4.H2. pontja](#szotari-gorog-1) részt.', 'nem a megnevezett pont'),
+                           ('Lásd a [4.H2 pontban](#nincs-ilyen) részt.', 'nem a megnevezett pont'),
+                           ('A 4.G1–4.H2. pontjában állnak.', 'más betűjű'),
+                           ('A Thayer 4.G2. pontja szerint.', 'saját pontszámozása'),
+                           ('A BDB-szótár 4.H2. pontja szerint.', 'saját pontszámozása')):
+            t = self.pont(mondat)
+            self.assertEqual([x['sulyossag'] for x in t], [K.BUKAS], mondat)
+            self.assertIn(ok, t[0]['uzenet'], mondat)
+
+    def test_jo_link_es_tartomany_nem_talalat(self):
+        for mondat in ('A héber rész [4.H2. pontja](#szotari-heber-2) tárgyalja.',
+                       'Lásd a [4.G2. pontot](#4g2-részletes-szócikk).',
+                       'A görög rész [4.G1–4.G2. pontja](#szotari-gorog-1) tárgyalja.',
+                       'A BDB-szócikk bevezetője a 4.H2. pontban áll.'):
+            self.assertEqual(self.pont(mondat), [], mondat)
+
+    def test_fejezeteken_atnyulo_tartomany_nem_idezetforras(self):
+        self.assertEqual(len(self.idezet('„megrontatott a mi vétkeinkért” (Ézs 1:1-66:24).')), 1)
+        self.assertEqual(self.idezet('„megrontatott a mi vétkeinkért” (Ézs 53:5).'), [])
+
+    def test_idegen_szamozas_marad(self):
+        t = self.pont('A szótár 4. pontja szerint.')
+        self.assertEqual([x['sulyossag'] for x in t], [K.FIGY])
+
+    def idezet(self, folytatas):
+        return [t for t in meres(lap(egy_a=self.EGY_A % folytatas)) if t['azonosito'] == 'IDEZET']
+
+    def test_megnevezett_vers_idezete_nem_talalat(self):
+        for folytatas in ('„az egek csatornái megnyílnak” (Ézs 24:18; vö. 1Móz 7:11).',
+                          '„az egek csatornái megnyílnak” (Ézs 24:17-18).'):
+            self.assertEqual(self.idezet(folytatas), [], folytatas)
+
+    def test_nem_a_megnevezett_versben_allo_idezet_bukik(self):
+        for folytatas in ('„az egek csatornái megnyílnak” (Ézs 24:17).',
+                          '„az egek csatornái megnyílnak” (1Móz 1:1; vö. Ézs 24:18).'):
+            t = self.idezet(folytatas)
+            self.assertEqual(len(t), 1, folytatas)
+            self.assertIn('megnevezett versben', t[0]['uzenet'])
+
+    def test_meg_nem_nevezett_idezet_bukik(self):
+        for folytatas in ('„az egek csatornái megnyílnak” mondja.',
+                          '„az egek csatornái megnyílnak” (vö. Ézs 24:18).'):
+            self.assertEqual(len(self.idezet(folytatas)), 1, folytatas)
+
+
 class UjSzerkezet(unittest.TestCase):
     """F178.4: az új szerkezetű lapon (1. Döntési út) a kapu kivétel nélkül mér; a régi lapon a régi mérce."""
 
@@ -434,7 +511,12 @@ class Arany(unittest.TestCase):
         self.nincs('ANGOL', 'was called')
 
     def test_G6_hianyjel(self):
-        self.van('HIANYJEL', 'nincs hozzárendelés')
+        """Az ISTENTISZT-001 2. kiadása óta javított G-sor: a hozzárendelés nélküli második szó (H8034) a Jelentés
+        cellában „—”, nem belső hiányjel. A HAMART-001-re (AranyHamart) ugyanez örökölve áll. A kapu jelzőképességét
+        a `Negativ.test_T10_G6_hianyjelzes` szintetikus mintája méri."""
+        ut = os.path.join(K.LEXIKON_KONYVTAR, self.MOTIVUM + '_TUDOMANYOS.md')
+        self.assertTrue(os.path.exists(ut), ut)  # hiányzó lapon a `nincs` üresen teljesülne
+        self.nincs('HIANYJEL', 'nincs hozzárendelés')
 
     def test_G7_dt_a_prozaban(self):
         """F194 (az ISTENTISZT-001 2. kiadása) óta a próza nulláról készült, a DT476 nem áll benne."""
@@ -450,12 +532,8 @@ class Arany(unittest.TestCase):
 
 
 class AranyHamart(Arany):
-    """F194 (az orkesztrátor döntése): a javított G-sorok a HAMART-001 lapján, az új aranyon sem jelennek meg; a
-    G6 (a szótári hozzárendelés hiányjele) csak a szópáros ISTENTISZT-001 második szaván áll."""
+    """F194 (az orkesztrátor döntése): a javított G-sorok a HAMART-001 lapján, az új aranyon sem jelennek meg."""
     MOTIVUM = 'HAMART-001'
-
-    def test_G6_hianyjel(self):
-        self.nincs('HIANYJEL', 'nincs hozzárendelés')
 
 
 class BdbOlvasoiReteg(unittest.TestCase):
@@ -578,12 +656,16 @@ class HamartLapMunkaszo(unittest.TestCase):
             self.assertEqual([t for t in talalatok(self.lap, azon) if t['sulyossag'] == K.BUKAS], [], azon)
 
     def test_rontott_masolat_jelez(self):
-        # F183: a 9. a Hatástörténet, az Értelmezés a 10.
-        self.assertIn('10. (Értelmezés)', self.lap)
-        rontott = self.lap.replace('10. (Értelmezés)', '10. (Kapcsolatok)', 1).replace(
-            '## Kivonat\n\n', '## Kivonat\n\nA lap próba, a forrás ellenőrzendő. ', 1)
-        self.assertTrue([t for t in talalatok(rontott, 'MUNKASZO') if t['sulyossag'] == K.BUKAS])
-        self.assertTrue(talalatok(rontott, 'SZAKASZ_HIV'))
+        # F183: a 9. a Hatástörténet, az Értelmezés a 10.; a lapon nincs ilyen hivatkozás, ezért a Kivonatba szúrjuk
+        def beszurva(mondat):
+            ki = self.lap.replace('## Kivonat\n\n', '## Kivonat\n\n' + mondat + ' ', 1)
+            self.assertNotEqual(ki, self.lap)
+            return ki
+        self.assertEqual(talalatok(beszurva('A kifejtés a 10. (Értelmezés) alatt áll.'), 'SZAKASZ_HIV'), [])
+        self.assertTrue([t for t in talalatok(beszurva('A kifejtés a 10. (Kapcsolatok) alatt áll.'), 'SZAKASZ_HIV')
+                         if t['sulyossag'] == K.BUKAS])
+        self.assertTrue([t for t in talalatok(beszurva('A lap próba, a forrás ellenőrzendő.'), 'MUNKASZO')
+                         if t['sulyossag'] == K.BUKAS])
 
 
 def modell_lap(kivonat='', szoveg_21='', tobbi=''):

@@ -1,0 +1,28 @@
+From 061fc1099c38e1f9a38d8b3e6644c210fb5171e5 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 17:12:06 +0100
+Subject: [PATCH 11/13] =?UTF-8?q?F241-KI23.4:=20a=20verssz=C3=A1m-t=C3=A1b?=
+ =?UTF-8?q?la=20fejl=C3=A9c=C3=A9nek=20k=C3=B3d-lenyomata=20az=20egyes?=
+ =?UTF-8?q?=C3=ADtett=20k=C3=B3ddal?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ adat/thayer_vers_jelentes.tsv | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/adat/thayer_vers_jelentes.tsv b/adat/thayer_vers_jelentes.tsv
+index 455f8abd7..ecf37ad94 100644
+--- a/adat/thayer_vers_jelentes.tsv
++++ b/adat/thayer_vers_jelentes.tsv
+@@ -1,5 +1,5 @@
+ # GENERÁLT: eszkozok/thayer_jelolt/vers_jelentes.py --ts 2026-11-30 — kézzel nem szerkesztendő (F132; séma: adat/SEMA.md, thayer_vers_jelentes.tsv).
+-# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a bcv-koordináta, a szerkezet és a `</ref>` utáni jelöletlen folytatás, DT384) + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + konkordancia/Karoli_1908.tsv@49335bbcc77d + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 (F0.81 A1: Filemon-átkulcsolás) + adat/thayer_versszam_atvaltas.tsv@916d6a7f1def (241 KI23.4) + kód@38446c4f5259
++# forras: konkordancia/lexikonok_nyers/Thayer.lexicon@b184561ea399 (a bcv-koordináta, a szerkezet és a `</ref>` utáni jelöletlen folytatás, DT384) + konkordancia/Konyv_normalizalo_tabla.tsv@048f17e2b086 + konkordancia/Karoli_1908.tsv@49335bbcc77d + konkordancia/TAGNT_kivonat.tsv@9575b06a9046 (F0.81 A1: Filemon-átkulcsolás) + adat/thayer_versszam_atvaltas.tsv@916d6a7f1def (241 KI23.4) + kód@3ab22295be3a
+ strong	sorszam	szakasz	konyv	fejezet	vers	karoli_vers	utvonal	proveniencia
+ G0001	1	2	Jel	1	8	Jel 1:8	fej	scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+ G0001	2	2	Jel	1	11	Jel 1:11	fej	scope=G0001 | forras=thayer_jelolt/vers_jelentes.py (fejléc) | ts=2026-11-30
+-- 
+2.55.0.windows.4
+

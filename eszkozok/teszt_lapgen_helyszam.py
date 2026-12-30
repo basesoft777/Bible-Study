@@ -146,6 +146,22 @@ class Teszt:
         return kod, ki.getvalue(), hiba.getvalue()
 
 
+def tobbes_proba(tmp, nev, sorok, jegyzetek=()):
+    """Az `idezet=ezekben a versekben` hely állapota egy kis mintalapon. `sorok`: a kulcs táblasorainak „Miért” cellái;
+    `jegyzetek`: a tábla utáni jegyzetsorok (az 1. sor előtt egy idegen, korábbi szakaszbeli `(e)` jegyzet áll)."""
+    lapsorok = {1: '(e) A közös ok alapján kizárt 7 versből itt csak az első szerepel.'}
+    for i, cella in enumerate(sorok):
+        lapsorok[2 + i] = '| 1Móz 34:%d | %s | A Károliban ezekben a versekben is »átok« áll. |' % (i + 1, cella)
+    for i, j in enumerate(jegyzetek):
+        lapsorok[2 + len(sorok) + i] = j
+    kulcs = 'proza:indoklas_kh'
+    gyoker = os.path.join(tmp, nev)
+    lapok_keszit(gyoker, {'HAMART-001': sorokba(lapsorok)},
+                 {'HAMART-001': [(str(2 + i), kulcs, 'x') for i in range(len(sorok))]})
+    hely = H.tsv_be(helylista_szoveg([('HAMART-001', '2', 'ezekben a versekben', 'S3', kulcs, 'lap')]))
+    return H.merd(gyoker, helyek=hely, fajtak={}, z19_dir=None, sablon_mai={}, sablon_z19={})[0]['allapot']
+
+
 def main():
     t = Teszt()
     try:
@@ -191,6 +207,18 @@ def main():
         d2 = H.merd(t.lap, helyek=H.tsv_be(H.olvas(t.helylista)), fajtak={}, z19_dir=t.z19, tabla_osszevet=True,
                     sablon_mai=H.sablon_szovegek(H.olvas(t.sablon_mai)), sablon_z19=H.sablon_szovegek(H.olvas(t.sablon_z19)))
         t.egyenlo('táblaösszevetéssel is ugyanaz az állapot', {x['sor']: x['allapot'] for x in d2}, allapot)
+
+        # F282: az „ezekben a versekben” többes száma csoportos sorokon nem hiba
+        egy = 'A közös ok alapján kizárt 9 versből itt csak az első szerepel'
+        t.egyenlo('F282 (a): minden sor csoportot mond (cellában és jegyzetben): nem él', tobbes_proba(
+            t.tmp, 'f282a', [egy, '(j) (e)'], ['(e) A közös ok alapján kizárt 5 versből itt csak az első szerepel.']), 'javitva')
+        t.egyenlo('F282 (b): csoport nélküli sor többes számmal: él', tobbes_proba(t.tmp, 'f282b1', ['(j)']), 'elo')
+        t.egyenlo('F282 (b): 1 kizárt vers nem csoport: él', tobbes_proba(
+            t.tmp, 'f282b2', ['A közös ok alapján kizárt 1 versből itt csak az első szerepel']), 'elo')
+        t.egyenlo('F282 (b): a sor UTÁNI jegyzet számít, a korábbi szakasz azonos betűjű jegyzete nem', tobbes_proba(
+            t.tmp, 'f282b3', ['(e)'], ['(e) A Treasury of Scripture Knowledge utalása.']), 'elo')
+        t.egyenlo('F282 (c): egyetlen csoport nélküli sor a csoportosak között: él', tobbes_proba(
+            t.tmp, 'f282c', [egy, '(j)', egy]), 'elo')
 
         # 2. a tábla írása és olvasása; az `ok` cella megmarad az újraíráskor
         kod, ki, hiba = t.fut('--ir')

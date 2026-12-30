@@ -226,7 +226,7 @@ class Karoli:
             return None
         return self._b.forrasszoveg('B07', 'szoveg', nyers, vers)
 
-    def versek(self, igehely):
+    def versek(self, igehely):  # ok: NINCS
         """Egy igehely versei: maga az igehely, vagy a tartomány minden Károli-verse (fejezet, vers szerint)."""
         kod = igehely.kod
         if '-' not in kod:

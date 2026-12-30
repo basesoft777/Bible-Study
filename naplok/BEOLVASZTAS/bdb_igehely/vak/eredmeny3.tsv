@@ -1,0 +1,6 @@
+# proveniencia: scope=csoportonkénti eredmény a teljes olvasásból, a kontrollsorokkal | forras=adat/bdb_szakaszok.tsv@4fd2557ed901 + naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs3.tsv@6885beb20a21 | ts=2026-12-24
+csoport	minta	jó	ellene	egyik sem	nem dönt	a másik is elfogadható	bizonytalan
+KONTROLL-SZ	30	30	0	0	0	0	0
+SZ160	54	54	0	0	0	0	0
+SZ7	2	2	0	0	0	1	1
+SZSH	264	261	1	2	0	3	8

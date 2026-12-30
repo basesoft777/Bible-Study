@@ -22,7 +22,7 @@ def _szakirodalom(keret, sz):
     return ny.s('res.szakirodalom.hiany', osszefoglalo=sz.osszefoglalo, datum=sz.lekerdezve)
 
 
-def _torzs(iro, keret, modell):
+def _torzs(iro, keret, modell):  # ok: #782
     ny = keret.ny
     for e in modell.elemek:
         if e.fajta is ResElemFajta.URES:

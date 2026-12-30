@@ -1,0 +1,613 @@
+From cb54c22e3e35484f23635d4ecdd142f4ac58d1b0 Mon Sep 17 00:00:00 2001
+From: proba <proba@localhost>
+Date: Thu, 24 Dec 2026 15:37:31 +0100
+Subject: [PATCH] =?UTF-8?q?F241-KI23.4:=20a=20lapgen=20Thayer-normaliz?=
+ =?UTF-8?q?=C3=A1l=C3=B3j=C3=A1nak=20kivezet=C3=A9se?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A Thayer javításai a forrásszövegbe olvadnak, ezért a futásidejű javítóréteg fölösleges és káros.
+A `thayer_fa` nem hívja a B78 Thayer-sorait és a normalizálót; a `szotari_glossza` sima szövegen dolgozik.
+A normalizáló, a tesztje és a száraz próba az `archivum/thayer_normalizalo/` alá kerül (ARCHÍV).
+A `test_h` és a `test_u3` (a normalizálót importálta) kikerül a beolvasztó tesztjéből.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+---
+ .../teszt_thayer_normalizalo.py                    | 10 ++-
+ .../thayer_normalizalo}/thayer_normalizalo.py      |  5 +-
+ .../thayer_normalizalo}/thayer_proba.py            | 18 +++--
+ eszkozok/adatmero/adatmero.py                      |  3 +-
+ eszkozok/beolvaszto/README.md                      | 13 +---
+ eszkozok/beolvaszto/alaki_szabalyok.py             |  4 +-
+ eszkozok/beolvaszto/teszt_beolvaszto.py            | 57 ---------------
+ eszkozok/folt_szamlalo.py                          | 44 ++---------
+ eszkozok/lapgen/bemenet/gerinc.py                  |  5 +-
+ eszkozok/szotari_glossza.py                        | 26 +------
+ eszkozok/teszt_folt_szamlalo.py                    | 85 ++++++----------------
+ naplok/BEOLVASZTAS/thayer/valtozaslista.py         |  3 +-
+ naplok/THAYER_DONTESEK/keszit.py                   |  2 +-
+ 13 files changed, 62 insertions(+), 213 deletions(-)
+ rename {eszkozok/lapgen/tesztek => archivum/thayer_normalizalo}/teszt_thayer_normalizalo.py (98%)
+ rename {eszkozok/lapgen/bemenet => archivum/thayer_normalizalo}/thayer_normalizalo.py (98%)
+ rename {eszkozok/beolvaszto => archivum/thayer_normalizalo}/thayer_proba.py (95%)
+
+diff --git a/eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py b/archivum/thayer_normalizalo/teszt_thayer_normalizalo.py
+similarity index 98%
+rename from eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py
+rename to archivum/thayer_normalizalo/teszt_thayer_normalizalo.py
+index 6249d67a68e6b73759bf2f7a646969345af189a9..23c1cde922e57eeaf24fe4bcad9d50cf58f329a1 100644
+--- a/eszkozok/lapgen/tesztek/teszt_thayer_normalizalo.py
++++ b/archivum/thayer_normalizalo/teszt_thayer_normalizalo.py
+@@ -1,4 +1,6 @@
+-"""A Thayer-normalizáló (`lapgen.bemenet.thayer_normalizalo`; DT1158 K46, DT1153 K39, DT1154 K42, 2. változat:
++"""ARCHÍV (F241-KI23.4, 2026-12-24): történeti; a lapgen `thayer_fa` már nem normalizál, a próbák nem futnak zölden.
++
++A Thayer-normalizáló (`thayer_normalizalo`; DT1158 K46, DT1153 K39, DT1154 K42, 2. változat:
+ DT1159–DT1163, DT-F241tmb) próbái: a spec 6. szakaszának bemenet → kimenet táblája, a régi magyar névalakok
+ (DT1160), az idempotencia, a B78 utáni kötött sorrend a `thayer_fa`-n, és a glossza-kinyerés (B út: a kiválasztás a
+ nyers alakból, a megjelenés normalizált)."""
+@@ -7,7 +9,9 @@ import pickle
+ import sys
+ import unittest
+ 
+-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
++_ITT = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, _ITT)
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(_ITT)), 'eszkozok'))
+ from lapgen.tesztek import kozos  # noqa: E402
+ 
+ if hasattr(sys.stdout, 'reconfigure'):
+@@ -16,7 +20,7 @@ if hasattr(sys.stderr, 'reconfigure'):
+     sys.stderr.reconfigure(encoding='utf-8')
+ 
+ import szotari_glossza  # noqa: E402
+-from lapgen.bemenet import thayer_normalizalo as N  # noqa: E402
++import thayer_normalizalo as N  # noqa: E402
+ 
+ # (bemenet, kimenet); a kimenet None: változatlan
+ ESETEK = (
+diff --git a/eszkozok/lapgen/bemenet/thayer_normalizalo.py b/archivum/thayer_normalizalo/thayer_normalizalo.py
+similarity index 98%
+rename from eszkozok/lapgen/bemenet/thayer_normalizalo.py
+rename to archivum/thayer_normalizalo/thayer_normalizalo.py
+index e28ccf22cc3885ed1cde06c49940a8e3c8698764..f367c847381aaea1ca5529765949c5f25cb71620 100644
+--- a/eszkozok/lapgen/bemenet/thayer_normalizalo.py
++++ b/archivum/thayer_normalizalo/thayer_normalizalo.py
+@@ -1,4 +1,7 @@
+-"""lapgen.bemenet.thayer_normalizalo — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46,
++"""ARCHÍV (F241-KI23.4, 2026-12-24): a lapgen nem használja; a csereivel a Thayer javításai a forrásszövegbe
++(`adat/forditasok.tsv`, `adat/thayer_szakaszok.tsv`) olvadtak.
++
++lapgen.bemenet.thayer_normalizalo — a Thayer magyar szövegének determinisztikus normalizálója (DT1158 K46,
+ DT1153 K39, DT1154 K42; a 2. változat: DT1159–DT1163).
+ 
+ A gerinc a Thayer-szakasz magyar szövegét (B14) a B78 javítósorai UTÁN ezen a függvényen vezeti át
+diff --git a/eszkozok/beolvaszto/thayer_proba.py b/archivum/thayer_normalizalo/thayer_proba.py
+similarity index 95%
+rename from eszkozok/beolvaszto/thayer_proba.py
+rename to archivum/thayer_normalizalo/thayer_proba.py
+index a15af06bd4f5ffddc18190887aef9640af229cb6..952e755ac45a3568a3baac6f3fe5a9d51f274597 100644
+--- a/eszkozok/beolvaszto/thayer_proba.py
++++ b/archivum/thayer_normalizalo/thayer_proba.py
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env python
+-"""Thayer száraz próba (F241-KI23.1): a lapgen olvasási útja (B78 javítósorok, majd normalizáló) a közös motorral,
++"""ARCHÍV (F241-KI23.4, 2026-12-24): a beírás előtti adatra mért száraz próba; csak a naplók (`naplok/BEOLVASZTAS/thayer/`,
++`naplok/THAYER_DONTESEK/`) importálják.
++
++Thayer száraz próba (F241-KI23.1): a lapgen olvasási útja (B78 javítósorok, majd normalizáló) a közös motorral,
+ soronkénti csereként, próbamódban. Fájlt nem ír.
+ 
+-  python eszkozok/beolvaszto/thayer_proba.py [--gyoker MAPPA]
++  python archivum/thayer_normalizalo/thayer_proba.py [--gyoker MAPPA]
+ 
+ Mér: hány szakaszban tér el a lap szövege az olvasóétól (a nyers cellától), ebből hány nem jut a lapra; hányban egyezik a beolvasztott szöveg
+ bájtra a lapéval; a többi változatlan-e; a próbanapló visszajátszása ugyanazt adja-e; a visszavonások az eredetit
+@@ -19,9 +22,11 @@ if hasattr(sys.stdout, 'reconfigure'):
+ if hasattr(sys.stderr, 'reconfigure'):
+     sys.stderr.reconfigure(encoding='utf-8')
+ 
+-ITT = os.path.dirname(os.path.abspath(__file__))
+-if ITT not in sys.path:
+-    sys.path.insert(0, ITT)
++_SAJAT = os.path.dirname(os.path.abspath(__file__))
++ITT = os.path.join(os.path.dirname(os.path.dirname(_SAJAT)), 'eszkozok', 'beolvaszto')
++for _p in (ITT, _SAJAT):
++    if _p not in sys.path:
++        sys.path.insert(0, _p)
+ import alaki_szabalyok as A  # noqa: E402
+ import beolvaszt as B  # noqa: E402
+ 
+@@ -33,7 +38,8 @@ def _lapgen(gyoker):
+     ut = os.path.join(gyoker, 'eszkozok')
+     if ut not in sys.path:
+         sys.path.insert(0, ut)
+-    from lapgen.bemenet import szotar_javitas, thayer_normalizalo
++    from lapgen.bemenet import szotar_javitas
++    import thayer_normalizalo
+     return szotar_javitas, thayer_normalizalo
+ 
+ 
+diff --git a/eszkozok/adatmero/adatmero.py b/eszkozok/adatmero/adatmero.py
+index c7ef0706401bbda96a91546bf922a3f37c10787a..e6e884e8f83d41689f55512225fc6a611058f928 100644
+--- a/eszkozok/adatmero/adatmero.py
++++ b/eszkozok/adatmero/adatmero.py
+@@ -56,8 +56,7 @@ THAYER_MAPPA = os.path.join('naplok', 'THAYER_BELSO_meres')
+ 
+ # --- a bemenetek (a referencia.tsv ujjlenyomatához) -------------------------------------------------------------
+ _BDB_HU = ['adat/bdb_szakasz_hu.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/hibaok_kivetel.tsv']
+-_TH_HU = ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv', 'eszkozok/lapgen/bemenet/thayer_normalizalo.py',
+-          'adat/hibaok_kivetel.tsv']
++_TH_HU = ['adat/forditasok.tsv', 'adat/szotar_hu_javitas.tsv', 'adat/hibaok_kivetel.tsv']
+ _MAC_H = ['konkordancia/Macula_heber_*.tsv']
+ _KONYV = ['konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv', 'konkordancia/BDB_strong_alias.tsv'] + _MAC_H
+ _VJ = ['adat/thayer_vers_jelentes.tsv', 'konkordancia/TAGNT_kivonat.tsv']
+diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
+index 5e6b7068433d9a398e6a4607ad6dad9c909926d8..a25e92623a6aaaf6876306505734dbd193a0220e 100644
+--- a/eszkozok/beolvaszto/README.md
++++ b/eszkozok/beolvaszto/README.md
+@@ -13,7 +13,6 @@ python eszkozok/beolvaszto/beolvaszt.py visszajatszas NAPLO [NAPLO ...]
+ python eszkozok/beolvaszto/beolvaszt.py utomeres NAPLO [NAPLO ...]   # saját sornaplónál az őrző tesztet követeli (lent)
+ python eszkozok/beolvaszto/beolvaszt.py hash FAJL.tsv [--ref REF] [--ki UT]
+ python eszkozok/beolvaszto/beolvaszt.py lenyomat naplok/BEOLVASZTAS/bdb_pr/naplo.tsv   # a jegyzék hat mezője: a napló, a tiltó- és az engedélylista `bajt` és `sha1` értéke
+-python eszkozok/beolvaszto/thayer_proba.py
+ python eszkozok/beolvaszto/teszt_beolvaszto.py [TESZTNEV ...]
+ python eszkozok/beolvaszto/teszt_beolvaszto.py --terv MAPPA [--gyoker MAPPA]
+ ```
+@@ -138,18 +137,14 @@ Ma mindkét tábla üres, ezért a szabály semmit nem enged be.
+ 
+ A beolvasztó a cella akkori szövegéből maga számolja újra a szabályt, és csak a helyre és bájtra azonos cserét engedi be; a visszajátszás és az utómérés ugyanezt minden alaki naplósoron megismétli. Okkódok: `alaki_ismeretlen`, `alaki_hatokor`, `alaki_nem_szabaly`.
+ 
+-Nem alaki, bár a lapgen ma szabályból végzi, ezért két tanút kér:
++Nem alaki, bár a lapgen egykori normalizálója szabályból végezte, ezért két tanút kér:
+ 
+-- **Sophocles és Homer névalakja, és a „… to <név>”** (53 hely): az adatban a modern E. A. Sophocles és modern műcím is áll így (G4521 sz6, G3756 sz2, G2443 sz10 és sz15; G2316 sz3, G2588 sz6; G2309 sz8, G1967 sz2). A lapgen ezeket ma ókori szerzőre írja át: ott is hiba.
++- **Sophocles és Homer névalakja, és a „… to <név>”** (53 hely): az adatban a modern E. A. Sophocles és modern műcím is áll így (G4521 sz6, G3756 sz2, G2443 sz10 és sz15; G2316 sz3, G2588 sz6; G2309 sz8, G1967 sz2). A lapgen normalizálója ezeket ókori szerzőre írta át: hiba volt.
+ - **Héber betűt tartalmazó idézőjelpár** (2 hely, G1007 sz2, G1048 sz2): a `'` az ayin átírásjele.
+ - **Az árva „>” törlése**: a hiány nyoma lehet. **A héber futam megfordítása**: a szórend tartalmi.
+ 
+ A meglévő szabály nem módosítható, ha már napló hivatkozik rá, mert az utómérése bukna; új viselkedés új szabálynévvel kerül be. Azonos alaki csere később is beadható (a már átírt helyre a szabály nem ad szerkesztést). Tartalmi sor nem vonható vissza, amíg a cellában utána írt alaki sor él.
+ 
+-A Thayer mai 3866 cseréjéből 2443 alaki (idézőjel 1798 jel, névalak 637, zárójel-szóköz 8), 1423 tartalmi (B78 708, árva „>” 342, héber szórend 316, kétséges névalak 53, héber betűs idézőjelpár 4 jel). A mai adaton, a tartalmi sorok nélkül 1541 alaki csere menne be 1153 szakaszban (az idézőjelpár itt egy csere). Az `et_torles` ezen felül, külön mérve 403 csere 259 szakaszban (`scope=Thayer forditas_hu | forras=thayer_proba.py | ts=2026-12-22`); mind a 259 szakasz angol forrásában ugyanannyi `[ET]` áll.
+-
+-**A Thayer-lánc (KI23.4) előtt rendezendő:** az alaki cserék után 20 B78-sor `hibas_alak`-ja nem illeszkedik, és a lapgen ott megállna; az `et_torles` után további 403 (ezek ma ugyanazt a jelet törlik, tehát vele együtt kerülnek ki); 194 szakaszban megváltozna az olvasói glossza, mert a kiválasztó csak a „…” idézetet ismeri jelentésnek.
+-
+ ## Átemelt osztály: a BDB-ág élő javításai (F241-KI23.9)
+ 
+ A szerkesztő döntése (D76, 2026-12-23: „igen”, erre: „a már élő BDB-javítások maradjanak, ha a csoportjuk mintája legalább 98%-ban jó”; módosítja a D79: a „[…]” jelek visszakerülnek, két kivétellel). Az `atemelt.py` engedélyei egyetlen naplóra szólnak: a `bdb_pr` láncéra (`naplok/BEOLVASZTAS/bdb_pr/naplo.tsv`), annak rögzített elejére. A rögzítés az `atemelt_naplok.tsv` `bdb_pr` sora: `bajt` és `sha1` (a `lenyomat` parancs adja, LF sorvéggel). Kitöltetlen vagy eltérő hash-nél minden alábbi engedély elvész, és a sorok buknak. A rögzített rész után a napló bővülhet (visszavonás, két tanús csere), átemelt sorral nem.
+@@ -284,6 +279,4 @@ A láncok saját ágon dolgoznak, a gyűjtőágba `--no-ff` merge-dzsel mennek.
+ 
+ ## A Thayer-lánc teendői
+ 
+-- A beolvasztás a lapgennel együtt megy: a beolvasztott szövegre a B78 sorai már nem illenek (a lapgen megáll), és a `heber_sorrend` másodszor visszafordítaná a futamot.
+-- A `thayer_proba.py` 2026-12-22-i mérése: a lap és az olvasó 1932 szakaszban tér el; ebből 16 nem jut a lapra (mind egy szócikk második vagy további `fej` szakasza, amelyet a `thayer_fa` kihagy; `cim` szakasz nincs köztük), a lapon ténylegesen 1916 tér el.
+-- A próba várt számai (17 220 / 1932 / 1916) a Thayer-lánc (KI23.4) előtti adatra érvényesek; a lánc után a `test_h` várt értékét át kell írni.
++Rendezve a Thayer-láncban (F241-KI23.4): a javítások a forrásszövegbe olvadtak, a lapgen normalizálója és a `thayer_proba.py` az `archivum/thayer_normalizalo/` alatt áll.
+diff --git a/eszkozok/beolvaszto/alaki_szabalyok.py b/eszkozok/beolvaszto/alaki_szabalyok.py
+index a9ddcf3cb97c033ec8e50f10985ecad2272c8de1..5ddcee383d20bcd7728d922bfb41906a6e882329 100644
+--- a/eszkozok/beolvaszto/alaki_szabalyok.py
++++ b/eszkozok/beolvaszto/alaki_szabalyok.py
+@@ -34,8 +34,8 @@ NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabálybó
+   az árva „>” törlése (K42): többször elveszett hivatkozás mellett áll, a hiány nyoma lehet;
+   a héber futam megfordítása (T4): a szórend tartalmi állítás.
+ 
+-A szabályok a `lapgen/bemenet/thayer_normalizalo.py` szűkített másolatai: az a modul a Thayer-lánccal (KI23.4) megszűnik, a naplók
+-utómérése viszont ezután is újraszámolja a szabályt. Amíg mindkettő él, a teszt a teljes Thayer-adaton egyezteti őket (alaki szerkesztés csak az lehet, amit a lapgen is ad).
++A szabályok a lapgen egykori Thayer-normalizálójának (`archivum/thayer_normalizalo/`, a Thayer-lánccal, KI23.4, megszűnt) szűkített
++másolatai; a naplók utómérése ezután is újraszámolja a szabályt.
+ Meglévő szabály nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új viselkedés új szabálynévvel kerül be.
+ """
+ import difflib
+diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
+index d07316d7ea1359defe4f83956d5ff391046ed483..63a4259c20ac7e96743290432b5681b9b3a7dae8 100644
+--- a/eszkozok/beolvaszto/teszt_beolvaszto.py
++++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
+@@ -584,32 +584,6 @@ def test_g_proba_nem_irhato():
+         assert kod != 0 and pillanat(g) == elotte
+ 
+ 
+-def test_h_thayer_proba():
+-    import thayer_proba
+-    m, okok = thayer_proba.meres(GYOKER)
+-    szamok = (m['szakasz'], m['elter'], m['egyezik'], m['tobbi'], m['tobbi_valtozatlan'])
+-    assert szamok == (17220, 1932, 1932, 15288, 15288), szamok
+-    lapon = (m['elter_cim'], m['elter_tovabbi_fej'], m['elter_lapon'])
+-    assert lapon == (0, 16, 1916), lapon
+-    assert (m['lapra'], m['lapra_egyezik']) == (11533, 11533), (m['lapra'], m['lapra_egyezik'])
+-    assert (m['elavult'], m['elavult_elter']) == (49, 7), (m['elavult'], m['elavult_elter'])
+-    assert m['visszajatszas_egyezik'] and m['visszavonas_eredeti'] and m['visszavont_szakasz'] >= 200
+-    assert m['kapu_atment'] == 0 and okok == {'tanu_nelkul': m['csere']}, okok
+-    sorok, kapu = thayer_proba.alaki_meres(GYOKER)
+-    assert sorok == {'alaki: idezojel': 1798, 'alaki: nevalak': 637, 'alaki: zarojel_szokoz': 8,
+-                     'tartalmi: idézőjelpár héber betűvel': 4,
+-                     'tartalmi: kétséges névalak (Sophocles, Homer, „to <név>”)': 53,
+-                     'tartalmi: B78 kézi javítósor': 708, 'tartalmi: héber szórend': 316,
+-                     'tartalmi: árva „>” törlése': 342} and sum(sorok.values()) == m['csere'], sorok
+-    assert (kapu['javasolt'], kapu['bement'], kapu['elutasitva']) == (1541, 1541, 0), kapu
+-    assert (kapu['szakasz'], kapu['b78_nem_illik_utana'], kapu['glossza_valtozna']) == (1153, 20, 194), kapu
+-    assert kapu['visszajatszas_egyezik'] and kapu['visszavonas_eredeti'], kapu
+-    _s, et = thayer_proba.alaki_meres(GYOKER, ('et_torles',))
+-    assert (et['javasolt'], et['bement'], et['elutasitva'], et['szakasz']) == (403, 403, 0, 259), et
+-    assert (et['b78_nem_illik_utana'], et['glossza_valtozna']) == (403, 0), et
+-    assert et['visszajatszas_egyezik'] and et['visszavonas_eredeti'], et
+-
+-
+ def test_i_valodi_jegyzek():
+     j = B.Jegyzek.betolt(GYOKER)
+     for nev, t in j.tanuk.items():
+@@ -1095,37 +1069,6 @@ def test_u5_alaki_es_tartalmi_egy_cellaban():
+             _hiba_varhato(lambda: B.visszajatssz(allapot, [sor]), 'alaki szabály eredménye')
+ 
+ 
+-def test_u3_szabalyok_a_lapgennel_egyeznek():
+-    """A teljes Thayer-adaton a szabályok ugyanazt adják, mint a lapgen normalizálója; betűt és számot csak a névalak
+-    cserél."""
+-    ut = os.path.join(GYOKER, 'eszkozok')
+-    if ut not in sys.path:
+-        sys.path.insert(0, ut)
+-    from lapgen.bemenet import thayer_normalizalo as tn
+-    f = B.Tablak(GYOKER).tabla(B.FORDITASOK)
+-    db = collections.Counter()
+-    for i in f.adat_sorok():
+-        if f.cella(i, 'szotar') != 'Thayer' or f.cella(i, 'mezo') != 'forditas_hu':
+-            continue
+-        t = f.cella(i, 'forditas_hu')
+-        for nev, lapgen in (('nevalak', tn.nevalak), ('idezojel', tn.idezojel),
+-                            ('zarojel_szokoz', lambda x: tn._ZAROJEL_SZOKOZ_RX.sub(r'(\1)', x))):
+-            uj, kell = t, lapgen(t)
+-            for s, e, x in reversed(A.szerkesztesek(nev, t)):
+-                uj = uj[:s] + x + uj[e:]
+-                db[nev] += 1
+-            if uj != kell:                      # csak a név szerint kizárt, kétséges helyeken
+-                kizart = re.search(r'Sophocles|Homer| to (?:Xenophon|Aristotle)', t) if nev == 'nevalak' else \
+-                    A._HEBER.search(t) if nev == 'idezojel' else None
+-                assert kizart, (nev, i)
+-                db['kizart ' + nev] += 1
+-            if nev != 'nevalak':
+-                assert [c for c in uj if c.isalnum()] == [c for c in t if c.isalnum()], (nev, i)
+-    assert db['nevalak'] > 600 and db['idezojel'] > 800 and db['zarojel_szokoz'], db
+-    # az elavult és a `teljes` sorok is benne vannak (a próba 53 helye csak az élő szakaszoké)
+-    assert db['kizart nevalak'] == 54 and db['kizart idezojel'] == 2, db
+-
+-
+ def test_n_mappa_ut():
+     with ideiglenes_repo() as g:
+         # BDB-szócikk alakú tartalom: a szótárszűrő átengedné, csak az út ellenőrzése állíthatja meg
+diff --git a/eszkozok/folt_szamlalo.py b/eszkozok/folt_szamlalo.py
+index f327e393e8c53d58f34f1b942ecb0c0bd18d5913..b1c8120a46c4fa2e4abaffc7993d2a6ab367abf2 100644
+--- a/eszkozok/folt_szamlalo.py
++++ b/eszkozok/folt_szamlalo.py
+@@ -15,7 +15,7 @@ de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; a
+ `elavult kivétel: <n>`), mindkettő a záró szám előtt. A kivétel nem nulla: az ok `allapot`-a nem `kesz`, amíg van kivétel.
+ 
+ Használat:
+-    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N] [--nyers]
++    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N]
+     python eszkozok/folt_szamlalo.py --lista
+ 
+ Mit nem mér: a minta az ok jellegzetes alakját keresi; a számláló nem bizonyítja, hogy a forma minden előfordulása
+@@ -83,36 +83,9 @@ def bdb_hu(gy):
+     return {(s[i_st], s[i_sz]): javit(jav, ('BDB', s[i_st], s[i_sz]), s[i_hu]) for s in sorok[1:] if len(s) > i_hu}
+ 
+ 
+-# A Thayer-normalizáló (K39/K42/K46) a MÉRT fa kódjából jön (`<gyoker>/eszkozok/lapgen/bemenet/thayer_normalizalo.py`),
+-# ugyanazzal a `normalizal` függvénnyel és ugyanott, mint a lapgenerátor `thayer_fa`-ja: a B78 UTÁN. `NYERS` (--nyers):
+-# normalizálás nélkül mér. A `NORMALIZALO_ALLAPOT` a mérés jelzősora (a main írja ki a záró szám előtt).
+-NYERS = False
+-NORMALIZALO_ALLAPOT = None
+-NORMALIZALO_UT = os.path.join('eszkozok', 'lapgen', 'bemenet', 'thayer_normalizalo.py')
+-
+-
+-def _normalizalo(gy):
+-    """A mért fa `normalizal` függvénye, vagy None (--nyers, ill. a modul hiányzik); az állapotsort beállítja."""
+-    global NORMALIZALO_ALLAPOT
+-    if NYERS:
+-        NORMALIZALO_ALLAPOT = 'normalizáló: kikapcsolva (--nyers) — nyers mérés'
+-        return None
+-    ut = os.path.join(gy, NORMALIZALO_UT)
+-    if not os.path.isfile(ut):
+-        NORMALIZALO_ALLAPOT = 'normalizáló: nincs (%s hiányzik) — nyers mérés' % NORMALIZALO_UT.replace(os.sep, '/')
+-        return None
+-    spec = importlib.util.spec_from_file_location('thayer_normalizalo_gy', ut)
+-    m = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(m)
+-    NORMALIZALO_ALLAPOT = 'normalizáló: %s' % NORMALIZALO_UT.replace(os.sep, '/')
+-    return m.normalizal
+-
+-
+ def thayer_hu(gy):
+-    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
+-    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
+-    jav = b78(gy)
+-    norm = _normalizalo(gy)
++    """{(strong, 'sz<n>'): a `forditasok.tsv` Thayer `sz<n>` sorainak magyar szövege}. A Thayer javításai a forrásszövegbe
++    olvadtak (F241-KI23.4); a javítótáblában maradt Thayer-sort a lap sem alkalmazza."""
+     sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
+     fej = sorok[0]
+     ki = {}
+@@ -121,8 +94,8 @@ def thayer_hu(gy):
+         if r.get('szotar') != 'Thayer' or not re.match(r'^sz\d+$', r.get('jelentes_szam', '')):
+             continue
+         st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
+-        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
+-        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
++        hu = r.get('forditas_hu') or ''
++        ki[(st, r['jelentes_szam'])] = hu
+     return ki
+ 
+ 
+@@ -334,7 +307,7 @@ def futam_alak(futam):
+ 
+ def heber_nyers_sorrendu_futamok(hu, nyers):
+     """A magyar szöveg ≥2 egységes héber futamai, amelyek betűre egyeznek a nyers angol szakasz egy futamával: a nyers
+-    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a B78 és a normalizáló nem fordította meg). A palindrom
++    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a javítás nem fordította meg). A palindrom
+     futam (az egységek sorrendje megfordítva is ugyanaz: `יום יום`) kimarad, mert a sorrend belőle nem dönthető el.
+     Kimenet: a futam alakja (`futam_alak`), előfordulásonként."""
+     nyers_alakok = {futam_alak(f) for f in heber_futamok(nyers) if len(f) >= 2}
+@@ -937,7 +910,6 @@ def main():
+     ap.add_argument('--gyoker', default=ITT)
+     ap.add_argument('--peldak', type=int, default=0)
+     ap.add_argument('--lista', action='store_true')
+-    ap.add_argument('--nyers', action='store_true', help='a Thayer-szöveget normalizálás nélkül méri')
+     ap.add_argument('--teljes', action='store_true', help='KAROLI-SZOTARI-ALAK: a ragvizsgálat is a teljes táblán fut')
+     a = ap.parse_args()
+     if a.teljes and a.ok != 'KAROLI-SZOTARI-ALAK':
+@@ -946,8 +918,6 @@ def main():
+         for k, f in OKOK.items():
+             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
+         return 0
+-    global NYERS
+-    NYERS = a.nyers
+     gy = os.path.abspath(a.gyoker)
+     nyers = ok_karoli_szotari_alak(gy, teljes=True) if a.teljes else OKOK[a.ok](gy)
+     talalat, kivett, elavult = kivetel_szetvalaszt(nyers, kivetelek(gy, a.ok))
+@@ -956,8 +926,6 @@ def main():
+     elavult = sorted(set(elavult) | set(elavult_b))
+     for t in talalat[:a.peldak]:
+         print('  ' + t)
+-    if NORMALIZALO_ALLAPOT:
+-        print(NORMALIZALO_ALLAPOT)
+     # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
+     print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
+     print('besorolatlan kivétel (a fő értékben marad): %d' % len(besorolatlan))
+diff --git a/eszkozok/lapgen/bemenet/gerinc.py b/eszkozok/lapgen/bemenet/gerinc.py
+index e58d77ddc53900e5c6f7d34c5de1f2865e8781b7..c37df97bf6ef96bb6b2f059c34c1d75203998495 100644
+--- a/eszkozok/lapgen/bemenet/gerinc.py
++++ b/eszkozok/lapgen/bemenet/gerinc.py
+@@ -26,7 +26,6 @@ from lapgen.bemenet.konyvek import b63_konyvek
+ from lapgen.bemenet.nyelv import cimke_cellaalakok
+ from lapgen.bemenet.szavak import b08_tahot
+ from lapgen.bemenet.szotar_javitas import b78_szotar_hu_javitas, nyersjel_hibak
+-from lapgen.bemenet.thayer_normalizalo import normalizal as thayer_normalizal
+ 
+ SZOTAR_BDB = 'BDB'
+ SZOTAR_THAYER = 'Thayer'
+@@ -637,7 +636,6 @@ class Gerinc:
+         írja, a fordítás-állapot ELAVULT tételt kap (kiadási módban BUKÁS). A régi generátor az elavult sort üresnek
+         vette."""
+         szakaszok, elavult = [], set()
+-        jav = b78_szotar_hu_javitas(self._b)
+         for r in sorted(self._thayer_szakaszok().get(strong_kod, []), key=lambda x: int(x['sorszam'])):
+             if r['utvonal'] == _UT_CIM:
+                 continue
+@@ -645,8 +643,7 @@ class Gerinc:
+             f = (forditasok.nyers('Thayer', strong_kod, strong_kod, kulcs, 'forditas_hu')
+                  or forditasok.nyers('Thayer', strong_kod, strong_kod[0] + str(int(strong_kod[1:])), kulcs,
+                                      'forditas_hu'))
+-            hu = jav.javit('Thayer', strong_kod, kulcs, f[0]) if f and f[0] else None
+-            hu = thayer_normalizal(hu)   # K39/K42/K46: a B78 UTÁN (a B78 a nyers szövegre illeszkedik)
++            hu = f[0] if f and f[0] else None   # a javítások a forrásszövegben állnak (F241-KI23.4)
+             if hu and f[1] == 'elavult':
+                 elavult.add(kulcs)
+             angol = ('%s %s' % (r.get('jel') or '', r.get('szoveg') or '')).strip()
+diff --git a/eszkozok/szotari_glossza.py b/eszkozok/szotari_glossza.py
+index 2f626b5d4ad65805d544773ca22c64d26573bb1b..4fa0ac1a71ce7dc30192ecd1dcde2ad9ff69f736 100644
+--- a/eszkozok/szotari_glossza.py
++++ b/eszkozok/szotari_glossza.py
+@@ -320,24 +320,7 @@ def _thayer_cimke_tisztit(g):
+ _THAYER_JELOLO_ELEJE_RX = re.compile(r'(?i)(?:%s)\b' % _THAYER_JELOLO_SZO)
+ 
+ 
+-def _nyers(hu):
+-    """A Thayer-szöveg normalizálás előtti alakja (DT1159, DT-F241tmb): a lapgen normalizálója
+-    (`lapgen.bemenet.thayer_normalizalo.NormalizaltSzoveg`) `nyers` mezőben hordozza; más szövegnél maga a szöveg."""
+-    return getattr(hu, 'nyers', hu)
+-
+-
+-def _normalizalt(hu, g):
+-    """A nyersből kinyert glossza a normalizált szöveg alakjában (a kiválasztás nem változik, csak a normalizáló saját
+-    cseréi látszanak); nem normalizált szövegnél változatlan."""
+-    return hu.reszlet(g) if g and hasattr(hu, 'reszlet') else g
+-
+-
+ def thayer_fej_glossza(hu):
+-    """A normalizált Thayer-szövegnél a kiválasztás a nyers alakból történik (`_nyers`, `_normalizalt`). """
+-    return _normalizalt(hu, _thayer_fej_glossza(_nyers(hu)))
+-
+-
+-def _thayer_fej_glossza(hu):
+     """A Thayer-szócikk fejének magyar meghatározása: a zárójelek nélküli szöveg „:” és „;” határolta első olyan része, amelyben
+     nincs görög vagy héber betű, igehely és nyelvtani/forrásmegjegyzés („átkozott, utálatos, … Isten átka alatt álló”). None,
+     ha a fej csak alakot és forrást közöl."""
+@@ -411,13 +394,6 @@ def _thayer_fej_glossza(hu):
+ 
+ 
+ def thayer_glossza(jel, cimke, hu):
+-    """A normalizált Thayer-szövegnél a kiválasztás a nyers alakból történik (`_nyers`, `_normalizalt`); a jóváhagyott
+-    címke változatlan."""
+-    g = _thayer_glossza(jel, cimke, _nyers(hu))
+-    return g if cimke else _normalizalt(hu, g)
+-
+-
+-def _thayer_glossza(jel, cimke, hu):
+     """A Thayer-szakasz olvasói meghatározása: a jóváhagyott címke, ennek híján a magyar szöveg első tagmondata (mint a
+     BDB-nél), a görög szó előtt elvágva."""
+     g = _idezet_vissza(olvasoi_glossza(jel, cimke, _idezet_rejt(hu)))
+@@ -451,7 +427,7 @@ def _idezett_jelentes(hu):
+ 
+ def thayer_csak_alak(hu):
+     """A meghatározás nélküli Thayer-szakasz kimondott ténye (F187, T5): párhuzamot vagy alakot közöl."""
+-    return 'a szótár csak párhuzamot közöl' if _KLASSZIKUS.search(_nyers(hu) or '') else 'a szótár csak alakot közöl'
++    return 'a szótár csak párhuzamot közöl' if _KLASSZIKUS.search(hu or '') else 'a szótár csak alakot közöl'
+ 
+ 
+ # --- a BDB-glossza első tagmondata példaleírás (F270.B-3, HF-K4; az F269 HF01 szabálya a forrás ismeretében) -------
+diff --git a/eszkozok/teszt_folt_szamlalo.py b/eszkozok/teszt_folt_szamlalo.py
+index 68b0f644f231eb5a68a8b35c4cf54b8a6ef88441..058214a775d655e29f1d37e7d45e818026cc5dd2 100644
+--- a/eszkozok/teszt_folt_szamlalo.py
++++ b/eszkozok/teszt_folt_szamlalo.py
+@@ -4,13 +4,12 @@
+ 
+ Mindegyik szűkítésre van (a) álpozitív eset, amely a szűkítés nélkül találatot adna, és (b) valódi eset, amely továbbra is
+ találat. Szintetikus bemenet: a függvények belső mintáit és segédeit hívja, nem a teljes adaton fut.
+-- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja (az `adat/szotar_hu_javitas.tsv`
+-  sorából), álpozitív az ige-t tartalmazó teljes mondat.
++- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja, álpozitív az ige-t tartalmazó teljes mondat.
+ - OCR (B-jegyzet 2.): maqaf-szóhatár (`_heber_tokenek`), szomszédos pár (`heber_forditott_parok`), egyszeres előtag
+   (`heber_ismeretlen`); valódi: G2288 sz3 `יוּמָת מות`, G1286 `הִפְחִיר`.
+ - NEVALAK (A-jegyzet): `NEVALAK_RX`; valódi: Diodorus, klasszikus Sophocles-hely.
+ - KONYVFELOLDAS (D-jegyzet 2.): `konyvfeloldas_kihagy`; valódi: nem létező hivatkozás.
+-- NORMALIZÁLÓ-BEKÖTÉS: a `thayer_hu` a B78 után normalizál, `--nyers` nem; hiányzó modulnál jelzősor (csonk-normalizálóval).
++- THAYER-OLVASÁS: a `thayer_hu` a forrás szövegét adja (nincs futásidejű normalizálás).
+ 
+ Futtatás: python eszkozok/teszt_folt_szamlalo.py
+ """
+@@ -30,19 +29,13 @@ import folt_szamlalo as FS  # noqa: E402
+ GYOKER = os.path.dirname(ESZKOZOK)
+ 
+ 
+-def _g1941_sz2_regi():
+-    """A B78 javítótábla G1941 sz2 sorának `hibas_alak` mezője (a D19 előtti, csonka szöveg)."""
+-    with open(os.path.join(GYOKER, 'adat', 'szotar_hu_javitas.tsv'), encoding='utf-8') as f:
+-        for s in f:
+-            m = s.rstrip('\n').split('\t')
+-            if len(m) > 3 and m[0] == 'Thayer' and m[1] == 'G1941' and m[2] == 'sz2':
+-                return m[3]
+-    raise AssertionError('a G1941 sz2 javítósor hiányzik')
++# a D19 előtti, csonka G1941 sz2 szöveg (a javítás a Thayer-forrásba olvadt, F241-KI23.4)
++G1941_SZ2_REGI = 'a Septuaginta nagyon gyakran a קָרָא szóra;'
+ 
+ 
+ class SzoraTeszt(unittest.TestCase):
+     def test_regi_g1941_alak_tovabbra_is_talalat(self):
+-        regi = _g1941_sz2_regi()
++        regi = G1941_SZ2_REGI
+         self.assertIsNotNone(FS.SZORA_RX.search(regi), regi)
+ 
+     def test_csonka_elliptikus_alak_talalat(self):
+@@ -134,57 +127,23 @@ class NevalakTeszt(unittest.TestCase):
+             self.assertIsNone(FS.NEVALAK_RX.search(s), s)
+ 
+ 
+-class NormalizaloBekotesTeszt(unittest.TestCase):
+-    """A Thayer-normalizáló bekötése: a `thayer_hu` a B78 UTÁN normalizál, a `--nyers` nem; hiányzó modulnál jelzősor."""
++class ThayerOlvasasTeszt(unittest.TestCase):
++    """A `thayer_hu` a forrás szövegét adja, a B78 meglévő soraival (a Thayer javításai a forrásba olvadtak)."""
+ 
+-    def setUp(self):
+-        import tempfile
+-        self.tmp = tempfile.mkdtemp()
+-        os.makedirs(os.path.join(self.tmp, 'adat'))
+-        with open(os.path.join(self.tmp, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
+-            f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
+-            f.write('Thayer\tG0001\tsz1\tHIBAS alak\n')
+-        with open(os.path.join(self.tmp, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
+-            f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
+-            f.write('Thayer\tG0001\tsz1\tHIBAS\tJAVITOTT\n')
+-        self.lattott = []
+-        self.regi = (FS.NYERS, FS._normalizalo)
+-        FS.NYERS = False
+-
+-        def csonk(gy):
+-            if FS.NYERS:
+-                return None
+-            def normalizal(t):
+-                self.lattott.append(t)
+-                return t.replace('JAVITOTT', 'NORMALIZALT')
+-            return normalizal
+-        FS._normalizalo = csonk
+-
+-    def tearDown(self):
++    def test_forrasszoveg_valtozatlan(self):
+         import shutil
+-        FS.NYERS, FS._normalizalo = self.regi
+-        shutil.rmtree(self.tmp, ignore_errors=True)
+-
+-    def test_b78_utan_normalizal(self):
+-        ki = FS.thayer_hu(self.tmp)
+-        self.assertEqual(ki[('G0001', 'sz1')], 'NORMALIZALT alak')
+-        self.assertEqual(self.lattott, ['JAVITOTT alak'])   # a normalizáló a B78 UTÁNI szöveget kapta
+-
+-    def test_nyers_nem_normalizal(self):
+-        FS.NYERS = True
+-        ki = FS.thayer_hu(self.tmp)
+-        self.assertEqual(ki[('G0001', 'sz1')], 'JAVITOTT alak')
+-        self.assertEqual(self.lattott, [])
+-
+-    def test_hianyzo_modul_jelzosor_es_nyers_meres(self):
+-        import subprocess
+-        FS._normalizalo = self.regi[1]
+-        ki = subprocess.run([sys.executable, os.path.join(ESZKOZOK, 'folt_szamlalo.py'), '--ok', 'THAYER-NEVALAK-ANGOL',
+-                             '--gyoker', self.tmp], capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
+-        jel = 'normalizáló: nincs (eszkozok/lapgen/bemenet/thayer_normalizalo.py hiányzik) — nyers mérés'
+-        self.assertIn(jel, ki)
+-        self.assertEqual([s for s in ki if s.strip()][-1], '0')
+-        self.assertTrue(ki.index(jel) < ki.index('THAYER-NEVALAK-ANGOL: 0'))
++        import tempfile
++        d = tempfile.mkdtemp()
++        try:
++            os.makedirs(os.path.join(d, 'adat'))
++            with open(os.path.join(d, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
++                f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
++                f.write('Thayer\tG0001\tsz1\tAeschylus \'x\' alak\n')
++            with open(os.path.join(d, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
++                f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
++            self.assertEqual(FS.thayer_hu(d)[('G0001', 'sz1')], "Aeschylus 'x' alak")
++        finally:
++            shutil.rmtree(d, ignore_errors=True)
+ 
+ 
+ class KonyvfeloldasTeszt(unittest.TestCase):
+@@ -467,8 +426,8 @@ class OcrItteletTeszt(unittest.TestCase):
+                   'G0918 sz2: ismeretlen טלמי'):
+             self.assertNotIn(k, ki)
+         self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
+-        # T4: a normalizáló `heber_sorrend` lépése megfordítja a nyers sorrendű futamot (G2476 sz6), a B78 a pontokkal határosat
+-        # (G1909 sz41); a `futam` részmérés ezért már egyiket sem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket
++        # T4: a forrásszövegben a héber futam sorrendje javított (G2476 sz6, G1909 sz41; a Thayer-csere, F241-KI23.4),
++        # ezért a `futam` részmérés egyiket sem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket
+         self.assertNotIn('G2476 sz6: futam נצב עמד קום', ki)
+         self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
+         self.assertEqual(ki, [])
+diff --git a/naplok/BEOLVASZTAS/thayer/valtozaslista.py b/naplok/BEOLVASZTAS/thayer/valtozaslista.py
+index a7d2f23b4a47949111eaad249228988618fb75d2..c4f1aaf4ebb337f15df4ff48dd3068ede89cd0df 100644
+--- a/naplok/BEOLVASZTAS/thayer/valtozaslista.py
++++ b/naplok/BEOLVASZTAS/thayer/valtozaslista.py
+@@ -35,7 +35,8 @@ sys.dont_write_bytecode = True
+ ITT = os.path.dirname(os.path.abspath(__file__))
+ GYOKER = os.path.dirname(os.path.dirname(os.path.dirname(ITT)))
+ sys.path[:0] = [ITT, os.path.join(GYOKER, 'naplok', 'THAYER_DONTESEK'), os.path.join(GYOKER, 'eszkozok'),
+-                os.path.join(GYOKER, 'eszkozok', 'beolvaszto')]
++                os.path.join(GYOKER, 'eszkozok', 'beolvaszto'),
++                os.path.join(GYOKER, 'archivum', 'thayer_normalizalo')]
+ 
+ import alaki_szabalyok as A  # noqa: E402
+ import beolvaszt as B  # noqa: E402
+diff --git a/naplok/THAYER_DONTESEK/keszit.py b/naplok/THAYER_DONTESEK/keszit.py
+index 52bb681316f1b985e6f52e2c26bef5a6153fc041..30c806a4be97a42378e034981f3f08d6b8651610 100644
+--- a/naplok/THAYER_DONTESEK/keszit.py
++++ b/naplok/THAYER_DONTESEK/keszit.py
+@@ -23,7 +23,7 @@ sys.dont_write_bytecode = True
+ 
+ ITT = os.path.dirname(os.path.abspath(__file__))
+ GYOKER = os.path.dirname(os.path.dirname(ITT))
+-sys.path[:0] = [ITT, os.path.join(GYOKER, 'eszkozok'), os.path.join(GYOKER, 'eszkozok', 'beolvaszto')]
++sys.path[:0] = [ITT, os.path.join(GYOKER, 'eszkozok'), os.path.join(GYOKER, 'eszkozok', 'beolvaszto'), os.path.join(GYOKER, 'archivum', 'thayer_normalizalo')]
+ 
+ import beolvaszt as B  # noqa: E402
+ import mer_modszer as M  # noqa: E402
+-- 
+2.50.0
+

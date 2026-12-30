@@ -2,7 +2,8 @@
 
 Közös modell a „Döntési út” szakaszhoz és a kizárt versek mellékletéhez: mindkettő ebből számol, ezért a számaik
 egyeznek. Minden vers egyszer számít: a motívum versei, a csoportosan kizárt versek, az egyenként elutasított
-versek és a döntésre váró versek egymást kizáró halmazok.
+versek és a döntésre váró versek egymást kizáró halmazok. A teljesség-mérés döntés nélkül maradt versei
+(`lapgen.dontetlen`) is döntésre váróként számítanak (`dontetlen`).
 
 A kapu (`kapu`) a modellen fut, nem a kiírt szövegen: a számok összeadódnak, a csoportos okok verslistája
 igazolja a versszámot, egy vers sem áll kétszer, és a motívum verse nem áll a kizártak között.
@@ -15,7 +16,8 @@ from lapgen import bemenet, konfig
 from lapgen.bemenet import dontes as dontes_be
 from lapgen.bemenet.dontes import Dontes
 from lapgen.bemenet.konyvek import b63_konyvek
-from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, idezet, prov, proza
+from lapgen.dontetlen import dontes_nelkul, hivatkozott_tagok
+from lapgen.szoveg import Igehely, Kulcs, Lathato, Proveniencia, Strong, idezet, prov, proza
 
 
 class KapuHiba(bemenet.BemenetHiba):
@@ -36,7 +38,7 @@ def adatallitas(igazolt, szakasz, tabla, allitas, *ertekek):
 _HTML_JELEK = ('<', '>', '&')
 
 
-def html_ben(burkolo):
+def html_ben(burkolo):  # ok: #729
     """Kapu a HTML-jelölésű (lenyíló) blokkba kerülő kézi szövegre és idézetre: `<`, `>` vagy `&` jel nem állhat
     benne. A generátor a szöveget nem írja át, így át sem kódolja: az ilyen szöveg a forrásban javítandó."""
     if burkolo is not None and any(jel in burkolo.ertek for jel in _HTML_JELEK):
@@ -69,6 +71,8 @@ class Kereses:
     kulcs: Kulcs
     versszam: int
     forrassor: Proveniencia
+    strongok: Tuple[Strong, ...] = ()   # a szótári keresés szavai, ha eltérnek az 1.2 listájától (DT-F241dnm, #27)
+    forrasok: Tuple[Kulcs, ...] = ()    # a mérés forrásainak B-azonosítói (a mellékletben olvasói névvel; #56)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -90,6 +94,35 @@ class Vizsgalat:
                                                             # (csak igazolt taglistánál; F269, HF02)
     bent_kodok: frozenset = frozenset()         # a motívum versei döntésnapló-kódként (a nem csoportos sor súlyához,
                                                 # F241-K25: a `bent_versek` lap-alakja nem vethető össze a sor verseivel)
+    fedetlen: Tuple[Tuple[Igehely, Tuple[Igehely, ...], Optional[Strong]], ...] = ()   # a sorok azon versei, amelyeket az
+                                                # 1.2 tábla egyik keresése sem hoz: (a sor igehelye, a versek, a csoport
+                                                # kulcsszava, ha a csoportlista blokkja egy szó; DT-F241dnz)
+    dontetlen: int = 0                          # a teljesség-mérés döntés nélkül maradt versei (F241-KI23.26)
+
+
+_BLOKK_SZO_RX = re.compile(r'([HG]\d{4}[a-z]?)(?:/.*)?$')
+
+
+def _fedetlen(jeloltek, donteses, lista, keresesek, bent):
+    """A `Vizsgalat.fedetlen` mezője: soronként azok a versek, amelyeket a teljesség-mérés egyik keresése és egyik
+    kereszthivatkozás sem hoz (a motívum versei nélkül). Mérés nélkül üres."""
+    if keresesek is None:
+        return ()
+    hozott = set(bent).union(*(k.versek for k in keresesek))
+    hozott.update(v for j in jeloltek if j.ajanlas for v in dontes_be.tartomany_versei(j.igehely.kod))
+    ki = []
+    for j in jeloltek:
+        if j.dontes not in donteses or j.ajanlas:
+            continue
+        versek, szo = dontes_be.tartomany_versei(j.igehely.kod), None
+        if j.csoport_versszam is not None:
+            if lista is None or j.lista_blokk is None:
+                continue
+            versek, szo = lista.tagok(j.lista_oszlop, j.lista_blokk, j.lista_halo), _BLOKK_SZO_RX.match(j.lista_blokk)
+        kint = tuple(dontes_be.vers_igehely(v) for v in versek if v not in hozott)
+        if kint:
+            ki.append((j.igehely, kint, Strong(szo.group(1)) if szo else None))
+    return tuple(ki)
 
 
 def _tobbverses(kod):
@@ -131,6 +164,8 @@ def szamit(korny):
     mai_strongok = frozenset(strong.kod for sor in sorok for strong in sor.strongok)
     keresesek = dontes_be.b05_teljesseg(b, motivum, mai_strongok)
     lista = dontes_be.b06_csoportlista(b, motivum)
+    # az 1.2 „A motívum szavai” sora: a hordozó elemek Strong-részei (DT-F241dno, 5.)
+    lanc = frozenset(r.kod for sor in sorok for r in sor.gerinc_reszek if isinstance(r, Strong))
     donteses = (Dontes.ELUTASITVA, Dontes.NYITVA)
 
     bent = []
@@ -198,6 +233,12 @@ def szamit(korny):
             ok_szerint[ok.cimke.ertek] = ok
             egyen_versek.setdefault(ok.cimke.ertek, []).append(vers)
     n_egyen = sum(len(vv) for vv in egyen_versek.values())
+    dontetlen = len(dontes_nelkul(
+        None if keresesek is None else frozenset().union(*(k.versek for k in keresesek)),
+        [s.igehely.kod for s in sorok] + [j.igehely.kod for j in jeloltek],
+        hivatkozott_tagok(() if lista is None else lista.sorok(),
+                          ((j.lista_oszlop, j.lista_blokk, j.lista_halo) for j in jeloltek)),
+        dontes_be.tartomany_versei))
 
     def peldak(kulcs):
         ki = []
@@ -211,16 +252,19 @@ def szamit(korny):
     return Vizsgalat(
         bent=len(bent), helyek=len(sorok), tobbverses=sum(1 for sor in sorok if _tobbverses(sor.igehely.kod)),
         csoport=csoport, egyen=n_egyen, nyitva=nyitva,
-        osszes=len(bent) + n_egyen + csoport + nyitva, ajanlas=ajanlas,
+        osszes=len(bent) + n_egyen + csoport + nyitva + dontetlen, ajanlas=ajanlas, dontetlen=dontetlen,
         bent_versek=tuple(konyvek.lap_igehely(dontes_be.vers_igehely(v)) for v in bent),
         csoport_okok=tuple(_okcsoport(ok_szerint[k], n, csoport_tagok[k], konyvek, peldak(k))
                            for k, n in sorted(csoport_db.items(), key=lambda x: (-x[1], x[0]))),
         egyen_okok=tuple(_okcsoport(ok_szerint[k], len(vv), vv, konyvek)
                          for k, vv in sorted(egyen_versek.items(), key=lambda x: (-len(x[1]), x[0]))),
         keresesek=None if keresesek is None else tuple(
-            Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor)) for k in keresesek),
+            Kereses(k.kulcs, k.versszam, prov('{}', k.forrassor),
+                    k.strongok if k.strongok and {s.kod for s in k.strongok} != lanc else (), k.forrasok)
+            for k in keresesek),
         csoport_egyedi=tuple((egyedi_hely[kod], n) for kod, (n, _tagok) in egyedi.items()),
-        csoport_elso=tuple(elso_tag.values()), bent_kodok=bent_halmaz)
+        csoport_elso=tuple(elso_tag.values()), bent_kodok=bent_halmaz,
+        fedetlen=_fedetlen(jeloltek, donteses, lista, keresesek, bent))
 
 
 def kapu(v):
@@ -242,7 +286,7 @@ def kapu(v):
     if not 0 <= v.tobbverses <= v.helyek:
         raise KapuHiba('a vizsgálat számai nem egyeznek: a több verses helyek száma (%d) nem fér a helyek számába (%d)'
                        % (v.tobbverses, v.helyek))
-    if len(v.bent_versek) != v.bent or v.bent + v.csoport + v.egyen + v.nyitva != v.osszes:
-        raise KapuHiba('a vizsgálat számai nem egyeznek: %d + %d + %d + %d nem %d'
-                       % (v.bent, v.csoport, v.egyen, v.nyitva, v.osszes))
+    if len(v.bent_versek) != v.bent or v.bent + v.csoport + v.egyen + v.nyitva + v.dontetlen != v.osszes:
+        raise KapuHiba('a vizsgálat számai nem egyeznek: %d + %d + %d + %d + %d nem %d'
+                       % (v.bent, v.csoport, v.egyen, v.nyitva, v.dontetlen, v.osszes))
     return v

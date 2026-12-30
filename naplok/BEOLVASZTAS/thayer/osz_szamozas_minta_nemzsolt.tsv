@@ -1,0 +1,43 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/osz_szamozas.py — kézzel nem szerkesztendő
+# scope=adat/thayer_vers_jelentes.tsv ÓSZ-sorai | forras=Karoli_versmegfeleltetes.tsv, ures_igazolt.tsv, LXX_OS, thayer_szakaszok.tsv, forditasok.tsv | ts=2026-12-23
+strong	sorszam	thayer_szam	mai_karoli_vers	uj_karoli_vers	rend	eredmeny	indok
+G1988	5	Jer 36:26	Jer 36:26	Jer 29:26	lxx	jo	felügyelők (LXX Jer 36 = Károli 29)
+G4471	2	Jer 38:15	Jer 38:15	Jer 31:15	lxx	jo	Rámában sírás (Mt 2:18 idézete)
+G5537	13	Jer 33:2	Jer 33:2	Jer 26:2	lxx	jo	az Úr parancsa a prófétának
+G5578	15	Jer 33:16	Jer 33:16	Jer 26:16	lxx	jo	próféták elleni eljárás (26:16)
+G3722	4	Jer 33:5	Jer 33:5	Jer 26:5	lxx	jo	jó reggel küldém
+G0753	2	Ézs 3:3	Ézs 3:3	Ézs 3:4	heber=lxx=angol	jo	ügyes mester a felsoroltak közt
+G3886	9	Jer 27:15	Jer 27:15	Jer 50:15	lxx	jo	kezét adta (Babilon ellen)
+G2555	5	Péld 12:4	Péld 12:4	Péld 12:3	heber=lxx=angol	jo	megszégyenítő asszony
+G0026	2	Préd 9:1	Préd 9:1	Préd 9:3	heber=lxx=angol	jo	szeretet is, gyűlölet is
+G3749	5	Jer 39:14	Jer 39:14	Jer 32:14	lxx	jo	cserépedény
+G4750	58	Józs 19:48	Józs 19:48	Józs 19:47	lxx	jo	fegyver élére (a görög számozás verse)
+G5537	14	Jer 36:23	Jer 36:23	Jer 29:23	lxx	jo	nem parancsoltam nékik (29:23)
+G1705	4	Jer 38:14	Jer 38:14	Jer 31:14	lxx	jo	megelégítem a papok lelkét
+G1096	142	1Kir 20:3	1Kir 20:3	1Kir 21:3	lxx	jo	Isten őrizzen (mé genoito)
+G4876	6	Préd 2:14	Préd 2:14	Préd 2:15	heber=lxx=angol	jo	ugyanazon egy végök
+G5587	3	Préd 10:11	Préd 10:11	Préd 10:8	heber=lxx=angol	jo	kígyó varázslása
+G4160	276	2Krón 14:3	2Krón 14:3	2Krón 14:4	heber=lxx	jo	cselekedjék a törvényt
+G4087	5	Jer 44:15	Jer 44:15	Jer 37:15	lxx	jo	megharaguvának Jeremiásra
+G2386	4	Jer 40:6	Jer 40:6	Jer 33:6	lxx	jo	orvosság
+G5106	2	Ézs 3:10	Ézs 3:10	Ézs 3:11	heber=lxx=angol	jo	mondjátok az igaznak (toinün)
+G2364	12	Jer 26:19	Jer 26:19	Jer 46:19	lxx	jo	Égyiptom leánya
+G3598	76	Hós 14:9	Hós 14:9	Hós 14:10	angol	jo	az Úrnak útai
+G5485	3	Préd 10:12	Préd 10:12	Préd 10:9	heber=lxx=angol	jo	kedves beszéd
+G4556	2	2Móz 36:17	2Móz 36:17	2Móz 39:10	lxx	jo	szárdiusz
+G3893	4	Jer 51:3	Jer 51:3	Jer 44:3	lxx	jo	felingereljenek
+G3831	3	Hós 2:11	Hós 2:11	Hós 2:10	angol	jo	ünnep megszüntetése
+G5578	14	Jer 33:11	Jer 33:11	Jer 26:11	lxx	jo	halálra méltó próféta
+G5421	3	Jer 48:7	Jer 48:7	Jer 41:7	lxx	jo	a holtak az árokba
+G4317	8	Jer 26:3	Jer 26:3	Jer 46:3	lxx	jo	harcra induljatok
+G1510	484	Jer 38:1	Jer 38:1	Jer 31:1	lxx	jo	Istene leszek (2Kor 6:18)
+G2936	9	Préd 12:1	Préd 12:1	Préd 12:3	heber=lxx=angol	jo	Teremtődről
+G2476	54	Jer 39:9	Jer 39:9	Jer 32:9	lxx	jo	kifizettem (megmértem) a pénzt
+G1487	255	1Kir 21:23	1Kir 21:23	1Kir 20:23	lxx	jo	eskü-forma a hegyek isteneinél
+G3961	5	Jer 31:33	Jer 31:33	Jer 48:33	lxx	jo	nem sajtolnak (taposás)
+G4618	4	Jer 26:21	Jer 26:21	Jer 46:21	lxx	jo	hízlalt borjúk
+G3142	22	2Móz 38:26	2Móz 38:26	2Móz 38:8	lxx	jo	gyülekezet sátora
+G3860	62	Jer 33:24	Jer 33:24	Jer 26:24	lxx	jo	ne adják a nép kezébe
+G3608	5	Hós 2:5	Hós 2:5	Hós 2:4	angol	jo	lenemet
+G3844	79	1Kir 20:1	1Kir 20:1	1Kir 21:1	lxx	jo	a háza mellett
+G0613	9	Jer 39:17	Jer 39:17	Jer 32:17	lxx	jo	semmi sincs lehetetlen (elrejtve)

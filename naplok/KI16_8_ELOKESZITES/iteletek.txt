@@ -1,0 +1,362 @@
+# azonosító | típus | ítélet | külön források | indok      (a típus: t = tény, k = a szócikk közlése a saját eljárásáról, o = olvasat, nem ténybeli)
+# A versek Károli-sorát (és a TV jelnél a héber vagy görög sorát) a keszit.py teszi hozzá a mondat igehelyeiből.
+HM001|o|-||a motívum tárgyának megnevezése
+HM002|t|igaz|MK|a hat szó az 1Móz 3–9-ben: H0779, H0127, H6093, H2403, H2555, H7843 (meres.py); a motivumok.tsv kritériumával egyezik
+HM003|t|igaz|TV|az átok igéje a 3:14, 3:17, 4:11 és 5:29 versben áll
+HM004|t|igaz|TV|H7843 a 6:12-ben kétszer, a 6:13-ban egyszer; az idézet egyezik
+HM005|t|igaz||az idézet egyezik
+HM006|t|igaz|T:H0779|az árar a 8:21 után: 9:25, 12:3, 27:29, 49:7; egyik sem a földre
+HM007|k|igaz||a „Vitatott pontok” ugyanezt mondja
+HM008|t|igaz|E|49 sor, 56 vers; 23 + 20 + 6
+HM009|t|igaz|TV|a felsorolt helyek szavai a versekben állnak; a hat tematikus helyet a Kivonat 4. bekezdése külön kimondja
+HM010|k|igaz|J*|minden lánc-szavas vers döntése megvan (jeloltek.tsv)
+HM011|t|igaz|TV|H2555+H8085: Ézs 60:18, Jer 6:7, 51:46, Hab 1:2; az Ézs 60:18 az első fajta tagadva
+HM012|t|igaz|J:5Móz 27:15-26;J:1Kir 13:34;J:2Kir 17:22-23|elutasítva mindhárom
+HM013|t|igaz|TVM:1Kir 13:34;TVM:2Kir 17:23;KV:1Kir 13:34;KV:2Kir 17:23|H0127 az 1Kir 13:34-ben és a 2Kir 17:23-ban
+HM014|t|igaz|TV|az Ez 12:19 kiüresedő „földje” a H0776; a mondat a lánc képéről szól, a szót nem nevezi meg
+HM015|t|igaz|E|hat sor gerinc_elem-e „tematikus:”
+HM016|t|igaz|TV|H0423 az Ézs 24:6-ban és a Jer 23:10-ben; az idézetek egyeznek
+HM017|t|igaz|E|49 sor; a három csoport a szerző rendezése
+HM018|t|igaz|E|23 genezisi sor
+HM019|t|igaz|E|20 ószövetségi sor
+HM020|t|igaz|E|6 újszövetségi sor
+HM021|t|igaz|E|hat tartomány-sor
+HM022|k|igaz||a tartomány szabálya: DT746
+HM023|t|igaz|TV|a γῆ (G1093) a 6:7-ben áll, a 6:8-ban nincs
+HM024|t|igaz||a 3:13 kettősponttal zárul, a 3:14 „Hogy”-gyal folytatja
+HM025|t|hamis|TV|az 1:2 ponttal zárul („azt mondja az Úr.”), az 1:3 új mondat, saját „azt mondja az Úr” zárással
+HM026|t|igaz|J:5Móz 28:18;J:5Móz 28:16-17;J:5Móz 28:19;J:Róm 8:20;J:Róm 8:22|a szomszédos versek külön, elutasított sorok
+HM027|t|igaz|J:5Móz 28:16-17;J:5Móz 28:19;J:Róm 8:20;J:Róm 8:22|elutasítva
+HM028|t|igaz|B:H0779:3;B:H0779:4;B:H0779:5;B:H0779:6|Qal, Nif'ál, Pi'él, Hof'ál szakasz
+HM029|t|igaz|TV;B:H0779:3|„Passive participle אָרוּר, chiefly as exclamation, || בָּרוּךְ Gen 3:14, 17; 4:11”
+HM030|t|igaz|B:H0779:5|Pi'él: „curse, lay under a curse Gen 5:29”; a motívum többi árar-helye Qal
+HM031|o|-||értelmezés
+HM032|t|igaz|T:H0779|52 vers; a 3:14 (a kígyó átka) a „lánc szerkezetében” fordulat alá esik
+HM033|t|igaz|T:H0779;J:5Móz 27:15-26;J:5Móz 28:18|a törvény átkai közül H0779+H0127 csak az 5Móz 28:18-ban
+HM034|t|igaz|T:H0127|12 vers a 3:17–8:21 között, és a 12:3
+HM035|t|igaz|E|strong=H0127: kilenc genezisi sor; a 4:10-11 és a 12:3 H0779, az 5:29 H6093
+HM036|t|igaz|B:H0127:3;B:H0127:5;B:H0127:6;BV:H0127|1.: 3:17, 23; 4:12; 8:21 · 3.: 3:19 · 4.: 4:14; 6:7; 7:4, 23
+HM037|t|igaz|TV|H0776 mindhárom versben, H0127 egyikben sem
+HM038|t|igaz|T:H0127|211 vers
+HM039|t|igaz|T:H6093;B:H6093:2|három vers; a szócikk mindhármat idézi
+HM040|t|igaz|E|mindhárom vers előfordulás-sor
+HM041|t|igaz|TV|5:29: H6093, H0127, H0779
+HM042|o|-||bevezető mondat
+HM043|t|igaz|B:H2555:2|a szócikk egyetlen tagolatlan szakasz; „absolute Gen 6:11 +”
+HM044|t|igaz|B:H7843:8;B:H7843:9;B:H7843:10;BV:H7843|Hif'íl 1.: Mal 3:11 · Hif'íl 2.: 6:12, Zsolt 14:1 = 53:2
+HM045|t|igaz|TV|H7843 a 6:11, 6:12, 6:13 és 6:17 versben; az „egymásba fordul” olvasat
+HM046|t|igaz|TV;T:H2555|a két szókapcsolat a prófétáknál megvan; a Genezisben H8085 nem áll a H2555 mellett
+HM047|t|igaz|L:genesis:1Móz 3:14;L:genesis:1Móz 3:17;L:genesis:1Móz 4:11;Y:G1944:2|ἐπικατάρατος mindhárom versben; „only in Biblical and ecclesiastical use … lying under God's curse”
+HM048|t|igaz|L:deuteronomy:5Móz 21:23;TV|a görög Ószövetségben κεκατηραμένος, Pálnál ἐπικατάρατος
+HM049|t|igaz|Y:G1311:3|„to change for the worse, to corrupt … τήν γῆν, i. e. the men that inhabit the earth, Rev 11:18”
+HM050|t|igaz|Y:G5356:3;TV|„corruption, destruction, perishing … Rom 8:21”
+HM051|t|igaz|E|a karoli_szo mezők szerint
+HM052|t|igaz|TV|a 8:21 igéje H7043
+HM053|t|igaz|TV|a négy vers Károli-szava egyezik, mind H7843
+HM054|t|igaz|E|a karoli_szo mezők és a versek szerint
+HM055|t|igaz|TV|a három vers Károli-szava egyezik, mind H6093
+HM056|t|nem eldönthető||a négy réteg zsidó eredetére a repóban nincs lekérdezhető forrás (közismert, `manual`)
+HM057|k|igaz|SAB|a projekt saját meghatározása (gyorsreferencia)
+HM058|o|-||a szerző rendezése
+HM059|t|igaz||a négy vers alanya: kígyó, föld, Kain, „minden test”
+HM060|t|igaz|TV|a 6:11–13 földje H0776
+HM061|t|vitatott||az „egy nemzedék” külön fokozatát a 6:11 nem nevezi meg; olvasat (Codex K37)
+HM062|t|vitatott||a három kép sorrendje megvan, a bűn állapotváltozása olvasat (Codex K38)
+HM063|t|igaz|KV:1Móz 3:17;KV:1Móz 4:12;KV:1Móz 6:12|a versek a következmény kiterjedését mondják, öröklődést nem
+HM064|t|igaz|TV|H7843: 6:11 egyszer, 6:12 kétszer, 6:13 egyszer
+HM065|k|igaz||a Drash második tétele megvan
+HM066|t|igaz|TV|H7843 a 9:11-ben tagadva
+HM067|o|-||bevezető mondat
+HM068|t|igaz|TV|H0779, H0127, H6093 egy versben
+HM069|t|igaz|TV|8:21: H7043, nem H0779; a szív gonoszsága (H7451) mindkét versben
+HM070|t|igaz|TV|12:3: H0779 és H1288; 9:25 átok, 9:26 áldás
+HM071|t|igaz|TV;T:H1863;T:H4229|H6975+H1863 csak 3:18 és Hós 10:8; H4229+H0127 csak 6:7, 7:4, 7:23
+HM072|t|hamis|TV|a megtelés igéje (H4390) három helyen áll (7:23, 8:17, 28:16); az Ez 12:19-ben főnév (H4393), és a föld nem megtelik, hanem kiüresedik (Codex K46, két olvasó)
+HM073|t|igaz|TV;L:genesis:1Móz 6:11|G5351 a Jel 19:2-ben; ἐφθάρη a görög 6:11-ben
+HM074|t|igaz|TV|az idézet egyezik; G5356 a 8:21-ben
+HM075|k|igaz||a „8:21 hatóköre” pont a Róm 8:21-re érvként hivatkozik
+HM076|t|igaz|TV;L:genesis:1Móz 3:17;L:genesis:1Móz 3:18|ἀκάνθας καὶ τριβόλους, γῆ
+HM077|t|igaz||a 3:13 idézetének forrása az 5Móz 21:23; a 3:14 „Ábrahám áldása”
+HM078|t|igaz|TV|G1311 és G5351 a γῆ szóval; az idézet egyezik
+HM079|o|-||bevezető mondat
+HM080|o|-||tétel
+HM081|t|igaz||az idézet egyezik
+HM082|o|-||tétel
+HM083|t|igaz|TV|H7843 mindkét versben; a második tagmondat olvasat
+HM084|t|igaz|TV|G1311 kétszer a versben
+HM085|o|-||tétel
+HM086|t|igaz||a két hely szövege szerint
+HM087|k|igaz||maga mondja ki, hogy értelmezés
+HM088|t|igaz|TV|H0779 mind a négy versben
+HM089|t|igaz|E;T:H0779;TV|az előfordulás-sorok árar-helyei: 3:14, 3:17, 4:11, 5:29, 12:3, 5Móz 28:18; egyik sem visszavonás
+HM090|t|igaz|TV|H1288 és H0779 a 12:3-ban
+HM091|k|igaz||a „Vitatott pontok” ugyanezt mondja
+HM092|k|igaz||két olvasat következik
+HM093|o|-||az egyik olvasat leírása
+HM094|o|-||a másik olvasat leírása
+HM095|t|igaz|TV|H7043 a 8:21-ben; Róm 8:21 φθορά
+HM096|t|igaz|T:H0779|9:25, 12:3, 27:29, 49:7: egyik sem a földre
+HM097|k|igaz||a pont nem dönt
+HM098|o|-||olvasat
+HM099|t|igaz|J*|a Róm 5:12-21 nem előfordulás-sor
+HM100|t|nem eldönthető||szakirodalmi állítás ellenőrzött forrás nélkül (proveniencia: manual)
+HM101|k|igaz||kimondja, hogy nem vizsgálta
+HM102|k|igaz||a pont nem dönt
+HM103|k|igaz|N|három háló
+HM104|t|igaz|N;T:H7451;T:H0056;T:H0423|ma is 1392 vers, ugyanaz a lista
+HM105|t|vitatott|N;A|a rögzített mérésre igaz (412); a mai szótövező táblán ugyanez a keresés 404 verset ad: nyolc vers, köztük az 1Móz 6:11 és 6:13, „erőszakoskodás”, „erőszakosság” alakon kiesik
+HM106|t|vitatott|N;BVH;YVH|a rögzített mérésre igaz (1073); a mai adaton 1075: új az 1Sám 26:19, Jer 12:13, Jer 16:10, Júd 1:10, Ézs 24:4, kiesett az 1Móz 24:11, 1Sám 24:4, Ézs 16:10
+HM107|k|igaz||az eljárás leírása
+HM108|k|igaz||az eljárás leírása
+HM109|t|igaz|J*|nyitott előfordulás-jelölt nincs
+HM110|t|hamis|J:1Kir 7:46;J:1Kir 8:36;J:1Krón 12:17;J:1Krón 20:1;BL|az adat 575: 173 + 255 + 36 + 111 (jeloltek.tsv és a blokklista); az 577-ből a Jóel 1:10 és a Sir 2:8 a 745ea3908 commitban kikerült, ugyanott, ahol az 573-ból 571 lett; a 42 és a három hely igaz
+HM111|t|igaz|TV;N|H7451, H0056, H0423 az öt helyen; a Jel 22:3 a Károli-hálóban áll
+HM112|k|igaz|HH|a határ-ellenőrzés naplója
+HM113|t|igaz|J:Jer 51:25;J:Hab 2:8;J:Hab 2:17;J:Jón 3:8;J:5Móz 27:15-26;J:Jer 17:5;J:Mt 15:19;J:Mk 7:21-23|DT685: tizenegy sor; a mondat a csoportokat példázza
+HM114|t|igaz|J:5Móz 28:18;J:Róm 8:21|DT685 (K10)
+HM115|t|igaz|TV;J:1Móz 4:2-3;J:1Móz 9:20|DT744
+HM116|t|igaz|HT|az első mérés Strong-listájában H7043 és H7451 is áll
+HM117|t|hamis|J:1Kir 1:52;J:1Kir 2:8;BL|571, nem 573; a 71 igaz (#1349, jóváhagyva: DT-F241kpa)
+HM118|t|igaz|TV|H7451 a 6:5-ben, H0127 a 8:21-ben
+HM119|k|igaz|MK|a negatív kritérium szerint
+HM120|t|igaz|TVM:Róm 8:21;TVM:Gal 3:13;TVM:Zsid 6:8;TVM:Jel 11:18;TVM:Jel 19:2|G5356, G1944+G2671, G2671, G1311, G5351: mind az öt helyen a TR-ben és a kritikai kiadásokban
+HM121|t|igaz|TV;Y:G2652:2|TAGNT: κατάθεμα minden kiadásban, a TR-ben is; Thayer: κατανάθεμα „Rev 22:3 Rec.”
+HM122|t|igaz|TV;Y:G1944:2;J:Ján 7:49|TAGNT: ἐπάρατοί a TR nélkül; Thayer: „Joh 7:49 R G”
+HM123|t|igaz|TV|H0127 mind a négy versben; H6440 az 1Kir 13:34-ben és az Ámós 9:8-ban a földhöz, a 2Kir 17:23-ban Istenhez tartozik
+HM124|k|igaz|J:1Kir 13:34;J:1Kir 14:15-16;J:2Kir 17:22-23|elutasítva
+HM125|k|igaz||nyitott kérdés
+HM126|t|igaz|TV|H0776 + H1818 a 16:18-ban, H0127 a 31:38-ban
+HM127|k|igaz|J:Jób 16:18;J:Jób 31:38|a kizárás indoka szerint
+HM128|t|igaz|TV;T:H7093;J:Ez 7:2;J:Ez 7:6;J:Ámós 8:2|H7093 mind a négy versben, H0127 csak az Ez 7:2-ben
+HM129|k|igaz||nyitott kérdés
+HM130|t|vitatott||a bálványszolgálat a 4:8-ból igaz; hogy minden címzett nem zsidó, abból nem következik (Codex K132)
+HM131|t|igaz||az idézetek egyeznek; a három olvasat leírás
+HM132|k|igaz||a pont nem dönt
+HK001|t|igaz||az idézet egyezik
+HK002|t|igaz|T:H0779|az első vers a 3:14
+HK003|t|igaz|T:H6093|az első vers a 3:16
+HK004|t|igaz|T:H6093|három vers
+HK005|t|igaz||az idézet egyezik
+HK006|t|igaz|TV|H0779+H0127+H6093 együtt először itt
+HK007|t|igaz||az idézet egyezik
+HK008|t|igaz|T:H1863;TV;L:genesis:1Móz 3:18|két vers
+HK009|t|igaz||az idézet egyezik
+HK010|t|vitatott|B:H0127:5|az anyag igaz; hogy az átok az élet végét is érinti, olvasat (Codex K86)
+HK011|t|igaz||az idézet egyezik
+HK012|t|igaz||3:17 és 3:23
+HK013|t|igaz|T:H2403|az első vers a 4:7
+HK014|t|igaz||az idézet egyezik
+HK015|t|igaz|TV|H0779 és H0127 a 4:11-ben és a 3:17-ben
+HK016|t|igaz||az idézet egyezik
+HK017|t|vitatott||a vers „néked” szava Kainra szűkíti; a „teljes meddőség” tágabb (Codex K90)
+HK018|t|igaz||az idézet egyezik
+HK019|t|igaz|TV|H0127 + H6440 mindkét versben
+HK020|t|igaz|TV|H0779, H0127, H6093
+HK021|t|igaz|TV|a lánc egyik szava sem áll a 6:5-ben; az állapotváltás olvasat
+HK022|t|igaz||az idézet egyezik
+HK023|t|igaz||a vers négy csoportot sorol
+HK024|t|igaz|TV;T:H7843;T:H2555|mindkét szó első helye a 6:11
+HK025|t|vitatott|TV|az ige kétszer áll; a „minden test” a 6:17 sora szerint ember és állat, itt „az egész emberiség tette” (Codex K96)
+HK026|t|hamis|TV|az ige azonos; de a 6:12 szerint „minden test” az útját rontotta meg a földön, nem a földdel tett valamit (Codex K97, két olvasó)
+HK027|t|igaz||az idézet egyezik
+HK028|t|vitatott|TV|az ige azonos; hogy a „megromlott minden test” az állat is, olvasat, és eltér a 6:12 sorától (Codex K133)
+HK029|t|igaz||az idézet egyezik
+HK030|t|igaz||az idézet egyezik
+HK031|t|igaz||az idézet egyezik
+HK032|t|igaz||az idézet egyezik
+HK033|t|igaz|TV|H7043, nem H0779; H7451 mindkét versben
+HK034|k|igaz||a vitatott pont megvan
+HK035|t|igaz|TV|H7843 a 9:11-ben és a 6:17-ben
+HK036|t|hamis|KV:1Móz 9:13|a jel az ív (9:12–13), a megemlékezés ennek nyomán jön (9:14–15); a mondat a kettőt felcseréli (Codex K136, két olvasó; a harmadik ítélet: „Mit? n”). A második tagmondat olvasat
+HK037|t|vitatott|TV|a szavak igazak; hogy a nemzetségek „az átok terhét hordozták”, a vers nem mondja (harmadik ítélet, K137)
+HK038|t|igaz|TV|H0779 és H0127
+HK039|t|igaz|B:H7843:10;TV|H7843 Hif'íl a 14:1-ben és a 6:12-ben; a letekintés a 14:2-ben
+HK040|t|igaz|TV|H7843
+HK041|t|hamis|TV|a vers a prófétának szóló parancs („Készítsd a lánczot”), nem Ezékiel készíttet; a szókapcsolat igaz (Codex K102, két olvasó)
+HK042|t|igaz||az idézet egyezik
+HK043|t|igaz|TV|H4390 + H0776 + H2555 mindkét versben
+HK044|t|vitatott|TV|a három szó a versben áll; a kiüresedő föld azonban a H0776, az adámá az „Izráel földje” része (Codex K104)
+HK045|t|igaz||az idézet egyezik
+HK046|t|igaz|TV|H4390 + H2555
+HK047|t|igaz|TV|H0127 és H0776 nincs a versben
+HK048|t|igaz|TV|H4390, H2555, H0776 (a KI12-ben javítva)
+HK049|t|vitatott|KV:Mik 6:9|az idézet egyezik; Jeruzsálemet a szakasz nem nevezi meg (6:9: „a városnak”; Codex K107)
+HK050|t|igaz|TV|H2555 + H4390
+HK051|t|igaz|TV|H4390 + H2555
+HK052|t|vitatott|TV|az idézetek egyeznek; a „szavaival” a föld színére áll, az eltörlés igéje más, mint az özönvíznél
+HK053|t|vitatott||ember, barom, madár közös; a csúszómászók helyett itt halak állnak (Codex K108)
+HK054|t|igaz|TV|H4390 + H2555
+HK055|t|igaz|TV|H4390 + H2555
+HK056|t|igaz||az idézet egyezik
+HK057|t|igaz|TV|H8085 + H2555
+HK058|t|igaz||az idézet egyezik
+HK059|t|igaz||az idézet egyezik
+HK060|t|hamis|TV;TVM:1Móz 3:17|a „hallatszik” igéje, a sámá (H8085) a lánc 1Móz 3:17 versében áll („hallgattál”); csak az erőszak mellett nem áll a Genezisben (Codex K111, két olvasó)
+HK061|t|igaz|TV|H8085 + H2555
+HK062|t|igaz|TV|H0776
+HK063|t|igaz||az idézet egyezik
+HK064|t|igaz||az idézet egyezik
+HK065|t|igaz|TV|H8085 + H2555
+HK066|t|igaz|TV|H2555
+HK067|t|igaz||az idézet egyezik
+HK068|t|igaz|T:H1863|két vers
+HK069|t|igaz||az idézet egyezik
+HK070|t|igaz|TV|H0423, H0776
+HK071|t|igaz||az idézet egyezik
+HK072|t|igaz|TV|a lánc egyik szava sem áll a három versben
+HK073|t|igaz||az idézet egyezik
+HK074|t|igaz|TV;L:genesis:1Móz 6:11|G5356
+HK075|t|igaz||az idézet egyezik
+HK076|t|igaz|TV;TVM:5Móz 21:23|5Móz 21:23: H7045 + H0127; Gal 3:13: G1944 (szerkesztői döntés: DT686)
+HK077|t|igaz||a 3:14 „Ábrahám áldása”
+HK078|t|igaz||az idézet egyezik
+HK079|t|igaz|TV;L:genesis:1Móz 3:17;L:genesis:1Móz 3:18|γῆ, ἄκανθα, τρίβολος; G2671
+HK080|t|igaz|TV|G1311 kétszer
+HK081|t|igaz||az idézet egyezik
+HK082|t|igaz|G:G5351;G:G1311;L:genesis:1Móz 6:11|G5351+G1093 csak itt; G1311+G1093 csak a Jel 11:18
+HK083|t|igaz||az idézet egyezik
+HK084|t|vitatott|TV;Y:G2652:2|a két alak igaz; hogy a kép az 1Móz 3 átkának megszűnése, olvasat (Codex K121)
+HK085|t|igaz||az idézet egyezik
+HK086|t|igaz||az idézet egyezik
+HK087|t|igaz|TV|a lánc egyik szava sem áll a versben
+HK088|t|igaz||az idézet egyezik
+HK089|t|igaz|TV|H0423 mindkét versben
+HK090|t|igaz|TV|a lánc egyik szava sem áll a versben
+IM001|t|igaz|TVM:1Móz 4:26|H7121 + H9003 + H8034 + H3068
+IM002|t|igaz||az idézet egyezik
+IM003|t|igaz|TV|H7121 + H8034 + H3068 mind a négy versben
+IM004|t|igaz|TV|az idézet egyezik
+IM005|t|igaz||az idézet egyezik; a „fordulópont” olvasat
+IM006|t|igaz|TV|az idézetek egyeznek
+IM007|t|igaz|E|20 sor; 16 + 4; tíz könyv
+IM008|t|igaz|E|5 + 2 + 4 + 3 + 1 + 1
+IM009|t|igaz|E|2 + 1 + 1
+IM010|t|vitatott|TV|a szerkezet igaz; a Károli „kiáltom”, „kiáltá” szót ír, a „kihirdetés” nem a magyar fordítás szava (a BDB jelentése)
+IM011|k|igaz|MK|a negatív kritérium szerint
+IM012|k|igaz|NI;J*|a három háló és a döntések
+IM013|t|igaz|E|20 sor
+IM014|t|igaz|E|öt sor
+IM015|t|igaz|E|két sor
+IM016|t|igaz|E|hét sor
+IM017|t|igaz|E|hat sor
+IM018|t|igaz|B:H7121:8;B:H7121:13|2.c és 3.b
+IM019|t|igaz|B:H7121:8;B:H7121:9;BV:H7121|„call with name of י׳ (i.e. use it in invocation): Gen 4:26; 12:8; 2Kin 5:11 … 1Kin 18:24”, „with name of Baal 1Kin 18:24-25, 26”
+IM020|t|igaz|B:H7121:8;TV|„Jer 10:25 = Psa 79:6”; H8034 + H9021 mindkét versben
+IM021|t|igaz|B:H7121:13;BV:H7121|„Deut 32:3; Psa 99:6; so (earlier) … Exod 33:19; 34:5”
+IM022|t|igaz|TV|H7121 + H8034 + H3068 mindkét versben
+IM023|k|igaz||a motívum meghatározása szerint
+IM024|t|igaz|BV:H7121|a nyolc vers egyike sem áll a H7121 idézett helyei között
+IM025|t|igaz|B:H8034:7|„first (in Hexateuch) … Gen 4:26 (J), call with, i.e. use the name י׳ in worship”
+IM026|t|igaz|B:H8034:10|„of false gods … 1Kin 18:24-25, 26”
+IM027|t|hamis|B:H8034:10;TV|a BDB az 1Kir 18:24-ből a más isten nevének hívására szóló felszólítást idézi, nem az Úr nevét hívó mondatot (#1349, jóváhagyva: DT-F241kpa)
+IM028|t|igaz|Y:G1941:7|„Hebraistically … Gen 4:26; Gen 12:8; 2Ki 5:11”
+IM029|t|igaz|Y:G1941:7;YV:G1941|Act 2:21; 9:14, 21; 22:16; Rom 10:13; 1Co 1:2
+IM030|t|igaz|Y:G1941:7|„prayers addressed to God ordinarily began with an invocation of the divine name”
+IM031|t|igaz|TV;J:ApCsel 9:14;J:ApCsel 9:21|τὸ ὄνομά σου, τὸ ὄνομα τοῦτο
+IM032|t|igaz|SE;V:lxx|51 felsorolt, 49 különböző szó
+IM033|t|vitatott|V:lxx;TV|a számok igazak (12 + 1); a 18:24-ben a βοᾶτε a néphez szóló felszólítás, nem „a Baál prófétáinak hívása” (a #1349 helyesbítésének mércéje; Codex K19)
+IM034|t|igaz|V:lxx|καλέσω, ἐκάλεσεν
+IM035|t|igaz|V:lxx;L:psalms-lxx:Zsolt 116:17|σοὶ θύσω θυσίαν αἰνέσεως
+IM036|t|igaz|V:lxx|13 a 16-ból
+IM037|t|nem eldönthető||a négy réteg zsidó eredetére a repóban nincs lekérdezhető forrás (közismert, `manual`)
+IM038|k|igaz|SAB|a projekt saját meghatározása
+IM039|k|igaz|SAB|a projekt saját meghatározása
+IM040|k|igaz|SAB|a projekt saját meghatározása
+IM041|k|igaz|SAB|a projekt saját meghatározása
+IM042|k|igaz||a forrássor szerepe; az N218 javítása után a táblát is megnevezi
+IM043|t|igaz|TVM:1Móz 4:26|H7121; H9003 + H8034; H3068
+IM044|o|-||értelmezés
+IM045|t|vitatott|B:H7121:9;TV|a 18:25 Károlija „a ti istenteknek nevét”, nem a Baálét; szerkesztői döntés: marad (KI12: „Ez pont egy ellenpélda , szándékkal maradt”)
+IM046|t|vitatott|TV;MK|ugyanaz a jelző a 18:25-re; szerkesztői döntés: marad (KI12, K23)
+IM047|t|igaz||a négy vers; az ötödiket (4:26) a mondat nem sorolja
+IM048|t|igaz|V:targum|צְלָא az öt versben; a 4:26: „felhagytak az imádkozással”
+IM049|t|igaz|L:genesis:1Móz 4:26|ἤλπισεν ἐπικαλεῖσθαι
+IM050|k|igaz||a Károli: „Akkor kezdték”
+IM051|t|igaz|V:targum|קְרָא mindkét versben
+IM052|t|igaz|C|13 magas: 4:26 → Sof 3:9, Jóel 2:32, 2Móz 33:19; 33:19 → 34:5; a többi a felsorolt csoportokban
+IM053|t|igaz|TV;L:joel:Jóel 2:32|betűre egyezik; a Róm 10:13 a καὶ ἔσται nélkül, γάρ szóval
+IM054|t|vitatott|TV;C;KV:1Kir 18:25|a próféták felszólítása az 1Kir 18:25-ben áll, a megadott 18:24-ben Illés a néphez beszél (18:22); a mérce idézete igaz (Codex K62, két olvasó: hamis)
+IM055|t|igaz|KV:Zsolt 116:4;KV:Zsolt 116:13;KV:Zsolt 116:17;TVM:Zsolt 116:4;TVM:Zsolt 116:13;TVM:Zsolt 116:17|H7121 + H8034 + H3068 mindhárom versben
+IM056|t|igaz|C|három közepes kapcsolat
+IM057|o|-||bevezető mondat
+IM058|o|-||tétel
+IM059|t|igaz|TV|a harmadik ítélet 15. tétele: igazolt
+IM060|o|-||tétel
+IM061|t|igaz||az idézetek egyeznek
+IM062|t|igaz|TV|az idézet egyezik
+IM063|o|-||maga mondja ki, hogy olvasat
+IM064|t|igaz|TVM:2Móz 33:19|a szerkezet az ember és az Úr szájában is áll
+IM065|t|igaz|E|az előfordulás-sorok szerint
+IM066|t|igaz|TV|az idézet egyezik
+IM067|t|igaz|TV;TVM:2Móz 34:5;KV:2Móz 34:5|a 34:5 igéje kimondott alany nélkül; a 34:6 idézete egyezik
+IM068|t|igaz|KV:2Móz 33:19;KV:2Móz 34:6;TVM:2Móz 33:19|a 33:19 és a 34:6 alapján (harmadik ítélet, 2. tétel)
+IM069|t|igaz|TV|az idézetek egyeznek
+IM070|t|igaz|KV:2Móz 33:19;B:H7121:13;V:lxx;V:targum|BDB 3.b; καλέω; קְרָא
+IM071|t|igaz|KV:2Móz 34:5;TVM:2Móz 34:5;VU:2Móz 34:5|„stetit Moyses cum eo, invocans nomen Domini”
+IM072|k|igaz||a pont nem dönt
+IM073|t|igaz|TV;L:joel:Jóel 2:32|H3068; κυρίου
+IM074|o|-||az egyik olvasat leírása; a benne álló egyezés igaz (IM053)
+IM075|t|igaz||az idézetek egyeznek; 13 − 9 = 4
+IM076|t|igaz|Y:G1941:7|„the Lord, i. e. Christ: … Rom 10:13”
+IM077|k|igaz||a pont nem dönt
+IM078|k|igaz|NI|három háló
+IM079|t|igaz|NI;T:H8034;G:G1941|ma is 196 + 8 = 204, ugyanaz a lista
+IM080|t|igaz|NI;A|ma is 96 vers, ugyanaz a lista (meres.py)
+IM081|t|vitatott|NI;BV:H7121;YV:G1941|a rögzített mérésre igaz (395); a mai adaton 394: kiesett a 2Sám 18:16
+IM082|k|igaz||az eljárás leírása
+IM083|k|igaz||az eljárás leírása
+IM084|t|igaz|J:1Móz 1:5;J:1Móz 2:19;J:1Móz 41:52;J:2Móz 18:4;J:2Móz 31:2;J:5Móz 12:5;J*|470 = 246 + 126 + 51 + 21 + 12 + 14; 109 egyenként; 20 + 470 + 109 = 599
+IM085|t|igaz|J*|nyitott előfordulás-jelölt nincs
+IM086|k|igaz|HI|két kör: 2026-11-01, 2026-11-09
+IM087|t|igaz|HI|33 sor
+IM088|t|igaz|TV;J:Zak 13:9;J:Róm 10:12;J:Róm 10:14;J:2Tim 2:22;J:1Pét 1:17;J:Zsolt 99:6|elutasítva mind
+IM089|t|igaz|TV;MK|DT476
+IM090|t|igaz|HI|a második kör 22 soron futott
+IM091|t|igaz|TV;J:ApCsel 9:14;J:ApCsel 9:21|DT826
+IM092|t|igaz|HI;E|20 sor
+IM093|k|igaz|MK|a negatív kritérium szerint
+IM094|t|igaz|TV;GNT:ApCsel 22:16;VU:ApCsel 22:16|αὐτοῦ a kritikai kiadásokban, τοῦ κυρίου a bizánci szövegben (RP), a Károli „Úrnak”; Vulgata: „nomine ipsius”
+IM095|t|igaz|GNT:ApCsel 2:21;GNT:1Kor 1:2;TV|ἐάν/ἄν, τε, szórend; a Róm 10:13-ra nincs jegyzet
+IM096|t|igaz|L:psalms-lxx:Zsolt 116:13;L:psalms-lxx:Zsolt 116:17|a 116:13 görögjében megvan, a 116:17-ében nincs
+IM097|k|igaz||nyitott kérdés
+IM098|t|igaz|TV;J:Zsolt 105:1;J:1Krón 16:8|H7121, H9003, H8034, H9023
+IM099|k|igaz||nyitott kérdés
+IK001|t|igaz||az idézet egyezik
+IK002|t|igaz|E|a kanonikus sorban az első
+IK003|t|igaz||az idézet egyezik
+IK004|t|igaz||12:8, 13:4, 26:25
+IK005|t|igaz||az idézet egyezik
+IK006|t|igaz||a 13:4 az oltárra utal
+IK007|t|igaz||az idézet egyezik
+IK008|t|igaz|TV|H0410; oltár nincs a versben
+IK009|t|igaz||az idézet egyezik
+IK010|t|igaz||mindhárom elem mindkét versben
+IK011|t|igaz||az idézet egyezik
+IK012|t|igaz|TV|a két hívás egy mondatban
+IK013|t|igaz||az idézet egyezik
+IK014|t|igaz|TV|H8034 + H0430
+IK015|t|igaz||az idézet egyezik
+IK016|t|igaz|TV|H8034 + H1168
+IK017|t|igaz||az idézet egyezik
+IK018|t|igaz||a mozdulat a vers folytatásában
+IK019|t|igaz||az idézet egyezik
+IK020|t|igaz||a vers alanya a népek
+IK021|t|igaz||az idézet egyezik
+IK022|t|igaz|TV|első személyű ige
+IK023|t|igaz||az idézet egyezik
+IK024|t|igaz|TV|H7121 + H8034 + H3068 mindkét versben
+IK025|t|igaz||az idézet egyezik
+IK026|t|igaz|TV|H7121 + H8034 + H3068
+IK027|t|igaz||az idézet egyezik
+IK028|t|igaz|L:joel:Jóel 2:32;V:targum|a görög és a héber számozás szerint is 3:5
+IK029|t|igaz||az idézet egyezik
+IK030|t|igaz|TV|harmadik ítélet, 13. tétel
+IK031|t|igaz|TV;GNT:ApCsel 22:16|τοῦ κυρίου (RP) és αὐτοῦ
+IK032|t|igaz||az idézet egyezik
+IK033|t|igaz|TV|H7121 + H8034 + H3068
+IK034|t|igaz||az idézet egyezik
+IK035|t|igaz|TV|H7121 + H8034 + H3068; az alany nincs megnevezve
+IK036|t|igaz||az idézet egyezik
+IK037|t|igaz|TV;L:joel:Jóel 2:32|betűre egyezik
+IK038|t|igaz||az idézet egyezik
+IK039|t|igaz|TV;L:joel:Jóel 2:32|a 10:12: „nincs különbség zsidó meg görög között”
