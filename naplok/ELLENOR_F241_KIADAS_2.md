@@ -8,7 +8,7 @@ Modell: kért `opus`, tényleges `claude-opus-5-6`; egyezik.
 ## Eltérések
 
 1. **Bukó hash-őr mellett a CI-ben nem fut le az F217 és az E2–E37.** `.github/workflows/ellenorzes.yml`, `e2_e37` job. A két lépés feltételének szövege nem változott, a hatása igen: egyikben sincs `always()`, ezért egy előttük bukó lépés után kimaradnak. Eddig az őr utánuk állt, a bukása nem takarta el őket. A PR ilyenkor is piros marad (az `ellenorzes` job az üres kilépési kódot is hibának veszi), tehát hiba nem csúszik át, de az E2–E37 lelete csak az őr javítása után látszik. A mostani PR-t nem érinti: az őr zöld, mindkét lépés lefutott. Javaslat: az őr bukása ne állítsa meg a jobot azonnal, hanem a végén buktasson.
-2. **A helyi kapuban ugyanaz a sorrendi hiba megmaradt.** `eszkozok/push_elott.py:1525` az F217-tel felülírja a lapokat, az őr a `:1549`-en, utána fut, a visszaállítás csak a futás végén jön (`:1389`). A következő kiadásnál a teljes helyi kapu így ugyanazt a hamis F218-bukást adhatja, amelyet a DT-F241dos a CI-ben megszüntetett. Kódolvasásból; teljes kaput nem futtattam. A `push_elott.py --ci-egyezes` a sorrendet nem nézi, ezért zöld.
+2. **A helyi kapuban ugyanaz a sorrendi hiba megmaradt.** `eszkozok/push_elott.py:1525` az F217-tel felülírja a lapokat, az őr a `:1549`-en, utána fut, a visszaállítás csak a futás végén jön (`:1389`). A következő kiadásnál a teljes helyi kapu így ugyanazt a hamis F218-bukást adhatja, amelyet a DT1440 a CI-ben megszüntetett. Kódolvasásból; teljes kaput nem futtattam. A `push_elott.py --ci-egyezes` a sorrendet nem nézi, ezért zöld.
 
 ## Táblázat
 
@@ -25,10 +25,10 @@ Modell: kért `opus`, tényleges `claude-opus-5-6`; egyezik.
 | (b) A bemenet megvan | OK | `.github/actions/diff/action.yml` | a `valtozott_fajlok.txt`-t az „Alap es fej, valtozott fajlok” lépés írja, közvetlenül az őr előtt; az `origin/main` a teljes checkoutból elérhető |
 | (b) F217, E2–E37 feltételei | ELTÉRÉS (1.) | `ellenorzes.yml`, `e2_e37` | a szöveg azonos, a hatás bukó őrnél más |
 | (b) F216, a workflow tesztje | OK | – | `push_elott.py --ci-egyezes`: RENDBEN; `teszt_workflow_szetosztas.py`: 24 teszt, OK |
-| (b) A merge utáni állapot | OK | `hash_or_kapu.py` | a main Action új lapja után a mérce elavul, de új kiadás-kulcs nélkül az őr munka módban fut és csak figyelmeztet; az újraalapozás külön PR (DT-F241dnr) |
-| (c) DT-F241dor | OK | `dontesek/uj/f241-kiadas.md:13` | az oszlopszám egyezik a többi sorral; a szó, a kérdés és a három sor egyezik a kapitány jegyzetével (`KAPITANY_SZAVAK_2026-12-29b.md`), a szó csak ezekre vonatkozik. Lásd az időzítést lent |
-| (c) DT-F241dos | OK | `dontesek/uj/f241-kiadas.md:14` | a forma jó, a forrás helyesen az integrátor; a leírt ok egyezik a méréssel. A döntés a CI-re szól, a helyi kapura nem (2. tétel) |
-| (c) Ütközés a mainnel | OK | – | `git grep` az origin/mainen: a DT-F241dor, dos nem szerepel |
+| (b) A merge utáni állapot | OK | `hash_or_kapu.py` | a main Action új lapja után a mérce elavul, de új kiadás-kulcs nélkül az őr munka módban fut és csak figyelmeztet; az újraalapozás külön PR (DT1427) |
+| (c) DT1439 | OK | `dontesek/uj/f241-kiadas.md:13` | az oszlopszám egyezik a többi sorral; a szó, a kérdés és a három sor egyezik a kapitány jegyzetével (`KAPITANY_SZAVAK_2026-12-29b.md`), a szó csak ezekre vonatkozik. Lásd az időzítést lent |
+| (c) DT1440 | OK | `dontesek/uj/f241-kiadas.md:14` | a forma jó, a forrás helyesen az integrátor; a leírt ok egyezik a méréssel. A döntés a CI-re szól, a helyi kapura nem (2. tétel) |
+| (c) Ütközés a mainnel | OK | – | `git grep` az origin/mainen: a DT1439, dos nem szerepel |
 | (d) Lapbemenet | OK | – | `git diff --numstat`: `ellenorzes.yml`, a döntésfájl, `teszt_futas.py`. `lap_hibaszam.py --kapu --alap e187a3650…` az a55ab8cde fejen: ZÖLD |
 | (e) Új hiba | ELTÉRÉS (2.) | `eszkozok/push_elott.py:1549` | l. fent; más új hibát nem találtam |
 | CI a fejen | OK, egy job még fut | futás 52587240224 | headSha a55ab8cde. Zöld: `e2_e37` (F218, F217, E2–E37), `e1`, `gyokerok`, `tesztek_1`, `tesztek_2`, `titokkereses`, `ellenorzes`. A `feladatkovetes` az utolsó lekéréskor még futott, az F243- és az F251-lépése zöld |
@@ -36,5 +36,5 @@ Modell: kért `opus`, tényleges `claude-opus-5-6`; egyezik.
 
 ## Megjegyzések
 
-- **Időzítés:** a DT-F241dor a dátumot 2026-12-29-ben rögzíti, és minden más eltérésnél megállást ír. A lap dátuma a merge-commit UTC napja (`generalt_nezetek.py:313`). Ha a merge 2026-12-30 01:00 (magyar idő) utánra csúszik, a lapon 2026-12-30 áll; a PR leírása ezt várt esetnek mondja, a döntéssor viszont nem engedi.
+- **Időzítés:** a DT1439 a dátumot 2026-12-29-ben rögzíti, és minden más eltérésnél megállást ír. A lap dátuma a merge-commit UTC napja (`generalt_nezetek.py:313`). Ha a merge 2026-12-30 01:00 (magyar idő) utánra csúszik, a lapon 2026-12-30 áll; a PR leírása ezt várt esetnek mondja, a döntéssor viszont nem engedi.
 - **Várakozó folyamat:** a 9972-es folyamat (`teszt_futas.py Celnev G01Mod`, 19:18 óta) a gép sorában áll. A gazda parancsából indult, nem az enyém; nem nyúltam hozzá.
