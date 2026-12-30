@@ -12,6 +12,8 @@ CLI (a repo gyokerebol):
     python eszkozok/teszt_ok_hivatkozas.py                  celteszt (0: nincs hianyzo, 1: van)
     ... --elso40        celteszt a rogzitett 40 fuggvenyre
     ... --masodik40     celteszt a masodik rogzitett 40 fuggvenyre (az elso 40-en kivuliekbol)
+                        A ket 40-es sorsolas a mai hianyzokbol indul: a 2026-12-29-en megmert 80 fuggvenyt mar nem adja
+                        vissza; azok nevsora es itelete: naplok/KU6_1_meres/itelet_2_proba_2026-12-29.tsv (a szal lezarult)
     ... --nyom <fajl>::<fuggveny> [...]      gepileg gyujtheto hivatkozas-jeloltek, itelet nelkul
     ... --nyom-elso40 / --nyom-masodik40     ugyanez a rogzitett 40-re
     ... --valtozas      valtozas-kapu az alap commit es a munkafa kozott (2: nincs alap commit)
