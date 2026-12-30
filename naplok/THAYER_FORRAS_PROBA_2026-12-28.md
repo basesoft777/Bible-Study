@@ -31,7 +31,7 @@ A jelöltek: A = github.com/jyves23-code/sources-lexique-grec-nt; B = github.com
 - A C-sáv 2 közös hivatkozás-hiánya (G0684 2Pt 2:3, G0817 Lk 22:35) B-ben és C-ben egyformán jelentkezik: lehet a mi szövegünk eltérése a nyomtatottól (nem igazoltam szkennen).
 
 **Jelölőnek felhasználható-e**
-- **A:** csak korlátozottan, hivatkozás „második szavazatnak”; görög alakra, teljességre nem (szócikk 22%-ban nem található, görög gyakran latin betűs: „eis”, „yap”, „twos”).
+- **A:** csak korlátozottan, hivatkozás „második szavazatnak”; görög alakra, teljességre nem (a szócikk a 100-as mintában 22%-ban, a teljes állományban 898/5426 = 16,5%-ban nem található, görög gyakran latin betűs: „eis”, „yap”, „twos”).
 - **B:** igen, a legjobb jelző a teljes tartományban kiesett tartalomra és hivatkozásra; görög alakra csak gyanújelzésre (ékezet nélkül 88–94%); javításra és önálló bírónak nem (gépi LLM-felismerés, ellenőrizetlen).
 - **C:** igen, a G0900-ig kiesett tartalomra, hivatkozásra és görög/héber/szír alakra; azon túl nincs.
 

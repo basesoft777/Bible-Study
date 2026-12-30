@@ -1,6 +1,6 @@
 # A szótárjavítás új alapja: terv (2026-12-28)
 
-*Állapot: a szerkesztő elfogadta (2026-12-28: „A tervet elfogadtam.”); semmi nem indul belőle a külön szaváig.*
+*Állapot: a szerkesztő elfogadta (2026-12-28: „A tervet elfogadtam.”); a próba indulásáról 2026-12-30-án döntött: előbb a BDB, legfeljebb 15 USD Batch-kerettel (DT-F241dpk). A kiadás 2026-12-29-én megtörtént.*
 
 *Tervező: claude-fable-5-2. Csak olvasó mérésekre épül; a terv megírásáig a repóban semmi nem változott.*
 *proveniencia: scope=main `d751f8313` (kiadás előtti állapot); `naplok/F241_IRANYITAS.md`, `DONTESEK.md` DT1266–DT1306, `NYITOTT_FELADATOK.md` N331–N359, `naplok/ELSZAMOLAS_meres/JELENTES.md`, `adat/szamlalo_meresek.tsv`, `naplok/SQL_SZOTARKEZELES_TERV_2026-12-24.md`, `naplok/KOZVETETT_TANU_meres/JELENTES.md`, a szótári táblák; a Batch API és a felhő hivatalos dokumentációja | forras=négy olvasó Sonnet-alágens és saját olvasás | ts=2026-12-28*
@@ -19,7 +19,7 @@
 |---|---|---|
 | A később talált szótári tételek eredete (76 tétel, N331–N359) | 28 régi, a javítástól független hiba (ebből 17-et ítélő vagy olvasó mellékesen talált); 12 a javítás saját hibája; 17 mérő-, teszt- vagy eszközhiba; 19 egyéb | `NYITOTT_FELADATOK.md` 185–213; a besorolás egy alágens olvasata, független ellenőrzés nélkül |
 | Az ellenőri körök nem zárnak | 33 jelentésből 32 eltéréssel zárt; 14 újraellenőrzésből 0 tiszta | `F241_IRANYITAS.md` 967 (repón kívüli felmérésből átvett) |
-| A vak minta hibája teljes listaátnézést szül | 729-ből 1 → 2085 csere átnézése; 171-ből 2 → 4190 sor; 691-ből 17, majd 130-ból 12 → a lánc kimaradt (641 szó); 150-ből 17 | DT1285, DT1295, DT1212, DT1222, DT1234 |
+| A vak minta hibája teljes listaátnézést szül | 729-ből 1 → 2085 csere átnézése; 171-ből 2 → 4190 sor; 691-ből 17, majd 130-ból 12 → a lánc kimaradt (641 szó); 150-ből 17 | DT1285, DT1295, DT1282, DT1292, DT1304 |
 | A mérők pontossága többnyire nem mért | 26 szótári okból 9-nél van szám; a legrosszabb 0,16 és 0,39 | `adat/szamlalo_meresek.tsv` |
 | Lánconként saját eszközpark | 33–45 szkript és folt láncanként, ebből 9–18 folt | `claude/f241-foproba-elokeszites`, `naplok/BEOLVASZTAS/` (fájlszám) |
 | Az ítélet nem jut el az adatig | 8962 bevitelre való ítéletsorból 935 bevitt (2026-12-23) | `naplok/ELSZAMOLAS_meres/JELENTES.md` 3 |
@@ -104,19 +104,19 @@ Feltevés: 2,5 karakter egy token, a kimenet a bemenet tizede, kb. 1100 kérés.
 | P5 | értékelés a 4. pont táblája szerint, és a második szakasz terve | Tervező | fable | P3, P4 | a jelentés első sora a mért szám |
 | P6 | a Thayer két felhasználható forrásjelöltjének bekötése jelzőként, és a gépi felismerés összevetése a szkennelt oldallal 100 helyen (13. pont) | helyi gép (a letöltött anyag ott áll) | sonnet/medium | P1 | jelzéstábla minden Thayer-szakaszra; a 100 helyből hány egyezik a nyomtatott alakkal |
 
-A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a találati arány mérése miatt a KU28.2-re is vár. A KU28.5 `fable/high` értékét a kapitány igazítja, ha a tábla kapuja nem ismeri.
+A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a találati arány mérése miatt a KU28.2-re is vár. A tábla kapuja a `fable` értéket nem ismeri, ezért a KU28.5 sora az élő táblában `opus/high`; a tervező modell a Fable (D117).
 
 **Második szakasz, csak sikeres próba és a kiadás után** (a részletek a próba számaiból): teljes leltár és olvasás a kiadás utáni mainen; osztályok elbírálása; osztályonkénti beírás a beolvasztóval, egy író sorban; szökési arány és zárás; a nyomfájl bekötése a lapkiadás kapujába.
 
 - Minden task új mappába ír (`eszkozok/szotar_alap/`, `naplok/SZOTAR_ALAP/<task>/`); közös szótártáblát a próba nem ír.
-- Újrahasznosítandó: `eszkozok/sqlite_epit.py` (betöltő, licenctábla), `eszkozok/thayer_api_koteg.py` (költségplafon), `eszkozok/beolvaszto/` (kapu, `tanuk.tsv`), a `naplok/KOZVETETT_TANU_meres/` szabályai, a két kész előkészítő ág (`claude/f241-ku17-2-elokeszites`, `claude/f241-ku17-3-elokeszites`).
+- Újrahasznosítandó: `eszkozok/sqlite_epit.py` (betöltő, licenctábla), `eszkozok/thayer_api_koteg.py` (költségplafon), `eszkozok/beolvaszto/` (kapu, `tanuk.tsv`), a `naplok/KOZVETETT_TANU_meres/` szabályai, a két kész előkészítő ág (`claude/f241-ku17-2-elokeszites`, `claude/f241-ku17-3-elokeszites`; mindkettő csak helyi ág, felhős futás előtt pusholni kell).
 
 ## 8. Mi lesz a december 26-i tervvel
 Érvényben marad, indulás nélkül (D117). Sikeres próba után a KU26 és a KU17 sorai osztályalapú sorokra cserélődnek; a KU26.3 (kötegolvasó) és a KU26.5 (modulkeret) tartalma megmarad. Bukott próba után az a terv megy, a mai állapothoz igazítva.
 
 ## 9. A te döntéseid
-1. **Indulhat-e a próba (P1–P5) már a kiadás előtt?** Csak olvas és új fájlt ír; a heti keretből vesz el a kiadás mellől. Javaslat: a P1 és a P2 most, a P3 és a P4 akkor, amikor a kiadás gazdái nem versenyeznek a keretért.
-2. **Jóváhagyod-e a próba 15 USD-s Batch-keretét**, beküldés előtti token-számlálással és kemény plafonnal?
+1. **Indulhat-e a próba (P1–P5) már a kiadás előtt?** Csak olvas és új fájlt ír; a heti keretből vesz el a kiadás mellől. Javaslat: a P1 és a P2 most, a P3 és a P4 akkor, amikor a kiadás gazdái nem versenyeznek a keretért. **Tárgytalan:** a kiadás 2026-12-29-én megtörtént; a próbáról a DT-F241dpk dönt (előbb a BDB).
+2. **Jóváhagyod-e a próba 15 USD-s Batch-keretét**, beküldés előtti token-számlálással és kemény plafonnal? **Eldöntve** (a szerkesztő, 2026-12-30, szó szerint: „Legyen 15 USD”; DT-F241dpk).
 3. **Az API-kredit igénylése** (fiókművelet, a te lépésed), ha még nincs meg.
 4. **A küszöbök** (70%, 90%, 80%, 50%): elfogadod, vagy más számot adsz.
 5. **Letölthető-e próbára a Thayer három forrásjelöltje** (13. pont)? Az egyiknek nincs megadott licence; a szöveg a repón kívül maradna, a repóba csak kulcs és ítélet kerülne. **Eldöntve** (a szerkesztő, 2026-12-28, szó szerint: „Letölthető próbára a Thayer három forrásjelöltje”), és a próba a szavadra le is futott (13. pont).
@@ -130,19 +130,19 @@ A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a 
 - A beírás ára (beolvasztó, kapuk, CI) nem csökken ebben a szakaszban.
 - **Nem ellenőriztem:** a VPS állapotát, a főpróba ágának eszközeit, a `nyom.py` működését, a `hibaokok.tsv` illesztését, és hogy a főpróba listái mind a GitHubon vannak-e.
 
-**Állapot (a szerkesztő, 2026-12-28, szó szerint):** „A tervet elfogadtam. Már most lehet TEAMS tervtáblába rakni?” A terv elfogadva; a tábla-felvétel semmit nem indít. Az 1–3. döntés (indulás a kiadás előtt, a 15 USD, az API-kredit) külön szavadra vár.
+**Állapot (a szerkesztő, 2026-12-28, szó szerint):** „A tervet elfogadtam. Már most lehet TEAMS tervtáblába rakni?” A terv elfogadva; a tábla-felvétel semmit nem indít. Az 1–3. döntés (indulás a kiadás előtt, a 15 USD, az API-kredit) külön szavadra vár. Azóta (2026-12-30): az 1. tárgytalan, a 2. eldöntve (DT-F241dpk), a 3. nyitott.
 
 ## 11. A jóváhagyás után (ennyit írok a repóba, munkát nem indítok)
 - **A tervtáblába most felvehető.** A sorokat a tervtábla mezőivel, beilleszthető alakban készítem el. Az élő táblát (`adat/terv_taskok.tsv`, `adat/terv_inditas.tsv`, `adat/terv_lepesek.tsv`) a kapitány írja, mert közös fájl, és a futó kiadási ágak is írják; ő vezeti át a sorokat, a tábla kapuja (E45) ellenőrzi.
-- **Új lépés kell hozzá:** a meglévő kiadás utáni lépések mind a kiadásra várnak, és ez a taskjaikra öröklődik. A próba csak saját lépésben indítható a kiadás előtt (javasolt szám: KU28, „A szótárjavítás új alapja: próba”); a második szakasz külön lépés, a kiadás utánra (KU29).
+- **Új lépés kell hozzá:** a meglévő kiadás utáni lépések mind a kiadásra várnak, és ez a taskjaikra öröklődik. Ezért a próba saját lépésben áll, amely nem vár a kiadásra (szám: KU28, „A szótárjavítás új alapja: próba”); a második szakasz külön lépés, a kiadás utánra (KU29).
 - **A Thayer-forráskeresés eredménye** a 13. pontban áll, a próbája külön tasksor (KU28.6).
 - Ág: `claude/f241-szotar-uj-alap-terv`, csak dokumentum, PR-rel.
 - `naplok/TERV_SZOTAR_UJ_ALAP_2026-12-28.md`: ez a terv; mellé `naplok/TERV_SZOTAR_UJ_ALAP_taskok.tsv`, `naplok/TERV_SZOTAR_UJ_ALAP_inditas.tsv` és `naplok/TERV_SZOTAR_UJ_ALAP_lepesek.tsv`, a tervtábla mezőivel. A sorokat szkript ellenőrizte: nincs kör a függésben, a párhuzamosan futtatható taskok nem írnak közös helyre, nincs üres ellenőrző.
-- Két döntés és egy nyitott tétel helyőrzővel, a PR saját fájljaiban: a lapon látszó hibák szabálya és a terv elfogadása, a mondataiddal szó szerint.
+- Három döntés (2026-12-28) és egy nyitott tétel helyőrzővel, a PR saját fájljaiban: a lapon látszó hibák szabálya, a terv elfogadása és a jelöltek letöltési engedélye, a mondataiddal szó szerint.
 - Az élő tervtáblát és az `IRANY.md`-t a kapitány írja.
 
 ## 12. Ellenőrzés
-- A két TSV-n a tervtábla kapuja (E45) eldobható másolaton: nincs kör, nincs átfedő írás, nincs üres ellenőrző.
+- A három TSV-n a tervtábla kapuja (E45) eldobható másolaton: nincs kör, nincs átfedő írás, nincs üres ellenőrző.
 - Gyors kapu és zöld CI a dokumentum-PR-on.
 - A próba végén a 4. pont táblája soronként mért számmal, proveniencia-sorral.
 
@@ -174,9 +174,9 @@ A beilleszthető sorokban a P1–P6 javasolt száma KU28.1–KU28.6. A KU28.3 a 
 
 - **A B és a C felhasználható jelzőnek** kiesett tartalomra és hivatkozásra: a B a teljes tartományban, a C kb. a G0900-ig, ott görög, héber és szír alakra is. **Az A csak korlátozottan:** 898 címszó nem található benne, és a görög sokszor latin betűkre esett szét.
 - **Az A és a B nem ugyanabból a felismerésből való:** az A 3719 eltéréséből a B 43 helyen (1,2%) hibás ugyanúgy.
-- **A mi ismert hibáinkat egyik jelölt sem hordozza:** a hamis „:1” és „:2” versszámok helyén (105 gyanús hely, 10-es minta) mindenütt a „2 Macc.” áll.
+- **A mi ismert hibáinkat egyik jelölt sem hordozza:** a hamis „:1” és „:2” versszámok helyén (105 gyanús hely, 10-es minta) az ellenőrizhető helyeken a „2 Macc.” áll (A 9/9, B 10/10, C 1/1).
 - **A 29 épnek talált hiányhelyből kb. 23-ban valódi kiesett tartalom áll;** kb. 6-ban a nyomtatott alakban sincs mit pótolni (kézi ítélet, `manual`).
 - **Korlátok:** a B ellenőrizetlen gépi felismerés, mind a 6134 rekordja átnézésre váróként van jelölve, és a Strong-azonosítói csak 3456 címszónál egyeznek; javításra és önálló bírónak nem való. A B és a C szövege nagyon hasonló, ezért a kettő egyezése nem számít két független szavazatnak. A számok a mi szövegünkhöz mérnek, nem nyomtatott példányhoz; görög alakra a 98%-os küszöb így nem volt elérhető.
-- **A KU28.6 új tartalma:** a B és a C bekötése jelzőként a gépi összevetésbe, és a B összevetése a szkennelt oldallal 100 helyen.
+- **A KU28.6 új tartalma:** a B és a C bekötése jelzőként a gépi összevetésbe, és a B összevetése a szkennelt oldallal 100 helyen. Előfeltétel a Wikisource-átirat licencének igazolása; a KU28.6 a BDB után jön (DT-F241dpk).
 - **Amit ez adhat:** két, egymástól független gépi felismerés egyezése erős jelző. Tanúnak a mai szabály szerint egyik sem számít, mert szkennelt szöveg (D56); ehhez szabálydöntés kellene, a próba számai után.
 - **Nem igazolt:** az új jelölt forrása, teljessége és licence; a megnézett három helyet az alágens összefoglaló eszközön át olvasta, beírás előtt újraolvasandó. A StudyLight és a CCEL nem volt elérhető; a HathiTrust és a Google Books nem lett megnézve. A 2026-12-22-i keresés jegyzete a repón kívül áll.
