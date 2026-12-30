@@ -59,7 +59,7 @@ HATAR_LISTA = 'naplok/F241_KI23_21/hatar_lista.tsv'
 HATAR_UJ = NAPLO + 'hatar_lista_beiras.tsv'      # a beíráskor újraszámolt határlista
 OLVASOTT = NAPLO + 'olvasott_folytatas.tsv'
 OLVASOTT_DB = 28
-OLVASOTT_LENYOMAT = '1b958712c6f7f6f3'
+OLVASOTT_LENYOMAT = '5bfa432f41dcd099'          # 2026-12-30: nyolc sor hash-e frissítve (F241-KU28.7; a lista fejléce mondja meg, miért)
 # a jelölés utáni megjelenítő az üres magyar cella helyén nem ad angolt: ennek az öt, új útvonalat nyitó sornak a tábla
 # újragenerálása után magyar szöveget kell hordoznia
 OT_SZAKASZ = (('H3988', '11'), ('H5117', '13'), ('H5676', '5'), ('H5676', '6'), ('H6485', '12'))
