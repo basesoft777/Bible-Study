@@ -281,12 +281,13 @@ class Alap:
     def __init__(self, W, API):
         self.W = W
         n = W + '/naplok/SZOTAR_ALAP/'
-        self.cel, self.jel = {}, {}
+        self.cel, self.jel, self.belso = {}, {}, {}
         self.sorrend, self.fejek = collections.defaultdict(list), collections.defaultdict(list)
         self.utvonal, self.ford, self.lemmak = {}, collections.defaultdict(list), collections.defaultdict(list)
         for r in t(W + '/' + lista.BDB):
             self.cel[r['strong'], r['sorszam']] = r['szoveg']
             self.jel[r['strong'], r['sorszam']] = r['jel']
+            self.belso[r['strong'], r['sorszam']] = r['belso_fejek']
             self.sorrend[r['strong']].append(r['sorszam'])
             self.utvonal[r['strong'], r['sorszam']] = r['utvonal']
             if r['utvonal'] == r['jelolo'] == 'fej':

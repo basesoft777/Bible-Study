@@ -135,10 +135,10 @@ def test_jel_ablak():
     assert CS.jel_ablak('x אב, y', 'x אב y') is None                               # csak írásjel változik
 
 
-def _par(angol, magyar, regi, uj, beirt=(), **r):
+def _par(angol, magyar, regi, uj, beirt=(), belso='', **r):
     """a magyar csere (régi, új, előfordulás), vagy a kimaradás oka: egy szakasz, egy `teljes` magyar cella"""
     k = 'H0001', '2'
-    A = types.SimpleNamespace(beirt=beirt, cel={k: angol}, sorrend={'H0001': ['2']}, utvonal={k: 'Qal'}, regi_szoveg=lambda k: (angol, None, None),
+    A = types.SimpleNamespace(beirt=beirt, belso={k: belso}, cel={k: angol}, sorrend={'H0001': ['2']}, utvonal={k: 'Qal'}, regi_szoveg=lambda k: (angol, None, None),
                               rov=types.SimpleNamespace(veszit=lambda *a, **b: False, ir=lambda *a, **b: None),
                               ford={'H0001': [dict(entry_id='H1', jelentes_szam='teljes', forditas_hu=magyar)]})
     L = CS.Lista(A, dict(szorend='100.0', igehely='-'))
@@ -158,6 +158,10 @@ def test_magyar_par():
     L, par = _par('a ׳ה x', 'egy ׳ה y', '׳ה', 'ה׳', beirt)                          # azonos szövegű csere már él: hosszabb környezet
     assert (L.angol[0]['regi'], L.angol[0]['uj']) == ('׳ה x', 'ה׳ x') and par == [('׳ה', 'ה׳', '1/1')]
     assert AL.B.par_hash('׳ה x', 'ה׳ x') in L.magyar[0]['indok'] and L.angol[0]['elofordulas'] == '1/1'
+    L = _par('אב x 1Say y', 'z', '1Say', '1. Say', belso='5|1Say|Qal/1/-')[0]         # a belső fej jele nem írható át
+    assert not L.angol and L.kihagyott == [('L1', 'angol', 'belso_fej_jelet_irna_at')]
+    L = _par('אב x 1Say y', 'z', 'אב', 'אבג', belso='5|1Say|Qal/1/-')[0]               # előtte: a fej helye eltolódik
+    assert len(L.angol) == 1 and L.mai_fej['H0001', '2'] == '6|1Say|Qal/1/-'
     assert CS.bovit('a b', 2, 'b', 'c') == (0, 'a b', 'a c')
     assert _par('a 15:20; x', 'egy 15:20; y', 'a 15:20;', 'a Exod 15:20;')[1] == [('15:20', '2Móz 15:20', '1/1')]     # beszúrt könyvnév
     L, par = _par('a 1Kin 3:4; x', 'egy 1Kir 3:4; y', '1Kin', '2Kin', fajta='igehely', tanuk='SEFARIA_BDB::x.json::igazol::2 K 3:4 ;; TAHOT::2Kir 3:4::igazol::דג')

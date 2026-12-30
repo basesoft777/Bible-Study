@@ -85,7 +85,7 @@ class Lista:
         self.A, self.meres, self.hu_kint = A, meres, hu_kint
         self.angol, self.magyar, self.eredmeny, self.kihagyott = [], [], [], []
         self.utak = collections.defaultdict(set)            # id -> a magyar pár útjai
-        self.mai_en = dict(A.cel)
+        self.mai_en, self.mai_fej = dict(A.cel), dict(A.belso)
         self.mai_hu = {}
         # magyar szónak látszó betűsor: legalább három olyan magyar cellában áll, amelynek angol szócikkében nincs meg
         szo = re.compile(r'[a-z]+')
@@ -118,6 +118,17 @@ class Lista:
                 break
             p, regi, uj = b
         return p, regi, uj
+
+    def fejek(self, k, uj_szoveg, p, regi, uj):
+        """a szakasz `belso_fejek` értéke a csere után; None, ha a csere egy belső fej jelét úgy írná át, hogy a hely nem
+        követhető: ezért a kapu az egész listát megállítja"""
+        regi_fej = self.mai_fej[k]
+        if not regi_fej or B.ATEMELT.fej_baj(regi_fej, self.mai_en[k]):
+            return regi_fej
+        try:
+            return B.ATEMELT.fej_kovetes(regi_fej, uj_szoveg, p, regi, uj)
+        except B.ATEMELT.FejKetertelmu:
+            return None
 
     def sor(self, r, tabla, kulcs, mezo, elof, regi, uj, biz, indok, par=''):
         hu = bool(par)
@@ -162,6 +173,11 @@ class Lista:
         if proba and self.A.rov.veszit(k[0], uj_szoveg, sorszam=k[1]):
             self.kihagyott.append((r['id'], 'angol', 'elo_rovidites_tanuja'))
             return
+        fej = self.fejek(k, uj_szoveg, p, regi, uj)
+        if fej is None:
+            self.kihagyott.append((r['id'], 'angol', 'belso_fej_jelet_irna_at'))
+            return
+        self.mai_fej[k] = fej
         self.angol.append(s)
         if not r.get('tanuk'):                              # az ítélettáblába csak a modell ítélete kerül
             self.eredmeny.append((kulcs, r['id'], 'angol', r['fajta'], regi, uj, biz, indok))
