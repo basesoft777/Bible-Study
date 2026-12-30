@@ -1,0 +1,114 @@
+# proveniencia: scope=500 véletlen angol BDB-szakasz (mag 20261230), a 2. adag beírása után | forras=claude-opus-5-6 Batch, a teljes olvasás kérdésével; ellenőrizetlen modelljelzés | ts=2026-12-30
+strong	sorszam	volt_mar	fajta	idezet	javitas	szovegben
+H0113	4	igen	betucsere	אֲדֹנַיִח	אֲדֹנַיִךְ	igen
+H0163	2	igen	betucsere	א׳ הנהו	הנהר א׳	igen
+H0290	3	nem	egyeb	(אֲחִימָ֑עַץ v.1Chr 5:35	(אֲחִימָ֑עַץ); 5:35	igen
+H0318	2	igen	kotojel	קֳדָ מַי	קֳדָמַי	igen
+H0413	10	igen	szorend	֗֗֗ אֶל־פִּי	אֶל־פִּי . . .	igen
+H0535	3	igen	szorend	וְלִבְרִיתֵח מַה־לִּי	מַה־לִּי וְלִבְרִיתֵךְ	igen
+H0535	3	igen	betucsere	וְלִבְרִיתֵח	וְלִבְרִיתֵךְ	igen
+H1095	2	igen	szorend	אצר [ר]בלט שׁ	בלט שׁ[ר] אצר	nem
+H1095	2	igen	egyeb	Bala‰	Balaṭ	igen
+H1101	5	nem	egyeb	ַבּלֹּתִָּֽי	בַּלֹּתִי	nem
+H1163	2	nem	kieses	Aramaic בְּעַט, )		igen
+H1280	2	nem	egyeb	burû—u	burûḫu	igen
+H1323	15	nem	igehely	V:44; V:45; V:46; V:46; V:53; V:55; V:55; V:57; V:57	16:44; 16:45; 16:46; 16:46; 16:53; 16:55; 16:55; 16:57; 16:57	igen
+H1552	2	nem	szorend	הַפְּלִשְׁתִּים כָּל־גְּלִילוֺת	כָּל־גְּלִילוֺת הַפְּלִשְׁתִּים	nem
+H1552	2	igen	kotojel	פְּ לָ֑שֶׁת	פְּלָ֑שֶׁת	nem
+H1606	2	nem	igehely	Prov 13:1-2t.	Prov 13:1 2t.	igen
+H1830	3	nem	egyeb	וְתֵרֵד	וְתֵרַד	igen
+H1918	2	nem	rovidites_jel	עֲלֵי־זַיִת ׳ע עֲץ־שֶׁמֶן ׳ע, תְּמָרִים ׳ע, עֵץ עָבוֺת	עֲלֵי־זַיִת, ע׳ עֵץ־שֶׁמֶן, ע׳ תְּמָרִים, ע׳ עֵץ עָבוֺת	igen
+H2063	15	igen	igehely	Isaiah 27:22	Isa 37:22	igen
+H2063	15	nem	igehely	Num 5:21	Num 5:29	igen
+H2509	3	igen	egyeb	es-‚afâ	es-Ṣafâ	igen
+H3018	2	igen	egyeb	יְגִיעַ] noun masculine	[יְגִיעַ] noun masculine	igen
+H3045	23	nem	kieses	be perceived (passive of		igen
+H3045	28	nem	kieses	(Qr מוּדַעַת see		igen
+H3079	3	igen	szorend	יְקַמְיָה יָקִים, —	יָקִים, יְקַמְיָה) —	igen
+H3163	6	nem	egyeb	יְחִזְקִיָּה(וּׅ יְחֶזְקֵאל	יְחִזְקִיָּה(וּ), יְחֶזְקֵאל	igen
+H3256	8	nem	betucsere	הִיָסְרוּ	הִוָּסְרוּ	igen
+H3256	8	nem	igehely	by words of man 2:10; Prov 29:19)	by words of man (Psa 2:10; Prov 29:19)	igen
+H3312	5	nem	egyeb	ִפּנְחָס	פִּנְחָס	igen
+H3330	2	nem	kotojel	emphatic בָא- 3:24	emphatic -בָא 3:24	igen
+H3330	2	nem	kotojel	feminine singular בָא- 6:13	feminine singular -בָא 6:13	igen
+H3414	3	nem	kotojel	יָה- 27:1	-יָה 27:1	igen
+H3548	10	nem	kieses	Ezek 43:19; 44:15 (compare		igen
+H3679	5	nem	szorend	כ׳ אֶרֶץ ἡ γῆ Χαλδαίων	אֶרֶץ כ׳ (ἡ γῆ Χαλδαίων	igen
+H3679	5	igen	szorend	כ׳ וּלְשׂוֺן סֵפֶר	סֵפֶר וּלְשׁוֺן כ׳	nem
+H3679	5	nem	betucsere	וּלְשׂוֺן	וּלְשׁוֺן	nem
+H3811	2	igen	kieses	Aramaic לְאִי, , )		igen
+H3881	3	igen	igehely	וְהוּא ל׳ 17:1	וְהוּא ל׳ 17:7	igen
+H3881	3	nem	kieses	Sg. usually		igen
+H3952	4	nem	kieses	in both = lap, lap up (=		igen
+H4038	3	nem	szorend	מ׳ אֶרֶץ	אֶרֶץ מ׳	igen
+H4100	25	nem	kieses	זֶה כַמֶּה שָׁנִים now (זֶה		nem
+H4186	10	nem	egyeb	the house of ‚iba	the house of Ziba	igen
+H4191	12	igen	igehely	Ezek 18:31; 33:1	Ezek 18:31; 33:11	igen
+H4283	2	igen	szorend	ממ הזה ׳הדבר י׳ ויעשׂ את	ויעשׂ י׳ את הדבר הזה ממ׳	nem
+H4407	5	nem	kieses	dubious; =		igen
+H4490	2	nem	igehely	1Sam 1:4-5t.	1Sam 1:4 5t.	igen
+H4519	2	igen	kotojel	הַמְֿ׳	הַמְ׳	igen
+H4672	42	igen	szorend	הָהָר לָנוּ יִמָצֵא לֹא	לֹא יִמָּצֵא לָנוּ הָהָר	igen
+H4694	2	nem	kotojel	מְצוּרוֺת11:11	מְצוּרוֺת 11:11	igen
+H4785	2	nem	egyeb	`Ain Hawwâraiun.	`Ain Hawwâra	igen
+H4806	2	igen	szorend	פָּרִים דַּם אֵלִים, עֹלוֺת	עֹלוֺת אֵלִים, דַּם פָּרִים	igen
+H4806	2	nem	kotojel	מְרִיאֵי בָשָׁןEzek 39:18	מְרִיאֵי בָשָׁן Ezek 39:18	nem
+H4846	6	igen	egyeb	עִנְּבְי רוֺשׁ	עִנְּבֵי רוֺשׁ	nem
+H4872	2	igen	szorend	י׳ צִוָּת ׳אֶתמֿ כַּאֲשֶׁר	כַּאֲשֶׁר צִוָּה י׳ אֶת־מ׳	nem
+H4872	2	nem	betucsere	מ׳ י ׳עֶבֶר	מ׳ עֶבֶד י׳	igen
+H4872	2	nem	egyeb	(עַבְדִּי עַבְדּוֺ,, etc.)	(עַבְדּוֺ, עַבְדִּי, etc.)	igen
+H4872	2	nem	igehely	1Chr 6:34; 24:9	1Chr 6:34; 2Chr 24:9	igen
+H4872	2	nem	egyeb	בְּכִהֲנָיו	בְּכֹהֲנָיו	igen
+H4872	2	nem	kotojel	סֵפֶר מ׳2Chr 25:4	סֵפֶר מ׳ 2Chr 25:4	igen
+H4899	5	nem	szorend	מְשִׁיחוֺ י׳, Isa 45:1	י׳, מְשִׁיחוֺ Isa 45:1	nem
+H5045	3	nem	kieses	south-country, i.e.		igen
+H5247	2	igen	szorend	נ׳ בֵּית	בֵּית נ׳	igen
+H5329	2	igen	betucsere	ነድሐ	ነጽሐ	igen
+H5509	2	nem	kodtoredek	or sug סִיג	סִיג	igen
+H5509	6	igen	rovidites_jel	׳כ ׳ס בְּתוֺךְ	בְּתוֺךְ כ׳ ס׳	igen
+H5596	5	igen	betucsere	חֲסָֽתְךָ	חֲמָֽתְךָ	igen
+H5647	19	nem	kieses	on both these see עבר		igen
+H5771	13	nem	kieses	and do not recognize		igen
+H5774	12	nem	kieses	Qr, see		igen
+H5783	2	nem	egyeb	ערר עָרָה,;	ערר, עָרָה;	igen
+H5872	2	nem	kodtoredek	Gedi עֵין גֶּ֫דִי	עֵין גֶּ֫דִי	igen
+H5872	2	igen	egyeb	±Ain ³idî	ʿAin Ǧidî	igen
+H5905	2	nem	kodtoredek	Shemesh עִיר שָׁ֑מֶשׁ	עִיר שָׁ֑מֶשׁ	nem
+H5953	3	nem	kieses	See also ע׳		igen
+H6084	4	nem	kieses	and אֶפְרַיִם		igen
+H6168	7	nem	egyeb	הֶעֱרָה ׃	הֶעֱרָה:	igen
+H6170	2	nem	betucsere	הַבּשֶֹׁם	הַבֹּשֶׂם	igen
+H6223	2	nem	kieses	adjective and		igen
+H6256	9	nem	egyeb	39:1-2,.	39:1-2.	igen
+H6363	2	nem	egyeb	34:19-20,.	34:19-20.	igen
+H6364	2	nem	kodtoredek	-beseth פִּי־בֶ֫סֶת	פִּי־בֶ֫סֶת	igen
+H6364	2	igen	egyeb	P§i-wbaste		igen
+H6440	21	nem	kieses	אוֺר n. 10; בּוֺשׁ		nem
+H6440	43	igen	igehely	Gen 19:13 (1Sam 2:17), 2:27; 2:18	Gen 19:13 (1Sam 2:17), 19:27; 1Sam 2:18	igen
+H6440	43	nem	kieses	the verb in all these passages was originally		igen
+H6440	71	igen	igehely	מצרים 49:18 a	מצרים 25:18 a	igen
+H6440	71	nem	egyeb	over towardas, 18:16	over towards, as 18:16	igen
+H6808	2	nem	kieses	compare also ); —		igen
+H6908	16	igen	igehely	Joshua 9:(with	Joshua 9:2 (with	igen
+H6908	16	nem	egyeb	יִחְדָּו	יַחְדָּו	igen
+H6908	16	nem	egyeb	הַתְקַבְּצוּ	הִתְקַבְּצוּ	igen
+H6965	53	igen	kotojel	לְעָם הָקִיםאֹֿתְךָל֗֗֗וֺ	הָקִים אֹתְךָ לוֺ לְעָם	igen
+H7071	4	nem	egyeb	probably †âna	probably Ḳâna	igen
+H7071	4	nem	egyeb	Tel Amarna †anû	Tel Amarna Ḳanû	igen
+H7198	8	nem	kieses	(compare Psa 37:15,		igen
+H7372	3	nem	kieses	Aramaic רְטַב, , all be moist		igen
+H7657	13	nem	kotojel	70following hundreds:70year	70 following hundreds: 70 year	igen
+H7819	9	igen	kieses	noun feminine (		igen
+H7927	4	nem	kieses	(on connection with		igen
+H8018	10	nem	kieses	( = c or		igen
+H8066	2	igen	szorend	יִ֯ת שְׁמִינִי	שְׁמִינִי, ־ִית	nem
+H8074	20	igen	rovidites_jel	יִשְׁתּ ׳עבּתוֺכִי	בְּתוֺכִי יִשְׁתּ׳	nem
+H8085	41	nem	egyeb	לְהִשְׁמִיעַ	לְהַשְׁמִיעַ	nem
+H8085	41	nem	kotojel	אֶחָד2Chr 5:13	אֶחָד 2Chr 5:13	igen
+H8125	5	nem	egyeb	שֵׁנָה √ יָשֵׁן. below,	שֵׁנָה below √ יָשֵׁן.	igen
+H8130	5	igen	egyeb	(but see obscure)	(but verse obscure)	igen
+H8257	4	nem	kieses	(opposed to עָלָה; =		igen
+H8385	2	igen	egyeb	'anah [תַּאֲנָה noun feminine	[תַּאֲנָה] noun feminine	igen
+H8492	2	nem	kodtoredek	**on meaning	on meaning	igen
+H8492	2	nem	kotojel	ת׳2Chr 31:5	ת׳ 2Chr 31:5	igen
+H8648	3	igen	egyeb	turdâ—u	turâḫu	igen

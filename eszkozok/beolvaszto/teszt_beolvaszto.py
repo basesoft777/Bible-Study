@@ -3044,9 +3044,10 @@ def test_y3g_zart_igehely_par():
 
 def test_y4_valodi_mert_jegyzek():
     """A valódi sorok: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján, (D71) a `PERSEUS_XML` az LSJ-n, és (D62; a
-    gazda 2. döntése, 2026-12-24) a szakasztábla felsorolt `_HU` párjai a magyar cellán (öt sor; DT-F241dpq: hat OPUS sor); Thayer-sor nincs."""
+    gazda 2. döntése, 2026-12-24) a szakasztábla felsorolt `_HU` párjai a magyar cellán (öt sor; DT-F241dpq, DT-F241dps: hat-hat OPUS sor); Thayer-sor nincs."""
     magyar = ('BDB_VERS_SZOREND_HU', 'BDB_VERS_IGEHELY_HU', 'BDB_VERS_BETU_HU', 'SEFARIA_BDB_SZOREND_HU', 'SEFARIA_BDB_BETU_HU') + tuple(
-        'SEFARIA_BDB_OPUS_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KIESES'))  # DT-F241dpq
+        'SEFARIA_BDB_OPUS_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KIESES')) + tuple(  # DT-F241dpq
+        'OPUS_ITELET_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KODTOREDEK'))  # DT-F241dps
 
     def engedett(nev, tabla, mezo):
         return (tabla, mezo) == (BSZ_, 'szoveg') or (nev, tabla, mezo) == (B.LSJ_TANU, B.LSJ_TABLA, B.LSJ_MEZO) or \
