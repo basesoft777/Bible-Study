@@ -23,17 +23,27 @@ import leltar as L  # noqa: E402
 AB = '\u05d0\u05b8\u05d1'                      # héber szó pontozással
 LOGOS = '\u03bb\u03cc\u03b3\u03bf\u03c2'       # görög szó
 NFD = unicodedata.normalize('NFD', LOGOS)      # bontott alak: a U+0301 kombináló jel kívül esik a görög tartományon
+ARCHE = '\u1f00\u03c1\u03c7\u1fc7'               # görög szó a bővített blokk (U+1F00-1FFF) betűivel
 CELLAK = {
     ('H1', 1): '',                                                                  # üres cella
     ('H1', 2): '"%s%s" %s\u05be%s \u200f%s\u05c3 ' % (AB, LOGOS, AB, AB, AB),       # héber-görög, maqaf, irányjel
     ('H1', 3): '%s %s \ufb2a\u05b8 \u05f3\u05d9 [\u2026] \u2026' % (NFD, AB),       # NFD, kész betűalak, jelek
     ('H1', 4): '%s 12:3 %s Gen 1:1, 5: Obad 8' % (AB, AB),                      # hivatkozás héberen belül
     ('H2', 1): 'Ps 1:1 then Ps 2:2 then Ps 3:3',
+    ('H4', 2): 'Ps 7:1',                                                            # szöveges rendezésnél a 10 a 2 elé kerül
+    ('H4', 10): 'Ps 8:1',
+    ('H5', 1): '%s see Obad. 9' % ARCHE,                                            # rövidítéspont utáni versszám
+    ('H6', 1): 'Deut 2:8:59 and Ps 4:4, Ps 4:4, Ps 5:5 and 1234:5',                 # kihagyott számok
+    ('H7', 1): 'Ps 2:2 Ps 1:1',                                                     # fordított sorrend
 }
 HIVATKOZASOK = [
     ('H1', 1, '12:3'), ('H1', 2, 'Gen 1:1'), ('H1', 3, ', 5'), ('H1', 4, 'Obadiah 8'), ('H1', 5, 'Exod 50:1'),
     ('H2', 1, '3:3'), ('H2', 2, '1:1'), ('H2', 3, '2:2'), ('H2', 4, '3:3'),        # az első kimaradhat, a többi köthető
     ('H3', 1, 'Gen 2:2'),                                                          # nincs cellája
+    ('H4', 2, '7:1'), ('H4', 10, '8:1'),
+    ('H5', 1, 'Obad 9'),
+    ('H6', 1, '2:8'), ('H6', 2, '4:4'),
+    ('H7', 1, '1:1'), ('H7', 2, '2:2'),
 ]
 
 
@@ -64,9 +74,10 @@ class Leltar(unittest.TestCase):
                 L.main(['--gyoker', cls.tmp.name, '--kimenet', db, '--konfig', konfig])
             c = sqlite3.connect(db)
             cls.epitesek.append((c.execute('SELECT * FROM elem ORDER BY strong, sorszam, elemszam').fetchall(),
-                                 c.execute('SELECT * FROM kotetlen ORDER BY strong, sorszam').fetchall()))
+                                 c.execute('SELECT * FROM kotetlen ORDER BY strong, sorszam').fetchall(),
+                                 c.execute('SELECT * FROM kihagyott ORDER BY strong, sorszam, kezdet').fetchall()))
             c.close()
-        cls.elem, cls.kotetlen = cls.epitesek[0]
+        cls.elem, cls.kotetlen, cls.kihagyott = cls.epitesek[0]
 
     @classmethod
     def tearDownClass(cls):
@@ -104,7 +115,41 @@ class Leltar(unittest.TestCase):
     def test_kotetlen(self):
         self.assertEqual(self.kotetlen, [('p', 'H1', 5, 50, 'Exod 50:1', 'nem_illesztheto'),
                                          ('p', 'H2', 1, 10, '3:3', 'nem_illesztheto'),
-                                         ('p', 'H3', 1, 10, 'Gen 2:2', 'nincs_szakasz')])
+                                         ('p', 'H3', 1, 10, 'Gen 2:2', 'nincs_szakasz'),
+                                         ('p', 'H6', 1, 10, '2:8', 'nem_illesztheto'),
+                                         ('p', 'H7', 1, 10, '1:1', 'nem_illesztheto')])
+
+    def test_sorszam_szamkent(self):
+        for n, vers in ((2, '7:1'), (10, '8:1')):
+            self.assertEqual(self.tipus('H4', n, 'hivatkozas'), [vers])
+
+    def test_bovitett_gorog_es_rovidites(self):
+        self.assertEqual(self.tipus('H5', 1, 'gorog'), [ARCHE])
+        self.assertEqual(self.tipus('H5', 1, 'hivatkozas'), ['9'])
+
+    def test_kihagyott(self):
+        szoveg = CELLAK['H6', 1]
+        elso = szoveg.index('4:4')
+        self.assertEqual([k for k in self.kihagyott if k[1] == 'H6'], [
+            ('p', 'H6', 1, szoveg.index('2:8:59'), '2:8:59', 'nem_jelolt_alak'),
+            ('p', 'H6', 1, szoveg.index('4:4', elso + 1), '4:4', 'tobb_elofordulas'),
+            ('p', 'H6', 1, szoveg.index('5:5'), '5:5', 'nincs_ilyen_hivatkozas'),
+            ('p', 'H6', 1, szoveg.index('1234:5'), '1234:5', 'nem_jelolt_alak')])
+        self.assertEqual([k[4:] for k in self.kihagyott if k[1] == 'H7'], [('1:1', 'sorrendutkozes')])
+
+    def test_hibas_bemenet(self):
+        with tempfile.TemporaryDirectory() as t:
+            os.makedirs(os.path.join(t, 'adat'))
+            fej = ['strong', 'sorszam', 'szoveg']
+            tabla(os.path.join(t, 'adat', 'rovid.tsv'), fej, [('H1', '1')])
+            with self.assertRaises(ValueError):
+                list(L.tsv_sorok(os.path.join(t, 'adat', 'rovid.tsv'), fej))
+            tabla(os.path.join(t, 'adat', 'ketto.tsv'), fej, [('H1', '1', 'a'), ('H1', '1', 'b')])
+            tabla(os.path.join(t, 'adat', 'hiv.tsv'), ['strong', 'sorszam', 'poz', 'nyers'], [])
+            with self.assertRaises(ValueError):
+                L.reteg_epit(t, {'nev': 'p', 'szoveg_tabla': 'ketto.tsv', 'szoveg_oszlop': 'szoveg',
+                                 'cella_kulcs': ['strong', 'sorszam'], 'hivatkozas_tabla': 'hiv.tsv',
+                                 'hivatkozas_oszlopok': ['strong', 'sorszam', 'poz', 'nyers']})
 
     def test_cim_allando(self):
         cimek = [e[0] for e in self.elem]

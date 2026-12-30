@@ -27,6 +27,15 @@ def t(f):
     return [dict(zip(h, x.split('\t'))) for x in s[1:]]
 
 
+# Az 1. adag javítóköre (független ellenőr, 2026-12-30): ahol a jelzés tartománya vagy javaslata a Sefaria szerint pontosítandó.
+PONTOSITAS = 'naplok/SZOTAR_ALAP/beiras/tartomany_pontositas.tsv'
+
+
+def pontositas(W):
+    """id -> (a tartomány utáni, a `regi`-hez veendő szöveg, az `uj` vagy None: a javaslaté)"""
+    return {r['id']: (r['tobb'], r['uj'] or None) for r in t(W + '/' + PONTOSITAS)}
+
+
 def helyben(cella, r):
     """a jelzés helye szóhatárig tágítva: (kezdet, vég, régi, új) — a helyhez_kot.py szerint"""
     k = int(r['kezdet'])
@@ -115,6 +124,23 @@ def szam_torol(regi, uj):
     return False
 
 
+FUTAM = '[\u0591-\u05f4\ufb1d-\ufb4f ,;:()\\[\\].\u2026]*'
+FUTAM_ELOTT, FUTAM_UTAN = re.compile(FUTAM + r'\Z'), re.compile(FUTAM)
+
+
+def kettozes(cella, s, e, regi, uj, sef):
+    """[héber szó], amelyet (legalább két betűvel) az `uj` hoz be, a `regi`-ben nem áll, de a cserével határos héber
+    futamban már ott van: a javaslat a mellette álló szöveget is magában foglalja, a beírás megkettőzné. Nem jelez, ha
+    az így előálló futam betűi egyben állnak a Sefariában (ott is kétszer van a szó)."""
+    elott, utan = FUTAM_ELOTT.search(cella[:s]).group(), FUTAM_UTAN.match(cella[e:]).group()
+    if heber_csupasz(elott + uj + utan) in heber_csupasz(sef):
+        return []
+    szavak = lambda x: collections.Counter(w for w in map(heber_csupasz, HEB_SZO.findall(unicodedata.normalize('NFD', x)))
+                                           if len(w) > 1)
+    futam = szavak(elott + ' ' + utan)
+    return sorted(w for w in szavak(uj) - szavak(regi) if w in futam)
+
+
 def valogat(W):
     L = {r['id']: r for r in t(W + '/naplok/SZOTAR_ALAP/olvaso/leletek.tsv')}
     H = {r['id']: r for r in t(W + '/naplok/SZOTAR_ALAP/olvaso/helyhez_kotott.tsv')}
@@ -123,6 +149,7 @@ def valogat(W):
     rossz = {r['lelet']: 'mintaban_hibas' for r in itel.values() if r['kategoria'] != 'helyes'}
     for x in ELLENOR:
         rossz.setdefault(itel[x]['lelet'], 'ellenor_hibas_vagy_eldontetlen')
+    pont = pontositas(W)
     ki = {}
     for i in sorted(H):
         r = L[i]
@@ -137,6 +164,10 @@ def valogat(W):
         k, h = int(r['kezdet']), int(r['hossz'])
         assert cella[k:k + h] == r['idezet'], (i, cella[k:k + h], r['idezet'])
         s, e, regi, uj = helyben(cella, r)
+        if i in pont:
+            tobb, uj_pont = pont[i]
+            assert cella[e:e + len(tobb)] == tobb, (i, cella[e:e + len(tobb)])
+            e, regi, uj = e + len(tobb), regi + tobb, uj_pont or uj
         sef = H[i]['sefaria_idezet']
         if r['fajta'] == 'kodtoredek':
             okok.append('kodtoredek')
@@ -152,6 +183,8 @@ def valogat(W):
             okok.append('szam_torol')
         if uj.count('\U0001d50a') > regi.count('\U0001d50a'):
             okok.append('g_jel')
+        if kettozes(cella, s, e, regi, uj, sef):
+            okok.append('kettozes')
         if regi == uj:
             okok.append('nincs_valtozas')
         ki[i] = dict(okok=okok, fajta=r['fajta'], strong=r['strong'], sorszam=r['sorszam'], s=s, e=e, regi=regi, uj=uj,
@@ -182,7 +215,7 @@ if __name__ == '__main__':
     print('elso ok', dict(elso))
     print('minden ok', dict(osszes))
     print('bent fajtankent', dict(collections.Counter(x['fajta'] for x in ki.values() if not x['okok'])))
-    for o in ('maqqef_vesztes', 'ekezet_elter', 'osszetapad', 'szam_torol'):
+    for o in ('maqqef_vesztes', 'ekezet_elter', 'osszetapad', 'szam_torol', 'kettozes'):
         S = [x for x in ki.values() if o in x['okok'] and x['fajta'] != 'kodtoredek']
         print(o, len(S), dict(collections.Counter(x['fajta'] for x in S)))
         for x in S[:int(sys.argv[2]) if len(sys.argv) > 2 else 8]:
