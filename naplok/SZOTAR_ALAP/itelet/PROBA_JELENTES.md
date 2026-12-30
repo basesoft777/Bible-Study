@@ -1,6 +1,6 @@
-# F241-KU28.8: modell-ítéletes próba a be nem írt jelzéseken (köztes: a válaszok még jönnek)
+# F241-KU28.8: modell-ítéletes próba a be nem írt jelzéseken 
 
-**Mért lelet: az alapsokaság 11 096 jelzés, ebből 5 007 (45%) a beíró program ismert kapujába ütközne, 6 089 ütközés nélküli; modell-eredmény még nincs.**
+**Mért lelet: a 420 megítélt jelzésből az Opus 343-at fogad el, mind a 40 csalit kiszűri; a vak ellenőr szerint a `kieses` fajta megbukik, a másik hat átmegy. Az ellenőr 126 tételében az Opus egy rontást engedett át (T410), a mintán kívül még egy biztosat (T393) és egy valószínűt (T352).**
 
 *proveniencia: scope=leletek.tsv 18192 jelzése az első adag (angol 5036 sor, ebből 610 elutasítva) nélkül | forras=eszkozok/szotar_alap/itelet/itelet.py alap, epit; TAHOT, Sefaria-BDB helyi archívum | ts=2026-12-30*
 
@@ -29,8 +29,20 @@
 - A várt teljes próbaköltség kb. 2,3 USD (az első Opus-kérés mért kimenete alapján: 127 token/tétel).
 - A teljes futás becslése ugyanezzel a felépítéssel (Batch): Opus kb. 36 USD (11 096) vagy 20 USD (6 089); Sonnet kb. 18, ill. 10 USD.
 
-## Folytatás
-Munkamappa: `D:/Claude/Bible-Study/ku28-olvasas/itelet/` (kérések, batch-azonosítók: `batchek.tsv`). A munkafa gyökeréből:
-1. `python eszkozok/szotar_alap/itelet/itelet.py . x D:/Claude/Bible-Study/ku28-olvasas/itelet allapot` (kilépés 0 = mind a 4 batch kész; 9 = még fut).
-2. `python eszkozok/szotar_alap/itelet/itelet.py . D:/pardes_tanu/bdb/api D:/Claude/Bible-Study/ku28-olvasas/itelet ert` (ír: `itelet.tsv`, `ellenorzendo.md`, `ellenorzendo_kulcs.tsv`; kiírja az arányokat, csalikat, hozamot, költséget). Álválaszokon kipróbálva.
-3. Ez a jelentés kiegészítendő (legfeljebb 50 sor), majd commit. A fajták átmenését a független ellenőr dönti el, nem a kiértékelés.
+## Eredmény (vak ellenőrzés, Opus 5.6, 126 tétel)
+*proveniencia: manual | forras=a független ellenőr jelentése (2026-12-30) és itelet.tsv | ts=2026-12-30*
+
+| fajta | Opus elfogadott / 60 | becsült pontosság | korlát | átmegy |
+|---|---|---|---|---|
+| rovidites_jel | 43 | 93,5% | 90% | igen |
+| kotojel | 55 | 100% | 90% | igen |
+| kodtoredek | 48 | 100% | 90% | igen |
+| szorend | 44 | 100% | 95% | igen |
+| betucsere | 55 | 100% | 95% | igen |
+| egyeb | 54 | 98,1% | 95% | igen |
+| kieses | 44 | 93,3% | 95% | nem |
+
+- Mind a négy talált rontás oka azonos: a javítás olyan szót ad hozzá, amely a szomszéd szakaszban már áll. A végleges kérdésbe a két szomszéd szakasz is bekerül, és három gépi szűrő készül: szakaszhatár, átírásjelek rögzített táblája, bent maradó fordított szórend.
+- A Sonnet második szavazata nem véd: a T410-et, a T393-at és a T352-t is elfogadta. A teljes futás ezért csak Opus, `kieses` nélkül.
+- Ez a minta a beíró kapuhoz nem elég (fajtánként 15–18 megnézett hely, a kapu legalább 50-et kér); új mérés jön a végleges módszerrel.
+- Korlát: az ellenőr ugyanaz a modell, mint az ítélő; nyomtatott BDB-t nem látott senki.
