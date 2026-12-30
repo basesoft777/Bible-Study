@@ -182,17 +182,12 @@ def test_igehely():
 
 
 def test_ures_hu():
-    """az üres cella szövege az előző sorból kerül át, az összefűzött szöveg nem változik; a kétes határ nyitva marad"""
-    def fut(en, hu):
-        sorok = [dict(strong='H0001', sorszam=str(i + 1), jel='', szoveg=x) for i, x in enumerate(en)]
-        cellak = [dict(szoveg_hu='', hu_kezdet='', hu_hossz=''), dict(szoveg_hu=hu, hu_kezdet='0', hu_hossz=str(len(hu)))] + [
-            dict(szoveg_hu='', hu_kezdet='', hu_hossz='') for _x in en[2:]]
-        ki = UH.tolt(sorok, hu, cellak)
-        assert ''.join(''.join(r['szoveg_hu'].split()) for r in cellak) == ''.join(hu.split())
-        return [ki[i][0] for i in sorted(ki)], [r['szoveg_hu'] for r in cellak]
-    assert fut(['אב', 'father אב', 'דג see דב'], 'apa אב (דג l. דב)') == (['betoltheto'], ['', 'apa אב', '(דג l. דב)'])
-    assert fut(['אב', 'father אב', '3); again דג'], 'apa אב 3); ismét דג') == (['betoltheto'], ['', 'apa אב', '3); ismét דג'])
-    assert fut(['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג')[0] == ['nyitott']
+    """a modellkérdés határai és az ítélet egyedi idézete (a határ szabályának tesztje: bdb_jelolt/teszt_hu_illeszt.py)"""
+    hu = 'apa egy (kettő) három egy négy'
+    assert [hu[p:p + 4] for p in UH.helyek(hu, 4, 16)] == ['egy ', '(ket', 'háro']
+    regi, UH.IDEZET_MIN = UH.IDEZET_MIN, 3
+    assert UH.idezet(hu, 4, 4, 22) == 'egy (' and UH.idezet(hu, 4, 4, 16) == 'egy'
+    UH.IDEZET_MIN = regi
 
 
 def test_vegig_meres():
