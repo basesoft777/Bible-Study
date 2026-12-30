@@ -14,6 +14,7 @@ import contextlib
 import io
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -108,6 +109,15 @@ def bash_ut():
     return shutil.which('bash')
 
 
+def torol(mappa):
+    """A mappa törlése a csak olvasható fájlokkal együtt (Windowson a `.git` objektumai ilyenek)."""
+    def irhatova(fuggveny, ut, _hiba):
+        os.chmod(ut, stat.S_IWRITE)
+        fuggveny(ut)
+
+    shutil.rmtree(mappa, **{'onexc' if sys.version_info >= (3, 12) else 'onerror': irhatova})
+
+
 class Nulladiff(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -119,7 +129,7 @@ class Nulladiff(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        shutil.rmtree(cls.repo, ignore_errors=True)
+        torol(cls.repo)
 
     def _git(self, *args):
         return subprocess.run(['git'] + list(args), cwd=self.repo, check=True, capture_output=True).stdout.decode()
@@ -210,6 +220,51 @@ class Nulladiff(unittest.TestCase):
         self.assertEqual((kod, ki), (2, ''), hiba)
         self.assertIn('%s oldal lapallapota nem olvashato' % oldal, hiba)
         self.assertNotIn('RENDBEN', hiba)
+
+    def test_hianyzo_alap_lexikon_vegzetes(self):
+        self._commit()
+        torol(os.path.join(self.repo, 'lexikon'))
+        self._git('add', '-A')
+        self._git('commit', '-q', '-m', 'x')
+        alap = self._git('rev-parse', 'HEAD').strip()
+        self._commit()
+        kod, ki, hiba = self._futtat(alap)
+        self.assertEqual((kod, ki), (2, ''), hiba)
+        self.assertIn('a diff elbukott', hiba)
+        self.assertNotIn('RENDBEN', hiba)
+
+    def test_index_zar_modositott_munkafaval_vegzetes(self):
+        alap = self._commit()
+        self._ir('eszkozok/generalt_nezetek.py', HAMIS_NEZETEK % {'uj': 'b', 'bukik': False})
+        zar = os.path.join(self.repo, '.git', 'index.lock')
+        try:
+            open(zar, 'w').close()
+            kod, ki, hiba = self._futtat(alap)
+        finally:
+            os.remove(zar)
+            self._git('checkout', '--', 'eszkozok/generalt_nezetek.py')
+        self.assertEqual((kod, ki), (2, ''), hiba)
+        self.assertIn('a git stash create elbukott', hiba)
+        self.assertNotIn('RENDBEN', hiba)
+
+    def test_csak_befagyasztott_lap_nem_rendben(self):
+        alap = self._commit(fagyott=('REGI-001', 'UJ-001'))
+        kod, ki, hiba = self._futtat(alap)
+        self.assertEqual((kod, ki), (3, ''), hiba)
+        for azon in ('REGI-001', 'UJ-001'):
+            self.assertIn('BEFAGYASZTVA, NEM MERVE: ' + azon, hiba)
+        self.assertIn('egyetlen lap sem lett merve', hiba)
+        self.assertNotIn('RENDBEN', hiba)
+
+    def test_befagyasztott_es_mert_lap(self):
+        alap = self._commit(fagyott=('UJ-001',))
+        self._commit(fagyott=('UJ-001',), uj='b')
+        kod, ki, hiba = self._futtat(alap)
+        self.assertEqual((kod, ki), (0, ''), hiba)
+        self.assertIn('BEFAGYASZTVA, NEM MERVE: UJ-001', hiba)
+        self.assertNotIn('NEM MERVE: REGI-001', hiba)
+        self.assertIn('RENDBEN', hiba)
+        self.assertIn('(1 lap merve, 1 befagyasztott nincs merve)', hiba)
 
     def test_fej_oldali_szintaktikai_hiba_vegzetes(self):
         alap = self._commit()

@@ -59,8 +59,14 @@
 # emiatt a teljes irt kimenetet lefedi, kulon tematikus_lezart-osszevetes
 # nem kell.
 #
+# Befagyasztott lap (adat/lap_befagyasztas.tsv, mindket oldalon befagyasztva): egyik generator sem irja
+# ujra, ezert a diff a ket commitolt lapot veti ossze, a generator valtozasat nem meri. A szkript
+# laponkent "BEFAGYASZTVA, NEM MERVE: <ID>" sorral nevezi meg; a kilepesi kodot ez onmagaban nem
+# valtoztatja, a RENDBEN sor kimondja a mert es a befagyasztott, nem mert lapok szamat. Ha egyetlen
+# lap sem lett merve, nincs RENDBEN, a kod 3.
+#
 # Kilepesi kod: 0 = azonos (nulla-diff), 1 = elter, 2 = hasznalati/futasi hiba,
-# 3 = a merheto resz azonos, de van KIHAGYVA lap (nem teljes meres).
+# 3 = a merheto resz azonos, de van KIHAGYVA lap, vagy egyetlen lap sem lett merve (nem teljes meres).
 #
 # Korlat, amit tudni kell -- ASZIMMETRIKUS tures: az ALAP oldal es a FEJ
 # (HEAD) oldal generalasa nem egyenrangu.
@@ -239,6 +245,8 @@ mezo() {
 
 KIHAGYOTT=()
 UJ_IDK=()
+MEROK=()
+FAGYOTTAK=()
 kihagy() {
     # $1 = ID, $2 = ok
     echo "nulladiff: KIHAGYVA $1 -- $2 (ez a lap NINCS merve)" >&2
@@ -266,10 +274,16 @@ for ID in $IDK; do
         kihagy "$ID" "mas a befagyasztottsag: alap=$FAGY_A, fej=$FAGY_F"
     elif [ "$GEN_F" = "uj-nem-merheto" ]; then
         kihagy "$ID" "atallt, de az oldalak kodjaban nincs belepesi pont az uj generatorhoz"
-    elif [ "$GEN_F" = "uj" ] && [ "$FAGY_F" = "szabad" ]; then
-        DATUM="$(mezo "$ALLAPOT_FEJ" "$ID" 4)"
-        [ "$DATUM" = "-" ] && DATUM="$PARDES_DATUM"
-        UJ_IDK+=("$ID:$DATUM")
+    elif [ "$FAGY_F" = "fagyott" ]; then
+        echo "nulladiff: BEFAGYASZTVA, NEM MERVE: $ID" >&2
+        FAGYOTTAK+=("$ID")
+    else
+        MEROK+=("$ID")
+        if [ "$GEN_F" = "uj" ]; then
+            DATUM="$(mezo "$ALLAPOT_FEJ" "$ID" 4)"
+            [ "$DATUM" = "-" ] && DATUM="$PARDES_DATUM"
+            UJ_IDK+=("$ID:$DATUM")
+        fi
     fi
 done
 
@@ -362,8 +376,20 @@ if [ -z "$DIFF_KIMENET" ] && [ "${#KIHAGYOTT[@]}" -gt 0 ]; then
     echo "nulladiff: RESZLEGES -- a merheto lapok azonosak, de NINCS merve: ${KIHAGYOTT[*]}" >&2
     exit 3
 fi
+# az ALAP oldali generator-bukas utolag is kihagyhat lapot, ezert a mert lapok szama itt all ossze
+MERT=0
+for ID in "${MEROK[@]+"${MEROK[@]}"}"; do
+    case " ${KIHAGYOTT[*]+"${KIHAGYOTT[*]}"} " in
+        *" $ID "*) ;;
+        *) MERT=$((MERT + 1)) ;;
+    esac
+done
+if [ -z "$DIFF_KIMENET" ] && [ "$MERT" -eq 0 ]; then
+    echo "nulladiff: RESZLEGES -- egyetlen lap sem lett merve (befagyasztott, nem mert: ${#FAGYOTTAK[@]})" >&2
+    exit 3
+fi
 if [ -z "$DIFF_KIMENET" ]; then
-    echo "nulladiff: RENDBEN -- a ket oldal generalt lexikon/ konyvtara azonos" >&2
+    echo "nulladiff: RENDBEN -- a ket oldal generalt lexikon/ konyvtara azonos ($MERT lap merve, ${#FAGYOTTAK[@]} befagyasztott nincs merve)" >&2
     exit 0
 fi
 echo "$DIFF_KIMENET"
