@@ -100,7 +100,7 @@ class Adat(unittest.TestCase):
         self._van(self.sz, 'H7121', 'בְּקוֺל גְּדוֺל')
         self._van(self.hu, 'H7121', 'בְּקוֺל גְּדוֺל')
         self._van(self.sz, 'H2048', 'הֵ֫תֶל (בִּי')
-        self._van(self.sz, 'H3588', 'גַּם כִּי גַּם')
+        self._van(self.sz, 'H3588', 'גַּם, גַּם כִּי')              # F241-KU28.7: a Sefaria szerinti alak
 
     def test_maqqef_helyen_allo_alef_nincs(self):
         db, _lap, peldak = HS.szamol_bdb_maqqef_alef()
@@ -257,7 +257,10 @@ class EllenoriKor(unittest.TestCase):
         (OSSZEVETES_LISTA, 'strong=H8193|sorszam=4'):                                        # SZ2 H8193: szórend
             ('קָרַץ שׂ׳ Prov 16:30', 'שׂ ׳קָרַץ'),
         (OSSZEVETES_LISTA, 'szotar=BDB|strong=H8193|entry_id=H8193|jelentes_szam=teljes|mezo=forditas_hu'):
-            ('קָרַץ שׂ׳ Péld 16:30', 'שׂ ׳קָרַץ')}
+            ('קָרַץ שׂ׳ Péld 16:30', 'שׂ ׳קָרַץ'),
+        (LISTA, 'strong=H4634|sorszam=4'): ('מ׳ אֱלֹהִים חַיִּים', 'אֱלּהִים'),               # F241-KU28.7: a lámed pontozása
+        (LISTA, 'szotar=BDB|strong=H4634|entry_id=H4634|jelentes_szam=sz4|mezo=forditas_hu'):
+            ('מ׳ אֱלֹהִים חַיִּים', 'אֱלּהִים')}
     JAVITOTABLAS = {('H7230', '3', '3Móz 27:16', 'Ez 27:16'), ('H7243', '4', 'Ezsd 10:14', 'Ez 10:14'),
                     ('H8045', '6', '2Kir 14:16', '2Sám 14:16')}
 

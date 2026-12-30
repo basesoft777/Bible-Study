@@ -16,7 +16,7 @@ Parancsok (mindegyiknél `--gyoker` a repó gyökere):
 
 A napló alapértelmezett helye: `<gyoker>/naplok/BEOLVASZTAS/<lánc>/naplo.tsv`.
 Alapértelmezés a próba (semmit nem ír). Tanú nélküli tartalmi csere nem kerülhet adatba: a tanúkapu megkerülésére nincs
-kapcsoló; a legalább 98%-os mért módszer is tanú (`mert_tanuk.tsv`; D62, a szerkesztő, 2026-12-22); tanú nélkül csak az `alaki_szabalyok.py` géppel újraszámolt cseréje megy be (`ALAKI::<szabály>`); a próbamódú eredmény (`ProbaEredmeny`) nem írható ki (`iras` Hiba). Az `iras` a kiírás előtt az új
+kapcsoló; a mért módszer is tanú, ha eléri a sora küszöbét (`mert_tanuk.tsv`; D62, a szerkesztő, 2026-12-22; `MERT_FAJTA_KUSZOB`); tanú nélkül csak az `alaki_szabalyok.py` géppel újraszámolt cseréje megy be (`ALAKI::<szabály>`); a próbamódú eredmény (`ProbaEredmeny`) nem írható ki (`iras` Hiba). Az `iras` a kiírás előtt az új
 csere-sorok tanúkapuját és a teljes napló visszajátszását újra lefuttatja. A rögzített `bdb_pr` napló átemelt sorait az
 `atemelt.py` zárt szabályai mérik (`ATEMELT::<osztály>`; a szerkesztő, 2026-12-23); új csere így nem jöhet be. A tiltólistás csere élő sora bukás. Törlés csak az engedélylistán név szerint állva megy át; a
 használatlan listasor is bukás. TSV: split / join, csv modul nélkül.
@@ -90,6 +90,11 @@ MERT_OSZLOPOK = ('nev', 'csalad', 'magaban', 'magaban_eleg', 'tabla', 'mezo', 'h
                  'fajta_osszes', 'vak_helyes', 'vak_osszes', 'megjegyzes')
 MERT_SZAMPAROK = (('helyes', 'osszes'), ('fajta_helyes', 'fajta_osszes'), ('vak_helyes', 'vak_osszes'))
 MERT_KUSZOB, MERT_VAK_MIN = 98, 50                  # százalék; a vak minta legkisebb mérete
+# Típusonkénti korlát az angol BDB javításaira (DT-F241dpp), csak a `bdb_szakaszok.tsv` `szoveg` és az azonos mérésű `_HU`
+# pár új soraira. A jegyzéksor `kuszob` mezője a 98 vagy a fajtájához itt álló érték lehet; lazítani csak itt, a kódban lehet.
+MERT_FAJTA_KUSZOB = {'rovidites_jel': 90, 'kotojel': 90, 'kodtoredek': 90,
+                     'szorend': 95, 'betucsere': 95, 'kieses': 95, 'egyeb': 95, 'igehely': 98}
+MERT_RONTAS_MAX = 1             # 98 alatti küszöbnél: ennyi ma jó szöveget elrontó csere lehet a vak mintában
 MERT_MAGABAN_TABLA = 'adat/bdb_'                    # magában elég mért tanú a BDB-n (a szerkesztő, 2026-12-22) ...
 # ... és az LSJ 292 pótolt szócikkén a `PERSEUS_XML` (PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0; a szerkesztő,
 # 2026-12-23: „Igen, így”). Kivétel: a családja azonos az LSJ-tábláéval, mégis számít, de csak itt, csak ez a tanú és csak a
@@ -523,6 +528,11 @@ def _repobeli_ut(ut):
     return bool(ut) and not os.path.isabs(ut) and not re.search(r'[\\:*?\[\]]|\.\.', ut)
 
 
+def mert_kuszob(t):
+    """A jegyzéksor küszöbe egész százalékban; a „-” sor vak mintájára a 98 áll."""
+    return MERT_KUSZOB if t['kuszob'] == '-' else int(t['kuszob'])
+
+
 def mert_tanuk(gyoker, foglalt):
     """{név: jegyzéksor} a mért módszerekre (`mert_tanuk.tsv`), a `tanuk.tsv` soraival azonos kulcsokkal kiegészítve.
     Hibás sor (rossz alak, foglalt név, szerkesztői döntés nélküli „magában elég”): Hiba."""
@@ -551,8 +561,12 @@ def mert_tanuk(gyoker, foglalt):
         if r['magaban'] == 'igen' and not r['tabla'].startswith(MERT_MAGABAN_TABLA) and not lsj and not hu:
             hiba('magában elég mért tanú csak a BDB tábláján lehet, és az LSJ-n a %s %d%%-os küszöbbel'
                  % (LSJ_TANU, MERT_KUSZOB))
-        if r['kuszob'] != str(MERT_KUSZOB) and not (r['kuszob'] == '-' and r['magaban'] == 'igen'):
-            hiba('a küszöb %d; „-” csak magában elég sornál lehet' % MERT_KUSZOB)
+        engedett = {MERT_KUSZOB}
+        if (r['tabla'], r['mezo']) == ('adat/bdb_szakaszok.tsv', 'szoveg') or hu:
+            engedett.add(MERT_FAJTA_KUSZOB.get(r['hibafajta'], MERT_KUSZOB))
+        engedett = [str(k) for k in sorted(engedett)]
+        if r['kuszob'] not in engedett and not (r['kuszob'] == '-' and r['magaban'] == 'igen'):
+            hiba('a küszöb %s; „-” csak magában elég sornál lehet' % ' vagy '.join(engedett))
         for a, b in MERT_SZAMPAROK:
             if (r[a], r[b]) != ('-', '-') and not (re.fullmatch('[0-9]+', r[a]) and re.fullmatch('[1-9][0-9]*', r[b])
                                                    and int(r[a]) <= int(r[b])):
@@ -563,10 +577,10 @@ def mert_tanuk(gyoker, foglalt):
             hiba('az eredménytáblához kulcsoszlop és idézhető oszlop kell')
         r.update(fajta='gepi', tipus='-' if r['ut'] == '-' else 'tsv', kozos_csalad='-', mert=True)
         ki[r['nev']] = r
-    for nev, r in ki.items():       # magában elég magyar sor csak a BDB-szakasztábla azonos mérésű sorának párja lehet
+    for nev, r in ki.items():       # magában elég vagy 98 alatti magyar sor csak a BDB-szakasztábla azonos mérésű sorának párja
         if r['tabla'] == FORDITASOK and not nev.endswith('_HU'):
             raise Hiba('%s (%s): a magyar cella mért tanúja csak `_HU` nevű magyar pár lehet' % (os.path.basename(MERT_UT), nev))
-        if (r['tabla'], r['magaban']) != (FORDITASOK, 'igen'):
+        if r['tabla'] != FORDITASOK or r['magaban'] != 'igen' and mert_kuszob(r) >= MERT_KUSZOB:
             continue
         alap = ki.get(nev[:-len('_HU')])
         eltero = [o for o in MERT_OSZLOPOK if o not in ('nev', 'tabla', 'mezo', 'megjegyzes') + (('magaban_eleg',) if nev in ZART_TANUK else ())
@@ -874,8 +888,10 @@ class Jegyzek:
             if not re.search(r'(?<![\d/.,])%s/%s(?![\d/])' % (t[a], t[b]), naplo):
                 return 'mert_nincs_meres: %s: a mérési naplóban nem áll: %s/%s' % (nev, t[a], t[b])
 
+        kuszob = mert_kuszob(t)
+
         def alacsony(p):
-            return int(t[p[0]]) * 100 < MERT_KUSZOB * int(t[p[1]])
+            return int(t[p[0]]) * 100 < kuszob * int(t[p[1]])
         teljes, fajta, vak = MERT_SZAMPAROK
         itelet = None
         if self.lsj_kivetel(t, sor):
@@ -886,12 +902,22 @@ class Jegyzek:
         kicsi = int(t['vak_osszes']) < MERT_VAK_MIN and not self.egyenkent(t, sor)
         if itelet != 'jo' and (kicsi or alacsony(vak)):
             return 'mert_vak: %s: a vak minta %s/%s (legalább %d hely és %d%% kell)' % (
-                nev, t['vak_helyes'], t['vak_osszes'], MERT_VAK_MIN, MERT_KUSZOB)
+                nev, t['vak_helyes'], t['vak_osszes'], MERT_VAK_MIN, kuszob)
+        if kuszob < MERT_KUSZOB:        # a rontások száma a napló rögzített sorában; a `_HU` pár az angol sorét használja
+            alap = nev[:-len('_HU')] if t['tabla'] == FORDITASOK else nev
+            fej, minta = 'rontas:\t%s\t' % alap, '%s/%s\t' % (t['vak_helyes'], t['vak_osszes'])
+            sorai = [x.rstrip('\r')[len(fej):] for x in naplo.split('\n') if x.startswith(fej)]
+            if len(sorai) != 1 or not re.fullmatch(re.escape(minta) + '[0-9]+', sorai[0]):
+                return 'mert_nincs_meres: %s: a mérési naplóban pontosan egy rontássor kell: %s%s<darab>' % (
+                    nev, fej.replace('\t', '<tab>'), minta.replace('\t', '<tab>'))
+            if int(sorai[0][len(minta):]) > MERT_RONTAS_MAX:
+                return 'mert_vak: %s: a vak mintában %s rontás (legfeljebb %d lehet)' % (
+                    nev, sorai[0][len(minta):], MERT_RONTAS_MAX)
         if itelet != 'jo' and t['kuszob'] != '-':
             for p in (teljes, fajta):
                 if alacsony(p):
                     return 'mert_arany_alacsony: %s: %s = %s/%s, %d%% alatt' % (
-                        nev, '/'.join(p), t[p[0]], t[p[1]], MERT_KUSZOB)
+                        nev, '/'.join(p), t[p[0]], t[p[1]], kuszob)
         if arany != mert_arany(t):
             return 'mert_arany: %s: a tételben %s áll, a mért arány %s' % (nev, arany or 'semmi', mert_arany(t))
         if t['jel'] != '-' and t['jel'] not in sor['indok']:

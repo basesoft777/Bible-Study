@@ -2500,6 +2500,65 @@ def test_y3_magaban_eleg():
             _hiba_varhato(lambda: B.Jegyzek.betolt(g), resz)
 
 
+def test_y3h_tipusonkenti_kuszob():
+    """Az angol BDB új soraira fajtánkénti korlát; 98 alatt rontássor is kell, legfeljebb 1 rontással."""
+    assert B.MERT_FAJTA_KUSZOB == {'rovidites_jel': 90, 'kotojel': 90, 'kodtoredek': 90, 'szorend': 95,
+                                   'betucsere': 95, 'kieses': 95, 'egyeb': 95, 'igehely': 98}
+    assert (B.MERT_KUSZOB, B.MERT_VAK_MIN, B.MERT_RONTAS_MAX) == (98, 50, 1)
+
+    def futtat(g, fajta, kuszob, vak, fajta_db=None, teljes=990, rontas='1'):
+        fajta_db = vak if fajta_db is None else fajta_db
+        naplo = '%d/1000 %d/60 %d/60' % (teljes, fajta_db, vak)
+        if rontas is not None:
+            naplo += '\n' + _sor('rontas:', 'M1', '%d/60' % vak, rontas)
+        _mert_repo(g, dict(hibafajta=fajta, kuszob=str(kuszob), helyes=str(teljes), fajta_helyes=str(fajta_db),
+                           fajta_osszes='60', vak_helyes=str(vak), vak_osszes='60'), naplo=naplo)
+        arany = '%d.%d' % divmod(fajta_db * 1000 // 60, 10)
+        return _okkod(g, 'M1@%s::h1::igazol::section ;; %s' % (arany, KAROLI_T), ok=fajta)
+
+    with ideiglenes_repo() as g:
+        for fajta, kuszob in B.MERT_FAJTA_KUSZOB.items():
+            hatar = {90: 54, 95: 57, 98: 59}[kuszob]
+            assert futtat(g, fajta, kuszob, hatar) == 'rendben', fajta
+            assert futtat(g, fajta, kuszob, hatar - 1) == 'mert_vak', fajta
+            assert futtat(g, fajta, kuszob, hatar, fajta_db=hatar - 1) == 'mert_arany_alacsony', fajta
+            assert futtat(g, fajta, kuszob, hatar, teljes=kuszob * 10 - 1) == 'mert_arany_alacsony', fajta
+        # rontás: 0 és 1 elég, 2 nem; hiányzó, hibás, idegen mintájú vagy kettőzött sor sem
+        assert futtat(g, 'kotojel', 90, 54, rontas='0') == 'rendben'
+        assert futtat(g, 'kotojel', 90, 54, rontas='2') == 'mert_vak'
+        for rontas in (None, '', '-', '1\n' + _sor('rontas:', 'M1', '54/60', '0')):
+            assert futtat(g, 'kotojel', 90, 54, rontas=rontas) == 'mert_nincs_meres', rontas
+        assert futtat(g, 'kotojel', 90, 54, rontas=None) == 'mert_nincs_meres'
+        _mert_repo(g, dict(hibafajta='kotojel', kuszob='90', fajta_helyes='54', fajta_osszes='60', vak_helyes='54',
+                           vak_osszes='60'), naplo='990/1000 54/60\n' + _sor('rontas:', 'M1', '55/60', '0'))
+        assert _okkod(g, 'M1@90.0::h1::igazol::section ;; ' + KAROLI_T, ok='kotojel') == 'mert_nincs_meres'
+        # a 98-as sor változatlan: a fajta korlátja nem lazít rajta, és rontássor sem kell hozzá
+        assert futtat(g, 'kotojel', 98, 57, rontas=None) == 'mert_vak'
+        assert futtat(g, 'kotojel', 98, 59, rontas=None) == 'rendben'
+        # a fajtához nem tartozó küszöb, és más tábla: a jegyzék be sem töltődik
+        for t in (dict(hibafajta='kotojel', kuszob='95'), dict(hibafajta='szorend', kuszob='90'),
+                  dict(hibafajta='igehely', kuszob='95'), dict(hibafajta='teszt', kuszob='95'),
+                  dict(hibafajta='kotojel', kuszob='89'),
+                  dict(hibafajta='kotojel', kuszob='90', tabla='konkordancia/SECE_G_teljes.tsv'),
+                  dict(hibafajta='kotojel', kuszob='90', mezo='jel')):
+            _mert_repo(g, t)
+            _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'a küszöb')
+        # magyar pár: csak azonos mérésű angol alapsorral, és az angol rontássorát használja
+        alap = dict(MAGABAN, hibafajta='kotojel', kuszob='90', fajta_helyes='54', fajta_osszes='60',
+                    vak_helyes='54', vak_osszes='60')
+        naplo = '990/1000 54/60\n' + _sor('rontas:', 'M1', '54/60', '1')
+        for magaban in (alap, dict(alap, magaban='nem', magaban_eleg='-')):
+            hu = dict(magaban, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+            _mert_repo(g, magaban, hu, naplo=naplo)
+            j = B.Jegyzek.betolt(g)
+            kulcs = 'szotar=BDB|strong=H0001'
+            sor = dict(tabla=F_, mezo='forditas_hu', ok='kotojel', kulcs=kulcs, indok='')
+            assert j.mert_baj(j.tanuk['M1_HU'], kulcs, '90.0', sor) is None
+            for rossz in ((hu,), (dict(magaban, kuszob='98'), hu)):
+                _mert_repo(g, *rossz, naplo=naplo)
+                _hiba_varhato(lambda: B.Jegyzek.betolt(g), 'párja')
+
+
 @contextlib.contextmanager
 def _visszaallit_vak(sha):
     try:
@@ -2895,8 +2954,9 @@ def test_y3g_zart_igehely_par():
 
 def test_y4_valodi_mert_jegyzek():
     """A valódi sorok: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján, (D71) a `PERSEUS_XML` az LSJ-n, és (D62; a
-    gazda 2. döntése, 2026-12-24) a szakasztábla öt sorának felsorolt `_HU` párja a magyar cellán; Thayer-sor nincs."""
-    magyar = ('BDB_VERS_SZOREND_HU', 'BDB_VERS_IGEHELY_HU', 'BDB_VERS_BETU_HU', 'SEFARIA_BDB_SZOREND_HU', 'SEFARIA_BDB_BETU_HU')
+    gazda 2. döntése, 2026-12-24) a szakasztábla felsorolt `_HU` párjai a magyar cellán (öt sor; DT-F241dpq: hat OPUS sor); Thayer-sor nincs."""
+    magyar = ('BDB_VERS_SZOREND_HU', 'BDB_VERS_IGEHELY_HU', 'BDB_VERS_BETU_HU', 'SEFARIA_BDB_SZOREND_HU', 'SEFARIA_BDB_BETU_HU') + tuple(
+        'SEFARIA_BDB_OPUS_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KIESES'))  # DT-F241dpq
 
     def engedett(nev, tabla, mezo):
         return (tabla, mezo) == (BSZ_, 'szoveg') or (nev, tabla, mezo) == (B.LSJ_TANU, B.LSJ_TABLA, B.LSJ_MEZO) or \

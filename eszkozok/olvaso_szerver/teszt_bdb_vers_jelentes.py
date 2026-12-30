@@ -660,7 +660,9 @@ class CsoportOszlop(unittest.TestCase):
     # F241 (DT-F241kf): a 6 kézi hivatkozás-javítás (H3063, H4480, H5186, H5930, H7725, H8319) a tábla verseit és az okkódot változtatja: új érték
     # F241-KI23.7: az átváltás új értéke. A régi érték a folt előtti alapon is elavult volt (a teszt ott is bukott); a
     # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
-    REGI_OSZLOPOK_SHA256 = 'dcc5af0dc4b265ca06a041fbba4cfca98bcdf390241b7d301b43722627750f13'
+    # F241-KU28.7: 7409 Sefariával igazolt szótárjavítás; a tartalomban egyetlen sor változott (H4264, „Gen 33:816” → 1Móz 33:8,
+    # addig nem létező vers), a többi eltérés a proveniencia dátuma (naplok/SZOTAR_ALAP/beiras/JELENTES.md): új érték
+    REGI_OSZLOPOK_SHA256 = '9639491da111a291c836262109fa1fe02c3ffa37c01fcaf8a4a607ad6f1db966'
 
     @classmethod
     def setUpClass(cls):
@@ -819,6 +821,25 @@ class TablaJavitasok(unittest.TestCase):
             r = vj[(k['strong'], k['sorszam'])]
             self.assertEqual(ST.itelet(tanu, r['strong'], r['sorszam'], r['mt_vers'], r['szakasz'], r['resz'], r['utvonal']), 'egyezik', azon)
 
+
+
+class HivatkozasParositas(unittest.TestCase):
+    """F241-KU28.7: a TSV-szövegből kiesett hivatkozás nem csúsztathatja el az azonos fejezet:versű szomszédok párosítását."""
+
+    def _javit(self, tsv, tabla):
+        return [(h['nyers'], h['konyv'], h['c'], h['v']) for h in V.tabla_hivatkozas_javit(
+            V.B.hivatkozasok(tsv), [dict(_t('fej', 'fej', tabla), sorszam='1', eredet='')])]
+
+    def test_kiesett_konyv(self):
+        tsv = 'word Hosea 1:1; Joel 1:1; Micah; Zeph 1:1; end'
+        vart = [(h['nyers'], h['konyv'], h['c'], h['v']) for h in V.B.hivatkozasok(tsv)]
+        self.assertEqual(len(vart), 3)
+        self.assertEqual(self._javit(tsv, 'word Hosea 1:1; Joel 1:1; Micah 1:1; Zeph 1:1; end'), vart)
+
+    def test_a_tabla_javitott_konyve_tovabbra_is_ervenyes(self):
+        ki = self._javit('word Gen 3:4; Isa 71:20; Exod 5:6; end', 'word Gen 3:4; Psa 71:20; Exod 5:6; end')
+        psa = V.B.hivatkozasok('Psa 71:20')[0]['konyv']
+        self.assertEqual(ki[1], ('Isa 71:20', psa) + ki[1][2:])
 
 
 class BeragadtKurzor(unittest.TestCase):

@@ -39,6 +39,7 @@ másolatai; a naplók utómérése ezután is újraszámolja a szabályt.
 Meglévő szabály nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új viselkedés új szabálynévvel kerül be.
 """
 import difflib
+import functools
 import re
 import sys
 import unicodedata
@@ -504,14 +505,20 @@ def tanu_eltunt(s, p, uj, cimszo):
     return any(not _rov_tanu(s, i, uj, cimszo) for i in ([p] if p is not None else _helyek(s, m.group(0))))
 
 
+@functools.lru_cache(maxsize=None)
+def _blokkok(a, b):
+    """A két szöveg egyező szakaszai; tiszta függvény, a gyorsítótár csak az ismételt számítást takarítja meg."""
+    return tuple(difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+
+
 def tanu_elveszett(elotte, cimszo_elotte, utana, cimszo_utana, uj):
     """Másik lánc sorára, ahol a mai hely nem ismert: igaz, ha a rövidített szó egy tanús előfordulása a változás után tanú
     nélkül marad. Az előfordulásokat a két szöveg változatlan szakaszai kötik össze."""
     m = _ROVIDITETT.search(uj)
-    if not m:
+    if not m or elotte == utana and cimszo_elotte == cimszo_utana:     # változatlan szövegen és címszón nincs mi elveszni
         return False
     szo = m.group(0)
-    blokkok = difflib.SequenceMatcher(None, elotte, utana, autojunk=False).get_matching_blocks()
+    blokkok = _blokkok(elotte, utana)
     parositott, elveszett_hely = set(), False
     for i in _helyek(elotte, szo):
         j = next((b + i - a for a, b, n in blokkok if a <= i and i + len(szo) <= a + n), None)

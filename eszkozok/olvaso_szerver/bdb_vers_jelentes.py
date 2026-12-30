@@ -482,9 +482,25 @@ def tanu_elter(tabla, szelet):
     return x[:n] != y[:n]
 
 
+def _hivatkozas_opkodok(hiv, tabla):
+    """A két hivatkozássor illesztése: előbb a könyv is számít, és csak a közte maradó szakaszok illeszkednek a fejezet:vers
+    kulccsal. (F241-KU28.7: „Ho 1:1 Jo 1:1 Mi 1:1 Zp 1:1”, ahol a TSV-szövegből a Mikeás hiányzik: a könyv nélküli kulcs a
+    Hóseást a Jóelhez, a Jóelt a Mikeáshoz párosította.)"""
+    def opk(a, b):
+        return difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    ki = []
+    for tag, i1, i2, j1, j2 in opk([(h['konyv'], h['c'], h['v']) for h in hiv], [(h['konyv'], h['c'], h['v']) for h in tabla]):
+        if tag != 'replace':
+            ki.append((tag, i1, i2, j1, j2))
+            continue
+        ki += [(g, i1 + a1, i1 + a2, j1 + b1, j1 + b2) for g, a1, a2, b1, b2 in
+               opk([(h['c'], h['v']) for h in hiv[i1:i2]], [(h['c'], h['v']) for h in tabla[j1:j2]])]
+    return ki
+
+
 def tabla_hivatkozas_javit(hiv, sorok):
     """Az angol TSV-szöveg hivatkozásai (`hiv`) a gondozott szakasztábla (`sorok`) versére: a tábla szövegének hivatkozásai a
-    TSV-ével sorrendben illesztve (fejezet:vers kulccsal); ahol a párosított hivatkozás verse (könyv,
+    TSV-ével sorrendben illesztve (`_hivatkozas_opkodok`); ahol a párosított hivatkozás verse (könyv,
     fejezet, vers) eltér, a tábla verse áll (az `eredet`-től függetlenül; a `nyers` a forrás alakja marad). A párosított
     tábla-hivatkozás eltérő nyers alakja `nyers_tabla` mezőben megy tovább: a `TablaPont.keres` azt keresi a táblában. Az `eredet`
     csak jelöl: a `forras_javitas` okkód a `hivatkozas_kezi` osztályú sor annak a hivatkozásának jár, amelynek a fejezete, verse
@@ -502,7 +518,7 @@ def tabla_hivatkozas_javit(hiv, sorok):
     tabla = B.hivatkozasok(' '.join(darabok))
     kezdetek = [h[0] for h in hatarok]
     kezi = lambda h: hatarok[max(0, bisect.bisect_right(kezdetek, h['poz']) - 1)][2]
-    op = difflib.SequenceMatcher(None, [(h['c'], h['v']) for h in hiv], [(h['c'], h['v']) for h in tabla], autojunk=False).get_opcodes()
+    op = _hivatkozas_opkodok(hiv, tabla)
     par = {i: j for tag, i1, i2, j1, j2 in op if tag in ('equal', 'replace') and i2 - i1 == j2 - j1
            for i, j in zip(range(i1, i2), range(j1, j2))}
     hiv = list(hiv)
