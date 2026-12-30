@@ -2878,7 +2878,49 @@ def test_y3h_latin_magyar_par():
     el = fut('see qameƒ 1:2', 'lásd qameƒ 1:2', [('en', 1, '1/1', 'qameƒ 1:2', 'qameṣ 1:3'), ('hu', 1, '1/1', regi, uj)])[1]
     assert len(el) == 1 and 'nem ugyanazt a betűs szót' in el[0], el                # az angol pár számot is változtat
     el = fut('see qameƒ here', 'lásd qameƒ, itt', [jo[0], ('hu', 1, '1/1', ',', ';')])[1]
-    assert len(el) == 1 and 'nem változtat héber szót' in el[0], el                 # puszta írásjel továbbra sem
+    assert len(el) == 1 and 'a betűs szó cseréje eltér' in el[0], el                # más írásjelcsere, mint az angolé
+
+
+def test_y3i_irasjel_magyar_par():
+    """A `mert_par` puszta írásjelnél és szóköznél: csak betűre azonosan álló rész, azonos darabszámmal és hellyel (a szerkesztő,
+    2026-12-30: „igen”); a lefordított szó melletti írásjel, a betű-, szám- és maqqéfváltozás nem írásjelcsere."""
+    P = B.par_irasjel
+    assert P('x גְּשִׁי; y', 2, 'גְּשִׁי;', 'גְּשִׁי') == ('גְּשִׁי;', 'גְּשִׁי', 0, 1)
+    assert P('a 29:4; b c 29:4; b', 12, '29:4; b', '29:4 b;') == ('29:4; b', '29:4 b;', 1, 2)
+    assert P('x 9:10 a, y', 6, ' ', '') == ('9:10 a,', '9:10a,', 0, 1)              # szóköz: a két szomszéd szó együtt
+    assert P('x (דג || y', 2, '(דג ||', '(|| דג') == ('(דג ||', '(|| דג', 0, 1)
+    assert P('אבגד', 2, '', ' ') == ('אבגד', 'אב גד', 0, 1)
+    for regi, uj in (('דג', 'דב'), ('דג־דג', 'דג דג'), ('3:4', '3:5'), ('ab', 'ac'), ('a,', 'a,')):
+        assert P('x %s y' % regi, 2, regi, uj) is None, (regi, uj)
+    assert P('x , y', 2, ',', ';') is None                                          # betű és szám nélküli rész
+    alap = dict(MAGABAN, nev='M1', csalad='m1')
+    par = dict(alap, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+    en_k, hu_k = 'strong=H0001|sorszam=%s', 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=%s|mezo=forditas_hu'
+
+    def fut(en_t, hu_t, regi, uj, h_regi, h_uj, sz=1, js='sz1', elof='1/1', h_elof='1/1', en2='second'):
+        with ideiglenes_repo() as g:
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', en_t), _sor('H0001', '2', '', en2)])
+            _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
+                        _sor('BDB', 'H0001', 'H1', js, 'forditas_hu', '-', hu_t)])
+            _mert_repo(g, alap, par)
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(x, 'alak') for x in (en_k % 1, en_k % 2, hu_k % js)])
+            t = '%s@99.1::%s::igazol::alak'
+            cserek = [dict(cs(regi, uj, elof, t % ('M1', en_k % sz), BSZ_, en_k % sz, 'szoveg'), indok='teszt', _sor=2),
+                      dict(cs(h_regi, h_uj, h_elof, t % ('M1_HU', hu_k % js), F_, hu_k % js, 'forditas_hu'), _sor=3,
+                           indok='teszt | par=%s#%s#%s' % (en_k % sz, elof, B.par_hash(regi, uj)))]
+            _regi_listara(g, cserek)
+            a = B.Allapot(B.Tablak(g))
+            el = [ok for _r, ok in B.cserek_alkalmazasa(a, cserek, 'proba', 1, B.Jegyzek.betolt(g))[1]]
+            assert el or not a.par_bajok()
+            return el
+    assert not fut('see 29:4; b here', 'lásd 29:4; b itt', '29:4; b', '29:4 b;', '29:4; b', '29:4 b;')
+    assert not fut('p 9:1,,', 'a 9:1,, b 9:1,,', '9:1,,', '9:1,', '9:1,,', '9:1,', 2, 'teljes', h_elof='2/2', en2='c 9:1,, d')
+    for x in (('see 9:1,, here', 'a 9:1,, b 9:1,,', '9:1,,', '9:1,', '9:1,,', '9:1,', 1, 'sz1', '1/1', '1/2'),        # eltérő darabszám
+              ('see 9:1,, here', 'a 9:1,, b', '9:1,,', '9:1,', '9:1,,', '9:1;'),                                     # más új alak
+              ('the throat> x', 'a torok> x', 'throat>', 'throat', 'torok>', 'torok'),                                # lefordított szó
+              ('see 9:1,, here', 'a 9:1,, b', '9:1,,', '9:2,', '9:1,,', '9:1,')):                                    # az angol számot is ír át
+        el = fut(*x)
+        assert len(el) == 1 and el[0].startswith('mert_par'), (x, el)
 
 
 def test_y3d_egyenkent_atnezett():

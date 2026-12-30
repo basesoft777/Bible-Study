@@ -158,6 +158,9 @@ def test_magyar_par():
     L, par = _par('a ׳ה x', 'egy ׳ה y', '׳ה', 'ה׳', beirt)                          # azonos szövegű csere már él: hosszabb környezet
     assert (L.angol[0]['regi'], L.angol[0]['uj']) == ('׳ה x', 'ה׳ x') and par == [('׳ה', 'ה׳', '1/1')]
     assert AL.B.par_hash('׳ה x', 'ה׳ x') in L.magyar[0]['indok'] and L.angol[0]['elofordulas'] == '1/1'
+    assert _par('a 29:4; b x', 'egy 29:4; b y', '29:4;', '29:4')[1] == [('29:4;', '29:4', '1/1')]      # csak írásjel változik
+    assert _par('a torok> x', 'egy torok> y', 'torok>', 'torok')[1] == [('torok>', 'torok', '1/1')]
+    assert _par('a throat> x', 'egy torok> y', 'throat>', 'throat')[1] == ['hu_regi_alak_nincs']
     L = _par('אב x 1Say y', 'z', '1Say', '1. Say', belso='5|1Say|Qal/1/-')[0]         # a belső fej jele nem írható át
     assert not L.angol and L.kihagyott == [('L1', 'angol', 'belso_fej_jelet_irna_at')]
     L = _par('אב x 1Say y', 'z', 'אב', 'אבג', belso='5|1Say|Qal/1/-')[0]               # előtte: a fej helye eltolódik

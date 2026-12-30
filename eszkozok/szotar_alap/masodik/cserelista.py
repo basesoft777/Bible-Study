@@ -192,15 +192,18 @@ class Lista:
             self.kihagyott.append((r['id'], 'magyar', 'tiltolista'))
             return
         el, meg, horgony, n = B.par_valtozas(szoveg, p, regi, uj)
-        betu = None if el or meg else B.par_betu(szoveg, p, regi, uj)
+        betu, mero, darab = None if el or meg else B.par_betu(szoveg, p, regi, uj), B.par_betu, B._par_betu_db
+        irasjel = None if el or meg or betu else B.par_irasjel(szoveg, p, regi, uj)
+        if irasjel:                                         # csak írásjel vagy szóköz: betűre azonosan álló rész
+            betu, mero, darab = irasjel, B.par_irasjel, B._par_irasjel_db
         if betu:
-            ut, resz = 'hu_latin', betu[:2]
+            ut, resz = 'hu_irasjel' if irasjel else 'hu_latin', betu[:2]
         elif el or meg:
             ut, resz = 'hu_heber', lista.magyar_resz(regi, uj)
             if resz is None:                                # latin szó is változik: csak betűre azonos szövegrész cserélhető
                 ut, resz = 'hu_latin', valtozo_resz(regi, uj)
         else:
-            self.kihagyott.append((r['id'], 'magyar', 'csak_irasjel_vagy_koz'))
+            self.kihagyott.append((r['id'], 'magyar', 'betu_jel_szam_nem_valtozik'))
             return
         ablak = None if betu else jel_ablak(regi, uj)       # tartalék: ha a teljes rész az írásjelei miatt nem áll a magyarban
         if not all(resz) or resz[0] == resz[1]:
@@ -208,7 +211,8 @@ class Lista:
                 self.kihagyott.append((r['id'], 'magyar', 'nincs_atviheto_resz'))
                 return
             ut, resz = 'hu_ablak', ablak[0]
-        if ut == 'hu_latin' and self.magyar_szo[resz[0].strip('.,;:()')] >= 3:
+        if ut == 'hu_latin' and self.magyar_szo[resz[0].strip('.,;:()')] >= 3 or \
+                irasjel and any(self.magyar_szo[x] >= 3 for x in re.findall('[a-z]{2,}', resz[0])):
             self.kihagyott.append((r['id'], 'magyar', 'magyar_szonak_latszik'))
             return
         cellak = [c for c in A.ford.get(k[0], ()) if B.par_szakasz_illik(c['jelentes_szam'], k[1], A.utvonal[k])]
@@ -234,9 +238,9 @@ class Lista:
                 continue
             tobbi = [x for x in A.sorrend[k[0]] if x != k[1]] if teljes else []
             if betu:
-                db = {x: B._par_betu_db(self.mai_en[k[0], x], betu[0]) for x in tobbi}
+                db = {x: darab(self.mai_en[k[0], x], betu[0]) for x in tobbi}
                 vart = betu[:2] + (betu[2] + sum(v for x, v in db.items() if int(x) < int(k[1])), betu[3] + sum(db.values()))
-                jo = [q for q in helyek if B.par_betu(szov, q, *resz) == vart]
+                jo = [q for q in helyek if mero(szov, q, *resz) == vart]
                 egyezik = True                              # a darabszám a négyes része
             else:
                 elozok = [x for x in tobbi if int(x) < int(k[1])]

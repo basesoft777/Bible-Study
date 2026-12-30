@@ -672,6 +672,37 @@ def par_betu(szoveg, p, regi, uj):
     return szo, szoveg[s:a] + x + szoveg[b:e], _par_betu_db(szoveg, szo, s), _par_betu_db(szoveg, szo)
 
 
+def _par_irasjel_db(szoveg, resz, veg=None):
+    """A `resz` előfordulásai szóköztől szóközig a `szoveg`-ben (`veg`: csak az ennél előbb kezdődők)."""
+    return sum((veg is None or q < veg) and (q == 0 or szoveg[q - 1].isspace()) and
+               (q + len(resz) == len(szoveg) or szoveg[q + len(resz)].isspace()) for q in elofordulasok(szoveg, resz))
+
+
+def par_irasjel(szoveg, p, regi, uj):
+    """(régi rész, új rész, ennyi áll belőle a hely előtt, ennyi a szövegben), ha a csere csak írásjelet vagy szóközt érint,
+    különben None. A változó rész szóköztől szóközig tart: a benne álló betűk és számok is azonosak a két nyelven, így a
+    lefordított szó melletti írásjel nem pár. Betű, szám, héber jel (a maqqéf is) nem változhat (a szerkesztő, 2026-12-30,
+    a 336 írásjelhibára: „igen”)."""
+    def mag(s):
+        return [c for c in s if c.isalnum() or unicodedata.combining(c) or '\u0590' <= c <= '\u05ff' or '\ufb1d' <= c <= '\ufb4f']
+    if regi == uj or mag(regi) != mag(uj):
+        return None
+    i = len(os.path.commonprefix([regi, uj]))
+    j = len(os.path.commonprefix([regi[i:][::-1], uj[i:][::-1]]))
+    a, b, x = p + i, p + len(regi) - j, uj[i:len(uj) - j]
+    s, e = a, b
+    if not (szoveg[a:b] + x).strip() and s and e < len(szoveg):        # szóköz tűnik el vagy jön be: a két szomszéd szó együtt
+        s, e = s - szoveg[s - 1].isspace(), e + szoveg[e].isspace()
+    while s > 0 and not szoveg[s - 1].isspace():
+        s -= 1
+    while e < len(szoveg) and not szoveg[e].isspace():
+        e += 1
+    resz = szoveg[s:e]
+    if not mag(resz) or resz != resz.strip():
+        return None
+    return resz, szoveg[s:a] + x + szoveg[b:e], _par_irasjel_db(szoveg, resz, s), _par_irasjel_db(szoveg, resz)
+
+
 def par_szakasz_illik(jelentes, sorszam, utvonal):
     """A magyar sor `jelentes_szam` értéke az angol szakaszra illik-e: `teljes` bármelyik, `szN` a sorszám, más címke
     („2.c”) a szakasz útvonalának vége."""
@@ -2344,16 +2375,19 @@ class Allapot:
 
     @staticmethod
     def _par_magyar(szoveg, p, sor):
-        """A magyar csere változása: a `par_valtozas` négyese és a `par_betu` értéke."""
-        return par_valtozas(szoveg, p, sor['regi'], sor['uj']) + (par_betu(szoveg, p, sor['regi'], sor['uj']),)
+        """A magyar csere változása: a `par_valtozas` négyese és a `par_betu`, ennek híján a `par_irasjel` értéke."""
+        x = szoveg, p, sor['regi'], sor['uj']
+        return par_valtozas(*x) + (par_betu(*x) or par_irasjel(*x),)
 
     def _par_betu_angol(self, strong, sorszam, szoveg, p, sor):
-        """Az angol csere `par_betu` értéke és a szó darabszáma a Strong előző és összes többi szakaszában, a beírás
-        pillanatában (a visszajátszás ugyanezt az állapotot adja); None, ha a csere nem betűs szót ír át."""
-        b = par_betu(szoveg, p, sor['regi'], sor['uj'])
+        """Az angol csere `par_betu` (ennek híján `par_irasjel`) értéke és a szó darabszáma a Strong előző és összes többi szakaszában, a beírás
+        pillanatában (a visszajátszás ugyanezt az állapotot adja); None, ha a csere se betűs szót, se írásjelet nem ír át."""
+        b, darab = par_betu(szoveg, p, sor['regi'], sor['uj']), _par_betu_db
+        if b is None:
+            b, darab = par_irasjel(szoveg, p, sor['regi'], sor['uj']), _par_irasjel_db
         if b is None or any(par_valtozas(szoveg, p, sor['regi'], sor['uj'])[:2]):
             return None
-        tobbi = [(s, _par_betu_db(self.cellaertek((ATEMELT.SZAKASZOK, i, 'szoveg')), b[0]))
+        tobbi = [(s, darab(self.cellaertek((ATEMELT.SZAKASZOK, i, 'szoveg')), b[0]))
                  for s, i in self._par_strong_szakaszai(strong) if s != sorszam]
         return b, sum(n for s, n in tobbi if s < sorszam), sum(n for _s, n in tobbi)
 
@@ -2391,7 +2425,7 @@ class Allapot:
             if not par_szakasz_illik(k.get('jelentes_szam', ''), e['sorszam'], utvonal):
                 ok = 'eltérő szakasz: a magyar %s, az angol sz%s' % (k.get('jelentes_szam'), e['sorszam'])
                 continue
-            if not (el or meg):             # latin vagy görög betűs szó: betűre azonos csere, azonos darabszám és hely
+            if not (el or meg):             # latin vagy görög betűs szó, írásjel: betűre azonos csere, azonos darabszám és hely
                 if not e['betu']:
                     ok = 'az angol pár nem ugyanazt a betűs szót írja át'
                     continue
