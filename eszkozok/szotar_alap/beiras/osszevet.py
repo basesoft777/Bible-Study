@@ -10,6 +10,10 @@ import hashlib
 import subprocess
 import sys
 
+# a két táblából újragenerált táblák: változhatnak; hogy csak a cserék miatt változtak, azt az alap fejen végzett
+# újragenerálás igazolja (JELENTES.md „A származtatott táblák”)
+SZARMAZTATOTT = {'adat/bdb_szakasz_hu.tsv', 'adat/bdb_vers_jelentes.tsv', 'adat/vers_szabaly_pont.tsv'}
+
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
@@ -121,8 +125,9 @@ def main(W, alap, angol, magyar, elut=None):
     valtozott = subprocess.run(['git', '-C', W, 'diff', '--name-only', alap, '--', 'adat', 'konkordancia'],
                                capture_output=True, check=True).stdout.decode('utf-8').split()
     print('változott adat/konkordancia fájl:', valtozott)
-    if set(valtozott) - {'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'}:
-        hibak.append('más tábla is változott')
+    mas = set(valtozott) - {'adat/bdb_szakaszok.tsv', 'adat/forditasok.tsv'} - SZARMAZTATOTT
+    if mas:
+        hibak.append('más tábla is változott: %s' % sorted(mas))
     print('HIBA' if hibak else 'RENDBEN', len(hibak))
     for h in hibak[:30]:
         print(' ', h)

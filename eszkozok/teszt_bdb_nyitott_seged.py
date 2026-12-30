@@ -137,7 +137,38 @@ KI237 = (
     ('magyar', 'H8288', '2', 'arab […]',
      'arab fent', 'arab […] fent', False, 'beolvaszto/nev_engedely/hu_hamis_jel.tsv (DT-F241dkz)'),
 )
-ATIRT = KI235 + KI237
+# F241-KU28.7: a Sefariával helyben igazolt 14 javítás a nyitott helyet is rendbe tette: nem nyitott többé
+KU287 = (
+    ('magyar', 'H2022', 'teljes', 'הָרִים,;',
+     'הָרִים, הֲרָרִים;', 'הֲרָרִים הָרִים,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07895'),
+    ('magyar', 'H6285', 'teljes', 'נ֫גְבָּה)',
+     'פ׳ נֶגֶב (נֶ֫גְבָּה)', 'פ נ֫גְבָּה) ׳ֶ נֶגֶב', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-09350'),
+    ('magyar', 'H2315', '2', 'חדר,;',
+     'חדר, חדרת;', 'חדרת חדר,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07992'),
+    ('magyar', 'H7227', '2', 'רֹב,;',
+     'רֹב, רָב־;', 'רָבֿ רֹב,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-09753'),
+    ('magyar', 'H0352', '6', 'אֵילָיו,;',
+     'אֵילָיו, אֵלָיו;', 'אֵלָיו אֵילָיו,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07338'),
+    ('magyar', 'H1932', '3', 'הוּא,;',
+     'הוּא, הִיא;', 'הִיא הוּא,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07772'),
+    ('magyar', 'H2292', '2', 'חגי,;',
+     'חגי, חגת;', 'חגת חגי,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07984'),
+    ('magyar', 'H2336', '5', 'מְעָרוֺת,;',
+     'מְעָרוֺת, סְלָעִים, צְרִחִים, בֹּרוֺת;', 'בֹּרוֺת צְרִחִים, סְלָעִים, מְעָרוֺת,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-08002'),
+    ('magyar', 'H0171', '2', 'אהלבעל,;',
+     'אהלבעל, אהלמלך;', 'אהלמלך אהלבעל,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07295'),
+    ('magyar', 'H0485', '2', 'אֲלֻמִּים,;',
+     'אֲלֻמִּים, אֲלֻמֹּתֵיכֶם;', 'אֲלֻמֹּתֵיכֶם אֲלֻמִּים,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07401'),
+    ('magyar', 'H5920', '4', 'עָלָו,;',
+     'עָלָו, עָלֶיהָ;', 'עָלֶיהָ עָלָו,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-09207'),
+    ('magyar', 'H5920', '23', 'מלך,;',
+     'מלך, הפקיד;', 'הפקיד מלך,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-09197'),
+    ('magyar', 'H5698', '2', 'לֵאָה,;',
+     'לֵאָה, רָחֵל;', 'רָחֵל לֵאָה,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-09106'),
+    ('magyar', 'H2085', '2', 'זג,;',
+     'זג, זוג;', 'זוג זג,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07914'),
+)
+ATIRT = KI235 + KI237 + KU287
 
 
 def cserek(nyelv):
@@ -148,7 +179,7 @@ def cserek(nyelv):
     ki = collections.defaultdict(list)
     atirt = {(x[0], x[1], x[2], x[3]): x for x in ATIRT}
     if len(atirt) != len(ATIRT):
-        raise AssertionError('KI235, KI237: ismételt sor')
+        raise AssertionError('KI235, KI237, KU287: ismételt sor')
     talalt = set()
     for x in s[1:]:
         d = dict(zip(fej, x.split('\t')))
@@ -163,7 +194,7 @@ def cserek(nyelv):
         ki[(d['strong'], d['szakasz'])].append(d)
     elavult = sorted(k for k in atirt if k[0] == nyelv and k not in talalt)
     if elavult:
-        raise AssertionError('KI235, KI237: nincs ilyen sor a nyitott listában: %r' % elavult)
+        raise AssertionError('KI235, KI237, KU287: nincs ilyen sor a nyitott listában: %r' % elavult)
     return ki
 
 
