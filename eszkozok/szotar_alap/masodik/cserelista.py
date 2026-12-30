@@ -31,6 +31,55 @@ def valtozo_resz(regi, uj):
     return ' '.join(a[i:len(a) - j]), ' '.join(b[i:len(b) - j])
 
 
+def bovit(szoveg, p, regi, uj):
+    """a csere egy szomszédos szóval bővítve: (kezdet, régi, új); a változás ugyanaz marad"""
+    e = p + len(regi)
+    m = re.match(r'\s*\S+', szoveg[e:])
+    if m:
+        return p, regi + m.group(), uj + m.group()
+    m = re.search(r'\S+\s*\Z', szoveg[:p])
+    return (p - len(m.group()), m.group() + regi, m.group() + uj) if m else None
+
+
+def _latin(ch):
+    return bool(ch) and ch.isalpha() and not B._HEBER_JEL_RX.match(ch)
+
+
+def _betu_szam(ch):
+    return bool(ch) and (ch.isalnum() or bool(B._HEBER_JEL_RX.match(ch)))
+
+
+def jel_ablak(regi, uj):
+    """((régi, új), szóköz elé, szóköz mögé): a csere legszűkebb része az első eltérő jeltől (héber szó, szám, könyvnév) az utolsóig,
+    vagy None. A körülötte álló írásjel kimarad, mert a magyar cellában az gyakran más. Tiszta beszúrásnál és törlésnél a
+    szomszéd jel is része. `szóköz elé/mögé`: az új alakban ott szóköz áll, a régiben nem (összetapadt szó)."""
+    X, Y = [list(B._PAR_JEL_RX.finditer(s)) for s in (regi, uj)]
+    x, y = B.par_jelek(regi), B.par_jelek(uj)
+    if x == y:
+        return None
+    i = 0
+    while i < min(len(x), len(y)) and x[i] == y[i]:
+        i += 1
+    j = 0
+    while j < min(len(x), len(y)) - i and x[-1 - j] == y[-1 - j]:
+        j += 1
+    if min(len(x), len(y)) - i - j < 1:                     # beszúrás vagy törlés: a szomszéd jellel együtt
+        if i:
+            i -= 1
+        elif j:
+            j -= 1
+    if min(len(x), len(y)) - i - j < 1:
+        return None
+    a, b, c, d = X[i].start(), X[len(x) - 1 - j].end(), Y[i].start(), Y[len(y) - 1 - j].end()
+    if _latin(regi[b:b + 1]) or _latin(uj[d:d + 1]) or _latin(uj[c - 1:c] if c else ''):
+        return None                                         # szóba vágna
+    resz = regi[a:b], uj[c:d]
+    if any(map(_latin, B._PAR_JEL_RX.sub(' ', ' '.join(resz)))):
+        return None                                         # az ablakban lefordítható latin szó is áll
+    resz = tuple(B._PAR_JEL_RX.sub(lambda m: B.PAR_KONYV[m.group(1).replace(' ', '')] if m.group(1) else m.group(), z) for z in resz)
+    return resz, uj[c - 1:c] == ' ' and a > 0 and regi[a - 1] != ' ', uj[d:d + 1] == ' ' and b < len(regi) and regi[b] != ' '
+
+
 class Lista:
     def __init__(self, A, meres, hu_kint=()):
         self.A, self.meres, self.hu_kint = A, meres, hu_kint
@@ -60,8 +109,24 @@ class Lista:
             return 'nem_eldontheto::%s::gepi::kezi: claude-opus-5-6 | %s | %s' % (helyek, DATUM, indok) if kezi else None
         return None if baj else mezo
 
+    def egyedi(self, tabla, kulcs, mezo, szoveg, p, regi, uj):
+        """(kezdet, régi, új): ha a cellában egy azonos szövegű csere már él, a kapu a másikat ismétlésnek veszi, és az egész
+        listát megállítja; ilyenkor a csere hosszabb környezettel megy"""
+        while B._csere_azonossag(dict(tabla=tabla, kulcs=kulcs, mezo=mezo, regi=regi, uj=uj)) in self.A.beirt:
+            b = bovit(szoveg, p, regi, uj)
+            if not b:
+                break
+            p, regi, uj = b
+        return p, regi, uj
+
     def sor(self, r, tabla, kulcs, mezo, elof, regi, uj, biz, indok, par=''):
         hu = bool(par)
+        if r.get('tanuk'):                                  # két független tanú (igehelyek.py), nem a modell ítélete
+            return dict(tabla=tabla, kulcs=kulcs, mezo=mezo, elofordulas=elof, regi=regi, uj=uj, ok=r['fajta'], tanuk=r['tanuk'],
+                        indok='F241-KU28.9 %s: %s: a szócikk szava a javasolt versben áll, a maiban nem; a Sefaria is a javasoltat hozza%s' % (
+                            r['id'], 'az angol igehely magyar párja' if hu else 'igehely', '; ' + par if hu else ''),
+                        proveniencia='scope=naplok/SZOTAR_ALAP/masodik/igehelyek.tsv %s | forras=TAHOT + Sefaria-BDB (masodik/igehelyek.py) | '
+                                     'ts=%s' % (r['leletek'], DATUM), _id=r['id'], _fajta=r['fajta'])
         idezet = lista.idezet_alak(uj)
         if len(B._norm(idezet)) < 2:
             idezet = indok
@@ -82,6 +147,8 @@ class Lista:
             self.kihagyott.append((r['id'], 'angol', 'kettozes'))
             return
         kulcs = 'strong=%s|sorszam=%s' % k
+        p, regi, uj = self.egyedi(lista.BDB, kulcs, 'szoveg', szoveg, p, regi, uj)
+        r = dict(r, regi=regi, uj=uj)
         pozik = B.elofordulasok(szoveg, regi)
         elof = '%d/%d' % (pozik.index(p) + 1, len(pozik))
         kezi = (r['kezi'] != '-') if proba else None
@@ -96,7 +163,8 @@ class Lista:
             self.kihagyott.append((r['id'], 'angol', 'elo_rovidites_tanuja'))
             return
         self.angol.append(s)
-        self.eredmeny.append((kulcs, r['id'], 'angol', r['fajta'], regi, uj, biz, indok))
+        if not r.get('tanuk'):                              # az ítélettáblába csak a modell ítélete kerül
+            self.eredmeny.append((kulcs, r['id'], 'angol', r['fajta'], regi, uj, biz, indok))
         self.par(r, k, szoveg, p, elof, kezi, biz, indok)
         self.mai_en[k] = uj_szoveg
         self.A.rov.ir(k[0], uj_szoveg, sorszam=k[1])
@@ -118,19 +186,33 @@ class Lista:
         else:
             self.kihagyott.append((r['id'], 'magyar', 'csak_irasjel_vagy_koz'))
             return
-        if not resz[0] or resz[0] == resz[1]:
-            self.kihagyott.append((r['id'], 'magyar', 'nincs_atviheto_resz'))
-            return
+        ablak = None if betu else jel_ablak(regi, uj)       # tartalék: ha a teljes rész az írásjelei miatt nem áll a magyarban
+        if not all(resz) or resz[0] == resz[1]:
+            if not ablak:
+                self.kihagyott.append((r['id'], 'magyar', 'nincs_atviheto_resz'))
+                return
+            ut, resz = 'hu_ablak', ablak[0]
         if ut == 'hu_latin' and self.magyar_szo[resz[0].strip('.,;:()')] >= 3:
             self.kihagyott.append((r['id'], 'magyar', 'magyar_szonak_latszik'))
             return
         cellak = [c for c in A.ford.get(k[0], ()) if B.par_szakasz_illik(c['jelentes_szam'], k[1], A.utvonal[k])]
-        ok = 'nincs_magyar_cella'                           # itt lép be a 470 üres cella, ha a szövegük betöltődött
+        teljes_resz, teljes_ut = resz, ut
+        ok = 'nincs_magyar_cella'
         for c in cellak:
             teljes = c['jelentes_szam'] == 'teljes'
             hk = 'szotar=BDB|strong=%s|entry_id=%s|jelentes_szam=%s|mezo=forditas_hu' % (k[0], c['entry_id'], c['jelentes_szam'])
             szov = self.mai_hu.get(hk, c['forditas_hu'])
+            ut, resz = teljes_ut, teljes_resz
             helyek = [q for q in B.elofordulasok(szov, resz[0]) if lista.hataron(szov, q, resz[0])]
+            if not helyek and ablak:
+                ut, resz = 'hu_ablak', ablak[0]
+                helyek = [q for q in B.elofordulasok(szov, resz[0]) if lista.hataron(szov, q, resz[0])]
+                ele = ablak[1] and helyek and _betu_szam(szov[helyek[0] - 1:helyek[0]])
+                moge = ablak[2] and helyek and _betu_szam(szov[helyek[0] + len(resz[0]):][:1])
+                resz = resz[0], ' ' * bool(ele) + resz[1] + ' ' * bool(moge)
+                if (ele or moge) and len(helyek) > 1:
+                    ok = 'hu_hely_vagy_darabszam_elter'
+                    continue
             if not helyek:
                 ok = 'hu_regi_alak_nincs'
                 continue
@@ -157,6 +239,7 @@ class Lista:
             if szures.kettozes(szov, q, q + len(resz[0]), *resz, r['sefaria_idezet']):
                 ok = 'kettozes'
                 continue
+            q, *resz = self.egyedi(lista.FORD, hk, 'forditas_hu', szov, q, *resz)
             pozik = B.elofordulasok(szov, resz[0])
             s = self.sor(r, lista.FORD, hk, 'forditas_hu', '%d/%d' % (pozik.index(q) + 1, len(pozik)), resz[0], resz[1], biz, indok,
                          'par=strong=%s|sorszam=%s#%s#%s' % (k + (elof, B.par_hash(regi, uj))))
@@ -171,7 +254,8 @@ class Lista:
                 ok = 'elo_rovidites_tanuja'
                 continue
             self.magyar.append(s)
-            self.eredmeny.append((hk, r['id'], 'magyar', r['fajta'], resz[0], resz[1], biz, indok))
+            if not r.get('tanuk'):
+                self.eredmeny.append((hk, r['id'], 'magyar', r['fajta'], resz[0], resz[1], biz, indok))
             self.mai_hu[hk] = uj_szov
             A.rov.ir(k[0], uj_szov, **hely)
             self.utak[r['id']] |= {ut} | ({'hu_sorszam'} if len(helyek) > 1 else set())

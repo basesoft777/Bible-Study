@@ -8,8 +8,12 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alap as AL  # noqa: E402
+import cserelista as CS  # noqa: E402
+import igehelyek as IG  # noqa: E402
 import kerdes as K  # noqa: E402
 import meres as MR  # noqa: E402
+import ures_hu as UH  # noqa: E402
+import vegig as VG  # noqa: E402
 
 
 def test_athelyezes():
@@ -117,6 +121,91 @@ def test_osszesit():
             raise AssertionError('a hiányos ítélettábla átment')
         except SystemExit:
             pass
+
+
+def test_jel_ablak():
+    """a magyar pár legszűkebb része: írásjel nélkül, magyar könyvnévvel; lefordítható latin szót nem visz át"""
+    assert CS.jel_ablak('דָּא זֶה,', 'זֶה, דָּא') == (('דָּא זֶה', 'זֶה, דָּא'), False, False)
+    assert CS.jel_ablak('משת,', 'משח,')[0] == ('משת', 'משח')
+    resz, ele, moge = CS.jel_ablak('הִתְקַדֵּשֹׁ2Chr', 'הִתְקַדֵּשׁ 2Chr')
+    assert resz == ('הִתְקַדֵּשֹׁ', 'הִתְקַדֵּשׁ') and not ele and moge            # a tapadt könyvnév elé szóköz kell
+    assert CS.jel_ablak('1Kin 3:4;', '2Kin 3:5;')[0] == ('1Kir 3:4', '2Kir 3:5')
+    assert CS.jel_ablak('אב see דג', 'דג see אב') is None                          # az ablakban angol szó áll
+    assert CS.jel_ablak('cattle2Chr', 'cattle 2Chr') is None                       # a szám a könyvnévből szakadna ki
+    assert CS.jel_ablak('x אב, y', 'x אב y') is None                               # csak írásjel változik
+
+
+def _par(angol, magyar, regi, uj, beirt=(), **r):
+    """a magyar csere (régi, új, előfordulás), vagy a kimaradás oka: egy szakasz, egy `teljes` magyar cella"""
+    k = 'H0001', '2'
+    A = types.SimpleNamespace(beirt=beirt, cel={k: angol}, sorrend={'H0001': ['2']}, utvonal={k: 'Qal'}, regi_szoveg=lambda k: (angol, None, None),
+                              rov=types.SimpleNamespace(veszit=lambda *a, **b: False, ir=lambda *a, **b: None),
+                              ford={'H0001': [dict(entry_id='H1', jelentes_szam='teljes', forditas_hu=magyar)]})
+    L = CS.Lista(A, dict(szorend='100.0', igehely='-'))
+    L.egy(dict(dict(id='L1', leletek='L1', fajta='szorend', strong=k[0], sorszam=k[1], kezdet=str(angol.index(regi)), regi=regi, uj=uj, kezi='-',
+                    helyek='1Móz 1:1', sefaria_idezet=''), **r), 'szakasz', 'indok', proba=False)
+    return L, [(x['regi'], x['uj'], x['elofordulas']) for x in L.magyar] or [x[2] for x in L.kihagyott]
+
+
+def test_magyar_par():
+    """a teljes rész az első; ha az írásjele miatt nincs a magyarban, az ablak; a bizonytalan hely kimarad"""
+    assert _par('a דג אב, x', 'egy דג אב, y', 'דג אב,', 'אב דג,')[1] == [('דג אב,', 'אב דג,', '1/1')]
+    assert _par('a דג אב, x', 'egy (דג אב) y', 'דג אב,', 'אב דג,')[1] == [('דג אב', 'אב דג', '1/1')]
+    assert _par('a דגx2Chr', 'egy דגx2Krón', 'דגx2Chr', 'דבx 2Chr')[1] == ['hu_regi_alak_nincs']
+    assert _par('a דג2Chr 3:4', 'egy דג2Krón 3:4', 'דג2Chr', 'דב 2Chr')[1] == [('דג2Krón', 'דב 2Krón', '1/1')]
+    assert _par('a דג אב, x', 'egy (דג אב) y דג אב.', 'דג אב,', 'אב דג,')[1] == ['hu_hely_vagy_darabszam_elter']
+    beirt = {AL.B._csere_azonossag(dict(tabla=AL.lista.BDB, kulcs='strong=H0001|sorszam=2', mezo='szoveg', regi='׳ה', uj='ה׳'))}
+    L, par = _par('a ׳ה x', 'egy ׳ה y', '׳ה', 'ה׳', beirt)                          # azonos szövegű csere már él: hosszabb környezet
+    assert (L.angol[0]['regi'], L.angol[0]['uj']) == ('׳ה x', 'ה׳ x') and par == [('׳ה', 'ה׳', '1/1')]
+    assert AL.B.par_hash('׳ה x', 'ה׳ x') in L.magyar[0]['indok'] and L.angol[0]['elofordulas'] == '1/1'
+    assert CS.bovit('a b', 2, 'b', 'c') == (0, 'a b', 'a c')
+    assert _par('a 15:20; x', 'egy 15:20; y', 'a 15:20;', 'a Exod 15:20;')[1] == [('15:20', '2Móz 15:20', '1/1')]     # beszúrt könyvnév
+    L, par = _par('a 1Kin 3:4; x', 'egy 1Kir 3:4; y', '1Kin', '2Kin', fajta='igehely', tanuk='SEFARIA_BDB::x.json::igazol::2 K 3:4 ;; TAHOT::2Kir 3:4::igazol::דג')
+    assert par == [('1Kir', '2Kir', '1/1')] and not L.eredmeny                      # a két tanús sor nem modell-ítélet
+    assert L.magyar[0]['tanuk'] == L.angol[0]['tanuk'] and 'par=strong=H0001|sorszam=2#1/1#' in L.magyar[0]['indok']
+
+
+def test_igehely():
+    """hivatkozások öröklött könyvvel és versfelsorolással; a négy ítélet; a javasolt oldalon mindnek állnia kell"""
+    assert IG.hivatkozasok('Gen 4:24, 33; 6:8-9 x') == [('1Móz', 4, 24), ('1Móz', 4, 33), ('1Móz', 6, 8), ('1Móz', 6, 9)]
+    assert IG.kulonbseg('Gen 4:24; 6:8', 'Gen 4:24; 6:18') == ([('1Móz', 6, 8)], [('1Móz', 6, 18)])
+    assert IG.kulonbseg('1Kin 8:28; 9:1', '2Kin 8:28; 9:1')[1] == [('2Kir', 8, 28), ('2Kir', 9, 1)]     # az öröklő helyek is
+    assert [IG.dont(*x) for x in (([False], [True]), ([True], [False]), ([True], [True]), ([False], [False]), ([False], [True, False]),
+                                  ([True], []))] == ['javasolt_igazolt', 'mai_igazolt', 'mindketto', 'egyik_sem', 'egyik_sem', 'nem_merheto']
+
+
+def test_ures_hu():
+    """az üres cella szövege az előző sorból kerül át, az összefűzött szöveg nem változik; a kétes határ nyitva marad"""
+    def fut(en, hu):
+        sorok = [dict(strong='H0001', sorszam=str(i + 1), jel='', szoveg=x) for i, x in enumerate(en)]
+        cellak = [dict(szoveg_hu='', hu_kezdet='', hu_hossz=''), dict(szoveg_hu=hu, hu_kezdet='0', hu_hossz=str(len(hu)))] + [
+            dict(szoveg_hu='', hu_kezdet='', hu_hossz='') for _x in en[2:]]
+        ki = UH.tolt(sorok, hu, cellak)
+        assert ''.join(''.join(r['szoveg_hu'].split()) for r in cellak) == ''.join(hu.split())
+        return [ki[i][0] for i in sorted(ki)], [r['szoveg_hu'] for r in cellak]
+    assert fut(['אב', 'father אב', 'דג see דב'], 'apa אב (דג l. דב)') == (['betoltheto'], ['', 'apa אב', '(דג l. דב)'])
+    assert fut(['אב', 'father אב', '3); again דג'], 'apa אב 3); ismét דג') == (['betoltheto'], ['', 'apa אב', '3); ismét דג'])
+    assert fut(['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג')[0] == ['nyitott']
+
+
+def test_vegig_meres():
+    """a tanúsorok a MERES.md számaiból; a küszöb alatti fajta kimarad; hibás összeg megállít"""
+    fej, sor = '`helyes/osszes` (a megfelelő): %s. A', 'rontas:\tOPUS_ITELET_%s\t%s\t%d'
+    jo, ossz = VG.meres_szamok('\n'.join([fej % '107/108', sor % ('KOTOJEL', '53/54', 0), sor % ('SZOREND', '54/54', 1), sor % ('EGYEB', '54/54', 2)]))
+    assert jo == {'kotojel': (53, 54), 'szorend': (54, 54)} and ossz == (107, 108)
+    S = VG.tanusorok(jo, ossz)
+    assert [r['nev'] for r in S] == ['OPUS_ITELET_KOTOJEL', 'OPUS_ITELET_KOTOJEL_HU', 'OPUS_ITELET_SZOREND', 'OPUS_ITELET_SZOREND_HU']
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(d + '/eszkozok/beolvaszto')
+        open(d + '/' + AL.B.MERT_UT, 'w', encoding='utf-8', newline='').write(
+            '\n'.join('\t'.join(x) for x in [AL.B.MERT_OSZLOPOK] + [[r[o] for o in AL.B.MERT_OSZLOPOK] for r in S]) + '\n')
+        T = AL.B.mert_tanuk(d, {})                                                   # a beolvasztó jegyzék-olvasója elfogadja
+        assert len(T) == 4 and AL.B.mert_arany(T['OPUS_ITELET_KOTOJEL']) == '98.1'
+    try:
+        VG.meres_szamok('\n'.join([fej % '108/108', sor % ('KOTOJEL', '53/54', 0)]))
+        raise AssertionError('az eltérő összeg átment')
+    except VG.Megall:
+        pass
 
 
 if __name__ == '__main__':

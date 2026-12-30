@@ -320,6 +320,8 @@ class Alap:
             self.lemmak[r['Strong-szám']].append(r['Szótő'])
         self.lemma = {k: v[-1] for k, v in self.lemmak.items()}
         self.rov = Rovidites(self)
+        ut = W + '/naplok/BEOLVASZTAS/%s/naplo.tsv' % LANC
+        self.beirt = set(B.mar_beirt(W, B.Naplo.olvas(ut), ut))       # az élő cserék azonossága, minden láncból
 
     def vers_szavak(self, h):
         """a vers héber szavai pontozva (prefixszel és prefix nélkül), az új alak kereséséhez"""
