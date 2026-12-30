@@ -862,11 +862,11 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
             jeloles = '; szakaszos fordítás, 1:1 nem igazolt: %s' % ford[st]['nem_igazolt']
         eredmeny, szigoru, horgonyos = strong_illeszt(sorok, hu)
         # a `folytatas` jelű sor nem nyit szakaszt: a határ a logikai szakasz szerint kell (F241-KI23.21)
-        javitott, nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu) if hatar_javitas else ({}, [])
-        HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
+        javitott, hatar_nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu) if hatar_javitas else ({}, [])
         if sorok[1:] and sorok[1]['utvonal'] == 'fej' and eredmeny[1][2] is None:
             eredmeny[1][2] = 0                         # a fej a magyar szöveg elejét kapja (lent is); az üres sorok ennél később
         kitoltve, nyitva = ures_hatarok(st, sorok, eredmeny, hu, itelet) if hatar_javitas else ({}, [])
+        HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in hatar_nyitva if i not in kitoltve)
         URES_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
         stat[('szigoru', szigoru)] += 1
         stat[('horgonyos', horgonyos)] += 1
