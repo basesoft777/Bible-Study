@@ -1,7 +1,7 @@
-# F241-K57: a B19 újraalapozása (eszkozok/lapgen/ujraalapoz.py; D25, D26): a jóváhagyott lap (lexikon/HAMART-001_*.md) az ismert állapot; a bemenetek az új generátor olvasási naplójából. A sha256 és a meret sorvég-normalizált tartalomból számolt (minden CRLF → LF a bájtokban). scope=olvasási napló, HAMART-001 | forras=ba9dcc921 | ts=2026-12-29
+# F241-K57: a B19 újraalapozása (eszkozok/lapgen/ujraalapoz.py; D25, D26): a jóváhagyott lap (lexikon/HAMART-001_*.md) az ismert állapot; a bemenetek az új generátor olvasási naplójából. A sha256 és a meret sorvég-normalizált tartalomból számolt (minden CRLF → LF a bájtokban). scope=olvasási napló, HAMART-001 | forras=6fe512e17 | ts=2026-12-30
 tipus	b_id	utvonal	sha256	meret
-referencia	-	lexikon/HAMART-001_TUDOMANYOS.md	f089c04e39138bfebc41d2ecfe59266ba1ad8c318a063ea3795540418dfc39d2	490124
-referencia	-	lexikon/HAMART-001_KIZARASOK.md	411a7ae6e2583925a23153ed12da28af46c98816e18285e9e2d5733d376c0ca5	21891
+referencia	-	lexikon/HAMART-001_TUDOMANYOS.md	9c3e7c23a8fc85b14f10991ebfc41f89d4fa599436458741fbde2dd786ea3fa7	436088
+referencia	-	lexikon/HAMART-001_KIZARASOK.md	1cc095bae519dbefcfb6f0d055edc1d7ad33ad76e12f39d2bdf9c2ac7fb6b671	63123
 bemenet	B01	adat/licencek.tsv	cfa32e1c0c833b54065560797d6f6f4d0a7f4f30541b8b76a137a9fdfb0fc7cc	119061
 bemenet	B02	adat/motivumok.tsv	9559ac5b68ec66e4d452e4f4774980ec20fcf1e738e402353a6df12433567fd1	11290
 bemenet	B03	adat/elofordulasok.tsv	e8fcbd94329c2c4333677cc889eda45e951397e0e5d5837385f9e2f1cc8f6b13	148387
@@ -194,7 +194,7 @@ bemenet	B58	adat/tiltott_fordulatok.tsv	4640bed1a73774c0c08405ced15447eacd2c1388
 bemenet	B63	konkordancia/Konyv_normalizalo_tabla.tsv	048f17e2b086f2b26d899bf77cd2d5163395605b149aebcdd9d6b614fdc74cf2	2265
 bemenet	B64	konkordancia/Targum_PD.tsv	ef320a5fc30d02a59ae0cdd5f00142eaec7d272501c95872278206afa7f396c8	4998505
 bemenet	B65	adat/olvasoi_nevtabla.tsv	cc99cc288dc7cc76ac01cef88ea3629f7ddd3641e68e866bf891bfcdc68db77e	55658
-bemenet	B66	adat/lapgen_sablonok.tsv	48766cdda581bee8dbe4308cc926f2263fecb8acb125095c7947cce20bd620fb	231014
+bemenet	B66	adat/lapgen_sablonok.tsv	4a47058046b87be5ac8ef4cf0726aeecc845bc4c8b025bc83a3068f064124082	231006
 bemenet	B67	adat/tematikus_sajat_szo.tsv	a0f10bc4e626b35c108caf7db8eae0927755b18f5f34f7544d7ad51e7af1a83a	407
 bemenet	B68	adat/lapgen_bemenetek.tsv	a3ab3793fea3ff6724e857ea3af65c154e3cce81a6b8319f618b8fdff823cf71	24385
 bemenet	B69	adat/grammatikai_strongok.tsv	e0b33a4ef212213e2279495c65e50709929cee5a831844829572467c71cddba4	17482

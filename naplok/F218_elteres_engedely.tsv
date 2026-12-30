@@ -1,2 +1,2 @@
-# F241-K57: a B19 regresszió engedélyfájlja az újraalapozás után (új séma: okhoz kötött engedély, `minta` | `ok` kötés, az ok_id FK a adat/hibaokok.tsv-re; a `sor` kötés megszűnt). Napló, nem adattábla. scope=újraalapozás | forras=ba9dcc921 | ts=2026-12-29
+# F241-K57: a B19 regresszió engedélyfájlja az újraalapozás után (új séma: okhoz kötött engedély, `minta` | `ok` kötés, az ok_id FK a adat/hibaokok.tsv-re; a `sor` kötés megszűnt). Napló, nem adattábla. scope=újraalapozás | forras=6fe512e17 | ts=2026-12-30
 id	fajl	szakasz	ok_id	kotes	regi	uj	elvart_db	dontes_ref	proveniencia
