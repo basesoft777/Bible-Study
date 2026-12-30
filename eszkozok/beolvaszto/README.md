@@ -91,24 +91,26 @@ További okkódok: `regi_proba_hianyzik`, `regi_proba_alak`, `regi_proba_nem_hib
 
 ## Mért tanú (D62)
 
-A szerkesztő döntése (2026-12-22: „elég”; „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”): egy gépi visszakövető módszer tanú, ha a mért találati aránya legalább 98%. A módszerek jegyzéke a `mert_tanuk.tsv`; egy sor egy módszer egy hibafajtára. Tanútétel: `NÉV@98.7::hely::igazol::idézet`, ahol az arány a hibafajtán mért arány, egy tizedesre lefelé kerekítve (`fajta_helyes / fajta_osszes`), az idézet pedig a módszer soronkénti eredménytáblájában (`ut`) áll a `hely` alatt.
+A szerkesztő döntése (2026-12-22: „elég”; „ha 98% elér ez "smoke-visszakövetés" szerintem elfogadhatjuk atnúnak”): egy gépi visszakövető módszer tanú, ha a mért találati aránya eléri a sora küszöbét (alapból 98%, l. „Típusonkénti korlát”). A módszerek jegyzéke a `mert_tanuk.tsv`; egy sor egy módszer egy hibafajtára. Tanútétel: `NÉV@98.7::hely::igazol::idézet`, ahol az arány a hibafajtán mért arány, egy tizedesre lefelé kerekítve (`fajta_helyes / fajta_osszes`), az idézet pedig a módszer soronkénti eredménytáblájában (`ut`) áll a `hely` alatt.
 
 A gép soronként ellenőrzi, és az első hibánál elutasít:
 
 | okkód | mikor |
 |---|---|
 | `mert_hatokor` | a csere táblája, mezője vagy `ok` mezője nem a jegyzéksor `tabla`, `mezo`, `hibafajta` értéke; magában elég tanúnál az is, ha a `hely` nem a javított sor kulcsa |
-| `mert_nincs_meres` | hiányzik az eredménytábla, a szkript, a mérési napló vagy bármelyik számpár, vagy a mérési naplóban a számpár nem áll szó szerint (`651/662`, szóköz nélkül) |
-| `mert_vak` | a vak minta 50 helynél kisebb, vagy 98% alatti |
-| `mert_arany_alacsony` | a teljes anyagon **vagy** a hibafajtán mért arány 98% alatti (`kuszob` = `-` sornál nem vizsgált) |
+| `mert_nincs_meres` | hiányzik az eredménytábla, a szkript, a mérési napló vagy bármelyik számpár, a mérési naplóban a számpár nem áll szó szerint (`651/662`, szóköz nélkül), vagy 98 alatti küszöbnél nincs pontosan egy rontássor |
+| `mert_vak` | a vak minta 50 helynél kisebb, vagy a sor küszöbe alatti, vagy 98 alatti küszöbnél 1-nél több rontás van benne |
+| `mert_arany_alacsony` | a teljes anyagon **vagy** a hibafajtán mért arány a sor küszöbe alatti (`kuszob` = `-` sornál nem vizsgált) |
 | `mert_arany` | a tételben álló arány hiányzik vagy eltér |
 | `mert_jel` | a jegyzék `jel` szava (pl. `kikovetkeztetett`) hiányzik az `indok`-ból |
 
 A mért tanú gépi, nem szerkesztett, és alapból a két tanú egyike. **Magában csak ott elég**, ahol a jegyzéksor `magaban` mezője `igen`, és a `magaban_eleg` a szerkesztő döntésére hivatkozik (`<döntés> | <dátum> | „<szó szerint>”`; enélkül a jegyzék be sem töltődik); ilyen sor a BDB tábláján lehet, és az LSJ-n (`konkordancia/LSJ_teljes.tsv`, `Teljes_szocikk`) a `PERSEUS_XML` nevű (`perseus` családú), 98%-os küszöbű sor, amely csak az `adat/lsj_forras_javitas.tsv` 292 pótolt (`perseus_csere`, `perseus_szulo`) szócikkén számít, bár a tábla saját családja (a szerkesztő, 2026-12-23; a lista darabszáma és a (`strong`, `tipus`, `modszer`) hármasok lenyomata a kódban kötött; a mérést a KI23.3 írja be). Ha egy módszer (a lista `modszer` oszlopa) minden sorát vak ítélő megítélte (`naplok/BEOLVASZTAS/tobbi/lsj_vak_itelet.tsv`, lenyomata kötött), ott az 50 alatti minta és a 98% alatti arány sem akadály, de csak a „jó” ítéletű sor megy be (G1390, G1650 nem); hiányos ítéletnél a rendes feltételek élnek (a szerkesztő, 2026-12-23: „Igen, elég”). A 292 kulcson a hiányzó ítéletfájl hiba (amíg nincs a fában, ott a `PERSEUS_XML` nem ad ítéletet). A két nem „jó” szócikk (`LSJ_NEM_JO`: G1390, G1650) LSJ-cellája semmilyen úton nem írható: sem mért, sem két másik tanúval, sem alaki szabállyal. A BDB sorai: a BDB idézett verse (`BDB_VERS_*`, a BDB eldöntetlen helyein, küszöb nélkül) és a Sefaria BDB-szövege (`SEFARIA_BDB_*`, 98%). A Thayer kiesett igehelyeire nincs mért tanú: azok nyitva maradnak. Bármely tanú `cafol` ítélete a magában elég sort is kizárja.
 
-- Két 98% alatti módszer nem adódik össze. Az együttes egyezésük külön jegyzéksor, saját névvel és az egyező helyeken együtt mért számpárral.
+**Típusonkénti korlát** (DT-F241dpp): a `adat/bdb_szakaszok.tsv` `szoveg` és az azonos mérésű `_HU` pár **új** jegyzéksorának `kuszob` mezője a 98 vagy a hibafajtájához tartozó érték lehet (`beolvaszt.py`, `MERT_FAJTA_KUSZOB`; lazítani csak ott lehet): `rovidites_jel`, `kotojel`, `kodtoredek` 90; `szorend`, `betucsere`, `kieses`, `egyeb` 95; `igehely` 98. A küszöb a teljes anyagra, a hibafajtára és a vak mintára egyaránt áll; a minta legalább 50 helyes. A 98 alatti sor vak mintájában legfeljebb 1 rontás lehet (olyan hely, ahol a csere ma jó szöveget rontana el); a mérési naplóban pontosan egy sor mondja meg, tabbal elválasztva: `rontas:<tab>NÉV<tab><vak_helyes>/<vak_osszes><tab><darab>` (a `_HU` pár az angol sorét használja). A bevezetett sorok, az LSJ sora és az alaki minták 98%-a nem változik.
+
+- Két küszöb alatti módszer nem adódik össze. Az együttes egyezésük külön jegyzéksor, saját névvel és az egyező helyeken együtt mért számpárral.
 - A `BDB_VERS_*` a héber szöveg családjába tartozik (a TAHOT-tal és a Maculával együtt egy tanú), a `SEFARIA_BDB_*` a `SEFARIA_BDB`-ével azonosba.
-- A szórendnél két külön mérce áll: a 98% a D62-ből való, a vak minta 0 hibája a KI22.14 és a KI23.5 tervsorából (`adat/terv_taskok.tsv`). A gép csak a 98%-ot nézi (49/50-et átengedne); a 0 hibát a mérést beíró lánc és az ellenőre igazolja.
+- A szórendnél két külön mérce áll: a 98% a D62-ből való, a vak minta 0 hibája a KI22.14 és a KI23.5 tervsorából (`adat/terv_taskok.tsv`). A gép csak a sor küszöbét nézi (98%-nál a 49/50-et átengedné); a 0 hibát a mérést beíró lánc és az ellenőre igazolja.
 - Az öt jegyzéksor mérés nélkül áll (`-`), ezért ma mind `mert_nincs_meres`-sel elutasít. A mérést a módszert használó lánc írja be, a repóban naplózott számokkal.
 - Az eredménytáblába csak az a hely kerülhet, amelyre a módszer szól (a `BDB_VERS_*`-nál az eldöntetlen helyek): azt, hogy egy hely eldöntetlen, a gép nem látja.
 - Bevezetett sor mérése nem módosítható, mert a rá hivatkozó naplósorok utómérése bukna: új mérés új névvel jön.
