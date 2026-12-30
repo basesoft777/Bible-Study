@@ -19,7 +19,7 @@
 
 ## Magyar párok (minden csere elfogadva)
 
-- A bővített párkapuval 8477 angol és 6858 magyar sor (írásjel vagy szóköz: 248 csere; a 336 jelöltből a többi könyvnév vagy eltérő darabszám miatt esik ki). Az alábbi bontás a bővítés előtti állapot: 5954 angol cserének van magyar párja, 2524-nek nincs. Az új, szűkebb keresés (az írásjelek nélkül) 330 cserénél ad párt.
+- A bővített párkapuval 8477 angol és 6858 magyar sor (írásjel vagy szóköz: 248 csere; a 336 jelöltből a többi kiesésének bontása még nincs meg). Az alábbi bontás a bővítés előtti állapot: 5954 angol cserének van magyar párja, 2524-nek nincs. Az új, szűkebb keresés (az írásjelek nélkül) 330 cserénél ad párt.
 - Nincs pár, mert: az angol szó le van fordítva 1159; a magyarban már a jó alak áll 518; csak írásjel vagy szóköz változik 521 (ebből 336 helyen a hibás alak a magyarban is betűre ott áll); más alakú héber szó vagy szám 149; eltérő hely vagy darabszám 55; nincs átvihető rész 42; egyéb 80.
 
 ## Igehelyek (`igehelyek.tsv`)
@@ -56,3 +56,5 @@ Az 597-ből: a Sefaria a mait támogatja 297 (DT-F241dpr: nem javítjuk), egy ta
 4. Az `adat/SEMA.md` 2.32 szakaszába ez kerül: „**Az üres sor szövege (F241-KU28.9, DT-F241dpw).** Az üresen maradt sor kezdetét a két nyelv közös jelei adják (`hu_illeszt.ures_hatarok`): az egymáshoz illesztett igehelyek és héber szavak közti résben a változatlan jelek (szám, alpontbetű, igetörzs, szigla, görög szó), a szófaj neve, az írásjelek sora vagy az egyetlen mondatvég; ennek híján az `eszkozok/bdb_jelolt/ures_hatar_itelet.tsv` ítélete (`strong`, `sorszam`, `kezdet_idezet`). A szöveg az előző sorból átkerül, nem kettőződik; a `proveniencia` jelzi: `a sor kezdete: <jel>`. A kétes sor üres marad.”
 
 A lépések próbája másolaton: `D:/Claude/Bible-Study/ku28-olvasas/masodik/ures_proba.log` (vége: `KILEPES 0`; tesztenként egy sor a kilépési kóddal).
+
+A teljes `teszt_beolvaszto.py` a párkapu bővítése után háttérben fut: `D:/Claude/Bible-Study/ku28-olvasas/masodik/teszt_beolvaszto.log`, vége: `KILEPES 0`. Az érintett három teszt (`test_y3i…`, `test_y3h…`, `test_y3e…`) külön zöld.
