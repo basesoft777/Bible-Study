@@ -10,11 +10,17 @@ belőlük. Adattáblát nem ír; a leltár minden futáskor újraépül (a megl�
 A bemenet `<mappa>/adat/<tábla>`. Táblák:
     elem(cim, reteg, strong, sorszam, elemszam, tipus, kezdet, hossz, szoveg, hiv_sorszam)
     kotetlen(reteg, strong, sorszam, poz, nyers, ok)   -- a cellához nem köthető hivatkozások, név szerint
+    kihagyott(reteg, strong, sorszam, kezdet, szoveg, ok)   -- a cellák `fejezet:vers` alakú számai, amelyekből nem lett elem
     reteg(reteg, szoveg_tabla, szoveg_oszlop, hivatkozas_tabla)
 
 Az elem címe `<reteg>/<strong>/<sorszam>/<elemszam>`: a réteg a táblát és a mezőt jelöli, a (strong, sorszam) a cellát,
 az elemszam a cellán belüli sorszámot (1-től). Változatlan cellaszöveg és hivatkozássor mellett a cím újraépítéskor azonos.
 `kezdet` a cella kódpont-indexe; a szöveg nincs normalizálva.
+
+A `kihagyott` tábla `sorszam` mezője a cella sorszáma (a `kotetlen` tábláé a hivatkozásé); a szám a `sima` elemben marad. Okok:
+`nincs_ilyen_hivatkozas` (a szócikk hivatkozásai között ez a szám nincs), `tobb_elofordulas` (többször áll, mint ahány
+hivatkozás van rá), `sorrendutkozes` (maradt kötetlen hivatkozás is ugyanerre a számra), `nem_jelolt_alak` (lánc, pl. `1:2:3`,
+vagy háromnál több jegy).
 
 Elemtípusok:
     heber       a U+0590-05F2, U+05F4-05FF, U+FB1D-FB4F karakterek leghosszabb sora (maqaf, szof paszuk, pontozás benne)
@@ -53,6 +59,8 @@ JELOLT = re.compile(r'(?<!\d)(?<!\d:)(\d{1,3}:\d{1,3})(?!\d|:\d)'
                     r'|(?<=, )(\d{1,3})(?!\d|:\d)'
                     r'|(?<=[^\W\d_] )(\d{1,3})(?!\d|:\d)'
                     r'|(?<=[^\W\d_]\. )(\d{1,3})(?!\d|:\d)')
+# Minden `fejezet:vers` alakú szám, a jelöltnek el nem fogadott alakok is: a `kihagyott` tábla ebből készül.
+SZAMPAR = re.compile(r'(?<!\d)\d+(?::\d+)+')
 
 
 def tsv_sorok(ut, oszlopok):
@@ -142,7 +150,7 @@ def bont(szoveg, hivatkozasok=()):
 
 
 def reteg_epit(gyoker, reteg):
-    """Egy réteg `elem` és `kotetlen` sorai."""
+    """Egy réteg `elem`, `kotetlen` és `kihagyott` sorai."""
     cellak = collections.defaultdict(list)
     for strong, sorszam, szoveg in tsv_sorok(os.path.join(gyoker, 'adat', reteg['szoveg_tabla']),
                                              reteg['cella_kulcs'] + [reteg['szoveg_oszlop']]):
@@ -153,7 +161,7 @@ def reteg_epit(gyoker, reteg):
         hivatkozasok[strong].append((int(sorszam), int(poz), nyers))
 
     nev = reteg['nev']
-    elemek, kotetlen = [], []
+    elemek, kotetlen, kihagyott = [], [], []
     for strong in sorted(set(cellak) | set(hivatkozasok)):
         cs = sorted(cellak.get(strong, []))
         if len(set(n for n, _ in cs)) != len(cs):
@@ -169,10 +177,25 @@ def reteg_epit(gyoker, reteg):
         for i, (sorszam, poz, nyers) in enumerate(hs):
             if i not in kotott:
                 kotetlen.append((nev, strong, sorszam, poz, nyers, 'nem_illesztheto' if cs else 'nincs_szakasz'))
+        jelolt_hely = {(n, k, v) for n, k, v, kulcs in jeloltek if kulcs[0] == 'cv'}
+        van = {hivatkozas_kulcs(x[2]) for x in hs}
+        maradt = {hivatkozas_kulcs(x[2]) for i, x in enumerate(hs) if i not in kotott}
         for n, szoveg in cs:
+            foglalt = {(k, v) for k, v, _ in cellaban.get(n, ())}
+            for m in SZAMPAR.finditer(szoveg):
+                if m.span() in foglalt:
+                    continue
+                kulcs = ('cv', m.group(0))
+                if (n,) + m.span() not in jelolt_hely:
+                    ok = 'nem_jelolt_alak'
+                elif kulcs in maradt:
+                    ok = 'sorrendutkozes'
+                else:
+                    ok = 'tobb_elofordulas' if kulcs in van else 'nincs_ilyen_hivatkozas'
+                kihagyott.append((nev, strong, n, m.start(), m.group(0), ok))
             for e, (kezd, resz, tipus, h) in enumerate(bont(szoveg, cellaban.get(n, ())), 1):
                 elemek.append(('%s/%s/%d/%d' % (nev, strong, n, e), nev, strong, n, e, tipus, kezd, len(resz), resz, h))
-    return elemek, kotetlen
+    return elemek, kotetlen, kihagyott
 
 
 def epit(gyoker, kimenet, konfig):
@@ -186,16 +209,20 @@ def epit(gyoker, kimenet, konfig):
         db.execute('CREATE TABLE elem(cim TEXT PRIMARY KEY, reteg TEXT, strong TEXT, sorszam INTEGER, elemszam INTEGER, '
                    'tipus TEXT, kezdet INTEGER, hossz INTEGER, szoveg TEXT, hiv_sorszam INTEGER)')
         db.execute('CREATE TABLE kotetlen(reteg TEXT, strong TEXT, sorszam INTEGER, poz INTEGER, nyers TEXT, ok TEXT)')
+        db.execute('CREATE TABLE kihagyott(reteg TEXT, strong TEXT, sorszam INTEGER, kezdet INTEGER, szoveg TEXT, ok TEXT)')
         db.execute('CREATE TABLE reteg(reteg TEXT PRIMARY KEY, szoveg_tabla TEXT, szoveg_oszlop TEXT, hivatkozas_tabla TEXT)')
         for reteg in retegek:
-            elemek, kotetlen = reteg_epit(gyoker, reteg)
+            elemek, kotetlen, kihagyott = reteg_epit(gyoker, reteg)
             db.executemany('INSERT INTO elem VALUES(?,?,?,?,?,?,?,?,?,?)', elemek)
             db.executemany('INSERT INTO kotetlen VALUES(?,?,?,?,?,?)', kotetlen)
+            db.executemany('INSERT INTO kihagyott VALUES(?,?,?,?,?,?)', kihagyott)
             db.execute('INSERT INTO reteg VALUES(?,?,?,?)', (reteg['nev'], reteg['szoveg_tabla'], reteg['szoveg_oszlop'],
                                                              reteg['hivatkozas_tabla']))
             tipusok = collections.Counter(e[5] for e in elemek)
-            print('%s: %s; kötött %d, kötetlen %d' % (reteg['nev'], dict(sorted(tipusok.items())),
-                                                      tipusok['hivatkozas'], len(kotetlen)))
+            okok = collections.Counter(k[5] for k in kihagyott)
+            print('%s: %s; kötött %d, kötetlen %d, kihagyott fejezet:vers szám %d %s' % (
+                reteg['nev'], dict(sorted(tipusok.items())), tipusok['hivatkozas'], len(kotetlen), len(kihagyott),
+                dict(sorted(okok.items()))))
         db.commit()
     finally:
         db.close()
