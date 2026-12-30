@@ -20,10 +20,20 @@
 
 **Utána:** az `origin/main` beolvasztása (a számkiosztás ott már DT1452–DT1458-ra írta az 1. adag helyőrzőit), E41 (`proza_allitas.py --frissesseg-ir`), E28 (a kiadott lapok változása soronként a szerkesztő elé), `lap_hibaszam.py`, `folt_kapu.py`, jelentés, független ellenőr (Opus), push, PR, zöld CI után `merge_kesz.py`.
 
-**A szerkesztő elé, nem javítva:**
-- Három hely angolul és magyarul is törtmaradékos: H2307 („3 4-Jan”), H6894 („4-Jan”), H7237 („132-Jan”).
-- Kb. 8 rosszul feloldott rövidítés könyvcímben (pl. H7124 „Participle 2”, H8227 „Plural 1”); az angol oldaluk nincs megnézve.
-- A pontos szám 157, a korábban mondott „kb. 95 hely” helyett.
+**Jóváhagyva, még nincs beírva (DT-F241dpz; a szerkesztő: „Igen, mind a hetet”), angolul és magyarul:**
+
+| hely | ma (angol; magyar) | új | tanú |
+|---|---|---|---|
+| H2307 2 | `3 4-Janmiles`; `3 4-Janmérföldre` | `3 1/4 miles`; `3 1/4 mérföldre` | Sefaria: „c. 3 1/4 miles N. of E. from Lydda” |
+| H7237 3 | `Ammâ132-Janmiles`; ugyanaz | `ʿAmmân, 13 1/2 miles`; `ʿAmmân, 13 1/2 mérföldre` | Sefaria: „mod. ʿAmmân, 13½ m. NE. from Heshbon, 28½ m. E. of Jordan” |
+| H6894 2 | `4-Jankab`; `4-Jankab` | `1/4 kab` | Sefaria-találat nincs; az idézett רֹבַע jelentése negyed |
+| H7124 2 | `Hieroz. Participle 2` | `Hieroz. Pt. 2` | Sefaria: „BoHieroz. Pt. 2, 81 ff.” |
+| H2387 2 | `RA^1867, plural 7` | `RA^1867, Pl. 7` | Sefaria: „RA 1867, pl. 7” |
+| H6253 2 | `Rel. Babylonian passive` | `Rel. Bab. passim` | Sefaria: „Rel. Bab. pass. especially 202 f.”; a „passim” a kapitány feloldása |
+| H0070 4 | `Cesn. Collective^l, plural lxvi.`; `Collective^l, többes szám lxvi.` | `Cesn. Coll.^l, Pl. lxvi.` | Sefaria-találat nincs; „Descriptive Atlas of Cesn.” |
+
+A magyar cellák párja a `forditasok.tsv`-ben is javítandó. A beolvasztón mennek, a tanúszabály szerint; ahol a kapu nem fogadja, a szerkesztői ítélet a tanú alapja, a kaput megkerülni nem lehet. A Sefaria-szöveg: `D:/pardes_tanu/bdb/api` (H7237: `dbb3cdab06bebe4bb0c4d125d10e6491.json`).
+A „kb. 8 könyvcím” pontatlan volt: a többit a 2. adag már javította.
 
 Költség: kb. 83,7 USD a 100-ból. Heti Claude-keret 2026-12-30 20:20-kor 91%.
 
