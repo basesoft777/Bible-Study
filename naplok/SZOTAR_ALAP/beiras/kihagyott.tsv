@@ -13,6 +13,7 @@ L00511	angol	kodtoredek	H0328	4	kodtoredek	kodtoredek	qameƒ	qameṣ
 L00514	angol	kodtoredek	H0329	2	kodtoredek	kodtoredek	e‰idu	eṭidu
 L00583	angol	egyeb	H0374	3	g_jel	g_jel	ᵐ5. οιφι	𝔊 οιφι
 L00671	angol	kotojel	H0403	4	maqqef_vesztes	maqqef_vesztes	פֶּןֿ	פֶּן
+L00804	angol	szorend	H0459	2	proba:teszt_minta	proba:teszt_minta	אִלֵּין אֲחַדְֵַּרְפְּנַיָּא	אֲחַשְׁדַּרְפְּנַיָּא אִלֵּין
 L00818	angol	egyeb	H0481	2	ekezet_elter	ekezet_elter	[al¹mu],	[alâmu],
 L00826	angol	kodtoredek	H0490	2	kodtoredek	kodtoredek; g_jel	ᵐ5 We read	𝔊 We read
 L00827	angol	kodtoredek	H0491	2	kodtoredek	kodtoredek; g_jel	ᵐ5 We	𝔊 We
@@ -39,15 +40,19 @@ L01839	angol	rovidites_jel	H1004	15	maqqef_vesztes	maqqef_vesztes	׳זְקַןב
 L01901	angol	rovidites_jel	H1035	2	maqqef_vesztes	maqqef_vesztes	לָֿחֶם׳בּ	בּ׳ לָחֶם
 L01902	angol	kotojel	H1035	2	maqqef_vesztes	maqqef_vesztes	בּ׳ לָֿ֑חֶם	בּ׳ לָ֑חֶם
 L01947	angol	szorend	H1066	2	proba:olvasott_rossz_pontozas	proba:olvasott_rossz_pontozas	יִם בְּכָּ	בֹּכִים
+L02067	angol	betucsere	H1129	3	proba:teszt_minta	proba:teszt_minta	(פֹּנִים)	(בֹּנִים)
 L02119	angol	kodtoredek	H1169	3	kodtoredek	kodtoredek; ekezet_elter	fram¹t¹r,	framâtâr,
+L02167	angol	betucsere	H1234	4	proba:teszt_minta	proba:teszt_minta	קִפּוֺו	קִפּוֺז
 L02191	angol	rovidites_jel	H1237	4	maqqef_vesztes	maqqef_vesztes	אָֿוֶן׳ב	ב׳ אָוֶן
 L02205	angol	kotojel	H1242	9	maqqef_vesztes	maqqef_vesztes	(עַדֿ)	(עַד)
 L02224	angol	kodtoredek	H1264	2	kodtoredek	kodtoredek; ekezet_elter	bur¥mu	burûmu
 L02230	angol	egyeb	H1268	2	ekezet_elter	ekezet_elter	Bereit¹n	Bereitân
+L02231	angol	betucsere	H1270	2	proba:teszt_minta	proba:teszt_minta	פַּדְזֶל,	פַּרְזֶל,
 L02240	angol	egyeb	H1272	5	szam_torol	szam_torol	9+ מֵעַל person)	(+ מֵעַל person)
 L02293	angol	kodtoredek	H1299	2	kodtoredek	kodtoredek	barâ‡y	barâḳu
 L02296	angol	kodtoredek	H1300	2	kodtoredek	kodtoredek	bir‡u	birḳu
 L02312	angol	betucsere	H1310	7	maqqef_vesztes	maqqef_vesztes	תְּכֻשַּׁלֿ	תְּבֻשַּׁל
+L02340	angol	szorend	H1323	3	proba:teszt_minta	proba:teszt_minta	הַפְּטַנָּה בִּתְּךָ	בִּתְּךָ הַקְּטַנָּה
 L02351	angol	kotojel	H1323	14	maqqef_vesztes	maqqef_vesztes	בְּתוּלַת ב׳צֿ׳	בְּתוּלַת ב׳ צ׳
 L02353	angol	szorend	H1323	14	maqqef_vesztes	maqqef_vesztes	יְֿהוּדָה׳ב בְּתוּלַת	בְּתוּלַת ב׳ יְהוּדָה
 L02399	angol	szorend	H1363	5	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen; maqqef_vesztes	לִֿבּוֺ׳גּ2Chr 32:26;	גּ׳ לִבּוֺ 2Chr 32:26;
@@ -58,12 +63,14 @@ L02560	angol	rovidites_jel	H1516	5	maqqef_vesztes	maqqef_vesztes	= מֶֿלַך�
 L02582	angol	kodtoredek	H1533	2	kodtoredek	kodtoredek	Fu‡û±a	Fuḳûʿa
 L02618	angol	kotojel	H1556	3	maqqef_vesztes	maqqef_vesztes	אֶלֿ).	אֶל).
 L02646	angol	rovidites_jel	H1573	2	maqqef_vesztes	maqqef_vesztes	׳כְּלֵיגֿ	כְּלֵי ג׳
+L02703	angol	betucsere	H1611	2	proba:teszt_minta	proba:teszt_minta	נַּפַּהּ).	גַּפַּהּ).
 L02734	angol	egyeb	H1642	2	ekezet_elter	ekezet_elter	Wady Jer¥r	Wady Jerûr
 L02735	angol	egyeb	H1642	2	ekezet_elter	ekezet_elter	±Ain †ad£s	ʿAin Ḳadîs
 L03168	angol	egyeb	H1909	2	szam_torol	szam_torol	COT 1 k 1Kin 20:1	COT 1Kin 20:1
 L03195	angol	rovidites_jel	H1927	4	maqqef_vesztes	maqqef_vesztes	מֶֿלֶךְ׳ה	ה׳ מֶלֶךְ
 L03352	angol	kodtoredek	H1961	36	kodtoredek	kodtoredek; szam_torol	1 K i1 Kings 12:24	1Kin 12:24
 L03372	angol	rovidites_jel	H1969	8	maqqef_vesztes	maqqef_vesztes	צ ׳אֵיפַת ׳אַבְנֵיצֿ, צ, ׳מאֹזְנֵי).	מֹאזְנֵי צ׳, אַבְנֵי צ׳, אֵיפַת צ׳).
+L03410	angol	szorend	H1980	14	proba:teszt_minta	proba:teszt_minta	אֲרָם פַּדֶּ֫נָת 28:2,	פַּדֶּ֫נָה אֲרָם 28:2,
 L03426	angol	rovidites_jel	H1980	14	proba:elo_sor_tanuja	proba:elo_sor_tanuja	׳ה בַּכְּלִמָּה	ה׳ בַּכְּלִמָּה
 L03468	angol	szorend	H1980	21	maqqef_vesztes	maqqef_vesztes	מְאֹד גָדַל עַד־בִּי וַיֵּלֶךְ	וַיִּגְדַּל הָאִישׁ וַיֵּלֶךְ הָלוֺךְ וְגָדֵל עַד כִּי־גָדַל מְאֹד
 L03473	angol	egyeb	H1980	21	proba:felesleges_zarojel	proba:felesleges_zarojel	a diminishin;	a diminishing);
@@ -80,7 +87,9 @@ L04137	angol	rovidites_jel	H2233	21	maqqef_vesztes	maqqef_vesztes	שָֿׁ֑קֶ
 L04151	angol	kotojel	H2244	4	maqqef_vesztes	maqqef_vesztes	נֶחְבְּאוּֿ	נֶחְבְּאוּ
 L04169	angol	rovidites_jel	H2250	3	atfedes	atfedes	׳הַבּ	חַבּ׳
 L04170	angol	betucsere	H2250	3	atfedes	atfedes	׳הַבּ	חַבּ׳
+L04180	angol	betucsere	H2256	3	proba:teszt_minta	proba:teszt_minta	(|| פַּה);	(|| פַּח);
 L04283	angol	egyeb	H2307	2	ekezet_elter	ekezet_elter	El-„adite	El-Ḥadîte
+L04386	angol	betucsere	H2352	4	proba:teszt_minta	proba:teszt_minta	(פָּ֑חֶן).	(פָּ֑תֶן).
 L04398	angol	kotojel	H2366	3	maqqef_vesztes	maqqef_vesztes	compareחֻשִֿׁם	compare חֻשִׁם
 L04431	angol	szorend	H2374	4	osszetapad	osszetapad	הַחֹוִים דִּבְרֵי2Chr	דִּבְרֵי הַחֹזִים2Chr
 L04455	angol	egyeb	H2388	20	osszetapad	osszetapad	חֲזֶקוֺ2Chr	חֲזָקוֺ2Chr
@@ -97,6 +106,7 @@ L04915	angol	egyeb	H2606	2	ekezet_elter	ekezet_elter	(E l; is gracious;	(El is g
 L04931	angol	rovidites_jel	H2617	4	maqqef_vesztes	maqqef_vesztes	׳תּוֺרַתאח	תּוֺרַת ח׳
 L04958	angol	kodtoredek	H2635	2	kodtoredek	kodtoredek	—aƒbu,	ḫaṣbu,
 L04970	angol	kodtoredek	H2645	5	kodtoredek	kodtoredek; szam_torol	חִפָּה2Che 2Chr 3:8;	חִפָּה 2Chr 3:5;
+L04975	angol	betucsere	H2646	2	proba:teszt_minta	proba:teszt_minta	תֻפָּתוֺ	חֻפָּתוֺ
 L04976	angol	szorend	H2648	5	atfedes	atfedes	נ דוד ׳ויהי ללבת	ויהי דוד נ׳ ללכת
 L04977	angol	betucsere	H2648	5	atfedes	atfedes	ללבת	ללכת
 L04982	angol	kodtoredek	H2651	2	kodtoredek	kodtoredek	—upunnu, bowl, but — = ?)	ḫupunnu, bowl, but ḫ = ?)
@@ -140,6 +150,10 @@ L06866	angol	egyeb	H3645	2	szam_torol	szam_torol	19. 32. 23	19. 32. 33
 L06951	angol	kieses	H3667	3	ekezet_elter	ekezet_elter	Kina—na, Kina——i,	Kinaḫna, Kinaḫḫi,
 L06952	angol	szorend	H3667	6	maqqef_vesztes	maqqef_vesztes	כ׳ אַרְצָה כ, (ֿ) ׳אֶרֶץ	אֶרֶץ כ׳, אַרְצָה כ׳
 L06996	angol	kotojel	H3678	7	proba:tiltolista (bdb_pr elutasitott_cserek)	proba:tiltolista (bdb_pr elutasitott_cserek)	הַמַּמְלָכָה2Chron 23:20;	הַמַּמְלָכָה 2Chr 23:20;
+L07059	angol	szorend	H3709	5	proba:teszt_minta	proba:teszt_minta	עַלכּכַּפָּיו הוֺלֵךְ	הוֺלֵךְ עַל־כַּפָּיו
+L07060	angol	szorend	H3709	6	proba:teszt_minta	proba:teszt_minta	בְכַפְּךָהִכָּה	הִכָּה בְכַפְּךָ
+L07063	angol	szorend	H3709	6	proba:teszt_minta	proba:teszt_minta	כַּפֶּיךָתָּקַעְתָּ לַזָּר	תָּקַעְתָּ לַזָּר כַּפֶּיךָ
+L07113	angol	betucsere	H3729	4	proba:teszt_minta	proba:teszt_minta	לְכַפָּתָךְ	לְכַפָּתָה
 L07117	angol	szorend	H3733	3	atfedes	atfedes	נִדְחָ֑בּ כַּד	כַּר נִרְחָ֑ב
 L07118	angol	betucsere	H3733	3	atfedes	atfedes	נִדְחָ֑בּ כַּד	כַּר נִרְחָ֑ב
 L07281	angol	rovidites_jel	H3800	2	maqqef_vesztes	maqqef_vesztes	|| ׳חֲלִיכֿ (זָהָב Prov 25:12	|| זָהָב); חֲלִי כ׳ Prov 25:12
@@ -162,6 +176,7 @@ L08045	angol	betucsere	H4217	7	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy
 L08148	angol	szorend	H4285	3	maqqef_vesztes	maqqef_vesztes	אֿרץ׳מח	מח׳ ארץ
 L08220	angol	betucsere	H4329	2	maqqef_vesztes	maqqef_vesztes	מוּסַחהַֿשַּׁכָּת	מוּסַךְ הַשַּׁבָּת
 L08221	angol	szorend	H4330	2	maqqef_vesztes	maqqef_vesztes	וּמ׳ רִיב׃ יוֺצִיא אַפַּיִם וּמ חֶמְאָה	מִיץ חָלָב יוֺצִיא חֶמְאָה וּמ׳ אַף יוֺצִיא דָ֑ם וּמ׳ אַפַּיִם יוֺצִיא רִיב׃
+L08263	angol	kotojel	H4365	3	proba:teszt_minta	proba:teszt_minta	עַלפְּֿנֵימּמַיִם	עַל־פְּנֵי־מַיִם
 L08280	angol	kodtoredek	H4390	2	kodtoredek	kodtoredek	or mala מָלֵא	מָלֵא
 L08621	angol	kodtoredek	H4487	9	kodtoredek	kodtoredek	b>י׳);	י׳);
 L08653	angol	kotojel	H4513	3	maqqef_vesztes	maqqef_vesztes	יִמְנַעֿ	יִמְנַע
@@ -174,8 +189,10 @@ L08960	angol	kodtoredek	H4676	2	kodtoredek	kodtoredek	maƒƒ¢b¹,	maṣṣēbā
 L08964	angol	kodtoredek	H4676	5	kodtoredek	kodtoredek	maƒƒ¢b¹	maṣṣēbā
 L08977	angol	szorend	H4682	2	mintaban_hibas	mintaban_hibas	מ׳ אפה Gen 19:3	אפה מ׳ Gen 19:3
 L09028	angol	kodtoredek	H4706	2	kodtoredek	kodtoredek	Miƒ±ar	Miṣʿar
+L09042	angol	betucsere	H4714	5	proba:teszt_minta	proba:teszt_minta	(פַּתְרוֺם),	(פַּתְרוֺס),
 L09118	angol	kodtoredek	H4758	5	kodtoredek	kodtoredek	{abbrev}בְמ לֹא);	לֹא בְמ׳);
 L09177	angol	szorend	H4801	2	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	׳א מֶרְחָק (ה)	א׳ (הַ)מֶּרְחָק
+L09317	angol	betucsere	H4885	2	proba:teszt_minta	proba:teszt_minta	תֻּפִּיס,	תֻּפִּים,
 L09360	angol	kieses	H4910	3	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	Participle Gen 45:26 +,	Participle משֵׁל Gen 45:26 +,
 L09398	angol	rovidites_jel	H4931	7	osszetapad	osszetapad	׳עַלמֿ עֹמְדִים2Chr	עַל־מ׳ עֹמְדִים2Chr
 L09470	angol	egyeb	H4975	2	szam_torol	szam_torol	1Kings + 1Kin 20:32 4t.,	1Kin 20:32 + 4t.,
@@ -199,11 +216,14 @@ L10400	angol	szorend	H5362	11	maqqef_vesztes	maqqef_vesztes	עַל־הָעִיר
 L10547	angol	egyeb	H5414	61	proba:folytatas_jel	proba:folytatas_jel	Qal passive Ges^§ 53a)	Qal passive (Ges^§ 53u)
 L10630	angol	kodtoredek	H5453	2	kodtoredek	kodtoredek	„âƒbâni,	Ḥâṣbâni,
 L10634	angol	kieses	H5456	2	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	in prayer, etc., mosque,	in prayer, etc., مَسْجِد mosque,
+L10696	angol	egyeb	H5481	2	proba:teszt_minta	proba:teszt_minta	סִימְלאספּוֺן	סִימְפּוֺן
 L10710	angol	egyeb	H5488	2	ekezet_elter	ekezet_elter	‰wfi,	ṯwfi,
 L10780	angol	kotojel	H5514	2	maqqef_vesztes	maqqef_vesztes	(סִֿינָ֑י	(סִינָ֑י
 L10817	angol	kotojel	H5532	5	mintaban_hibas	mintaban_hibas	עַלֿ person 22:2;	עַל־ person 22:2;
 L10844	angol	kodtoredek	H5548	2	kodtoredek	kodtoredek	‚al—ad, ‚ar—ad,	Ṣalḫad, Ṣarḫad,
+L10864	angol	szorend	H5563	3	proba:teszt_minta	proba:teszt_minta	הַסְּמָדַ֔ר פִּתַּךְִ	פִּתַּח הַסְּמָדַ֔ר
 L10909	angol	betucsere	H5592	3	proba:kapu50	proba:kapu50	סִמָּא,	סִפָּא,
+L10929	angol	szorend	H5596	5	proba:teszt_minta	proba:teszt_minta	חֲסָֽתְךָ מְסַפֵּהַ	מְסַפֵּחַ חֲמָֽתְךָ
 L10988	angol	betucsere	H5618	2	atfedes	atfedes	׳בְּנֵי־הַמּ	בְּנֵי־הַסּ׳
 L10989	angol	rovidites_jel	H5618	2	atfedes	atfedes	׳בְּנֵי־הַמּ	בְּנֵי־הַסּ׳
 L11041	angol	kieses	H5650	6	proba:kapu49	proba:kapu49	10:10; 2Kin 14:25; Isaiah	10:10; Jonah 2Kin 14:25; Isaiah
@@ -222,18 +242,25 @@ L11786	angol	rovidites_jel	H5922	6	proba:olvasott_rossz_pontozas	proba:olvasott_
 L11815	angol	rovidites_jel	H5927	46	atfedes	atfedes	׳חע	הע׳
 L11816	angol	szorend	H5927	46	atfedes	atfedes	׳חע מזבח על עלות	הע׳ עלות על מזבח
 L11851	angol	rovidites_jel	H5944	2	maqqef_vesztes	maqqef_vesztes	קִֿיר׳ע	ע׳ קִיר
+L11868	angol	betucsere	H5953	9	proba:teszt_minta	proba:teszt_minta	לִפֵּט	לִקֵּט
+L11869	angol	betucsere	H5953	9	proba:teszt_minta	proba:teszt_minta	תְּלַפֵּט),	תְּלַקֵּט),
 L11898	angol	szorend	H5971	22	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen; maqqef_vesztes	מִֿבְחָרָיו׳ע	ע׳ מִבְחָרָיו
+L11902	angol	szorend	H5973	2	proba:nyitott_minta	proba:nyitott_minta	עִמָּהּ עִמּוֺ,;	עִמּוֺ, עִמָּהּ;
 L12054	angol	egyeb	H6055	4	ekezet_elter	ekezet_elter	Beit –anîna,	Beit Ḥanîna,
 L12269	angol	rovidites_jel	H6166	4	maqqef_vesztes	maqqef_vesztes	׳מֶלֶחעֿ	מֶלֶךְ ע׳
 L12347	angol	egyeb	H6213	7	szam_torol	szam_torol	Hiph`il 1.). (3)	(3)
 L12466	angol	szorend	H6258	4	maqqef_vesztes	maqqef_vesztes	וצ ׳זֶבַח עַתָּהכְּֿיָדֶ֑ךָ חֲכַף,	הֲכַף זֶבַח וצ׳ עַתָּה בְּיָדֶ֑ךָ,
 L12519	angol	rovidites_jel	H6297	3	maqqef_vesztes	maqqef_vesztes	׳כֹּבֶדפֿ	כֹּבֶד פ׳
 L12589	angol	kodtoredek	H6341	2	kodtoredek	kodtoredek	(pahµ	(paḥ
+L12590	angol	betucsere	H6341	2	proba:teszt_minta	proba:teszt_minta	פָּ֑ךְ	פָּ֑ח
+L12591	angol	betucsere	H6341	2	proba:teszt_minta	proba:teszt_minta	פַּךְ	פַּח
+L12606	angol	betucsere	H6346	2	proba:teszt_minta	proba:teszt_minta	פֶּחָחֶ֑ךָ	פֶּחָתֶ֑ךָ
 L12608	angol	kodtoredek	H6353	2	kodtoredek	kodtoredek	pa——âr,	paḫḫâr,
 L12609	angol	kodtoredek	H6353	2	kodtoredek	kodtoredek; ekezet_elter	pa—aru,	paḫaru,
 L12616	angol	kodtoredek	H6362	2	kodtoredek	kodtoredek	pa‰âru,	paṭâru,
 L12617	angol	kodtoredek	H6362	2	kodtoredek	kodtoredek	ip‰iru,	ipṭiru,
 L12642	angol	kodtoredek	H6385	4	kodtoredek	kodtoredek	gL'Pi`el	פִּלַּג
+L12669	angol	egyeb	H6419	4	proba:teszt_minta	proba:teszt_minta	אֶתְאֶתְפּלָּ֑ל	אֶתְפַּלָּ֑ל
 L12813	angol	betucsere	H6471	8	atfedes	atfedes	׳מ אֶחָ֑ת	פ׳ אֶחָ֑ת
 L12814	angol	rovidites_jel	H6471	8	atfedes	atfedes	׳מ אֶחָ֑ת	פ׳ אֶחָ֑ת
 L12826	angol	rovidites_jel	H6475	6	atfedes	atfedes	׳אֶליֿ);	אֶל־י׳);
@@ -241,7 +268,14 @@ L12827	angol	kotojel	H6475	6	atfedes	atfedes	׳אֶליֿ);	אֶל־י׳);
 L12857	angol	egyeb	H6492	2	ekezet_elter	ekezet_elter	Pa‡a—a	Paḳaḥa
 L12862	angol	kotojel	H6499	2	maqqef_vesztes	maqqef_vesztes	פ׳ אֶחָד ב׳בֿ׳	פ׳ אֶחָד ב׳ ב׳
 L12863	angol	kotojel	H6499	2	mintaban_hibas	mintaban_hibas; maqqef_vesztes	פ׳ ב׳בֿ׳ אֶחָד	פ׳ ב׳ ב׳ אֶחָד
+L12867	angol	betucsere	H6501	2	proba:teszt_minta	proba:teszt_minta	פֶּרֶךְ),	פֶּרֶה),
+L12879	angol	betucsere	H6514	2	proba:teszt_minta	proba:teszt_minta	פְּדִירָא	פְּרִידָא
 L12919	angol	kodtoredek	H6547	2	kodtoredek	kodtoredek	pr-±o,	pr-ʿo,
+L12924	angol	betucsere	H6553	2	proba:teszt_minta	proba:teszt_minta	פִּרְעָחֹנִי	פִּרְעָתֹנִי
+L12937	angol	betucsere	H6555	9	proba:teszt_minta	proba:teszt_minta	פֶּרֶין	פֶּרֶץ
+L12939	angol	betucsere	H6556	2	proba:teszt_minta	proba:teszt_minta	פְּרָצוֺם	פְּרָצוֺת
+L12940	angol	betucsere	H6556	2	proba:teszt_minta	proba:teszt_minta	פִּרְצֵיהֶץ	פִּרְצֵיהֶן
+L13028	angol	szorend	H6597	3	proba:teszt_minta	proba:teszt_minta	פ מִפַּהַר ׳אל־תירא	אל־תירא מִפַּחַד פ׳
 L13093	angol	szorend	H6629	7	maqqef_vesztes	maqqef_vesztes	מַרְעִיתוֺעַםֿ;	עַם מַרְעִיתוֺ;
 L13112	angol	szorend	H6635	4	maqqef_vesztes	maqqef_vesztes	כל הצ׳ אלֿ	אל כל־הצ׳
 L13158	angol	kotojel	H6663	6	maqqef_vesztes	maqqef_vesztes	׳מִשְׁפְּטֵייֿ	מִשְׁפְּטֵי י׳
@@ -256,6 +290,7 @@ L13404	angol	kodtoredek	H6814	4	kodtoredek	kodtoredek; ellenor_hibas_vagy_eldont
 L13418	angol	kodtoredek	H6819	2	kodtoredek	kodtoredek	ƒe—êru,	ṣeḫêru,
 L13422	angol	rovidites_jel	H6822	3	maqqef_vesztes	maqqef_vesztes	דֶֿרֶךְ׳צ	צ׳ דֶּרֶךְ
 L13432	angol	kodtoredek	H6829	2	kodtoredek	kodtoredek	‚apuna	Ṣapuna
+L13445	angol	betucsere	H6835	2	proba:teszt_minta	proba:teszt_minta	צַפַּ֫הַּת	צַפַּ֫חַת
 L13483	angol	kotojel	H6862	3	maqqef_vesztes	maqqef_vesztes	צַראוּמָצוֺק	צַר וּמָצוֺק
 L13575	angol	rovidites_jel	H6908	2	maqqef_vesztes	maqqef_vesztes	׳דֿק,	דֿק׳,
 L13593	angol	egyeb	H6912	2	ekezet_elter	ekezet_elter	‡ibiru,	ḳibiru,
@@ -270,8 +305,10 @@ L13917	angol	szorend	H7050	2	maqqef_vesztes	maqqef_vesztes	׳קֿ׳כְּא;	כ�
 L13941	angol	kodtoredek	H7069	2	kodtoredek	kodtoredek	‡anû,	ḳanû,
 L13954	angol	szorend	H7070	7	atfedes	atfedes	הַמִּדָּה קְנֵח	קְנֵה הַמִּדָּה
 L13955	angol	betucsere	H7070	7	atfedes	atfedes	קְנֵח	קְנֵה
+L13976	angol	szorend	H7084	2	proba:teszt_minta	proba:teszt_minta	קְעִילָךְ פֶּלֶח	פֶּלֶךְ קְעִילָה
 L13977	angol	kodtoredek	H7084	2	kodtoredek	kodtoredek; ellenor_hibas_vagy_eldontetlen; ekezet_elter	Kîl¹,	Kîlâ,
 L13978	angol	kodtoredek	H7084	2	kodtoredek	kodtoredek	†ilti	Ḳilti
+L13980	angol	kieses	H7087	4	proba:teszt_minta	proba:teszt_minta	וְפָּאוֺן	וְקִפָּאוֺן
 L14016	angol	egyeb	H7105	5	maqqef_vesztes	maqqef_vesztes	ק׳ עֵח(הַֿ)	עֵת (הַ)ק׳
 L14017	angol	kotojel	H7105	5	maqqef_vesztes	maqqef_vesztes	הֲלוֺא קְ׳חֿ׳ הַיּוֺם	הֲלוֺא קְ׳ חִ׳ הַיּוֺם
 L14023	angol	kodtoredek	H7112	2	kodtoredek	kodtoredek	‡aƒâƒu,	ḳaṣâṣu,
@@ -282,13 +319,16 @@ L14144	angol	kodtoredek	H7138	7	kodtoredek	kodtoredek	‡urâ du,	ḳurâdu,
 L14145	angol	egyeb	H7138	8	szam_torol	szam_torol	person2 Sam 2Sam 19:43;	person 2Sam 19:43;
 L14182	angol	kodtoredek	H7156	3	kodtoredek	kodtoredek	†urêyât,	Ḳurêyât,
 L14184	angol	kodtoredek	H7156	3	kodtoredek	kodtoredek	±A‰‰arus	ʿAṭṭarus
+L14198	angol	szorend	H7161	4	proba:teszt_minta	proba:teszt_minta	הַפּוּח קֶרֶן	קֶרֶן הַפּוּךְ
 L14220	angol	kodtoredek	H7169	2	kodtoredek	kodtoredek	Karâƒu,	ḳarâṣu,
 L14223	angol	kodtoredek	H7169	4	kodtoredek	kodtoredek; ekezet_elter	‰i‰a i‡tariƒ,	ṭiṭa iḳtariṣ,
 L14228	angol	kodtoredek	H7172	2	kodtoredek	kodtoredek	‡a‡‡aru,	ḳaḳḳaru,
 L14262	angol	rovidites_jel	H7187	2	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	׳מִןקֿ	מִן־קְ׳
 L14326	angol	rovidites_jel	H7200	5	atfedes	atfedes	see ׳צ, p. 788 f.;	see ע׳, p. 788 f.;
 L14327	angol	betucsere	H7200	5	atfedes	atfedes	׳צ,	ע׳,
+L14351	angol	szorend	H7203	3	proba:teszt_minta	proba:teszt_minta	פְּלִילִיָּת פָּקוּ).	פָּקוּ פְּלִילִיָּה).
 L14366	angol	betucsere	H7217	2	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	חָ֯ 2:28,	ךָ֯ 2:28,
+L14443	angol	betucsere	H7227	7	proba:teszt_minta	proba:teszt_minta	רַב־פֹּךְַ	רַב־כֹּחַ
 L14457	angol	kodtoredek	H7227	16	kodtoredek	kodtoredek	rab-ŠA†; ša‡kû	rab-ŠAḲ; šaḳû
 L14508	angol	egyeb	H7243	4	ekezet_elter	ekezet_elter	N¢rab]	Nêrab]
 L14580	angol	kotojel	H7275	3	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	pluralיִרְגְמוּ	plural יִרְגְמוּ
@@ -296,10 +336,13 @@ L14631	angol	egyeb	H7291	14	maqqef_vesztes	maqqef_vesztes	מְרֵדֵּףֿ	מ�
 L14775	angol	rovidites_jel	H7355	8	maqqef_vesztes	maqqef_vesztes	׳לארֿ 1:6, 8,	לא ר׳ 1:6, 8,
 L14860	angol	egyeb	H7394	4	ekezet_elter	ekezet_elter	„mmath,	Hammath,
 L15044	angol	kodtoredek	H7489	2	kodtoredek	kodtoredek	'a' [רָעַע]	[רָעַע]
+L15090	angol	egyeb	H7503	10	proba:teszt_minta	proba:teszt_minta	מְפִַּים	מְרַפִּים
 L15092	angol	szorend	H7504	2	atfedes	atfedes	יָרַיִם רְפֵה	רְפֵה יָדַיִם
 L15093	angol	betucsere	H7504	2	atfedes	atfedes	יָרַיִם רְפֵה	רְפֵה יָדַיִם
 L15094	angol	betucsere	H7504	2	atfedes	atfedes	רָפוֺת יָרַיִם,	יָדַיִם רָפוֺת,
 L15095	angol	szorend	H7504	2	atfedes	atfedes	רָפוֺת יָרַיִם,	יָדַיִם רָפוֺת,
+L15138	angol	egyeb	H7531	2	proba:teszt_minta	proba:teszt_minta	פַּת רִעצפָּה,-);	רִצְפָּה, ־פַּת);
+L15213	angol	szorend	H7568	5	proba:teszt_minta	proba:teszt_minta	פַּךְ טָמַן),	טָמַן פַּח),
 L15457	angol	egyeb	H7657	13	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	570 Ezra 2:5).	5 70 Ezra 2:5.
 L15609	angol	kotojel	H7725	13	maqqef_vesztes	maqqef_vesztes	אֶלֿ person	אֶל person
 L15684	angol	egyeb	H7755	4	ekezet_elter	ekezet_elter	Eš-Šuw¢ke,	Eš-Šuwêke,
@@ -310,8 +353,10 @@ L16244	angol	egyeb	H7999	2	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eld
 L16329	angol	kieses	H8045	3	atfedes	atfedes	12:30(+ מִפָּנֶתךָ 28:20	12:30(+ מִפָּנֶיךָ), 28:20
 L16330	angol	betucsere	H8045	3	atfedes	atfedes	מִפָּנֶתךָ	מִפָּנֶיךָ
 L16342	angol	egyeb	H8050	2	szam_torol	szam_torol	Now 181, 20),	Now^1 S 1, 20),
+L16443	angol	szorend	H8081	7	proba:teszt_minta	proba:teszt_minta	הַשּׂ׳ פַּח	פַּךְ הַשּׁ׳
 L16519	angol	rovidites_jel	H8085	36	osszetapad	osszetapad	׳וַיִישּׁ בְּקוֺלָם2Chr	וַיִּשּׁ׳ בְּקוֺלָם2Chr
 L16589	angol	betucsere	H8111	2	maqqef_vesztes	maqqef_vesztes	הַושֿׁ׳ Amos 4:1;	הַר שׁ׳ Amos 4:1;
+L16781	angol	betucsere	H8193	4	proba:teszt_minta	proba:teszt_minta	פְּדִי for פָּרִים);	פְּרִי for פָּרִים);
 L16809	angol	betucsere	H8199	15	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen; osszetapad	חִשָּׁפֵט2Chr	הִשָּׁפֵט2Chr
 L16869	angol	egyeb	H8236	2	szam_torol	szam_torol	Exod 1:15 1(E);	Exod 1:15 (E);
 L17154	angol	kotojel	H8393	4	proba:tiltolista (elutasitott_cserek)	proba:tiltolista (elutasitott_cserek)	דָּגָן2Chron 32:28;	דָּגָן 2Chr 32:28;
@@ -325,6 +370,7 @@ L17300	angol	betucsere	H8454	3	atfedes	atfedes	זּמְזִמָּה;	וּמְז�
 L17314	angol	kotojel	H8463	2	maqqef_vesztes	maqqef_vesztes	חַלְלֵיחֶחֶרֶב).	חַלְלֵי חֶרֶב).
 L17331	angol	egyeb	H8476	2	ekezet_elter	ekezet_elter	ta—aš, a kind of leather	taḥaš, a kind of leather
 L17448	angol	kodtoredek	H8532	2	kodtoredek	kodtoredek	<Bible/CHAPTER VERSE:7:24;	7:24;
+L17538	angol	betucsere	H8596	2	proba:teszt_minta	proba:teszt_minta	תֻּפַּ֫יִח	תֻּפַּ֫יִךְ
 L17576	angol	kotojel	H8622	2	proba:tiltolista (elutasitott_cserek)	proba:tiltolista (elutasitott_cserek)	הַשָּׁנָה2Chron 24:23;	הַשָּׁנָה 2Chr 24:23;
 L00006	magyar	egyeb	H0002	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֲבוּ֫הִי	אֲבִי
 L00136	magyar	szorend	H0113	8	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	יהוה אֲדֹנָי	אֲדֹנָי יהוה
@@ -669,7 +715,6 @@ L08907	magyar	egyeb	H4650	2	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_sz
 L08909	magyar	egyeb	H4655	2	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	si vera 1.;	si vera l.;
 L08940	magyar	szorend	H4672	22	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	כֵּן לָהֶם מָֽצְאוּ וְלֹא דַּי,	דַּי, וְלֹא מָֽצְאוּ לָהֶם כֵּן
 L08958	magyar	egyeb	H4675	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	מִצָּבא).	מִצָּבָא).
-L09042	magyar	betucsere	H4714	5	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	(פַּתְרוֺם),	(פַּתְרוֺס),
 L09066	magyar	szorend	H4726	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	חַיִּים מ׳ מַיִם ׳י,	י׳, מ׳ מַיִם חַיִּים
 L09082	magyar	szorend	H4735	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	מָ׳ ונקר צאן2Krón	מ׳ צאן ובקר 2Krón
 L09086	angol	betucsere	H4735	5	nincs_megnezheto_igehely	nincs_megnezheto_igehely	מְקַנֶּךְ	מְקַנֶּה
