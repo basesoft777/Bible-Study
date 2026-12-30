@@ -15,7 +15,7 @@
 
 - A 100 soros próba válaszaival végigfutott: 145 angol (55 igehely) és 113 magyar sor, 0 elutasítás, `KILEPES 0`, 4 perc 38 mp. Utána a listakészítő még változott (lent), azzal ez a próba nem ismétlődött.
 - Az első `--mind` futást a beolvasztó megállította: egy azonos szövegű csere már élt a cellában (`ki23_7j-02202`), és ez az egész listát elutasítja. Javítva: az ilyen csere hosszabb környezettel megy.
-- **Nincs lezárva:** a javítás utáni `--mind` futás (`D:/Claude/Bible-Study/ku28-olvasas/masodik/vegig_mind.log`) a lista után a beolvasztónál tartott. Ha a naplóban nincs `KILEPES`, újra kell indítani; a `HIBA` sor az első akadályt nevezi meg.
+- **Nincs lezárva:** a javítás utáni `--mind` futás (`D:/Claude/Bible-Study/ku28-olvasas/masodik/vegig_mind.log`) 19:09-kor a lista második körénél tartott, a beolvasztóig nem jutott el. Ha a naplóban nincs `KILEPES`, újra kell indítani; a `HIBA` sor az első akadályt nevezi meg.
 
 ## Magyar párok (minden csere elfogadva)
 
