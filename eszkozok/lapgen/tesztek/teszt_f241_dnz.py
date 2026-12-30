@@ -87,7 +87,7 @@ class DontesiUt(unittest.TestCase):
         m = modell(IST, 'dontesi_ut')
         self.assertEqual(len(m.lxx_kulon), 17)   # a 14 verses csoport és három egyenként elbírált vers
         self.assertTrue({'5Móz 12:5', '2Sám 20:1', '2Krón 28:15', 'Zsolt 75:2'} <= {h.kod for h in m.lxx_kulon})
-        self.assertIn('17 vizsgált vers csak innen származik', sor(IST, 'dontesi_ut', 'A Septuaginta szövegében is külön'))
+        self.assertIn('17 vizsgált vers csak innen származik', sor(IST, 'dontesi_ut', 'A Septuaginta szövegében külön keresés'))
         self.assertFalse([s for s in szakasz(IST, 'dontesi_ut') if s.startswith('Külön szókeresés')])
         self.assertFalse([s for s in szakasz(HAM, 'dontesi_ut') if s.startswith('A Septuaginta szövegében')])
 
@@ -137,7 +137,7 @@ class Hatastortenet(unittest.TestCase):
 
     def test_a_labjegyzet_csak_azt_igeri_amit_az_oszlop_kiir(self):
         self.assertIn(self.HIANY, sor(IST, 'hatastortenet', '*Egy-egy mezőben'))
-        self.assertIn('azt az 5. szakasz mutatja', sor(IST, 'hatastortenet', '*Egy-egy mezőben'))
+        self.assertIn('azt az 5. szakasz mutatja, versenként egy szóval.', sor(IST, 'hatastortenet', '*Egy-egy mezőben'))
         self.assertNotIn(self.HIANY, sor(HAM, 'hatastortenet', '*Egy-egy mezőben'))
         o = next(getattr(modell(IST, 'hatastortenet'), f.name) for f in dataclasses.fields(modell(IST, 'hatastortenet'))
                  if hasattr(getattr(modell(IST, 'hatastortenet'), f.name), 'mind_elteres'))

@@ -84,9 +84,9 @@ jelenti, hogy a sor ellenőrzött, hanem azt, hogy nem egyetlen lekérdezés adt
 ## 6. Feldolgozási állapot
 
 Lezárt kiadás az a motívum, amelynek lexikonlapja a kész lap mai mércéje szerint jelent meg (ez a mérce 2026-11-11
-óta érvényes), és hiba nélkül átment az olvasói kapun. Ilyen motívum ebben a kiadásban 0 van: .
+óta érvényes), és hiba nélkül átment az olvasói kapun. Ilyen motívum ebben a kiadásban 2 van: HAMART-001 és ISTENTISZT-001.
 
-A többi motívum, szám szerint 9, korábbi feldolgozás, újraírás alatt. Ezek a munka korábbi szakaszában,
+A többi motívum, szám szerint 7, korábbi feldolgozás, újraírás alatt. Ezek a munka korábbi szakaszában,
 régebbi eljárással készültek, és a lexikonlapjukat a mai mérce szerint újraírjuk. Az adatuk a csomagban marad, a mai
 sémában áll, és a csomag gépi kapuján ugyanúgy átmegy, mint a lezárt motívumoké; a kiadási eljárás átnézései azonban
 rájuk még nem vonatkoznak, ezért az adatuk az újraírás során változhat.
@@ -158,7 +158,7 @@ független szakmai lektorálás: a szerzőn kívül minden ellenőr program vagy
 
 ## 12. Korlátok
 
-- Lezárt kiadás csak 0 motívum. A többi, szám szerint 9, korábbi feldolgozás, újraírás alatt, és az
+- Lezárt kiadás csak 2 motívum. A többi, szám szerint 7, korábbi feldolgozás, újraírás alatt, és az
   adata az újraírás során változhat (6. pont).
 - A teljesség nem bizonyított. A keresések azt mérik, mennyit fog meg a lista a lexikai jegyek alapján; a
   tematikus kapcsolatot nem mérik.

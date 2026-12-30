@@ -3,7 +3,7 @@
 """
 eszkozok/olvaso_szerver/teszt_visszhang_kapu.py -- F178.5 (DT-F178d, DT-F178e): a 4.11 visszhang-blokk regressziós
 kapuja (`olvasoi_kapu.ell_visszhang`, V1–V7) és a blokk gépi szabályai (`lexikon_general`: a főnév igei töve, a
-mássalhangzós átírás, a láncbeli jelentés). Arany minta: a HAMART-001 lapjának 4.11 blokkja — a kapu ott 0 BUKÁS-t ad;
+mássalhangzós átírás, a láncbeli jelentés). Arany minta: a HAMART-001 lapjának visszhang-táblája (9. szakasz) — a kapu ott 0 BUKÁS-t ad;
 szándékosan rontott másolaton szabályonként jelez. A `teszt_futtat.py --gyors` része.
 
     python eszkozok/teszt_futtat.py --fajl teszt_visszhang_kapu
@@ -27,17 +27,15 @@ OVATOS = 'hogy ez a szó szokásos fordítása-e, ebből a forrásból nem mérh
 
 
 def arany_blokk():
-    """A HAMART-001 4.11 blokkja (a „#### 4.11.” címtől a „#### 4.12.” címig), a fölötte álló szakaszcímmel."""
+    """A HAMART-001 ószövetségi visszhang-táblája („### Ókori fordítások: Ószövetség” a 9. szakaszban; 3. kiadás, a régi
+    4.11 helyén) a szakaszcímével, mögötte a rokon nyelvi háttér (héber 4.H7), amelyen a V2/V3 mér."""
     with open(LAP, encoding='utf-8') as f:
         t = f.read().replace('\r\n', '\n')
-    a = t.index('#### 4.11. ')
-    b = t.index('#### 4.12. ', a)
-    blokk = '## 4. Szótári háttér\n\n' + t[a:b]
-    # F182 (A15, DT-F182l): a rokon nyelvi háttér a héber 4.8 végén áll; a V2/V3 a „Háttér: rokon nyelvek” alcím alatt mér
-    h = t.find('##### Háttér: rokon nyelvek')
-    if h >= 0 and h < a:
-        blokk = blokk.rstrip('\n') + '\n\n' + t[h:t.index('#### 4.9. ', h)]
-    return blokk
+    a = t.index('### Ókori fordítások: Ószövetség')
+    b = t.index('### Ókori fordítások: Újszövetség', a)
+    h = t.index('##### Háttér: rokon nyelvek')
+    return ('## 9. Hatástörténet: ókori fordítások és értelmezők\n\n' + t[a:b].rstrip('\n') +
+            '\n\n## 4. Szótári háttér\n\n' + t[h:t.index('#### 4.H8. ', h)])
 
 
 def visszhang(szoveg):
@@ -59,7 +57,12 @@ def tabla(*sorok):
 
 class Arany(unittest.TestCase):
     def test_hamart_4_11_tiszta(self):
-        self.assertEqual([], visszhang(arany_blokk()))
+        b = arany_blokk()
+        self.assertEqual([], visszhang(b))
+        # a minta nem üres: a kapu a tábla soraira és a rokon nyelvi sorokra mér
+        sorok = [x for x in K.tagol(b) if x.fajta == 'tabla']
+        self.assertGreaterEqual(len([x for x in sorok if x.alszakasz.startswith('Ókori fordítások: Ószövetség')]), 8)
+        self.assertGreaterEqual(len([x for x in sorok if x.alszakasz.startswith('Háttér: rokon nyelvek')]), 10)
 
     def test_hamart_teljes_lap_nincs_visszhang_bukas(self):
         with open(LAP, encoding='utf-8') as f:
@@ -77,13 +80,16 @@ class Rontott(unittest.TestCase):
         self.assertIn('V1', szabalyok(r))
 
     def test_v2_ujheber_sor(self):
-        r = self.b.rstrip('\n') + '\n| קָלַל (kálal) | újhéber קָלַל (kálal) | azonos a bibliai héberrel | — |\n'
+        r = self.b.replace('| אָרַר (árar) — megátkozni | asszír', '| קָלַל (kálal) | újhéber קָלַל (kálal) | azonos a '
+                           'bibliai héberrel | — |\n| אָרַר (árar) — megátkozni | asszír', 1)
+        self.assertNotEqual(r, self.b)
         self.assertIn('V2', szabalyok(r))
 
     def test_v3_nincs_a_nem_azonositott_helyen(self):
         # F232: a cella a lap-javit (F125.LJ1) óta nagybetűvel kezdődik („A rokon írások …”); a kis- és nagybetűs alak is cserélődik
-        r = re.sub(r'[Aa] rokon írások lekérdezése a BDB-szócikket nem azonosította; a helyi BDB-szövegben rokon '
-                   r'nyelvi alak nem áll', 'A BDB-szócikkben nincs rokon nyelvi adat', self.b, count=1)
+        # 3. kiadás: az azonosítatlan szócikk mondata „Ez a szócikk nem közöl azonosítható BDB-adatot …”
+        r = self.b.replace('Ez a szócikk nem közöl azonosítható BDB-adatot a szó rokon nyelvi alakjairól.',
+                           'A BDB-szócikkben nincs rokon nyelvi adat.', 1)
         self.assertNotEqual(r, self.b)
         self.assertIn('V3', szabalyok(r))
 
@@ -95,6 +101,18 @@ class Rontott(unittest.TestCase):
         self.assertIn('V4', szabalyok(r))
         self.assertNotIn('V4', szabalyok(tabla(sor('A LXX: ugyanaz a szócsalád mind a 2 láncversben.',
                                                    'φθείρω (ftheiró) · καταφθείρω (kataftheiró) · 2/2'))))
+
+    def test_v4_septuaginta_alakban(self):
+        """Az új lap „Septuaginta:” jelöléssel ír; a V4 a régi „LXX:” mellett ezt is méri."""
+        cella = 'φθείρω (ftheiró) · καταφθείρω (kataftheiró) · 2/2'
+        self.assertIn('V4', szabalyok(tabla(sor('Septuaginta: ugyanaz a szó mind a 2 versben.', cella))))
+        self.assertNotIn('V4', szabalyok(tabla(sor('Septuaginta: ugyanaz a szócsalád mind a 2 versben.', cella))))
+
+    def test_v6_septuaginta_nevvel_is_egy_mondat(self):
+        """A fordító neve a V6 kulcsából a névelő nélküli „Septuaginta:” alakban is kiesik."""
+        mondat = 'ugyanaz a szó mind a 2 láncversben.'
+        self.assertIn('V6', szabalyok(tabla(sor('Septuaginta: ' + mondat), sor('A Targum: ' + mondat),
+                                            sor('A Vulgata: ' + mondat))))
 
     def test_v5_kiemelt_alapvonal_nelkul(self):
         self.assertIn('V5', szabalyok(tabla(sor('**A Targum a láncban mindkét héber szót egy szóval adja vissza.**'))))
@@ -164,6 +182,36 @@ class Rontott(unittest.TestCase):
         self.assertNotIn('V5', szabalyok(tabla(sor('**Septuaginta: a vizsgált verseken kívüli 50 versből csak 10 '
                                                    'versben (20%) áll ez a szó; itt tehát a máshol szokásostól eltérő '
                                                    'szóválasztás figyelhető meg.**'))))
+
+
+class RontottUjLap(unittest.TestCase):
+    """A V5–V7 rontása a valódi (3. kiadású) táblasoron, az új lap szóhasználatával."""
+
+    def rontas(self, regi, uj, szabaly):
+        b = arany_blokk()
+        r = b.replace(regi, uj, 1)
+        self.assertNotEqual(r, b, regi)
+        self.assertIn(szabaly, szabalyok(r))
+
+    def test_v4_ugyanaz_a_szo_ket_lemmanal(self):
+        """A sáchat sorában két lemma áll (φθείρω · καταφθείρω)."""
+        self.rontas('| Septuaginta: egy versben más szó. |', '| Septuaginta: ugyanaz a szó mind a 6 versben. |',
+                    'V4')
+
+    def test_v5_kiemelt_alapvonal_nelkul(self):
+        self.rontas('| Septuaginta: egy versben más szó. |', '| **Septuaginta: egy versben más szó.** |', 'V5')
+
+    def test_v6_sablonmondat_ismetles(self):
+        b = arany_blokk()
+        r = re.sub(r'(?m)^(\| [א-ת][^\n]*\| )Septuaginta:[^|\n]*\|$',
+                   r'\1Hogy ez a szó szokásos fordítása-e, ebből a forrásból nem mérhető. |', b)
+        self.assertNotEqual(r, b)
+        self.assertIn('V6', szabalyok(r))
+
+    def test_v7_sav_es_szamok(self):
+        self.rontas('; gyakori, de nem kizárólagos fordítás.', '.', 'V7')
+        self.rontas('188 versben (95%)', '188 versben (96%)', 'V7')
+        self.rontas('(a) Ez a szokásos fordítás,', '(a) Ez a fordítás,', 'V7')
 
 
 class GepiSzabalyok(unittest.TestCase):

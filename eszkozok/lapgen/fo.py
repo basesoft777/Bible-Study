@@ -224,7 +224,8 @@ def futtat(gyoker, azonosito, kimenet, mod='munka', datum=None, ki=sys.stdout):
     """A `--cel lexikon` (és a próbanév, `lexikon2`) törzse. Kilépési kód: 0 rendben vagy kimondott kihagyás, 1 BUKÁS,
     2 hívási hiba."""
     if not azonosito:
-        print('  HIBA: a --cel lexikon --id-t kér (a régi generátor összes lapja: --cel lexikon_regi).', file=ki)
+        print('  HIBA: a --cel lexikon egy motívumot kér (--id); minden lap a `python eszkozok/generalt_nezetek.py '
+              '--ir`-rel készül.', file=ki)
         return 2
     try:
         motivum = MotivumId(azonosito)

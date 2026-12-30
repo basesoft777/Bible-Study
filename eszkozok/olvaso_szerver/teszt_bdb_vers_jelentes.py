@@ -401,7 +401,7 @@ class Tabla(unittest.TestCase):
         i = {k: n for n, k in enumerate(V.FEJ)}
         x = sor(self.sorok, strong='H8641', poz='1739')[0]
         self.assertEqual((x[i['mt_vers']], x[i['karoli_vers']], x[i['vers_feloldas']]), ('2Móz 36:6', '2Móz 36:5', 'atkulcsolt_f85'))
-        x = sor(self.sorok, strong='H0068', poz='3699')[0]
+        x = sor(self.sorok, strong='H0068', poz='3703')[0]
         self.assertEqual((x[i['karoli_vers']], x[i['vers_feloldas']], x[i['okkod']]), ('2Móz 35:33', 'azonos_tahot', 'karoli_tahot'))
         # ELLENOR_F99 1. pont: az Ézs 3 (Károli 3:1 = MT 2:22; MT 3:n → Károli 3:(n+1)); próba: H0113 „Isa 3:1” → Ézs 3:2
         x = [y for y in sor(self.sorok, strong='H0113') if y[i['mt_vers']] == 'Ézs 3:1'][0]

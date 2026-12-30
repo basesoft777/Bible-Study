@@ -503,6 +503,49 @@ class E5CimAtszamozasTeszt(unittest.TestCase):
             ['## 3. Döntés (DT-F124a)'])
 
 
+class E5UjKiadasTeszt(unittest.TestCase):
+    """E5: a kiadott lap uj kiadasanak gepi lapcommitja torolhet cimsort. A kiadas-sor a lap-commit ELOTT,
+    kulon commitban jon (merge), a base..head diffben mar nincs benne."""
+
+    LAP = 'lexikon/HAMART-001_TUDOMANYOS.md'
+    FEJ = 'id\tkiadas\tdatum\n'
+
+    def _git(self, gy, *arg):
+        subprocess.check_call(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false']
+                              + list(arg), cwd=gy, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def _commit(self, gy, uzenet):
+        self._git(gy, 'add', '-A')
+        self._git(gy, 'commit', '-q', '-m', uzenet)
+
+    def _e5(self, uj_sor, fajl=LAP):
+        """Alap (lap + 1. kiadas sora) -> `uj_sor` kulon commitban -> a lap ujrairasa torolt cimsorral."""
+        with _IdeiglenesGyoker() as gy:
+            self._git(gy, 'init', '-q')
+            _ir(gy, fajl, '## Regi szakasz\n\nszoveg\n')
+            _ir(gy, 'adat/kiadasok.tsv', self.FEJ + 'HAMART-001\t1\t2026-11-12\n')
+            self._commit(gy, 'alap')
+            if uj_sor:
+                _ir(gy, 'adat/kiadasok.tsv', self.FEJ + 'HAMART-001\t1\t2026-11-12\n' + uj_sor)
+                self._commit(gy, 'kiadas-sor')
+            _ir(gy, fajl, '## Uj szakasz\n\nszoveg\n')
+            self._commit(gy, 'lapcommit')
+            return SZ.e5_tartalomvesztes_or('HEAD~1', 'HEAD', 'szamkiosztas')
+
+    def test_uj_kiadas_nem_hiba(self):
+        self.assertEqual(self._e5('HAMART-001\t2\t2026-12-29\n'), [])
+
+    def test_uj_sor_nelkul_hiba(self):
+        self.assertEqual(len(self._e5('')), 1)
+
+    def test_masik_motivum_uj_sora_nem_ment_fel(self):
+        self.assertEqual(len(self._e5('ISTENTISZT-001\t2\t2026-12-29\n')), 1)
+
+    def test_nem_lexikon_fajl_hiba(self):
+        self.assertEqual(len(self._e5('HAMART-001\t2\t2026-12-29\n', 'naplok/HAMART-001_TUDOMANYOS.md')), 1)
+        self.assertEqual(len(self._e5('HAMART-001\t2\t2026-12-29\n', 'lexikon/alatta/HAMART-001_x.md')), 1)
+
+
 class SzamkiosztasTorlesTeszt(unittest.TestCase):
     """A szamkiosztas Action a beolvasztott kis fajlt torli (main-CI ketszer piros):
     az E5 ezt nem nezi adatvesztesnek, az E27 a ket gyujtokonyvtarat ures allapotban is letezonek veszi;
@@ -2680,6 +2723,7 @@ class NincsAgFajlHivatkozasTeszt(unittest.TestCase):
         'eszkozok/ellenorzes/tesztek/test_szabalyok.py',
         'eszkozok/ellenorzes/tesztek/test_szamkiosztas.py',
         'eszkozok/ellenorzes/tesztek/test_teher_meres.py',
+        'eszkozok/teszt_atallt_lap_eszkozok.py',
         'eszkozok/teszt_feladatok.py',
         'eszkozok/teszt_helyorzo_atiras.py',
         'eszkozok/teszt_push_elott.py',

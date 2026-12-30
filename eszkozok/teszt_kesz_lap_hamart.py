@@ -58,8 +58,13 @@ class Lap(unittest.TestCase):
             self.assertIn(mezo, eleje)
         self.assertNotIn('| ID |', eleje)
         kolofon = self.lap.split('\n## Kolofon\n', 1)[1]
-        for mezo in ('| ID | HAMART-001 |', '| Rövid cím |', '| Negatív kritérium |', '| A tágabb kör |'):
+        # 3. kiadás: olvasói mezőnevek; a negatív kritérium és a tágabb kör nem ismétlődik, a lap elejére mutat (O115)
+        for mezo in ('| A motívum azonosítója | HAMART-001 |', '| Rövid cím |',
+                     '| Kizárás feltétele | A meghatározásnál olvasható: [Mi tartozik ide, és mi nem](#mi-tartozik-ide). |',
+                     '| A tágabb kör | A lap elején olvasható: [A tágabb kör](#a-tagabb-kor). |'):
             self.assertIn(mezo, kolofon)
+        for horgony in ('<a id="mi-tartozik-ide"></a>**Mi tartozik ide', '<a id="a-tagabb-kor"></a>**A tágabb kör**'):
+            self.assertIn(horgony, eleje)
         self.assertIn('| Státusz | %s |' % LG.kiadasi_statusz('HAMART-001'), kolofon)
         for belso in ('| Kézi forrás |', '| Kereszthivatkozás-napló |'):
             self.assertNotIn(belso, kolofon)
@@ -98,7 +103,16 @@ class Lap(unittest.TestCase):
         self.assertIn(m['negativ_kriterium'], blokk)
         self.assertIn(m['folerendelt_fogalom'][1:].rstrip('.'), blokk)
         import tablajegyzet as TJ   # a v8-átnézés (4.): az adatcella önreferáló „lap” fordulata a lapon olvasói alakban
-        self.assertIn(TJ.onref_csere(blokk), self.lap)
+        bekezdesek = blokk.split('\n\n')
+        self.assertEqual(len(bekezdesek), 4)
+        for b in bekezdesek[:3]:
+            self.assertIn(TJ.onref_csere(b), self.lap)
+        # a 4. (mutató) mondat a lapon a jóváhagyott `fej.kolofon` sablon (a szerkesztő, 2026-11-25), nem a régi
+        # generátor felsorolása
+        sablon = next(s.split('\t')[1] for s in _olvas(os.path.join(GYOKER, 'adat', 'lapgen_sablonok.tsv')).split('\n')
+                      if s.startswith('fej.kolofon\t'))
+        self.assertIn('\n%s\n' % sablon.replace('{horgony}', 'kolofon'), self.lap)
+        self.assertNotIn('technikai adatok (azonosító, téma', self.lap)
         rontott = dict(m, negativ_kriterium='')
         self.assertIn('**Mi tartozik ide, és mi nem.** —', LG.egyszerusitett_kolofon(rontott))
         # lektor 1.: „A motívum.” nem a címet ismétli, hanem az azonosság hordozóját mondja
@@ -155,7 +169,7 @@ class Lap(unittest.TestCase):
         self.assertEqual(len(nevek), len(set(nevek)), 'a forrás egyszer áll')
 
     def test_a26_a09_jelmagyarazat(self):
-        self.assertIn('**A szótári pontok** (4. Szótári háttér)', self.lap)
+        self.assertIn('**A szótári kérdések** (4. Szótári háttér)', self.lap)   # 3. kiadás: „kérdések”
         self.assertNotIn('lXX-híd', self.lap)            # F182 javítókör (ELLENOR_F182 #7)
         self.assertNotIn('károli-megfelelők', self.lap)
         self.assertNotIn('study-jából', self.lap)
@@ -180,16 +194,16 @@ class Lap(unittest.TestCase):
         self.assertIsNone(re.search(r'sorszám \d+(?:, \d+)*\)', self.lathato))
 
     def test_a24_413_414(self):
-        self.assertIn('#### 4.13. Károli-megfelelők', self.lap)
-        self.assertIn('#### 4.14. Rejtett / hamis párhuzam', self.lap)
-        self.assertNotIn('(Ennél a pontnál a lap nem közöl adatot', self.lap.split('#### 4.13.', 1)[1].split('### Miért')[0])
+        self.assertIn('#### 4.K2. Károli-megfelelők', self.lap)   # 3. kiadás: 4.13 → 4.K2, 4.14 → 4.K3
+        self.assertIn('#### 4.K3. Rejtett / hamis párhuzam', self.lap)
+        self.assertNotIn('(Ennél a pontnál a lap nem közöl adatot', self.lap.split('#### 4.K2.', 1)[1].split('### Miért')[0])
         self.assertIn('ezzel a módszerrel nem mérhető', self.lap)
         self.assertNotIn('### A motívum kulcsszavai', self.lap)
 
     def test_413_lista_es_proza_egy_alapon(self):
         """F182 javítókör (ELLENOR_F182 #9): a 4.13 listája a prózával egy alapon (szócsaládonként) számol, és a
         szótári alak szó („megromlik”, nem „megroml”)."""
-        p413 = self.lap.split('#### 4.13. Károli-megfelelők', 1)[1].split('#### 4.14.', 1)[0]
+        p413 = self.lap.split('#### 4.K2. Károli-megfelelők', 1)[1].split('#### 4.K3.', 1)[0]
         m = re.search(r'a חָמָס \(chámász\) (\d+) helyéből (\d+) helyen „erőszak”', p413)
         self.assertIsNotNone(m)
         lista = re.search(r'^- \*\*erőszak\*\* \((\d+)\)', p413, re.M)
@@ -202,11 +216,13 @@ class Lap(unittest.TestCase):
 
     def test_a15_rokon_tabla_a_48_ban(self):
         heber = self.lap.split('### Héber szavak', 1)[1]
-        p48 = heber.split('#### 4.8. Nyelvi háttér', 1)[1].split('#### 4.9.', 1)[0]
-        self.assertIn('##### Háttér: rokon nyelvek (BDB)', p48)
+        p48 = heber.split('#### 4.H7. Nyelvi háttér', 1)[1].split('#### 4.H8.', 1)[0]
+        self.assertIn('##### Háttér: rokon nyelvek a BDB-szótárban', p48)
         self.assertNotIn('a 2. szerepben', p48)
-        # F212 (L5): a 4.11 címe mutat a 9. szakaszra, a továbbküldő mondat nélkül
-        self.assertRegex(self.lap, r'(?m)^#### 4\.11\. Visszhang: ókori fordítások \(l\. \[9\. Hatástörténet\]\(#[^)]+\)\)$')
+        # 3. kiadás (Z13 O70): a saját tartalom nélküli 4.11 mutató pont megszűnt; a tábla a 9. szakaszban áll
+        self.assertNotRegex(self.lap, r'(?m)^#### [^\n]*Visszhang')
+        h9 = self.lap.split('\n## 9. Hatástörténet', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('\n### Ókori fordítások: Ószövetség\n', h9)
 
     def test_nincs_belso_utvonal(self):
         self.assertIsNone(re.search(r'(?<![\w./-])(?:adat|konkordancia|naplok)/\w', self.lathato))
@@ -216,10 +232,9 @@ class Lap(unittest.TestCase):
         self.assertNotIn('Destroy', self.lathato)
         self.assertNotIn('szónézet: /szo/', self.lathato)
 
-    def test_a19_egy_forras(self):
-        self.assertEqual(LG.lxx_egyforras_ellenoriz('HAMART-001', [
-            s for s in self.lap.split('## 5. LXX-fordítói döntések', 1)[1].split('## 6.', 1)[0].split('\n')
-            if s.startswith('| ') and not s.startswith('| Igehely')]), [])
+    # A19 (az 5. szakasz és a fordítástábla ugyanazt a görög megfelelőt adja): a kész lap 5. táblája ötoszlopos, a
+    # régi `lxx_egyforras_ellenoriz` hatoszlopos sort vár, ezért itt üresen teljesült. A mérés az új generátor
+    # modelljén áll (`lapgen.szamitas.lxx._kapu_egyforras`), rontásos próbája: lapgen/tesztek/teszt_lxx.py `Egyforras`.
 
     def test_olvasoi_kapu_0_bukas(self):
         tal = K.lap_meres(self.lap)[0]
@@ -543,8 +558,16 @@ class Tablajegyzet(unittest.TestCase):
     def test_a_lapon(self):
         lap = _olvas(LAP)
         lathato = re.sub(r'<!--.*?-->', '', lap, flags=re.S)
-        for minta in (r'‹[A-Z]\d›', 'szerkesztői hozzárendelés', 'versszám-felmérése', r'\bU\d:'):
+        for minta in (r'‹[A-Z]\d›', 'versszám-felmérése', r'\bU\d:'):
             self.assertIsNone(re.search(minta, lathato), minta)
+        # 3. kiadás: a „szerkesztői hozzárendelés” két magyarázó mondatban áll (a BDB-szócikk bevezetője); a gépies
+        # címke jegyzetben, táblacellában vagy máshol továbbra sem állhat
+        magyarazat = ('Ahol a szótár nem idézi az igehelyet, ott a jelentéspont szerkesztői hozzárendelés, vagy nem áll '
+                      'jelentéspont.')
+        sorok = [s for s in lathato.split('\n') if magyarazat in s]
+        self.assertEqual(len(sorok), 2)
+        self.assertFalse([s for s in sorok if s.startswith(('|', '- <span'))])
+        self.assertNotIn('szerkesztői hozzárendelés', lathato.replace(magyarazat, ''))
         # a felhasználó átnézése (3.): a Jel 22:3 sora „— —” és gondolatjel-cella nélkül, a jegyzet egyszer, a görög
         # versnél nem a TAHOT-ra hivatkozik
         jel = next(s for s in lap.split('\n') if s.startswith('| [Jel 22:3]'))
@@ -554,6 +577,7 @@ class Tablajegyzet(unittest.TestCase):
         self.assertEqual(len(refek), 1)
         jegyzet = next(s for s in lathato.split('\n') if 'id="%s"' % refek[0] in s)
         self.assertNotIn('TAHOT', jegyzet)
+        self.assertNotIn('héber szöveg', jegyzet)   # 3. kiadás: a jegyzet a TAHOT-ot „STEPBible héber szöveg”-nek írja
 
 
 class KiadasElott(unittest.TestCase):
@@ -618,28 +642,47 @@ class KiadasElott(unittest.TestCase):
         lathato = re.sub(r'<!--.*?-->', '', lap, flags=re.S)
         self.assertNotIn('a kapcsolat nem nyelvi, csak tartalmi', lathato)
         self.assertNotIn('nem az újszövetségi szót használja', lathato)
-        self.assertEqual(lathato.count('szóhíd két szón át vezet'), 3)          # a két 4.6 és az 5. szakasz
-        self.assertIn('Ez a tábla a láncon belüli fordítói következetességet méri', lathato)
+        # 3. kiadás: a szóhíd két helyen áll (héber 4.H5 és 5. szakasz); a görög 4.6 a héber ismétlése volna, ezért
+        # elmaradt (Z13 O71, D55)
+        self.assertEqual(len(re.findall(r'kapcsolata két szónál \(az \S+ \(árar\) és a \S+ \(sáchat\)\) erős', lathato)), 1)
+        self.assertEqual(len(re.findall(r'két szón keresztül kapcsolódnak össze: az \S+ \(árar\) és a \S+ \(sáchat\)', lathato)), 1)
+        gorog = lathato.split('\n### Görög szavak', 1)[1].split('\n### ', 1)[0]
+        self.assertNotIn('LXX-híd', gorog)
+        self.assertNotIn('A motívum görög szavai', lathato)
+        # a két mérés kimondva: a 9. tábla a láncon belüli következetességet méri, az újszövetségi egyezést az 5. szakasz
+        self.assertIn('ugyanazzal a szóval adja-e vissza a héber szót', lathato.split('### Ókori fordítások: Ószövetség', 1)[1]
+                      .split('\n|', 1)[0])
+        self.assertIn('Az újszövetségi görög szavakkal való egyezést az [5. szakasz](#5-a-septuaginta-görög-megfelelői) '
+                      'mutatja.', lathato)
         self.assertNotIn('(HCF:', lathato)   # F212 (M14): a tanú adatbázis-évszáma a lapon nem áll
         self.assertNotIn('az [2.', lathato)
-        self.assertIn('érint a 49-ből', lathato)   # F212: Jer 12:4 és Jer 23:10 bekerült
+        # 3. kiadás: 6 utalás (korábban 5), 8 hely (korábban 6): új pár a Jer 12:4 → Sof 1:3 (Károli)
+        self.assertIn('A 120 utalásból 6 a motívum két saját helyét köti össze; ez a 49 hely közül 8 helyet érint.',
+                      lathato)
+        parok = re.findall(r'(?m)^- (.+?) → (.+?) — ', lathato.split('**Külső megerősítés**', 1)[1].split('<details>', 1)[0])
+        self.assertEqual((len(parok), len({h for p in parok for h in p})), (6, 8))
+        self.assertIn(('Jer 12:4', 'Sof 1:3'), parok)
         self.assertNotIn('leggyakoribb szava ugyanazokban', lathato)
         self.assertNotIn('| Emberi lektorálás |', lathato)
-        self.assertRegex(lathato, r'\| Szerkesztői átnézés és javítás \|[^\n]*\n\| Modell-lektor \(claude-[\w.-]+\) \| '
-                                  r'\d+ jelzett hely')
+        # a „Modell-lektor” sor olvasói neve (`kolofon.mezo.lektor` sablon, a szerkesztő, 2026-11-25)
+        self.assertRegex(lathato, r'\| Szerkesztői átnézés és javítás \|[^\n]*\n\| Mesterséges intelligenciával végzett '
+                                  r'ellenőrzés \(claude-[\w.-]+\) \| \d+ jelzett hely')
         jel = next(s for s in lap.split('\n') if s.startswith('| [Jel 22:3]'))
         self.assertIn('elátkozott — ', jel)
         self.assertIn(' (katathema) |', jel)
         self.assertIn('| G2652 |', jel)
         # az 5. szakasz: négy egyezés-érték, és a 4.6 szavankénti összege = az összesítés
-        i = lap.index('## 5. LXX-fordítói döntések')
+        i = lap.index('## 5. A Septuaginta görög megfelelői')
         # F212 (M10): a tábla öt oszlopos (a „Forrás” oszlop helyett magyarázó sor); az egyezés az 5. cella
-        ertekek = {s.strip().strip('|').split('|')[4].strip() for s in lap[i:lap.index('## 6.', i)].split('\n')
-                   if s.startswith('| ') and s.count('|') >= 6 and not s.startswith('| Igehely')}
-        self.assertTrue({'egyező', 'ugyanaz a szócsalád', 'eltérő', 'nincs újszövetségi pár'} <= ertekek, ertekek)
-        ossz = re.search(r'\*Összesítés: egyező=(\d+), ugyanaz a szócsalád=(\d+), eltérő=(\d+), nincs újszövetségi '
-                         r'pár=(\d+)', lap)
+        cellak = [s.strip().strip('|').split('|')[4].strip() for s in lap[i:lap.index('## 6.', i)].split('\n')
+                  if s.startswith('| ') and s.count('|') >= 6 and not s.startswith('| Igehely')]
+        nincs_par = 'nem az itt vizsgált újszövetségi szavak egyike'   # 3. kiadás: a „nincs újszövetségi pár” helyett
+        ertekek = ('egyező', 'ugyanaz a szócsalád', 'eltérő', nincs_par)
+        self.assertTrue(set(ertekek) <= set(cellak), set(cellak))
+        ossz = re.search(r'\*Összesen: (\d+) egyező, (\d+) azonos szócsaládba tartozó és (\d+) eltérő eset, továbbá '
+                         r'(\d+) eset, ahol a görög szó nem tartozik', lap)
         self.assertIsNotNone(ossz)
+        self.assertEqual([cellak.count(e) for e in ertekek], [int(x) for x in ossz.groups()])
         mondatok = [s for s in lathato.split('\n') if 'ószövetségi versében áll' in s]
 
         def osszeg(minta):
@@ -688,7 +731,12 @@ class TablaAlattiJegyzet(unittest.TestCase):
         # a Fable mérése: a 2. táblánál 47 helyett 18; a 3. szakasz táblái 270 helyett 46, a 6. 99 helyett 11;
         # F212 (I4): a cellát ismétlő jegyzet elmarad — a 3. szakaszban 7, a 6.-ban 2 marad
         # F212 (Jer 12:4, Jer 23:10): a 2. táblában a két új sor jelentés-jegyzete, a 3.-ban az egyenkénti döntés jegyzete
-        self.assertEqual(szam, {'2': 17, '3': 6})   # F194: a cellát ismétlő TSK-jegyzetek elmaradnak
+        # F194: a cellát ismétlő TSK-jegyzetek elmaradnak. 3. kiadás: a 3. szakaszban 6 helyett 7 jegyzet, mert két új
+        # kizárt sor (Zsolt 14:3, 53:4; DT1341) saját keresés-forrást hozott (אָלַח)
+        self.assertEqual(szam, {'2': 17, '3': 7})
+        self.assertEqual(lap.count('Forrás: keresés az אָלַח (álach) szóra;'), 1)
+        for hely in ('Zsolt 14:3', 'Zsolt 53:4'):
+            self.assertRegex(lap, r'(?m)^\| %s \| Szó keresése: אָלַח' % hely)
         celok = set(re.findall(r'id="(j-[\d-]+)"', lap))
         for h in set(re.findall(r'href="#(j-[\d-]+)"', lap)):
             self.assertIn(h, celok)
@@ -737,9 +785,14 @@ class GyorsKor(unittest.TestCase):
 
     def test_rovidített_sor_kiemelve(self):
         lap = _olvas(LAP)
-        self.assertIn('lent 4, fent) <mark class="motivumhely" title="a motívum helye: 1Móz 12:3">1Móz 12:3</mark> …', lap)
-        self.assertIn('átok alá vetni <mark class="motivumhely" title="a motívum helye: 1Móz 5:29">1Móz 5:29</mark> (J) …',
+        # 3. kiadás: a motívum helyéhez tartozó jelentés teljes szövege áll (a „…” helyett a folytatás), a forrásjel
+        # feloldva; a rövidített („és máshol …”) sorban is kiemelt a motívum helye
+        self.assertIn('lent 4, fent) <mark class="motivumhely" title="a motívum helye: 1Móz 12:3">1Móz 12:3</mark>; 28:14',
                       lap)
+        self.assertIn('átok alá vetni <mark class="motivumhely" title="a motívum helye: 1Móz 5:29">1Móz 5:29</mark> '
+                      '(<abbr class="rovidites" title="jahvista forrás (a BDB forrásbesorolása a dokumentum-hipotézis '
+                      'szerint)">J</abbr>); participium', lap)
+        self.assertIn('<mark class="motivumhely" title="a motívum helye: 1Móz 6:12">1Móz 6:12</mark> és máshol …', lap)
         # a kiemelő a folytatásos („3:17, 23”) és a könyvnév nélküli alakot is a teljes igehelyre köti
         ki = LG.kiemel('1Móz 3:17, 23 vö. 5:29', [], mark=True, extra=['1Móz 3:23', '1Móz 5:29'])[0]
         self.assertIn('title="a motívum helye: 1Móz 3:23">23</mark>', ki)
@@ -757,8 +810,11 @@ class GyorsKor(unittest.TestCase):
     def test_kolofon_datum(self):
         lap = _olvas(LAP)
         # F194.37: a minta-kapu javításainak `lap_javitasok.tsv`-sora (2026.11.13) a tartományt kiterjeszti
-        self.assertRegex(lap, r'\| Szerkesztői átnézés és javítás \|[^\n|]*\(2026\.11\.11–13\) \|')
-        self.assertIn('| Modell-lektor (claude-fable-5-2) | 43 jelzett hely (2026.11.11) |', lap)
+        # 3. kiadás: az átnézés napja külön, a döntések tartománya a `lap_javitasok.tsv` utolsó soráig (2026.12.09)
+        self.assertIn('| Szerkesztői átnézés és javítás | A teljes szócikket a szerkesztő átnézte (2026.12.29); az ellenőrzés '
+                      'során jelzett helyekről ő döntött (2026.11.11–2026.12.09). |', lap)
+        self.assertIn('| Mesterséges intelligenciával végzett ellenőrzés (claude-fable-5-2) | 43 jelzett hely '
+                      '(2026.11.11) |', lap)
 
     def test_szo_a_strong_mellett(self):
         import tablajegyzet as TJ
@@ -770,10 +826,14 @@ class GyorsKor(unittest.TestCase):
         self.assertIn('**אָבַל (ával)** · H0056', ki)
         lap = _olvas(LAP)
         hb = lap.split('\n### Héber szavak', 1)[1].split('\n### ', 1)[0]
-        for alpont in ('4.6', '4.10'):   # F212 (L1): a héber 4.5 egy mondat, szavanként nincs sora
+        # 3. kiadás: 4.6 → 4.H5 (LXX-híd); a 4.10 Kiejtés pont megszűnt (Z13 O70), a „szó elöl, szám mögötte” alakot a
+        # 4.H8 (versenkénti jelentés) viseli
+        self.assertNotRegex(lap, r'(?m)^#### 4\.\S+ Kiejtés')
+        for alpont, minta in (('4.H5', r'(?m)^\*\*אָבַל \(ával\)\*\*<sup class="strong" title="H0056">H0056</sup>'),
+                              ('4.H8', r'(?m)^\*\*אָבַל \(ával\)\*\* · H0056 · ')):
             resz = hb.split('\n#### %s.' % alpont, 1)[1].split('\n#### ', 1)[0]
-            self.assertIsNone(re.search(r'(?m)^\*\*H\d{4}\*\* ·', resz), alpont)
-            self.assertRegex(resz, r'(?m)^\*\*אָבַל \(ával\)\*\* (?:— .* )?· H0056$')
+            self.assertIsNone(re.search(r'(?m)^\*\*H\d{4}\*\*', resz), alpont)
+            self.assertRegex(resz, minta)
 
 
 if __name__ == '__main__':

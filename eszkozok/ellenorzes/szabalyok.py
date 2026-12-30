@@ -353,10 +353,43 @@ def _szamkiosztas_beolvasztott_torles(fajl, head_ref):
         return False
 
 
+E5_LAP_MINTA = re.compile(r'^lexikon/([A-Z]+-\d{3})_[^/]*\.md$')
+
+
+def _uj_kiadas_lapja(fajl, base_ref, head_ref):
+    """True, ha `fajl` egy motívum `lexikon/<ID>_*.md` lapja, és a lap utolsó, a base-ig tartó commitja óta
+    új `adat/kiadasok.tsv`-sor jött a motívumra (a `generalt_nezetek.orzes_sertes` (a) ágának elve). A kiadás
+    sora a PR merge-ével jön, a lapot az Action későbbi, külön commitja írja, ezért a sor a base..head diffben
+    nincs benne. Ha a git-kérdés nem dönthető el, False (a törölt címsor HIBA marad)."""
+    m = E5_LAP_MINTA.match(fajl or '')
+    if not m:
+        return False
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.append(eszkozok)
+    from generalt_nezetek import _git_show, _id_sorszam
+    try:
+        utolso = subprocess.check_output(
+            ['git', 'log', '-1', '--format=%H', base_ref, '--', fajl],
+            cwd=ROOT, stderr=subprocess.DEVNULL
+        ).decode('ascii', errors='replace').strip()
+    except (subprocess.CalledProcessError, OSError):
+        return False
+    if not utolso:
+        return False
+    most = _git_show(ROOT, head_ref, 'adat/kiadasok.tsv')
+    akkor = _git_show(ROOT, utolso, 'adat/kiadasok.tsv')
+    if most is None or akkor is None:
+        return False
+    return _id_sorszam(most, m.group(1)) > _id_sorszam(akkor, m.group(1))
+
+
 def e5_tartalomvesztes_or(base_ref, head_ref, commit_uzenet=''):
     """Git diff `base_ref..head_ref` -- ha torol ##/### cimsort (barmely
     fajlban), vagy egy study-/sablonfajlbol 30-nal tobb sort, a
-    commit-uzenetben kell 'TORLES-SZANDEKOS:' jelolesnek lennie. Mas
+    commit-uzenetben kell 'TORLES-SZANDEKOS:' jelolesnek lennie. Kivetel a
+    kiadott lap uj kiadasa (`_uj_kiadas_lapja`): a `lexikon/<ID>_*.md` torolt
+    cimsora ott nem talalat. Mas
     fajlokbol (pl. `eszkozok/*.py`) torolt >30 sor nem szamit -- a brief
     E5-sora expliciten study-/sablonfajlra korlatozza ezt az agat.
     `base_ref`/`head_ref` hianyaban (pl. --teljes mod) [] -- ez a szabaly
@@ -387,6 +420,8 @@ def e5_tartalomvesztes_or(base_ref, head_ref, commit_uzenet=''):
         if _szamkiosztas_beolvasztott_torles(aktualis_fajl, head_ref):
             return
         torolt = _tenylegesen_torolt_cimsorok(torolt_cimsor, hozzaadott_cimsor)
+        if torolt and _uj_kiadas_lapja(aktualis_fajl, base_ref, head_ref):
+            return
         if torolt:
             for c in torolt:
                 talalatok.append(Talalat(

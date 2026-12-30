@@ -91,6 +91,17 @@ KIJARAT = ('python eszkozok/lap_hibaszam.py --generalj --elonezet-gyoker <repón
            'python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <ugyanaz a mappa> --fej HEAD, '
            'végül a tábla (adat/lap_hibaszam.tsv) és a találatlista (naplok/KI16_meres/lapmeres/) commitja')
 
+# F1-felmentés (számkiosztás): a számkiosztó Action a helyőrzőket végleges számra cseréli lapbemenetben is. Kimondott,
+# állandó lista: {fájl: (a fejléc, a lapra nem kerülő proveniencia-oszlop neve)}. A `dontes` oszlopot a lapgen beolvassa,
+# de a `SablonSor` nem veszi át (`lapgen/bemenet/nyelv.py`, `b66_sablonok`), így nem kerül a lapra.
+NEM_LAPRA_MEZOK = {
+    'adat/lapgen_sablonok.tsv': (('kulcs', 'mondat', 'parameterek', 'szakasz', 'eredet', 'dontes'), 'dontes'),
+}
+SZAMNAPLO = 'adat/szamkiosztas_naplo.tsv'
+SZAMNAPLO_OSZLOPOK = ('helyorzo', 'vegleges', 'datum', 'forras')
+SZAMNAPLO_REF = 'refs/remotes/origin/main'   # a párok csak a main-ből jöhetnek, a munkafából vagy az ágból soha
+HELYORZO_RX = re.compile(r'(?<!\w)(?:DT|N)-F[0-9A-Za-z]+(?!\w)')   # csak teljes azonosító
+
 TABLA_OSZLOPOK = ('ok_id', 'lap', 'szam', 'fej', 'lap_sha256', 'proveniencia')
 KIVETEL_OSZLOPOK = ('ok_id', 'lap', 'db', 'dontes', 'szerkeszto_idezet', 'indok', 'osztaly', 'besorolta', 'jeloles',
                    'proveniencia')
@@ -205,6 +216,70 @@ def valtozott_fajlok(root, alap, fej='HEAD'):
     if ki is None:
         raise GitHiba('a diff nem számolható: %s..%s' % (mb.strip(), fej))
     return [utvonal(x) for x in ki.split('\n') if x.strip()]
+
+
+def git_szoveg_pontos(root, ref, ut):
+    """A fájl tartalma a `ref` commitban, szigorú UTF-8 dekódolással (a két szöveg egyezése = bájtazonosság); None, ha
+    nem olvasható."""
+    try:
+        return subprocess.check_output(['git', 'cat-file', 'blob', '%s:%s' % (ref, ut)], cwd=root,
+                                       stderr=subprocess.DEVNULL).decode('utf-8')
+    except (subprocess.CalledProcessError, OSError, UnicodeDecodeError):
+        return None
+
+
+# ----------------------------------------------------------------------------- F1: számkiosztás-felmentés
+def _naplo_sorok(szoveg):
+    """A számkiosztási napló (helyőrző, végleges, dátum, forrás) sorai halmazként; None, ha a fejléc hibás."""
+    sorok = [tuple(m) for _n, m in tsv(szoveg)]
+    if not sorok or sorok[0] != SZAMNAPLO_OSZLOPOK:
+        return None
+    return {m for m in sorok[1:] if len(m) == len(SZAMNAPLO_OSZLOPOK)}
+
+
+def uj_szamparok(root, mert_fej):
+    """{helyőrző: végleges} az origin/main naplójának a mért fej óta felvett soraiból; a kétértelmű helyőrző kimarad.
+    None, ha az origin/main vagy a napló nem olvasható."""
+    fo = rev(root, SZAMNAPLO_REF)
+    if fo is None:
+        return None
+    mai = git_szoveg_pontos(root, fo, SZAMNAPLO)
+    regi = git_szoveg_pontos(root, mert_fej, SZAMNAPLO)
+    if mai is None or regi is None:
+        return None
+    mai, regi = _naplo_sorok(mai), _naplo_sorok(regi)
+    if mai is None or regi is None:
+        return None
+    jeloltek = {}
+    for m in mai - regi:
+        jeloltek.setdefault(m[0], set()).add(m[1])
+    return {h: next(iter(v)) for h, v in jeloltek.items() if len(v) == 1}
+
+
+def csak_szamkiosztas(root, ut, mert_fej, fej):
+    """Igaz, ha az `ut` lapbemenet mért fejbeli változata a lapra nem kerülő oszlopában a helyőrzőket végleges számra
+    cserélve bájtra azonos a fejbelivel. Minden kétség (nem listázott fájl, eltérő fejléc, olvashatatlan napló) hamis."""
+    if ut not in NEM_LAPRA_MEZOK:
+        return False
+    fejlec, oszlop = NEM_LAPRA_MEZOK[ut]
+    regi, uj = git_szoveg_pontos(root, mert_fej, ut), git_szoveg_pontos(root, fej, ut)
+    parok = uj_szamparok(root, mert_fej)
+    if regi is None or uj is None or not parok:
+        return False
+    sorok = regi.split('\n')
+    idx = None
+    for i, sor in enumerate(sorok):
+        if not sor or sor.startswith('#'):
+            continue
+        mezok = sor.split('\t')
+        if idx is None:     # az első adatsor a fejléc; az oszlopot név szerint keressük
+            if tuple(mezok[:-1] + [mezok[-1].rstrip('\r')]) != fejlec:
+                return False
+            idx = fejlec.index(oszlop)
+        elif len(mezok) == len(fejlec):
+            mezok[idx] = HELYORZO_RX.sub(lambda m: parok.get(m.group(0), m.group(0)), mezok[idx])
+            sorok[i] = '\t'.join(mezok)
+    return idx is not None and '\n'.join(sorok) == uj
 
 
 # ----------------------------------------------------------------------------- fájlok
@@ -1082,6 +1157,11 @@ def ellenoriz(root=None, alap='origin/main', fej='HEAD', valtozott=None, zart=No
             b('F1', TABLA, 0, 'a mért fej óta a diff nem számolható')
         else:
             uj = [f for f in d.split('\n') if f.strip() and (lapbemenet_e(f.strip(), lb) or mero_e(f.strip()))]
+            felmentett = [f for f in uj if csak_szamkiosztas(root, utvonal(f), tabla_fej, fej_hash)]
+            if felmentett:
+                print('F1: számkiosztás miatt felmentve (csak a lapra nem kerülő proveniencia-oszlop helyőrzői cserélődtek, '
+                      'origin/main naplója szerint): %s' % ', '.join(felmentett))
+                uj = [f for f in uj if f not in felmentett]
             if uj:
                 b('F1', TABLA, 0, 'a mért fej (%s) óta lapbemenet vagy mérő változott (%s%s): újramérés kell. Kijárat: %s'
                   % (tabla_fej[:7], ', '.join(uj[:3]), ', …' if len(uj) > 3 else '', KIJARAT))
