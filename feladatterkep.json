@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-30",
-   "commit": "2fc6fd5fc"
+   "commit": "7741c75d1"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8751,6 +8751,46 @@
      "🟢"
     ],
     "sor": 1377
+   },
+   {
+    "id": "DT1448",
+    "feladat": "F241: a kiadás ágán csak a lapon látszó szótári hiba javul (2026-12-28)",
+    "kerdes": "A kiadás előtt mely szótári hibák javulnak, és mi lesz a lapon nem látszókkal?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1378
+   },
+   {
+    "id": "DT1449",
+    "feladat": "F241: a szótárjavítás új alapjának terve elfogadva, indulás nélkül (2026-12-28)",
+    "kerdes": "Új alapra kerüljön-e a kiadás utáni szótárjavítás, és mi induljon belőle?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1379
+   },
+   {
+    "id": "DT1450",
+    "feladat": "F241: a Thayer három forrásjelöltje próbára letölthető (2026-12-28)",
+    "kerdes": "Letölthető-e próbára a Thayer három forrásjelöltje (két gépi felismerésű teljes szöveg és a Wikisource részleges átirata), noha az egyiknek nincs megadott licence?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1380
+   },
+   {
+    "id": "DT1451",
+    "feladat": "F241: a szótárjavítás próbája indul, előbb a BDB, legfeljebb 15 USD Batch-kerettel (2026-12-30)",
+    "kerdes": "Induljon-e a próba (KU28), melyik szótárral, és mekkora Batch-kerettel?",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1381
    }
   ],
   "javasolt": [],
