@@ -1970,6 +1970,19 @@ def main():
             # F241.2: a `lexikon` cél az új lapgenerátor (eszkozok/lapgen/); a régi `lexikon_regi` néven fut a
             # visszaútig. A `lexikon2` (a 218a próbaneve) azonos vele. Csak repón kívüli --kimenet könyvtárba ír
             # (az alapértelmezett generalt_proba/ nem az; a lexikon/ végleges helye: F241.7).
+            # Az `--ir` és az `--ellenoriz` itt nem hatna (N390): a hívás generálás előtt, kimondva áll meg.
+            if args.ir or args.ellenoriz:
+                if args.ir:
+                    print('  HIBA: az új generátor az --ir kapcsolóval nem ír (semmi nem generálódott). A lapokat a '
+                          'repóba: python eszkozok/generalt_nezetek.py --ir%s (a main-en az Action)'
+                          % (' --id ' + args.id if args.id else ''), file=sys.stderr)
+                if args.ellenoriz:
+                    print('  HIBA: az új generátor az --ellenoriz kapcsolóval nem vet össze (semmi nem generálódott). '
+                          'Összevetés: python eszkozok/generalt_nezetek.py --gyoker <repón kívüli mappa> --id %s '
+                          '--jelentes <fájl> (laponként »változott« / »nem változott«; eltérésnél is 0 a kilépési kód; '
+                          'csak commitolt, nem befagyasztott lapra)' % (args.id or '<ID>'), file=sys.stderr)
+                vegso_kod = max(vegso_kod, 2)
+                continue
             from lapgen import fo as lapgen_fo
             import gepsor   # a lapgenerálás (3–4 GB) a gép közös sorában (MUNKAMENET „Menet-ellenőrzés” 5. pont)
             print('--- cél: %s ---' % cel)
