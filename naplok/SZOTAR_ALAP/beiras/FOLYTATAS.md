@@ -47,3 +47,12 @@ Ha `$S` eltűnt: `python eszkozok/szotar_alap/beiras/lista.py . $S/ki naplok/SZO
 ## Döntést kérő pont (jelentendő)
 
 A mért tanú „teljes anyag” számpárja 361/378 (a hat beírt fajta mintaösszege); teljes-anyag mérés nincs. A `kodtoredek`-kel együtt 413/438 (94,3%), a 95%-os küszöb alatt. Részletek: `MERES.md`.
+
+## Kiegészítés (2026-12-30, délután): a fenti darabszámok elavultak
+
+*proveniencia: scope=a teljes lista írás nélküli alkalmazása és a rovidites_jel tanúőr (a többi kiírás előtti ellenőrzés kihagyva) | forras=beolvaszt_keszit, lista.py | ts=2026-12-30*
+
+- Lista: angol 5091, magyar 3708. `kizar.tsv` új okai: `elo_sor_tanuja` (10), `mar_beirva` (11), `elutasitott_sorra_epul` (1).
+- A tanúőr a teljes listán rendben, HIBA-t adó sor nincs.
+- **Nyitva, megállási feltétel:** 1284 elutasított sor (1171 `regi_proba_nem_eldontheto`, 113 `mert_par`), 14,5%.
+- Gyorsítótár: `atemelt._eltero_szoveg`, `alaki_szabalyok._blokkok`.

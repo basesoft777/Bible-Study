@@ -60,6 +60,7 @@ L03168	angol	egyeb	H1909	2	szam_torol	szam_torol	COT 1 k 1Kin 20:1	COT 1Kin 20:1
 L03195	angol	rovidites_jel	H1927	4	maqqef_vesztes	maqqef_vesztes	מֶֿלֶךְ׳ה	ה׳ מֶלֶךְ
 L03352	angol	kodtoredek	H1961	36	kodtoredek	kodtoredek; szam_torol	1 K i1 Kings 12:24	1Kin 12:24
 L03372	angol	rovidites_jel	H1969	8	maqqef_vesztes	maqqef_vesztes	צ ׳אֵיפַת ׳אַבְנֵיצֿ, צ, ׳מאֹזְנֵי).	מֹאזְנֵי צ׳, אַבְנֵי צ׳, אֵיפַת צ׳).
+L03426	angol	rovidites_jel	H1980	14	proba:elo_sor_tanuja	proba:elo_sor_tanuja	׳ה בַּכְּלִמָּה	ה׳ בַּכְּלִמָּה
 L03468	angol	szorend	H1980	21	maqqef_vesztes	maqqef_vesztes	מְאֹד גָדַל עַד־בִּי וַיֵּלֶךְ	וַיִּגְדַּל הָאִישׁ וַיֵּלֶךְ הָלוֺךְ וְגָדֵל עַד כִּי־גָדַל מְאֹד
 L03481	angol	egyeb	H1980	24	maqqef_vesztes	maqqef_vesztes	לָּבּוֺֿ	לָבוֺא
 L03523	angol	kodtoredek	H1980	40	kodtoredek	kodtoredek	2Kin 5:26 <e	2Kin 5:26
@@ -95,6 +96,7 @@ L04976	angol	szorend	H2648	5	atfedes	atfedes	נ דוד ׳ויהי ללבת	וי�
 L04977	angol	betucsere	H2648	5	atfedes	atfedes	ללבת	ללכת
 L04982	angol	kodtoredek	H2651	2	kodtoredek	kodtoredek	—upunnu, bowl, but — = ?)	ḫupunnu, bowl, but ḫ = ?)
 L05025	angol	kodtoredek	H2686	2	kodtoredek	kodtoredek	—aƒâƒu,	ḫaṣâṣu,
+L05104	angol	szorend	H2719	12	proba:elo_sor_tanuja	proba:elo_sor_tanuja	ח׳ לַהַכ	לַהַב ח׳
 L05124	angol	kotojel	H2729	7	maqqef_vesztes	maqqef_vesztes	אֶלֿ)	אֶל)
 L05132	angol	kotojel	H2734	11	maqqef_vesztes	maqqef_vesztes	נִחֲרוּֿ	נִחֲרוּ
 L05233	angol	egyeb	H2818	2	ekezet_elter	ekezet_elter	(Assyrian —ašâ—u,	(Assyrian ḫašâḫu,
@@ -183,6 +185,7 @@ L09934	angol	egyeb	H5158	2	ekezet_elter	ekezet_elter	na—lu	naḥlu
 L09937	angol	rovidites_jel	H5158	3	maqqef_vesztes	maqqef_vesztes	hyperb.שָֿׁ֑מֶן׳נ Micah 6:7	hyperb. נ׳ שָׁ֑מֶן Micah 6:7
 L09946	angol	rovidites_jel	H5158	4	maqqef_vesztes	maqqef_vesztes	׳עַרְבֵינֿ	עַרְבֵי נ׳
 L10102	angol	kotojel	H5221	7	maqqef_vesztes	maqqef_vesztes	נַכֶּהֿ	נַכֶּה
+L10206	angol	szorend	H5265	6	proba:elo_sor_tanuja	proba:elo_sor_tanuja	מִןלָ֗֗֗לֶכֶת נ׳	נ׳ מִן … לָלֶכֶת
 L10208	angol	kotojel	H5265	9	maqqef_vesztes	maqqef_vesztes	אֶלֿ	אֶל
 L10253	angol	szorend	H5307	4	maqqef_vesztes	maqqef_vesztes	שָֿׁ֫מָּה׳וְנ	וְנ׳ שָׁ֫מָּה
 L10376	angol	szorend	H5356	3	atfedes	atfedes	בנ׳ אֶרְחַץ דַּפָּ֑י	אֶרְחַץ בנ׳ כַּפָּ֑י
@@ -306,6 +309,7 @@ L17154	angol	kotojel	H8393	4	proba:tiltolista (elutasitott_cserek)	proba:tiltoli
 L17158	angol	kodtoredek	H8396	4	kodtoredek	kodtoredek	Jebel e‰-ˆûr;	Jebel eṭ-Ṭûr;
 L17179	angol	rovidites_jel	H8414	3	maqqef_vesztes	maqqef_vesztes	׳קַותֿֿ	קַו־ת׳
 L17209	angol	szorend	H8416	4	osszetapad	osszetapad	וּתְחִלָּה בְרִנָּה הֵחֵלּוּ2Chr	הֵחֵלּוּ בְרִנָּה וּתְהִלָּה2Chr
+L17251	angol	szorend	H8432	2	proba:elo_sor_tanuja	proba:elo_sor_tanuja	אֶל־תּ׳ וַהֲבֵאתָהּ בֵּיתֶ֫ךָ,	וַהֲבֵאתָהּ אֶל־תּ׳ בֵּיתֶ֫ךָ,
 L17279	angol	kodtoredek	H8451	10	kodtoredek	kodtoredek	Maƒƒoth	Maṣṣoth
 L17299	angol	szorend	H8454	3	atfedes	atfedes	תּ׳ נְצֹר זּמְזִמָּה;	נְצֹר תּ׳ וּמְזִמָּה;
 L17300	angol	betucsere	H8454	3	atfedes	atfedes	זּמְזִמָּה;	וּמְזִמָּה;
@@ -368,6 +372,7 @@ L01121	magyar	szorend	H0642	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_
 L01138	magyar	egyeb	H0646	10	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	Sta Bu 1.c.;	Sta Bu l.c.;
 L01140	angol	szorend	H0646	12	nincs_megnezheto_igehely	nincs_megnezheto_igehely	מסכה פסל, & תרפים	פסל, מסכה & תרפים
 L01214	magyar	szorend	H0681	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	מֵאֵצֶל מִן,	מִן, מֵאֵצֶל
+L01250	magyar	rovidites_jel	H0702	6	proba:mar_beirva	proba:mar_beirva	׳א	א׳
 L01273	magyar	rovidites_jel	H0709	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ח ׳י	ח׳ י׳
 L01274	magyar	rovidites_jel	H0709	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ח ׳י	ח׳ י׳
 L01285	magyar	szorend	H0713	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	בּוּץ תְּכֵלֶת,	תְּכֵלֶת, בּוּץ
@@ -399,6 +404,7 @@ L02100	magyar	egyeb	H1157	6	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_sz
 L02106	magyar	szorend	H1162	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	עֹז בַּעַל בעז,	בעז, בַּעַל עֹז
 L02152	magyar	szorend	H1219	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	ערים עיר,;	עיר, ערים;
 L02162	magyar	szorend	H1234	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	בְקָעוּהָ וַיִּ2Krón	וַיִּבְקָעוּהָ 2Krón
+L02206	magyar	rovidites_jel	H1242	9	proba:mar_beirva	proba:mar_beirva	׳בַּבּ	בַּבּ׳
 L02242	magyar	kotojel	H1272	5	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֶלֿ	אֶל־
 L02271	magyar	kotojel	H1288	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	יִבְּרַךְ2Krón	יִבְרַךְ 2Krón
 L02291	magyar	szorend	H1297	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אוּלָם אַח,;	אַךְ, אוּלָם;
@@ -455,6 +461,7 @@ L03889	magyar	szorend	H2099	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_
 L03891	angol	szorend	H2100	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	דִּיב דּוּב,, ,	דּוּב, דִּיב,
 L03905	angol	szorend	H2103	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	[זוּד זִיד,]);	[זִיד, זוּד]);
 L04025	angol	egyeb	H2196	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	[זַעַף] verb	[זָעַף] verb
+L04029	magyar	rovidites_jel	H2197	3	proba:mar_beirva	proba:mar_beirva	׳י	י׳
 L04091	magyar	szorend	H2224	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	לָמוֺ מִשֵּׂעִיר וְזָרַח י׳,	י׳, וְזָרַח מִשֵּׂעִיר לָמוֺ
 L04182	magyar	egyeb	H2256	5	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	(si vera 1.,	(si vera l.,
 L04207	magyar	szorend	H2266	15	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	יְחֻבָּ֑ר ׳עַלשֿׁ ׳ק);	עַל־שׁ׳ ק׳ יְחֻבָּ֑ר);
@@ -551,6 +558,7 @@ L06553	magyar	szorend	H3548	2	proba:tiltolista (elutasitott_cserek)	proba:tiltol
 L06663	magyar	szorend	H3588	15	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	גַּם כִּי גַּם,	גַּם, גַּם כִּי,
 L06665	magyar	egyeb	H3588	15	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	(si vera 1.),	(si vera l.),
 L06650	magyar	szorend	H3588	8	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	כִּי אַף	אַף כִּי
+L06656	magyar	szorend	H3588	8	proba:mar_beirva	proba:mar_beirva	עַתָּה כִּי	כִּי עַתָּה
 L06712	magyar	szorend	H3602	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֵיכָכָה אי,	אי, אֵיכָכָה
 L06756	magyar	egyeb	H3605	18	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	כָּל־קְָבֵל see קְָבֵל.	כָּל־קֳבֵל see קֳבֵל.
 L06721	magyar	szorend	H3605	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	בָּךְ לָךְ,);	לָךְ, בָּךְ);
@@ -605,6 +613,7 @@ L08039	magyar	kotojel	H4213	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_
 L08069	magyar	egyeb	H4234	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֵבֶּל);	אֵבֶל);
 L08110	magyar	egyeb	H4264	2	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	masculine^Gen 33:816t.	masculine^Gen 33:8 16t.
 L08125	magyar	egyeb	H4272	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	ַפּאֲתֵי	פַּאֲתֵי
+L08167	magyar	rovidites_jel	H4302	5	proba:mar_beirva	proba:mar_beirva	׳י	י׳
 L08277	magyar	egyeb	H4385	4	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	(= כתם כְּתָב 4),	(= כְּתָב 4),
 L08358	angol	betucsere	H4427	6	nincs_megnezheto_igehely	nincs_megnezheto_igehely	מְלַח;	מְלַךְ;
 L08382	magyar	kotojel	H4438	3	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	בַּיִת לְמ׳2Chron 1:18;	בַּיִת לְמ׳ 2Chr 1:18;
@@ -626,6 +635,7 @@ L08767	magyar	egyeb	H4592	8	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_eg
 L08768	magyar	egyeb	H4592	8	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	ַהמְעַט	הַמְעַט
 L08769	magyar	egyeb	H4592	8	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	ַהמְעַט	הַמְעַט
 L08794	angol	betucsere	H4605	12	nincs_megnezheto_igehely	nincs_megnezheto_igehely	לְמַ֫עְלָךְ	לְמַ֫עְלָה
+L08799	magyar	rovidites_jel	H4605	13	proba:mar_beirva	proba:mar_beirva	׳למ	למ׳
 L08806	magyar	egyeb	H4608	4	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	Na‡b eƒ-ƒafâ	Naḳb eṣ-Ṣafâ
 L08836	magyar	rovidites_jel	H4616	11	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ל	ל׳
 L08843	magyar	rovidites_jel	H4616	14	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ל	ל׳
@@ -662,6 +672,7 @@ L09321	angol	betucsere	H4886	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely
 L09344	angol	rovidites_jel	H4900	12	nincs_megnezheto_igehely	nincs_megnezheto_igehely	׳אַבּ	אַבּ׳
 L09482	magyar	kotojel	H4984	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֶלֿ	אֶל־
 L09485	magyar	szorend	H4984	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	לַשָּׁוְא י׳,	י׳ לַשָּׁוְא,
+L09518	magyar	rovidites_jel	H5002	5	proba:mar_beirva	proba:mar_beirva	׳י	י׳
 L09520	angol	egyeb	H5003	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	[נאַף]	[נָאַף]
 L09572	magyar	kotojel	H5027	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֶלֿ	אֶל־
 L09575	magyar	kotojel	H5027	8	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֶלֿ	אֶל־
@@ -749,6 +760,7 @@ L10874	magyar	kotojel	H5564	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_
 L10909	magyar	betucsere	H5592	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	סִמָּא,	סִפָּא,
 L11018	magyar	egyeb	H5645	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	בְָוֺת,	עָבוֺת,
 L11041	magyar	kieses	H5650	6	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	10:10; 2Kin 14:25; Isaiah	10:10; Jonah 2Kin 14:25; Isaiah
+L11053	magyar	rovidites_jel	H5656	5	proba:mar_beirva	proba:mar_beirva	׳ע	ע׳
 L11054	magyar	rovidites_jel	H5656	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	כבד(הׅ ׳הע	כבד(ה) הע׳
 L11103	magyar	kotojel	H5674	51	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	וַיַּעֲבֶרֿ2Krón	וַיַּעֲבֶר־ 2Krón
 L11089	magyar	kotojel	H5674	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אֶלֿ	אֶל־
@@ -766,6 +778,7 @@ L11410	magyar	rovidites_jel	H5777	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pon
 L11411	magyar	rovidites_jel	H5777	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳עוֺ	עוֺ׳
 L11424	magyar	egyeb	H5782	13	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	(si vera 1.;	(si vera l.;
 L11435	magyar	szorend	H5795	12	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	זִּים עְפִרֵי2Krón	צְפִירֵי עִזִּים 2Krón
+L11483	magyar	rovidites_jel	H5833	4	proba:mar_beirva	proba:mar_beirva	׳י	י׳
 L11484	magyar	egyeb	H5833	5	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	(compare 1 עֵזֶר 2):	(compare I. עֵזֶר 2):
 L11521	magyar	szorend	H5844	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	קִנְאָה כַּמְעִיל וַיַּעַטַ י׳,	י׳, וַיַּעַט כַּמְעִיל קִנְאָה
 L11549	magyar	szorend	H5850	5	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	ע׳ צְבִי ׳י,	י׳, ע׳ צְבִי
@@ -784,6 +797,7 @@ L11883	angol	szorend	H5965	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	�
 L11888	angol	szorend	H5970	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	עלס עלז,);	עלז, עלס);
 L11944	magyar	rovidites_jel	H5975	14	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ת)	ת׳)
 L11971	magyar	rovidites_jel	H5984	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳הָעַמּוֺ2Krón	הָעַמּוֺ׳ 2Krón
+L12150	magyar	rovidites_jel	H6098	2	proba:mar_beirva	proba:mar_beirva	׳י	י׳
 L12172	magyar	rovidites_jel	H6106	12	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳וגו	וגו׳
 L12185	magyar	kotojel	H6113	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	יַעְצָרֿ2Krón	יַעְצָר־ 2Krón
 L12186	magyar	kotojel	H6113	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	לַעִצֹר2Krón	לַעְצֹר 2Krón
@@ -795,6 +809,7 @@ L12305	angol	betucsere	H6186	14	nincs_megnezheto_igehely	nincs_megnezheto_igehel
 L12351	magyar	kotojel	H6213	18	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	עשֵֹׁה מִלְחָמָה2Krón	עֹשֵׂה מִלְחָמָה 2Krón
 L12344	angol	szorend	H6213	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	מעשיהו אלעשה, עשיו,;	עשיו, אלעשה, מעשיהו;
 L12353	magyar	rovidites_jel	H6213	23	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳לי	לי׳
+L12355	magyar	rovidites_jel	H6213	25	proba:elutasitott_sorra_epul	proba:elutasitott_sorra_epul	׳לי)	לי׳)
 L12372	magyar	rovidites_jel	H6223	5	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ר.	ר׳.
 L12393	magyar	kotojel	H6235	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	צאֹן2Krón	צֹאן 2Krón
 L12521	magyar	szorend	H6299	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	עֲבָדִים מִבֵּית מִן,	מִן, מִבֵּית עֲבָדִים,
@@ -811,6 +826,7 @@ L12753	magyar	rovidites_jel	H6440	54	hu_regi_nem_pontosan_egyszer	hu_regi_nem_po
 L12754	magyar	rovidites_jel	H6440	54	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳ל	ל׳
 L12765	magyar	rovidites_jel	H6440	62	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳מל,	מל׳,
 L12770	angol	szorend	H6440	70	nincs_megnezheto_igehely	nincs_megnezheto_igehely	פְּנֵ עלת פְּנֵ, עַל,	עַל פְּנֵ, עלת פְּנֵ,
+L12724	magyar	szorend	H6440	8	proba:elo_sor_tanuja	proba:elo_sor_tanuja	אֶל־אֲדֹנָי אֶת־פ׳ נָתַן	נָתַן אֶת־פ׳ אֶל־אֲדֹנָי
 L12725	magyar	egyeb	H6440	9	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	פָּנִיםִ מִכֶּם2Krón	פָּנִים מִכֶּם 2Krón
 L12812	magyar	rovidites_jel	H6471	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳מ	פ׳
 L12835	magyar	kotojel	H6484	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	וַיִּפְרָץֿ),	וַיִּפְרָץ־),
@@ -824,6 +840,7 @@ L13091	magyar	egyeb	H6629	7	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_sz
 L13121	magyar	szorend	H6635	15	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	צ׳ אלהי;	אלהי צ׳;
 L13111	magyar	rovidites_jel	H6635	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳(ה)צ	(ה)צ׳
 L13113	magyar	szorend	H6635	4	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	צְבָאֲ(ךָׅ תַּחֲלֵף	תַּחֲלֵף צְבָאֲ(ךָ)
+L13162	magyar	rovidites_jel	H6664	7	proba:elo_sor_tanuja	proba:elo_sor_tanuja	דצ ׳דין	דין בצ׳
 L13169	magyar	szorend	H6666	10	proba:tiltolista (elutasitott_cserek)	proba:tiltolista (elutasitott_cserek)	+(ה)צַדִּיק(יםׅ צִדְקַת	+צִדְקַת (ה)צַדִּיק(ים)
 L13190	magyar	rovidites_jel	H6677	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳נִר.	נִר׳.
 L13257	magyar	rovidites_jel	H6726	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳הַרצֿ	הַר־צ׳
@@ -892,6 +909,7 @@ L14686	angol	szorend	H7307	40	nincs_megnezheto_igehely	nincs_megnezheto_igehely	
 L14687	magyar	rovidites_jel	H7307	41	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳י	י׳
 L14706	magyar	kotojel	H7311	23	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	׳אֶליֿ	אֶל־י׳
 L14730	magyar	szorend	H7323	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	אָרוּץ אָרֻץ,),	אָרֻץ, אָרוּץ),
+L14748	magyar	rovidites_jel	H7337	9	proba:mar_beirva	proba:mar_beirva	׳י	י׳
 L14790	angol	szorend	H7368	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	רְחַק רְחֵיק,,	רְחֵיק, רְחַק,
 L14798	magyar	egyeb	H7377	3	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	compare 11. כִּי);	compare II. כִּי);
 L14800	magyar	szorend	H7378	4	proba:tiltolista (elutasitott_cserek)	proba:tiltolista (elutasitott_cserek)	לוֺ(בּוֺׅ יָ֫רֶב	יָ֫רֶב לוֺ (בּוֺ)
@@ -993,12 +1011,14 @@ L17368	magyar	betucsere	H8481	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosa
 L17425	angol	szorend	H8505	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	כּוֺנֵן הֵכִין,);	הֵכִין, כּוֺנֵן);
 L17453	angol	egyeb	H8539	6	nincs_megnezheto_igehely	nincs_megnezheto_igehely	תָּמַהַּ	תָּמֹהַּ
 L17469	magyar	betucsere	H8549	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	דֶּרֶח	דֶּרֶךְ
+L17472	magyar	szorend	H8549	7	proba:elo_sor_tanuja	proba:elo_sor_tanuja	י׳ ׳בְּת וּבֶאֱמֶת עִבְדוּ	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת
 L17475	magyar	egyeb	H8551	3	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	> 0l תּוֺסִיף,	> Ol תּוֺסִיף,
 L17481	magyar	egyeb	H8552	10	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	si vera 1.,	si vera l.,
 L17494	magyar	egyeb	H8559	5	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	2Sam 13:1, 211t. 13,	2Sam 13:1, 2 + 11t. 13,
 L17497	magyar	egyeb	H8564	2	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	1. ת׳ see מרר.	I. ת׳ see מרר.
 L17503	magyar	betucsere	H8572	2	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	נָחַן,	נָתַן,
 L17523	angol	szorend	H8588	4	nincs_megnezheto_igehely	nincs_megnezheto_igehely	תַּעֲנוּנָ֑יִךְ בְּנֵי	בְּנֵי תַּעֲנוּגָ֑יִךְ
+L17557	magyar	szorend	H8605	7	proba:elo_sor_tanuja	proba:elo_sor_tanuja	ת׳ פנהאל	פנה אל ת׳
 L17580	angol	egyeb	H8626	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	תֵּקֵּין	תַּקֵּין
 L17608	magyar	szorend	H8641	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	יֶדְכֶם תְּרוּמַת י׳,	י׳, תְּרוּמַת יֶדְכֶם
 L17643	magyar	szorend	H8659	3	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	ת׳ אֳנִי1k	אֳנִי ת׳

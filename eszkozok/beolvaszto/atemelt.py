@@ -519,7 +519,13 @@ def _ablak(eltero, i, j):
 @functools.lru_cache(maxsize=8)
 def _netto(nyers, vegso, szokoz):
     a, b = _egysegek(nyers, szokoz), _egysegek(vegso, szokoz)
-    return a, b, _eltero(a, b)
+    return a, b, list(_eltero_szoveg(nyers, vegso, szokoz))
+
+
+@functools.lru_cache(maxsize=None)
+def _eltero_szoveg(nyers, masik, szokoz):
+    """`_eltero` a két szöveg egységein; tiszta függvény, a tiltólista-kapu négy hívása ugyanazt számolja."""
+    return tuple(_eltero(_egysegek(nyers, szokoz), _egysegek(masik, szokoz)))
 
 
 def tilto_el(tilto, nyers, vegso):
@@ -535,8 +541,9 @@ def tilto_el(tilto, nyers, vegso):
     ki, p, van = [], a.find(r), False
     while p >= 0:
         van = True
-        et = _egysegek(a[:p] + u + a[p + len(r):], szokoz)
-        tiltott = _eltero(ea, et)
+        masik = a[:p] + u + a[p + len(r):]
+        et = _egysegek(masik, szokoz)
+        tiltott = list(_eltero_szoveg(nyers, masik, szokoz))
         if tiltott and _elvegzi(ea, eb, et, tiltott, eltero):
             ki.append(tiltott[0][0])
         p = a.find(r, p + 1)
