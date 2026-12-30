@@ -2723,6 +2723,7 @@ class NincsAgFajlHivatkozasTeszt(unittest.TestCase):
         'eszkozok/ellenorzes/tesztek/test_szabalyok.py',
         'eszkozok/ellenorzes/tesztek/test_szamkiosztas.py',
         'eszkozok/ellenorzes/tesztek/test_teher_meres.py',
+        'eszkozok/teszt_atallt_lap_eszkozok.py',
         'eszkozok/teszt_feladatok.py',
         'eszkozok/teszt_helyorzo_atiras.py',
         'eszkozok/teszt_push_elott.py',

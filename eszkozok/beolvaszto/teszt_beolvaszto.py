@@ -5894,6 +5894,69 @@ def test_x_nev_engedely_eles_lista():
             assert B._ENGEDELY_DONTES_RX.search(r['indok']) and len(B.tanu_bont(r['tanuk'])) == 1, r['kulcs']
 
 
+def test_y_geres_index_a_teljes_bejarassal_egyezik():
+    """A cellánkénti index ugyanazt adja, mint a régi, minden soron végigmenő meghatározás, visszavont sor mellett is."""
+    cellak = [(F_, i, 'forditas_hu') for i in range(4)]
+    g_ = A.GERES
+    sorok = [('a', 0, 'JO', 'x' + g_, 'x'), ('b', 1, 'JO', 'y', 'z'), ('c', 2, 'ALAKI::nevalak', 'x' + g_, 'x'),
+             ('d', 0, 'JO', 'y', 'z'), ('e', 1, 'JO', 'q', 'q' + g_)]
+
+    def regi(a, ck):
+        return any(k == ck and x not in a.visszavont and A.szabaly_neve(s['tanuk']) is None
+                   and A.geres_mozdult(s['regi'], s['uj']) for x, (s, k, _kivett) in a.sorok.items())
+
+    a = B.Allapot(None)
+    for azon, i, tanuk, r, u in sorok:                  # a `lep` két írása
+        a.sorok[azon] = ({'tanuk': tanuk, 'regi': r, 'uj': u}, cellak[i], [])
+        a.cella_sorok[cellak[i]].append(azon)
+    for visszavont, vart in ((set(), [True, True, False, False]), ({'a'}, [False, True, False, False]),
+                             ({'a', 'e'}, [False, False, False, False])):
+        a.visszavont = visszavont
+        assert [a._geres_mozdult(c) for c in cellak] == [regi(a, c) for c in cellak] == vart, visszavont
+    # a valódi léptetőn is: az index a `sorok`-kal együtt töltődik
+    with ideiglenes_repo() as g:
+        var(*beolvaszt(g, [cs('beta', 'be' + A.GERES + 'ta'), cs('masik', 'MASIK', k=kulcs('G0001', 'sz2'))], '--ir'))
+        naplo = B.Naplo.olvas(naplo_ut(g))
+        a = B.visszajatssz(B.Allapot(B.Tablak(g, B.git_olvaso(g, naplo.alap))), naplo.sorok)
+        assert {k: v for k, v in a.cella_sorok.items()} == {
+            c: [x for x, (_s, k, _kv) in a.sorok.items() if k == c] for _s, c, _kv in a.sorok.values()}, a.cella_sorok
+        assert [a._geres_mozdult(c) for c in a.cella_sorok] == [True, False]
+
+
+def test_y_idegen_sorindex_naplonkent_egyszer_es_lustan():
+    with ideiglenes_repo() as g:
+        alap = _git(g, 'rev-parse', 'HEAD')
+        var(*beolvaszt(g, [cs('beta', 'BETA'), cs('gamma', 'GAMMA')], '--ir'))
+        commit(g)
+        var(*beolvaszt(g, [cs('delta', 'DELTA'), cs('epsilon', 'EPSILON')], '--ir', lanc='l2'))
+        commit(g)
+        eredeti, hivasok = B._sorindexek, []
+        B._sorindexek = lambda gy, n: hivasok.append(n.lanc) or eredeti(gy, n)
+        try:
+            assert B.idegen_hatasok(g, naplo_ut(g, 'l3'), alap, {'adat/thayer_szakaszok.tsv'}) == {} and not hivasok, hivasok
+            assert B.idegen_hatasok(g, naplo_ut(g, 'l3'), alap, {F_})
+            assert sorted(hivasok) == ['l1', 'l2'], hivasok
+        finally:
+            B._sorindexek = eredeti
+
+
+def test_y_iteletnaplo_ls_files_egyszer():
+    with ideiglenes_repo() as g:
+        ut = 'naplok/itelet.md'
+        _ir(g, ut, ['elotte', 'a\tb', 'utana'])
+        _git(g, 'add', ut)
+        eredeti, hivasok = B._git, []
+        B._git = lambda gy, *args: hivasok.append(args) or eredeti(gy, *args)
+        try:
+            a = B.Allapot(B.Tablak(g))
+            for _ in range(3):
+                assert '\ta\tb\t' in a._itelet_naplo(ut) and '\tb\tutana\t' not in a._itelet_naplo(ut)
+                assert a._itelet_naplo('naplok/nincs.md') is None
+        finally:
+            B._git = eredeti
+        assert [x[-1] for x in hivasok if x[0] == 'ls-files'] == [ut, 'naplok/nincs.md'], hivasok
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--terv']:

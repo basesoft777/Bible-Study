@@ -1790,6 +1790,7 @@ class Allapot:
         self.eredeti = {}           # (tábla, sorindex, mező) -> az első érintés előtti érték
         self.lanc_elotti = {}       # ugyanaz a lánc elejétől: a visszajátszás utáni `eredeti = {}` nem üríti
         self.sorok = {}             # azon -> (sor, cellakulcs, kivett darabok)
+        self.cella_sorok = collections.defaultdict(list)     # cellakulcs -> a cella azonosítói a `sorok` sorrendjében
         self.visszavont = set()
         self.tortenet = {}          # (lánc, szakasztábla, sorindex) -> a szakasz kiindulása és naplósorai
         self.hash_kimaradt = []     # [(szakasztábla, szakasz sorindex, forditasok sorindex)]
@@ -1806,6 +1807,7 @@ class Allapot:
         self.szel_bajok = {}        # átemelt csere azonosítója -> a széle számot vagy szót olvaszt össze vagy vág ketté
         self._mintak = None
         self._iteletek = None
+        self._itelet_naplok = {}    # naplóút -> a követett napló tabbal keretezett sorai; None: nem követett vagy hiányzik
         self.fej_elozo = {}         # csere azonosítója -> (`belso_fejek` előtte, utána): a visszavonás ide áll vissza
         self.en_parok, self.hu_parok, self.par_kotes = collections.OrderedDict(), collections.OrderedDict(), {}
         self._par_szakaszok, self._par_jelek = None, {}
@@ -1864,14 +1866,25 @@ class Allapot:
         if len(talalat) != 1 or talalat[0]['itelet'] != 'igazolt':
             return False
         ut = talalat[0]['naplo']          # nem lehet kaputábla: csak a naplok/ alatti, követett fájl
-        if not (_repobeli_ut(ut) and ut.startswith('naplok/')) or \
-                _git(self.tablak.gyoker, 'ls-files', '--', ut).decode('utf-8', errors='replace').strip() != ut:
+        if not (_repobeli_ut(ut) and ut.startswith('naplok/')):
             return False
-        naplo = fajl_bajtok(os.path.join(self.tablak.gyoker, *ut.split('/')))
-        if naplo is None:
+        sorok = self._itelet_naplo(ut)
+        if sorok is None:
             return False
-        keres = '\t%s\t' % '\t'.join(talalat[0][o] for o in ALAKI_ITELET_OSZLOPOK[:7])
-        return any(keres in '\t%s\t' % x.rstrip('\r') for x in naplo.decode('utf-8', errors='replace').split('\n'))
+        return '\t%s\t' % '\t'.join(talalat[0][o] for o in ALAKI_ITELET_OSZLOPOK[:7]) in sorok
+
+    def _itelet_naplo(self, ut):
+        """A követett ítéletnapló sorai tabbal keretezve, soronként külön (a keresett rész sorvégen nem nyúlhat át); None,
+        ha nem követett vagy hiányzik. Állapotonként és útanként egy `git ls-files` és egy olvasás."""
+        if ut not in self._itelet_naplok:
+            sorok = None
+            if _git(self.tablak.gyoker, 'ls-files', '--', ut).decode('utf-8', errors='replace').strip() == ut:
+                naplo = fajl_bajtok(os.path.join(self.tablak.gyoker, *ut.split('/')))
+                if naplo is not None:
+                    sorok = '\n'.join('\t%s\t' % x.rstrip('\r')
+                                      for x in naplo.decode('utf-8', errors='replace').split('\n'))
+            self._itelet_naplok[ut] = sorok
+        return self._itelet_naplok[ut]
 
     def alaki_kornyezet(self, szabaly, sor, ck):
         """A környezetfüggő alaki szabály bemenete (címszavak a mai táblaállapotból, a lánc előtti szöveg, az engedett
@@ -1889,8 +1902,9 @@ class Allapot:
     def _geres_mozdult(self, ck):
         """Igaz, ha a lánc egy élő tartalmi cseréje ebben a cellában gerest törölt vagy tett be (cserénként nézve): a
         geres sorszáma ekkor nem köti össze a mai helyet a lánc előttivel."""
-        return any(k == ck and a not in self.visszavont and ALAKI.szabaly_neve(s['tanuk']) is None
-                   and ALAKI.geres_mozdult(s['regi'], s['uj']) for a, (s, k, _kivett) in self.sorok.items())
+        return any(a not in self.visszavont and ALAKI.szabaly_neve(self.sorok[a][0]['tanuk']) is None
+                   and ALAKI.geres_mozdult(self.sorok[a][0]['regi'], self.sorok[a][0]['uj'])
+                   for a in self.cella_sorok.get(ck, ()))
 
     def korabbi_rovidites(self, sor, ck):
         """Hiba, ha a cella e mezőjében másik lánc élő `rovidites_jel` sora áll: az ő jele utáni szövegen a tiltott
@@ -2098,6 +2112,7 @@ class Allapot:
                 raise Hiba('ismételt sorazonosító: %s' % sor['azon'])
             kivett = cella.csere(p, len(regi), len(uj), sor['azon'])
             self.sorok[sor['azon']] = (sor, ck, kivett)
+            self.cella_sorok[ck].append(sor['azon'])
             if sor['tanuk'].startswith(ATEMELT.JEL):
                 baj = atemelt_szel(sor['lanc'], sor['tanuk'], szoveg, p, regi, uj)
                 if baj:
@@ -2855,6 +2870,7 @@ class Rogzitett:
         self.engedelyek, self.engedely_hiba = engedely
         self._ellenorzott, self._allapotok, self._cellasorok = None, {}, None
         self._versek, self._strongok = None, None
+        self._nyers_tablak = None       # az alap commit táblái, csak olvasásra
         self.uj_oszlopok, self.fejsorok = {}, tuple(x for x in fej.get('fejsor', '').split(',') if x)
         for x in fej.get('uj_oszlop', '').split(','):
             if x:
@@ -2923,7 +2939,9 @@ class Rogzitett:
         return self._strongok.get((konyv, szam), set())
 
     def _nyers(self, sor):
-        t = Tablak(self.gyoker, git_olvaso(self.gyoker, self.alap)).tabla(sor['tabla'])
+        if self._nyers_tablak is None:
+            self._nyers_tablak = Tablak(self.gyoker, git_olvaso(self.gyoker, self.alap))
+        t = self._nyers_tablak.tabla(sor['tabla'])
         return t.cella(t.keres(sor['kulcs']), sor['mezo'])
 
     def _sor_elotti_allapot(self, sor):
@@ -3366,11 +3384,13 @@ def idegen_hatasok(gyoker, naplo_ut, alap, nevek):
         azon_sor = {s['azon']: s for s in maradek}
         visszavont = {s['vonatkozik'] for s in maradek if s['fajta'] == 'visszavonas'}
         regiek = {s['azon'] for s in elotag}
-        cellak = {}
+        cellak, indexek = {}, None
         for s in maradek:
             if s['tabla'] not in nevek:
                 continue
-            cellak.setdefault((s['tabla'], _sorindexek(gyoker, n)[s['azon']], s['mezo']), []).append(s)
+            if indexek is None:             # lustán: a `nevek`-et nem érintő naplót nem játssza vissza
+                indexek = _sorindexek(gyoker, n)
+            cellak.setdefault((s['tabla'], indexek[s['azon']], s['mezo']), []).append(s)
         for ck, sorok in cellak.items():
             szarmaztatott = sorok[0]['fajta'] == 'szarmaztatott'
             kivaltok = [azon_sor[s['vonatkozik']] for s in sorok if s['vonatkozik'] in azon_sor] \
