@@ -28,6 +28,7 @@ L01093	angol	rovidites_jel	H0631	6	atfedes	atfedes	(׳א בֶּלָא	(א׳
 L01094	angol	szorend	H0631	6	atfedes	atfedes	(׳א בֶּלָא בֵּית || עָצַת),	(א׳ בֵּית כֶּלֶא || עָצַר),
 L01096	angol	betucsere	H0631	6	atfedes	atfedes	עָצַת),	עָצַר),
 L01292	angol	kodtoredek	H0719	2	kodtoredek	kodtoredek; g_jel	ᵐ5	𝔊
+L01371	angol	betucsere	H0784	2	proba:olvasott_rossz_pontozas	proba:olvasott_rossz_pontozas	וָלָֽחַט;	וָלַהַט;
 L01535	angol	egyeb	H0853	3	ekezet_elter	ekezet_elter	k£y¹	kîyâ
 L01606	angol	rovidites_jel	H0866	2	maqqef_vesztes	maqqef_vesztes	אֿ absolute,	א׳ absolute,
 L01627	angol	szorend	H0885	2	maqqef_vesztes	maqqef_vesztes	יעקן בני),	בני יעקן),
@@ -36,6 +37,7 @@ L01834	angol	rovidites_jel	H1004	5	maqqef_vesztes	maqqef_vesztes	דָּֿגוֺ�
 L01839	angol	rovidites_jel	H1004	15	maqqef_vesztes	maqqef_vesztes	׳זְקַןבּֿ	זְקַן בּ׳
 L01901	angol	rovidites_jel	H1035	2	maqqef_vesztes	maqqef_vesztes	לָֿחֶם׳בּ	בּ׳ לָחֶם
 L01902	angol	kotojel	H1035	2	maqqef_vesztes	maqqef_vesztes	בּ׳ לָֿ֑חֶם	בּ׳ לָ֑חֶם
+L01947	angol	szorend	H1066	2	proba:olvasott_rossz_pontozas	proba:olvasott_rossz_pontozas	יִם בְּכָּ	בֹּכִים
 L02119	angol	kodtoredek	H1169	3	kodtoredek	kodtoredek; ekezet_elter	fram¹t¹r,	framâtâr,
 L02191	angol	rovidites_jel	H1237	4	maqqef_vesztes	maqqef_vesztes	אָֿוֶן׳ב	ב׳ אָוֶן
 L02205	angol	kotojel	H1242	9	maqqef_vesztes	maqqef_vesztes	(עַדֿ)	(עַד)
@@ -210,6 +212,7 @@ L11559	angol	kodtoredek	H5862	3	kodtoredek	kodtoredek; ellenor_hibas_vagy_eldont
 L11602	angol	kodtoredek	H5871	4	kodtoredek	kodtoredek; ekezet_elter	Umm er-Ram¹-m£n,	Umm er-Ramâmîn,
 L11604	angol	kodtoredek	H5872	2	kodtoredek	kodtoredek	±Ain ³idî,	ʿAin Ǧidî,
 L11654	angol	egyeb	H5920	5	g_jel	g_jel	with ᵐ5 :	with 𝔊 :
+L11786	angol	rovidites_jel	H5922	6	proba:olvasott_rossz_pontozas	proba:olvasott_rossz_pontozas	(see ׳דְּ).	(see דִּ׳).
 L11815	angol	rovidites_jel	H5927	46	atfedes	atfedes	׳חע	הע׳
 L11816	angol	szorend	H5927	46	atfedes	atfedes	׳חע מזבח על עלות	הע׳ עלות על מזבח
 L11851	angol	rovidites_jel	H5944	2	maqqef_vesztes	maqqef_vesztes	קִֿיר׳ע	ע׳ קִיר
