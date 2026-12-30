@@ -219,6 +219,10 @@ class Negativ(unittest.TestCase):
         sorok = ['| [1Móz 1:2](#ige) | x | H0922: *(nincs címke: tagolatlan)* | f | Peshat |',
                  '| [1Móz 4:26](#ige) | x | H8034: *(nincs hozzárendelés)* ⓘ | f | Drash |']
         self.jelez(lap(tabla_sorok=sorok), 'HIANYJEL', K.FIGY)
+        # mindkét jel külön is jelez: a valódi lapon már egyik sem áll, a kapu erejét csak ez a minta méri
+        for sor, jel in zip(sorok, ('nincs címke: tagolatlan', 'nincs hozzárendelés')):
+            uz = [t['uzenet'] for t in self.jelez(lap(tabla_sorok=[sor]), 'HIANYJEL', K.FIGY)]
+            self.assertTrue(any(jel in u for u in uz), (jel, uz))
 
     def test_T11_manual_a_prozaban(self):
         self.jelez(lap(kivonat='A tagolás (nyelvtani értelmezés, `manual`) szerint.'), 'BELSO')
@@ -507,7 +511,12 @@ class Arany(unittest.TestCase):
         self.nincs('ANGOL', 'was called')
 
     def test_G6_hianyjel(self):
-        self.van('HIANYJEL', 'nincs hozzárendelés')
+        """Az ISTENTISZT-001 2. kiadása óta javított G-sor: a hozzárendelés nélküli második szó (H8034) a Jelentés
+        cellában „—”, nem belső hiányjel. A HAMART-001-re (AranyHamart) ugyanez örökölve áll. A kapu jelzőképességét
+        a `Negativ.test_T10_G6_hianyjelzes` szintetikus mintája méri."""
+        ut = os.path.join(K.LEXIKON_KONYVTAR, self.MOTIVUM + '_TUDOMANYOS.md')
+        self.assertTrue(os.path.exists(ut), ut)  # hiányzó lapon a `nincs` üresen teljesülne
+        self.nincs('HIANYJEL', 'nincs hozzárendelés')
 
     def test_G7_dt_a_prozaban(self):
         """F194 (az ISTENTISZT-001 2. kiadása) óta a próza nulláról készült, a DT476 nem áll benne."""
@@ -523,12 +532,8 @@ class Arany(unittest.TestCase):
 
 
 class AranyHamart(Arany):
-    """F194 (az orkesztrátor döntése): a javított G-sorok a HAMART-001 lapján, az új aranyon sem jelennek meg; a
-    G6 (a szótári hozzárendelés hiányjele) csak a szópáros ISTENTISZT-001 második szaván áll."""
+    """F194 (az orkesztrátor döntése): a javított G-sorok a HAMART-001 lapján, az új aranyon sem jelennek meg."""
     MOTIVUM = 'HAMART-001'
-
-    def test_G6_hianyjel(self):
-        self.nincs('HIANYJEL', 'nincs hozzárendelés')
 
 
 class BdbOlvasoiReteg(unittest.TestCase):
@@ -651,12 +656,16 @@ class HamartLapMunkaszo(unittest.TestCase):
             self.assertEqual([t for t in talalatok(self.lap, azon) if t['sulyossag'] == K.BUKAS], [], azon)
 
     def test_rontott_masolat_jelez(self):
-        # F183: a 9. a Hatástörténet, az Értelmezés a 10.
-        self.assertIn('10. (Értelmezés)', self.lap)
-        rontott = self.lap.replace('10. (Értelmezés)', '10. (Kapcsolatok)', 1).replace(
-            '## Kivonat\n\n', '## Kivonat\n\nA lap próba, a forrás ellenőrzendő. ', 1)
-        self.assertTrue([t for t in talalatok(rontott, 'MUNKASZO') if t['sulyossag'] == K.BUKAS])
-        self.assertTrue(talalatok(rontott, 'SZAKASZ_HIV'))
+        # F183: a 9. a Hatástörténet, az Értelmezés a 10.; a lapon nincs ilyen hivatkozás, ezért a Kivonatba szúrjuk
+        def beszurva(mondat):
+            ki = self.lap.replace('## Kivonat\n\n', '## Kivonat\n\n' + mondat + ' ', 1)
+            self.assertNotEqual(ki, self.lap)
+            return ki
+        self.assertEqual(talalatok(beszurva('A kifejtés a 10. (Értelmezés) alatt áll.'), 'SZAKASZ_HIV'), [])
+        self.assertTrue([t for t in talalatok(beszurva('A kifejtés a 10. (Kapcsolatok) alatt áll.'), 'SZAKASZ_HIV')
+                         if t['sulyossag'] == K.BUKAS])
+        self.assertTrue([t for t in talalatok(beszurva('A lap próba, a forrás ellenőrzendő.'), 'MUNKASZO')
+                         if t['sulyossag'] == K.BUKAS])
 
 
 def modell_lap(kivonat='', szoveg_21='', tobbi=''):
