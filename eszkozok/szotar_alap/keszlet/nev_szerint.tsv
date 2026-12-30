@@ -1,0 +1,72 @@
+# proveniencia: scope=N-tételek név szerinti BDB-hibái (szócikk és szakaszszám megadva) | forras=N331, N334, N347, N348, N353, N355, N357 | ts=2026-12-30
+# Szakaszszám nélküli említések (nem sorok):
+# N331: H0342, H5656, H5676, H6005, H6010, H6086, H6102, H6103, H6106, H7218, H7757 (talán), H0339, H4537, H5253, H6051, H6735
+# N334: bdb_pr:M5 3736 szórendsora és a hiányzó vak minták; H7235 (két héber szó fordított sorrendben a magyarban)
+# N347: H7604; a szó elején álló rövidítésjelek (teljes névsor nincs)
+# N353: az 52 szakasz többi helye (öt hiányzó angol jel, egy rossz helyen álló jel, hat hely, ahol az angolban már a szó áll, 37 gépi számból); névsor a VPS jelentésében
+# N355: H3899, H5973, H8085 teljes fordítása (rövidítőjel); H0859 (jelöletlen kiesés); H8085 teljes (kettőzött vessző)
+# Nem sor: N347 H3605/14 (a Józs 21:43 a szótár kiírt száma; a mai számozásban 21:45)
+tetel	reteg	strong	sorszam	osztaly	regi	uj	megjegyzes
+N331	mindketto	H1012	2	rovidites_jel			(1) „בּ ׳”: a csere jó, de a cella másik jele nyitva marad
+N331	mindketto	H5397	6	rovidites_jel			(1) „י ׳”: a csere jó, de a cella másik jele nyitva marad
+N331	mindketto	H6030	10	betucsere			(2) betűcsere tanúval: י helyett ע
+N331	mindketto	H4390	6	betucsere			(2) betűcsere tanúval: מ helyett י
+N331	mindketto	H6153	3	rovidites_jel			(3) 2Krón 13:11: a jel az első szóra került, a második helyett
+N331	bdb_hu	H8127	2	irasjel			(4) 5Móz 32:24: a jel valószínűleg elveszett kötőjel, az angol párral javítandó
+N334	mindketto	H8034	8	egyeb			(2) a KI24.2 nyitott sora: עָשָׂה
+N334	mindketto	H2403	5	szorend			(3) szórend
+N334	bdb_en	H8104	6	egyeb			(5) két apró hiány a Sefariához képest
+N347	mindketto	H1931	11	igehely	18:30	2Krón 32:30	„18:30” áll 2Krón 32:30 helyett
+N347	mindketto	H1571	6	szorend			fordított sorrendű felsorolás
+N347	mindketto	H1593	2	szorend			fordított sorrendű felsorolás
+N347	mindketto	H4170	2	szorend			fordított sorrendű felsorolás
+N347	mindketto	H8432	2	szorend			fordított sorrendű felsorolás
+N347	mindketto	H3068	18	igehely	29:46	2Móz 29:46	„29:46” helyesen 2Móz 29:46
+N347	mindketto	H5399	3	igehely			az 1Sám 30 versszáma
+N347	mindketto	H5410	7	egyeb			a vak ítélő régi lelete, a tétel nem részletezi
+N347	mindketto	H5920	13	egyeb			a vak ítélő régi lelete, a tétel nem részletezi
+N347	mindketto	H3211	2	egyeb			a vak ítélő régi lelete, a tétel nem részletezi
+N347	mindketto	H1931	13	igehely	Hosea 11:28; 13:13	Péld 11:28; 13:13	„Hosea 11:28; 13:13” helyesen Péld
+N348	mindketto	H0776	4	igehely			bizonytalan igehely
+N348	mindketto	H9003	41	igehely			bizonytalan igehely
+N348	mindketto	H1961	11	igehely			bizonytalan igehely
+N348	mindketto	H6213	15	igehely			bizonytalan igehely
+N348	mindketto	H7760	7	igehely			bizonytalan igehely
+N348	mindketto	H6213	33	igehely			tanú nélküli
+N348	mindketto	H7760	31	igehely			tanú nélküli
+N348	mindketto	H9003	54	igehely			tanú nélküli
+N348	mindketto	H6440	47	igehely			egytanús (DT1290)
+N353	mindketto	H0127	2	kieses_jel			a HAMART-001 lapján látszó hely; arab vagy etióp szó beírandó (DT1297)
+N353	mindketto	H7843	2	kieses_jel			a HAMART-001 lapján látszó hely; arab vagy etióp szó beírandó (DT1297)
+N353	bdb_hu	H7531	3	kieses_jel	[…]		hamis jel
+N353	bdb_hu	H9005	41	kieses_jel	[…]		hamis jel
+N353	bdb_hu	H9004	3	kieses_jel	[…]		hamis jel
+N353	mindketto	H1004	5	szorend			régi szórendhiba
+N353	mindketto	H3254	10	szorend			régi szórendhiba
+N353	mindketto	H3808	5	szorend			régi szórendhiba
+N353	mindketto	H4100	9	szorend			régi szórendhiba
+N353	mindketto	H5771	13	szorend			régi szórendhiba
+N353	mindketto	H7458	3	szorend			régi szórendhiba
+N353	mindketto	H0854	5	szorend			régi szórendhiba
+N353	mindketto	H3651	10	szorend			régi szórendhiba
+N353	mindketto	H5920	69	szorend			régi szórendhiba
+N353	mindketto	H5973	22	szorend			régi szórendhiba
+N353	mindketto	H3808	18	igehely	23:19	1Sám 23:19	„23:19” helyesen 1Sám
+N355	mindketto	H5737	4	kieses_jel	[…]		(1) fölös jel
+N355	mindketto	H5704	5	rovidites_jel			(1) szó előtt maradt rövidítőjel
+N355	mindketto	H6605	3	rovidites_jel			(1) szó előtt maradt rövidítőjel
+N355	mindketto	H7136	7	rovidites_jel			(1) szó előtt maradt rövidítőjel
+N355	mindketto	H7185	5	rovidites_jel			(1) szó előtt maradt rövidítőjel
+N355	mindketto	H8085	16	rovidites_jel			(1) szó előtt maradt rövidítőjel
+N355	mindketto	H1918	2	rovidites_jel			(1) szó előtt maradt rövidítőjel
+N355	mindketto	H0354	2	kieses_jel			(1) jelöletlen kiesés
+N355	mindketto	H5774	2	kieses_jel			(1) jelöletlen kiesés
+N355	mindketto	H7126	3	irasjel			(1) kettőzött vessző
+N355	mindketto	H1697	15	egyeb			(2) szórend és alak
+N355	mindketto	H3117	46	egyeb			(2) szórend és alak
+N355	mindketto	H9005	29	egyeb			(2) szórend és alak (Ézs 2:12, 28:2, 34:2)
+N355	mindketto	H0834	26	egyeb			(2) szórend és alak
+N355	mindketto	H7549	2	egyeb			(2) szórend és alak
+N355	mindketto	H6307	3	egyeb			(2) szórend és alak
+N355	mindketto	H3117	38	kodtoredek	<a href=		(2) nyers kódtöredék a szövegben
+N357	bdb_hu	H7235	22	egyeb			(4) a magyar cella üres, a szövege jelzés nélkül a 21. sorban áll
