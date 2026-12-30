@@ -70,6 +70,9 @@ def valaszt(W, API, T):
     print('utak a teljes alapon', dict(collections.Counter(u for v in halmaz.values() for u in v).most_common()))
     rng = random.Random(MAG)
     kevert = rng.sample(sorok, len(sorok))
+    elozo = json.load(open(T + '/tetelek.json', encoding='utf-8')) if os.path.exists(T + '/tetelek.json') else []
+    volt = {x['lelet'] for x in elozo if x['csoport'] == 'minta'}
+    kevert.sort(key=lambda r: r['id'] not in volt)          # újraépített alapnál a már húzott minta marad
     valasztott, db = {}, collections.Counter()
     ritka = collections.Counter(u for v in halmaz.values() for u in v)
     for u in sorted(UTAK, key=lambda u: ritka[u]):
@@ -83,8 +86,9 @@ def valaszt(W, API, T):
         if len(valasztott) < N:
             valasztott.setdefault(r['id'], r)
     tetelek = [dict(K.tetel(A, r), csoport='minta', fajta=r['fajta'], utak=sorted(halmaz[i])) for i, r in valasztott.items()]
-    tetelek += [dict(K.tetel(A, r, x), csoport='csali', fajta='-', utak=[]) for r, x in csalik(A, [
-        r for r in sorok if r['id'] not in valasztott], rng)]
+    tetelek += [x for x in elozo if x['csoport'] == 'csali'] or [
+        dict(K.tetel(A, r, x), csoport='csali', fajta='-', utak=[]) for r, x in csalik(A, [
+            r for r in sorok if r['id'] not in valasztott], rng)]
     rng.shuffle(tetelek)
     K.epit(T, tetelek)
     print('minta', dict(collections.Counter(u for x in tetelek for u in x['utak'])), dict(collections.Counter(x['fajta'] for x in tetelek)))
@@ -109,7 +113,7 @@ def masolatba(W, C, L):
         for hu in (False, True):
             uj.append('\t'.join(dict(
                 nev=CS.tanu_nev(f, hu), csalad='opus_itelet', magaban='igen',
-                magaban_eleg='IDEIGLENES próba (F241-KU28.9) | %s | „Mehet mindhárom”' % CS.DATUM,
+                magaban_eleg='D62 (IDEIGLENES próba, F241-KU28.9) | %s | „Mehet mindhárom”' % CS.DATUM,
                 tabla=AL.lista.FORD if hu else AL.lista.BDB, mezo='forditas_hu' if hu else 'szoveg', hibafajta=f, jel='-',
                 kuszob=str(B.MERT_FAJTA_KUSZOB[f]), ut=CS.ITELET_UT, kulcs_oszlop='kulcs', idezet_oszlopok='uj,indok',
                 szkript='eszkozok/szotar_alap/masodik/kerdes.py', meres_naplo=MERES, helyes='60', osszes='60', fajta_helyes='60',
@@ -159,9 +163,10 @@ def ert(W, API, T, C):
     AL.I.tsv(W + AL.KI + 'proba100.tsv', ('tid', 'csoport', 'fajta', 'utak', 'lelet', 'cimszo', 'mai', 'uj', 'itelet', 'bizonyitek', 'indok'), o,
              '# proveniencia: scope=100 sor és 10 csali az alap.tsv-ből, mag=%d | forras=%s élő hívás (proba100.py, kerdes.py) | ts=%s\n' % (
                  MAG, K.MODELL, CS.DATUM))
-    be, kim, usd = K.koltseg(T)
+    be, kim, _usd = K.koltseg(T)
     n = len(AL.t(W + AL.KI + 'alap.tsv'))
-    print('teljes ítélet (%d csere) Batch-áron: %.2f USD' % (n, usd / 2 / len(tetelek) * n))
+    print('teljes ítélet (%d csere) Batch-áron: %.2f USD' % (
+        n, (be * K.AR_ELO[0] + kim * K.AR_ELO[1]) / 2e6 / len(K.I.valaszok(T)[K.MODELL]) * n))
     print('idő %.0f mp' % (time.time() - t0))
 
 

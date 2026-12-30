@@ -34,11 +34,6 @@ def valtozo_resz(regi, uj):
 class Lista:
     def __init__(self, A, meres):
         self.A, self.meres = A, meres
-        self.utvonal = {(r['strong'], r['sorszam']): r['utvonal'] for r in AL.t(A.W + '/' + lista.BDB)}
-        self.ford = collections.defaultdict(list)
-        for r in AL.t(A.W + '/' + lista.FORD):
-            if r['szotar'] == 'BDB' and r['mezo'] == 'forditas_hu':
-                self.ford[r['strong']].append(r)
         self.angol, self.magyar, self.eredmeny, self.kihagyott = [], [], [], []
         self.utak = collections.defaultdict(set)            # id -> a magyar pár útjai
         self.mai_en = dict(A.cel)
@@ -46,7 +41,7 @@ class Lista:
         # magyar szónak látszó betűsor: legalább három olyan magyar cellában áll, amelynek angol szócikkében nincs meg
         szo = re.compile(r'[a-z]+')
         self.magyar_szo = collections.Counter()
-        for strong, cellak in self.ford.items():
+        for strong, cellak in A.ford.items():
             angol = set(szo.findall(' '.join(A.cel[strong, x] for x in A.sorrend.get(strong, ()))))
             for r in cellak:
                 self.magyar_szo.update(set(szo.findall(r['forditas_hu'])) - angol)
@@ -93,10 +88,15 @@ class Lista:
         if s['regi_proba'] is None:
             self.kihagyott.append((r['id'], 'angol', 'proba_nem_adhato'))
             return
+        uj_szoveg = szoveg[:p] + uj + szoveg[p + len(regi):]
+        if proba and self.A.rov.veszit(k[0], uj_szoveg, sorszam=k[1]):
+            self.kihagyott.append((r['id'], 'angol', 'elo_rovidites_tanuja'))
+            return
         self.angol.append(s)
         self.eredmeny.append((kulcs, r['id'], 'angol', r['fajta'], regi, uj, biz, indok))
         self.par(r, k, szoveg, p, elof, kezi, biz, indok)
-        self.mai_en[k] = szoveg[:p] + uj + szoveg[p + len(regi):]
+        self.mai_en[k] = uj_szoveg
+        self.A.rov.ir(k[0], uj_szoveg, sorszam=k[1])
 
     def par(self, r, k, szoveg, p, elof, kezi, biz, indok):
         """a magyar cella párja: héber szó, szám, könyvnév; vagy betűre azonos (latin betűs) szó"""
@@ -118,7 +118,7 @@ class Lista:
         if ut == 'hu_latin' and self.magyar_szo[resz[0].strip('.,;:()')] >= 3:
             self.kihagyott.append((r['id'], 'magyar', 'magyar_szonak_latszik'))
             return
-        cellak = [c for c in self.ford.get(k[0], ()) if B.par_szakasz_illik(c['jelentes_szam'], k[1], self.utvonal[k])]
+        cellak = [c for c in A.ford.get(k[0], ()) if B.par_szakasz_illik(c['jelentes_szam'], k[1], A.utvonal[k])]
         ok = 'nincs_magyar_cella'                           # itt lép be a 470 üres cella, ha a szövegük betöltődött
         for c in cellak:
             teljes = c['jelentes_szam'] == 'teljes'
@@ -156,9 +156,15 @@ class Lista:
             if s['regi_proba'] is None:
                 ok = 'hu_proba_nem_adhato'
                 continue
+            uj_szov = szov[:q] + resz[1] + szov[q + len(resz[0]):]
+            hely = dict(szotar='BDB', entry_id=c['entry_id'], jelentes_szam=c['jelentes_szam'], mezo='forditas_hu')
+            if kezi is not None and A.rov.veszit(k[0], uj_szov, **hely):
+                ok = 'elo_rovidites_tanuja'
+                continue
             self.magyar.append(s)
             self.eredmeny.append((hk, r['id'], 'magyar', r['fajta'], resz[0], resz[1], biz, indok))
-            self.mai_hu[hk] = szov[:q] + resz[1] + szov[q + len(resz[0]):]
+            self.mai_hu[hk] = uj_szov
+            A.rov.ir(k[0], uj_szov, **hely)
             self.utak[r['id']] |= {ut} | ({'hu_sorszam'} if len(helyek) > 1 else set())
             ok = None
         if ok and not self.utak.get(r['id']):

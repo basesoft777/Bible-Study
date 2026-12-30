@@ -67,23 +67,31 @@ def szoveg(x):
     return '<tetel id="%s">\n%s</tetel>' % (x['tid'], ''.join('<%s>%s</%s>\n' % (n, x[m], n) for n, m in mezok if x[m]))
 
 
+def azon(x):
+    """a tétel azonosítója a kérdés tartalmából: változatlan kérdést nem kell újra feltenni"""
+    return 'T' + AL.sha(szoveg(dict(x, tid='')))
+
+
 def epit(T, tetelek):
-    """a tételek és a kérések a munkamappába"""
+    """a tételek a munkamappába, és kérések azokra, amelyekre még nincs válasz"""
     os.makedirs(T, exist_ok=True)
-    for i, x in enumerate(tetelek, 1):
-        x['tid'] = 'T%05d' % i
-    ker, m = [[]], 0
     for x in tetelek:
+        x['tid'] = azon(x)
+    json.dump(tetelek, open(T + '/tetelek.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    megvan = set(I.valaszok(T)[MODELL]) if os.path.exists(T + '/batchek.tsv') else set()
+    uj = [x for x in tetelek if x['tid'] not in megvan]
+    ker, m = [], ADAG
+    for x in uj:
         blokk = szoveg(x)
-        if ker[-1] and m + len(blokk) > ADAG:
+        if m + len(blokk) > ADAG:
             ker.append([])
             m = 0
         ker[-1].append(blokk)
         m += len(blokk)
-    json.dump(tetelek, open(T + '/tetelek.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump([{'id': 'masodik-%04d' % j, 'szoveg': '\n'.join(a)} for j, a in enumerate(ker)],
+    ker = ['\n'.join(a) for a in ker]
+    json.dump([{'id': 'masodik-' + AL.sha(x), 'szoveg': x} for x in ker],
               open(T + '/keresek.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    print('tétel', len(tetelek), 'kérés', len(ker), 'karakter', sum(len(y) for a in ker for y in a))
+    print('tétel', len(tetelek), 'ebből megválaszolatlan', len(uj), 'kérés', len(ker), 'karakter', sum(map(len, ker)))
 
 
 def elo(T, ig=None):

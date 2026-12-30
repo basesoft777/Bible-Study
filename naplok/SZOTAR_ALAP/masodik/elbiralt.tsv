@@ -358,7 +358,6 @@ L00113	kint	atirasjel	kodtoredek	H0101	2	aganât¢	aganâte	¢ helyére ē kell
 L00118	kint	zarojel	egyeb	H0103	2	[אָגַר	[אָגַר]	
 L00128	kint	elo_javitas	egyeb	H0106	2	וִהִכָּה	וְהִכָּה	korábbi lánc sorát írná át
 L00145	kint	elo_javitas	szorend	H0120	2	((הָ)בְּנֵי א׳ often	(בְּנֵי (הָ)א׳ often	korábbi lánc sorát írná át
-L00147	kint	elo_javitas	betucsere	H0120	3	נֶמֶּשׁ א׳	נֶפֶשׁ א׳׳	korábbi lánc sorát írná át
 L00156	kint	elo_javitas	szorend	H0123	5	א׳ מֶלֶח etc.)	מֶלֶךְ א׳ etc.)	korábbi lánc sorát írná át
 L00188	kint	elo_javitas	szorend	H0157	3	(הָֿ֑ב) יֶאֱהַב	יֶאֱהַב (־הָ֑ב)	korábbi lánc sorát írná át
 L00201	kint	elo_javitas	szorend	H0163	2	(א׳ הנהו),	(הנהר א׳),	korábbi lánc sorát írná át
@@ -370,9 +369,11 @@ L00250	kint	elo_javitas	szorend	H0191	2	(א׳ אִישׁ)	(אִישׁ א׳)	korá
 L00249	kint	zarojel	egyeb	H0191	2	(foolish	foolish	
 L00251	kint	elo_javitas	egyeb	H0192	2	אֱוִיּל מְרֹדַךְ	אֱוִיל מְרֹדַךְ	korábbi lánc sorát írná át
 L00269	kint	elo_javitas	egyeb	H0205	3	(הָרהֹ עָמָל	(הָרֹה עָמָל	korábbi lánc sorát írná át
+L00272	nyitott	hely_nem_talalhato	egyeb	H0210	2	ֶכּתֶם א׳	כֶּתֶם א׳	
 L00273	kint	zarojel	egyeb	H0212	4	verse); 1.19; 1:19-20,	1:19-20,	
 L00277	mar_beirva	mar_beirva	szorend	H0213	6	א ׳לֹא מֵרֹעֶה;	לֹא א׳ מֵרֹעֶה;	
 L00279	kint	elo_javitas	szorend	H0213	6	לְמַחְסוֺר אַח וְכָל־אָץ.	וְכָל־אָץ אַךְ לְמַחְסוֺר.	korábbi lánc sorát írná át
+L00301	nyitott	hely_nem_talalhato	egyeb	H0220	2	ֻארְיוֺת2Chr 9:25;	אֻרְיוֺת 2Chr 9:25;	
 L00309	kint	elo_javitas	egyeb	H0224	3	חשֶׁן הִמִּשְׁפָּט	חשֶׁן הַמִּשְׁפָּט	korábbi lánc sorát írná át
 L00333	kint	forditott_szorend	betucsere	H0230	2	אַוְדָּא	אַזְדָּא	מלתה מני
 L00338	kint	elo_javitas	szorend	H0232	2	א׳ חֲגוֺרֵי בְּמָתְנַיִם	חֲגוֺרֵי א׳ בְּמָתְנַיִם	korábbi lánc sorát írná át
@@ -381,7 +382,6 @@ L00358	kint	elo_javitas	szorend	H0241	5	א׳ הֵבִיא ׳ל 23:2;	הֵבִי�
 L00361	kint	elo_javitas	szorend	H0241	5	א׳ אֹטֵם מִןֿ	אֹטֵם א׳ מִן־	korábbi lánc sorát írná át
 L00362	kint	elo_javitas	szorend	H0241	5	א׳ מֵסִיר מִןֿ	מֵסִיר א׳ מִן־	korábbi lánc sorát írná át
 L00382	kint	elo_javitas	egyeb	H0248	2	תִשֵָּׁבר׃	תִשָּׁבֵר׃	korábbi lánc sorát írná át
-L00410	tartalek	atfedes_ellentmondo	betucsere	H0259	16	שִׁדְעָךְ	שִׁבְעָהְ	L00411
 L00402	kint	elo_javitas	kotojel	H0259	7	שָׁנִים2Chr 9:21,	שָׁנִים 2Chr 9:21,	korábbi lánc sorát írná át
 L00418	kint	zarojel	egyeb	H0266	2	חַיִ(לׅ	חַיִ(ל)	
 L00438	kint	elo_javitas	rovidites_jel	H0270	3	׳וַיֶּא	וַיֶּא׳	az 1. adag sorát írná át
@@ -398,6 +398,7 @@ L00506	kint	zarojel	egyeb	H0322	2	אָחוֺר	אָחוֺר)
 L00519	kint	zarojel	egyeb	H0332	2	encloses	encloses)	
 L00525	kint	zarojel	egyeb	H0335	10	quo?	quo?)	
 L00538	kint	zarojel	egyeb	H0349	3	תאמר(וׅ	תאמר(ו)	
+L00543	nyitott	hely_nem_talalhato	egyeb	H0349	9	ֵאיכָכָ֫ה	אֵיכָכָ֫ה	
 L00554	kint	zarojel	egyeb	H0355	2	יַדְרִכֵנִי	יַדְרִכֵנִי);	
 L00558	kint	elo_javitas	szorend	H0359	3	אֵילַת פָּאוָן, אֵיל).	אֵילַת, אֵיל פָּארָן).	korábbi lánc sorát írná át
 L00578	kint	elo_javitas	kotojel	H0369	17	אֵיןלָֿשֵׂאת	אֵין־לָשֵׂאת	korábbi lánc sorát írná át
@@ -411,6 +412,7 @@ L00648	kint	elo_javitas	kotojel	H0398	4	לֹאֿ פָעַלְתִּי	לֹא־פ
 L00649	mar_beirva	mar_beirva	betucsere	H0398	4	אָבְלוֺ	אָכְלוֺ	
 L00662	kint	elo_javitas	betucsere	H0400	2	הָאֹבֶל	הָאֹכֶל	az 1. adag sorát írná át
 L00681	kint	elo_javitas	szorend	H0408	5	אַל הַיּוֺם, אַלפְּֿשַׁטְתֶּם	אַל־פְּשַׁטְתֶּם הַיּוֺם	korábbi lánc sorát írná át
+L00724	nyitott	hely_nem_talalhato	kodtoredek	H0413	10	֗֗֗ אֶל־פִּי	אֶל־פִּי	
 L00733	kint	elo_javitas	szorend	H0413	14	י׳ הֵקִים אֶליִֿשְׂרָאֵל אֶת־מַמְלַכְתְּךָ;	הֵכִין י׳ אֶת־מַמְלַכְתְּךָ אֶל־יִשְׂרָאֵלָ;	korábbi lánc sorát írná át
 L00705	kint	elo_javitas	betucsere	H0413	4	הִבְרִיח	הִבְרִיךְ	az 1. adag sorát írná át
 L00710	kint	elo_javitas	szorend	H0413	6	י׳ עֵינֵי ׳אֶלפֿ	עֵינֵי י׳ אֶל־פ׳	korábbi lánc sorát írná át
@@ -420,7 +422,6 @@ L00778	kint	elo_javitas	szorend	H0430	16	בשר לכל הרוחות א׳	א׳ ה
 L00807	kint	elo_javitas	betucsere	H0459	2	אִלֵּיץ.	אִלֵּין.	az 1. adag sorát írná át
 L00818	kint	atirasjel	egyeb	H0481	2	[al¹mu],	[alâmu],	¹ helyére ā kell
 L00844	kint	elo_javitas	betucsere	H0503	4	א׳ בָּאַפָּה	א׳ בָּאַמָּה	korábbi lánc sorát írná át
-L00867	tartalek	atfedes_ellentmondo	kotojel	H0518	9	אִםנָֿשַׁךְ	אִם־נָשַׁךְְ	L00866
 L00878	kint	elo_javitas	kotojel	H0520	3	חָמֵשׁ2Chr 3:11;	חָמֵשׁ 2Chr 3:11;	korábbi lánc sorát írná át
 L00885	kint	elo_javitas	betucsere	H0530	4	דֶּרֶח	דֶּרֶךְ	az 1. adag sorát írná át
 L00896	kint	elo_javitas	szorend	H0535	3	וְלִבְרִיתֵח מַה־לִּי);	מַה־לִּי וְלִבְרִיתֵךְ);	korábbi lánc sorát írná át
@@ -450,13 +451,14 @@ L01054	kint	zarojel	egyeb	H0602	4	|| עָשָׂה	(|| עָשָׂה
 L01055	kint	zarojel	egyeb	H0602	4	נֶאֱנָחִים	נֶאֱנָחִים)	
 L01057	kint	zarojel	egyeb	H0605	3	שֵׁבֶר;	(שֵׁבֶר;	
 L01090	kint	elo_javitas	rovidites_jel	H0629	2	א מִתְעַבְדָא׳,	א׳ מִתְעַבְדָא,	korábbi lánc sorát írná át
-L01111	kint	elo_javitas	egyeb	H0637	8	ַאֹף כִּי רָשָׁע וְחוֺטֵא	ַאַף כִּי רָשָׁע וְחוֺטֵא	korábbi lánc sorát írná át
+L01111	nyitott	hely_nem_talalhato	egyeb	H0637	8	ַאֹף כִּי רָשָׁע וְחוֺטֵא	ַאַף כִּי רָשָׁע וְחוֺטֵא	
 L01119	kint	zarojel	egyeb	H0640	3	|| (חגרׅLev	(|| חגר) Lev	
 L01122	kint	elo_javitas	betucsere	H0642	4	מַסֵּכַתוְהָכֶ֑ךָ	מַסֵּכַתזְהָבֶ֑ךָ	az 1. adag sorát írná át
 L01123	kint	elo_javitas	egyeb	H0642	4	כַסְפֶּ ךָ)	כַסְפֶּךָ)	korábbi lánc sorát írná át
 L01132	kint	elo_javitas	egyeb	H0645	6	זאֹת עֲשׂו	זֹאת עֲשׂוּ	korábbi lánc sorát írná át
 L01146	kint	elo_javitas	betucsere	H0650	2	מְזִיהַ	מְזִיחַ	az 1. adag sorát írná át
 L01151	kint	zarojel	egyeb	H0652	3	צָֽהֳרַיִם deep in the earth,אֶבֶן	צָֽהֳרַיִם); deep in the earth, אֶבֶן	
+L01164	nyitott	hely_nem_talalhato	egyeb	H0657	6	֗֗֗ אֵין	אֵין	
 L01170	kint	zarojel	egyeb	H0657	8	[אֹ֫פֶס	[אֹ֫פֶס]	
 L01171	kint	zarojel	egyeb	H0657	9	אָפְסָ֑ים not	אָפְסָ֑יִם (not	
 L01172	kint	zarojel	egyeb	H0657	9	אָפְסָ֑ים not	אָפְסָ֑יִם (not	
@@ -488,6 +490,7 @@ L01551	kint	elo_javitas	egyeb	H0853	14	יָָֽתְהוֺן	יָֽתְהוֺן	k
 L01535	kint	atirasjel	egyeb	H0853	3	k£y¹	kîyâ	¹ helyére ā kell
 L01566	kint	elo_javitas	rovidites_jel	H0854	10	פּ ׳אֵת	אֵת פּ׳	korábbi lánc sorát írná át
 L01573	kint	zarojel	egyeb	H0854	16	I((we)	I (we)	
+L01558	nyitott	hely_nem_talalhato	egyeb	H0854	4	֗֗֗ ׃ אִתָּֽךְ	... אִתָּֽךְ	
 L01560	kint	elo_javitas	szorend	H0854	5	פּ יַד ׳(הָֽיְתָה) אֵת	(הָֽיְתָה) יַד פּ׳ אֵת	korábbi lánc sorát írná át
 L01565	kint	elo_javitas	szorend	H0854	9	בַּמִּדְבָּר אֲשֶׁר הַזַּיִת דֶּרֶךְ עַל־פָּנָיו;	עַל־פָּנָיו דֶּרֶךְ הַזַּיִת אֲשֶׁר בַּמִּדְבָּר;	korábbi lánc sorát írná át
 L01580	kint	zarojel	egyeb	H0858	3	c))	c)	
@@ -505,8 +508,10 @@ L01725	kint	elo_javitas	egyeb	H0950	2	וּמְבֻלָּקֱה	וּמְבֻלָ�
 L01775	mar_beirva	mar_beirva	betucsere	H0990	5	בִּלְבַכ	בִּלְבַב	
 L01788	kint	elo_javitas	betucsere	H0994	2	בֹּי אֲדֹנִי.	בִּי אֲדֹנִי.	korábbi lánc sorát írná át
 L01786	kint	zarojel	egyeb	H0994	2	to	to)	
+L01796	nyitott	hely_nem_talalhato	egyeb	H0996	2	ֵבּינְךָ,	בֵּינְךָ,	
 L01852	kint	elo_javitas	betucsere	H1004	28	גִּנְוַיָא	גִּנְזַיָּא	az 1. adag sorát írná át
 L01829	kint	elo_javitas	szorend	H1004	5	רַגְלֵי וְלַהֲדֹם בּ׳ בְּרִיתיֿ לַאֲרוֺן ׳מְנוּחָה;	בּ׳ מְנוּחָה לַאֲרוֺן בְּרִית־י׳ וְלַהֲדֹם רַגְלֵי אֱלֹהֵינוּ (az előtte álló אֱלֹהֵינוּ a végére kerül);	korábbi lánc sorát írná át
+L01862	nyitott	hely_nem_talalhato	egyeb	H1009	2	ַארְבֵֿאל	אַרְבֵאל	
 L01868	kint	elo_javitas	szorend	H1012	2	וְאֶתהַֿיַּרְדֵּן בּ׳ עַד ׳בּ	עַד בּ׳ בּ׳ וְאֶת־הַיַּרְדֵּן	korábbi lánc sorát írná át
 L01871	kint	elo_javitas	szorend	H1015	3	ד׳ עלמן ד, ׳בית	בית ד׳, עלמן ד׳	élő rövidítés-sor tanúja veszne el
 L01874	kint	zarojel	egyeb	H1016	3	says Id.^ib.	says (Id.^ib.	
@@ -517,7 +522,8 @@ L01931	kint	forditott_szorend	betucsere	H1058	5	חַרְבֶּה	הַרְבֵּ�
 L01942	kint	elo_javitas	kotojel	H1065	2	משׁהDeut 34:8	משׁה Deut 34:8	korábbi lánc sorát írná át
 L01969	kint	elo_javitas	betucsere	H1093	2	וַהֲלָח	וַהֲלָךְ	az 1. adag sorát írná át
 L01971	kint	elo_javitas	szorend	H1095	2	אצר [ר]בלט שׁ	בלט שׁ[ר] אצר	korábbi lánc sorát írná át
-L01984	kint	elo_javitas	egyeb	H1101	5	ַבּלֹּתִָּֽי בְּשֶׁמֶן רַעֲנָן	ַבַּלֹּתִי בְּשֶׁמֶן רַעֲנָן	korábbi lánc sorát írná át
+L01981	nyitott	hely_nem_talalhato	egyeb	H1101	3	ַבּלֹּתִָּֽי	ַבַּלֹּתִי	
+L01984	nyitott	hely_nem_talalhato	egyeb	H1101	5	ַבּלֹּתִָּֽי בְּשֶׁמֶן רַעֲנָן	ַבַּלֹּתִי בְּשֶׁמֶן רַעֲנָן	
 L01991	kint	elo_javitas	szorend	H1105	4	מִפִּיו את־ב׳ וְהֹצֵאתִי	וְהֹצֵאתִי את־ב׳ מִפִּיו	korábbi lánc sorát írná át
 L02011	kint	elo_javitas	szorend	H1115	10	(לָהֶם) עַד־בִּלְתִּי הִשְׁאִיר־לוֺ שָׂרִיד	עַד־בִּלְתִּי הִשְׁאִיר־לוֺ (לָהֶם) שָׂרִיד	korábbi lánc sorát írná át
 L02006	kint	zarojel	egyeb	H1115	8	not... negation	not... (negation	
@@ -556,7 +562,6 @@ L02351	kint	elo_javitas	kotojel	H1323	14	בְּתוּלַת ב׳צֿ׳	בְּת�
 L02352	kint	elo_javitas	kotojel	H1323	14	שְׁבִּיָּה ב׳צֿ׳	שְׁבִיָּה ב׳ צ׳ֿ׳	korábbi lánc sorát írná át
 L02361	kint	elo_javitas	kotojel	H1323	21	בַּתתִּֿשְׁעִים שָׁנָה	בַּת־תִּשְׁעִים שָׁנָה	korábbi lánc sorát írná át
 L02339	kint	elo_javitas	betucsere	H1323	3	הַפְּטַנָּה	הַקְּטַנָּה	korábbi lánc sorát írná át
-L02344	kint	elo_javitas	kotojel	H1323	7	בַּתאֵֿשֶׁת אָבִיךָ,	בַּת־אֵשֶׁת אָבִיךָָ,	korábbi lánc sorát írná át
 L02381	kint	elo_javitas	egyeb	H1352	2	גָָּֽאֳלֵי	גָּֽאֳלֵי	korábbi lánc sorát írná át
 L02401	kint	elo_javitas	egyeb	H1364	6	גִּבֹהַּ קוֺמַתוֺ	גְּבֹהַּ קוֺמָתוֺ	korábbi lánc sorát írná át
 L02422	kint	elo_javitas	kotojel	H1383	2	שַׁרְ שֹׁת	שַׁרְשֹׁת	korábbi lánc sorát írná át
@@ -591,7 +596,7 @@ L02751	kint	elo_javitas	egyeb	H1657	4	אֶרֶץ גּשֶׁן 10:41 (D), גּשׁ�
 L02765	kint	elo_javitas	egyeb	H1671	2	וְַדאֲבוֺן	וְדַאֲבוֺן	korábbi lánc sorát írná át
 L02769	kint	elo_javitas	egyeb	H1679	2	דָּבְֶאךָ׃	דָּבְאֶךָ׃	korábbi lánc sorát írná át
 L02799	kint	elo_javitas	egyeb	H1696	10	וַיְדַבֵּר ֗֗֗ אֹתָם	וַיְדַבֵּר … אֹתָם	korábbi lánc sorát írná át
-L02789	kint	zarojel	egyeb	H1696	3	שׁקר(יםׅ	שׁקר(ים)ׅ	
+L02789	kint	zarojel	egyeb	H1696	3	שׁקר(יםׅ	שׁקר(ים)	
 L02795	kint	elo_javitas	kotojel	H1696	6	תְּחִלַּת דִּבֶּרֿ	תְּחִלַּת דִּבֶּר־	korábbi lánc sorát írná át
 L02812	kint	zarojel	egyeb	H1697	19	(הַ)שִּׁירָ(הׅ	(הַ)שִּׁירָ(ה)	
 L02823	kint	elo_javitas	kotojel	H1697	30	ישׂראל2Chr 33:18:	ישׂראל 2Chr 33:18:	korábbi lánc sorát írná át
@@ -604,6 +609,7 @@ L02891	kint	elo_javitas	betucsere	H1755	6	נאון);	גאון);	az 1. adag sorá
 L02897	kint	zarojel	egyeb	H1756	5	עֵין־דֹּר(דּוֺרׅ	עֵין־דֹּר (דּוֺר)	
 L02905	kint	zarojel	egyeb	H1763	2	זָחַל];	זָחַל);	
 L02924	kint	elo_javitas	betucsere	H1768	5	דִּת which are four	דִּי which are four	az 1. adag sorát írná át
+L02932	nyitott	hely_nem_talalhato	egyeb	H1768	6	ָ(מן־דִּי־לָא	(מָן־דִּי־לָא	
 L02958	kint	elo_javitas	rovidites_jel	H1780	2	וְד יְהִב׳ [יְתִב וְשָׁלְטָנָא],	וְד׳ [יְתִב וְשָׁלְטָנָא] יְהִב,	korábbi lánc sorát írná át
 L02971	kint	elo_javitas	egyeb	H1796	2	ישׂאִו	ישׂאו	korábbi lánc sorát írná át
 L03000	kint	zarojel	szorend	H1818	13	(אלׅ על דָּם נָתַן	נָתַן דָּם עַל (אל)	
@@ -616,13 +622,12 @@ L03043	kint	elo_javitas	szorend	H1847	4	תְּבוּנוֺת דֶּרֶךְ מִ
 L03054	kint	elo_javitas	szorend	H1851	4	יִטּוֺל כַּדַּק אִיִּים י׳, 40:15	י׳, אִיִּים כַּדַּק יִטּוֺל 40:15	korábbi lánc sorát írná át
 L03077	kint	zarojel	szorend	H1869	11	|| (לַמְּדֵנִיׅ	(|| לַמְּדֵנִי),	
 L03079	kint	zarojel	szorend	H1869	11	|| מְלַמֶּדְךָׅ (לְהוֺעִל;	(|| מְלַמֶּדְךָ לְהוֺעִל);	
-L03073	kint	elo_javitas	szorend	H1869	7	(קַשְׁתּוֺ הַדֹּרֵךְ יד֯רך אֶל־יִדְרֹךְ);	(אֶל־יִדְרֹךְ יד֯רך הַדֹּרֵךְ קַשְׁתּוְֺ);	korábbi lánc sorát írná át
 L03100	kint	elo_javitas	szorend	H1875	7	אֱלֹהִים י׳,	י׳, אֱלֹהִים	korábbi lánc sorát írná át
 L03114	kint	elo_javitas	egyeb	H1878	7	|| (מָֽלְאָה דָּםׅ	(|| מָֽלְאָה דָּם)	korábbi lánc sorát írná át
 L03125	kint	elo_javitas	kotojel	H1888	3	only in הֵאכְּֿ דִי Dan 2:43	only in הֵא כְּדִי Dan 2:43	korábbi lánc sorát írná át
 L03126	kint	elo_javitas	kotojel	H1888	3	הֵאכְּֿ דִי פַרְזְלָא	הֵא כְדִי פַרְזְלָא	korábbi lánc sorát írná át
 L03148	kint	elo_javitas	egyeb	H1892	4	) כִּעֲסוּנִי בְהַבְלֵיהֶם || בְּלֹא־אֵל)	כִּעֲסוּנִי בְהַבְלֵיהֶם (|| בְּלֹא־אֵל)	korábbi lánc sorát írná át
-L03144	kint	zarojel	egyeb	H1892	4	|| (שֶׁקֶרׅ,	(|| שֶׁקֶר)ׅ,	
+L03144	kint	zarojel	egyeb	H1892	4	|| (שֶׁקֶרׅ,	(|| שֶׁקֶר),	
 L03145	kint	zarojel	egyeb	H1892	4	I:7 d	I. 7 d)	
 L03149	kint	zarojel	egyeb	H1892	4	|| (בִּפְסִילֵיהֶםׅ,	(|| בִּפְסִילֵיהֶם),	
 L03159	kint	elo_javitas	szorend	H1901	3	ה׳ בִּינָה	בִּינָה ה׳	korábbi lánc sorát írná át
@@ -646,7 +651,6 @@ L03365	kint	elo_javitas	egyeb	H1968	2	אָ סָף	אָסָף	korábbi lánc sor�
 L03384	kint	elo_javitas	rovidites_jel	H1974	4	ה׳ פקדֶשׁ ׳י,	י׳, קֹדֶשׁ ה׳,	korábbi lánc sorát írná át
 L03392	kint	elo_javitas	betucsere	H1979	7	אָרְהוֺת).	אָרְחוֺת).	az 1. adag sorát írná át
 L03406	kint	elo_javitas	szorend	H1980	13	לָ֫נוּ לִישֻׁעָ֫תָה וּלְכָה י׳, Psa 80:3;	י׳, וּלְכָה לִישֻׁעָ֫תָה לָּ֫נוּ Psa 80:3;	korábbi lánc sorát írná át
-L03409	kint	elo_javitas	kotojel	H1980	14	בְּכָלאֲֿשֶׁר תֵּלֵךְ	בְּכָל־אֲשֶׁר תֵּלֵךְְ	korábbi lánc sorát írná át
 L03413	kint	elo_javitas	betucsere	H1980	14	עַל־כָּל אֲשֶׂר Jer 1:7,	עַל־כָּל־אֲשֶׁר Jer 1:7,	korábbi lánc sorát írná át
 L03414	kint	elo_javitas	kotojel	H1980	14	עַלאֲֿשֶׁר יִהְיֶה שָׁם	עַל־אֲשֶׁר יִהְיֶה שָׁם	korábbi lánc sorát írná át
 L03416	kint	elo_javitas	kotojel	H1980	14	אֶלאֲֿשֶׁר יִהְיֶה שָׁ֫מָּה	אֶל־אֲשֶׁר יִהְיֶה שָׁ֫מָּה	korábbi lánc sorát írná át
@@ -670,7 +674,6 @@ L03558	kint	elo_javitas	kotojel	H1980	62	אֶתנְֿשֵׁי	אֶת־נְשֵׁ�
 L03577	kint	sefaria_a_mait	kotojel	H1984	14	הַלֲלוּיָהֿ֑	הַלֲלוּיָ֑הּ	
 L03586	kint	elo_javitas	szorend	H1984	17	י מַחֲנוֺת ׳בְּשַׁעֲרֵי;	בְּשַׁעֲרֵי מַחֲנוֺת י׳;	korábbi lánc sorát írná át
 L03594	kint	elo_javitas	szorend	H1984	24	) בְּשֵׁם קָדְשׁוֺ || י מְבַקְשֵׁי לֵב ׳(יִשְׂמַה,	בְּשֵׁם קָדְשׁוֺ (|| יִשְׂמַח לֵב מְבַקְשֵׁי י׳),	korábbi lánc sorát írná át
-L03597	tartalek	atfedes_ellentmondo	betucsere	H1984	24	בְּשִׂמְהַת לִשְׂמֹהַ).	לִשְׂמֹחַ בְּשִׂמְחַתַ).	L03596
 L03604	kint	elo_javitas	egyeb	H1986	3	ה֫וֺלָם־פָּ֑עְם	ה֫וֺלָם פָּ֑עַם	korábbi lánc sorát írná át
 L03642	kint	atirasjel	kodtoredek	H2002	3	hämy¹n,	hämyân,	¹ helyére ā kell
 L03643	kint	atirasjel	kodtoredek	H2002	3	hamy¹nak]	hamyânak]	¹ helyére ā kell
@@ -682,7 +685,6 @@ L03702	kint	elo_javitas	egyeb	H2022	5	עַל־בְּתוּלָיהָ	עַל־ב�
 L03729	kint	elo_javitas	kotojel	H2026	11	כְּ סִילִים	כְּסִילִים	korábbi lánc sorát írná át
 L03734	kint	forditott_szorend	betucsere	H2029	7	נָּ֑בֶר	גָּ֑בֶר	הרה גבר
 L03754	kint	elo_javitas	egyeb	H2048	4	(בִּיׅ Gen 31:7	(בִּי) Gen 31:7	korábbi lánc sorát írná át
-L03764	kint	elo_javitas	szorend	H2054	2	וָזָר֑ אִישׁ דֶּרֶךְ חֲפַכְפַּךְ	הֲפַכְפַּךְ דֶּרֶךְ אִישׁ וָזָ֑רְ	korábbi lánc sorát írná át
 L03806	kint	zarojel	egyeb	H2063	14	1:10	1:10)	
 L03813	kint	elo_javitas	szorend	H2063	20	(עָשִׂית עֲשִׂיתֶם,) מַה־זּאֹת עָשִׂיתָ	מַה־זֹּאת עָשִׂיתָ (עָשִׂית, עֲשִׂיתֶם)ָ	korábbi lánc sorát írná át
 L03816	kint	zarojel	egyeb	H2063	25	(֗֗֗ זֶה־לִּי,	(זֶה־לִּי ֗֗֗),	
@@ -690,8 +692,8 @@ L03858	kint	elo_javitas	szorend	H2080	2	מִן־רוּמָה בַת־פְּדָ�
 L03870	kint	elo_javitas	kotojel	H2091	15	שֵׁשׁרִֿבּאֹוֺת	שֵׁשׁ־רִבֹּאות	korábbi lánc sorát írná át
 L03873	tartalek	atfedes_ellentmondo	rovidites_jel	H2091	25	׳וַיָּ֫רֶב	a ׳ jel a הַזּ végére tartozik: אֶת־הַזּ׳	L03872
 L03874	tartalek	atfedes_ellentmondo	betucsere	H2091	25	׳וַיָּ֫רֶב	׳וַיָּ֫רֶד	L03872
-L03881	tartalek	atfedes_ellentmondo	betucsere	H2098	6	ָפמנוּ	ָטָמָנוּּ	L03882
-L03883	tartalek	atfedes_ellentmondo	kotojel	H2098	6	רֶשֶׁתשֿזוּ	רֶשֶׁת־זוּּ	L03882
+L03881	nyitott	hely_nem_talalhato	betucsere	H2098	6	ָפמנוּ	ָטָמָנוּּ	
+L03882	nyitott	hely_nem_talalhato	szorend	H2098	6	ָפמנוּ רֶשֶׁתשֿזוּ	ָבְּרֶשֶׁת־זוּ טָמָנוּּ	
 L03901	kint	elo_javitas	szorend	H2102	7	וגו שָֽׁמְעוּ וְלֹא אֶת־רְפָּם ׳וַיַּקְשׁוּ);	וַיַּקְשׁוּ אֶת־עָרְפָּם וְלֹא שָֽׁמְעוּ וגו׳ּ);	korábbi lánc sorát írná át
 L03908	kint	elo_javitas	szorend	H2106	2	מִקְצוֺעַ פִּנָּה,),	פִּנָּה, מִקְצוֺעַ),	korábbi lánc sorát írná át
 L03912	kint	elo_javitas	szorend	H2106	2	׳וגו כְּז׳ בְּנוֺתֵינוּ	בְּנוֺתֵינוּ כְּז׳ וגו׳	korábbi lánc sorát írná át
@@ -759,6 +761,7 @@ L04756	kint	elo_javitas	betucsere	H2513	5	חַצֻּרִים	הַצֻּרִים	
 L04773	kint	elo_javitas	szorend	H2526	4	פּוּט מִצְרַיִם, כְּנַעַן, כּוּשׁ,,	כּוּשׁ, מִצְרַיִם, פּוּט, כְּנַעַן,,,	korábbi lánc sorát írná át
 L04801	kint	zarojel	szorend	H2534	11	חֲמָתוֺ(ת־ִיׅ כּוֺס	כּוֺס חֲמָתוֺ (־תִי)	
 L04803	kint	elo_javitas	szorend	H2534	12	אַפּוֺ בְּחֵמָה הָשִׁיכ	הָשִׁיב בְּחֵמָה אַפּוֺ	korábbi lánc sorát írná át
+L04841	nyitott	hely_nem_talalhato	rovidites_jel	H2557	2	֯׳ח 12:15	ח׳ 12:15	
 L04861	kint	elo_javitas	egyeb	H2570	2	וַיַּכֵּהוּ ֗֗֗ אל־הח׳	וַיַּכֵּהוּ ... אל־הח׳	korábbi lánc sorát írná át
 L04878	kint	elo_javitas	szorend	H2574	2	וְאֶת־ח׳ אֶת־דַּמֶּשֶׂק לִיחוּדָה הֵשִׁיב	הֵשִׁיב אֶת־דַּמֶּשֶׂק וְאֶת־ח׳ לִיהוּדָה	korábbi lánc sorát írná át
 L04872	kint	atirasjel	egyeb	H2574	2	µim¹,	ḥimâ,	¹ helyére ā kell
@@ -771,7 +774,7 @@ L05001	kint	elo_javitas	szorend	H2667	2	לְרִכְבָּה בִּגְדֵי־�
 L05036	kint	elo_javitas	szorend	H2691	6	(הֶח׳ פֶּתַח),	(פֶּתַח הֶח׳),	korábbi lánc sorát írná át
 L05042	kint	zarojel	szorend	H2695	2	חֶצְרַי חֶצְרוֺ, (	חֶצְרוֺ, (חֶצְרַי)	
 L05051	kint	elo_javitas	szorend	H2703	2	ח׳ עֵינָן עֵינוֺן, חֲצַר	חֲצַר עֵינוֺן, ח׳ עֵינָן	korábbi lánc sorát írná át
-L05055	kint	zarojel	egyeb	H2706	20	ׅ דבר(ים	דבר(ים)	
+L05055	nyitott	hely_nem_talalhato	egyeb	H2706	20	ׅ דבר(ים Psa 147:19;	דבר(ים) Psa 147:19;	
 L05066	kint	zarojel	egyeb	H2708	6	הגוי(םׅ	הגוי(ם)	
 L05087	kint	zarojel	egyeb	H2717	16	Hoph`al)	Hoph`al	
 L05081	kint	elo_javitas	betucsere	H2717	4	חָאֲדָמָה	הָאֲדָמָה	az 1. adag sorát írná át
@@ -779,11 +782,12 @@ L05104	kint	elo_javitas	szorend	H2719	12	ח׳ לַהַכ	לַהַב ח׳	korább
 L05095	kint	elo_javitas	szorend	H2719	8	לפי־ח׳ חלשׁ	חלשׁ לפי־ח׳	korábbi lánc sorát írná át
 L05099	kint	forditott_szorend	szorend	H2719	9	בָשָׂר חַרְבִּי תּאֹכֵל	חַרְבִּי תֹּאכַל בָּשָׂר	תאכל חרבי
 L05122	kint	zarojel	egyeb	H2729	5	28:5 subject	28:5 (subject	
+L05181	kint	elo_javitas	szorend	H2779	2	יַחֲרשׁ לֹא עָצֵל מח׳	מח׳ עָצֵל לֹא יַחֲרשׁ׳	korábbi lánc sorát írná át
 L05211	kint	elo_javitas	szorend	H2800	2	הַגּוֺיִם ח׳,	ח׳ הַגּוֺיִם,	korábbi lánc sorát írná át
 L05224	kint	elo_javitas	szorend	H2803	19	וַתְּחַשְּׁבֵהוּ בֶּן־אֱנוֺשׁ (מה)	(מה) בֶּן־אֱנוֺשׁ וַתְּחַשְּׁבֵהוּ	korábbi lánc sorát írná át
 L05221	kint	elo_javitas	kotojel	H2803	9	חוֺשֵׁב2Chr 26:15	חוֺשֵׁב 2Chr 26:15	korábbi lánc sorát írná át
 L05227	kint	elo_javitas	betucsere	H2810	2	עָשָׁה הָאֱלֹהִים	עָשָׂה הָאֱלֹהִים	korábbi lánc sorát írná át
-L05229	kint	zarojel	egyeb	H2812	2	חשׁביה(וׅ;	חשׁביה(ו);ׅ;	
+L05229	kint	zarojel	egyeb	H2812	2	חשׁביה(וׅ;	חשׁביה(ו);	
 L05240	kint	elo_javitas	betucsere	H2820	5	לְמַטָח	לְמַטָּה	az 1. adag sorát írná át
 L05266	kint	elo_javitas	szorend	H2842	2	יִרְפֶּה ח׳ לֶהָבָה	ח׳ לֶהָבָה יִרְפֶּה	korábbi lánc sorát írná át
 L05284	kint	elo_javitas	kotojel	H2851	2	ח׳, גִּבּוֺרִים Co ח׳ גבור תם),	ח׳ גִּבּוֺרִים, Co ח׳ גבורתם),	korábbi lánc sorát írná át
@@ -816,7 +820,7 @@ L05589	kint	zarojel	egyeb	H3027	33	(אדוםׅ	(אדום)
 L05591	kint	elo_javitas	szorend	H3027	34	וגו חֲנִית תַֿחַת־יָָֽדְךָ יֶשׁפֹּֿה ׳וְאִין	וְאִין יֶשׁ־פֹּה תַחַת־יָֽדְךָ חֲנִית וגו׳	korábbi lánc sorát írná át
 L05592	kint	elo_javitas	betucsere	H3027	35	יַך	יַד	az 1. adag sorát írná át
 L05533	kint	zarojel	egyeb	H3027	4	(וֺׅ יַד־יְמִינ	יַד־יְמִינ(וֺ)	
-L05535	kint	zarojel	egyeb	H3027	4	שְׂמאֹל(וֺׅ	שְׂמאֹל(וֺ)ֺׅ	
+L05535	kint	zarojel	egyeb	H3027	4	שְׂמאֹל(וֺׅ	שְׂמאֹל(וֺ)	
 L05536	kint	elo_javitas	egyeb	H3027	5	ורגל(יוׅ	ורגל(יו)	korábbi lánc sorát írná át
 L05543	kint	elo_javitas	kotojel	H3027	7	לְמוֺ פִי	לְמוֺ־פִי	korábbi lánc sorát írná át
 L05545	kint	zarojel	szorend	H3027	7	יד(יםׅ נשׂא	נשׂא יד(ים)	
@@ -829,8 +833,15 @@ L05656	kint	zarojel	egyeb	H3048	7	((παρὰ)	(παρὰ)
 L05672	kint	elo_javitas	szorend	H3056	2	י׳ יהדיה, leads	יהדיה, י׳ leads	korábbi lánc sorát írná át
 L05674	kint	zarojel	egyeb	H3058	3	Ἰου 1Kin 19:16-17,	Ἰου) 1Kin 19:16-17	
 L05681	kint	elo_javitas	egyeb	H3061	2	גָּלוּתָא דַּי י׳	גָּלוּתָא דִּי י׳	korábbi lánc sorát írná át
+L05718	kint	elo_javitas	szorend	H3076	2	יוֺחָנָן יְהוֺחָנָן,	יְהוֺחָנָן, יוֺחָנָן	élő rövidítés-sor tanúja veszne el
+L05721	kint	elo_javitas	szorend	H3077	2	יוֺיָדָע יְהוֺיָדָע,	יְהוֺיָדָע, יוֺיָדָע	élő rövidítés-sor tanúja veszne el
 L05725	kint	zarojel	szorend	H3079	3	יְקַמְיָה יָקִים,	יָקִים, יְקַמְיָה)	
+L05726	kint	elo_javitas	szorend	H3080	2	יוֺיָרִיב יְהוֺיָרִיב,	יְהוֺיָרִיב, יוֺיָרִיב	élő rövidítés-sor tanúja veszne el
+L05729	kint	elo_javitas	szorend	H3082	2	יוֺנָדָב יְהוֺנָדָב,	יְהוֺנָדָב, יוֺנָדָב	élő rövidítés-sor tanúja veszne el
+L05730	kint	elo_javitas	szorend	H3083	2	יוֺנָתָן יְהוֺנָתָן,	יְהוֺנָתָן, יוֺנָתָן	élő rövidítés-sor tanúja veszne el
 L05738	kint	zarojel	egyeb	H3084	5	1:6)	1:6	
+L05745	kint	elo_javitas	szorend	H3087	2	יוֺצָדָק יְהוֺצָדָק,	יְהוֺצָדָק, יוֺצָדָק	élő rövidítés-sor tanúja veszne el
+L05760	kint	elo_javitas	szorend	H3092	2	יוֺשָׁפָט יְהוֺשָׁפָט,	יְהוֺשָׁפָט, יוֺשָׁפָט	élő rövidítés-sor tanúja veszne el
 L05787	kint	zarojel	egyeb	H3117	13	(מִלֻּאֵיכֶםׅ	מִלֻּאֵיכֶם	
 L05793	kint	elo_javitas	egyeb	H3117	20	כָּל־הַּיָּמִים	כָּל־הַיָּמִים	korábbi lánc sorát írná át
 L05797	mar_beirva	mar_beirva	betucsere	H3117	26	אַהֲרוֺן	אַחֲרוֺן	
@@ -865,7 +876,7 @@ L06101	kint	elo_javitas	szorend	H3312	5	ִפּנְחָס see פְּנִיאֵל 
 L06126	kint	sefaria_a_mait	egyeb	H3318	15	especially	especial	
 L06138	kint	elo_javitas	betucsere	H3318	45	הַחֲמוּאִים	הַחֲמוּצִים	az 1. adag sorát írná át
 L06120	kint	elo_javitas	kotojel	H3318	8	שְׁנַיִם2Chr 21:19	שְׁנַיִם 2Chr 21:19	korábbi lánc sorát írná át
-L06154	kint	zarojel	szorend	H3320	9	ׅ עֵינֶיךָ לְנֶגֶד ( י׳	לְנֶגֶד עֵינֶיךָ (י׳)	
+L06154	nyitott	hely_nem_talalhato	szorend	H3320	9	ׅ עֵינֶיךָ לְנֶגֶד ( י׳ 5:6;	לְנֶגֶד עֵינֶיךָ (י׳) 5:6;	
 L06159	kint	elo_javitas	szorend	H3322	3	משׁפט בשׁער הציגר	הציגו בשׁער משׁפט	az 1. adag sorát írná át
 L06187	kint	elo_javitas	egyeb	H3336	7	לב(בׅ	לב(ב)	korábbi lánc sorát írná át
 L06188	kint	zarojel	egyeb	H3341	2	id. rare))	id. (rare))	
@@ -895,15 +906,15 @@ L06372	kint	elo_javitas	betucsere	H3427	11	יָָֽשְׂבָה	יָֽשְׁבָ�
 L06373	kint	elo_javitas	kotojel	H3427	11	עַלמִֿשְׁפָּטוֺ	עַל־מִשְׁפָּטוֺֺ	korábbi lánc sorát írná át
 L06363	kint	elo_javitas	szorend	H3427	4	הָאֶרֶץ עַל־חוּג הַיּשֵׁב י׳,	י׳ הַיּשֵׁב עַל־חוּג הָאָרֶץ׳,	korábbi lánc sorát írná át
 L06390	kint	zarojel	egyeb	H3437	3	יִשִּׁיָּה(וּׅ	יִשִּׁיָּה(וּ)	
-L06396	tartalek	atfedes_ellentmondo	betucsere	H3445	2	וְיֶשְׁהֲךָ	וְיֶשְׁחֲךָָ	L06395
 L06399	kint	elo_javitas	kotojel	H3448	2	דָּוִ(י)ד בֶּןיֿשׁי	דָּוִ(י)ד בֶּן־יִשַׁי	korábbi lánc sorát írná át
 L06400	kint	elo_javitas	kotojel	H3448	2	אֱלִיאָב בֶּןיֿשׁי2Chr 11:18;	אֱלִיאָב בֶּן־יִשַׁי 2Chr 11:18;	korábbi lánc sorát írná át
 L06403	kint	elo_javitas	egyeb	H3448	2	שֹׁרֶשׁ יְשֵׁי	שֹׁרֶשׁ יִשַׁי	korábbi lánc sorát írná át
 L06408	kint	zarojel	szorend	H3457	3	יִשְׁמַעְיָה(וּׅ יִשְׁמָעֵאל,	יִשְׁמָעֵאל, יִשְׁמַעְיָה(וּ),	
 L06410	kint	elo_javitas	szorend	H3458	3	י׳ שָׁמַע ׳רגו),	שָׁמַע י׳ וגו׳),	korábbi lánc sorát írná át
 L06412	tartalek	atfedes_ellentmondo	betucsere	H3458	3	׳רגו),	׳וגו),	L06411
-L06414	kint	zarojel	egyeb	H3460	2	יִשְׁמַעְיָ֫ה(וּׅ	יִשְׁמַעְיָ֫ה(וּ)ּׅ	
-L06453	kint	zarojel	egyeb	H3476	4	בישׁר(וׅ	בישׁר(וֺ)ׅ	
+L06414	kint	zarojel	egyeb	H3460	2	יִשְׁמַעְיָ֫ה(וּׅ	יִשְׁמַעְיָ֫ה(וּ)	
+L06417	kint	elo_javitas	szorend	H3462	3	אֲדֹנָי תִישַׁן לָמָּה עוּרָה י׳,	י׳, עוּרָה לָמָּה תִישַׁן אֲדֹנָי׳,	korábbi lánc sorát írná át
+L06453	kint	zarojel	egyeb	H3476	4	בישׁר(וׅ	בישׁר(וֺ)	
 L06470	kint	elo_javitas	szorend	H3485	4	(ישׂ׳ שׁער),	(שׁער ישׂ׳),	korábbi lánc sorát írná át
 L06482	kint	elo_javitas	betucsere	H3499	5	יֶחֶר	יֶתֶר	az 1. adag sorát írná át
 L06494	kint	zarojel	egyeb	H3513	14	לב(בׅ	לב(ב)	
@@ -943,15 +954,18 @@ L06917	kint	elo_javitas	kotojel	H3651	24	וְכֵןכְּֿ תִיב	וְכֵן�
 L06924	kint	elo_javitas	szorend	H3655	4	אִישׁ פְנֵי אֶשָּׂא אַל־לנָא);	אַל־נָא אֶשָּׂא פְנֵי אִישׁ);	korábbi lánc sorát írná át
 L06929	kint	zarojel	egyeb	H3658	2	כינאר(אׅ	כינאר(א)	
 L06957	kint	elo_javitas	egyeb	H3669	6	עֲמָלֵקִ (יׅ	עֲמָלֵקִ(י)	korábbi lánc sorát írná át
+L06962	nyitott	hely_nem_talalhato	egyeb	H3672	2	ִכּנְַֿרוֺת כִּנֶּ֫רֶתֵ,	כִּנְרוֺת, כִּנֶּ֫רֶת,	
+L06963	nyitott	hely_nem_talalhato	egyeb	H3672	2	ִכּנְרוֺת Norzi)	כִּנְרוֺת Norzi)	
 L06975	kint	zarojel	egyeb	H3673	2	[כָּנַס);	[כָּנַס]);	
 L06978	kint	zarojel	egyeb	H3675	2	β2M^§	β) M^§	
 L06988	kint	elo_javitas	egyeb	H3678	7	נכִון	נָכוֺן	korábbi lánc sorát írná át
 L06989	kint	elo_javitas	szorend	H3678	7	אֶת־כ׳ יִשְׂרָאֵלוַהֲקִמֹתִי עַֿ מַמְלַכְתְּךָ	וַהֲקִמֹתִי אֶת־כ׳ מַמְלַכְתְּךָ עַל־יִשְׂרָאֵלָ	korábbi lánc sorát írná át
+L06993	nyitott	hely_nem_talalhato	egyeb	H3678	7	ֵישְׁבוּ	ֵיֵשְׁבוּּ	
 L07003	kint	elo_javitas	szorend	H3679	5	כ׳ אֶרֶץ	אֶרֶץ כ׳	korábbi lánc sorát írná át
 L07005	kint	elo_javitas	szorend	H3679	5	כ׳ וּלְשׂוֺן סֵפֶר	סֵפֶר וּלְשׁוֺן כ׳	korábbi lánc sorát írná át
 L07040	kint	elo_javitas	kotojel	H3704	2	כְּסָתוֺת עַלֿ	כְּסָתוֺת עַל־	korábbi lánc sorát írná át
 L07044	kint	zarojel	szorend	H3707	9	יד(יוׅ במעשׂ(י)	במעשׂ(י) יד(יו)	
-L07045	kint	zarojel	szorend	H3707	9	י בעיני הרע(ה) ׳עשׂה להכעיס(וׅ	עשׂה הרע(ה) בעיני י׳ להכעיס(ו)ׅ	
+L07045	kint	zarojel	szorend	H3707	9	י בעיני הרע(ה) ׳עשׂה להכעיס(וׅ	עשׂה הרע(ה) בעיני י׳ להכעיס(ו)	
 L07046	kint	zarojel	szorend	H3707	9	(יםׅ כעס הכעיס אשׁר	אשׁר הכעיס כעס(ים)	
 L07053	kint	elo_javitas	szorend	H3709	3	עַלכּכַּפּוֺ אֲשֶׁר הַשֶּׁמֶן	הַשֶּׁמֶן אֲשֶׁר עַל־כַּפּוֺ	korábbi lánc sorát írná át
 L07058	kint	elo_javitas	szorend	H3709	4	אוֺר כִּסָּה עַלכּכַּפַּיִם	עַל־כַּפַּיִם כִּסָּה אוֺר	korábbi lánc sorát írná át
@@ -959,8 +973,8 @@ L07055	kint	zarojel	egyeb	H3709	4	הֵסִירׅ (	(הֵסִיר)
 L07071	kint	zarojel	egyeb	H3715	2	ׅ || (לָבִיא	(|| לָבִיא)	
 L07072	kint	zarojel	egyeb	H3715	2	ׅ || (גּוֺרֵי אריות;	(|| גּוֺרֵי אריות);	
 L07073	kint	zarojel	egyeb	H3715	2	ׅ || (אַרְיֵה;	(|| אַרְיֵה);	
-L07075	kint	zarojel	egyeb	H3717	3	(חשֶׁןׅ	(חֹשֶׁן)ׅ	
-L07076	kint	zarojel	szorend	H3719	3	|| לְ שִׁלְּחָה (.	(|| שִׁלְּחָה לְ)..	
+L07075	kint	zarojel	egyeb	H3717	3	(חשֶׁןׅ	(חֹשֶׁן)	
+L07076	kint	zarojel	szorend	H3719	3	|| לְ שִׁלְּחָה (.	(|| שִׁלְּחָה לְ).	
 L07091	kint	elo_javitas	szorend	H3722	11	לְטַהֲרָם עֲלֵיהֶם וַיְכַפֵּר	וַיְכַפֵּר עֲלֵיהֶם לְטַהֲרָם	korábbi lánc sorát írná át
 L07084	kint	zarojel	egyeb	H3722	11	|| קִדַּשׁ (,	(|| קִדַּשׁ),	
 L07085	kint	zarojel	egyeb	H3722	11	מִן (	(מִן)	
@@ -973,13 +987,13 @@ L07078	kint	elo_javitas	egyeb	H3722	5	אֲכַפָּרָה פָנָיו	אֲכַ
 L07079	kint	elo_javitas	szorend	H3722	5	הֹוָה עָלַיִךְ כַּפְּרָהּוְתִפֹּל תוּכְלִי לֹא	וְתִפֹּל עָלַיִךְ הֹוָה לֹא תוּכְלִי כַּפְּרָהּ	korábbi lánc sorát írná át
 L07081	kint	zarojel	szorend	H3722	8	|| חטאתח֯תם (;	(|| חתם חטאת);	
 L07082	kint	zarojel	egyeb	H3722	8	|| מחה (.	(|| מחה).	
-L07102	kint	zarojel	egyeb	H3724	3	ׅ || פדה (;	(|| פדה);	
-L07103	kint	zarojel	egyeb	H3724	3	ׅ || תַּחְתֶּיךָ (;	(|| תַּחְתֶּיךָ);	
+L07102	nyitott	hely_nem_talalhato	egyeb	H3724	3	ׅ || פדה (;	(|| פדה);	
+L07103	nyitott	hely_nem_talalhato	egyeb	H3724	3	ׅ || תַּחְתֶּיךָ (;	(|| תַּחְתֶּיךָ);	
 L07111	kint	elo_javitas	szorend	H3728	4	בָּאֵפֶרהִכְפִּישַׁנִי	הִכְפִּישַׁנִי בָּאֵפֶר	korábbi lánc sorát írná át
 L07166	kint	zarojel	szorend	H3758	2	תְּכֵלֶת (ו־ָןׅ אַרְגָּמָן2:13;	אַרְגָּמָן (־ָוָן), תְּכֵלֶת; 2:13;	
+L07169	nyitott	hely_nem_talalhato	egyeb	H3759	5	ׅ || כְּרָמִים (,	(|| כְּרָמִים),	
+L07170	nyitott	hely_nem_talalhato	egyeb	H3759	5	ׅ || (יַעַר,	(|| יַעַר),	
 L07171	kint	elo_javitas	egyeb	H3759	5	יַעַָר כַּרְמִלּוֺ	יַעַר כַּרְמִלּוֺ	korábbi lánc sorát írná át
-L07169	kint	zarojel	egyeb	H3759	5	ׅ || כְּרָמִים (,	(|| כְּרָמִים),	
-L07170	kint	zarojel	egyeb	H3759	5	ׅ || (יַעַר,	(|| יַעַר),	
 L07200	kint	elo_javitas	szorend	H3774	2	פְּלִשְׁתִּי כַּפְתֹּר,);	כַּפְתֹּר, פְּלִשְׁתִּי);	korábbi lánc sorát írná át
 L07216	tartalek	atfedes_ellentmondo	betucsere	H3782	4	׳וּנְעָרִיס	׳וּנְעָרִים	L07215
 L07217	kint	zarojel	szorend	H3782	4	ׅ || וְנָפָ֑לוּ כָּֽשְׁלוּ (עָיֵף, Jer	(|| עָיֵף), כָּֽשְׁלוּ וְנָפָ֑לוּ Jer	
@@ -998,24 +1012,23 @@ L07352	kint	elo_javitas	kotojel	H3820	2	לִ בֵּנוּ	לִבֵּנוּ	korá
 L07365	kint	elo_javitas	kotojel	H3820	20	נְאֻםפֶּֿשַׁע	נְאֻם־פֶּשַׁע	korábbi lánc sorát írná át
 L07368	kint	elo_javitas	szorend	H3822	2	ל׳ בֵּית	בֵּית ל׳	korábbi lánc sorát írná át
 L07383	kint	zarojel	szorend	H3824	15	ל׳ (עִםׅ שָׁלֵם	ל׳ שָׁלֵם (עִם)	
-L07391	kint	zarojel	szorend	H3830	2	ׅ || (כְּסוּת,	(|| כְּסוּת),	
+L07391	nyitott	hely_nem_talalhato	szorend	H3830	2	ׅ || (כְּסוּת,	(|| כְּסוּת),	
 L07426	kint	elo_javitas	egyeb	H3847	13	וַיּלְבֵּשׁ	וַיַּלְבֵּשׁ	korábbi lánc sorát írná át
-L07440	kint	zarojel	egyeb	H3852	3	ׅ || (חֶרֶב;	(|| חֶרֶב);	
+L07440	nyitott	hely_nem_talalhato	egyeb	H3852	3	ׅ || (חֶרֶב;	(|| חֶרֶב);	
 L07442	kint	atirasjel	kodtoredek	H3857	2	la±âtu,	laʾâtu,	± helyére ʿ kell
 L07450	kint	elo_javitas	egyeb	H3862	2	לַהֲקִת הַנְּבִיאִים	לַהֲקַת הַנְּבִיאִים	korábbi lánc sorát írná át
 L07457	kint	zarojel	egyeb	H3865	4	(לוּדִי֯יםׅ;	(לוּדִיים);	
 L07459	kint	zarojel	egyeb	H3867	4	י׳ followed by אֶלֿ	י׳); followed by אֶל־	
-L07466	kint	zarojel	egyeb	H3868	4	|| (עִקְּשִׁים;	(|| עִקְּשִׁים);;	
-L07468	kint	zarojel	egyeb	H3868	4	|| (עשֶׁק,	(|| עשֶׁק),,	
+L07466	nyitott	hely_nem_talalhato	egyeb	H3868	4	|| (עִקְּשִׁים;	(|| עִקְּשִׁים);;	
+L07468	nyitott	hely_nem_talalhato	egyeb	H3868	4	|| (עשֶׁק,	(|| עשֶׁק),,	
 L07472	kint	atirasjel	kodtoredek	H3871	2	li±û	liʾû	± helyére ʿ kell
 L07473	kint	sefaria_a_mait	betucsere	H3871	2	לחה)	לאה)	
-L07477	kint	zarojel	egyeb	H3871	3	ׅ || (סֵפֶר,	(|| סֵפֶר),	
-L07484	kint	elo_javitas	egyeb	H3874	3	ׅ || (מַסֵּכָה הַנְּסוּכָה.	(|| מַסֵּכָה הַנְּסוּכָה).	korábbi lánc sorát írná át
+L07477	nyitott	hely_nem_talalhato	egyeb	H3871	3	ׅ || (סֵפֶר,	(|| סֵפֶר),	
+L07484	nyitott	hely_nem_talalhato	egyeb	H3874	3	ׅ || (מַסֵּכָה הַנְּסוּכָה.	(|| מַסֵּכָה הַנְּסוּכָה).	
 L07485	kint	elo_javitas	egyeb	H3874	4	וַּיָּ֫לָט פָּנָיוּ	וַיָּ֫לֶט פָּנָיו	korábbi lánc sorát írná át
 L07490	kint	elo_javitas	szorend	H3878	7	often ל׳ בְּנֵי(ֿ)	often בְּנֵי(־)ל׳	korábbi lánc sorát írná át
 L07491	kint	elo_javitas	szorend	H3878	7	ל׳ בְּנֵי(ֿ) with tribal	בְּנֵי(־)ל׳ with tribal	korábbi lánc sorát írná át
 L07505	kint	elo_javitas	egyeb	H3883	2	יַעֲלוּׅ,	יַעֲלוּ,	korábbi lánc sorát írná át
-L07507	kint	sefaria_a_mait	kotojel	H3884	6	שֶׁ	שֶׁ־ֶ	
 L07508	kint	zarojel	egyeb	H3884	6	אֲזַי	אֲזַי)	
 L07516	kint	zarojel	egyeb	H3885	8	1:13 בֵּין	1:13 (בֵּין	
 L07523	nyitott	nincs_megnezheto_vers	szorend	H3889	3	לֵזוּ לָזֶה, לָז,	לָז, לָזֶה, לֵזוּ,	a szócikknek nincs TAHOT-verse
@@ -1032,14 +1045,14 @@ L07659	kint	elo_javitas	egyeb	H3953	3	יְלֵַקּשׁוּ ׃	יְלַקֵּ֑�
 L07676	kint	elo_javitas	szorend	H3956	10	אֹכָ֑לֶת כְּאֵשׁ וּלְשׁוֺנוֺ י׳,	י׳, וּלְשׁוֺנוֺ כְּאֵשׁ אֹכָ֑לֶת׳,	korábbi lánc sorát írná át
 L07670	kint	elo_javitas	kotojel	H3956	6	אִישׁ לָשׁוֺן140:12,	אִישׁ לָשׁוֺן 140:12,	korábbi lánc sorát írná át
 L07673	kint	elo_javitas	betucsere	H3956	6	לָ׳ מַרְפֵּה 15:4;	מַרְפֵּא לָ׳ 15:4;	korábbi lánc sorát írná át
-L07671	kint	zarojel	egyeb	H3956	6	ׅ || (וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה;	(|| וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה);;	
+L07671	kint	zarojel	egyeb	H3956	6	ׅ || (וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה;	(|| וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה);	
 L07692	kint	sefaria_a_mait	egyeb	H3966	5	obs.,	vbs.,	
 L07698	kint	elo_javitas	rovidites_jel	H3966	6	׳עַדמֿ	עַד־מ׳	az 1. adag sorát írná át
 L07700	kint	elo_javitas	betucsere	H3966	6	חֲדָדָה,	חֲרָדָה,	az 1. adag sorát írná át
 L07701	kint	elo_javitas	szorend	H3966	6	עַד־מ׳ שִׁכֹּר וְהוּא,	וְהוּא שִׁכֹּר עַד־מ׳,	korábbi lánc sorát írná át
 L07707	mar_beirva	mar_beirva	betucsere	H3967	5	עִוִּים	עִזִּים	
 L07717	kint	elo_javitas	egyeb	H3968	2	הַמֵּאָהב	הַמֵּאָה	az 1. adag sorát írná át
-L07719	kint	zarojel	egyeb	H3971	10	ׅ || (קָלוֺן.	(|| קָלוֺן).	
+L07719	nyitott	hely_nem_talalhato	egyeb	H3971	10	ׅ || (קָלוֺן.	(|| קָלוֺן).	
 L07722	kint	elo_javitas	szorend	H3976	2	(בְּמ וּגְבָעוֺת ׳הָרִים בַּפֶּלֶס שָׁקַל);	(שָׁקַל בַּפֶּלֶס הָרִים וּגְבָעוֺת בְּמ׳);	korábbi lánc sorát írná át
 L07721	kint	zarojel	egyeb	H3976	2	שַׁחַק מ׳)	שַׁחַק מ׳	
 L07729	kint	zarojel	egyeb	H3982	2	[מַאֲמָר	[מַאֲמָר]	
@@ -1052,16 +1065,16 @@ L07763	kint	elo_javitas	szorend	H4019	2	ᵐ5 מ׳ בְּנֵי Μαγεβως,	�
 L07774	kint	elo_javitas	egyeb	H4033	2	מְגוּרָ ם	מְגוּרָם	korábbi lánc sorát írná át
 L07779	kint	elo_javitas	szorend	H4038	3	מ׳ אֶרֶץ land of one's kindred	אֶרֶץ מ׳ land of one's kindred	korábbi lánc sorát írná át
 L07785	kint	elo_javitas	szorend	H4043	2	מָגִנָּיו גַבֵּי עֲבִי י׳, 15:26;	י׳, עֲבִי גַבֵּי מָגִנָּיו 15:26;	korábbi lánc sorát írná át
-L07793	kint	elo_javitas	kotojel	H4054	2	so alsoשְׂדֵה מ׳	so also שְׂדֵה מ׳׳	korábbi lánc sorát írná át
 L07808	kint	elo_javitas	szorend	H4066	3	מ׳ אשׁת וָכָ֑עַם	אשׁת מ׳ וָכָ֑עַס	korábbi lánc sorát írná át
-L07816	kint	zarojel	egyeb	H4080	3	נשׂיא(יםׅ	נשׂיא(ים)ׅ	
+L07816	kint	zarojel	egyeb	H4080	3	נשׂיא(יםׅ	נשׂיא(ים)	
 L07850	kint	elo_javitas	egyeb	H4100	20	מַה־יַּעַנִךָ	מַה־יַּעַנְךָ	korábbi lánc sorát írná át
 L07857	kint	elo_javitas	szorend	H4100	29	וְעַל־מַה־וֶּה מַה־זֶּה לָדַעַת.	לָדַעַת מַה־זֶּה וְעַל־מַה־זֶּה.	korábbi lánc sorát írná át
 L07868	kint	elo_javitas	betucsere	H4110	2	וְאִישׂ	וְאִישׁ	korábbi lánc sorát írná át
 L07870	kint	elo_javitas	egyeb	H4115	2	בְּשֹׁעַר	בְּשַׁעַר	korábbi lánc sorát írná át
 L07883	kint	elo_javitas	egyeb	H4124	6	Jer 48:1, 230t. 48:2 + often;	Jer 48:1, 2 + 30t. Jer 48, + often;	korábbi lánc sorát írná át
 L07884	kint	elo_javitas	szorend	H4124	7	מ׳ שְׂדֵת	שְׂדֵה מ׳	korábbi lánc sorát írná át
-L07938	kint	elo_javitas	kotojel	H4159	4	compareאַנְשֵׁי מ׳	compare אַנְשֵׁי מ׳׳	korábbi lánc sorát írná át
+L07918	nyitott	hely_nem_talalhato	egyeb	H4139	11	ַמעַדְיָה.	מַעַדְיָה.	
+L07919	nyitott	hely_nem_talalhato	egyeb	H4141	2	֗֗֗ מוּסַף	מוּסַף	
 L07953	kint	elo_javitas	szorend	H4170	2	רֶשֶׁת חֲבָלִים, פַּח,),	פַּח, חֲבָלִים, רֶשֶׁת,),	korábbi lánc sorát írná át
 L07959	kint	elo_javitas	szorend	H4177	2	עַל־ראֹשׁ מ׳ ל׳א (עָלָה) יַעֲלֶה	מ׳ לֹא יַעֲלֶה (עָלָה) עַל־ראֹשׁ	korábbi lánc sorát írná át
 L08015	kint	zarojel	egyeb	H4200	2	Ol^l.c.	Ol^l.c.)	
@@ -1071,7 +1084,7 @@ L08043	kint	elo_javitas	szorend	H4217	5	מִמַּעֲרָב֑ מ׳ כִּרְח
 L08057	kint	elo_javitas	szorend	H4222	3	נְהָרוֺת יִמְחֲאו־כָ֑ף ׃י׳	י׳: נְהָרוֺת יִמְחֲאוּ־כָ֑ף	korábbi lánc sorát írná át
 L08078	kint	elo_javitas	szorend	H4242	3	מ וּבְלוֺא ׳בְּלוֺא־בֶסֶף	בְּלוֺא־כֶסֶף וּבְלוֺא מ׳	korábbi lánc sorát írná át
 L08097	kint	zarojel	szorend	H4260	2	((פניוׅ פיו חלק(ו) מֵחֲמָאֹת)	חלק(ו) מֵחֲמָאֹת פיו (פניו)	
-L08125	kint	elo_javitas	egyeb	H4272	3	ַפּאֲתֵי מוֺאָב);	פַּאֲתֵי מוֺאָב);	korábbi lánc sorát írná át
+L08125	nyitott	hely_nem_talalhato	egyeb	H4272	3	ַפּאֲתֵי מוֺאָב);	פַּאֲתֵי מוֺאָב);	
 L08140	kint	elo_javitas	szorend	H4283	2	ממ הזה ׳הדבר י׳ ויעשׂ את,	ויעשׂ י׳ את הדבר הזה ממ׳,	korábbi lánc sorát írná át
 L08142	kint	zarojel	egyeb	H4284	4	(לבׅ	(לב)	
 L08147	kint	elo_javitas	szorend	H4284	6	מ׳ חשׁב devise devices	חשׁב מ׳ devise devices	korábbi lánc sorát írná át
@@ -1089,25 +1102,33 @@ L08283	kint	zarojel	egyeb	H4390	3	(מָלֵאתָ)	(מָלֵאתָ
 L08301	kint	elo_javitas	egyeb	H4399	7	מְלָאכֶת (ה)עֲבֹדָה	מְלֶאכֶת (ה)עֲבֹדָה	korábbi lánc sorát írná át
 L08321	mar_beirva	mar_beirva	betucsere	H4417	2	הָעֲתָבָה	הָעֲרָבָה	
 L08320	kint	zarojel	egyeb	H4417	2	(ֿׅ יָם	יָם	
+L08336	nyitott	hely_nem_talalhato	egyeb	H4421	2	ׅ || (גִבּוֺרִים;	(|| גִבּוֺרִים);	
 L08329	tartalek	atfedes_ellentmondo	betucsere	H4421	2	׳סֵפֶד	׳סֵפֶר	L08328
-L08336	kint	zarojel	egyeb	H4421	2	ׅ || (גִבּוֺרִים;	(|| גִבּוֺרִים);	
 L08348	kint	elo_javitas	szorend	H4422	14	פָּסַח הִצִּיל, גָּנַן,).	גָּנַן, הִצִּיל, פָּסַח).	korábbi lánc sorát írná át
-L08369	tartalek	atfedes_ellentmondo	betucsere	H4428	10	מָשַׁךְ	מָשַׁחְ	L08368
 L08376	kint	zarojel	egyeb	H4428	12	Saul my	Saul (my	
 L08364	kint	elo_javitas	szorend	H4428	3	שׁלמה וגו׳ המלך) דוד;	דוד (שׁלמה וגו׳) המלך;	korábbi lánc sorát írná át
 L08377	kint	elo_javitas	egyeb	H4429	3	(מֶלָךְ מַלְכַיָּא	(מֶלֶךְ מַלְכַיָּא	korábbi lánc sorát írná át
 L08380	kint	elo_javitas	szorend	H4432	2	לַמּ׳ נתן	נתן לַמּ׳	korábbi lánc sorát írná át
 L08384	kint	elo_javitas	szorend	H4438	4	פָּרָס מַלְכוּת עַד־מְלֹח2Chr 36:20.	עַד־מְלֹךְ מַלְכוּת פָּרָס 2Chr 36:20.	korábbi lánc sorát írná át
-L08419	kint	zarojel	egyeb	H4475	7	מְשֶׁלֶמְיָה(וּׅ	מְשֶׁלֶמְיָה(וּ),ּׅ	
+L08419	kint	zarojel	egyeb	H4475	7	מְשֶׁלֶמְיָה(וּׅ	מְשֶׁלֶמְיָה(וּ),	
 L08426	kint	elo_javitas	egyeb	H4479	4	מִן־אִנוּן שְׁמָהָת	מַן־אִנוּן שְׁמָהָת	korábbi lánc sorát írná át
 L08428	kint	elo_javitas	egyeb	H4479	6	מִן־דִּי לָא יִפֵּל,	מַן־דִּי לָא יִפֵּל,	korábbi lánc sorát írná át
 L08429	kint	elo_javitas	egyeb	H4479	6	וּלְמִן דִּי יִצְבֵּא	וּלְמַן דִּי יִצְבֵּא	korábbi lánc sorát írná át
 L08483	kint	zarojel	egyeb	H4480	11	1:11 1:14	1:11 (1:14	
 L08499	kint	elo_javitas	szorend	H4480	14	י׳ מִגַּעֲרַת	מִגַּעֲרַת י׳	korábbi lánc sorát írná át
+L08504	nyitott	hely_nem_talalhato	szorend	H4480	20	מן אישׁ	אישׁ מן ֗֗֗	
+L08505	nyitott	hely_nem_talalhato	szorend	H4480	20	מן אנשׁים	אנשׁים מן ֗֗֗	
+L08506	nyitott	hely_nem_talalhato	szorend	H4480	20	֗֗֗ מִן אֶחָד	אֶחָד מִן ֗֗֗	
+L08507	nyitott	hely_nem_talalhato	szorend	H4480	20	֗֗֗ מִן אַחַד	אַחַד מִן ֗֗֗	
+L08508	nyitott	hely_nem_talalhato	szorend	H4480	20	֗֗֗ מִן מִי	מִי מִן ֗֗֗	
 L08512	kint	elo_javitas	szorend	H4480	21	פִּיו מִנְּשִׁיקוֺת ישׁקני	ישׁקני מִנְּשִׁיקוֺת פִּיו	korábbi lánc sorát írná át
+L08513	nyitott	hely_nem_talalhato	szorend	H4480	21	֗֗֗ מִקְצָת	מִקְצָת ֗֗֗	
 L08536	kint	elo_javitas	szorend	H4480	28	מאדם השׁמים ועד־עוף רמשׂ עד עד־בהמה	מאדם עד־בהמה עד רמשׂ ועד־עוף השׁמים	korábbi lánc sorát írná át
 L08547	kint	elo_javitas	szorend	H4480	32	גםֿ ויאהב מִלֵּאָה את־רחל,	ויאהב גם את־רחל מִלֵּאָה,	korábbi lánc sorát írná át
+L08567	nyitott	hely_nem_talalhato	egyeb	H4480	36	ַהמְעַט מִמְּךָ	הַמְעַט מִמְּךָ	
+L08568	nyitott	hely_nem_talalhato	egyeb	H4480	36	ַהמְעַט מִכֶּם	הַמְעַט מִכֶּם	
 L08575	kint	elo_javitas	szorend	H4480	38	י׳ מֵאַהֲבַת אֶתְכֶם	מֵאַהֲבַת י׳ אֶתְכֶם	korábbi lánc sorát írná át
+L08578	nyitott	hely_nem_talalhato	egyeb	H4480	39	ֵמרְאֹת	מֵרְאֹת	
 L08459	kint	elo_javitas	egyeb	H4480	6	מִזֶּהמִ֗֗֗וֶּה and ֗֗֗ מִפֹּה מִפֹּה	מִזֶּה . . . מִזֶּה and מִפֹּה . . . מִפֹּה	korábbi lánc sorát írná át
 L08620	kint	elo_javitas	egyeb	H4487	8	אֶת פּשְׁעִים).	אֶת־פֹּשְׁעִים).	korábbi lánc sorát írná át
 L08671	kint	elo_javitas	kotojel	H4520	2	שֵׁבֶט הַמְֿ׳	שֵׁבֶט הַמְ׳ְֿ׳	korábbi lánc sorát írná át
@@ -1123,15 +1144,17 @@ L08743	kint	elo_javitas	egyeb	H4579	2	כִּמְעֹתָיוּ	כִּמְעֹת�
 L08745	kint	zarojel	szorend	H4580	2	לַעַג לֹעֲגַי) לָֽעֲגוּ.	לָֽעֲגוּ לַעַג (לֹעֲגַי).	
 L08747	kint	zarojel	egyeb	H4581	3	עזז	עזז)	
 L08754	kint	zarojel	szorend	H4586	2	(Kt ᵐ5 המעינים,^B	(Kt המעינים), ᵐ5^B	
+L08758	nyitott	hely_nem_talalhato	egyeb	H4590	2	ַמעַזְיָה ַמעַזְיָהוּ,	מַעַזְיָה, מַעַזְיָהוּ,	
 L08759	kint	elo_javitas	szorend	H4591	3	מִשֶּׂה מִהְיוֺת הַבַּיִת אִס־יִמְעַט	אִם־יִמְעַט הַבַּיִת מִהְיוֺת מִשֶּׂה	korábbi lánc sorát írná át
-L08764	kint	elo_javitas	egyeb	H4592	8	ַהמְעַט קַחְתֵּךְ	הַמְעַט קַחְתֵּךְ	korábbi lánc sorát írná át
-L08765	kint	elo_javitas	egyeb	H4592	8	ַהמְעַט מִכֶּם כִּי הִבְדִּיל	הַמְעַט מִכֶּם כִּי הִבְדִּיל	korábbi lánc sorát írná át
-L08767	kint	elo_javitas	egyeb	H4592	8	ַהמְעַט לָנוּ	הַמְעַט לָנוּ	korábbi lánc sorát írná át
-L08768	kint	elo_javitas	egyeb	H4592	8	ַהמְעַט מִכֶּם הַלְאוֺת	הַמְעַט מִכֶּם הַלְאוֺת	korábbi lánc sorát írná át
-L08769	kint	elo_javitas	egyeb	H4592	8	ַהמְעַט מִמְּךָ	הַמְעַט מִמְּךָ	korábbi lánc sorát írná át
+L08764	nyitott	hely_nem_talalhato	egyeb	H4592	8	ַהמְעַט קַחְתֵּךְ	הַמְעַט קַחְתֵּךְ	
+L08765	nyitott	hely_nem_talalhato	egyeb	H4592	8	ַהמְעַט מִכֶּם כִּי הִבְדִּיל	הַמְעַט מִכֶּם כִּי הִבְדִּיל	
+L08766	nyitott	hely_nem_talalhato	egyeb	H4592	8	ַהמְעַט כִּי הֶעֱלִיתָנוּ	הַמְעַט כִּי הֶעֱלִיתָנוּ	
+L08767	nyitott	hely_nem_talalhato	egyeb	H4592	8	ַהמְעַט לָנוּ	הַמְעַט לָנוּ	
+L08768	nyitott	hely_nem_talalhato	egyeb	H4592	8	ַהמְעַט מִכֶּם הַלְאוֺת	הַמְעַט מִכֶּם הַלְאוֺת	
+L08769	nyitott	hely_nem_talalhato	egyeb	H4592	8	ַהמְעַט מִמְּךָ	הַמְעַט מִמְּךָ	
 L08780	kint	elo_javitas	szorend	H4602	2	הַמּ׳ בֵּיח	בֵּית הַמּ׳	korábbi lánc sorát írná át
 L08793	kint	elo_javitas	egyeb	H4605	11	היום הזִה	היום הזֶּה	korábbi lánc sorát írná át
-L08795	kint	elo_javitas	egyeb	H4605	13	ֹפּרְשֵׂי	ֹפֹּרְשֵׂי	korábbi lánc sorát írná át
+L08795	nyitott	hely_nem_talalhato	egyeb	H4605	13	ֹפּרְשֵׂי	ֹפֹּרְשֵׂי	
 L08797	mar_beirva	mar_beirva	betucsere	H4605	13	ויהפכחו	ויהפכהו	
 L08798	kint	elo_javitas	szorend	H4605	13	למ׳ ועשׂה פרי	ועשׂה פרי למ׳	korábbi lánc sorát írná át
 L08800	kint	elo_javitas	egyeb	H4605	14	שְׁאוֺל מָֽטָּה ׃),	שְׁאוֺל מָֽטָּה),	korábbi lánc sorát írná át
@@ -1149,6 +1172,7 @@ L08900	kint	elo_javitas	szorend	H4644	3	מַפֻּחַ מַפָּח,	מַפָּ�
 L08910	kint	elo_javitas	szorend	H4655	3	פְּלָיָה פְּלִי,	פְּלִי, פְּלָיָה	korábbi lánc sorát írná át
 L08911	kint	elo_javitas	szorend	H4655	4	לֶךְ פֶּ	פֶּלֶךְ	korábbi lánc sorát írná át
 L08913	kint	szakaszhatar	egyeb	H4659	1	miph	miph'al	a szomszéd szakaszban is áll: al
+L08946	kint	elo_javitas	szorend	H4672	32	נִתְפַּשְׂתְּ נִלְבַּדְתְּ,),	נִלְכַּדְתְּ, נִתְפַּשְׂתְְּּ,),	korábbi lánc sorát írná át
 L08948	kint	elo_javitas	szorend	H4672	33	נִמְצָא פֶּדְיְךָ מִמֶּנִּי	מִמֶּנִּי פֶּרְיְךָ נִמְצָא	korábbi lánc sorát írná át
 L08954	kint	elo_javitas	szorend	H4672	42	הָהָר לָנוּ יִמָצֵא לֹא	לֹא יִמָּצֵא לָנוּ הָהָר	korábbi lánc sorát írná át
 L08931	kint	elo_javitas	egyeb	H4672	8	אֶת־מֶלָךְ	אֶת־מֶלֶךְ	korábbi lánc sorát írná át
@@ -1158,12 +1182,11 @@ L08977	kint	elo_javitas	szorend	H4682	2	מ׳ אפה Gen 19:3	אפה מ׳ Gen 19:
 L08978	kint	elo_javitas	betucsere	H4682	2	מ׳ שׁסר 12:17	שׁמר מ׳ 12:17	korábbi lánc sorát írná át
 L08993	kint	elo_javitas	betucsere	H4686	5	כֵּית	בֵּית	az 1. adag sorát írná át
 L08998	kint	elo_javitas	szorend	H4687	5	+מִשְׁפָּטִים חֻקִּים,	+ חֻקִּים, מִשְׁפָּטִים,	korábbi lánc sorát írná át
-L08997	kint	zarojel	szorend	H4687	5	׳(ה)מ צוּה אשׁר)	׳אשׁר צוּה (ה)מ׳	
+L08997	kint	zarojel	szorend	H4687	5	׳(ה)מ צוּה אשׁר)	אשׁר צוּה (ה)מ׳	
 L09007	kint	elo_javitas	szorend	H4691	2	וּמ׳ צָרָה יוֺם Zeph 1:15;	יוֺם צָרָה וּמ׳ Zeph 1:15;	korábbi lánc sorát írná át
 L09011	kint	elo_javitas	egyeb	H4692	4	מ׳ ֯׃מְצָד	מְצָד	korábbi lánc sorát írná át
 L09024	kint	elo_javitas	szorend	H4697	2	עַל־דַגְלָיו נְחשֶׁת וּמִצְחַת	וּמִצְחַת נְחשֶׁת עַל־רַגְלָיו	korábbi lánc sorát írná át
 L09043	kint	zarojel	egyeb	H4714	6	מצרימ(הׅ	מצרימ(ה)	
-L09061	tartalek	atfedes_ellentmondo	kotojel	H4720	9	אֶתקּמִקְדְּשׁוֺ	אֶת־מִקְדְּשׁוֺֺ	L09060
 L09067	kint	elo_javitas	rovidites_jel	H4726	4	׳י,	י׳,	az 1. adag sorát írná át
 L09069	kint	zarojel	egyeb	H4727	2	[מִקָּח	[מִקָּח]	
 L09071	kint	elo_javitas	szorend	H4729	2	קְטֹרֶת מִקְטַר מִוְבֵּחַ	מִזְבֵּחַ מִקְטַר קְטֹרֶת	korábbi lánc sorát írná át
@@ -1182,6 +1205,7 @@ L09210	kint	elo_javitas	betucsere	H4818	2	בְּבוֺדֶ֑ךָ	כְּבוֺד�
 L09216	kint	elo_javitas	betucsere	H4818	2	בְּקוֺל	כְּקוֺל	az 1. adag sorát írná át
 L09208	kint	zarojel	egyeb	H4818	2	סוּס(יםׅ,	סוּס(ים),	
 L09226	kint	elo_javitas	betucsere	H4820	2	בָזָב	כָזָב	az 1. adag sorát írná át
+L09230	nyitott	hely_nem_talalhato	kodtoredek	H4828	2	֗֗֗ ריע,	ריע,	
 L09236	kint	elo_javitas	betucsere	H4829	2	שָׂמֵן	שָׁמֵן	korábbi lánc sorát írná át
 L09240	kint	elo_javitas	szorend	H4831	3	מַרְפֵּה מַרְפֵּא,	מַרְפֵּא, מַרְפֵּה	korábbi lánc sorát írná át
 L09241	kint	elo_javitas	szorend	H4832	2	מַרְפֵּה מַרְפֵּא,	מַרְפֵּא, מַרְפֵּה	korábbi lánc sorát írná át
@@ -1198,7 +1222,7 @@ L09337	kint	elo_javitas	szorend	H4899	5	commissioned by מְשִׁיחוֺ י׳, 
 L09364	kint	elo_javitas	betucsere	H4910	6	זּזְרֹעוֺ	וּזְרֹעוֺ	az 1. adag sorát írná át
 L09371	kint	zarojel	egyeb	H4915	2	[מָ֫שֶׁל	[מֹ֫שֶׁל]	
 L09374	mar_beirva	mar_beirva	rovidites_jel	H4916	5	׳בְּכָלמֿ	בְּכָל־מ׳	
-L09379	kint	zarojel	egyeb	H4920	2	מְשֶׁלֶיָ֫ה(וּׅ	מְשֶׁלֶמְיָ֫ה(וּ)ּׅ	
+L09379	kint	zarojel	egyeb	H4920	2	מְשֶׁלֶיָ֫ה(וּׅ	מְשֶׁלֶמְיָ֫ה(וּ)	
 L09407	kint	elo_javitas	szorend	H4939	2	מ וְחִנֵּה ׳לְמִשְׁפָּט וַיְקַו	וַיְקַו לְמִשְׁפָּט וְהִנֵּה מ׳	korábbi lánc sorát írná át
 L09414	kint	elo_javitas	szorend	H4940	9	תָאֲדָמָה מִשְׁפְּחֹת כֹּל	כֹּל מִשְׁפְּחֹת הָאֲדָמָה	korábbi lánc sorát írná át
 L09423	kint	elo_javitas	egyeb	H4941	10	לִא יקומו	לֹא יקומו	korábbi lánc sorát írná át
@@ -1206,7 +1230,7 @@ L09435	kint	elo_javitas	betucsere	H4948	2	אֵתן	אֵין	az 1. adag sorát í
 L09438	kint	elo_javitas	egyeb	H4952	2	מִשְׁרֵת עֲנָבִים	מִשְׁרַת עֲנָבִים	korábbi lánc sorát írná át
 L09449	kint	elo_javitas	kotojel	H4959	6	מְמַשֵּׁשׁ28:29 a	מְמַשֵּׁשׁ 28:29a	korábbi lánc sorát írná át
 L09473	kint	zarojel	szorend	H4981	3	מַתַּנְיָה(וּׅ מַתְּנַי, מַתָּנָה,	מַתָּנָה, מַתְּנַי, מַתַּנְיָה(וּ)	
-L09501	nyitott	nincs_megnezheto_vers	egyeb	H4984	44	וְנָָֽשְׂאוּ).	וְנָֽשְׂאוּּ).	a szócikknek nincs TAHOT-verse
+L09501	nyitott	nincs_megnezheto_vers	egyeb	H4984	44	וְנָָֽשְׂאוּ).	וְנָֽשְׂאוּ).	a szócikknek nincs TAHOT-verse
 L09483	kint	zarojel	egyeb	H4984	7	(אֶלֿׅ	(אֶל־)	
 L09507	kint	zarojel	egyeb	H4990	5	מַתִּתְיָה(וּׅ	מַתִּתְיָה(וּ)	
 L09528	kint	zarojel	egyeb	H5007	3	[נֶאָצָה	[נֶאָצָה]	
@@ -1256,7 +1280,7 @@ L09960	kint	elo_javitas	szorend	H5162	4	נ׳ לא, ||	לא נ׳, ||	korábbi lá
 L09972	kint	zarojel	egyeb	H5166	2	נחמיה(וׅ	נחמיה(ו)	
 L09974	kint	elo_javitas	szorend	H5169	3	נָחוּץ הַמֶּל֛ח דְּבַר	דְּבַר הַמֶּלֶךְ נָחוּץ	korábbi lánc sorát írná át
 L09977	kint	atirasjel	egyeb	H5169	4	na—îru,	naḥîru,	— helyére ḫ kell
-L09991	kint	zarojel	egyeb	H5175	2	[נָחַשׁ below;	[נָחַשׁ];;	
+L09991	kint	zarojel	egyeb	H5175	2	[נָחַשׁ below;	[נָחַשׁ];	
 L09993	kint	elo_javitas	betucsere	H5175	4	הַשְׁרָפִים	הַשְּׂרָפִים	korábbi lánc sorát írná át
 L09995	kint	elo_javitas	betucsere	H5175	4	הֲמַת	חֲמַת	az 1. adag sorát írná át
 L09998	mar_beirva	mar_beirva	betucsere	H5175	9	(compareלִנְיָתָן	(compareלִוְיָתָן	
@@ -1279,6 +1303,7 @@ L10111	kint	elo_javitas	egyeb	H5221	10	(|| רְקַּע בְּרַגְלְךָ;	
 L10133	kint	elo_javitas	egyeb	H5226	11	לְֹנכַח הַצּאֹן	לְנֹכַח הַצֹּאן	korábbi lánc sorát írná át
 L10134	kint	elo_javitas	egyeb	H5226	11	לְֹנכַח אִשְׁתּוֺ	לְנֹכַח אִשְׁתּוֺֺ	korábbi lánc sorát írná át
 L10131	nyitott	nincs_megnezheto_vers	egyeb	H5226	9	׃לְֹנכַח	לְנֹכַח:	a szócikknek nincs TAHOT-verse
+L10148	nyitott	hely_nem_talalhato	kotojel	H5234	6	ַהכֶּרֿ 31:32	הַכֶּר־ 31:32	
 L10151	kint	elo_javitas	szorend	H5234	7	מִשְׁפָּט הִטָּה),	הִטָּה מִשְׁפָּט),	korábbi lánc sorát írná át
 L10154	kint	zarojel	egyeb	H5235	2	[נֹ֫כֶר	[נֹ֫כֶר]	
 L10160	kint	elo_javitas	szorend	H5236	4	(ה)בְּנֵי נ׳	בְּנֵי (הַ)נ׳	korábbi lánc sorát írná át
@@ -1314,7 +1339,7 @@ L10399	kint	elo_javitas	kotojel	H5362	10	הַזְּעָקָה אֶתֿ	הַזְ�
 L10400	kint	elo_javitas	szorend	H5362	11	עַל־הָעִיר וַיַּקִּ֫פוּ ׃עַלֿ	עַל: וַיַּקִּ֫פוּ עַל־הָעִיר	korábbi lánc sorát írná át
 L10435	kint	elo_javitas	kotojel	H5397	5	כָּל נְשָׁמָה	כָּל־נְשָׁמָה	korábbi lánc sorát írná át
 L10437	kint	elo_javitas	rovidites_jel	H5397	6	׳נ אָדָם	נ׳ אָדָם	az 1. adag sorát írná át
-L10441	kint	zarojel	rovidites_jel	H5399	3	׳(נ חִשְׁקִיׅ;	׳(נ׳ חִשְׁקִי);ׅ;	
+L10441	kint	zarojel	rovidites_jel	H5399	3	׳(נ חִשְׁקִיׅ;	(נ׳ חִשְׁקִי);	
 L10465	kint	elo_javitas	egyeb	H5405	4	יַנָָּֽתְשׁוּ מַיּם	יִנָּֽתְשׁוּ מַיִם	korábbi lánc sorát írná át
 L10468	kint	zarojel	egyeb	H5408	2	[נָתַח	[נָתַח]	
 L10474	kint	zarojel	egyeb	H5413	2	[נָתַךְ	[נָתַךְ]	
@@ -1335,7 +1360,8 @@ L10547	kint	zarojel	egyeb	H5414	61	Ges^§ 53a)	(Ges^§ 53u)
 L10485	kint	elo_javitas	egyeb	H5414	7	חֵיֶלֶ֑ךָ	חֵילֶ֑ךָ	korábbi lánc sorát írná át
 L10566	kint	zarojel	egyeb	H5422	13	passive Ges^§	passive (Ges^§	
 L10574	kint	elo_javitas	szorend	H5428	3	הָאֲדָמָה וְנ׳ ׳אֶתיִֿשׂ מֵעַל	וְנ׳ אֶת־יִשׂ׳ מֵעַל הָאֲדָמָה	korábbi lánc sorát írná át
-L10618	kint	elo_javitas	egyeb	H5442	2	ִסבְכֵי הַיַּעַר	סִבְכֵי הַיַּעַר	korábbi lánc sorát írná át
+L10616	nyitott	hely_nem_talalhato	egyeb	H5441	2	ִבּסֲבָךְ־עֵץ	בִּסֲבָךְ־עֵץ	
+L10618	nyitott	hely_nem_talalhato	egyeb	H5442	2	ִסבְכֵי הַיַּעַר	סִבְכֵי הַיַּעַר	
 L10620	kint	zarojel	egyeb	H5443	3	(four	four	
 L10624	mar_beirva	mar_beirva	betucsere	H5445	5	וְיִסְתַּכֵּל	וְיִסְתַּבֵּל	
 L10684	kint	elo_javitas	egyeb	H5475	4	סוֺדִ׳	סוֺדִי	korábbi lánc sorát írná át
@@ -1391,6 +1417,7 @@ L11136	kint	elo_javitas	rovidites_jel	H5680	7	וגו, ׳וְעִבְרִים	ו�
 L11145	kint	elo_javitas	egyeb	H5690	2	שִׁיר עֲגָבֹים	שִׁיר עֲגָבִים	korábbi lánc sorát írná át
 L11149	kint	elo_javitas	betucsere	H5692	2	כְּלִי	בְּלִי	az 1. adag sorát írná át
 L11152	kint	elo_javitas	betucsere	H5694	2	נֶזֶן	נֶזֶם	az 1. adag sorát írná át
+L11156	kint	elo_javitas	szorend	H5695	2	(ע׳ שֹׁמְרוֺן עגְלֵךְ,),	(עֶגְלֵךְ, ע׳ שֹׁמְרוֺןְ,),	korábbi lánc sorát írná át
 L11164	kint	atirasjel	kodtoredek	H5700	4	±A³lân,	ʿAjlân,	³ helyére ǧ kell
 L11166	kint	elo_javitas	szorend	H5700	5	ע׳ עֵין	עֵין ע׳	korábbi lánc sorát írná át
 L11167	kint	elo_javitas	egyeb	H5701	3	נַפְשַׁי	נַפְשִׁי	korábbi lánc sorát írná át
@@ -1409,13 +1436,12 @@ L11242	kint	zarojel	egyeb	H5706	2	father i.e.	father (i.e.
 L11243	kint	zarojel	egyeb	H5707	5	(בֵּין	(בֵּין)	
 L11245	kint	zarojel	egyeb	H5709	2	עָבַר,	עָבַר),	
 L11271	kint	elo_javitas	szorend	H5715	5	ע׳ שׁוּשַׁן עַלֿ	עַל־שׁוּשַׁן ע׳ֿ	korábbi lánc sorát írná át
-L11272	kint	elo_javitas	kotojel	H5715	5	אֶלשֹֿׁשַׁנּ֑ים ע׳	אֶל־שֹׁשַׁנִּ֑ים ע׳׳	korábbi lánc sorát írná át
 L11274	kint	zarojel	kodtoredek	H5715	5	III.[[עֵדָה].	III. [עֵדָה].	
 L11280	kint	zarojel	egyeb	H5718	2	עֲדָיָ֫ה(וּׅ	עֲדָיָ֫ה(וּ)	
 L11284	kint	zarojel	egyeb	H5723	4	עִדּוֺ(אׅ	עִדּוֺ(א)	
 L11285	kint	zarojel	egyeb	H5723	5	עֲדָיָה(וׅ	עֲדָיָה(וּ)	
 L11288	kint	elo_javitas	szorend	H5725	2	ע׳ מְעָרַת	מְעָרַת ע׳	korábbi lánc sorát írná át
-L11300	kint	zarojel	szorend	H5730	2	|| כֵּיתֶ֑ךָ (דֶּשֶׁן.	(|| דֶּשֶׁן בֵּיתֶ֑ךָ).	
+L11300	nyitott	hely_nem_talalhato	szorend	H5730	2	|| כֵּיתֶ֑ךָ (דֶּשֶׁן.	(|| דֶּשֶׁן בֵּיתֶ֑ךָ).	
 L11311	kint	elo_javitas	kotojel	H5736	3	הָעֹדְפִים עַלֿ	הָעֹדְפִים עַל־	korábbi lánc sorát írná át
 L11327	kint	zarojel	egyeb	H5747	2	(Ωγ	Ωγ	
 L11333	kint	zarojel	egyeb	H5749	5	ἀνωρθώθημεν.	ἀνωρθώθημεν).	
@@ -1435,11 +1461,12 @@ L11401	kint	zarojel	egyeb	H5774	5	Po`1.); י׳	י׳
 L11406	kint	elo_javitas	szorend	H5775	5	יִם רַגְלָ֑ אַרְבַּע אֲשֶׁר־לוֺ ׳שׁ ׳הָע	שׁ׳ הָע׳ אֲשֶׁר־לוֺ אַרְבַּע רַגְלָ֑יִם	korábbi lánc sorát írná át
 L11429	kint	elo_javitas	szorend	H5791	4	(צֶדֶק מִשְׁפָּט,)	(מִשְׁפָּט, צֶדֶק)	korábbi lánc sorát írná át
 L11430	kint	elo_javitas	egyeb	H5794	2	(|| אֲדֹנִים קָשֶׁה, of people	(|| אֲדֹנִים קָשֶׁה), of people	korábbi lánc sorát írná át
+L11434	kint	elo_javitas	szorend	H5795	12	שְׂעִיר ע׳ חַטָּאת,	חַטָּאת, שְׂעִיר ע׳,	korábbi lánc sorát írná át
 L11460	kint	elo_javitas	kotojel	H5810	3	וַתָּ֫עָז יָדוֺ עַלֿ	וַתָּ֫עָז יָדוֺ עַל־	korábbi lánc sorát írná át
 L11476	kint	zarojel	egyeb	H5826	6	against,	against),	
 L11486	kint	elo_javitas	szorend	H5835	3	הַתַּחְתּוֺנָה הָע׳	הָע׳ הַתַּחְתּוֺנָה	korábbi lánc sorát írná át
 L11521	kint	elo_javitas	szorend	H5844	4	קִנְאָה כַּמְעִיל וַיַּעַטַ י׳,	י׳, וַיַּעַט כַּמְעִיל קִנְאָה	korábbi lánc sorát írná át
-L11522	kint	zarojel	szorend	H5844	4	|| כַּשַּׁלְמָה׳ע אֿוֺר (לָבַשׁ,	ע׳ אוֺר כַּשַּׂלְמָה (|| לָבַשׁ),,	
+L11522	nyitott	hely_nem_talalhato	szorend	H5844	4	|| כַּשַּׁלְמָה׳ע אֿוֺר (לָבַשׁ,	ע׳ אוֺר כַּשַּׂלְמָה (|| לָבַשׁ),,	
 L11535	kint	elo_javitas	rovidites_jel	H5848	5	יַ׳שִֿׁית חָמָס לָ֑מוֺ	יַע׳־שִׁית חָמָס לָ֑מוֺ	korábbi lánc sorát írná át
 L11547	kint	elo_javitas	egyeb	H5850	5	אַשֶׁת חַיִל	אֵשֶׁת חַיִל	korábbi lánc sorát írná át
 L11546	kint	zarojel	egyeb	H5850	5	כְּבוֺדִי	כְּבוֺדִי),	
@@ -1455,6 +1482,7 @@ L11612	kint	zarojel	egyeb	H5880	2	(בַּרְנֵעַׅ	(בַּרְנֵעַ)
 L11616	kint	elo_javitas	betucsere	H5890	2	עשֵֹׁה שַׁחַר	עֹשֵׂה שַׁחַר	korábbi lánc sorát írná át
 L11622	kint	elo_javitas	egyeb	H5892	11	עֶרֵי מִסְכְּנוֺת	עָרֵי מִסְכְּנוֺת	korábbi lánc sorát írná át
 L11630	kint	elo_javitas	szorend	H5892	15	הַהֻלָּלה הָע׳Ezek 26:17,	הָע׳ הַהֻלָּלָה Ezek 26:17,	korábbi lánc sorát írná át
+L11620	nyitott	hely_nem_talalhato	rovidites_jel	H5892	7	ְ׳ דְּלָתַיִם וּבְרִיחַ	ע׳ דְּלָתַיִם וּבְרִיחַ	
 L11636	kint	zarojel	egyeb	H5895	2	עֲיָרִם),	עֲיָרִם	
 L11638	kint	zarojel	egyeb	H5903	5	עֵירֻמִּים)	עֵירֻמִּים	
 L11640	kint	elo_javitas	betucsere	H5906	4	see עַ׳	see עַי	korábbi lánc sorát írná át
@@ -1476,25 +1504,26 @@ L11826	mar_beirva	mar_beirva	betucsere	H5930	3	הַכֹּקֶר	הַבֹּקֶר
 L11866	kint	elo_javitas	betucsere	H5953	8	עֲלִלוֺר	עֲלִלוֺת	az 1. adag sorát írná át
 L11922	kint	elo_javitas	szorend	H5973	25	מֵעִמָּ֑ךְ שֹׁאֵל י׳ מה,	מה י׳ שֹׁאֵל מֵעִמָּ֑ךְ,	korábbi lánc sorát írná át
 L11926	kint	elo_javitas	egyeb	H5973	25	יוֺסֵָף	יוֺסֵף	korábbi lánc sorát írná át
-L11931	tartalek	atfedes_ellentmondo	rovidites_jel	H5973	29	׳שׁלום,	׳שׁלום ... מעם י׳,	L11930
 L11939	kint	zarojel	szorend	H5975	8	י (לְשָֽׁרְתוֺׅ׳לִפְנֵי	לִפְנֵי י׳ (לְשָֽׁרְתוֺ)	
 L11976	kint	zarojel	szorend	H5999	5	ע׳ עָמֵל שְׁהוּא) שֶׁאֲנִי	ע׳ שֶׁאֲנִי (שְׁהוּא) עָמֵל	
 L12010	kint	elo_javitas	kotojel	H6030	10	אָמַר אֶלֿ	אָמַר אֶל־	korábbi lánc sorát írná át
+L12055	nyitott	hely_nem_talalhato	egyeb	H6057	2	֗֗֗ עֶנֶף	עֶנֶף	
 L12077	kint	elo_javitas	szorend	H6081	6	לְע׳ בֵּית	בֵּית לְע׳	korábbi lánc sorát írná át
 L12079	kint	zarojel	egyeb	H6082	2	|| (צְבִיׅ	(|| צְבִי)	
+L12092	nyitott	hely_nem_talalhato	egyeb	H6086	2	ֵעצְךָ	עֵצְךָ	
 L12098	kint	elo_javitas	egyeb	H6086	4	כָּל־עַץ עָבֹת	כָּל־עֵץ עָבֹת	korábbi lánc sorát írná át
 L12105	kint	zarojel	szorend	H6086	6	(אַלְגּ לְמֻגִּים ׅ׳עֲצֵי,	עֲצֵי אַלְמֻגִּים (אַלְגּ׳),	
 L12107	kint	elo_javitas	betucsere	H6086	8	מַתְצֵב	מַחְצֵב	az 1. adag sorát írná át
 L12113	kint	elo_javitas	betucsere	H6086	9	תָּלָח	תָּלָה	az 1. adag sorát írná át
 L12111	kint	zarojel	egyeb	H6086	9	חֲנִית(וֺׅ	חֲנִית(וֺ)	
 L12134	kint	zarojel	egyeb	H6091	2	(כֶּסֶף),	(כֶּסֶף,	
-L12137	tartalek	atfedes_ellentmondo	betucsere	H6092	2	תִּנְנּ֑שֹׁוּ	תִּנְגֹּ֑שׂוּּ	L12138
 L12170	kint	elo_javitas	egyeb	H6106	4	עֶצָם מֵעֲצָמַי	עֶצֶם מֵעֲצָמַי	korábbi lánc sorát írná át
 L12191	kint	elo_javitas	szorend	H6113	6	נֶעְצָר 1Sam 21:8 + י׳ לִפְחנֵי	נֶעְצָר לִפְנֵי י׳ 1Sam 21:8	korábbi lánc sorát írná át
 L12196	kint	elo_javitas	szorend	H6117	3	יַעֲקֹב עָקוֺב בָּל־אָח	כָּל־אָח עָקוֺב יַעְקֹב	korábbi lánc sorát írná át
 L12198	kint	elo_javitas	betucsere	H6117	3	יַהֲלֹח	יַהֲלֹךְ	az 1. adag sorát írná át
 L12200	tartalek	atfedes_ellentmondo	szorend	H6118	6	י (וְ)יִרְאַת עֲנָוָה ׳עֵקֶב וגו ׳עשֶׁר.	עֵקֶב עֲנָוָה (וְ)יִרְאַת י׳ עשֶׁר וגו׳.	L12201
 L12208	kint	elo_javitas	szorend	H6119	4	הַצּאֹן בְּעִקְבֵי צְאִי־לָח,	צְאִי־לָךְ בְּעִקְבֵי הַצֹּאן,	korábbi lánc sorát írná át
+L12211	nyitott	hely_nem_talalhato	betucsere	H6119	4	ֵהרְפוּ	חֵרְפוּ	
 L12217	kint	elo_javitas	szorend	H6122	2	בְע׳ עָשָׂה זְיֵהוּא.	וְיֵהוּא עָשָׂה בְע׳.	korábbi lánc sorát írná át
 L12220	kint	zarojel	egyeb	H6129	2	Draco;	Draco);	
 L12250	kint	elo_javitas	szorend	H6152	3	ע׳ מַלְכֵי בַּמִּדְבָּר הַשֹּׁכְנִים	מַלְכֵי ע׳ הַשֹּׁכְנִים בַּמִּדְבָּר	korábbi lánc sorát írná át
@@ -1506,7 +1535,7 @@ L12347	kint	zarojel	egyeb	H6213	7	Hiph`il 1.). (3)	(3)
 L12378	kint	elo_javitas	szorend	H6231	4	ע׳ גָּזֵל (וְ)עשֶׁק גָזַל	ע׳ עשֶׁק (וְ)גָזַל גָּזֵל	korábbi lánc sorát írná át
 L12382	kint	zarojel	egyeb	H6234	2	[compare	(compare	
 L12398	kint	elo_javitas	betucsere	H6238	4	הוֺנַיִח	הוֺנַיִךְ	az 1. adag sorát írná át
-L12430	kint	zarojel	szorend	H6244	3	בִּטְנִי נַפְשִׁי,;	נַפְשִׁי, בִּטְנִי);,;	
+L12430	kint	zarojel	szorend	H6244	3	בִּטְנִי נַפְשִׁי,;	נַפְשִׁי, בִּטְנִי);	
 L12432	kint	zarojel	egyeb	H6246	2	a);	a;	
 L12438	kint	elo_javitas	kotojel	H6251	2	צאֶֹ נ֑ךָ	צֹאנֶ֑ךָ	korábbi lánc sorát írná át
 L12442	kint	zarojel	egyeb	H6253	2	בעל(יםׅ,	בעל(ים),	
@@ -1532,7 +1561,7 @@ L12532	kint	elo_javitas	szorend	H6310	8	כּוֺ אֲדַכֵּר אֶל־פֶּ
 L12550	kint	elo_javitas	szorend	H6312	2	פֻּוָּה פּוּאָה,	פּוּאָה, פֻּוָּה	korábbi lánc sorát írná át
 L12555	kint	elo_javitas	szorend	H6320	2	עֵינֶוהָ בֵּפּ׳ וַתָּשֶׂם	וַתָּשֶׂם בַּפּ׳ עֵינֶיהָ	korábbi lánc sorát írná át
 L12560	kint	elo_javitas	szorend	H6323	4	see פּוּנִי פִּנָּה, see פּוּאָה. above	see פִּנָּה. פּוּנִי, see פּוּאָה above.	korábbi lánc sorát írná át
-L12563	kint	zarojel	egyeb	H6327	9	שׁמ(הׅ	שָׁמָּ(ה)ׅ	
+L12563	kint	zarojel	egyeb	H6327	9	שׁמ(הׅ	שָׁמָּ(ה)	
 L12581	kint	elo_javitas	szorend	H6331	23	פָּרָה פַּר = Biblical Hebrew;	פַּר, פָּרָה = Biblical Hebrew;	korábbi lánc sorát írná át
 L12587	kint	elo_javitas	egyeb	H6340	4	לִפִי שְׁאוֺל.	לְפִי שְׁאוֺל.	korábbi lánc sorát írná át
 L12625	kint	zarojel	szorend	H6367	2	ה ׳מִמִּי,)	מִפִּי ה׳,	
@@ -1550,7 +1579,7 @@ L12721	kint	elo_javitas	szorend	H6440	8	פ׳ הֵרִים ׳׃י Ezra 9:6,	הֵ�
 L12803	kint	elo_javitas	szorend	H6465	3	(בַּעַל פ׳ פ׳, בֵּית and references;	(בַּעַל פ׳, בֵּית פ׳ and references;	korábbi lánc sorát írná át
 L12815	kint	elo_javitas	betucsere	H6471	8	מ׳ חֲמִישִׁית	פ׳ חֲמִישִׁית	korábbi lánc sorát írná át
 L12824	kint	elo_javitas	szorend	H6472	2	פ׳ צָֽפְנַת.	צָֽפְנַת פ׳.	korábbi lánc sorát írná át
-L12850	kint	zarojel	szorend	H6486	4	פְּקֻדָּתָם עֵת(שְׁנַתׅ	עֵת (שְׁנַת) פְּקֻדָּתָםׅ	
+L12850	kint	zarojel	szorend	H6486	4	פְּקֻדָּתָם עֵת(שְׁנַתׅ	עֵת (שְׁנַת) פְּקֻדָּתָם	
 L12857	kint	atirasjel	egyeb	H6492	2	Pa‡a—a	Paḳaḥa	— helyére ḫ kell
 L12862	kint	elo_javitas	kotojel	H6499	2	פ׳ אֶחָד ב׳בֿ׳	פ׳ אֶחָד ב׳ ב׳	korábbi lánc sorát írná át
 L12874	kint	sefaria_a_mait	egyeb	H6509	2	xii	xli	
@@ -1684,13 +1713,14 @@ L14359	kint	zarojel	egyeb	H7211	4	5:5, Ρηχα,	5:5 (Ρηχα,
 L14384	kint	elo_javitas	egyeb	H7218	13	בַּית־אָב	בֵּית־אָב	korábbi lánc sorát írná át
 L14386	kint	elo_javitas	szorend	H7218	13	(הָ)אָבוֺת ר׳ 8:10,	ר׳ (הָ)אָבוֺת 8:10,	korábbi lánc sorát írná át
 L14392	kint	elo_javitas	betucsere	H7218	16	תֵּכֵל	תֵּבֵל	az 1. adag sorát írná át
-L14394	kint	zarojel	betucsere	H7218	17	כשׂמ(יםׅ,	בשׂמ(ים),ׅ,	
+L14394	kint	zarojel	betucsere	H7218	17	כשׂמ(יםׅ,	בשׂמ(ים),	
 L14400	kint	elo_javitas	szorend	H7218	21	בְּר׳ גְּמֻלְךָ יָשׁוּב	גְּמֻלְךָ יָשׁוּב בְּר׳	korábbi lánc sorát írná át
 L14408	kint	elo_javitas	szorend	H7219	3	כָּראֹשׁ מִשְׁפָּטוּפָּרַח	וּפָרַח כָּראֹשׁ מִשְׁפָּט	korábbi lánc sorát írná át
 L14412	tartalek	atfedes_ellentmondo	egyeb	H7220	3	מָגוֺג)נְשִׁיא	מָגוֺג)נְשִׂיא	L14411
 L14413	kint	elo_javitas	kotojel	H7221	2	רִאשֹׁתֵי כֶם	רִאשֹׁתֵיכֶם	korábbi lánc sorát írná át
 L14415	kint	elo_javitas	kotojel	H7223	4	כָּעֵת הָ ר׳	כָּעֵת הָר׳	korábbi lánc sorát írná át
 L14419	kint	elo_javitas	kotojel	H7223	7	הַמַּכָּה הָ ר׳	הַמַּכָּה הָר׳	korábbi lánc sorát írná át
+L14449	nyitott	hely_nem_talalhato	egyeb	H7227	10	ָרב 18:15	ָרָב 18:15	
 L14491	kint	elo_javitas	egyeb	H7235	22	(לְהַרְבֵּה (מְאֹדׅ)	לְהַרְבֵּה (מְאֹד)	korábbi lánc sorát írná át
 L14494	kint	zarojel	egyeb	H7235	26	רִבּוֺ(אׅ, רַבָּה,,	רִבּוֺ(א), רַבָּה,	
 L14500	kint	zarojel	egyeb	H7239	2	רִבּוּ(תׅ,	רִבּוּ(ת),	
@@ -1703,7 +1733,8 @@ L14612	kint	sefaria_a_mait	egyeb	H7286	3	accusative	according to
 L14622	kint	elo_javitas	kotojel	H7291	3	יִרְ דְָּפֶ֑ךָ	יִרְדְּפֶ֑ךָ	korábbi lánc sorát írná át
 L14627	kint	elo_javitas	kotojel	H7291	8	אֶתקַֿשׁ יָבֵשׁ	אֶת־קַשׁ יָבֵשׁ	korábbi lánc sorát írná át
 L14643	kint	elo_javitas	szorend	H7297	5	וְאַל־תִּרְהוּ אַל־תִּפְתֲדוּ	אַל־תִּפְחֲדוּ וְאַל־תִּרְהוּ	korábbi lánc sorát írná át
-L14646	kint	zarojel	egyeb	H7297	5	ִתּרְאוּ; (יָרֵאׅ;	תִּרְאוּ (יָרֵא);	
+L14645	nyitott	hely_nem_talalhato	egyeb	H7297	5	ִתּרְהוּ,	תִּרְהוּ,	
+L14646	nyitott	hely_nem_talalhato	egyeb	H7297	5	ִתּרְאוּ; (יָרֵאׅ;	תִּרְאוּ (יָרֵא);	
 L14658	kint	elo_javitas	szorend	H7301	7	זְבָחִים חֵלֶב י׳,	י׳ חֵלֶב זְבָחִים,	korábbi lánc sorát írná át
 L14662	kint	elo_javitas	betucsere	H7304	4	בֵּות).	בֵּית).	az 1. adag sorát írná át
 L14670	kint	elo_javitas	szorend	H7307	18	ר׳ עוֺד קָמָה לֹא	לֹא קָמָה עוֺד ר׳	korábbi lánc sorát írná át
@@ -1713,6 +1744,7 @@ L14679	kint	elo_javitas	kotojel	H7307	25	עַל־אֱלִישָׁע2Kin 2:15,	ע�
 L14692	kint	elo_javitas	szorend	H7307	43	י׳ על רוּחַ וַתְּהִי	וַתְּהִי על רוּחַ י׳	korábbi lánc sorát írná át
 L14667	kint	elo_javitas	egyeb	H7307	7	מֵרוּח אַפּוֺ	מֵרוּחַ אַפּוֺ	korábbi lánc sorát írná át
 L14702	kint	elo_javitas	szorend	H7311	20	י׳ שֵׁם	שֵׁם י׳	korábbi lánc sorát írná át
+L14700	kint	elo_javitas	szorend	H7311	5	וְנִשָׂא רָם י׳,	י׳, רָם וְנִשָּׂא׳,	korábbi lánc sorát írná át
 L14732	kint	elo_javitas	egyeb	H7323	8	הָרָצִין (הָעָםׅ 11:13	הָרָצִין (הָ)עָם 11:13	korábbi lánc sorát írná át
 L14752	kint	zarojel	egyeb	H7338	2	[masculine] not	[masculine] [not	
 L14759	kint	zarojel	egyeb	H7345	2	רְחַבְיָ֫ה(וּׅ	רְחַבְיָ֫ה(וּ)	
@@ -1734,6 +1766,7 @@ L14946	kint	elo_javitas	szorend	H7442	7	(+רִנָּהפָּצַךְ);	(+פָּ�
 L14964	kint	elo_javitas	szorend	H7448	5	עַמִּים׳ר עַל־לְחָיֵי י׳, שֵׁם	י׳, שֵׁם י׳: ר׳ עַל־לְחָיֵי עַמִּים	korábbi lánc sorát írná át
 L14984	kint	elo_javitas	egyeb	H7453	3	רִעֲךָ	רֵעֲךָ	korábbi lánc sorát írná át
 L15009	mar_beirva	mar_beirva	betucsere	H7462	9	חָרָצִים;	הָרָצִים;	
+L15038	nyitott	hely_nem_talalhato	egyeb	H7486	2	ַרעַמְסֵס	רַעַמְסֵס	
 L15052	kint	elo_javitas	betucsere	H7489	11	לְבָכָם	לְבָבָם	az 1. adag sorát írná át
 L15061	kint	elo_javitas	szorend	H7489	20	הִתְמוֺטְטָה מוֺט תִתְפּוֺרְרָה, פּוֺר);	פּוֺר הִתְפּוֺרְרָה, מוֺט הִתְמוֺטְטָה);	korábbi lánc sorát írná át
 L15073	kint	elo_javitas	egyeb	H7495	17	רַפּאֹ יְרַפֵּא	רַפֹּא יְרַפֵּא	korábbi lánc sorát írná át
@@ -1769,10 +1802,11 @@ L15330	kint	elo_javitas	szorend	H7622	4	י׳ הֵשִׁיב, שׁוּב, subject [
 L15347	kint	zarojel	egyeb	H7626	8	(Psa	Psa	
 L15363	kint	elo_javitas	kotojel	H7628	3	48:46;וַאֲשֶׁר	48:46; וַאֲשֶׁר	korábbi lánc sorát írná át
 L15383	kint	elo_javitas	szorend	H7639	5	צַמִּים פַּךְ, רֶשֶׁת,).	רֶשֶׁת, פַּח, צַמִּים,).	korábbi lánc sorát írná át
-L15388	kint	zarojel	egyeb	H7645	2	שְׁבַנְיָה(וּׅ	שְׁבַנְיָה(וּ)ּׅ	
+L15386	nyitott	hely_nem_talalhato	egyeb	H7643	2	ִשׂבְמָה	ִשִׂבְמָה	
+L15388	kint	zarojel	egyeb	H7645	2	שְׁבַנְיָה(וּׅ	שְׁבַנְיָה(וּ)	
 L15397	kint	elo_javitas	szorend	H7646	19	חַסְדֶּ֑ךָ שַׂבְּעֵנִי י׳,	י׳, שַׂבְּעֵנוּ חַסְדֶּ֑ךָ׳,	korábbi lánc sorát írná át
 L15405	kint	elo_javitas	kotojel	H7648	3	שׂ׳ אָכַלכְּ֗֗֗נַפְשְׁךָ	אָכַל … כְּנַפְשְׁךָ שׂ׳ָ	korábbi lánc sorát írná át
-L15404	kint	zarojel	egyeb	H7648	3	(לֶחֶםׅ לָשׂ׳	(לֶחֶם) לָשׂ׳׳	
+L15404	kint	zarojel	egyeb	H7648	3	(לֶחֶםׅ לָשׂ׳	(לֶחֶם) לָשׂ׳	
 L15433	kint	zarojel	egyeb	H7650	11	בְּךָ,	בְּךָ),	
 L15428	kint	elo_javitas	betucsere	H7650	6	כְּלֹא	בְּלֹא	az 1. adag sorát írná át
 L15431	kint	zarojel	egyeb	H7650	8	בִבְרִית,	בִבְרִית),	
@@ -1786,6 +1820,8 @@ L15485	kint	elo_javitas	szorend	H7676	6	(ה)שׁ׳ שׁמר	שׁמר (ה)שׁ׳	ko
 L15486	kint	elo_javitas	szorend	H7676	6	י׳ קדושׁ קָדְשִׁי, יוֺם: 58:13	יוֺם קָדְשִׁי, קדושׁ י׳ 58:13	korábbi lánc sorát írná át
 L15487	kint	elo_javitas	szorend	H7676	7	ליהוה שׁ׳ קדשׁ	שׁ׳ קדשׁ ליהוה	korábbi lánc sorát írná át
 L15505	kint	elo_javitas	egyeb	H7688	2	אֵלָיךָ יִתְבּוֺנָ֫נוּ;	אֵלֶיךָ יִתְבּוֺנָ֫נוּ;	korábbi lánc sorát írná át
+L15514	nyitott	hely_nem_talalhato	egyeb	H7694	3	ֵשׁגְלָתָךְ	ֵשֵׁגְלָתָךְְ	
+L15515	nyitott	hely_nem_talalhato	egyeb	H7694	3	ֵשׁגְלָתֵהּ	ֵשֵׁגְלָתֵהּּ	
 L15517	kint	elo_javitas	szorend	H7696	3	וּמִתְנַבֵּא מ ׳כָּל־אִישׁ	כָּל־אִישׁ מ׳ וּמִתְנַבֵּא	korábbi lánc sorát írná át
 L15518	kint	elo_javitas	szorend	H7697	2	בְּשׁ׳ הִכָּה	הִכָּה בְּשׁ׳	korábbi lánc sorát írná át
 L15526	kint	elo_javitas	szorend	H7701	3	וָשׁ׳ כָּזָב	כָּזָב וָשׁ׳	korábbi lánc sorát írná át
@@ -1798,34 +1834,35 @@ L15574	kint	zarojel	szorend	H7716	3	(+ חֲמוֺר שׁוֺר,,	(+ שׁוֺר, �
 L15589	kint	elo_javitas	szorend	H7723	8	שׁ׳ מְרתי	מְתֵי שׁ׳	korábbi lánc sorát írná át
 L15616	kint	elo_javitas	szorend	H7725	21	לִמְנוּחָ֑יְכְי שׁ׳ נַפְשִׁי	שׁ׳ נַפְשִׁי לִמְנוּחָ֑יְכִי	korábbi lánc sorát írná át
 L15617	kint	elo_javitas	szorend	H7725	24	of שׁ׳ אַפּוֺ מֵחֲרוֺן ׳י,	of י׳, שׁ׳ מֵחֲרוֺן אַפּוֺ,	korábbi lánc sorát írná át
-L15597	tartalek	atfedes_ellentmondo	betucsere	H7725	5	זָשׁוּבוּ	וָשׁוּבוּּ	L15596
 L15636	kint	elo_javitas	szorend	H7725	55	אֶל־י׳ הֵשִׁיב	הֵשִׁיב אֶל־י׳	korábbi lánc sorát írná át
 L15642	kint	elo_javitas	szorend	H7725	67	אַפֶּ֑ךָ השׁ׳ מֵחֲרוֺן ׳י,	י׳, השׁ׳ מֵחֲרוֺן אַפֶּ֑ךָ,	korábbi lánc sorát írná át
 L15644	kint	elo_javitas	kotojel	H7725	69	אֶתמֿשֶׁה	אֶת־מֹשֶׁה	korábbi lánc sorát írná át
 L15600	kint	sefaria_a_mait	egyeb	H7725	7	ה+?	ה- locative	
 L15603	kint	sefaria_a_mait	egyeb	H7725	8	ה+?	ה locative	
 L15658	tartalek	atfedes_ellentmondo	szorend	H7737	10	כְּ רַנְלַי מְשַׁוֶּח	מְשַׁוֶּה רַגְלַי כְּ	L15659
+L15649	kint	elo_javitas	szorend	H7737	4	אֶשְׁוֶה ֗֗֗ אֶל־מִי י׳,	י׳, אֶל־מִי ֗֗֗ אֶשְׁוֶה׳,	korábbi lánc sorát írná át
 L15684	kint	atirasjel	egyeb	H7755	4	Eš-Šuw¢ke,	Eš-Šuwêke,	¢ helyére ē kell
 L15689	kint	elo_javitas	szorend	H7757	2	שׁ׳ נִגְּלוּ ׳ונו	נִגְלוּ שׁ׳ וגו׳	az 1. adag sorát írná át
 L15721	kint	elo_javitas	egyeb	H7760	29	וַשׂוֺם שֵׂכֶל	וְשׂוֺם שֵׂכֶל	korábbi lánc sorát írná át
 L15733	kint	elo_javitas	szorend	H7777	2	שׁ׳ חֲצַר above	חֲצַר שׁ׳ above	korábbi lánc sorát írná át
 L15738	kint	elo_javitas	egyeb	H7779	3	ראֹשׁ וְּאַתָּה	רֹאשׁ וְאַתָּה	korábbi lánc sorát írná át
-L15741	tartalek	atfedes_ellentmondo	betucsere	H7779	3	השֶׁךְ	חֹשֶׁךְְ	L15740
 L15746	kint	elo_javitas	szorend	H7782	3	שׁ׳ הֶעֱבִיר תְּרוּעָה	הֶעֱבִיר שׁ׳ תְּרוּעָה	korábbi lánc sorát írná át
 L15756	kint	elo_javitas	kotojel	H7786	4	כִּיתִֿשְׂתָּרֵר	כִּי־תִשְׂתָּרֵר	korábbi lánc sorát írná át
 L15757	kint	elo_javitas	kotojel	H7786	4	גַּםהִֿשְׂתָּרֵר	גַּם־הִשְׂתָּרֵר	korábbi lánc sorát írná át
+L15759	nyitott	hely_nem_talalhato	egyeb	H7788	3	ֵשׁרְתוּךְ	ֵשֵׁרְתוּךְְ	
 L15765	mar_beirva	mar_beirva	kotojel	H7793	2	׳מִדְּבַּרשֿׁ	׳מִדְבַּר־שׁ׳	
-L15776	kint	zarojel	egyeb	H7797	3	שָׂמַח;	שָׂמַח);;	
-L15779	kint	zarojel	egyeb	H7797	3	גִּיל), שָׂמַח).	גִּיל, שָׂמַח)..	
+L15776	kint	zarojel	egyeb	H7797	3	שָׂמַח;	שָׂמַח);	
+L15779	kint	zarojel	egyeb	H7797	3	גִּיל), שָׂמַח).	גִּיל, שָׂמַח).	
 L15827	kint	zarojel	egyeb	H7819	10	construct Kö^i.	construct (Kö^i.	
 L15842	kint	zarojel	egyeb	H7832	8	ב loc).	(ב loc.).	
 L15871	kint	elo_javitas	egyeb	H7845	4	עָבַר בֵשּׁ׳	עָבַר בַּשּׁ׳	korábbi lánc sorát írná át
 L15898	kint	elo_javitas	szorend	H7858	2	הַשּׁ׳ זְרֹעוֺת	זְרֹעוֺת הַשּׁ׳	korábbi lánc sorát írná át
 L15908	kint	elo_javitas	szorend	H7865	2	חֶרְמוֺן הוּא שׂ׳ הַר	הַר שׂ׳ הוּא חֶרְמוֺן	korábbi lánc sorát írná át
+L15910	nyitott	hely_nem_talalhato	egyeb	H7871	2	יְשִׁיבָה	יְשִׁיבָה	
 L15922	kint	elo_javitas	betucsere	H7878	5	חֻפִּים	חֻקִּים	korábbi lánc sorát írná át
 L15956	kint	elo_javitas	egyeb	H7892	4	שִׁרִ תְּהִלָּה	שִׁיר תְּהִלָּה	korábbi lánc sorát írná át
 L15974	kint	zarojel	egyeb	H7896	11	passive Ges^§	passive (Ges^§	
-L15985	kint	zarojel	egyeb	H7901	13	(שָׁ֫מָּהׅ	שָׁ֫מָּהׅ	
+L15985	kint	zarojel	egyeb	H7901	13	(שָׁ֫מָּהׅ	שָׁ֫מָּה	
 L15997	kint	elo_javitas	betucsere	H7904	2	מַפְרִים	מַפְרִיס	az 1. adag sorát írná át
 L16010	kint	elo_javitas	kotojel	H7911	13	נִשְׁכָּ חִים	נִשְׁכָּחִים	korábbi lánc sorát írná át
 L16015	kint	elo_javitas	kotojel	H7913	2	הַשְּׁכֵּ חִים	הַשְּׁכֵחִים	korábbi lánc sorát írná át
@@ -1851,9 +1888,9 @@ L16187	kint	sefaria_a_mait	egyeb	H7971	24	ה+?	ה- locative
 L16192	kint	elo_javitas	kotojel	H7971	38	בְּיַדפִּֿשְׁעָם	בְּיַד־פִּשְׁעָם	korábbi lánc sorát írná át
 L16195	kint	elo_javitas	betucsere	H7971	42	כַּפָּא	פַּסָּא	korábbi lánc sorát írná át
 L16197	kint	elo_javitas	betucsere	H7973	3	מָנֵן	מָגֵן	az 1. adag sorát írná át
-L16208	tartalek	atfedes_ellentmondo	betucsere	H7980	4	וְהִשְׁלִימוֺ	וְהִשְׁלִיטוֺֺ	L16207
-L16221	kint	zarojel	egyeb	H7991	4	ָ(שׁלִישׁוֺ	ָשָׁלִישׁוֺ	
+L16221	nyitott	hely_nem_talalhato	egyeb	H7991	4	ָ(שׁלִישׁוֺ 15:25	ָשָׁלִישׁוֺ 15:25	
 L16224	kint	elo_javitas	szorend	H7992	3	שׁ׳ עֶגְלַת	עֶגְלַת שׁ׳	korábbi lánc sorát írná át
+L16229	nyitott	hely_nem_talalhato	egyeb	H7993	4	ָ ה locative Exod 4:3	ה locative Exod 4:3	
 L16240	kint	elo_javitas	egyeb	H7997	4	גּוֺיִם רַבּים	גּוֺיִם רַבִּים	korábbi lánc sorát írná át
 L16247	kint	elo_javitas	egyeb	H7999	11	שְׁלַּם גְּמוּל לְ	שִׁלַּם גְּמוּל לְְ	korábbi lánc sorát írná át
 L16244	kint	atirasjel	egyeb	H7999	2	Isl¹m	Islâm	¹ helyére ā kell
@@ -1861,14 +1898,14 @@ L16259	kint	elo_javitas	egyeb	H8003	4	אָבָן שְׁלֵמָה	אֶבֶן שְ
 L16261	kint	elo_javitas	szorend	H8005	2	שׁ׳ לְיוֺם	לְיוֺם שׁ׳	korábbi lánc sorát írná át
 L16262	kint	zarojel	egyeb	H8008	2	שֹׁלְמֹה) Roo,	שֹׁלְמֹה (Roo,	
 L16268	kint	elo_javitas	szorend	H8010	2	שׁ׳ עַבְדֵי בְּנֵי	בְּנֵי עַבְדֵי שׁ׳	korábbi lánc sorát írná át
-L16273	kint	zarojel	egyeb	H8018	2	שֶׁלֶמְיָה(וּׅ	שֶׁלֶמְיָה(וּ)ּׅ	
+L16273	kint	zarojel	egyeb	H8018	2	שֶׁלֶמְיָה(וּׅ	שֶׁלֶמְיָה(וּ)	
 L16286	kint	zarojel	egyeb	H8029	2	[ רִבֵּעַ]}	[רִבֵּעַ])	
 L16299	kint	elo_javitas	egyeb	H8033	15	תאֵֹכל׃,	תֹאכֵל,	korábbi lánc sorát írná át
 L16302	kint	elo_javitas	egyeb	H8034	5	וְעָשִׂתִי לִךָ	וְעָשִׂתִי לְךָָ	korábbi lánc sorát írná át
 L16307	kint	elo_javitas	szorend	H8034	6	עוֺד מִשִּׁמְךָ יִזָּרַע לאֹ	לֹא יִזָּרַע מִשִּׁמְךָ עוֺד	korábbi lánc sorát írná át
 L16326	kint	sefaria_a_mait	egyeb	H8044	2	xiii	xlii	
 L16335	kint	elo_javitas	szorend	H8047	3	שׁ׳ כּוֺם וּשְׁמָמָה	כּוֺס שׁ׳ וּשְׁמָמָה	korábbi lánc sorát írná át
-L16341	kint	szakaszhatar	egyeb	H8049	5	דָעִי שְׁמִירָע,+?שֵׁם.	שְׁמִידָע, שְׁמִידָעִי see שֵׁם..	a szomszéd szakaszban is áll: v
+L16341	kint	szakaszhatar	egyeb	H8049	5	דָעִי שְׁמִירָע,+?שֵׁם.	שְׁמִידָע, שְׁמִידָעִי see שֵׁם.	a szomszéd szakaszban is áll: v
 L16343	kint	elo_javitas	szorend	H8050	2	רְעוּאֵל פּנוּאֵל,;	פְּנוּאֵל, רְעוּאֵל;	korábbi lánc sorát írná át
 L16404	kint	elo_javitas	szorend	H8064	10	הַשּׁ׳ מְלֶכֶת	מְלֶכֶת הַשּׁ׳	korábbi lánc sorát írná át
 L16374	kint	elo_javitas	kotojel	H8064	3	(כָּלֿ) צְבָא הַשּׁ׳	(כָּל־)צְבָא הַשּׁ׳	korábbi lánc sorát írná át
@@ -1889,13 +1926,13 @@ L16481	kint	elo_javitas	szorend	H8085	6	with שׁ׳ י׳ בְּסוֺד ב,	with 
 L16480	kint	zarojel	egyeb	H8085	6	דבר(יםׅ	דבר(ים)	
 L16488	kint	zarojel	egyeb	H8085	9	דבר(יםׅ	דבר(ים)	
 L16527	kint	zarojel	egyeb	H8088	2	[שֶׁ֫מַע	[שֶׁ֫מַע]	
-L16542	kint	zarojel	egyeb	H8098	2	שְׁמַעְיָ֫ה(וּׅ	שְׁמַעְיָ֫ה(וּ)ּׅ	
+L16542	kint	zarojel	egyeb	H8098	2	שְׁמַעְיָ֫ה(וּׅ	שְׁמַעְיָ֫ה(וּ)	
 L16556	kint	elo_javitas	kotojel	H8104	10	אֶשׁ׳לְֿפִי	אֶשׁ׳ לְפִי	korábbi lánc sorát írná át
 L16566	kint	elo_javitas	szorend	H8104	15	(וּמִשְׁפָּט חֶסֶד),	(חֶסֶד וּמִשְׁפָּט),	korábbi lánc sorát írná át
 L16580	kint	elo_javitas	kotojel	H8105	2	עַלֿ שִׁמְרֵיהֶם	עַל־שִׁמְרֵיהֶם	korábbi lánc sorát írná át
 L16586	kint	elo_javitas	szorend	H8108	2	לְפִי י׳ שִׁיתָה ׳שׁ	שִׁיתָה י׳ שׁ׳ לְפִי	korábbi lánc sorát írná át
 L16587	kint	elo_javitas	kotojel	H8111	2	עַליִֿשׂ׳	עַל־יִשׂ׳׳	korábbi lánc sorát írná át
-L16591	kint	zarojel	egyeb	H8114	2	שְׁמַרְיָ֫ה(וּׅ	שְׁמַרְיָ֫ה(וּ)ּׅ	
+L16591	kint	zarojel	egyeb	H8114	2	שְׁמַרְיָ֫ה(וּׅ	שְׁמַרְיָ֫ה(וּ)	
 L16616	kint	elo_javitas	szorend	H8121	15	שׁ׳ י׳ וּמָנֵן אֱםהִים	שׁ׳ וּמָגֵן י׳ אֱלֹהִים	korábbi lánc sorát írná át
 L16603	kint	elo_javitas	egyeb	H8121	5	יְדַע מְבוֺאוֺ	יָדַע מְבוֺאוֺ	korábbi lánc sorát írná át
 L16624	kint	elo_javitas	kotojel	H8127	2	שֶׁן׳ Deut 32:24;	שֶׁן־ Deut 32:24;	korábbi lánc sorát írná át
@@ -1914,13 +1951,12 @@ L16704	kint	elo_javitas	szorend	H8156	4	(אֶת־אֲנָשָׁיו בַּדְּ�
 L16805	kint	elo_javitas	kotojel	H8199	12	כְּ צִדְקְךָ	כְּצִדְקְךָ	korábbi lánc sorát írná át
 L16806	kint	zarojel	egyeb	H8199	12	דל(יםׅ	דל(ים)	
 L16807	mar_beirva	mar_beirva	betucsere	H8199	14	הנוים	הגוים	
-L16816	kint	zarojel	egyeb	H8203	2	שְׁפַטְיָה(וּׅ	שְׁפַטְיָה(וּ)ּׅ	
+L16816	kint	zarojel	egyeb	H8203	2	שְׁפַטְיָה(וּׅ	שְׁפַטְיָה(וּ)	
 L16822	kint	elo_javitas	szorend	H8206	2	שְׁפוּפָם שֻׁפִּים,).	שֻׁפִּים, שְׁפוּפָם,).	korábbi lánc sorát írná át
 L16835	kint	elo_javitas	szorend	H8210	10	עַלֿ אֶת־תַּזְנוּתַיִח וַתִּשְׁפְּכִי	וַתִּשְׁפְּכִי אֶת־תַּזְנוּתַיִךְ עַל־	korábbi lánc sorát írná át
 L16844	kint	elo_javitas	egyeb	H8210	13	אַבְנֵי־קִדֶשׁ	אַבְנֵי־קֹדֶשׁ	korábbi lánc sorát írná át
-L16856	kint	elo_javitas	szorend	H8213	12	לִבְבָח הַשְׁפֵּלְתְּ	הַשְׁפֵּלְתְּ לִבְבָךְְּ	korábbi lánc sorát írná át
 L16847	kint	elo_javitas	szorend	H8213	4	for נִשְׂגָּב שׁ׳,	for שׁ׳, נִשְׂגָּב׳,	korábbi lánc sorát írná át
-L16848	kint	zarojel	szorend	H8213	7	(הוּׅ הַשְׁפִּילֵ	הַשְׁפִּילֵ(הוּ)ֵ	
+L16848	kint	zarojel	szorend	H8213	7	(הוּׅ הַשְׁפִּילֵ	הַשְׁפִּילֵ(הוּ)	
 L16857	kint	elo_javitas	egyeb	H8217	6	נִדְכָּ אִים);	נִדְכָּאִים);	korábbi lánc sorát írná át
 L16867	kint	zarojel	egyeb	H8233	2	[שֶׁ֫פֶר	[שֶׁ֫פֶר]	
 L16932	kint	elo_javitas	kotojel	H8266	4	שִׁקַּ֫רְ נוּ	שִׁקַּ֫רְנוּּ	korábbi lánc sorát írná át
@@ -1931,8 +1967,8 @@ L16955	kint	elo_javitas	szorend	H8269	13	שׁ׳ שָׂרֵי	שָׂרֵי שׁ׳	k
 L16965	kint	zarojel	egyeb	H8269	19	עבד(יםׅ	עבד(ים)	
 L16968	kint	elo_javitas	egyeb	H8269	21	שַׂר שְׂרִים	שַׂר שָׂרִים	korábbi lánc sorát írná át
 L16970	kint	elo_javitas	egyeb	H8270	2	לאֹ כָרַּת	לֹא כָרַּת	korábbi lánc sorát írná át
-L17001	kint	zarojel	egyeb	H8296	6	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)ּׅ	
-L17012	kint	zarojel	egyeb	H8304	2	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)ּׅ	
+L17001	kint	zarojel	egyeb	H8296	6	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)	
+L17012	kint	zarojel	egyeb	H8304	2	שְׂרָיָה(וּׅ	שְׂרָיָה(וּ)	
 L17023	kint	elo_javitas	szorend	H8312	2	(open to לְבָבִי י׳).	(open to י׳; || לְבָבִי).	korábbi lánc sorát írná át
 L17054	kint	elo_javitas	egyeb	H8319	3	הֵנִיעַ ראֹשׁ),	הֵנִיעַ רֹאשׁ),	korábbi lánc sorát írná át
 L17058	kint	elo_javitas	betucsere	H8322	2	פְלָלָה	קְלָלָה	az 1. adag sorát írná át
@@ -1968,7 +2004,6 @@ L17360	kint	zarojel	szorend	H8478	21	(כִּיׅ אֲשֶׁר עֵקֶב.	עֵק�
 L17372	kint	elo_javitas	egyeb	H8482	2	שְׁאוֺל תַּחְתַּית	שְׁאוֺל תַּחְתִּית	korábbi lánc sorát írná át
 L17381	kint	elo_javitas	szorend	H8484	2	הַתּ׳ הָאַשְׁמוּרָה	הָאַשְׁמוּרָה הַתּ׳	korábbi lánc sorát írná át
 L17410	kint	elo_javitas	egyeb	H8496	2	תְּכָּ כִּים	תְּכָכִים	korábbi lánc sorát írná át
-L17418	tartalek	atfedes_ellentmondo	betucsere	H8503	3	עִםהֿשֶׁךְ	עִם־חֹשֶׁךְְ	L17417
 L17439	kint	elo_javitas	rovidites_jel	H8518	4	׳י,	י׳,	az 1. adag sorát írná át
 L17451	kint	elo_javitas	egyeb	H8537	4	מֶשַׁךְ בַּקֶּשֶׁת	מָשַׁךְ בַּקֶּשֶׁת	korábbi lánc sorát írná át
 L17461	kint	elo_javitas	szorend	H8548	4	תּ׳ חֻקַּת	חֻקַּת תּ׳	korábbi lánc sorát írná át
@@ -1982,7 +2017,6 @@ L17517	kint	elo_javitas	egyeb	H8581	10	בְּזִה נֶפֶשׁ)	בְּזֹה נ
 L17520	kint	szakaszhatar	egyeb	H8585	1	t	te'alah	a szomszéd szakaszban is áll: alah
 L17527	kint	szakaszhatar	egyeb	H8591	1	ta	ta'a'	a szomszéd szakaszban is áll: a
 L17535	kint	elo_javitas	kotojel	H8593	5	אֶלתַּֿרְעֵךְ	אֶל־תַּעְרֵךְ	az 1. adag sorát írná át
-L17537	kint	elo_javitas	egyeb	H8595	3	מַעֲשְׁה ת׳,	מַעֲשֵׂה ת׳׳,	korábbi lánc sorát írná át
 L17553	kint	elo_javitas	kotojel	H8605	6	קדשׁו2Chr 30:27.	קדשׁו 2Chr 30:27.	korábbi lánc sorát írná át
 L17556	kint	elo_javitas	szorend	H8605	7	אֶל־ת׳ שׁמע	שׁמע אֶל־ת׳	korábbi lánc sorát írná át
 L17561	kint	elo_javitas	szorend	H8608	4	יוֺנִים כְּקוֺל עַל־לִבֵהֶן מְתֹפְפֹת	כְּקוֺל יוֺנִים מְתֹפְפֹת עַל־לִבְבֵהֶן	korábbi lánc sorát írná át
@@ -1997,7 +2031,6 @@ L17660	kint	elo_javitas	szorend	H8668	3	ת׳ עשׂה ׳י	עשׂה י׳ ת׳	kor
 L17673	kint	elo_javitas	szorend	H8671	3	הַתּ׳ הַחדֶשׁ	הַחֹדֶשׁ הַתּ׳	korábbi lánc sorát írná át
 L17683	kint	elo_javitas	kotojel	H8672	10	תְּשַׁעעֶֿשְׂרֵה שָׁנָה	תְּשַׁע־עֶשְׂרֵה שָׁנָה	korábbi lánc sorát írná át
 L17684	kint	elo_javitas	kotojel	H8672	10	תְּשַׁע־עֶשְׂרֵהJosh 19:38	תְּשַׁע־עֶשְׂרֵה Josh 19:38	korábbi lánc sorát írná át
-L17681	kint	elo_javitas	kotojel	H8672	8	שְׁנַתתֵּֿשַׁע לְ	שְׁנַת־תֵּשַׁע לְְ	korábbi lánc sorát írná át
 L17715	kint	zarojel	egyeb	H9000	15	֗֗֗ גַּם)	. . . גַּם	
 L17727	nyitott	nincs_megnezheto_vers	szorend	H9000	21	וָ א,),	א, וָ),	a szócikknek nincs TAHOT-verse
 L17690	nyitott	nincs_megnezheto_vers	szorend	H9000	3	וָ וּ, וְ,	וְ, וּ, וָ	a szócikknek nincs TAHOT-verse
@@ -2009,20 +2042,22 @@ L17796	kint	elo_javitas	szorend	H9003	56	עָלָיו י׳ בְּחֶמְלַת	
 L17832	kint	elo_javitas	szorend	H9004	10	יָבוֺא מִשַּׁדֵּי כְּשֹׁד י׳, יום	יום י׳, כְּשֹׁד מִשַּׁדַּי יָבוֺא	korábbi lánc sorát írná át
 L17897	kint	zarojel	szorend	H9005	14	לאהליו(ךׅ אישׁ,	אישׁ לאהליו(ך),	
 L17910	kint	zarojel	szorend	H9005	15	(רוחות לארבע שׁמים	לארבע רוחות (שׁמים)	
-L17930	kint	zarojel	szorend	H9005	23	(לנגיד למלך משׁח	משׁח למלך (לנגיד)	
+L17913	nyitott	hely_nem_talalhato	egyeb	H9005	17	֗֗֗ לְמֵי	לְמֵי . . .	
+L17930	nyitott	hely_nem_talalhato	szorend	H9005	23	(לנגיד למלך משׁח	משׁח למלך (לנגיד)	
 L17950	kint	elo_javitas	szorend	H9005	28	כְּפִיךָ לָאֵל הֵן־אֲנִי	הֵן־אֲנִי כְּפִיךָ לָאֵל	korábbi lánc sorát írná át
 L17947	kint	zarojel	szorend	H9005	28	לְךָ אֵלֶּה (מָהׅ מִי	מִי (מָה) אֵלֶּה לְךָ	
 L17958	kint	elo_javitas	szorend	H9005	29	י׳ לי וְאַמִּץ חָזָק ׳הִנֵּה	הִנֵּה חָזָק וְאַמִּץ לי׳	korábbi lánc sorát írná át
 L17976	kint	elo_javitas	szorend	H9005	31	(יהודה) דברי הימים למלכי ישׂראל	דברי הימים למלכי ישׂראל (יהודה)	korábbi lánc sorát írná át
-L18011	kint	zarojel	egyeb	H9005	35	֗֗֗ לְכֹל לְכָלֿׅ),	לְכֹל ֗֗֗ (לְכָל־),	
+L18011	nyitott	hely_nem_talalhato	egyeb	H9005	35	֗֗֗ לְכֹל לְכָלֿׅ),	לְכֹל ֗֗֗ (לְכָל־),	
 L18018	kint	elo_javitas	szorend	H9005	36	י׳ לְשֵׁם	לְשֵׁם י׳	korábbi lánc sorát írná át
+L18064	nyitott	hely_nem_talalhato	egyeb	H9005	42	ֵאלְכָה לִי,	אֵלְכָה לִי,	
 L18068	kint	elo_javitas	egyeb	H9005	42	אֹזֵל לִוֺ	אֹזֵל לוֺ	korábbi lánc sorát írná át
-L18069	kint	elo_javitas	egyeb	H9005	42	יֵ שְׁבוּ לָמוֺ	יֵשְׁבוּ לָמוֺֺ	korábbi lánc sorát írná át
 L18091	kint	elo_javitas	kotojel	H9005	47	השׁנה2Chr 24:23	השׁנה 2Chr 24:23	korábbi lánc sorát írná át
 L18092	kint	zarojel	szorend	H9005	47	(יָמִיםׅ שָׁנִים לְקֵץ	לְקֵץ שָׁנִים (יָמִים)	
 L18095	kint	zarojel	szorend	H9005	47	(עֶרֶבׅ (הַ)בֹּקֶר לִפְנוֺת	לִפְנוֺת (הַ)בֹּקֶר (עֶרֶב)	
 L18116	kint	elo_javitas	egyeb	H9005	57	מַלְאוּ יֶדְכֶם	מִלְאוּ יֶדְכֶם	korábbi lánc sorát írná át
 L18119	tartalek	atfedes_ellentmondo	rovidites_jel	H9005	57	׳הַשֹּׁאֲפִים	הַשֹּׁאֲפִים (a ׳ jel a וג׳ végére tartozik)	L18118
-L18126	kint	elo_javitas	egyeb	H9008	5	ַהאַתָּה תִּבְנֶה־לִּי	הַאַתָּה תִּבְנֶה־לִּי	korábbi lánc sorát írná át
+L18126	nyitott	hely_nem_talalhato	egyeb	H9008	5	ַהאַתָּה תִּבְנֶה־לִּי	הַאַתָּה תִּבְנֶה־לִּי	
 L18155	kint	elo_javitas	kotojel	H9009	11	כְּ מִסְפֵּד	כְּמִסְפֵּד	korábbi lánc sorát írná át
 L18154	kint	zarojel	egyeb	H9009	11	כַּלָּבִיא)	כַּלָּבִיא	
+L18189	nyitott	hely_nem_talalhato	egyeb	H9009	20	ַבּהֵכִין	בַּהֵכִין	

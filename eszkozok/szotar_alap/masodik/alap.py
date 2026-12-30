@@ -5,6 +5,7 @@ naplok/SZOTAR_ALAP/masodik/ alá: alap.tsv (megítélendő cserék; egy sor egy 
 (ami kimarad, okkal). Adattáblát nem ír. TSV: split/join."""
 import collections
 import difflib
+import functools
 import hashlib
 import os
 import re
@@ -79,6 +80,31 @@ def athelyez(regi, mai, eredet, hol, muv):
     return None
 
 
+def _betuk(s):
+    """[(alapjel, rendezett mellékjelek, kezdet, vég)]: a szöveg betűnként, a mellékjelek sorrendjétől függetlenül"""
+    ki = []
+    for i, ch in enumerate(s):
+        for x in unicodedata.normalize('NFD', ch):
+            if ki and unicodedata.combining(x):
+                ki[-1] = (ki[-1][0], tuple(sorted(ki[-1][1] + (x,))), ki[-1][2], i + 1)
+            else:
+                ki.append((x, (), i, i + 1))
+    return ki
+
+
+def pontos_hely(c, idezet, k):
+    """a jelzés idézetének pontos (kezdet, vég) helye a `k` közelében, betűhatáron; None, ha nem áll a szövegben. A leletek
+    `kozelito` helye egy-két jellel elcsúszhat, és ott a javítás mellé a régi szélső jel is bent maradna."""
+    a, b = _betuk(c), _betuk(idezet)
+    for alak in (lambda x: x[:2], lambda x: x[0]):          # előbb mellékjelre pontosan, aztán alapjelre
+        x, y = [alak(z) for z in a], [alak(z) for z in b]
+        jo = [i for i in range(len(x) - len(y) + 1) if x[i] == y[0] and x[i:i + len(y)] == y]
+        if jo:
+            i = min(jo, key=lambda i: abs(a[i][2] - k))
+            return a[i][2], a[i + len(y) - 1][3]
+    return None
+
+
 def szohatar(c, s, e):
     if s == e:                                  # puszta beszúrás két szóköz közt: az előző szó is kell
         while s > 0 and c[s - 1].isspace():
@@ -129,7 +155,7 @@ def osszevon(c, lel):
             regi, uj = (x.strip(' ,.;:()[]') for x in (c[s2:e2], alkalmaz(lel[i], s2, e2)))
             if len(uj) > 1 and uj in szoveg:
                 bent.append(i)
-            elif len(regi) > 1 and szoveg.count(regi) == 1:
+            elif len(regi) > 1 and szoveg.count(regi) == 1 and not unicodedata.combining((szoveg.split(regi)[1] + ' ')[0]):
                 szoveg = szoveg.replace(regi, uj)
                 bent.append(i)
             else:
@@ -181,6 +207,63 @@ def forditott(regi, uj, tanuk):
     return None
 
 
+@functools.lru_cache(maxsize=None)
+def _gyors_blokkok(a, b):
+    """az `alaki_szabalyok._blokkok` megfelelője egyetlen cserére: a közös eleje és vége külön, csak a közepe megy difflibbe
+    (tízezer jeles `teljes` cellán az eredeti fél perc). Csak ebben az előszűrésben él; a beolvasztó kapuja a sajátját futtatja."""
+    x = len(os.path.commonprefix([a, b]))
+    y = len(os.path.commonprefix([a[x:][::-1], b[x:][::-1]]))
+    koz = difflib.SequenceMatcher(None, a[x:len(a) - y], b[x:len(b) - y], autojunk=False).get_matching_blocks()[:-1]
+    return tuple([(0, 0, x)] + [(x + i, x + j, n) for i, j, n in koz] + [(len(a) - y, len(b) - y, y)])
+
+
+B.ALAKI._blokkok = _gyors_blokkok
+
+
+class Rovidites:
+    """Az élő `rovidites_jel` sorok őre: melyik csere venné el egy ilyen sor tanúját (a beolvasztó `_fuggo_rovidites` kapuja
+    ezért az egész listát megállítja). A tanú a Strong címszava is lehet, ezért címsor cseréjénél a Strong minden sorát nézi,
+    a magyarokat is."""
+
+    def __init__(self, A):
+        self.sorok, self.szoveg = collections.defaultdict(list), {}
+        for (strong, sorszam), c in A.cel.items():
+            self.szoveg[self.kulcs(strong=strong, sorszam=sorszam)] = c
+        for strong, cellak in A.ford.items():
+            for r in cellak:
+                self.szoveg[self.kulcs(**{o: r[o] for o in ('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo')})] = r['forditas_hu']
+        for x, _n in B._rovidites_sorok(A.W, A.W + '/-'):
+            k = B.kulcs_bont(x['kulcs'])
+            if x['mezo'] in ('szoveg', 'forditas_hu') and self.kulcs(**k) in self.szoveg:
+                self.sorok[k['strong']].append((self.kulcs(**k), x['uj']))
+        self.lemmak, self.fejek, self.cimek = A.lemmak, A.fejek, {}
+
+    @staticmethod
+    def kulcs(**k):
+        return tuple(sorted(k.items()))
+
+    def cim(self, strong, kulcs=None, uj=None):
+        """a Strong címszavai; `kulcs`, `uj`: egy címsor új szövegével"""
+        fejek = [self.kulcs(strong=strong, sorszam=x) for x in self.fejek.get(strong, ())]
+        return B.ALAKI.cimszavak(self.lemmak.get(strong, []), [uj if k == kulcs else self.szoveg[k] for k in fejek])
+
+    def veszit(self, strong, uj, **k):
+        """igaz, ha a cella `uj` szövege egy élő sor tanúját elvenné"""
+        if strong not in self.sorok:
+            return False
+        kulcs = self.kulcs(strong=strong, **k)
+        if strong not in self.cimek:
+            self.cimek[strong] = self.cim(strong)
+        regi_cim = self.cimek[strong]
+        uj_cim = self.cim(strong, kulcs, uj) if k.get('sorszam') in self.fejek.get(strong, ()) else regi_cim
+        return any(B.ALAKI.tanu_elveszett(self.szoveg[h], regi_cim, uj if h == kulcs else self.szoveg[h], uj_cim, x)
+                   for h, x in self.sorok[strong] if h == kulcs or uj_cim != regi_cim)
+
+    def ir(self, strong, uj, **k):
+        self.szoveg[self.kulcs(strong=strong, **k)] = uj
+        self.cimek.pop(strong, None)
+
+
 class Alap:
     """a táblák egyszeri beolvasása; az A, a C és a próba közös adata"""
 
@@ -188,11 +271,15 @@ class Alap:
         self.W = W
         n = W + '/naplok/SZOTAR_ALAP/'
         self.cel, self.jel = {}, {}
-        self.sorrend = collections.defaultdict(list)
+        self.sorrend, self.fejek = collections.defaultdict(list), collections.defaultdict(list)
+        self.utvonal, self.ford, self.lemmak = {}, collections.defaultdict(list), collections.defaultdict(list)
         for r in t(W + '/' + lista.BDB):
             self.cel[r['strong'], r['sorszam']] = r['szoveg']
             self.jel[r['strong'], r['sorszam']] = r['jel']
             self.sorrend[r['strong']].append(r['sorszam'])
+            self.utvonal[r['strong'], r['sorszam']] = r['utvonal']
+            if r['utvonal'] == r['jelolo'] == 'fej':
+                self.fejek[r['strong']].append(r['sorszam'])
         for v in self.sorrend.values():
             v.sort(key=int)
         self.L = {r['id']: r for r in t(n + 'olvaso/leletek.tsv')}
@@ -215,8 +302,13 @@ class Alap:
                 if m:
                     self.strong_vers[m.group()][h] = 1
         self.J = B.Jegyzek.betolt(W)
-        self.tabl = B.Tablak(W)
-        self.lemma = {r['Strong-szám']: r['Szótő'] for r in t(W + '/konkordancia/Strong_szotar.tsv')}
+        for r in t(W + '/' + lista.FORD):
+            if r['szotar'] == 'BDB' and r['mezo'] == 'forditas_hu':
+                self.ford[r['strong']].append(r)
+        for r in t(W + '/konkordancia/Strong_szotar.tsv'):
+            self.lemmak[r['Strong-szám']].append(r['Szótő'])
+        self.lemma = {k: v[-1] for k, v in self.lemmak.items()}
+        self.rov = Rovidites(self)
 
     def szomszed(self, strong, sorszam):
         v = self.sorrend[strong]
@@ -261,7 +353,7 @@ class Alap:
             else:
                 cellak[r['strong'], r['sorszam']].append(r)
         elo = I.elo_sorok(self.W)
-        cim, sorok = {}, []
+        sorok = []
         for kulcs, rr in sorted(cellak.items()):
             c = self.cel[kulcs]
             regi_c, eredet, hol = self.regi_szoveg(kulcs)
@@ -275,10 +367,16 @@ class Alap:
             lel, idez, adat = {}, {}, {r['id']: r for r in rr}
             for r in rr:
                 L = self.L[r['id']]
-                k = int(L['kezdet'])
                 assert L['cella_sha1'] == sha(regi_c), r['id']
-                muv = [athelyez(regi_c, c, eredet, hol, m)
-                       for m in muveletek(regi_c[k:k + int(L['hossz'])], L['javitas'], k)]
+                hely = pontos_hely(regi_c, L['idezet'], int(L['kezdet']))
+                if hely is None:
+                    ki(r, 'nyitott', 'hely_nem_talalhato')
+                    continue
+                k, v = hely
+                muv = [athelyez(regi_c, c, eredet, hol, m) for m in muveletek(regi_c[k:v], L['javitas'], k)]
+                if not muv:
+                    ki(r, 'kint', 'nincs_valtozas')
+                    continue
                 if None in muv:
                     ki(r, 'kint', 'elo_javitas', 'az 1. adag sorát írná át')
                 elif all(m == 'kesz' for m in muv):
@@ -289,8 +387,7 @@ class Alap:
                         ki(r, 'kint', 'elo_javitas', 'korábbi lánc sorát írná át')
                     else:
                         lel[r['id']] = muv
-                        v = k + int(L['hossz']) - 1             # a jelzés teljes idézete a mai szövegen (a szórend-szűrőnek)
-                        idez[r['id']] = [hol[x] for x in (k, v) if x in hol]
+                        idez[r['id']] = [hol[x] for x in (k, v - 1) if x in hol]    # a teljes idézet (a szórend-szűrőnek)
             if not lel:
                 continue
             cserek, vesztes = osszevon(c, lel)
@@ -322,7 +419,7 @@ class Alap:
                         if x:
                             ok = nev, x
                             break
-                if not ok and I.rovidites_veszit(self.tabl, cim, elo.get(kulcs, ()), kulcs[0], c, c[:s] + uj + c[e:]):
+                if not ok and self.rov.veszit(kulcs[0], c[:s] + uj + c[e:], sorszam=kulcs[1]):
                     ok = 'elo_javitas', 'élő rövidítés-sor tanúja veszne el'
                 if not ok and helyek is None:
                     ok = 'nincs_megnezheto_vers', 'a szócikknek nincs TAHOT-verse'
