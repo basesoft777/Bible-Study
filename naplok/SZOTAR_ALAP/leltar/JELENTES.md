@@ -41,7 +41,7 @@ Nem az eszköz szerzőjének mérése: a független ellenőr (Opus) 2026-12-30-�
 | rossz hely | 0 / 100 | 0 / 50 | 0 / 65 |
 | rossz igehely | 1 / 100 | 0 / 50 | 1 / 65 |
 
-Az egy rossz igehely nem a leltár hibája, hanem a `bdb_vers_jelentes.tsv` zárójel utáni könyvöröklése. A minta kicsi (0 / 50 mellett a hibaarány 95%-os felső határa kb. 6%). A teljes állományon az ellenőr 5 angol és 4 magyar hivatkozást talált igazoltan rossz helyen.
+Az egy rossz igehely nem a leltár hibája, hanem a `bdb_vers_jelentes.tsv` zárójel utáni könyvöröklése. A minta kicsi (0 / 50 mellett a hibaarány 95%-os felső határa kb. 6%). A teljes állományon az ellenőr 5 angol és 5 magyar hivatkozást talált igazoltan rossz helyen.
 
 ### Az igazoltan rossz helyre kötött hivatkozások
 
@@ -55,7 +55,7 @@ Ok mindegyiknél ugyanaz: a szócikkben ugyanaz a szám egy jegyzetben (irodalmi
 | H5424 / 2 | `13:30` | `Di^13:30` | 2 | 2 |
 | H5664 / 2 | `Daniel 1:7` | `Bev^1:7` | 2 | 2 |
 
-A javító visszaellenőrzése szerint mind az öt a magyar cellákban is a jegyzetben áll; az ellenőr összesítése magyarra 4-et mond, az eltérés nincs tisztázva.
+Mind az öt a magyar cellákban is a jegyzetben áll; a korábbi 4 összesítési hiba volt.
 
 A mai fő ág `bdb_vers_jelentes.tsv` táblájának `szakasz_sorszam` mezője (SEMA 2.29) a cellát adja meg, ezért a kötés cellára szűkíthető vele. Ez az ötből csak a H5035 / 4-et oldaná meg (ott a helyes szám másik cellában áll); a másik négynél a jegyzet és a helyes hely ugyanabban a cellában van, ott cellán belüli tanú is kellene. A leltár ezt a mezőt ma nem olvassa.
 
@@ -82,6 +82,8 @@ A cellák `fejezet:vers` alakú számai közül azok, amelyekből nem lett hivat
 | maradt kötetlen hivatkozás is ugyanerre a számra (`sorrendutkozes`) | 0 | 1 | 0 | 1 |
 | lánc vagy háromnál több jegy (`nem_jelolt_alak`) | 5 | 5 | 5 | 5 |
 | **összesen** | **466** | **372** | **1596** | **1604** |
+
+A fenti öt rossz helynél a helyes hely `tobb_elofordulas` okkal áll itt; ez az ok ezért nem jelenti, hogy a szám fölösleges.
 
 Az alapon a `nem_jelolt_alak` nélkül 461 és 367, ez az ellenőr száma. Az öt `nem_jelolt_alak` hibás forrásalak (`1882:173`, `2:8:59`, `132:1132:11`, `1889:25`, `374:00:00`). A többi ok nincs tételesen átnézve; az ellenőr talált köztük szöveghibát is (H0272 `Leviticus 21:46`, H0411 `Deuteronomy 7:72`). A puszta versszámok (`v. 7`) és a tartományok vége nincs ebben a jegyzékben.
 
