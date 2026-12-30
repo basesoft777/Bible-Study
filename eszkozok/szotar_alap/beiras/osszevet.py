@@ -1,4 +1,6 @@
-"""F241-KU28.7: független összevetés a beírás után: osszevet.py <W> <alap_commit> <angol.tsv> <magyar.tsv>.
+"""F241-KU28.7: független összevetés a beírás után: osszevet.py <W> <alap_commit> <angol.tsv> <magyar.tsv> [elutasitott.tsv].
+
+Az elutasított sorok nem íródtak be: ha a fájl adott, a listából kimaradnak (az elutasított sorok száma egyeznie kell a kimaradtakéval).
 
 A két tábla minden változott cellája pontosan a lista cseréiből áll-e; a lista nélküli változás csak a beolvasztó
 származtatott oszlopa lehet (eredet, forras_hash, belso_fejek), amelyet külön ellenőriz. TSV: split/join, a
@@ -21,6 +23,15 @@ def lista(f):
     return [dict(zip(s[0], x)) for x in s[1:]]
 
 
+def azon(r):
+    return tuple(r[o] for o in ('tabla', 'kulcs', 'elofordulas', 'regi', 'uj', 'indok'))
+
+
+def elutasitottak(f):
+    s = [x.rstrip('\r').split('\t') for x in open(f, encoding='utf-8').read().split('\n') if x and not x.startswith('#')]
+    return collections.Counter(azon(dict(zip(s[0], x))) for x in s[1:])
+
+
 def pozicio(szoveg, resz, k, n):
     helyek = []
     p = szoveg.find(resz)
@@ -31,8 +42,10 @@ def pozicio(szoveg, resz, k, n):
     return helyek[k - 1]
 
 
-def main(W, alap, angol, magyar):
+def main(W, alap, angol, magyar, elut=None):
     hibak = []
+    ki = elutasitottak(elut) if elut else collections.Counter()
+    kimaradt = 0
     ossz = collections.Counter()
     ujszakasz = {}
     for tabla, mezo, f in (('adat/bdb_szakaszok.tsv', 'szoveg', angol), ('adat/forditasok.tsv', 'forditas_hu', magyar)):
@@ -47,6 +60,10 @@ def main(W, alap, angol, magyar):
             hibak.append('%s: a fejléc változott' % tabla)
         cserek = collections.defaultdict(list)
         for r in lista(f):
+            if ki[azon(r)]:
+                ki[azon(r)] -= 1
+                kimaradt += 1
+                continue
             felt = dict(x.split('=', 1) for x in r['kulcs'].split('|'))
             cserek[tuple(sorted(felt.items()))].append(r)
         kulcsoszlopok = {tuple(o for o, _ in k) for k in cserek}
@@ -75,7 +92,9 @@ def main(W, alap, angol, magyar):
                     ossz[tabla, 'csere'] += 1
                 ossz[tabla, 'cella'] += 1
                 if tabla.endswith('bdb_szakaszok.tsv'):
-                    ujszakasz[a[fej.index('strong')], a[fej.index('sorszam')]] = (a[c], var[c])
+                    jel = a[fej.index('jel')]          # a szakasz forras_hash-e a `jel` és a `szoveg` együttes hash-e
+                    ujszakasz[a[fej.index('strong')], a[fej.index('sorszam')]] = tuple(
+                        ' '.join(t for t in (jel, v) if t) for v in (a[c], var[c]))
             for j, (x, y) in enumerate(zip(var, b)):
                 if x == y:
                     continue
@@ -94,6 +113,9 @@ def main(W, alap, angol, magyar):
                     hibak.append('%s %d. sor, %s oszlop: a listán kívüli változás' % (tabla, i, o))
         if set(cserek) - talalt:
             hibak.append('%s: nem talált kulcs: %d' % (tabla, len(set(cserek) - talalt)))
+    if sum(ki.values()):
+        hibak.append('a listában nem álló elutasított sor: %d' % sum(ki.values()))
+    print('elutasított, a listából kihagyott sor:', kimaradt)
     for k, v in sorted(ossz.items()):
         print(k[0], k[1], v)
     valtozott = subprocess.run(['git', '-C', W, 'diff', '--name-only', alap, '--', 'adat', 'konkordancia'],
@@ -108,4 +130,4 @@ def main(W, alap, angol, magyar):
 
 
 if __name__ == '__main__':
-    sys.exit(main(*sys.argv[1:5]))
+    sys.exit(main(*sys.argv[1:6]))

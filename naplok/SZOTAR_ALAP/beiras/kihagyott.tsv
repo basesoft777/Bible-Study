@@ -16,6 +16,7 @@ L00671	angol	kotojel	H0403	4	maqqef_vesztes	maqqef_vesztes	פֶּןֿ	פֶּן
 L00818	angol	egyeb	H0481	2	ekezet_elter	ekezet_elter	[al¹mu],	[alâmu],
 L00826	angol	kodtoredek	H0490	2	kodtoredek	kodtoredek; g_jel	ᵐ5 We read	𝔊 We read
 L00827	angol	kodtoredek	H0491	2	kodtoredek	kodtoredek; g_jel	ᵐ5 We	𝔊 We
+L00941	angol	egyeb	H0549	3	proba:kapu50	proba:kapu50	Nahr Barad'.	Nahr Baradâ.
 L00988	angol	betucsere	H0571	5	atfedes	atfedes	בֶּאֱמֶת הָלַח	הָלַךְ בֶּאֱמֶת
 L00989	angol	szorend	H0571	5	atfedes	atfedes	בֶּאֱמֶת הָלַח	הָלַךְ בֶּאֱמֶת
 L01017	angol	betucsere	H0584	4	maqqef_vesztes	maqqef_vesztes	אַלֿ Ezek 9:4	עַל Ezek 9:4
@@ -50,6 +51,7 @@ L02312	angol	betucsere	H1310	7	maqqef_vesztes	maqqef_vesztes	תְּכֻשַּׁ�
 L02351	angol	kotojel	H1323	14	maqqef_vesztes	maqqef_vesztes	בְּתוּלַת ב׳צֿ׳	בְּתוּלַת ב׳ צ׳
 L02353	angol	szorend	H1323	14	maqqef_vesztes	maqqef_vesztes	יְֿהוּדָה׳ב בְּתוּלַת	בְּתוּלַת ב׳ יְהוּדָה
 L02399	angol	szorend	H1363	5	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen; maqqef_vesztes	לִֿבּוֺ׳גּ2Chr 32:26;	גּ׳ לִבּוֺ 2Chr 32:26;
+L02516	angol	kotojel	H1481	6	proba:kapu50	proba:kapu50	(compareArabic x);	(compare Arabic x);
 L02518	angol	kotojel	H1481	10	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen; maqqef_vesztes	followed by אֶתֿ with	followed by אֶת with
 L02559	angol	rovidites_jel	H1516	5	maqqef_vesztes	maqqef_vesztes	הַֿמֶּלַךְ׳ג	ג׳ הַמֶּלַח
 L02560	angol	rovidites_jel	H1516	5	maqqef_vesztes	maqqef_vesztes	= מֶֿלַךְ׳ג	= ג׳ מֶלַח
@@ -64,6 +66,7 @@ L03352	angol	kodtoredek	H1961	36	kodtoredek	kodtoredek; szam_torol	1 K i1 Kings 
 L03372	angol	rovidites_jel	H1969	8	maqqef_vesztes	maqqef_vesztes	צ ׳אֵיפַת ׳אַבְנֵיצֿ, צ, ׳מאֹזְנֵי).	מֹאזְנֵי צ׳, אַבְנֵי צ׳, אֵיפַת צ׳).
 L03426	angol	rovidites_jel	H1980	14	proba:elo_sor_tanuja	proba:elo_sor_tanuja	׳ה בַּכְּלִמָּה	ה׳ בַּכְּלִמָּה
 L03468	angol	szorend	H1980	21	maqqef_vesztes	maqqef_vesztes	מְאֹד גָדַל עַד־בִּי וַיֵּלֶךְ	וַיִּגְדַּל הָאִישׁ וַיֵּלֶךְ הָלוֺךְ וְגָדֵל עַד כִּי־גָדַל מְאֹד
+L03473	angol	egyeb	H1980	21	proba:felesleges_zarojel	proba:felesleges_zarojel	a diminishin;	a diminishing);
 L03481	angol	egyeb	H1980	24	maqqef_vesztes	maqqef_vesztes	לָּבּוֺֿ	לָבוֺא
 L03523	angol	kodtoredek	H1980	40	kodtoredek	kodtoredek	2Kin 5:26 <e	2Kin 5:26
 L03653	angol	szorend	H2008	3	atfedes	atfedes	וָהֵנָּךְ מִמְּךָ	מִמְּךָ וָהֵנָּה
@@ -193,14 +196,17 @@ L10253	angol	szorend	H5307	4	maqqef_vesztes	maqqef_vesztes	שָֿׁ֫מָּה׳�
 L10376	angol	szorend	H5356	3	atfedes	atfedes	בנ׳ אֶרְחַץ דַּפָּ֑י	אֶרְחַץ בנ׳ כַּפָּ֑י
 L10377	angol	betucsere	H5356	3	atfedes	atfedes	דַּפָּ֑י	כַּפָּ֑י
 L10400	angol	szorend	H5362	11	maqqef_vesztes	maqqef_vesztes	עַל־הָעִיר וַיַּקִּ֫פוּ ׃עַלֿ	עַל: וַיַּקִּ֫פוּ עַל־הָעִיר
+L10547	angol	egyeb	H5414	61	proba:folytatas_jel	proba:folytatas_jel	Qal passive Ges^§ 53a)	Qal passive (Ges^§ 53u)
 L10630	angol	kodtoredek	H5453	2	kodtoredek	kodtoredek	„âƒbâni,	Ḥâṣbâni,
 L10634	angol	kieses	H5456	2	ellenor_hibas_vagy_eldontetlen	ellenor_hibas_vagy_eldontetlen	in prayer, etc., mosque,	in prayer, etc., مَسْجِد mosque,
 L10710	angol	egyeb	H5488	2	ekezet_elter	ekezet_elter	‰wfi,	ṯwfi,
 L10780	angol	kotojel	H5514	2	maqqef_vesztes	maqqef_vesztes	(סִֿינָ֑י	(סִינָ֑י
 L10817	angol	kotojel	H5532	5	mintaban_hibas	mintaban_hibas	עַלֿ person 22:2;	עַל־ person 22:2;
 L10844	angol	kodtoredek	H5548	2	kodtoredek	kodtoredek	‚al—ad, ‚ar—ad,	Ṣalḫad, Ṣarḫad,
+L10909	angol	betucsere	H5592	3	proba:kapu50	proba:kapu50	סִמָּא,	סִפָּא,
 L10988	angol	betucsere	H5618	2	atfedes	atfedes	׳בְּנֵי־הַמּ	בְּנֵי־הַסּ׳
 L10989	angol	rovidites_jel	H5618	2	atfedes	atfedes	׳בְּנֵי־הַמּ	בְּנֵי־הַסּ׳
+L11041	angol	kieses	H5650	6	proba:kapu49	proba:kapu49	10:10; 2Kin 14:25; Isaiah	10:10; Jonah 2Kin 14:25; Isaiah
 L11125	angol	kotojel	H5676	7	atfedes	atfedes	׳אֶלעֿ	אֶל־ע׳
 L11126	angol	szorend	H5676	7	atfedes	atfedes	׳אֶלעֿ בָּ֑יְתָה הָאֵפוֺד	אֶל־ע׳ הָאֵפוֺד בָּ֑יְתָה
 L11176	angol	kodtoredek	H5704	3	kodtoredek	kodtoredek; ellenor_hibas_vagy_eldontetlen; ekezet_elter	±¦d¦y,	ʿăday,
@@ -760,9 +766,7 @@ L10808	angol	betucsere	H5526	18	nincs_megnezheto_igehely	nincs_megnezheto_igehel
 L10840	magyar	betucsere	H5545	3	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	Infinitiveסְלֹתַ	Infinitive סְלֹחַ
 L10866	angol	betucsere	H5564	2	nincs_megnezheto_igehely	nincs_megnezheto_igehely	סְמַח,	סְמַךְ,
 L10874	magyar	kotojel	H5564	7	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	עַלֿ^Bír	עַל־ Bír
-L10909	magyar	betucsere	H5592	3	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	סִמָּא,	סִפָּא,
 L11018	magyar	egyeb	H5645	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	בְָוֺת,	עָבוֺת,
-L11041	magyar	kieses	H5650	6	hu_nem_csak_heber_szam_konyvnev	hu_nem_csak_heber_szam_konyvnev	10:10; 2Kin 14:25; Isaiah	10:10; Jonah 2Kin 14:25; Isaiah
 L11053	magyar	rovidites_jel	H5656	5	proba:mar_beirva	proba:mar_beirva	׳ע	ע׳
 L11054	magyar	rovidites_jel	H5656	6	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	כבד(הׅ ׳הע	כבד(ה) הע׳
 L11103	magyar	kotojel	H5674	51	hu_regi_nem_pontosan_egyszer	hu_regi_nem_pontosan_egyszer	וַיַּעֲבֶרֿ2Krón	וַיַּעֲבֶר־ 2Krón
