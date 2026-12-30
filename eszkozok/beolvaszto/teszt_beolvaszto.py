@@ -4194,6 +4194,21 @@ def test_za7_ket_alaki_szabaly():
         assert 'alaki_nem_szabaly' in ki, ki
 
 
+def test_za9_angol_maradek():
+    """`angol_maradek`: csak a zárt tábla helye, bájtra; címben és bibliaidézetben álló angol szó marad; csak a magyar BDB."""
+    ok, hu = A.szabaly_szerint, M.FORDITASOK
+    for t, regi, uj in (('Qal absolute 1Móz 3:4', 'absolute', 'abszolút használatban'), ('Dr^critical note', 'critical note', 'kritikai jegyzet'),
+                        ('a status constructusban stative, x', ' stative', ''), ('5Móz 32:15 (status absolutus)', 'status absolutus', 'abszolút használatban'),
+                        ('többes szám absolute mindig névelővel', 'absolute', 'status absolutus')):
+        assert ok('angol_maradek', t, t.index(regi), regi, uj, hu), t
+        assert not ok('angol_maradek', t, t.index(regi), regi, uj + 'x', hu), t
+    for t in ('Phi^St. construct 63', 'Green, Critical Note on Ján 1:43', 'főnév, status absolutus', 'Gerber^Verb. denominative 12', 'absolutely'):
+        assert A.szerkesztesek('angol_maradek', t, hu) == [], t
+    for tabla, mezo, k, vart in ((hu, 'forditas_hu', 'szotar=BDB|strong=H1', True), (hu, 'forditas_hu', 'szotar=Thayer|strong=G1', False),
+                                 (M.SZAKASZOK, 'szoveg', 'strong=H1', False)):
+        assert A.hatokorben('angol_maradek', dict(tabla=tabla, mezo=mezo, kulcs=k)) == vart, (tabla, k)
+
+
 def test_za8_maqqef_rafe_rogzitett_minta():
     """A szabály szerkesztései együtt a régi `maqqef_javit` rögzített kimenetét adják."""
     minta = _bdb_minta('maqqef_rafe')

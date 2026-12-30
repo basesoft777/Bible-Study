@@ -126,6 +126,8 @@ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolhat
 
 - `adat/bdb_szakaszok.tsv` `szoveg` és `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KI23.9: `maqqef_rafe` (a kötőjel helyére került rafe, az F105 `maqqef_javit` szerint) és `seol_atiras` („Sh®°ôl” → angolul „Sheʾôl”, magyarul „Seól”). Ezek cseréje változatlan környezetet is hordozhat, de csak teljes szerkesztést tartalmazhat. A BDB-ág naplójában 1909 angol és 2207 magyar, ill. 34 és 23 cserét adnak ki bájtra (`scope=bdb_pr/naplo.tsv | forras=alaki_szabalyok.szabaly_szerint a cella akkori szövegén | ts=2026-12-23`).
 
+- `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KU28.9: `angol_maradek` (az angolul maradt nyelvtani és szerkesztői szó zárt, helyhez kötött mintatáblából). A 2. adag beírása után 154 hely (`scope=forditasok.tsv, szotar=BDB, minden sorfajta | forras=adat/forditasok.tsv @a3685e0f4 | ts=2026-12-30`). Az újabb ilyen szót a `15_tiltott` kapu fogja meg.
+
 **Rövidítőjel (`rovidites_jel`, F241-KI23.18; a kapitány döntése: KI23_7 4. pont).** Hatóköre a két BDB-nyelvi cella (mint a `maqqef_rafe`). A KI23.7 `jelek.py` szabályának másolata: a szó elején álló ׳ a rövidített szó végére, a G0–G3 csoportban, csak címszó- vagy Jahve-tanúval („י׳”, DT445).
 
 - **Címszó-tanú** csak a Strong-szótár lemmája vagy a szócikk fő címsorának (`utvonal` = fej, `jelolo` = fej) első héber szava; a `bekezdes` és `alcimszo` jelölőjű sor nem tanú.

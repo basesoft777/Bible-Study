@@ -23,8 +23,12 @@ mezo=forditas_hu):
                   csak a saját soronkénti vak ítéletével (`alaki_iteletek.tsv`). A lap és az olvasó ütköző helye (X1), a két
                   elcsúszott jel (X11) és a szó belsejébe kerülő jel (X13) nem megy be, akkor sem, ha a hely csak a lánc
                   előtti szövegen esik ide.
+  angol_maradek   a magyar BDB-ben angolul maradt nyelvtani és szerkesztői szó (absolute, critical note, on the passage …), mértékegység
+                  és tört-kódmaradék („1/2 miles”, „1/2-Jan”) zárt,
+                  helyhez kötött mintatáblából (`_ANGOL_MARADEK`), és tíz igei hely, ahol a „status absolutus” a névszói alak
+                  neve volt (F241-KU28.9; a szerkesztő, 2026-12-30: „Igen, javítsd”)
 
-A két utolsó szabály cseréje változatlan környezetet is hordozhat (`KORNYEZETES`): a csere a szabály egy vagy több TELJES
+A `maqqef_rafe` és a `seol_atiras` cseréje változatlan környezetet is hordozhat (`KORNYEZETES`): a csere a szabály egy vagy több TELJES
 szerkesztését tartalmazza, és azokon kívül bájtra változatlan.
 
 NEM alaki, ezért két tanút kér, bár a lapgen normalizálója ma szabályból végzi:
@@ -547,9 +551,81 @@ def _rovidites_jel(t, kornyezet):
     return ki
 
 
+# --- angolul maradt szó a magyar BDB-ben (F241-KU28.9) ------------------------------------------------------------------
+# (minta, új alak): az első illeszkedő minta nyer; az előre- és hátranézés csak környezet. A helyeket az angol eredetivel vetettük össze;
+# az általános `absolute` az igei használat („abszolút használatban”), a névszói helyek saját mintát kaptak.
+_ANGOL_MARADEK = [(re.compile(m), u) for m, u in (
+    ('\\babsolute(?= mindig névelővel)', 'status absolutus'),
+    ('(?<=főnév: sarok; — )absolute(?= פ׳)', 'status absolutus'),
+    ('(?<=többes szám: )absolute(?= פִּנּוֺת)', 'status absolutus'),
+    ('(?<=Zak 14:10; )construct(?= פִּנּוֺת)', 'status constructus'),
+    ('\\babsolute Ani(?= Ámós 5:22)', 'abszolút használatban'),
+    ('\\babsolute\\b', 'abszolút használatban'),
+    ('(?<=\\^)critical note\\b', 'kritikai jegyzet'),
+    ('(?<=\\^)on the passage\\b', 'a helyhez'),
+    ('(?<=arab \\[…\\]) image un(?:%n)?available\\b|(?<=arab \\[…\\]) image u%navailable\\b', ''),
+    ('(?<=status constructusban) stative(?=, )', ''),
+    ('\\btheoph\\.(?=\\))', 'teofánia'),
+    ('(?<=\\()iron\\.(?=\\))', 'ironikusan'),
+    ('(?<=; )iron\\.(?= Hab 2:13)', 'ironikusan'),
+    ('\\biron\\.(?= ellentétben)', 'ironikus'),
+    ('(?<=אֶל־ארץ, )construct(?= praegn\\.)', 'constructio'),
+    ('\\bIron\\.(?= 1Kir 18:27)', 'Ironikusan'),
+    ('\\baccusative asye(?= nem tartjátok)', 'aszerint, ahogy ti'),
+    ('(?<== )accusative as(?= a felhő)', 'aszerint, ahogy'),
+    ('(?<=status constructusban) state(?=, )', ''),
+    ('(?<=אֶת־דְּרָכַי )according as ye(?= nem tartjátok)', 'aszerint, ahogy ti'),
+    ('(?<=1 1/2 )hour \\(3 1/2 miles\\)(?= Hebrontól)', 'óra (3 1/2 mérföld)'),
+    ('(?<=\\[5 1/2 )miles(?=\\] Lyddától)', 'mérföld'),
+    ('(?<=28 1/2 )miles(?= keletre a Jordántól)', 'mérfölddel'),
+    ('(?<=49,11 )kilograms\\b', 'kilogramm'),
+    ('(?<=2 1/2 )cubits x 1 1/2 cubits\\b', 'könyök x 1 1/2 könyök'),
+    ('(?<=azaz 3 1/2 )years\\b', 'év'),
+    ('(?<=vagy 67 )cents\\b', 'cent'),
+    ('(?<=RVm\\), We )false\\b', 'hamis'),
+    ('(?<=húrkísérettel) accompaniment(?=\\?)', ''),
+    ('ב accompaniment(?=; l\\. Di)', 'kísérő ב'),
+    ('ב-val accomp\\.(?=\\), 46:14)', 'kísérő ב-val'),
+    ('\\bLate Hebrew(?= Hiph`il = bibliai héber)', 'késői héber'),
+    ('\\bEth expand(?=, szétterjed)', 'etióp kiterjed'),
+    ('(?<=7:42 \\()twice in verse(?=\\))', 'a versben kétszer'),
+    ('(?<=פַּרְוָוד, )suburb\\b', 'előváros'),
+    ('(?<=ᵐ5 )Vulgate(?= Gf\\))', 'Vulgata'),
+    ('\\bAramaeans(?= népről)', 'arám'),
+    ('(?<=az arámi )land Aḫlamû-ból\\b', 'Aḫlamû földjéből'),
+    ('(?<=perfectum )3miles(?= כ׳ 1Móz 49:6)', '3. hímnemű egyes szám'),
+    ('>Bible:Zsolt Zsolt 19:15>', 'Zsolt 19:15'),
+    ('<Bible:Zsolt 78:38>', 'Zsolt 78:38'),
+    ('(?<=224 1/2)-Jangramm\\b', ' grain'),
+    ('(?<=\\d/\\d)-Jan ?(?=idő|mérföld)', ' '),
+    ('(?<= 3 )2-Jan(?= kijelölt)', '1/2'),
+    ('(?<=Ez 46:14 )3-Jan(?=hin)', '1/3 '),
+    ('(?<=Tel Arad, 16 )2-Jan(?=mérföldre)', '1/2 '),
+    ('(?<=5Móz 32:15 \\()status absolutus(?=\\))', 'abszolút használatban'),
+    ('(?<=Én 5:2 )status absolutus(?= zörgető)', 'abszolút használatban'),
+    ('(?<=2Móz 35:25 )status absolutus(?=, 35:26)', 'abszolút használatban'),
+    ('(?<=átvitt értelemben, )status absolutus(?= az igazakról)', 'abszolút használatban'),
+    ('(?<=egyes szám )status absolutus(?= יַשִּׂיק)', 'abszolút használatban'),
+    ('(?<=22, 27, 35; )status absolutus(?= 13:23)', 'abszolút használatban'),
+    ('(?<=2Móz 21:13 \\(E; )status absolutus(?=\\))', 'abszolút használatban'),
+    ('(?<=6:16, )status absolutus(?= 6:12)', 'abszolút használatban'),
+    ('(?<=fejedelmeket tettek \\()status absolutus(?=; )', 'abszolút használatban'),
+    ('(?<=1Sám 26:8; )status absolutus(?= 1Kir 18:34)', 'abszolút használatban'),
+)]
+
+
+def _angol_maradek(t):
+    ki = []
+    for rx, uj in _ANGOL_MARADEK:
+        for m in rx.finditer(t):
+            if not any(s < m.end() and m.start() < e for s, e, _u in ki):
+                ki.append((m.start(), m.end(), uj))
+    return sorted(ki)
+
+
 SZABALYOK = {'nevalak': _nevalak, 'idezojel': _idezojel, 'zarojel_szokoz': _zarojel_szokoz, 'et_torles': _et_torles,
              'geres_hely': _geres_hely, 'maqqef_rafe': _maqqef_rafe, 'seol_atiras': _seol_atiras,
-             'rovidites_jel': _rovidites_jel}
+             'rovidites_jel': _rovidites_jel, 'angol_maradek': _angol_maradek}
 KORNYEZETES = frozenset(('maqqef_rafe', 'seol_atiras'))     # a csere változatlan környezetet is hordozhat
 TABLAFUGGO = frozenset(('seol_atiras',))                    # az új alak a táblától (a nyelvtől) függ
 KORNYEZETFUGGO = frozenset(('rovidites_jel',))               # `kornyezet` = {'cimszo': set, 'engedett': set} kell
@@ -558,7 +634,8 @@ _THAYER_HU = ('adat/forditasok.tsv', 'forditas_hu', 'szotar=Thayer')
 HATOKOR = {'nevalak': _THAYER_HU, 'idezojel': _THAYER_HU, 'zarojel_szokoz': _THAYER_HU, 'et_torles': _THAYER_HU,
            'geres_hely': ('adat/bdb_szakaszok.tsv', 'szoveg', None)}
 _BDB_KET_NYELV = [('adat/bdb_szakaszok.tsv', 'szoveg', None), ('adat/forditasok.tsv', 'forditas_hu', 'szotar=BDB')]
-HATOKOR.update(maqqef_rafe=_BDB_KET_NYELV, seol_atiras=_BDB_KET_NYELV, rovidites_jel=_BDB_KET_NYELV)
+HATOKOR.update(maqqef_rafe=_BDB_KET_NYELV, seol_atiras=_BDB_KET_NYELV, rovidites_jel=_BDB_KET_NYELV,
+               angol_maradek=_BDB_KET_NYELV[1])
 
 
 def szerkesztesek(szabaly, t, tabla=None, kornyezet=None):

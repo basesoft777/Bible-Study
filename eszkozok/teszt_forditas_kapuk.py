@@ -645,6 +645,16 @@ class Tiltott(unittest.TestCase):
         for s in ('elnevezni valakit', 'nevet adni valakinek', 'akit Péternek is neveznek'):
             self.assertEqual(K.ellenoriz_tiltott(s)[0], 'RENDBEN', s)
 
+    def test_angolul_maradt_szo(self):
+        # F241-KU28.9: a BDB angolul maradt nyelvtani és szerkesztői szavai; a teljes szövegen a test_meglevo_forditasok mér nullát
+        for s in ('Qal absolute 1Móz 3:4', 'Dr^critical note', 'Nö^on the passage;', 'arab […] image un%navailable', 'a construct praegn.',
+                  'stative, x', 'accusative as a felhő', 'Iron. 1Kir 18:27', '[5 1/2 miles] Lyddától', '49,11 kilograms',
+                  '4 1/2-Janmérföld', 'Late Hebrew Hiph`il'):
+            self.assertEqual(K.ellenoriz_tiltott(s)[0], 'SERTES', s)
+        for s in ('Phi^St. construct 63', 'Green, Critical Note on Ján 1:43', 'de vocis κύριος absolute positae', 'Gerber^Verb. denominative 12',
+                  'status absolutus, status constructus', 'ironikusan', 'We^compare 59', '(A. V. not many days hence)', 'miles, vir strenuus', '3 1/2 mérföld'):
+            self.assertEqual(K.ellenoriz_tiltott(s)[0], 'RENDBEN', s)
+
     def test_nyelvtani_melleknev_rendben(self):
         for s in ('melléknév, hímnemű', 'melléknévként használva', 'melléknévi igenév', 'a melléknév nőnemű alakja',
                   'más néven is nevezni', 'akit Péternek is neveznek'):
