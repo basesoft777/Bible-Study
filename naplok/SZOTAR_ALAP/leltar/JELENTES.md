@@ -26,7 +26,38 @@ A `bdb_vers_jelentes.tsv` `poz` mezője a `konkordancia/BDB_teljes_unabridged.ts
 
 Ezért a cellabeli helyet a `nyers` számrésze és a sorrend adja: szócikkenként a lehető legtöbb hivatkozás kötődik sorrendtartóan (leghosszabb közös részsorozat) a cellák számjelöltjeihez (`fejezet:vers`, vessző utáni versszám, egyfejezetes könyv verse). Az elem csak a számrész; a könyvnév sima szöveg.
 
-**Korlát:** a kötés helyet jelöl ki, nem igazolja a hivatkozást. A könyvnevet a kötés nem nézi. Ahol egy szócikkben ugyanabból a számból több jelölt áll, mint hivatkozás, a hely választott, és lehet téves: ilyen kulcson az angolban 359, a magyarban 502 hivatkozás van (felső korlát a tévesen helyezettekre ebből az okból; pontosságot nem mértünk).
+**Korlát:** a kötés helyet jelöl ki, nem igazolja a hivatkozást. A könyvnevet a kötés nem nézi. Ahol egy szócikkben ugyanabból a számból több jelölt áll, mint hivatkozás, a hely választott, és lehet téves: ilyen kulcson az angolban 359, a magyarban 502 hivatkozás van (felső korlát a tévesen helyezettekre ebből az okból). A pontosság mintán és tanúkkal mérve: lásd lent.
+
+### Az angol és a magyar cella sorszám szerint nem párosítható
+
+Az alapon 5886 hivatkozás (224 szócikk) a magyar oldalon más sorszámú cellában áll, mint az angolon (a `elem` táblában azonos `hiv_sorszam`, eltérő `sorszam`); a mai fejen (8dcf2c60b) 5319 (207 szócikk). A két nyelv celláit ezért sorszám szerint nem szabad összepárosítani; a közös kapocs a hivatkozás `sorszam`-a (`hiv_sorszam`).
+
+## A kötés pontossága (a független ellenőr mérése)
+
+Nem az eszköz szerzőjének mérése: a független ellenőr (Opus) 2026-12-30-án, az alapon, saját szkriptekkel. Kézi minta 150 sorból (100 angol, 50 magyar):
+
+| mérés | angol | magyar | könyvnév nélküli (a két nyelv együtt, az előzőkben benne) |
+|---|---|---|---|
+| rossz hely | 0 / 100 | 0 / 50 | 0 / 65 |
+| rossz igehely | 1 / 100 | 0 / 50 | 1 / 65 |
+
+Az egy rossz igehely nem a leltár hibája, hanem a `bdb_vers_jelentes.tsv` zárójel utáni könyvöröklése. A minta kicsi (0 / 50 mellett a hibaarány 95%-os felső határa kb. 6%). A teljes állományon az ellenőr 5 angol és 4 magyar hivatkozást talált igazoltan rossz helyen.
+
+### Az igazoltan rossz helyre kötött hivatkozások
+
+Ok mindegyiknél ugyanaz: a szócikkben ugyanaz a szám egy jegyzetben (irodalmi utalásban) is áll, és a kötés azt választja a szövegbeli hivatkozás helyett.
+
+| szócikk / hivatkozás `sorszam` | hivatkozás | a kötés helye (jegyzet) | `szakasz_sorszam` a mai táblában | kötött cella (alap, angol) |
+|---|---|---|---|---|
+| H5035 / 4 | `1Sam 1:24` | `Baer^1:24` | 5 | 4 |
+| H0108 / 2 | `2:6` | `Holz^2:6` | 2 | 2 |
+| H1016 / 3 | `15:41` | `COT^15:41` | 2 | 2 |
+| H5424 / 2 | `13:30` | `Di^13:30` | 2 | 2 |
+| H5664 / 2 | `Daniel 1:7` | `Bev^1:7` | 2 | 2 |
+
+A javító visszaellenőrzése szerint mind az öt a magyar cellákban is a jegyzetben áll; az ellenőr összesítése magyarra 4-et mond, az eltérés nincs tisztázva.
+
+A mai fő ág `bdb_vers_jelentes.tsv` táblájának `szakasz_sorszam` mezője (SEMA 2.29) a cellát adja meg, ezért a kötés cellára szűkíthető vele. Ez az ötből csak a H5035 / 4-et oldaná meg (ott a helyes szám másik cellában áll); a másik négynél a jegyzet és a helyes hely ugyanabban a cellában van, ott cellán belüli tanú is kellene. A leltár ezt a mezőt ma nem olvassa.
 
 ## Nem köthető hivatkozások
 
@@ -39,6 +70,24 @@ Ezért a cellabeli helyet a `nyers` számrésze és a sorrend adja: szócikkenk�
 | **összesen** | **387** | **293** |
 
 Név szerint a leltár `kotetlen` táblájában. Az angol „nincs ilyen szám” egy része a forrás hibás alakja (pl. H0539-ben `Deut 2:8:59`, H2204-ben `1 Samuel 17:122`); tételes átnézés nem volt.
+
+## Elemmé nem lett `fejezet:vers` számok
+
+A cellák `fejezet:vers` alakú számai közül azok, amelyekből nem lett hivatkozás elem, a leltár `kihagyott` táblájában állnak cellával, hellyel és okkal; a szám a `sima` elemben marad.
+
+| ok | angol (alap) | magyar (alap) | angol (fej) | magyar (fej) |
+|---|---|---|---|---|
+| a szócikk hivatkozásai között nincs ez a szám (`nincs_ilyen_hivatkozas`) | 330 | 234 | 1006 | 1009 |
+| többször áll, mint ahány hivatkozás van rá (`tobb_elofordulas`) | 131 | 132 | 585 | 589 |
+| maradt kötetlen hivatkozás is ugyanerre a számra (`sorrendutkozes`) | 0 | 1 | 0 | 1 |
+| lánc vagy háromnál több jegy (`nem_jelolt_alak`) | 5 | 5 | 5 | 5 |
+| **összesen** | **466** | **372** | **1596** | **1604** |
+
+Az alapon a `nem_jelolt_alak` nélkül 461 és 367, ez az ellenőr száma. Az öt `nem_jelolt_alak` hibás forrásalak (`1882:173`, `2:8:59`, `132:1132:11`, `1889:25`, `374:00:00`). A többi ok nincs tételesen átnézve; az ellenőr talált köztük szöveghibát is (H0272 `Leviticus 21:46`, H0411 `Deuteronomy 7:72`). A puszta versszámok (`v. 7`) és a tartományok vége nincs ebben a jegyzékben.
+
+## Az adatbázis csak az alapra érvényes
+
+A fenti számok és az adatbázis a d751f8313 (kiadás előtti) táblákra állnak. A mai fejen (8dcf2c60b) újraépítve a kötetlen hivatkozás az angolban 1527, a magyarban 1523 (az alapon 387 és 293). Ok: a cellák szövegét azóta javították (14 739 angol és 13 015 magyar cella szövege más), a hivatkozástábla `nyers` mezője viszont a régi alakot őrzi. Az angol 1243 nem illeszthetőből 1119-nél, a magyar 1239-ből 1116-nál a szám már egyik cellában sem áll; a javított hivatkozás így `sima` szöveg lesz. A fejen való használathoz a kötés szabályát előbb a mai táblákhoz kell igazítani.
 
 ## Az elem címe (a Batch-olvasó erre épül)
 
@@ -57,11 +106,12 @@ A cím változatlan cellaszöveg, hivatkozássorok és bontási szabály mellett
 - Parancs: `python eszkozok/szotar_alap/leltar/leltar.py --gyoker <mappa> --kimenet <db>` (a `<mappa>/adat/` tábláiból).
 - Építési idő: 15,1 és 19,6 mp (két futás ezen a gépen; korlát 60 mp). Az adatbázis 132 MB, nem kerül a repóba.
 - Táblanevek és oszlopok: `konfig.json`. A Thayerhez új réteg kell; a kulcsnak `strong` + `sorszam` alakúnak, a `nyers` mezőnek a BDB-ével azonos alakúnak kell lennie, ez a Thayer táblán nincs ellenőrizve.
-- Teszt: `python eszkozok/szotar_alap/leltar/teszt_leltar.py` (5 teszt, zöld).
+- Teszt: `python eszkozok/szotar_alap/leltar/teszt_leltar.py` (9 teszt, zöld). Az ellenőr 16 szándékos hibája közül (8 korábban zöld maradt) a javított teszt mind a 16-ot elbuktatja. Nem vizsgálja: hogy a kötött hely a helyes-e (könyvnév, jegyzet), a valódi `konfig.json`-t, a kiírt számlálósort és a kimeneti fájl cseréjét.
+- A CI a tesztet nem futtatja. Ehhez workflow-módosítás kell: hívás a `.github/workflows/ellenorzes.yml` „Szabaly-tesztek” lépésében, és vele együtt sor az `eszkozok/push_elott.py` `STATIKUS_TESZTEK` listájában (a `--ci-egyezes` a kettőt egyezteti, egyedül a listasor bukna). Nem történt meg.
 - Mérő: `D:/Claude/Bible-Study/ku28-1-merce/merce.py` (a repón kívül), a d751f8313 tábláinak bájthű másolatán: minden kapu zöld (cím, visszaépítés, elemek cellánként, kötés, kötetlen sorok, két építés azonossága, idő, bemenet változatlan, mesterséges próbaadat).
 
 ## Zárás
 
 - Elkészült: `leltar.py`, `konfig.json`, `teszt_leltar.py`, ez a jelentés. Adattábla nem változott.
 - A terv elfogadási feltételéből nem teljesül: a héber futam és a geres száma a fenti okkal eltér a terv táblájától; a Thayer nincs benne.
-- Nyitva: a kötött helyek pontossága nincs mintán mérve; a terv 2. pontjának héber száma (160 064) javítandó 148 719-re a terv gazdájánál.
+- Nyitva: a teszt nincs a CI-ben; a fenti rossz helyek nincsenek javítva; a terv 2. pontjának héber száma (160 064) javítandó 148 719-re a terv gazdájánál.
