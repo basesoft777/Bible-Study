@@ -597,7 +597,7 @@ _ANGOL_MARADEK = [(re.compile(m), u) for m, u in (
     ('>Bible:Zsolt Zsolt 19:15>', 'Zsolt 19:15'),
     ('<Bible:Zsolt 78:38>', 'Zsolt 78:38'),
     ('(?<=224 1/2)-Jangramm\\b', ' grain'),
-    ('(?<=\\d/\\d)-Jan ?(?=idő|mérföld|óra)', ' '),
+    ('(?<=\\d/\\d)-Jan ?(?=idő|mérföld|ór[aá])', ' '),
     ('(?<= 3 )2-Jan(?= kijelölt)', '1/2'),
     ('(?<=Ez 46:14 )3-Jan(?=hin)', '1/3 '),
     ('(?<=Tel Arad, 16 )2-Jan(?=mérföldre)', '1/2 '),
