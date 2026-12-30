@@ -1,18 +1,34 @@
 # F241-KU28.7: a Sefariával igazolt BDB-javítások beírása
 
-**Mért lelet: a `tart` listán 8787 javítássorból (angol 5082, magyar 3705) a várt beírás 7503, az elutasított 1284; a 7509-es első írásban 2 javítás hibás zárójelet tett a szövegbe.**
+**Mért lelet: 8693 javítássorból (angol 5036, magyar 3657) 7409 beírva, 1284 elutasítva; a beírás a versfeloldásban egy hibát okozott volna (H1697: két vers egy helyesen visszaírt „Micah” miatt elcsúszott), ennek az oka javítva.**
 
-*proveniencia: scope=claude/f241-ku28-7-beiras, próba-másolaton és listán mérve | forras=lista.py, ellenoriz.py, teszt_bont.py, teszt_bdb_vers_jelentes.py, elutasitott.tsv | ts=2026-12-30*
+*proveniencia: scope=claude/f241-ku28-7-beiras, a beírt adaton mérve | forras=lista.py, ellenoriz.py, teszt_bont.py, teszt_bdb_vers_jelentes.py, elutasitott.tsv | ts=2026-12-30*
 
 ## Beírva (a zaras.sh tölti ki a naplóból)
-{{BEIRT}}
+| fajta | angol | magyar |
+|---|---|---|
+| szorend | 936 | 897 |
+| egyeb | 1558 | 681 |
+| betucsere | 671 | 601 |
+| rovidites_jel | 633 | 481 |
+| kotojel | 564 | 297 |
+| kieses | 64 | 26 |
+| összesen | 4426 | 2983 |
 
 ## A zaras.sh lépései
 ```
-{{ZARAS}}
+15:46 lista: angol 5036, magyar 3657; írás előtti commit a8215885d
+15:54 próba: csere 7409, elutasított 1284
+16:01 írás: kész (kilépés 1 = elutasított sorok vannak)
+16:02 utómérés: RENDBEN
+16:02 származtatott: bdb_szakasz_hu, bdb_vers_jelentes, vers_szabaly_pont kész
+16:04 ellenoriz.py: RENDBEN: 35 | SÉRTÉS: 0 | KÉZI: 2 | JELENTÉS: 18
+16:37 adatvédelem: 28 lépés futott, 0 bukott, 0 hiányzik
+16:49 teszt_beolvaszto: 156 teszt, 0 hiba
+később független összevetés (a származtatott táblák megengedve): RENDBEN 0
 ```
 
-## Kihagyva a listából (`kihagyott.tsv`, `tart` változat)
+## Kihagyva a listából (`kihagyott.tsv`; a számok a `tart` változaté, a `kivesz` további 46 javítást vesz ki)
 - Angol 451: nincs megnézhető igehely 125, maqqéf-vesztés 93, kódtöredék 85, átfedés 49, ékezet-eltérés 36, ellenőr 18, szám-törlés 13, összetapad 11, egyéb 21.
 - Magyar 579: a régi alak nem pontosan egyszer 422, nem csak héber/szám/könyvnév 133, már beírva 11, tiltólista 8, élő sor tanúja 4, elutasított sorra épül 1.
 - Elutasított 1284: `regi_proba_nem_eldontheto` 1171 (angol 610, magyar 561; a régi alak ott áll a megnézett versben), `mert_par` 113 (magyar). Kizárva marad.
@@ -27,11 +43,19 @@
 ## Elutasítás-vizsgálat (független ellenőr, két 60-as olvasat)
 - Elutasított angol: 58 jó / 2 nem tökéletes / 0 rossz. Átengedett angol: 58 / 2 / 0.
 
-## Nyitott, döntést kér
-1. `teszt_bont.py`: 45 javítás felülírja a 2026-12-22-i napló javított alakját (a `FELULIRT` listát kellene bővíteni), az L11902 (H5973) pedig egy nyitott magyar helyet. A javítások a Sefaria szerint helyesek. `bash zaras.sh tart`: maradnak, a 2 teszt piros. `bash zaras.sh kivesz`: a 46 kikerül (angol 5036, magyar 3657, beírás 7409).
-2. `teszt_bdb_vers_jelentes.py`: a `REGI_OSZLOPOK_SHA256` rögzített érték az adatváltozástól elavul; a teszt megjegyzése szerint az újrageneráláskor naplóval együtt frissítendő. Nem nyúltam hozzá.
-3. A CI ezt a két tesztet a munkafolyamat-fájl szerint nem futtatja; helyben pirosak.
-4. Lapot és `pardes.db`-t nem generáltam.
+## A származtatott táblák
+- A három táblát (`bdb_szakasz_hu`, `bdb_vers_jelentes`, `vers_szabaly_pont`) az írás előtti fejen (a8215885d) újragenerálva a proveniencia dátumát leszámítva 0 sor tér el a commitolttól; a mai eltérés tehát csak a két bemenő tábla cseréiből jön.
+- `bdb_vers_jelentes`: tartalomban egy sor változott, H4264 „Gen 33:816” → 1Móz 33:8 (addig nem létező vers). `vers_szabaly_pont`: tartalomban 0 sor.
+- Hiba és javítása: a H1697-ben a „Micah; Zeph 1:1” → „Micah 1:1; Zeph 1:1” csere után a könyv nélküli párosítás a Hóseás 1:1-et Jóel 1:1-re, a Jóel 1:1-et Mikeás 1:1-re tette. A párosítás most előbb a könyvet is nézi (`_hivatkozas_opkodok`, teszttel); a régi szövegen ez 0 sort változtat.
+
+## Rögzített tesztértékek
+- 14 korábban nyitott magyar hely (pl. „הָרִים,;”) a javítással rendeződött: `teszt_bdb_nyitott_seged.py` KU287.
+- 54 nyitott rafé-hely (`nyitott_rafe.tsv`) és három rögzített alak (H4634 két helyen, H3588; `teszt_bdb_egyreteg.py`) szintén rendeződött; a zárószkript ezt a tesztet nem futtatta.
+- `REGI_OSZLOPOK_SHA256` naplóval frissítve (egy tartalmi sor, a többi a dátum).
+
+## Kint maradt
+- 46 javítás, amely a 2026-12-22-i napló javított alakját írná felül (`kizar.tsv`: `teszt_minta`); a Sefaria szerint helyesek, a 2. adag „végleg kint” listájára mennek.
+- Lapot és `pardes.db`-t nem generáltam.
 
 ## Korlát
 A tanú a Sefaria-BDB: a Sefaria saját hibáit semmi nem méri, nyomtatott BDB-t nem láttunk. A 3000 körüli magyar sort senki nem olvasta el. A pontozás eltérése a gépi tanún nem bukik.
