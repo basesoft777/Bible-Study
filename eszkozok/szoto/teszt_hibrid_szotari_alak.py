@@ -718,5 +718,173 @@ class Ku16NevszoTeszt(unittest.TestCase):
         self.assertEqual(hibrid.to('cselekvének'), 'cselekszik')
 
 
+class Ku16FolytatasNevszoTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+    def test_birtokos_tobbes(self):
+        self.assertEqual(hibrid.to('gondolatitokat'),'gondolat')
+        self.assertEqual(hibrid.to('borjaikat'),'borjú')
+        self.assertEqual(hibrid.to('lovaitokat'),'ló')
+        self.assertEqual(hibrid.to('atyáitokat'),'atya')
+        self.assertIsNone(hibrid._ku16b_nevszoi('hordd','hordd'))
+        self.assertNotEqual(hibrid.to('halmot'),'hal')
+        self.assertNotEqual(hibrid.to('szarvait'),'szaru')
+
+
+    def test_mas_esetrag(self):
+        self.assertEqual(hibrid.to('bosszúból'),'bosszú')
+        self.assertEqual(hibrid.to('Béth-Seántól'),'Béth-Seán')
+        self.assertEqual(hibrid.to('deszkákból'),'deszka')
+        self.assertEqual(hibrid.to('messziről'),'messziről')
+        self.assertEqual(hibrid.to('nappal'),'nappal')
+
+
+    def test_tobbes_targyrag(self):
+        self.assertEqual(hibrid.to('ajtókat'),'ajtó')
+        self.assertEqual(hibrid.to('vezetőket'),'vezető')
+        self.assertEqual(hibrid.to('kősziklákat'),'kőszikla')
+        self.assertEqual(hibrid.to('kőhalmokat'),'kőhalom')
+        self.assertEqual(hibrid.to('Girzeusokat'),'Girzeusokat')
+        self.assertEqual(hibrid.to('patakból'),'patak')
+
+
+class Ku16FolytatasIgeTeszt(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        hibrid.valtozat('CK')
+    def test_felszolito(self):
+        self.assertEqual(hibrid.to('Emlékezzetek'),'emlékezik')
+        self.assertEqual(hibrid.to('hordozzatok'),'hordoz')
+        self.assertEqual(hibrid.to('ölettessenek'),'ölettetik')
+        self.assertIsNone(hibrid._ku16b_igei('házak','házak'))
+
+
+class Ku16FolytatasTargyragTeszt(unittest.TestCase):
+    def test_targyrag_igenév(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('bosszút'),'bosszú')
+        self.assertEqual(hibrid.to('belsejét'),'belső')
+        self.assertEqual(hibrid.to('elszáradt'),'elszárad')
+        self.assertNotEqual(hibrid.to('becsület'),'becsül')
+        self.assertNotEqual(hibrid.to('északon'),'ész')
+
+
+class Ku16FolytatasNakTeszt(unittest.TestCase):
+    def test_igei_nak(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('működnek'),'működik')
+        self.assertEqual(hibrid.to('feküsznek'),'fekszik')
+        self.assertNotEqual(hibrid.to('hamvadnak'),'hamu')
+        self.assertIsNone(hibrid._ku16b_igei('házaknak','házak'))
+
+
+class Ku16FolytatasMultTeszt(unittest.TestCase):
+    def test_targyas_mult(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('vették'),'vesz')
+        self.assertEqual(hibrid.to('megjelenték'),'megjelent')
+        self.assertEqual(hibrid.to('megemésztették'),'megemészt')
+        self.assertEqual(hibrid.to('egynek'),'egy')
+        self.assertEqual(hibrid.to('hitnek'),'hit')
+
+
+class Ku16FolytatasKkaTeszt(unittest.TestCase):
+    def test_eredmenyhatarozo(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('dárdákká'),'dárda')
+        self.assertEqual(hibrid.to('társokká'),'társ')
+        self.assertEqual(hibrid.to('örökké'),'örökké')
+
+
+class Ku16FolytatasNevmasTeszt(unittest.TestCase):
+    def test_k1_k2_k3(self):
+        hibrid.valtozat('CK')
+        for a,t in [('mellettünk','mellett'),('helyettem','helyett'),('felettem','felett'),('körülöttök','körül'),('ellenünkre','ellen'),('okosabbaknak','okosabb'),('mélyebben','mélyebb'),('ugyanebben','ugyanez'),('ugyanabban','ugyanaz'),('mindabban','mindaz'),('mindenikőjöknek','mindenik'),('négyőjöknek','négy'),('önmagoknak','önmaga'),('mindnyájunknak','mindnyájan'),('magáéitól','maga'),('övéiket','övé')]:
+            with self.subTest(alak=a): self.assertEqual(hibrid.to(a),t)
+        self.assertEqual(hibrid.to('korábban'),'korábban')
+        self.assertEqual(hibrid.to('gyakrabban'),'gyakrabban')
+        self.assertEqual(hibrid.to('feleségestől'),'feleségestől')
+
+
+class Ku16FolytatasUjSzamlaloTeszt(unittest.TestCase):
+    def test_jeles_uj_talalatok(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('fogaikat'),'fog')
+        self.assertEqual(hibrid.to('szárnyaikat'),'szárny')
+        self.assertEqual(hibrid.to('szárazföldet'),'szárazföld')
+        self.assertEqual(hibrid.to('Jóbbal'),'Jób')
+        self.assertEqual(hibrid.to('mindennek'),'minden')
+
+
+class Ku16FolytatasOszlopTeszt(unittest.TestCase):
+    def test_alapige_orca(self):
+        hibrid.valtozat('CK')
+        for a,b in [('feldúlták','dúl'),('körülfogták','fog'),('lerombolták','rombol'),('felháboríták','háborít')]:
+            with self.subTest(alak=a): self.assertEqual(hibrid.elemez(a)['alapige'],b)
+        for a in ('orczádat','orczád','orczái','orcza','orczájok'):
+            e=hibrid.elemez(a)
+            with self.subTest(alak=a): self.assertEqual((e['szotari_alak'],e['szotari_alak_mai']),('orca','arc'))
+        self.assertNotEqual(hibrid.elemez('orczájú')['szotari_alak'],'orca')
+        self.assertEqual(hibrid.to('fogadnak'),'fogad')
+        self.assertEqual(hibrid.elemez('nyolczvanöt')['szotari_alak'],'nyolczvanöt')
+        self.assertNotEqual(hibrid.to('magukban'),'mag')
+
+
+class Ku16FolytatasOsszetettTeszt(unittest.TestCase):
+    def test_jel_rag_sor(self):
+        hibrid.valtozat('CK')
+        for a,t in [('házaitokból','ház'),('gondolataitokat','gondolat'),('bálványaitokat','bálvány'),('ihatták','ihat'),('mondhatták','mondhat'),('képtelenek','képtelen'),('fiainak','fiú')]:
+            with self.subTest(alak=a): self.assertEqual(hibrid.to(a),t)
+        self.assertNotEqual(hibrid.elemez('beszél')['alapige'],'szél')
+        self.assertNotEqual(hibrid.elemez('lehet')['alapige'],'het')
+
+
+class Ku16FolytatasHomonimaTeszt(unittest.TestCase):
+    def test_nev_es_koznevi_homonima(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('Cziprusba'),'Cziprus')
+        self.assertEqual(hibrid.to('Cziprust'),'Cziprus')
+        self.assertEqual(hibrid.to('cziprust'),'cziprus')
+        self.assertNotEqual(hibrid.to('ebben'),'ebb')
+        self.assertNotEqual(hibrid.to('abban'),'abb')
+
+    def test_birtokos_es_nevmas(self):
+        hibrid.valtozat('CK')
+        for a,t in [('bánatomat','bánat'),('gondolataitoknál','gondolat'),('valakiket','valaki'),('semmiket','semmi')]:
+            with self.subTest(alak=a): self.assertEqual(hibrid.to(a),t)
+        self.assertNotEqual(hibrid.to('halomból'),'hal')
+
+
+class Ku16FolytatasTovaltoTanuTeszt(unittest.TestCase):
+    def test_tovalto_mult_es_irasingadozas(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('hazamenének'),'hazamegy')
+        self.assertEqual(hibrid.to('hazaméne'),'hazamegy')
+        self.assertEqual(hibrid.to('hazament'),'hazamegy')
+        self.assertEqual(hibrid.to('buzgólkodnak'),'buzgólkodik')
+        self.assertNotEqual(hibrid.to('Halába'),'hal')
+
+
+class Ku16FolytatasMaradekTanuTeszt(unittest.TestCase):
+    def test_tovalto_es_osszetett_tobbes(self):
+        hibrid.valtozat('CK')
+        for a,t in [('juhaklokat','juhakol'),('mandragóra-bogyókat','mandragóra-bogyó'),('hamvvevőket','hamvvevő')]:
+            with self.subTest(alak=a): self.assertEqual(hibrid.to(a),t)
+        self.assertNotEqual(hibrid.to('pereczeket'),'Perecz')
+        self.assertEqual(hibrid.elemez('megint')['alapige'],'')
+
+
+class Ku16FolytatasZaroHomonimaTeszt(unittest.TestCase):
+    def test_homonima_es_birtokjel(self):
+        hibrid.valtozat('CK')
+        self.assertEqual(hibrid.to('üstökénél'),'üstökénél')
+        self.assertEqual(hibrid.to('elveszt'),'elveszt')
+        self.assertEqual(hibrid.to('kiveszt'),'kiveszt')
+        self.assertEqual(hibrid.elemez('kiveszt')['alapige'],'veszt')
+        self.assertEqual(hibrid.to('elvesz'),'elvesz')
+        self.assertEqual(hibrid.to('magáéitól'),'maga')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

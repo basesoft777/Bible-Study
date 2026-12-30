@@ -809,8 +809,12 @@ def karoli_szotari_paradigma(h, alak, szotari):
     """
     w = alak.lower().removesuffix('-é')
     t = szotari.lower()
-    veg = set(h._MAI_VEG) | {'', 't', 'ván', 'vén', 'a', 'e', 'á', 'é', 'ék', 'ák',
+    veg = set(h._MAI_VEG) | {'', 't', 'ták', 'ték', 'ván', 'vén', 'a', 'e', 'á', 'é', 'ék', 'ák',
                               'ál', 'él', 'átok', 'étek', 'ának', 'ének', 'jétek', 'jetek'}
+    if t.endswith(('hoz', 'vel')) and _karoli_igei_tanu(h, t) and w in {t+v for v in veg}:
+        return True
+    if szotari[:1].isupper() and szotari in h.NAGY_BELUL and w.startswith(t) and w[len(t):] in ('nak','nek','tól','től','ból','ből','ban','ben','ra','re','t'):
+        return True
     if h._igekotovel(t, h._ige_to_j):
         alakok = {t + v for v in veg}
         if t.endswith('z'):
@@ -838,26 +842,42 @@ _karoli_nevutok = frozenset('alatt fölött felett mellett előtt mögött köz�
 _karoli_szemelyjel = re.compile(r'(?:em|am|om|ed|ad|od|e|a|etek|atok|ünk|unk|ük|uk|ök|ok)$')
 
 
+def _karoli_nevszoi_esetbizonyitek(h, t):
+    mag = t[:-1] + ('á' if t.endswith('a') else 'é') if t.endswith(('a', 'e')) else t
+    return sum(mag + r in h.KIS for r in
+               ('ban', 'ben', 'hoz', 'hez', 'höz', 'ból', 'ből', 'ra', 're',
+                'tól', 'től', 'nak', 'nek', 't', 'ot', 'et', 'at', 'öt'))
+
+
 def _karoli_nevszoi_jelolt(h, mag):
-    """Névszói tőtanú: korábbi tőjegyzék vagy névszói esetparadigma."""
+    """Tő, jel, kötőhangzó és tőváltás egymástól elkülönítve."""
     tovek = {mag}
-    if mag.endswith(('á', 'é')):
-        tovek.add(mag[:-1] + ('a' if mag.endswith('á') else 'e'))
-    jel = _karoli_nevjel.search(mag)
-    if jel:
-        v = mag[:jel.start()]
-        tovek.add(v)
-        if jel.group(0).startswith(('ái', 'éi')):
-            tovek.add(v + ('a' if jel.group(0).startswith('ái') else 'e'))
-        if v.endswith(('á', 'é')):
-            tovek.add(v[:-1] + ('a' if v.endswith('á') else 'e'))
+    def valtas(t):
+        result = {t}
+        if t.endswith(('á', 'é')):
+            result.add(t[:-1] + ('a' if t.endswith('á') else 'e'))
+        for rovid, teljes in {**h.TOVALTO, 'borj':'borjú', 'halm':'halom', 'gyomr':'gyomor', 'esz':'ész'}.items():
+            if t.endswith(rovid) and len(rovid) >= 3:
+                result.add(t[:-len(rovid)] + teljes)
+        return result
+    tovek.update(valtas(mag))
+    for j in ('jaitok','jeitek','aitok','eitek','áitok','éitek',
+              'jaim','jeim','jaid','jeid','jaink','jeink','jaik','jeik',
+              'ait','eit','áit','éit','aitok','eitek','aim','eim','aid','eid',
+              'aink','eink','aik','eik','áim','éim','áid','éid','ái','éi',
+              'ai','ei','im','id','ink','itok','itek','otok','etek','ötök',
+              'ját','jét','ja','je','jok','jök','juk','jük','ám','ém','ád','éd',
+              'am','em','om','öm','ad','ed','od','öd','unk','ünk','ok','ak','ek','ök','k','a','e','á','é'):
+        if mag.endswith(j) and len(mag)>len(j)+2:
+            v=mag[:-len(j)]
+            tovek.update(valtas(v))
+            if j.startswith(('ái','áit','áim','áid')):
+                tovek.add(v+'a')
+            if j.startswith(('éi','éit','éim','éid')):
+                tovek.add(v+'e')
     nevszok = set(h._OT_KOZ) | set(h._BV_KOZ) | set(h._R_KOZNEVEK)
-    def esetalakok(t):
-        mag = t[:-1] + ('á' if t.endswith('a') else 'é') if t.endswith(('a', 'e')) else t
-        return sum(mag + r in h.KIS for r in
-                   ('ban', 'ben', 'hoz', 'hez', 'höz', 'ból', 'ből', 'ra', 're', 'tól', 'től', 'nak', 'nek', 't'))
     return {t for t in tovek if len(t) >= 3 and (t in nevszok or
-            (t in h.KIS and esetalakok(t) >= 2))}
+            (t in h.KIS and (_karoli_nevszoi_esetbizonyitek(h,t) >= 2 or (_karoli_nevszoi_esetbizonyitek(h,t) >= 1 and any(t+r in h.KIS for r in ('a','e','i'))))))}
 
 
 def _karoli_igei_tanu(h, to):
@@ -879,6 +899,14 @@ def _karoli_uj_rag(h, alak, szotari):
     t = szotari.lower()
     if len(alak) <= 5 or w.endswith(('ni', 'ani', 'eni')):
         return None
+    # A vesz rendhagyó múltú, az -szt-végű ige viszont önálló
+    # címszó lehet. A saját, két külön igei ragútja esetén a rövidebb
+    # alak nem helyettesíti a hosszabbat, a helyes címre nem jelezünk.
+    if w.endswith('veszt') and w in h.KIS and _karoli_igei_tanu(h,w):
+        if t == w:
+            return None
+        if t == w[:-1]:
+            return ('tőváltó ige', w)
     # Összetett számnevek utótagja nem tárgyrag, a közismert összetételi
     # séma a korpusz régi cz-írású tízesére is áll.
     if re.fullmatch(r'(?:huszon|harminc?z?|negyven|ötven|hatvan|hetven|nyolcz?van|kilencz?ven)(?:egy|kettő|három|négy|öt|hat|hét|nyolcz?|kilencz?)', w):
@@ -892,13 +920,26 @@ def _karoli_uj_rag(h, alak, szotari):
             if nevuto in _karoli_nevutok and t not in _karoli_nevutok and t not in ('én', 'te', 'ő', 'mi', 'ti', 'ők'):
                 return ('személyragos névutó', nevuto)
 
+    if t == w and t in h.KIS and (_karoli_nevszoi_esetbizonyitek(h,t) >= 3 or
+            (t.endswith(('lat','let','zat','zet')) and any(t+j in h.KIS for j in ('a','e'))) or
+            (any(t+j in h.KIS for j in ('ve','va')) and any(t+j in h.KIS for j in ('nek','nak')))):
+        return None
+    if w==t+'t' and t in h.KIS and (_karoli_igei_tanu(h,t) or t.endswith('d') and t+'a' in h.KIS):
+        return None
+
     # A ragozott igealak szűkebb végződésosztályai. A -ték és a -tsék
     # elválasztandó a régies -ék-től; a felszólító z-hasonulást feloldjuk.
     igek = []
     if w.endswith('tsék'):
         igek.append(w[:-3])
+    if w.endswith(('nték','lték','rték','nták','lták','rták')) and _karoli_igei_tanu(h,w[:-2]):
+        igek.append(w[:-2])
     if w.endswith(('ték', 'ták')):
-        igek.append(w[:-3])
+        stem = w[:-3]
+        if stem.endswith('t'):
+            igek.append(stem[:-1]+'sz') if stem[:-1].endswith(('ve','te','hi')) else None
+            if stem.endswith(('et','ot','öt')): igek.append(stem[:-2])
+        igek.append(stem)
     if w.endswith(('íték', 'íták')):
         igek.append(w[:-2])
     m = re.fullmatch(r'(.+z)z(a|e)(m|d|nek|nak|tek|tok|n|k)?', w)
@@ -907,7 +948,7 @@ def _karoli_uj_rag(h, alak, szotari):
     if t == w or re.fullmatch(r'.+zz[ae]', t):
         for i in igek:
             if i != t and _karoli_igei_tanu(h, i):
-                return ('ragozott ige', i)
+                return ('ragozott ige', i+'ik' if i+'ik' in h.KIS and i not in h.KIS else i)
 
     r = _karoli_esetrag.search(w)
     if not r:
@@ -924,18 +965,23 @@ def _karoli_uj_rag(h, alak, szotari):
     if j and t == j.group(1) + 'i' and j.group(1) in h.KIS:
         return ('birtokos jel + tárgyrag', j.group(1))
     azonos = t == w or h._helyesiras_csendes(w) == h._helyesiras_csendes(t)
+    # A részben levágott birtokos jel nem végállomás.
     if not azonos and t != mag:
-        return None
+        valtomag=any(mag.startswith(g) and t!=l and (t==g or g.startswith(t)) for g,l in {'borj':'borjú','halm':'halom','gyomr':'gyomor','esz':'ész'}.items())
+        csonk=w.startswith(t) and re.search(r'(?:[aáeé]i(?:m|d|k|nk|tok|tek|t)|it|[aoeö][md])$',t)
+        if not (valtomag or csonk): return None
     if not azonos and szotari[:1].isupper() and szotari in h.NAGY_BELUL:
         return None
     jeloltek = _karoli_nevszoi_jelolt(h, mag)
     # A jól elemezhető, rag előtt többesjelet is hordozó alakot akkor is
     # jelezni kell, ha a ritka címszó nem önálló korpuszalak.
-    tobbes = re.fullmatch(r'(.{3,})(?:[aáeéoöőó]k)', mag)
+    tobbes = re.fullmatch(r'(.{3,}?)([aáeéoöőóuúüű]?k)', mag)
     if azonos and tobbes and (rag in ('at', 'et', 'nál', 'nél', 'kká', 'kké')):
         c = tobbes.group(1)
-        if mag[-2] in 'áé':
-            c += 'a' if mag[-2] == 'á' else 'e'
+        if tobbes.group(2)[0] in 'áé':
+            c += 'a' if tobbes.group(2)[0] == 'á' else 'e'
+        elif tobbes.group(2)[0] in 'óőúű':
+            c += tobbes.group(2)[0]
         if not jeloltek:
             jeloltek.add(c)
     # -vá/-vé előtt birtokos alak is lehet; az é/a nyúlást külön nézzük.
@@ -947,9 +993,25 @@ def _karoli_uj_rag(h, alak, szotari):
     # lexikalizálódott, nem névszói többes számú eredményhatározó.
     if rag == 'kké' and re.search(r'örökké$', w):
         return None
+    # A j-s többes birtokjel tőváltó magja: a közös rövid előtag
+    # (bor) nem elég, ha a teljes mag (borj) tőváltó névszóhoz tartozik.
+    valtozo={teljes for rovid,teljes in {'borj':'borjú','halm':'halom','gyomr':'gyomor','esz':'ész'}.items()
+             if mag.startswith(rovid) and teljes in jeloltek}
+    if valtozo and t not in valtozo:
+        return (rag,max(valtozo,key=len))
+    if t in jeloltek and t != w and t != mag:
+        return None
+    if not azonos and t!=mag and not valtozo:
+        jeloltek={c for c in jeloltek if len(c)<len(t)}
+    if t == mag and t in jeloltek and _karoli_nevszoi_esetbizonyitek(h,t) >= 3 and not any((mag.startswith(c) or c.endswith(('a','e')) and mag.startswith(c[:-1]+('á' if c.endswith('a') else 'é'))) and c!=t and re.search(r'(?:[aáeé]i(?:m|d|k|nk|tok|tek)?|[aoeö][md])$',mag) for c in jeloltek):
+        return None
     jeloltek = {c for c in jeloltek if c != t and c != w}
     if jeloltek:
-        return (rag, sorted(jeloltek, key=lambda x: (-len(x), x))[0])
+        def rang(c):
+            # Az összetétel és a hosszú magánhangzós igenév megmarad. A
+            # tőjelölt saját névszói paradigmája erősebb a puszta csonknál.
+            return (int(c in h.KIS), int(not c.endswith(('ái','éi','ai','ei'))), _karoli_nevszoi_esetbizonyitek(h,c), len(c))
+        return (rag, max(jeloltek,key=lambda c:(rang(c),c)))
     return None
 
 

@@ -837,5 +837,36 @@ class KaroliKu16VegzodesTeszt(unittest.TestCase):
                 self.assertIsNone(FS._karoli_uj_rag(self.h, a, t))
 
 
+class Ku16FolytatasSzamlaloTeszt(unittest.TestCase):
+    def test_tovek_es_alpozitiv(self):
+        from szoto import hibrid as h
+        from folt_szamlalo import _karoli_uj_rag, karoli_szotari_paradigma
+        self.assertTrue(karoli_szotari_paradigma(h, 'Elhozták', 'elhoz'))
+        self.assertTrue(karoli_szotari_paradigma(h, 'Rúbennek', 'Rúben'))
+        self.assertIsNone(_karoli_uj_rag(h, 'észak', 'észak'))
+        self.assertEqual(_karoli_uj_rag(h, 'csavargókat', 'csavargókat')[1], 'csavargó')
+        self.assertEqual(_karoli_uj_rag(h, 'lánczot', 'lánczot')[1], 'láncz')
+
+
+class Ku16FolytatasJeloltTeszt(unittest.TestCase):
+    def test_jelolt_csonk(self):
+        from szoto import hibrid as h
+        from folt_szamlalo import _karoli_uj_rag
+        h.valtozat('CK')
+        for a,t,j in [('borjaikat','bor','borjú'),('arczodat','arczod','arcz'),('gondolatitokat','gondolatit','gondolat'),('megjelenték','megjelenték','megjelent'),('vették','vették','vesz')]:
+            with self.subTest(alak=a): self.assertEqual(_karoli_uj_rag(h,a,t)[1],j)
+        for a,t in [('reszket','reszket'),('szakadt','szakad'),('becsület','becsület'),('útálat','útálat')]:
+            with self.subTest(alak=a): self.assertIsNone(_karoli_uj_rag(h,a,t))
+
+
+class Ku16FolytatasVesztSzamlaloTeszt(unittest.TestCase):
+    def test_onallo_ige_es_csonka_to(self):
+        from szoto import hibrid as h
+        from folt_szamlalo import _karoli_uj_rag
+        self.assertIsNone(_karoli_uj_rag(h,'elveszt','elveszt'))
+        self.assertEqual(_karoli_uj_rag(h,'elveszt','elvesz')[1],'elveszt')
+        self.assertEqual(_karoli_uj_rag(h,'vették','vették')[1],'vesz')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
