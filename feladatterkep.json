@@ -8,7 +8,7 @@
   ],
   "belyeg": {
    "datum": "2026-12-29",
-   "commit": "4b43117fc"
+   "commit": "7ee5efda4"
   },
   "generator": "eszkozok/feladatterkep.py"
  },
@@ -8701,6 +8701,46 @@
      "🟢"
     ],
     "sor": 1372
+   },
+   {
+    "id": "DT1443",
+    "feladat": "F241: a két nem jelző ellenőrzés az új lapokon (2026-12-29)",
+    "kerdes": "A kiadás után két ellenőrzés az új lapokon nem jelzett hibát: a régi Septuaginta-egyezés (A19) hatoszlopos táblát várt, az olvasói kapu V4 szabálya csak az „LXX:” jelölést kereste.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1373
+   },
+   {
+    "id": "DT1444",
+    "feladat": "F241: a számkiosztás és a lap-hibaszám mérése (E56) (2026-12-29)",
+    "kerdes": "A számkiosztó a helyőrzőt végleges számra cseréli a sablontáblában is, az E56 ettől újramérést kért, bár a lap és a hibaszám nem változott.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1374
+   },
+   {
+    "id": "DT1445",
+    "feladat": "F241: a törölt címsor az új kiadás gépi lapcommitján (E5) (2026-12-29)",
+    "kerdes": "A két lap új kiadásának gépi commitján az E5 33 hibát adott: a lap szerkezete a kiadással szándékosan változott, jelölni a gép nem tudta.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1375
+   },
+   {
+    "id": "DT1446",
+    "feladat": "F241: a bukó hash-őr és a mögötte álló ellenőrzések (2026-12-29)",
+    "kerdes": "A DT1440 áthelyezése után a bukó F218 hash-őr kihagyatta az F217 és az E2–E37 lépést, a leletük csak az őr javítása után látszott.",
+    "allapot": "alkalmazasra_var",
+    "jelek": [
+     "🟢"
+    ],
+    "sor": 1376
    }
   ],
   "javasolt": [],
