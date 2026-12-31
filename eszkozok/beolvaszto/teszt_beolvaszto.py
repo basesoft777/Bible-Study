@@ -4210,6 +4210,24 @@ def test_za9_angol_maradek():
         assert A.hatokorben('angol_maradek', dict(tabla=tabla, mezo=mezo, kulcs=k)) == vart, (tabla, k)
 
 
+def test_zaa_zart_hely():
+    """`zart_hely` (DT-F241dpz): csak a hét jóváhagyott hely környezetében lép; ugyanaz a szó máshol marad."""
+    for t, vart in (('approximately 3 4-Janmiles north of east from Lydda', 'approximately 3 1/4 miles north of east from Lydda'),
+                    ('körülbelül 3 4-Janmérföldre Lyddától', 'körülbelül 3 1/4 mérföldre Lyddától'),
+                    ('modern Ammâ132-Janmiles northeast from Heshbon', 'modern ʿAmmân, 13 1/2 miles northeast from Heshbon'),
+                    ('a mai Ammâ132-Janmiles északkeletre Hesbontól', 'a mai ʿAmmân, 13 1/2 mérföldre északkeletre Hesbontól'),
+                    ('2Kin 6:25 4-Jankab; on', '2Kin 6:25 1/4 kab; on'), ('Bo^Hieroz. Participle 2, 81 ff.', 'Bo^Hieroz. Pt. 2, 81 ff.'),
+                    ('RA^1867, plural 7, Dr^Sm', 'RA^1867, Pl. 7, Dr^Sm'),
+                    ('Jastr^Rel. Babylonian passive különösen 202 k.', 'Jastr^Rel. Bab. passim különösen 202 k.'),
+                    ('Descriptive Atlas of Cesn. Collective^l, többes szám lxvi.', 'Descriptive Atlas of Cesn. Coll.^l, Pl. lxvi.')):
+        (s, e, uj), = A.szerkesztesek('zart_hely', t, M.SZAKASZOK)
+        assert t[:s] + uj + t[e:] == vart, t
+        assert A.szabaly_szerint('zart_hely', t, s, t[s:e], uj, M.FORDITASOK) and not A.szabaly_szerint('zart_hely', t, s, t[s:e], uj + 'x', M.FORDITASOK), t
+    for t in ('Qal Participle 2, 81', 'plural 7, Dr^Sm', 'Babylonian passive', 'Jer 3 4-Janmiles', 'Collective^l, plural', 'RA^1868, plural 7, Dr^Sm'):
+        assert A.szerkesztesek('zart_hely', t, M.SZAKASZOK) == [], t
+    assert not A.hatokorben('zart_hely', dict(tabla=M.FORDITASOK, mezo='forditas_hu', kulcs='szotar=Thayer|strong=G1'))
+
+
 def test_za8_maqqef_rafe_rogzitett_minta():
     """A szabály szerkesztései együtt a régi `maqqef_javit` rögzített kimenetét adják."""
     minta = _bdb_minta('maqqef_rafe')
