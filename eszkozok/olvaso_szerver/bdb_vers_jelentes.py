@@ -498,6 +498,26 @@ def _hivatkozas_opkodok(hiv, tabla):
     return ki
 
 
+def _egyenetlen_par(hiv, tabla, i1, i2, j1, j2):
+    """{TSV-index: tábla-index} egy eltérő hosszúságú `replace` szakaszban (F241-KU28.9: a 2. adag után a Dán „2:46” és a
+    „Psalm 40:109” elvesztette a javított párját, mert a javított szövegben eggyel több hivatkozás áll mellettük). A közvetlenül
+    előtte álló tábla-hivatkozás ismétlése kimarad („2:41. 2:41”); pár csak az lehet, amelyik a könyv, fejezet, vers közül
+    legalább kettőben egyezik; ha a maradék hossza nem egyenlő, csak az egyetlen legjobb jelölt, sorrendben."""
+    k = lambda h: (h['konyv'], h['c'], h['v'])
+    pont = lambda i, j: sum(a == b for a, b in zip(k(hiv[i]), k(tabla[j])))
+    jelolt = [j for j in range(j1, j2) if not (j and k(tabla[j]) == k(tabla[j - 1]))]
+    if len(jelolt) == i2 - i1:
+        return {i: j for i, j in zip(range(i1, i2), jelolt) if pont(i, j) >= 2}
+    par = {}
+    for i in range(i1, i2):
+        szabad = [j for j in jelolt if not par or j > max(par.values())]
+        legjobb = max((pont(i, j) for j in szabad), default=0)
+        nyertes = [j for j in szabad if pont(i, j) == legjobb]
+        if legjobb >= 2 and len(nyertes) == 1:
+            par[i] = nyertes[0]
+    return par
+
+
 def tabla_hivatkozas_javit(hiv, sorok):
     """Az angol TSV-szöveg hivatkozásai (`hiv`) a gondozott szakasztábla (`sorok`) versére: a tábla szövegének hivatkozásai a
     TSV-ével sorrendben illesztve (`_hivatkozas_opkodok`); ahol a párosított hivatkozás verse (könyv,
@@ -521,6 +541,9 @@ def tabla_hivatkozas_javit(hiv, sorok):
     op = _hivatkozas_opkodok(hiv, tabla)
     par = {i: j for tag, i1, i2, j1, j2 in op if tag in ('equal', 'replace') and i2 - i1 == j2 - j1
            for i, j in zip(range(i1, i2), range(j1, j2))}
+    for tag, i1, i2, j1, j2 in op:
+        if tag == 'replace' and i2 - i1 != j2 - j1:
+            par.update(_egyenetlen_par(hiv, tabla, i1, i2, j1, j2))
     hiv = list(hiv)
     javitott_lanc = False          # a legutóbbi kiírt könyvű hivatkozás javított-e (a róla öröklő hely verse vele együtt javul)
     for i, r in enumerate(hiv):

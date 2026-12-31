@@ -833,6 +833,14 @@ class TablaJavitasok(unittest.TestCase):
 class HivatkozasParositas(unittest.TestCase):
     """F241-KU28.7: a TSV-szövegből kiesett hivatkozás nem csúsztathatja el az azonos fejezet:versű szomszédok párosítását."""
 
+    def test_eggyel_tobb_hivatkozas_a_tablaban(self):
+        # F241-KU28.9, H2370: a forrás „2:41.2: 41; … 2:46”, a javított tábla „2:41. 2:41; … 2:26”: a 2:46 párja a 2:26
+        ki = self._javit('Dan 2:43 +, 2:41; 1singular 2:46 +; 2:8', 'Dan 2:43 +, 2:41. 2:41; 1singular 2:26 +; 2:8')
+        self.assertEqual([(c, v) for _n, _k, c, v in ki], [(2, 43), (2, 41), (2, 26), (2, 8)])
+        # H8548: a „Psalm 40:109” mellett a táblában a 119:109 és a 119:117 áll: a verset tartja meg, a fejezetet javítja
+        ki = self._javit('Psa 109:19; 119:44; Psalm 40:109; Psa 16:5', 'Psa 109:19; 119:44; Psalm 119:109; 119:117; Psa 16:5')
+        self.assertEqual([(c, v) for _n, _k, c, v in ki], [(109, 19), (119, 44), (119, 109), (16, 5)])
+
     def _javit(self, tsv, tabla):
         return [(h['nyers'], h['konyv'], h['c'], h['v']) for h in V.tabla_hivatkozas_javit(
             V.B.hivatkozasok(tsv), [dict(_t('fej', 'fej', tabla), sorszam='1', eredet='')])]
