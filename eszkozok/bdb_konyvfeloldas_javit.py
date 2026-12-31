@@ -130,6 +130,7 @@ KIVETEL = {
     ('H3226', '8:7'): 'személynév: „time of Ezra” (Neh 8:7: Jámin)',
     ('H0223', '8:33'): 'személynév: „priest in time of Nehemiah” (Ezsd 8:33)',
     ('H0520', '3:3'): 'közszó: „all numbers” (számok), nem Numbers könyve',
+    ('H5658', '34:20'): 'személynév: „son of Micah” (2Krón 34:20: Abdón, Míka fia); a KU28.9 pótolta a szóközt a név és a könyvnév között',
     ('H3290', '26:42'): 'a BDB darabszám-összegzése („3t. Jeremiah”), utána új hivatkozás (Lev 26:42)',
     ('H3548', '1:1'): 'személynév: „of Joshua” (Józsué főpap, Hag 1:1)',
     ('H6290', '12:16'): 'közszó: „in Exodus” (a kivonulás), nem Exodus könyve',

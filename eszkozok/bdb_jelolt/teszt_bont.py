@@ -153,9 +153,10 @@ class Tabla(unittest.TestCase):
         self.assertEqual((s['jel'], s['gyakorisag']), ('2', '46'))
         self.assertTrue(s['szoveg'].startswith('(especially Psalms'))
 
-    def test_h7626_forrashiba_marad(self):
-        # a „145:” a nyers JSON-ban is a szövegben áll (forráshiba): a tábla nem javítja
-        self.assertTrue(any(x['szoveg'].startswith('145:tribe') for x in self.st['H7626']))
+    def test_h7626_kodtoredek_torolve(self):
+        # a „145:” a nyers JSON-ban a szövegben áll (forráshiba); az F241-KU28.9 2. adagja törölte (sef_opus_bdb-20564, kodtoredek)
+        self.assertTrue(any(x['szoveg'].startswith('tribe (synonym מַטֶּה') for x in self.st['H7626']))
+        self.assertFalse(any('145:' in x['szoveg'] for x in self.st['H7626']))
 
     def test_h5117_torzs_nagybetu(self):
         self.assertIn("Hiph'il.A/1/a", [x['utvonal'] for x in self.st['H5117']])
@@ -353,6 +354,41 @@ class NaplozottJavitasok(unittest.TestCase):
     ISMERT_FELULIRT = {('H8104', '6', 'מֶּית', 'פֶּית'): 'פֶּתַח בֵּית הַמֶּלֶךְ 1Kin 14:27',
                        ('H8104', '6', 'חַמַּרְדֵּס', 'חַפַּרְדֵּס'): 'שׁ׳ הַפַּרְדֵּס Neh 2:8'}
 
+    # F241-KU28.9: a szótár 2. adagja (a3685e0f4) a naplózott alakot tovább javította (a p/m-javítás mellett álló további betűhiba
+    # vagy szórend): {sor: a mai alak, amelynek állnia kell}; a csere soronként: naplok/BEOLVASZTAS/sef_opus_bdb/naplo.tsv
+    KU289_FELULIRT = {
+        ('H0324', '2', 'אֲחַשְׁדַּרְמְּנִרן', 'אֲחַשְׁדַּרְפְּנִרן'): 'אֲחַשְׁדַּרְפְּנִין',
+        ('H0541', '8', 'אֶתעָֿדְמּוֺ', 'אֶתעָֿדְפּוֺ'): 'הִקְשָׁה אֶת־עָרְפּוֺ',
+        ('H2054', '2', 'חֲפַכְמַּךְ', 'חֲפַכְפַּךְ'): 'הֲפַכְפַּךְ דֶּרֶךְ אִישׁ',
+        ('H3640', '2', 'הֶרְמַּת', 'הֶרְפַּת'): 'חֶרְפַּת עוֺלָם',
+        ('H3709', '6', 'בְכַמִּיוָאָשִׂימָה', 'בְכַפִּיוָאָשִׂימָה'): 'וָאָשִׂימָה נַפְשִׁי בְכַפִּי',
+        ('H3808', '5', 'נֻמָּ֑ךְ', 'נֻפָּ֑ךְ'): 'אֵשׁ לֹא נֻפָּ֑ח',
+        ('H5356', '3', 'דַּמָּ֑י', 'דַּפָּ֑י'): 'כַּפָּ֑י',
+        ('H5471', '2', 'Arabic', 'Arabic […]'): 'Northern Arabia',
+        ('H5596', '8', 'מִמֵּחַ', 'מִפֵּחַ'): 'סִפֵּחַ',
+        ('H6133', '2', 'Leviticus 23:47', 'Lev 25:47'): 'ע׳ מִשְׁפַּחַת גֵּר Leviticus 25:47',
+        ('H6287', '2', 'שֵׁשׁמּ', 'שֵׁשׁפּ'): 'פּ׳ הַמִּגְבָּעֹת שֵׁשׁ',
+        ('H6344', '2', 'מַּ֫הַד', 'פַּ֫הַד'): '[פַּ֫חַד]',
+        ('H6369', '3', 'מִּלֶנֶשׁ', 'פִּלֶנֶשׁ'): 'פִּלֶגֶשׁ.',
+        ('H6388', '2', 'מְּלָנִים', 'פְּלָנִים'): 'פְּלָגִים',
+        ('H6525', '2', 'מָּ֑רַךְ', 'פָּ֑רַךְ'): 'פָּ֑רַח',
+        ('H6536', '3', 'מַּרְסְחָא', 'פַּרְסְחָא'): 'פַּרְסְתָא',
+        ('H6572', '3', 'מַּרְשֶׁנֶן', 'פַּרְשֶׁנֶן'): 'פַּרְשֶׁגֶן',
+        ('H6573', '2', 'מַּתְשֶׁנֶן', 'פַּתְשֶׁנֶן'): 'פַּתְשֶׁגֶן',
+        ('H6580', '2', 'מֶּשַׁל', 'פֶּשַׁל'): 'פֶּשַׁע',
+        ('H6593', '2', 'מִּעשׁתִּים', 'פִּעשׁתִּים'): 'פִּשְׁתִּים',
+        ('H7163', '2', 'מּוּח', 'פּוּח'): 'פּוּךְ',
+        ('H7486', '2', 'מִּהֹם', 'פִּהֹם'): 'פִּתֹם',
+        ('H7903', '3', 'Leviticus 18:33,', 'Lev 18:23,'): 'בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳ Leviticus 18:23,',
+        ('H8045', '3', 'מִמָּנֶתךָ', 'מִפָּנֶתךָ'): 'מִפָּנֶיךָ',
+        ('H8197', '2', 'וְהֻמִּים', 'וְהֻפִּים'): 'מֻפִּים וְחֻפִּים',
+        ('H8210', '11', 'נִשְׁמַּח', 'נִשְׁפַּח'): 'נִשְׁפַּךְ',
+        ('H8210', '12', 'וְשֻׁמַּח', 'וְשֻׁפַּח'): 'וְשֻׁפַּךְ',
+        ('H8210', '12', 'שֻׁמַּח', 'שֻׁפַּח'): 'שֻׁפַּךְ',
+        ('H8237', '3', 'אַעשׁמֹּת', 'אַעשׁפֹּת'): 'אַשְׁפֹּת,',
+        ('H8415', '10', 'תַּחְמֻּכָה', 'תַּחְפֻּכָה'): '[תַּהְפֻּכָה]',
+    }
+
     @classmethod
     def setUpClass(cls):
         cls.tab = {(r['strong'], r['sorszam']): r for r in tabla()[1]}
@@ -382,8 +418,10 @@ class NaplozottJavitasok(unittest.TestCase):
             lista = self.nyitott.get((s['strong'], s['sorszam']), [])
             if not any(alak in vaz(t) for t in NY.javitott_valtozatok(szoveg, lista)):
                 hianyzik.add((s['strong'], s['sorszam'], s['forras_alak'], s['javitott_alak']))
-        self.assertEqual(hianyzik, self.FELULIRT | set(self.KI235_FELULIRT) | set(self.KI237_VISSZAVONT) | set(self.ISMERT_FELULIRT))
-        for (strong, szakasz, _f, _j), mai in {**self.KI235_FELULIRT, **self.KI237_VISSZAVONT, **self.ISMERT_FELULIRT}.items():
+        self.assertEqual(hianyzik, self.FELULIRT | set(self.KI235_FELULIRT) | set(self.KI237_VISSZAVONT) | set(self.ISMERT_FELULIRT)
+                         | set(self.KU289_FELULIRT))
+        for (strong, szakasz, _f, _j), mai in {**self.KI235_FELULIRT, **self.KI237_VISSZAVONT, **self.ISMERT_FELULIRT,
+                                               **self.KU289_FELULIRT}.items():
             self.assertIn(mai, self.tab[(strong, szakasz)]['szoveg'], '%s sz%s' % (strong, szakasz))
 
     def test_a_ki235_altal_atirt_nyitott_helyek(self):

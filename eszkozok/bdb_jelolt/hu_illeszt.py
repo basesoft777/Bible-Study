@@ -711,9 +711,9 @@ URES_NYITOTT = []          # a `general` tölti: (strong, sorszam, ok)
 HATAR_NYITOTT = []         # a `general` tölti: (strong, sorszam, ok)
 
 
-# A határkapu név szerinti kivétele (F241-KI23.21): a H3651 24, ahol a fordítás a szócikkfejet egy mondatba vonta az előző
-# szócikk utalásával. A hivatkozás-csonk hét sora az üres cellák rendezése óta (F241-KU28.9) saját szöveget kap.
-HATAR_KIVETEL = {('H3651', '24')}
+# A határkapu név szerinti kivételei (F241-KI23.21); ma nincs. A H3651 24 és a hivatkozás-csonk hét sora az üres cellák
+# rendezése óta (F241-KU28.9, soronkénti ítélet) saját szöveget kap.
+HATAR_KIVETEL = frozenset()
 
 
 def hatar_hibak(sorok_szak, sorok_hu, kivetel=frozenset(HATAR_KIVETEL)):

@@ -107,8 +107,6 @@ KI237 = (
      'וְל׳ חֹמֶרשְֿׂעֹרִים', 'וְל ׳חֹמֶרשְֿׂעֹרִים', True, 'rovidites_jel.tsv 3067'),
     ('magyar', 'H3963', '2', 'וְל ׳חֹמֶרשְֿׂעֹרִים',
      'וְל׳ חֹמֶרשְֿׂעֹרִים', 'וְל ׳חֹמֶרשְֿׂעֹרִים', True, 'rovidites_jel.tsv 17221'),
-    ('angol', 'H6133', '2', '׳ע גֵּר מִשְׁמַּחַת Leviticus 25:47',
-     'ע׳ גֵּר מִשְׁמַּחַת Leviticus 25:47', '׳ע גֵּר מִשְׁמַּחַת Leviticus 25:47', True, 'rovidites_jel.tsv 5332'),
     ('angol', 'H6285', '5', 'פ ׳קֵדְמָה',
      'פ׳ קֵדְמָה', 'פ ׳קֵדְמָה', True, 'rovidites_jel.tsv 5500'),
     ('magyar', 'H6285', 'teljes', 'פ ׳קֵדְמָה',
@@ -168,7 +166,83 @@ KU287 = (
     ('magyar', 'H2085', '2', 'זג,;',
      'זג, זוג;', 'זוג זג,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-07914'),
 )
-ATIRT = KI235 + KI237 + KU287
+# F241-KU28.9: a szótár 2. adagja (a3685e0f4) a nyitott helyeken is javított (szórend, betűcsere): nem nyitott többé; soronként
+# összevetve a 2. adag előtti cellával. Az oszlopok a KI235-éi.
+KU289 = (
+    ('angol', 'H3781', '2', 'וְכַילַמּוֺת Psa 74:6',
+     'בְּכ׳ וְכֵילַפּוֺת יַהֲלֹמוּן', 'וְכַילַמּוֺת Psa 74:6', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-15076'),
+    ('angol', 'H5471', '2', 'Arabic',
+     'Northern Arabia', 'Arabic', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-17546'),
+    ('angol', 'H6133', '2', '׳ע גֵּר מִשְׁמַּחַת Leviticus 25:47',
+     'ע׳ מִשְׁפַּחַת גֵּר', 'ע׳ גֵּר מִשְׁמַּחַת Leviticus 25:47', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-18614'),
+    ('angol', 'H7903', '3', 'שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה Leviticus 18:23,',
+     'בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳', 'שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה Leviticus 18:23,', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-21096'),
+    ('angol', 'H9004', '17', 'אתמֿרימיו',
+     'כהניף שׁבט את־מרימיו', 'אתמֿרימיו', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-22427'),
+    ('angol', 'H9005', '34', 'לְכָלנֶֿפֶשׁ',
+     'אַךְ אֲשֶׁר יֵאָכֵל לְכָל־נֶפֶשׁ הוּא לְבַדּוֺ יֵעָשֶׂה לָכֶם,', 'לְכָלנֶֿפֶשׁ', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-22543'),
+    ('magyar', 'H9005', 'teljes', 'לְכָלנֶֿפֶשׁ',
+     'אַךְ אֲשֶׁר יֵאָכֵל לְכָל־נֶפֶשׁ הוּא לְבַדּוֺ יֵעָשֶׂה לָכֶם,', 'לְכָלנֶֿפֶשׁ', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-28319'),
+    ('magyar', 'H9004', 'teljes', 'כִּמְעַט,;',
+     'כִּמְעַט, כְּרֶגַע;', 'כִּמְעַט,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-28240'),
+    ('magyar', 'H9004', 'teljes', 'אתמֿרימיו',
+     'כהניף שׁבט את־מרימיו', 'אתמֿרימיו', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-28220'),
+    ('magyar', 'H2233', 'teljes', 'דַּיִשׁ,;',
+     'דַּיִשׁ, בָּצִיר;', 'דַּיִשׁ,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-23917'),
+    ('magyar', 'H1836', 'teljes', 'זן,;',
+     'זן, זנה;', 'זן,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-23573'),
+    ('magyar', 'H8416', '10', 'שֵׁם,;',
+     'שֵׁם, תִּפְאֶרֶת;', 'שֵׁם,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-28008'),
+    ('magyar', 'H5564', '2', 'סְמַח, ;',
+     'סְמַךְ,', 'סְמַח, ;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-26062'),
+    ('magyar', 'H0926', '6', 'אַלתְּֿבַהֵל 2Móz',
+     'אַלתְּֿבַהֵל Préd', 'אַלתְּֿבַהֵל 2Móz', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-23217'),
+    ('magyar', 'H4480', '47', 'מִנֶּגֶד,;',
+     'מִנֶּגֶד, מֵעַל, מֵעִם, מִתַּ֫חַת;', 'מִנֶּגֶד,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-25253'),
+    ('magyar', 'H7969', '7', 'שְׁלשׁ,;',
+     'שְׁלשׁ, שְׁלשֶׁת;', 'שְׁלשׁ,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27591'),
+    ('magyar', 'H0410', '3', 'אֶל,;',
+     'אֶל, אֱלִי;', 'אֶל,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-22880'),
+    ('magyar', 'H8415', '5', 'מִשְׁבָּרִים,;',
+     'מִשְׁבָּרִים, גַּלִּים;', 'מִשְׁבָּרִים,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-28005'),
+    ('magyar', 'H7832', '2', 'שָׂחַק,;',
+     'שָׂחַק, סָחַק;', 'שָׂחַק,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27462'),
+    ('magyar', 'H3088', '3', 'בעלרם,;',
+     'בעלרם, רמבעל;', 'בעלרם,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-24380'),
+    ('magyar', 'H8181', '4', 'ראֹשׁ,;',
+     'ראֹשׁ, זָקָן;', 'ראֹשׁ,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27853'),
+    ('magyar', 'H7854', '4', 'שָׂטָן,;',
+     'שָׂטָן, סָטָן;', 'שָׂטָן,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27480'),
+    ('magyar', 'H8138', '2', 'שנת,;',
+     'שנת, שת;', 'שנת,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27822'),
+    ('magyar', 'H7878', '6', 'שִׁיר,;',
+     'שִׁיר, זִמֵּר;', 'שִׁיר,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27495'),
+    ('magyar', 'H7602', '6', 'שׁוּף,;',
+     'Jastr^Dict. שׁוּף, שׁאף;', 'שׁוּף,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27246'),
+    ('magyar', 'H5549', '6', 'שׁיר,;',
+     'שׁיר, זמּר;', 'שׁיר,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-26057'),
+    ('magyar', 'H2720', '3', 'הַנְשַׁמּוֺת,;',
+     'הַנְשַׁמּוֺת, הַנֶּהֱרָסוֺת;', 'הַנְשַׁמּוֺת,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-24201'),
+    ('magyar', 'H8289', '5', 'גִּלְעָד,;',
+     'גִּלְעָד, בָּשָׁן;', 'גִּלְעָד,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27940'),
+    ('magyar', 'H2994', '2', 'יְבָמָה,;',
+     'יְבָמָה, ᵑ7 יְבַמְתָּא, יְבִימְתָּא;', 'יְבָמָה,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-24290'),
+    ('magyar', 'H3913', '5', 'מַחֲרֶשֶׁת,;',
+     'מַחֲרֶשֶׁת, אֵת, קַרְדֹּם, מַחֲרֵשָׁה;', 'מַחֲרֶשֶׁת,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-24984'),
+    ('magyar', 'H6998', '5', 'קְטֹרֶת,;',
+     'קְטֹרֶת, קְטָרוֺת;', 'קְטֹרֶת,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-26832'),
+    ('magyar', 'H5456', '2', 'סְגֵב, ;',
+     'סְגֵד,', 'סְגֵב, ;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-25989'),
+    ('magyar', 'H8308', '2', 'שׂרג,;',
+     'שׂרג, סרג;', 'שׂרג,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-27951'),
+    ('magyar', 'H4204', '2', 'מַכְמֹר,;',
+     'מַכְמֹר, מִכְמָר;', 'מַכְמֹר,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-25106'),
+    ('magyar', 'H0541', '6', 'עזר,;',
+     'עזר, תמך;', 'עזר,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-22943'),
+    ('magyar', 'H1299', '3', 'בָּרָק,;',
+     'בָּרָק, בְּרָקִים;', 'בָּרָק,;', False, 'sef_opus_bdb/naplo.tsv sef_opus_bdb-23380'),
+)
+ATIRT = KI235 + KI237 + KU287 + KU289
 
 
 def cserek(nyelv):
@@ -179,7 +253,7 @@ def cserek(nyelv):
     ki = collections.defaultdict(list)
     atirt = {(x[0], x[1], x[2], x[3]): x for x in ATIRT}
     if len(atirt) != len(ATIRT):
-        raise AssertionError('KI235, KI237, KU287: ismételt sor')
+        raise AssertionError('KI235, KI237, KU287, KU289: ismételt sor')
     talalt = set()
     for x in s[1:]:
         d = dict(zip(fej, x.split('\t')))
@@ -194,7 +268,7 @@ def cserek(nyelv):
         ki[(d['strong'], d['szakasz'])].append(d)
     elavult = sorted(k for k in atirt if k[0] == nyelv and k not in talalt)
     if elavult:
-        raise AssertionError('KI235, KI237, KU287: nincs ilyen sor a nyitott listában: %r' % elavult)
+        raise AssertionError('KI235, KI237, KU287, KU289: nincs ilyen sor a nyitott listában: %r' % elavult)
     return ki
 
 

@@ -284,7 +284,12 @@ class Tabla(unittest.TestCase):
         i = {k: n for n, k in enumerate(V.FEJ)}
         x = sor(self.sorok, strong='H6666', nyers='143:1')[0]
         self.assertEqual((x[i['konyv_feloldas']], x[i['mt_vers']], x[i['okkod']], x[i['szurt']]),
-                         ('orokolt', 'Zsolt 143:1', 'orokles_tahot', '0'))
+                         ('orokolt', 'Zsolt 143:1', '', '0'))
+        # F241-KU28.9 (sef_opus_bdb-19174): a „people 5:9” helyre a 2. adag beírta a kiesett „Psa” könyvnevet, így a 143:1 közvetlenül a
+        # Zsoltárokból öröklődik; a TAHOT-kapus öröklés valós adaton a H1732 „132:17” helyén áll tovább
+        x = sor(V.general('2026-10-15', ['H1732'])[0], strong='H1732', nyers='132:17')[0]
+        self.assertEqual((x[i['konyv_feloldas']], x[i['mt_vers']], x[i['okkod']], x[i['szurt']]),
+                         ('orokolt', 'Zsolt 132:17', 'orokles_tahot', '0'))
         # a TAHOT-igazolás nélküli hely bizonytalan marad (H0343 „Obadiah 13 … || צָרה יוֺם 46:12”: a BDB itt a párhuzamos
         # kifejezés versére utal, a Strong-szám az Abd 1:12-ben nem áll)
         for x in sor(V.general('2026-10-15', ['H0343'])[0], strong='H0343', nyers='46:12'):
@@ -802,12 +807,14 @@ class TablaJavitasok(unittest.TestCase):
         # (új szerkezeti hibaosztály vagy a hibaosztály eltűnése), a teszt megáll, és a szabályokat át kell nézni
         c = {}
         tabla = V.tabla_betolt()
+        # F241-KU28.9 (a szótár 2. adagja): egyes 130 → 131 (H5011: „location1.” → „location 1.”, az 1. jelentés látszik), törzsfej
+        # 41 → 42 (H6601: „Paul” → „Pu`al”, a Pual törzsfej látszik)
         # a `folytatas` jel beírása után (F241-KI23.21) három utalásbeli törzsnév (H6302/3, H6638/5, H6962/3: „< read | Qal …”) nem fej
         beirva = 'folytatas' in next(iter(tabla.values()))[0]
         for rows in tabla.values():
             for k, v in V.TablaPont(rows).javitott.items():
                 c[k] = c.get(k, 0) + v
-        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 41 if beirva else 44, 'egyenlo': 4})
+        self.assertEqual(c, {'egyes': 131, 'osszegzo': 76, 'torzsfej': 42 if beirva else 44, 'egyenlo': 4})
 
     def test_proba_sorok_a_sefaria_tanuval_egyeznek(self):
         # a N-F197a 40 soros mintájából az a 16 sor, ahol a bíráló a Sefaria pontját találta helyesnek, és az ismétlődő hibaosztályok

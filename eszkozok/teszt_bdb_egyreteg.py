@@ -185,7 +185,11 @@ class RegiMegjelenites(unittest.TestCase):
         **{k: ('כְּלֵי כֶסֶף מֵאָה לְכִּכָּרִים', 'כֶסֶף מֵאָה') for k in (
             ('angol', 'H3967', '4'), ('magyar', 'H3967', 'sz4/forditas_hu'), ('magyar', 'H3967', '4/szakasz_hu'))},
         **{k: ('אל ֗֗֗ אל ֗֗֗ על', 'אל ֗֗֗ על') for k in (
-            ('angol', 'H5920', '45'), ('magyar', 'H5920', 'sz45/forditas_hu'), ('magyar', 'H5920', '45/szakasz_hu'))}}
+            ('angol', 'H5920', '45'), ('magyar', 'H5920', 'sz45/forditas_hu'), ('magyar', 'H5920', '45/szakasz_hu'))},
+        # F241-KU28.9: a H9005 „often מזמור לדוד” (Zsolt 3:1, Sefaria BDB04760) a jó rend; a régi pár a „לדוד מזמור 24:1” helyé
+        ('angol', 'H9005', '29'): ('often מזמור לדוד a Psalm', 'מזמור לדוד'),
+        **{k: ('gyakran מזמור לדוד Dávidé', 'מזמור לדוד') for k in (
+            ('magyar', 'H9005', 'teljes/forditas_hu'), ('magyar', 'H9005', '29/szakasz_hu'))}}
 
     def test_a_sorrend_parok_a_szovegben_allnak(self):
         rossz = []

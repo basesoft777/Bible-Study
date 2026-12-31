@@ -509,6 +509,12 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
     # történeti sorként marad
     KETLAP_NYITOTT = {'H3947 Genesis 16:21'}         # Genesis 16:21 → Genesis 14:21
     KETLAP_KIVETT = {'H9003 Judges 8:57'}            # Judges 8:57 → Judges 9:57 (ketlap-00090, 00091)
+    # F241-KU28.9 (a szótár 2. adagja, sef_opus_bdb, SEFARIA_BDB és TAHOT): négy nem létező hivatkozás javítva, a kivételük
+    # tárgytalan; öt találat, mert a H4803 helye kétszer szerepelt
+    KU289_KIVETT = {'H0821 Lam 19:19',               # → Lam 2:19
+                    'H4803 Isaiah 18:27',            # → Isa 18:2, 7
+                    'H5337 Daniel 8:47',             # → Dan 8:4, 7
+                    'H5466 Isaiah 3:28'}             # → Isa 3:23
 
     def test_nulla_hiba_egy_nyitott(self):
         # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
@@ -528,9 +534,12 @@ class KonyvfeloldasNyitottTeszt(unittest.TestCase):
         self.assertEqual((self.KI235_NYITOTT | self.KETLAP_NYITOTT | self.KI235_KIVETT | self.KI167_KIVETT | self.KETLAP_KIVETT) & set(nyers), set())
         self.assertEqual(self.KI235_KIVETT & self.KI167_KIVETT, set())
         self.assertEqual((self.KI235_KIVETT | self.KI167_KIVETT) & self.KETLAP_KIVETT, set())
+        self.assertEqual(self.KU289_KIVETT & set(nyers), set())
+        self.assertEqual(self.KU289_KIVETT & (self.KI235_KIVETT | self.KI167_KIVETT | self.KETLAP_KIVETT), set())
+        self.assertLessEqual(self.KU289_KIVETT, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
         self.assertLessEqual(self.KI235_KIVETT | self.KI167_KIVETT | self.KETLAP_KIVETT, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
         self.assertEqual((sorted(fo), len(kivett), len(nyitott)),
-                         (sorted(r['kulcs'] for r in nyitott if r['kulcs'] not in self.KI235_NYITOTT | self.KETLAP_NYITOTT), 200 - 89 - 2 - 1, 74))
+                         (sorted(r['kulcs'] for r in nyitott if r['kulcs'] not in self.KI235_NYITOTT | self.KETLAP_NYITOTT), 200 - 89 - 2 - 1 - 5, 74))
         itelet = {(r['strong'], r['kulcs'], r['hibas_alak'], r['javitott_alak'], r['ok']) for r in lista('javitotabla_besorolas.tsv')
                   if r['osztaly'] == 'nyitott'}
         for r in nyitott:       # mindegyik mögött soronkénti ítélet áll
