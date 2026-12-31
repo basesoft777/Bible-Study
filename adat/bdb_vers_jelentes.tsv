@@ -1,5 +1,5 @@
 # GENERÁLT: eszkozok/olvaso_szerver/bdb_vers_jelentes.py --ts 2026-12-30 — kézzel nem szerkesztendő (F99 M2; séma: adat/SEMA.md 2.29).
-# forras: konkordancia/BDB_teljes_unabridged.tsv@26fdacd0c107 + Macula_heber_*.tsv (39 fájl)@0f53f1b44a91 (MT-versek, MT→Károli) + Karoli_versmegfeleltetes.tsv@f6f93dbc8232 + Karoli_1908.tsv@49335bbcc77d (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@03be2dac2de8 + naplok/F85_esetlista.tsv@901567590faf (DT173) + OSHL_lexikalis_index.tsv@5a1d48582b61 (bdb_id) + Strong_szotar.tsv@5d0fd9d91d7e (lemma) + TAHOT_kivonat.tsv@4c876f570aad (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + adat/bdb_szakaszok.tsv@df521094911d (a jelentéspont forrása: a szakasztábla, F185; a hivatkozas_kezi eredetű sorok verse, DT381 (a)); kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py+bdb_folytatas.py@e62d6fcb61a4+1e752e7282f3+a9c1bc357803+1af7d1c404f2+d264ac3d19f5+cf68e966507c (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2) + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@fb52df5c6b5c (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)
+# forras: konkordancia/BDB_teljes_unabridged.tsv@26fdacd0c107 + Macula_heber_*.tsv (39 fájl)@0f53f1b44a91 (MT-versek, MT→Károli) + Karoli_versmegfeleltetes.tsv@f6f93dbc8232 + Karoli_1908.tsv@49335bbcc77d (Károli-versek; az Ézs 3 eltolásának forrása is, DT179) + naplok/F85_macula_elvetve.tsv@03be2dac2de8 + naplok/F85_esetlista.tsv@901567590faf (DT173) + OSHL_lexikalis_index.tsv@5a1d48582b61 (bdb_id) + Strong_szotar.tsv@5d0fd9d91d7e (lemma) + TAHOT_kivonat.tsv@4c876f570aad (DT173, DT176; az Ézs 3 eltolásának megerősítése, DT179) + adat/bdb_szakaszok.tsv@ff9dab38cd0e (a jelentéspont forrása: a szakasztábla, F185; a hivatkozas_kezi eredetű sorok verse, DT381 (a)); kód: bdb_szelet.py+bdb_vers_jelentes.py+bdb_konyv_javit.py+normalizal.py+bdb_sefaria_tanu.py+bdb_folytatas.py@e62d6fcb61a4+bc71efdf41ac+a9c1bc357803+1af7d1c404f2+d264ac3d19f5+cf68e966507c (LF-re normalizált tartalom; DT172: a kód-hash csak itt áll, a sorok proveniencia-mezője erre a fejlécre hivatkozik); szabály: DT166, DT173, DT174, DT175, DT176, DT179, DT167 + F103 (csoport) + F185 (a szakasztábla és a sorbelső fejek; bizonyosság: P2) + F197 harmadik tanú BEKAPCSOLVA: adat/bdb_jp_sefaria.tsv@fb52df5c6b5c (Sefaria BDB; eltérés → ketes, egyezésnél változatlan, F197)
 strong	bdb_id	sorszam	poz	nyers	konyv_feloldas	mt_vers	karoli_vers	vers_feloldas	szakasz	resz	utvonal	okkod	szurt	csoport	csoport_jel	proveniencia	bizonyossag	szakasz_sorszam
 H0001	a.ae.ab	1	165	Gen 44:19	kiirt	1Móz 44:19	1Móz 44:19	azonos			fej		0			scope=H0001 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0001	a.ae.ab	2	195	17:4	orokolt	1Móz 17:4	1Móz 17:4	azonos			fej		0			scope=H0001 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
@@ -5962,7 +5962,7 @@ H0376	a.da.ab	104	2553	Deut 33:8	kiirt	5Móz 33:8	5Móz 33:8	azonos			tagolatlan
 H0376	a.da.ab	105	2626	33:1	orokolt	5Móz 33:1	5Móz 33:1	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0376	a.da.ab	106	2632	Josh 14:6	kiirt	Józs 14:6	Józs 14:6	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0376	a.da.ab	107	2643	1Sam 9:6	kiirt	1Sám 9:6	1Sám 9:6	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
-H0376	a.da.ab	108	2654	1Kin 12:13	kiirt	1Kir 12:13	1Kir 12:13	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
+H0376	a.da.ab	108	2654	1Kin 12:13	kiirt	1Kir 12:22	1Kir 12:22	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0376	a.da.ab	109	2758	Deut 32:25	kiirt	5Móz 32:25	5Móz 32:25	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0376	a.da.ab	110	2783	2Sam 16:7	kiirt	2Sám 16:7	2Sám 16:7	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0376	a.da.ab	111	2825	16:7	orokolt	2Sám 16:7	2Sám 16:7	azonos			tagolatlan		0			scope=H0376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
@@ -8990,10 +8990,10 @@ H0525	a.dy.an	1	232	Prov 8:30	kiirt	Péld 8:30	Péld 8:30	azonos	II		tagolatlan	
 H0525	a.dy.an	2	286	Jer 52:15	kiirt	Jer 52:15	Jer 52:15	azonos	II		tagolatlan		0			scope=H0525 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0526	a.dy.ao	1	40	Ezra 2:57	kiirt	Ezsd 2:57	Ezsd 2:57	azonos			tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
 H0526	a.dy.ao	2	59	Neh 7:59	kiirt	Neh 7:59	Neh 7:59	azonos			tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	2
-H0526	a.dy.ao	3	139	2Kin 18:19	kiirt	2Kir 18:19	2Kir 18:19	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
-H0526	a.dy.ao	4	151	, 23	folytatas	2Kir 18:23	2Kir 18:23	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
-H0526	a.dy.ao	5	155	, 24	folytatas	2Kir 18:24	2Kir 18:24	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
-H0526	a.dy.ao	6	159	, 25	folytatas	2Kir 18:25	2Kir 18:25	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
+H0526	a.dy.ao	3	139	2Kin 18:19	kiirt	2Kir 21:19	2Kir 21:19	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
+H0526	a.dy.ao	4	151	, 23	folytatas	2Kir 21:23	2Kir 21:23	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
+H0526	a.dy.ao	5	155	, 24	folytatas	2Kir 21:24	2Kir 21:24	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
+H0526	a.dy.ao	6	159	, 25	folytatas	2Kir 21:25	2Kir 21:25	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H0526	a.dy.ao	7	163	1Chr 3:14	kiirt	1Krón 3:14	1Krón 3:14	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H0526	a.dy.ao	8	174	2Chr 33:20	kiirt	2Krón 33:20	2Krón 33:20	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H0526	a.dy.ao	9	189	, 22	folytatas	2Krón 33:22	2Krón 33:22	azonos	III		tagolatlan		0			scope=H0526 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
@@ -30417,7 +30417,7 @@ H1697	d.ai.ab	349	8774	2Chr 13:22	kiirt	2Krón 13:22	2Krón 13:22	azonos		IV	-/2
 H1697	d.ai.ab	350	8907	1Chr 27:24	kiirt	1Krón 27:24	1Krón 27:24	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
 H1697	d.ai.ab	351	8930	23:27	orokolt	1Krón 23:27	1Krón 23:27	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
 H1697	d.ai.ab	352	8955	2Chr 33:18	kiirt	2Krón 33:18	2Krón 33:18	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
-H1697	d.ai.ab	353	8996	19:13	orokolt	2Krón 19:13		nem_letezo_vers		II	-/2	nem_letezo_vers	0			scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_tanu_elter	23
+H1697	d.ai.ab	353	8996	19:13	orokolt	2Krón 19:3	2Krón 19:3	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
 H1697	d.ai.ab	354	9037	Psa 65:4	kiirt	Zsolt 65:4	Zsolt 65:4	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
 H1697	d.ai.ab	355	9099	Jer 5:28	kiirt	Jer 5:28	Jer 5:28	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
 H1697	d.ai.ab	356	9153	Job 33:13	kiirt	Jób 33:13	Jób 33:13	azonos		IV	-/2		0	+1	especially	scope=H1697 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	30
@@ -44564,7 +44564,7 @@ H2370	xh.af.aa	1	98	Dan 4:20	kiirt	Dán 4:20	Dán 4:20	atkulcsolt_f85			Pe'al/-	
 H2370	xh.af.aa	2	108	5:1	orokolt	Dán 7:1	Dán 7:1	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2370	xh.af.aa	3	142	2:43	orokolt	Dán 2:43	Dán 2:43	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2370	xh.af.aa	4	155	2:41	orokolt	Dán 2:41	Dán 2:41	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
-H2370	xh.af.aa	5	184	2:46	orokolt	Dán 2:46	Dán 2:46	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
+H2370	xh.af.aa	5	184	2:46	orokolt	Dán 2:26	Dán 2:26	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2370	xh.af.aa	6	221	2:8	orokolt	Dán 2:8	Dán 2:8	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2370	xh.af.aa	7	255	Ezra 4:14	kiirt	Ezsd 4:14	Ezsd 4:14	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H2370	xh.af.aa	8	290	Dan 2:31	kiirt	Dán 2:31	Dán 2:31	azonos			Pe'al/-		0			scope=H2370 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
@@ -44756,7 +44756,7 @@ H2376	xh.af.ab	7	233	7:7	orokolt	Dán 7:7	Dán 7:7	azonos			-/1		0			scope=H2376
 H2376	xh.af.ab	8	238	7:13	orokolt	Dán 7:13	Dán 7:13	azonos			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2376	xh.af.ab	9	254	2:28	orokolt	Dán 2:28	Dán 2:28	azonos			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2376	xh.af.ab	10	260	4:2	orokolt	Dán 4:2	Dán 4:2	atkulcsolt_f85			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
-H2376	xh.af.ab	11	265	7:10	orokolt	Dán 7:10	Dán 7:10	azonos			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
+H2376	xh.af.ab	11	265	7:10	orokolt	Dán 4:10	Dán 4:10	atkulcsolt_f85			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2376	xh.af.ab	12	271	, 1	folytatas	Dán 7:1	Dán 7:1	azonos			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2376	xh.af.ab	13	274	10:15	orokolt	Dán 7:15	Dán 7:15	azonos			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H2376	xh.af.ab	14	292	4:6	orokolt	Dán 4:6	Dán 4:6	atkulcsolt_f85			-/1		0			scope=H2376 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
@@ -47446,7 +47446,7 @@ H2451	h.cg.ac	24	544	Ezek 28:4	kiirt	Ez 28:4	Ez 28:4	azonos			-/2		0			scope=H24
 H2451	h.cg.ac	25	557	, 7	folytatas	Ez 28:7	Ez 28:7	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H2451	h.cg.ac	26	560	, 12	folytatas	Ez 28:12	Ez 28:12	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H2451	h.cg.ac	27	564	29:12	orokolt	Ez 29:12	Ez 29:12	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
-H2451	h.cg.ac	28	571	, 17	folytatas	Ez 29:17	Ez 29:17	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
+H2451	h.cg.ac	28	571	, 17	folytatas	Ez 28:17	Ez 28:17	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H2451	h.cg.ac	29	652	1Kin 2:6	kiirt	1Kir 2:6	1Kir 2:6	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H2451	h.cg.ac	30	662	3:28	orokolt	1Kir 3:28	1Kir 3:28	azonos			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H2451	h.cg.ac	31	668	5:9	orokolt	1Kir 5:9	1Kir 4:29	atkulcsolt			-/2		0			scope=H2451 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
@@ -103278,7 +103278,7 @@ H5401	n.fz.aa,n.ga.aa	9	583	Hosea 13:2	kiirt	Hós 13:2	Hós 13:2	azonos_tahot	I	
 H5401	n.fz.aa,n.ga.aa	10	620	Gen 27:26	kiirt	1Móz 27:26	1Móz 27:26	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H5401	n.fz.aa,n.ga.aa	11	659	2Sam 20:9	kiirt	2Sám 20:9	2Sám 20:9	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H5401	n.fz.aa,n.ga.aa	12	702	Gen 27:26	kiirt	1Móz 27:26	1Móz 27:26	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
-H5401	n.fz.aa,n.ga.aa	13	713	, 29	folytatas	1Móz 27:29	1Móz 27:29	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
+H5401	n.fz.aa,n.ga.aa	13	713	, 29	folytatas	1Móz 27:27	1Móz 27:27	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H5401	n.fz.aa,n.ga.aa	14	717	50:1	orokolt	1Móz 50:1	1Móz 50:1	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H5401	n.fz.aa,n.ga.aa	15	723	Exod 4:27	kiirt	2Móz 4:27	2Móz 4:27	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
 H5401	n.fz.aa,n.ga.aa	16	742	Gen 48:10	kiirt	1Móz 48:10	1Móz 48:10	azonos	I		Qal/-		0			scope=H5401 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	3
@@ -133050,7 +133050,7 @@ H7121	s.cy.aa	198	5333	Exod 34:15	kiirt	2Móz 34:15	2Móz 34:15	azonos	I		Qal/5/
 H7121	s.cy.aa	199	5345	Judg 14:15	kiirt	Bír 14:15	Bír 14:15	azonos	I		Qal/5/a		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	20
 H7121	s.cy.aa	200	5380	1Sam 16:3	kiirt	1Sám 16:3	1Sám 16:3	azonos	I		Qal/5/a		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	20
 H7121	s.cy.aa	201	5436	16:5	orokolt	1Sám 16:5	1Sám 16:5	azonos	I		Qal/5/a		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	20
-H7121	s.cy.aa	202	5453	1 Kings 19:26	kiirt	1Kir 19:26		nem_letezo_vers	I		Qal/5/a	nem_letezo_vers	0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
+H7121	s.cy.aa	202	5453	1 Kings 19:26	kiirt	1Kir 1:26	1Kir 1:26	azonos	I		Qal/5/a		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	20
 H7121	s.cy.aa	203	5500	Exod 10:24	kiirt	2Móz 10:24	2Móz 10:24	azonos	I		Qal/5/b		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	21
 H7121	s.cy.aa	204	5512	Josh 4:4	kiirt	Józs 4:4	Józs 4:4	azonos	I		Qal/5/b		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	21
 H7121	s.cy.aa	205	5522	10:24	orokolt	Józs 10:24	Józs 10:24	azonos	I		Qal/5/b		0			scope=H7121 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	21
@@ -157503,7 +157503,7 @@ H8548	m.au.ab	36	688	105:4	orokolt	Zsolt 105:4	Zsolt 105:4	azonos			-/1/a		0	+1	
 H8548	m.au.ab	37	695	109:15	orokolt	Zsolt 109:15	Zsolt 109:15	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H8548	m.au.ab	38	703	109:19	orokolt	Zsolt 109:19	Zsolt 109:19	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H8548	m.au.ab	39	711	119:44	orokolt	Zsolt 119:44	Zsolt 119:44	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
-H8548	m.au.ab	40	739	Psalm 40:109	kiirt	Zsolt 40:109		nem_letezo_vers			-/1/a	nem_letezo_vers	0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
+H8548	m.au.ab	40	739	Psalm 40:109	kiirt	Zsolt 119:109	Zsolt 119:109	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H8548	m.au.ab	41	789	16:5	orokolt	Zsolt 16:5	Zsolt 16:5	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H8548	m.au.ab	42	833	Prov 5:19	kiirt	Péld 5:19	Péld 5:19	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
 H8548	m.au.ab	43	860	6:21	orokolt	Péld 6:21	Péld 6:21	azonos			-/1/a		0	+1	especially	scope=H8548 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	4
@@ -158586,8 +158586,8 @@ H8641	t.bm.as	24	777	45:6	orokolt	Ez 45:6	Ez 45:6	azonos			-/3		0			scope=H8641 
 H8641	t.bm.as	25	803	48:10	orokolt	Ez 48:10	Ez 48:10	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	5
 H8641	t.bm.as	26	810	, 18	folytatas	Ez 48:18	Ez 48:18	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	5
 H8641	t.bm.as	27	814	45:18	orokolt	Ez 45:18	Ez 45:18	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
-H8641	t.bm.as	28	826	45:21	orokolt	Ez 45:21	Ez 45:21	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
-H8641	t.bm.as	29	873	45:12	orokolt	Ez 45:12	Ez 45:12	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	ketes:jp_illesztes	
+H8641	t.bm.as	28	826	45:21	orokolt	Ez 48:21	Ez 48:21	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	5
+H8641	t.bm.as	29	873	45:12	orokolt	Ez 48:12	Ez 48:12	azonos			-/3		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	5
 H8641	t.bm.as	30	925	Ezek 44:30	kiirt	Ez 44:30	Ez 44:30	azonos			-/4		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	6
 H8641	t.bm.as	31	937	Lev 22:12	kiirt	3Móz 22:12	3Móz 22:12	azonos			-/4		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	6
 H8641	t.bm.as	32	948	Num 5:9	kiirt	4Móz 5:9	4Móz 5:9	azonos			-/4		0			scope=H8641 | forras=bdb_vers_jelentes.py (fejléc) | ts=2026-12-30	biztos	6

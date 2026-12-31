@@ -1,5 +1,5 @@
 # GENERÁLT: eszkozok/vers_szabaly_pont.py --ts 2026-12-30 — kézzel nem szerkesztendő (F241-K45, szabályréteg; séma: adat/SEMA.md 2.94).
-# forras: konkordancia/Macula_heber_*.tsv (39 fájl)@9eb2faa73de2 + adat/bdb_szakaszok.tsv@df521094911d + adat/bdb_vers_jelentes.tsv@f5a6a22030e5 + adat/vers_nyelvtani_lista.tsv@87cdfd7e426b + kód@ba55560b7e9c
+# forras: konkordancia/Macula_heber_*.tsv (39 fájl)@9eb2faa73de2 + adat/bdb_szakaszok.tsv@ff9dab38cd0e + adat/bdb_vers_jelentes.tsv@34d451b51ce7 + adat/vers_nyelvtani_lista.tsv@87cdfd7e426b + kód@ba55560b7e9c
 # bizonyossag=szabaly: nem a szótár idézete (DT914); a jelentéspont saját szövege idézi a fordulatot (bizonyitek).
 nyelv	strong	karoli_vers	token	alak	szabaly	valtozat	szerep	glossza	pont_sorszam	szakasz	resz	utvonal	bizonyitek	idezett	egyezik	bizonyossag	proveniencia
 H	H6635	Hag 1:2	o370010020041	צְבָא֖וֹת	yhwh_cebaot				15			-/4/c	יהוה צבאות	biztos	igen	szabaly	scope=yhwh_cebaot:H6635 | forras=eszkozok/vers_szabaly_pont.py (Macula_heber + bdb_szakaszok) | ts=2026-12-30

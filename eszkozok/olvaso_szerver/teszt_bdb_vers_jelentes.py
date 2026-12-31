@@ -667,7 +667,10 @@ class CsoportOszlop(unittest.TestCase):
     # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
     # F241-KU28.7: 7409 Sefariával igazolt szótárjavítás; a tartalomban egyetlen sor változott (H4264, „Gen 33:816” → 1Móz 33:8,
     # addig nem létező vers), a többi eltérés a proveniencia dátuma (naplok/SZOTAR_ALAP/beiras/JELENTES.md): új érték
-    REGI_OSZLOPOK_SHA256 = '9639491da111a291c836262109fa1fe02c3ffa37c01fcaf8a4a607ad6f1db966'
+    # F241-KU28.9: a szótár 2. javítóadagja (7260 angol csere) és a párosítás javítása; 100 sor változott, sor nem került be és
+    # nem esett ki: 54 versváltozás (42 a BDB-szöveg javításából, 12 a párosításéból: naplok/SZOTAR_ALAP/masodik/parositas_valtozas.tsv),
+    # 46 egyéb (28 örökölt-könyv jelzés, ebből 1 feloldásmóddal; 12 útvonal; 6 csak szakasz-sorszám), mind szövegjavításból: új érték
+    REGI_OSZLOPOK_SHA256 = '8ae471e9a617a37ec8adb2f75777be6ccd7867a2c3b9d161bfcd303e7e6a9bbd'
 
     @classmethod
     def setUpClass(cls):
