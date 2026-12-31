@@ -4,38 +4,26 @@
 
 *proveniencia: scope=masodik/alap.tsv 8481 cseréje, leletek.tsv 1120 igehely-jelzése, bdb_szakasz_hu.tsv üres cellái | forras=masodik/cserelista.py, igehelyek.py, ures_hu.py, vegig.py | ts=2026-12-30*
 
-## Itt folytasd (megállás 2026-12-30 este, a szerkesztő szavára: „következő megállási pontnál álljunk meg, mára ennyi , holnap folytatjuk”)
+## Itt folytasd (megállás 2026-12-31, a szerkesztő szavára: „a zárómérés után álljunk meg”)
 
-**Kész, commitolva, push nincs:**
-- A 2. adag beírva: 7260 angol és 5759 magyar csere, 0 elutasítva, utómérés RENDBEN.
-- Az angolul maradt szavak (DT-F241dpy): új alaki szabály, 157 csere (lánc: `angol_maradek`), a `15_tiltott` kapu tíz új mintája; a magyar BDB-ben nulla találat, `teszt_forditas_kapuk` zöld.
-- A 61 nyitott üres sorból 51 kezdete a modell ítéletéből; 10 üres marad.
-- Záró mérés, ugyanaz az 500 véletlen angol szakasz: a modell a javítás előtt 229, most 112 helyet jelez (jelzett szakasz: 143, most 88). Ellenőrizetlen modelljelzés, a magyart nem méri. A 112-ből 90 a javítás előtti szövegben is állt, 5 változott szövegen áll (egyiket sem a javítás rontotta el), 17 idézet nem található szó szerint (`zaro_meres.tsv`).
-- A származtatott táblák újraépítve. `teszt_beolvaszto`: 159 teszt, egy bukás javítva (a zárt lista a DT-F241dps hat magyar sorával bővült).
+**A szerkesztő kérése a munkamódra (2026-12-31): „alágensekben dolgozz”.** A folytatás az ő szavára indul.
 
-**Piros, soronként megnézendő (a tesztfutás naplói: `D:/Claude/Bible-Study/ku28-olvasas/masodik/zaras_logs`):**
-1. `ellenoriz.py`: 3 szabály sért, 10 hely: 47. (kettőzött könyvszó, 2), 49. (más könyv szava, 1), 50. (rokon nyelvi szó helye, 7). Ez adatkérdés: javítani vagy visszavonni kell.
-2. `teszt_bont` (5), `teszt_bdb_egyreteg` (2), `teszt_bdb_folytatas` (1: H1004 5 és társai), `teszt_bdb_vers_jelentes` (3: hash, Zsolt 143:1 öröklése, darabszám), `teszt_bdb_tagolas` (949 a 946 fölött), `teszt_folt_szamlalo` (2 valódi: zárójel-kivétel; 2 bukás gépi jog, WinError 1314), `teszt_hu_illeszt` (H3651 24). Az 1. adagnál ugyanezek a rögzített értékek voltak; ott soronkénti olvasás után frissültek (`../beiras/JELENTES.md` „Rögzített tesztértékek”). Olvasás nélkül értéket ne írj át: a Zsolt 143:1 és a 949 rontás is lehet.
-3. `adatvedelem_tesztek.py`: a megálláskor leállítva, eredménye nincs; a javítások után újra kell futtatni.
+**Kész, commitolva, push nincs; az `origin/main` (fba875282) beolvasztva:**
+- A 2. adag (7260 angol, 5759 magyar csere), az angolul maradt szavak (157), a hét név szerint jóváhagyott hely (14 csere, lánc: `zart_hely`, DT-F241dpz).
+- A piros helyek soronként átnézve (`piros_a.tsv`, `piros_b.tsv`). Valódi rontás: H4803 sz9 magyar (kettőzött könyvnév), H6601 három sorának útvonala (lánc: `piros_hely`), hat magyar cella zárójele (`rontas_zarojel.tsv`, a `sef_opus_bdb` láncban visszavonva és jól újra beadva; a keresés mind a 20 434 cserét nézte, angolban 0). Mind javítva.
+- `bdb_vers_jelentes.py`: az eltérő hosszúságú szakasz is párosít; 14 hivatkozás javult (`parositas_valtozas.tsv`).
+- `adat/szotar_hu_javitas.tsv`: 26 + 13 fölösleges sor törölve, 9 igazítva (`b78_valtozas.tsv`).
+- Záró futás (2026-12-31): `ellenoriz.py` 35 rendben, 0 sértés; adatvédelmi sor 31 lépés, 0 bukás; `teszt_beolvaszto` 160 teszt, 0 hiba; a négy lánc utómérése RENDBEN. Piros csak a `teszt_folt_szamlalo` két WinError 1314 hibája (gépi jog).
+- A vers-jelentés tábla 100 sora változott: 54 versváltozás szövegjavításból vagy párosításból, 46 egyéb (jelzés, útvonal, sorszám). A 46-ból csak minta lett elolvasva: a független ellenőr nézze meg.
 
-**Utána:** az `origin/main` beolvasztása (a számkiosztás ott már DT1452–DT1458-ra írta az 1. adag helyőrzőit), E41 (`proza_allitas.py --frissesseg-ir`), E28 (a kiadott lapok változása soronként a szerkesztő elé), `lap_hibaszam.py`, `folt_kapu.py`, jelentés, független ellenőr (Opus), push, PR, zöld CI után `merge_kesz.py`.
+**Hátravan, ebben a sorrendben:** E41 (`proza_allitas.py --frissesseg-ir`), E28 (a kiadott HAMART-001 és ISTENTISZT-001 változása soronként a szerkesztő elé; minta: `D:/Claude/Bible-Study/ku28-olvasas/lap_elonezet/ELTERES.md`), `lap_hibaszam.py`, `folt_kapu.py`, jelentés, független ellenőr (Opus), push, PR, zöld CI; a merge a szerkesztő jóváhagyásával, mert kiadott lapot érinthet.
 
-**Jóváhagyva, még nincs beírva (DT-F241dpz; a szerkesztő: „Igen, mind a hetet”), angolul és magyarul:**
+**A szerkesztő elé, a lapváltozással együtt (nem javítva):**
+- Három régi magyar hiba, nem a 2. adagból: H5953 sz7 „(vö. arab l. )” → „arab V.”; H8400 sz2 „arab ragozás, l. infinitivus” → „V. … infinitivus” (mindkettőt a Sefaria igazolja, második tanú nincs); H5471 sz2 „ἔ Αἰγύπτῳ” és „Ζωαν” (az angolban már ἐν és Σωαν).
+- H4761 magyar: egy ismétlés maradt benne, amelyet az angolból a 2. adag törölt.
+- H5920 23 magyar: „שָׁת,, 1Móz 41:33” és „פָּקִיד,, stb.”: kettőzött vessző.
 
-| hely | ma (angol; magyar) | új | tanú |
-|---|---|---|---|
-| H2307 2 | `3 4-Janmiles`; `3 4-Janmérföldre` | `3 1/4 miles`; `3 1/4 mérföldre` | Sefaria: „c. 3 1/4 miles N. of E. from Lydda” |
-| H7237 3 | `Ammâ132-Janmiles`; ugyanaz | `ʿAmmân, 13 1/2 miles`; `ʿAmmân, 13 1/2 mérföldre` | Sefaria: „mod. ʿAmmân, 13½ m. NE. from Heshbon, 28½ m. E. of Jordan” |
-| H6894 2 | `4-Jankab`; `4-Jankab` | `1/4 kab` | Sefaria-találat nincs; az idézett רֹבַע jelentése negyed |
-| H7124 2 | `Hieroz. Participle 2` | `Hieroz. Pt. 2` | Sefaria: „BoHieroz. Pt. 2, 81 ff.” |
-| H2387 2 | `RA^1867, plural 7` | `RA^1867, Pl. 7` | Sefaria: „RA 1867, pl. 7” |
-| H6253 2 | `Rel. Babylonian passive` | `Rel. Bab. passim` | Sefaria: „Rel. Bab. pass. especially 202 f.”; a „passim” a kapitány feloldása |
-| H0070 4 | `Cesn. Collective^l, plural lxvi.`; `Collective^l, többes szám lxvi.` | `Cesn. Coll.^l, Pl. lxvi.` | Sefaria-találat nincs; „Descriptive Atlas of Cesn.” |
-
-A magyar cellák párja a `forditasok.tsv`-ben is javítandó. A beolvasztón mennek, a tanúszabály szerint; ahol a kapu nem fogadja, a szerkesztői ítélet a tanú alapja, a kaput megkerülni nem lehet. A Sefaria-szöveg: `D:/pardes_tanu/bdb/api` (H7237: `dbb3cdab06bebe4bb0c4d125d10e6491.json`).
-A „kb. 8 könyvcím” pontatlan volt: a többit a 2. adag már javította.
-
-Költség: kb. 83,7 USD a 100-ból. Heti Claude-keret 2026-12-30 20:20-kor 91%.
+Záró mérés (2026-12-30): ugyanaz az 500 véletlen angol szakasz, a modell a javítás előtt 229, utána 112 helyet jelez; ellenőrizetlen modelljelzés, a magyart nem méri (`zaro_meres.tsv`).
 
 ## Parancsok
 
