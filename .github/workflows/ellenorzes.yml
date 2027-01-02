@@ -631,6 +631,10 @@ jobs:
       - name: pgrep_hurok_or tesztek
         run: python eszkozok/teszt_pgrep_hurok_or.py
 
+      # a helyi tudastar jelzese minden beszelgetes elejen (SessionStart hook)
+      - name: tudastar_jelzes tesztek
+        run: python eszkozok/teszt_tudastar_jelzes.py
+
       # F245: az ismert helyi tesztbukasok listaja (adat/ismert_helyi_bukasok.tsv) csak csokkenhet; a kapu es tesztje
       - name: F245 -- ismert helyi bukasok listaja
         run: |
