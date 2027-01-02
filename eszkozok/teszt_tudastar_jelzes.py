@@ -80,6 +80,33 @@ class TudastarJelzes(unittest.TestCase):
         self.assertTrue(lista.endswith('és még %d téma.' % (40 - bent)), lista)
         self.assertLessEqual(len(tj.temalista(['y' * 900, 'z'])), tj.LISTA_KORLAT)
 
+    def test_alapertelmezett_mappa(self):
+        lap = Path(self.mappa.name) / 'Bible-Study-tudastar' / 'KEZDD_ITT.md'
+        lap.parent.mkdir()
+        lap.write_text(nyitolap(HAROM), encoding='utf-8')
+        kornyezet = dict(os.environ, HOME=self.mappa.name, USERPROFILE=self.mappa.name)
+        kornyezet.pop('TUDASTAR_GYOKER', None)
+        eredmeny = subprocess.run([sys.executable, str(ITT / 'tudastar_jelzes.py')], env=kornyezet, input=b'{}',
+                                  capture_output=True, timeout=30)
+        self.assertEqual(eredmeny.returncode, 0, eredmeny.stderr)
+        self.assertIn(str(lap), eredmeny.stdout.decode('utf-8'))
+
+    def test_temaoszlop_fejlec_szerint(self):
+        szoveg = '## Témák\n| Sorszám | **Téma** | Fájl |\n|---|---|---|\n| 1 | Alma | a |\n| 2 | Körte | k |\n'
+        self.assertTrue(self.futtat(szoveg)[0].endswith('Témái: Alma · Körte.'))
+
+    def test_ures_es_hibas_sor_nem_vagja_el(self):
+        szoveg = ('## Témák\n| Téma | Fájl |\n|---|---|\n| Alma | a |\n\n| Körte | k |\n'
+                  'elrontott sor | x |\n|\n| | üres |\n| Barack | b |\n\n'
+                  '| Másik tábla | x |\n|---|---|\n| Nem téma | y |\n')
+        sorok = self.futtat(szoveg)
+        self.assertTrue(sorok[0].endswith('Témái: Alma · Körte · Barack.'), sorok[0])
+
+    def test_tabla_tema_nelkul_szol(self):
+        for szoveg in ('## Témák\n| Sorszám | Név |\n|---|---|\n| 1 | Alma |\n',
+                       '## Témák\n| Sorszám | Téma |\n|---|---|\n| 1 |\n| 2 | |\n'):
+            self.assertIn('a témalista nem olvasható', self.futtat(szoveg)[0], szoveg)
+
     def test_settings_hook(self):
         beallitas = json.loads((ITT.parent / '.claude' / 'settings.json').read_text(encoding='utf-8'))
         bejegyzesek = beallitas['hooks']['SessionStart']

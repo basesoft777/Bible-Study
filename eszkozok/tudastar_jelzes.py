@@ -3,10 +3,10 @@
 """
 tudastar_jelzes.py -- a helyi tudástár jelzése minden beszélgetés elején (SessionStart-hook).
 
-A gép saját mappája (`~/Bible-Study-tudastar`, a repón kívül) `KEZDD_ITT.md` nyitólapjának `## Témák` táblájából az
-első oszlopot veszi, és 2 sort ír ki: a nyitólap helyét a témákkal, és hogy mikor kell megnyitni. A SessionStart-hook
-kimenete a modell kontextusába kerül, így a tudástárat nem kell emlékezetből tudni; új téma a táblába írva magától
-megjelenik. A szerkesztő jóváhagyása (2027-01-02): „Igen, így”; előtte: „de tematizált lesz”.
+A gép saját mappája (`~/Bible-Study-tudastar`, a repón kívül) `KEZDD_ITT.md` nyitólapjának `## Témák` táblájából a
+`Téma` fejlécű oszlopot veszi, és 2 sort ír ki: a nyitólap helyét a témákkal, és hogy mikor kell megnyitni. A
+SessionStart-hook kimenete a modell kontextusába kerül, így a tudástárat nem kell emlékezetből tudni; új téma a táblába
+írva magától megjelenik. A szerkesztő jóváhagyása (2027-01-02): „Igen, így”; előtte: „de tematizált lesz”.
 
 A gyökér a `TUDASTAR_GYOKER` környezeti változóval felülírható (teszthez). Ha a nyitólap nincs meg (más gép, VPS, CI),
 a szkript néma. Ha megvan, de a témák nem olvashatók ki, ezt kiírja. Mindig 0-val lép ki, indulást nem akaszthat meg;
@@ -14,6 +14,7 @@ fájlt nem ír, hálózatot nem használ.
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 NYITOLAP = 'KEZDD_ITT.md'
 SZAKASZ = '## Témák'
+OSZLOP = 'Téma'
 LISTA_KORLAT = 600
 ELVALASZTO = ' · '
 MASODIK_SOR = ('Ha a feladatod valamelyik témához tartozik, előbb nyisd meg a nyitólapot, és olvasd el a téma '
@@ -35,9 +37,21 @@ def nyitolap_utja():
     return (Path(gyoker) if gyoker else Path.home() / 'Bible-Study-tudastar') / NYITOLAP
 
 
+def cellak(sor):
+    """Egy `|`-lel kezdődő táblasor cellái, félkövér jel nélkül; a `\\|` nem választ el."""
+    return [c.replace('**', '').strip() for c in re.split(r'(?<!\\)\|', sor[1:])]
+
+
+def elvalaszto_sor(sor):
+    return sor.startswith('|') and '-' in sor and not sor.strip('|-: \t')
+
+
 def temak(szoveg):
-    """A `## Témák` szakasz első táblájának első oszlopa, fejléc, elválasztó sor és félkövér jel nélkül."""
-    tabla = []
+    """A `## Témák` szakasz táblájának `Téma` fejlécű oszlopa.
+
+    Az üres vagy hibás sor nem zárja le a táblát; a szakasz vége vagy egy új tábla fejléce igen.
+    """
+    sorok = []
     szakaszban = False
     for sor in szoveg.splitlines():
         sor = sor.strip()
@@ -46,18 +60,21 @@ def temak(szoveg):
                 break
             szakaszban = sor == SZAKASZ
         elif szakaszban:
-            if sor.startswith('|'):
-                tabla.append(sor)
-            elif tabla:
-                break
-    # a tábla csak elválasztó sorral a második helyen tábla
-    if len(tabla) < 3 or '-' not in tabla[1] or tabla[1].strip('|-: \t'):
-        return []
+            sorok.append(sor)
+    oszlop = None
     eredmeny = []
-    for sor in tabla[2:]:
-        elso = sor[1:].split('|')[0].replace('**', '').strip()
-        if elso:
-            eredmeny.append(elso)
+    for i, sor in enumerate(sorok):
+        fejlec = sor.startswith('|') and i + 1 < len(sorok) and elvalaszto_sor(sorok[i + 1])
+        if fejlec:
+            if oszlop is not None:
+                break
+            nevek = cellak(sor)
+            if OSZLOP in nevek:
+                oszlop = nevek.index(OSZLOP)
+        elif oszlop is not None and sor.startswith('|') and not elvalaszto_sor(sor):
+            ertekek = cellak(sor)
+            if oszlop < len(ertekek) and ertekek[oszlop]:
+                eredmeny.append(ertekek[oszlop])
     return eredmeny
 
 
