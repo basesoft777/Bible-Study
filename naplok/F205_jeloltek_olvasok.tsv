@@ -1,7 +1,7 @@
 eszkoz	modja	igazolas
-ellenoriz.py	javitani kellett (2/b uj ag); a tobbi szabaly elofordulasra szur vagy tartalomra erzeketlen	teszt_ellenoriz_33; ellenoriz.py rc=0; probaadatos osszevetes: lasd naplo
+ellenoriz.py	javitani kellett (1. szabaly: a tanulmany-jelolttol nem ker cel_id-t; 2/b uj ag); a 29. szabaly minden jelolt-sor indoklasat nezi (a kinyero belso jelet nem hagy benne), a 33., 36. szabaly minden sort olvas, de a tartalmuk alapjan a tanulmany-jelolt nem erintett; a tobbi elofordulasra szur	teszt_ellenoriz_33, teszt_tanulmany_kinyer (a kinyero kimenete az 1., 2., 2/b., 29., 33., 36., 37., 38. szabalyon); ellenoriz.py rc=0
 general.py	szur elofordulas-ra (CLI: elofordulas_jeloltek)	probaadatos osszevetes: azonos
-nyilt_mag_export.py	javitani kellett (kizarasok, beepitesi_dontesek, nyitott-szam)	kodolvasas; probaadatos osszevetes fuggoben
+nyilt_mag_export.py	javitani kellett (kizarasok, beepitesi_dontesek, nyitott-szam)	probaadatos osszevetes: azonos; teszt_ellenoriz_33 SzuroTanulmanyJeloltre
 muhely_allapot.py	javitani kellett (betoltesi szuro, blokkolo_jelolt)	probaadatos osszevetes: azonos; teszt_muhely_allapot OK
 proza_lefedettseg.py	javitani kellett (nyitott jelolt)	probaadatos osszevetes: azonos
 szerep_karoli.py	javitani kellett (hely-dontes)	probaadatos osszevetes: azonos
@@ -19,12 +19,14 @@ lexikon_general.py	szur elofordulas-ra / nev szerint motivumkozi	probaadatos oss
 jelolt_eloszures.py	szur elofordulas-ra	probaadatos osszevetes: azonos
 karoli_ellenorzes.py	szur elofordulas-ra	probaadatos osszevetes: azonos
 karoli_halo/besorolo.py	szur elofordulas-ra (teljesseg_meres.motivum_adat)	kodolvasas
-lapgen/bemenet (dontes, kereszthiv, vizsgalt, kapcsolat)	szur elofordulas-ra / nev szerint motivumkozi	kodolvasas; probaadatos osszevetes fuggoben
+lapgen/bemenet (dontes, kereszthiv, vizsgalt, kapcsolat)	szur elofordulas-ra / nev szerint motivumkozi	probaadatos osszevetes: azonos (b04_jeloltek, b06_csoportlista, kereszthiv_jeloltek, vizsgalt_sorok, motivumkozi_nyitott; HAMART-001)
 lapgen/regresszio.py	szur elofordulas-ra	probaadatos osszevetes: azonos
 szerep_kizart.py	erzeketlen (a hivo szurt sorait kapja; versszam csak osszesito soron)	probaadatos osszevetes: azonos
 kovetelmeny_kapu.py	az ellenoriz.py szabalyait hivja	kodolvasas
 ellenorzes/szabalyok.py	E4 szur elofordulas-ra; E7 csak dontes=bekerult	kodolvasas
-sqlite_epit.py	szarmaztatott lekerdezes szur elofordulas-ra; a teljes tabla a targy oszloppal toltodik	kodolvasas; teszt_sqlite_epit fuggoben
+sqlite_epit.py	szarmaztatott lekerdezes szur elofordulas-ra; a teljes tabla a targy oszloppal toltodik	kodolvasas; teszt_sqlite_epit 91 teszt OK (VPS)
 adatmero/adatmero.py	erzeketlen (K-INDOK: rogzitett igehely es mondat)	kodolvasas
 ki16_szamlalo/proza.py	erzeketlen (HAMART-001 osszesito sorok)	kodolvasas
+kozlemeny/data_paper/szamok.py	javitani kellett (P7.nyitva_minden_tipus a negy uj tipust nem szamolja; a kapcsolat-jeloltet tovabbra is)	a kimenet a mai adaton bajtra azonos
+t1_teremt002_munkalap.py	egyszeri lefutott munkalap; az atfedes-szamlalasa minden jelolt-sort nez (szuretlen)	kodolvasas
 f110_ir.py, f110_ir2.py, f3_4_join_potlas.py, f3_4_zaro_ellenoriz.py, indoklas_szetvalaszt.py, k15_konyvnev_normalizalas.py, n14_hamart_betoltes.py, f127_jeloltek_bovit.py, tsk_versszam_felmeres.py, olvaso_mockup/kinyer.py, olvaso_pilot/felmeres.py	egyszeri lefutott regi szkript / felmeres	kodolvasas

@@ -24,6 +24,9 @@ MAG = os.path.join(GYOKER, 'nyilt_mag')
 ADAT = os.path.join(GYOKER, 'adat')
 NAPLOK = os.path.join(GYOKER, 'naplok')
 
+sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
+import general as G  # noqa: E402  (DT803: a tanulmány-jelölt típusai)
+
 USZ_KONYVEK = {
     'Mt', 'Mk', 'Lk', 'Luk', 'Jn', 'Ján', 'ApCsel', 'Róm', '1Kor', '2Kor', 'Gal', 'Ef',
     'Fil', 'Kol', '1Thessz', '2Thessz', '1Tim', '2Tim', 'Tit', 'Filem', 'Zsid', 'Jak',
@@ -256,7 +259,8 @@ def main():
     for k, v in sorted(Counter(j['dontes'] for j in elo_jel).items()):
         ki('P7.jelolt_dontes', f'{k}={v}',
            'adat/jeloltek.tsv, jelolt_tipus=elofordulas, a csomag 9 motívuma, dontes (sor, nem vers)')
-    nyitva = sum(1 for j in jel if j['dontes'] == 'nyitva' and j['id'] in mag_mot)
+    # DT803: a tanulmány-jelölt (jelentéspont, vita, visszhang, versszámozás) nem nyitott hely
+    nyitva = sum(1 for j in jel if j['dontes'] == 'nyitva' and j['id'] in mag_mot and not G.tanulmany_jelolt_e(j))
     ki('P7.nyitva_minden_tipus', nyitva, 'adat/jeloltek.tsv, dontes=nyitva, a csomag motívumai, minden jelolt_tipus')
 
     # P8 — teljesség-mérés: a naplók 1. összegző táblája
