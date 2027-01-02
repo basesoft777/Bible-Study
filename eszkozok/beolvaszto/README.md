@@ -128,6 +128,7 @@ A szerkesztő döntése (2026-12-22: „mehet igy”): a géppel újraszámolhat
 
 - `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KU28.9: `angol_maradek` (az angolul maradt nyelvtani és szerkesztői szó zárt, helyhez kötött mintatáblából). A 2. adag beírása után 157 hely (`scope=forditasok.tsv, szotar=BDB, minden sorfajta | forras=adat/forditasok.tsv @a3685e0f4 | ts=2026-12-30`). Az újabb ilyen szót a `15_tiltott` kapu fogja meg.
 - `adat/bdb_szakaszok.tsv` `szoveg` és `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KU28.9: `zart_hely` (hét név szerint jóváhagyott hely, három torz tört és négy könyvcím-rövidítés; DT-F241dpz). Nem általános szabály: a csere alapja a szerkesztő ítélete, helyenként; új hely csak új döntéssel és új szabálynévvel jöhet.
+- `adat/forditasok.tsv` `forditas_hu` (`szotar=BDB`), F241-KU28.9: `zart_hely_hu` (öt név szerint jóváhagyott hely hét cseréje, csak a magyar cellában; DT-F241dqa). Nem általános szabály: a csere alapja a szerkesztő ítélete, helyenként; új hely csak új döntéssel és új szabálynévvel jöhet.
 
 **Rövidítőjel (`rovidites_jel`, F241-KI23.18; a kapitány döntése: KI23_7 4. pont).** Hatóköre a két BDB-nyelvi cella (mint a `maqqef_rafe`). A KI23.7 `jelek.py` szabályának másolata: a szó elején álló ׳ a rövidített szó végére, a G0–G3 csoportban, csak címszó- vagy Jahve-tanúval („י׳”, DT445).
 

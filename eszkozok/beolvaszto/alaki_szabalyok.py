@@ -30,6 +30,8 @@ mezo=forditas_hu):
   zart_hely       ugyanott, mindkét nyelven: hét név szerint jóváhagyott hely (`_ZART_HELY`), három dátummá torzult tört és négy rosszul
                   feloldott könyvcím-rövidítés; NEM általános szabály, a tanú alapja a szerkesztő ítélete helyenként (DT-F241dpz;
                   2026-12-30: „Igen, mind a hetet”); új hely ide csak ugyanilyen döntéssel kerülhet, új szabálynévvel
+  zart_hely_hu    csak a magyar BDB: öt név szerint jóváhagyott hely hét cseréje (`_ZART_HELY_HU`: H5953, H8400, H5471, H4761, H5920);
+                  a `zart_hely`-hez hasonlóan NEM általános szabály (DT-F241dqa; a szerkesztő, 2027-01-02: „Igen, javítsa”)
 
 A `maqqef_rafe` és a `seol_atiras` cseréje változatlan környezetet is hordozhat (`KORNYEZETES`): a csere a szabály egy vagy több TELJES
 szerkesztését tartalmazza, és azokon kívül bájtra változatlan.
@@ -643,9 +645,26 @@ def _zart_hely(t):
     return sorted((m.start(), m.end(), uj) for rx, uj in _ZART_HELY for m in rx.finditer(t))
 
 
+# DT-F241dqa: csak a magyar cella; a környezet köti a mintát egyetlen szócikkhez (H5953, H8400, H5471 kétszer, H4761, H5920 kétszer).
+_ZART_HELY_HU = [(re.compile(m), uj) for m, uj in (
+    ('(?<=\\(vö\\. arab )l\\. \\)(?=, mindig )', 'V.)'),
+    ('(?<=alakra vö\\. arab )ragozás, l\\.(?= infinitivus Sta\\^§ 267\\))', 'V. ragozás'),
+    ('(?<=κατοικοῦντα )ἔ(?= Αἰγύπτῳ)', 'ἐν'),
+    ('(?<=ix\\. 14, 1 )Ζωαν(?=; ᵑ9 Sua)', 'Σωαν'),
+    ('(?<=\\(head-tires AV:m RV\\), olv\\. )מַרְאשֵׁיכֶם, 13:8 \\(head-tiresAV:m RV\\), olv\\. (?=מֵרָאשֵׁיכֶם a fejetekről)', ''),
+    ('(?<=-lel, שָׁת),,(?= 1Móz 41:33)', ','),
+    ('(?<=שַׂר-lel, פָּקִיד),,(?= stb\\., 1Móz 41:34)', ','),
+)]
+
+
+def _zart_hely_hu(t):
+    return sorted((m.start(), m.end(), uj) for rx, uj in _ZART_HELY_HU for m in rx.finditer(t))
+
+
 SZABALYOK = {'nevalak': _nevalak, 'idezojel': _idezojel, 'zarojel_szokoz': _zarojel_szokoz, 'et_torles': _et_torles,
              'geres_hely': _geres_hely, 'maqqef_rafe': _maqqef_rafe, 'seol_atiras': _seol_atiras,
-             'rovidites_jel': _rovidites_jel, 'angol_maradek': _angol_maradek, 'zart_hely': _zart_hely}
+             'rovidites_jel': _rovidites_jel, 'angol_maradek': _angol_maradek, 'zart_hely': _zart_hely,
+             'zart_hely_hu': _zart_hely_hu}
 KORNYEZETES = frozenset(('maqqef_rafe', 'seol_atiras'))     # a csere változatlan környezetet is hordozhat
 TABLAFUGGO = frozenset(('seol_atiras',))                    # az új alak a táblától (a nyelvtől) függ
 KORNYEZETFUGGO = frozenset(('rovidites_jel',))               # `kornyezet` = {'cimszo': set, 'engedett': set} kell
@@ -655,7 +674,8 @@ HATOKOR = {'nevalak': _THAYER_HU, 'idezojel': _THAYER_HU, 'zarojel_szokoz': _THA
            'geres_hely': ('adat/bdb_szakaszok.tsv', 'szoveg', None)}
 _BDB_KET_NYELV = [('adat/bdb_szakaszok.tsv', 'szoveg', None), ('adat/forditasok.tsv', 'forditas_hu', 'szotar=BDB')]
 HATOKOR.update(maqqef_rafe=_BDB_KET_NYELV, seol_atiras=_BDB_KET_NYELV, rovidites_jel=_BDB_KET_NYELV,
-               angol_maradek=_BDB_KET_NYELV[1], zart_hely=_BDB_KET_NYELV)
+               angol_maradek=_BDB_KET_NYELV[1], zart_hely=_BDB_KET_NYELV,
+               zart_hely_hu=_BDB_KET_NYELV[1])
 
 
 def szerkesztesek(szabaly, t, tabla=None, kornyezet=None):

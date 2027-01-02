@@ -4228,6 +4228,26 @@ def test_zaa_zart_hely():
     assert not A.hatokorben('zart_hely', dict(tabla=M.FORDITASOK, mezo='forditas_hu', kulcs='szotar=Thayer|strong=G1'))
 
 
+def test_zab_zart_hely_hu():
+    """`zart_hely_hu` (DT-F241dqa): csak a jóváhagyott helyek környezetében lép, és csak a magyar BDB-ben."""
+    for t, vart in (('(vö. arab l. ), mindig ', '(vö. arab V.), mindig '),
+                    ('alakra vö. arab ragozás, l. infinitivus Sta^§ 267)', 'alakra vö. arab V. ragozás infinitivus Sta^§ 267)'),
+                    ('κατοικοῦντα ἔ Αἰγύπτῳ', 'κατοικοῦντα ἐν Αἰγύπτῳ'),
+                    ('ix. 14, 1 Ζωαν; ᵑ9 Sua', 'ix. 14, 1 Σωαν; ᵑ9 Sua'),
+                    ('(head-tires AV:m RV), olv. מַרְאשֵׁיכֶם, 13:8 (head-tiresAV:m RV), olv. מֵרָאשֵׁיכֶם a fejetekről', '(head-tires AV:m RV), olv. מֵרָאשֵׁיכֶם a fejetekről'),
+                    ('-lel, שָׁת,, 1Móz 41:33', '-lel, שָׁת, 1Móz 41:33'),
+                    ('שַׂר-lel, פָּקִיד,, stb., 1Móz 41:34', 'שַׂר-lel, פָּקִיד, stb., 1Móz 41:34')):
+        (s, e, uj), = A.szerkesztesek('zart_hely_hu', t, M.FORDITASOK)
+        assert t[:s] + uj + t[e:] == vart, t
+        assert A.szabaly_szerint('zart_hely_hu', t, s, t[s:e], uj, M.FORDITASOK) and not A.szabaly_szerint('zart_hely_hu', t, s, t[s:e], uj + 'x', M.FORDITASOK), t
+    for t in ('arab l. ), mindig ', '(vö. arab l. ), olykor ', 'arab ragozás, l. infinitivus Sta^§ 267)', 'Αἰγύπτῳ ἔ Αἰγύπτῳ', 'Jos^Ant. ix. 15, 1 Ζωαν; ᵑ9 Sua', '(head-tires AV:m RV), olv. מַרְאשֵׁיכֶם a fejetekről', 'מלך,, 1Móz 41:33', 'שָׁת,, 1Móz 41:33', 'פָּקִיד,, stb., 1Móz 41:35'):
+        assert A.szerkesztesek('zart_hely_hu', t, M.FORDITASOK) == [], t
+    hu = dict(tabla=M.FORDITASOK, mezo='forditas_hu', kulcs='szotar=BDB|strong=H5953')
+    assert A.hatokorben('zart_hely_hu', hu)
+    for valt in (dict(kulcs='szotar=Thayer|strong=G1'), dict(tabla=M.SZAKASZOK, mezo='szoveg', kulcs='strong=H5953|sorszam=7')):
+        assert not A.hatokorben('zart_hely_hu', dict(hu, **valt)), valt
+
+
 def test_za8_maqqef_rafe_rogzitett_minta():
     """A szabály szerkesztései együtt a régi `maqqef_javit` rögzített kimenetét adják."""
     minta = _bdb_minta('maqqef_rafe')
