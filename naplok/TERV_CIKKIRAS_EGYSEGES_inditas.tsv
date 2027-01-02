@@ -1,3 +1,4 @@
+# ÁTVEZETVE 2027-01-02: az élő sorok az adat/terv_inditas.tsv-ben állnak; ez a fájl a tervező eredeti javaslata.
 # JAVASLAT (tervező: claude-fable-5-2, 2026-12-28): az egységes cikkírási terv indítási sorai. A hely és a keret nincs mérve, ezért a mező `nincs_merve`; becslés session-órában a tervben áll (naplok/TERV_CIKKIRAS_EGYSEGES_2026-12-28.md 5. pont).
 szal	task	bemenet	lepesek	hely_gb	keret_szazalek	megallas
 javaslat	V1	fej:main (a kiadás után)	1. A tényleges modellnév kiírása; a vitalap sémájának bővítése a három oszloppal. 2. A kapufeltétel és a három próbasértés tesztje. 3. A döntési lap nézete a lektor-felület építőjével. 4. A TEREMT-001 vitalapjának sávozása.	nincs_merve	nincs_merve	Ha egy sor sávja a DT938 alapján nem dönthető el: a sor S sávot kap, a kérdés az integrátorhoz megy. Új tartalmi döntés: megállás.

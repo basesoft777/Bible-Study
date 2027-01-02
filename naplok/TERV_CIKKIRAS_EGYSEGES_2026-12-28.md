@@ -1,4 +1,4 @@
-*Állapot: a szerkesztő jóváhagyta (2026-12-28, a tervnézet jóváhagyásával; szó szerinti mondat nem hangzott el). Semmi nem indul belőle a külön szaváig, pénzt nem költ.*
+*Állapot: a szerkesztő jóváhagyta (2026-12-28, a tervnézet jóváhagyásával; szó szerinti mondat nem hangzott el). Semmi nem indul belőle a külön szaváig, pénzt nem költ. 2027-01-02-án a szerkesztő szavára elindult a magyar menet lezárása („inditsd egy új gazdát az új cikkirás folyamatának lezáró lépéseira”); az 5. pont lépései a tervtáblában: V1 = KU10.1 része, V2 = KU30.1, M1 = KU31.1, A0–A6 és az angol próbacikk = KU32.1–KU32.9.*
 
 # Egységes cikkírási terv: a próza előtti megállás, a vitató három javítása és az angol cikk KJV-réteggel
 

@@ -1,3 +1,4 @@
+# ÁTVEZETVE 2027-01-02: az élő sorok az adat/terv_taskok.tsv-ben állnak; ez a fájl a tervező eredeti javaslata.
 # JAVASLAT (tervező: claude-fable-5-2, 2026-12-28): az egységes cikkírási terv tasksorai. A szál és a végleges taskszám a kapitány és a /befogad dolga; az `allapot` ezért `javaslat`, a `szal` `javaslat`. A V1 nem külön task: a KU10.1 szerződésébe olvad. A terv: naplok/TERV_CIKKIRAS_EGYSEGES_2026-12-28.md.
 # ellenorzes: kor=0 | kozos_iras_sorrend_nelkul=0 | sajat_task=11 | meglevo_nyitott_task=38 | vizsgalt_par=484 | scope=e fájl sorai × adat/terv_taskok.tsv nyitott taskjai (a KI21 minden nyitott KI-task után áll) | forras=scratchpad/terv_taskok_gen.py | ts=2026-12-28T14:12Z
 szal	task	leiras	termek	allapot	hivatkozas	gazda	modell_effort	indok	ellenorzo	irhato	fugg	kontextus_becsles	gep_eroforras	vegrehajtas	tartalom
