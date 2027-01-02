@@ -1,0 +1,13 @@
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=14	szoveg	Job	Psa	átolvasás ig-033	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H4480|sorszam=8	szoveg	2Sam	Psa	átolvasás ig-032	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H5542|sorszam=2	szoveg	Hab 80:8	Psa 80:8	átolvasás ig-046 (a hely a következő szavakkal együtt azonosítva)	atolvasas.tsv
+adat/bdb_szakaszok.tsv	strong=H6307|sorszam=3	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H7479|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H7507|sorszam=2	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H7559|sorszam=4	szoveg	Syriac	Syriac […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H9004|sorszam=5	szoveg	Arabic	Arabic […]	jel kivétel	jel_igen_eset.tsv
+adat/bdb_szakaszok.tsv	strong=H9009|sorszam=15	szoveg	1Ki	Psa	átolvasás ig-082	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H4480|entry_id=H4480|jelentes_szam=sz36|mezo=forditas_hu	forditas_hu	1Kir	5Móz	átolvasás ig-308	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7230|entry_id=H7230|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	3Móz	Ez	átolvasás me-256: cafolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H7243|entry_id=H7243|jelentes_szam=sz4|mezo=forditas_hu	forditas_hu	Ezsd	Ez	átolvasás me-344: igazolt	atolvasas.tsv
+adat/forditasok.tsv	szotar=BDB|strong=H8045|entry_id=H8045|jelentes_szam=teljes|mezo=forditas_hu	forditas_hu	2Kir	2Sám	átolvasás me-304: igazolt	atolvasas.tsv

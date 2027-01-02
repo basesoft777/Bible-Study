@@ -10,7 +10,8 @@ Markdown-szövegen nem. A névelő karakterének fajtája dönt (D16 (c)):
 - idézet (`Forrasszoveg`, pl. a Károli-szó a Kulcsszó oszlopban): nem mérődik, a forrásszöveg nem írható át;
 - kézi próza (`Kezi`, a szerkesztő jóváhagyott kifejezése, GK-27): nem mérődik;
 - sablon (a sablonmondat, a névtábla neve, a sablon által tett névelő): BUKÁS, a lap nem íródik ki.
-A kivétel a cella típusából jön, nem oszlopnév-listából.
+A kivétel a cella típusából jön, nem oszlopnév-listából. A kiírt lapon a típus már nem látszik, ezért a generálás a lap mellé
+írja a mentes elemeket (`<ID>_nevelo.tsv`, `terkep_szoveg`); a kész lap kapuja ebből olvas (`terkep_mentes`).
 """
 import re
 
@@ -59,7 +60,7 @@ def elemek(sor):
     return ki
 
 
-def nevelos(elem):
+def nevelos(elem):  # ok: DT796
     """Igaz, ha az elem kisbetűs névelővel kezdődik."""
     return bool(NEVELO_ELEM_RX.match(elem))
 
@@ -85,6 +86,51 @@ def mentes_fv(sorok):
     """A kész sorokból a Markdown-mérő (`olvasoi_kapu.lap_meres(..., mentes=...)`) hívható alakja: (1-től számolt
     sorszám, hely) → igaz, ha a hely idézet vagy kézi próza. A lap szövege `iro.lap_szoveg(sorok)`."""
     return lambda n, hol: 1 <= n <= len(sorok) and mentes(sorok[n - 1], hol)
+
+
+TERKEP_OSZLOPOK = ('sor', 'hely', 'fajta', 'elem')
+TERKEP_FEJ = '# GENERÁLT: general.py --cel lexikon — a TUDOMANYOS nézet idézetből vagy kézi prózából jövő névelős elemei\n'
+
+
+def _lapsorok(szoveg):
+    """A szöveg sorai `\n` mentén, a sorvégi `\r` nélkül (a számozás a mérőével egyezik)."""
+    return [s.removesuffix('\r') for s in szoveg.split('\n')]
+
+
+def terkep_szoveg(sorok):
+    """A `<ID>_nevelo.tsv` szövege: a kész sorok mentes névelős elemei; sor 1-től, a hely a névelő helye a sorban.
+
+    A tabulátort tartalmazó elem nem kerül a térképbe (a TSV mezőhatára; a kapu ezért méri), szövege nem alakul át."""
+    ki = [TERKEP_FEJ, '\t'.join(TERKEP_OSZLOPOK) + '\n']
+    for n, sor in enumerate(sorok, start=1):
+        for elem, kezdet in elemek(sor.szoveg):
+            hol = nevelo_helye(elem, kezdet)
+            if nevelos(elem) and mentes(sor, hol) and '\t' not in elem:
+                ki.append('%d\t%d\t%s\t%s\n' % (n, hol, _fajta_itt(sor, hol).value, elem))
+    return ''.join(ki)
+
+
+def terkep_mentes(terkep, lap):
+    """A kiírt lapból és a mellé írt térképből a Markdown-mérő hívható alakja (mint a `mentes_fv`). Csak az a sor mentesít,
+    amelynek a fajtája idézet vagy kézi próza, és az eleme a lapon ugyanott, ugyanúgy áll: az elavult térkép nem mentesít."""
+    tabla = [s.split('\t') for s in _lapsorok(terkep) if s and not s.startswith('#')]
+    if not tabla or tuple(tabla[0]) != TERKEP_OSZLOPOK or any(len(s) != len(TERKEP_OSZLOPOK) for s in tabla):
+        raise ValueError('a névelő-térkép fejléce vagy mezőszáma hibás (várt: %s)' % ' '.join(TERKEP_OSZLOPOK))
+    lapsorok, helyek = _lapsorok(lap), set()
+    for n, hol, fajta, szoveg in tabla[1:]:
+        n, hol = int(n), int(hol)
+        if fajta in [f.value for f in MENTES] and 1 <= n <= len(lapsorok) and any(
+                nevelo_helye(e, k) == hol and e == szoveg for e, k in elemek(lapsorok[n - 1])):
+            helyek.add((n, hol))
+    return lambda n, hol: (n, hol) in helyek
+
+
+def terkep_idegen(terkep, lap):
+    """A térkép azon sorainak száma, amelyek a lapon nem állnak (idegen vagy elavult térkép). Hibás fejléc: ValueError."""
+    mentes_e = terkep_mentes(terkep, lap)
+    return sum(1 for s in _lapsorok(terkep)
+               if s and not s.startswith('#') and s.split('\t') != list(TERKEP_OSZLOPOK)
+               and not mentes_e(int(s.split('\t')[0]), int(s.split('\t')[1])))
 
 
 def talalatok(sorok):

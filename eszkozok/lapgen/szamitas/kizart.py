@@ -15,7 +15,7 @@ from lapgen.bemenet import motivum as motivum_be
 from lapgen.bemenet import szavak as szavak_be
 from lapgen.bemenet import vizsgalt as vizsgalt_be
 from lapgen.bemenet.konyvek import b63_konyvek
-from lapgen.ertekek import Dontes, JelolesFajta, VizsgaltCsoport, VizsgaltJegyzetFajta
+from lapgen.ertekek import AjanlasFajta, Dontes, JelolesFajta, VizsgaltCsoport, VizsgaltJegyzetFajta
 from lapgen.szamitas import vizsgalat
 from lapgen.bemenet.nyelv import ok_cellaalakok, ok_leiras_cellaalakok
 from lapgen.szamitas.kereszthiv import Miert, ajanlas_miert, indok_resz
@@ -216,10 +216,21 @@ def _suly(s, egyedi, bent, latott):
     return len(uj)
 
 
+def _igazolo_csoport(b, s):
+    """A kereszthivatkozás-ajánlásból jött sor forráscsoportja az igazoló gyűjtemény szerint (F241-KI23.26): csak a TSK
+    igazolja → TSK; a Károli (egyedül vagy a TSK-val) → Károli. Más sor csoportja a bemeneté."""
+    if s.jeloles.fajta is not JelolesFajta.AJANLAS:
+        return s.csoport
+    fajta = ajanlas_miert(s.jeloles.ajanlas, b, s.igehely).fajta
+    return VizsgaltCsoport.TSK if fajta in (AjanlasFajta.TSK, AjanlasFajta.TSK_ALACSONY) else VizsgaltCsoport.KAROLI
+
+
 def szamit(korny):
     b, motivum = korny.b, korny.motivum
     v = vizsgalat.szamit(korny)
     sorok_be = vizsgalt_be.vizsgalt_sorok(b, motivum)
+    for s in sorok_be:
+        s.csoport = _igazolo_csoport(b, s)
     # a táblákban sok sor végén álló azonos záró mondat egyszer, a táblák alatt (F241.Z16, O49); a kereszthivatkozásból
     # vizsgált sorok a 6. szakaszban állnak, ott nem
     kozos_indok, _ = vizsgalt_be.kozos_zaro(b, [s for s in sorok_be if s.csoport not in KH_CSOPORTOK],
@@ -353,7 +364,7 @@ def szamit(korny):
         kozos_indok=proza(kozos_indok) if kozos_indok is not None else None)
 
 
-def kapu(m):
+def kapu(m):  # ok: F241-K25
     """A szakasz kapuja: az okok versszámainak összege és a forráscsoportok versszámainak összege a kizárt versek
     száma (a vizsgálat modellje szerint)."""
     kizart = m.egyen + m.csoport + m.nyitva

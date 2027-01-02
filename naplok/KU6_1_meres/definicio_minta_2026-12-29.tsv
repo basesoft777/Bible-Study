@@ -1,0 +1,51 @@
+fajl	fuggveny	gepi	itelet	ok
+eszkozok/lapgen/szoveg.py	Igehely.horgony	szabaly S3	nem	regex-csere horgonyhoz, formázás, nem szabály
+eszkozok/lapgen/szamitas/szotari_sece.py	_Szamolo.heber_csaladok	szabaly S1	szabaly	megfelelők szűrése és kihagyása
+eszkozok/lapgen/bemenet/nyelv.py	cimke_cellaalakok	szabaly S2 S3	szabaly	kulcsalak-kapu (raise)
+eszkozok/lapgen/hibafajta.py	_kartya_helyek	szabaly S3	szabaly	kártyacím-kulcs szerinti szűrés
+eszkozok/lapgen/bemenet/kereszthiv.py	naplobol	szabaly S3	szabaly	napló-forrás döntő feltétele
+eszkozok/lapgen/szamitas/szotari_sece.py	_Szamolo.csaladi_megfelelok	szabaly S1	szabaly	családtagok szűrése
+eszkozok/lapgen/megjelenites/md/lxx.py	_szo_mondat	szabaly S1 S3	szabaly	mondatváltozatot választó feltételek (DT-hivatkozással)
+eszkozok/lapgen/bemenet/kolofon.py	_datum	szabaly S2 S3	szabaly	dátumkapu
+eszkozok/lapgen/szamitas/szocikkek.py	_gorog_hatter	szabaly S1 S2 S3	szabaly	LSJ-kapu és fajtadöntés
+eszkozok/lapgen/szamitas/hatastortenet.py	_par	szabaly S3	szabaly	kételemű héber pár szűrése
+eszkozok/lapgen/bemenet/kartya.py	atvaltott	szabaly S3	szabaly	átváltott versszám felismerése
+eszkozok/lapgen/bemenet/frissesseg.py	fejlec_hashek	szabaly S1	szabaly	forrássor kiválasztása
+eszkozok/lapgen/regresszio.py	_illik	szabaly S3	szabaly	engedélyillesztés kötés szerint
+eszkozok/lapgen/megjelenites/md/szocikkek.py	_tomor	szabaly S3	nem	nyelv szerinti megjelenítési elágazás
+eszkozok/lapgen/bemenet/kereszthiv.py	_karoli_kh_epit	szabaly S1 S3	szabaly	csak megerősített kereszthivatkozás marad
+eszkozok/lapgen/szamitas/kapcsolatok.py	szamit	szabaly S1 S3	nem	modell összeállítása és számlálás
+eszkozok/lapgen/bemenet/gerinc.py	forras_javitott	szabaly S3	szabaly	forrásjavítás okkódja
+eszkozok/lapgen/szerkezet.py	hibak	szabaly S1 S2 S3	szabaly	szerkezeti kapu
+eszkozok/lapgen/bemenet/jegyzek.py	Bemenet._egy_utvonal	szabaly S2	szabaly	pontosan egy útvonal kapu
+eszkozok/lapgen/szamitas/lxx.py	_kapu_egyforras	szabaly S1 S2 S3	szabaly	LXX-egyforrás kapu
+eszkozok/lapgen/hibafajta.py	_nagybetu_nevelo	szabaly S1 S3	szabaly	névelő-hibafajta szűrője
+eszkozok/lapgen/megjelenites/md/kizarasok.py	_ok	szabaly S3	szabaly	nyitva/csukva küszöb
+eszkozok/lapgen/szerkezet.py	_lathato	szabaly S1 S3	szabaly	rejtett tartományok szűrése
+eszkozok/lapgen/bemenet/kereszthiv.py	_megfeleltetes	szabaly S3	szabaly	versmegfeleltetés szűrőszabálya
+eszkozok/lapgen/szerkezet.py	_ismetli	szabaly S1 S3	szabaly	címkeismétlés szabálya
+eszkozok/lapgen/hibafajta.py	_szam_egyeztetes	szabaly S1 S3	szabaly	számegyeztetés szabálya
+eszkozok/lapgen/megjelenites/md/elofordulas.py	_tokenenkent	szabaly S1	nem	keresés tartalék ággal, nem szabály
+eszkozok/lapgen/bemenet/szotari.py	_anomalia_strongok	szabaly S3	szabaly	anomália-Strongok kiszűrése
+eszkozok/lapgen/regresszio.py	kapu_mod	szabaly S1 S2 S3	szabaly	kapu-mód eldöntése
+eszkozok/lapgen/szamitas/idezes.py	licenc_lista	szabaly S1	szabaly	licenc-ismétlés kiszűrése
+eszkozok/lapgen/bemenet/jelolt.py	Jelolt._vag	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/bemenet/jegyzek.py	Bemenet.festo	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/megjelenites/md/hatastortenet.py	_szo_nev	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/szotari_karoli.py	_kombinaciok	nem szabaly	nem	puszta hiányőrrel szűr
+eszkozok/lapgen/megjelenites/md/szocikkek.py	szoveg_allapottal	nem szabaly	szabaly	elavult vagy fordításra váró szöveg jelölése (pusztán logikai mezőkkel)
+eszkozok/lapgen/megjelenites/md/keret.py	szakasz_cim	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/idezes.py	szamit	nem szabaly	szabaly	forrás-ismétlés szűrése (not in változó) és szótár-szétválogatás
+eszkozok/lapgen/megjelenites/md/szocikkek.py	_szo_nagy_nevelovel	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/bemenet/jegyzek.py	Bemenet._van	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/lxx.py	_tars_elem_f	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/megjelenites/md/szocikkek.py	_versenkenti_bevezeto	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/bemenet/nyelv.py	Sablonok.kulcsok	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/szotari_karoli.py	_Szamolo.kulcsszavak	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/bemenet/vizsgalt.py	osszevonas_kulcs	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/bemenet/karoli_kereso.py	_nfc_kis	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/kereszthiv.py	_szazalek	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/megjelenites/md/kereszthiv.py	_indok	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/megjelenites/md/hatastortenet.py	_szamszo	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/szocikkek.py	pont_horgony	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)
+eszkozok/lapgen/szamitas/dontesi_ut.py	_opcionalis	nem szabaly	nem	nincs szűrő-, kapu- vagy döntő feltétel (segéd, formázó, elérő)

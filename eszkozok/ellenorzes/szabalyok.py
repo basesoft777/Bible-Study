@@ -353,10 +353,43 @@ def _szamkiosztas_beolvasztott_torles(fajl, head_ref):
         return False
 
 
+E5_LAP_MINTA = re.compile(r'^lexikon/([A-Z]+-\d{3})_[^/]*\.md$')
+
+
+def _uj_kiadas_lapja(fajl, base_ref, head_ref):
+    """True, ha `fajl` egy motívum `lexikon/<ID>_*.md` lapja, és a lap utolsó, a base-ig tartó commitja óta
+    új `adat/kiadasok.tsv`-sor jött a motívumra (a `generalt_nezetek.orzes_sertes` (a) ágának elve). A kiadás
+    sora a PR merge-ével jön, a lapot az Action későbbi, külön commitja írja, ezért a sor a base..head diffben
+    nincs benne. Ha a git-kérdés nem dönthető el, False (a törölt címsor HIBA marad)."""
+    m = E5_LAP_MINTA.match(fajl or '')
+    if not m:
+        return False
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.append(eszkozok)
+    from generalt_nezetek import _git_show, _id_sorszam
+    try:
+        utolso = subprocess.check_output(
+            ['git', 'log', '-1', '--format=%H', base_ref, '--', fajl],
+            cwd=ROOT, stderr=subprocess.DEVNULL
+        ).decode('ascii', errors='replace').strip()
+    except (subprocess.CalledProcessError, OSError):
+        return False
+    if not utolso:
+        return False
+    most = _git_show(ROOT, head_ref, 'adat/kiadasok.tsv')
+    akkor = _git_show(ROOT, utolso, 'adat/kiadasok.tsv')
+    if most is None or akkor is None:
+        return False
+    return _id_sorszam(most, m.group(1)) > _id_sorszam(akkor, m.group(1))
+
+
 def e5_tartalomvesztes_or(base_ref, head_ref, commit_uzenet=''):
     """Git diff `base_ref..head_ref` -- ha torol ##/### cimsort (barmely
     fajlban), vagy egy study-/sablonfajlbol 30-nal tobb sort, a
-    commit-uzenetben kell 'TORLES-SZANDEKOS:' jelolesnek lennie. Mas
+    commit-uzenetben kell 'TORLES-SZANDEKOS:' jelolesnek lennie. Kivetel a
+    kiadott lap uj kiadasa (`_uj_kiadas_lapja`): a `lexikon/<ID>_*.md` torolt
+    cimsora ott nem talalat. Mas
     fajlokbol (pl. `eszkozok/*.py`) torolt >30 sor nem szamit -- a brief
     E5-sora expliciten study-/sablonfajlra korlatozza ezt az agat.
     `base_ref`/`head_ref` hianyaban (pl. --teljes mod) [] -- ez a szabaly
@@ -387,6 +420,8 @@ def e5_tartalomvesztes_or(base_ref, head_ref, commit_uzenet=''):
         if _szamkiosztas_beolvasztott_torles(aktualis_fajl, head_ref):
             return
         torolt = _tenylegesen_torolt_cimsorok(torolt_cimsor, hozzaadott_cimsor)
+        if torolt and _uj_kiadas_lapja(aktualis_fajl, base_ref, head_ref):
+            return
         if torolt:
             for c in torolt:
                 talalatok.append(Talalat(
@@ -1128,11 +1163,11 @@ def _e19_szakaszlista(szotar, strong, cache):
                 szak = cache['Thayer'].szakaszok(strong, tabla, os.path.join(ADAT, 'thayer_forras_javitas.tsv'))
                 keszlet = szak
         elif szotar == 'BDB':
-            tabla, jav = os.path.join(ADAT, 'bdb_szakaszok.tsv'), os.path.join(ADAT, 'bdb_forras_javitas.tsv')
-            if os.path.exists(tabla) and os.path.exists(jav):
+            tabla = os.path.join(ADAT, 'bdb_szakaszok.tsv')
+            if os.path.exists(tabla):
                 if 'BDB' not in cache:
                     cache['BDB'] = _e19_modul('szakasz_bemenet_e19', 'bdb_jelolt/szakasz_bemenet.py')
-                keszlet = cache['BDB'].szakaszok(strong, tabla, jav)
+                keszlet = cache['BDB'].szakaszok(strong, tabla)
     except ValueError:
         keszlet = None
     cache[kulcs] = keszlet
@@ -1479,6 +1514,8 @@ def e25_dontes_atvezetes(fajlok):
 #       csak egy masik PR-ban vagy a main ki nem osztott fajlaiban all (a
 #       szamkiosztas a helyorzot az egesz repoban cseli, ezert az ilyen
 #       hivatkozas a masik definicio szamat kapna -- 2026-11-30, DT-F0a/DT978).
+#       Nem hiba a `naplok/BEOLVASZTAS/<lanc>/` .tsv-jeben a main szamkiosztas-
+#       naplojaban mar szamot kapott helyorzo (rogzitett adat; DT-F241dmm 3.).
 # Kivetel: a commit-uzenetben `SZÁMKIOSZTÁS-SZÁNDÉKOS:` kezdetu sor
 # (pl. egy regi, hibas szam atszamozasa) -- mint az E5 torles-jelolese.
 # Fajlszintu (D8): HIBA, ha a PR ilyet hoz.
@@ -1601,6 +1638,16 @@ def e26_kiosztott_uzenet(ref, helyorzo):
                 '`python eszkozok/helyorzo_atiras.py --ir`, majd commit (a hivatkozás a végleges számra íródik át).' % szamok[0])
     return (' A számkiosztás ezt a helyőrzőt többször kiosztotta (%s; adat/szamkiosztas_naplo.tsv): melyikre hivatkozol, az '
             'átíró nem dönti el; írd át kézzel a megfelelő végleges számra.' % ', '.join(szamok))
+
+
+def _e26_rogzitett_beolvasztasi_adat(fajl):
+    """DT-F241dmm 3.: a `naplok/BEOLVASZTAS/<lanc>/` .tsv-i rogzitett adatok, a szamkiosztas szandekosan kihagyja oket; a
+    fajlkor egy helyen all, a `szamkiosztas.beolvasztas_adata`-ban."""
+    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if eszkozok not in sys.path:
+        sys.path.append(eszkozok)
+    import szamkiosztas
+    return szamkiosztas.beolvasztas_adata(fajl)
 
 
 def e26_helyorzo_definiciok(ref):
@@ -1782,6 +1829,9 @@ def e26_helyorzo_utkozes(base_ref, head_ref, fo_ref=None, mas_prok=None):
         if _E26_KIHAGY not in sor:
             for m in _E26_HELYORZO_BARMELY.finditer(sor[1:]):
                 h = m.group(0)
+                if (h not in sajat and h not in mas and _e26_rogzitett_beolvasztasi_adat(fajl)
+                        and e26_kiosztott_szamok(fo_ref or base_ref, h)):
+                    continue        # a rogzitett adat nem irhato at; a helyorzo feloldasa a szamkiosztas naploja
                 if h not in sajat and h not in mas and (fajl, h) not in jelentett                         and not e26_helyorzo_hasznalat(fo_ref or base_ref, h):
                     jelentett.add((fajl, h))
                     talalatok.append(Talalat('E26', SZINT['E26'], fajl, sorszam,
@@ -3283,7 +3333,9 @@ SZABALYOK_FUGGVENYEI['E33'] = e33_tanulmany_regiszterbe_kerul
 # 0,75-os hasonlosagi turessel, `...` / `…` / `[...]` szerinti darabolassal), vagy a mezo
 # tartalmaz „saját fordítás” (illetve „szó szerint:” / „ford.:”) jelolest. A zarojel utani
 # glossza (`(„...”)`) nem versidezet. Az `igehely` tartomany minden versenek szoveget
-# egybevetve nezi.
+# egybevetve nezi. Ha a zaro idezojel utan zarojel nyilik, es az elso tetele (az elso `;` vagy `vö.`
+# elott) versszamot is tartalmazo, feloldhato igehely, az idezet annak a Karoli-szovegevel (es csak azzal) vetendo ossze
+# (a kozos fuggveny: `olvasoi_kapu.idezet_forrasa`, az olvasoi kapu IDEZET szabalya is ezt hivja).
 # Szint: HIBA a kiadott motivumokon (`adat/kiadasok.tsv` `id`-i), FIGYELMEZTETES (a
 # diff-minosites nelkul, JELENTES a futtatoban --teljes modban) a tobbin: a regi, ki nem
 # adott lapok helyei az uj cikk menetenek bemenete, nem teszik pirossa a main-t.
@@ -3294,7 +3346,6 @@ E34_KIADASOK = 'adat/kiadasok.tsv'
 E34_KAROLI = 'konkordancia/Karoli_1908.tsv'
 E34_JELOLES = re.compile(r'saját fordítás|sajat forditas|szó szerint:|ford\.\s*:', re.I)
 E34_MIN_SZO = 3
-_E34_KAROLI_CACHE = {}
 
 
 def _e34_kapu():
@@ -3305,47 +3356,6 @@ def _e34_kapu():
         _sys.path.insert(0, eszkozok)
     import olvasoi_kapu as OK
     return OK
-
-
-def _e34_lekerdez():
-    eszkozok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    if eszkozok not in sys.path:
-        sys.path.insert(0, eszkozok)
-    import lekerdez as L
-    return L
-
-
-def _e34_karoli(L):
-    """{konyv: [(fejezet, vers, szoveg), ...]} a Karoli_1908.tsv-bol (split('\t'), nem csv)."""
-    ut = os.path.join(ROOT, *E34_KAROLI.split('/'))
-    kulcs = (ut, os.path.getmtime(ut))
-    if kulcs in _E34_KAROLI_CACHE:
-        return _E34_KAROLI_CACHE[kulcs]
-    konyvek = {}
-    with open(ut, 'r', encoding='utf-8') as f:
-        next(f, None)
-        for sor in f:
-            mezok = sor.rstrip('\n').split('\t')
-            if len(mezok) < 2:
-                continue
-            try:
-                konyv, fej, vers = L.parse_igehely(mezok[0])
-            except ValueError:
-                continue
-            konyvek.setdefault(konyv, []).append((fej, vers, mezok[1]))
-    _E34_KAROLI_CACHE.clear()
-    _E34_KAROLI_CACHE[kulcs] = konyvek
-    return konyvek
-
-
-def _e34_vers_szoveg(L, karoli, igehely):
-    """Az igehely (vers vagy tartomany) Karoli-versei egybefuzve; ures, ha nem oldhato fel."""
-    try:
-        rng = L.parse_range(igehely)
-    except ValueError:
-        return ''
-    konyv = rng[1]
-    return ' '.join(sz for fej, vers, sz in karoli.get(konyv, []) if L.in_range(rng, konyv, fej, vers))
 
 
 def _e34_kiadott():
@@ -3363,8 +3373,6 @@ def e34_karoli_idezet(fajlok=None):
     if not os.path.exists(ut) or not os.path.exists(os.path.join(ROOT, *E34_KAROLI.split('/'))):
         return talalatok
     OK = _e34_kapu()
-    L = _e34_lekerdez()
-    karoli = _e34_karoli(L)
     kiadott = _e34_kiadott()
     for sorszam, d in dict_sorok_sorszammal(ut):
         szoveg = d.get('kapcsolodas', '')
@@ -3372,9 +3380,7 @@ def e34_karoli_idezet(fajlok=None):
             continue
         if E34_JELOLES.search(szoveg):
             continue
-        vers = OK.normal_szoveg(_e34_vers_szoveg(L, karoli, d.get('igehely', '')))
-        if not vers:
-            continue
+        sajat = OK.normal_szoveg(OK.karoli_vers_szoveg(d.get('igehely', ''), ROOT))
         szint = 'HIBA' if d.get('id', '') in kiadott else 'FIGYELMEZTETES'
         for m in OK.IDEZET_RX.finditer(szoveg):
             if m.group(1):  # zarojeles glossza egy heber szo utan: nem versidezet
@@ -3382,12 +3388,13 @@ def e34_karoli_idezet(fajlok=None):
             idez = m.group(2) or m.group(3)
             if len(OK.normal_szoveg(idez).split()) < E34_MIN_SZO:
                 continue
-            if OK.karoli_egyezik(idez, vers):
+            hely, vers = OK.idezet_forrasa(szoveg, m.end(), d.get('igehely', ''), sajat, ROOT)
+            if not vers or OK.karoli_egyezik(idez, vers):
                 continue
             talalatok.append(Talalat(
                 'E34', szint, E34_TABLA, sorszam,
                 '%s | %s -- „%s” nem a Károli-vers szövege, és nincs „saját fordítás” jelölés'
-                % (d.get('id', ''), d.get('igehely', ''), idez)))
+                % (d.get('id', ''), hely, idez)))
     return talalatok
 
 
@@ -5519,7 +5526,7 @@ SZABALY_LEIRAS['E56'] = ('lapszintű hibaszám kapu (F241-KI16.4, D53): ha a dif
                          'kijárat: `--meres` a saját fejre); F2 a szám nem a gép írta találatlistáé; F3 bármely (ok, lap) száma '
                          'nőtt a `futtat.py` diff-alapjához képest (ha a mérő az alap óta változott, az alap lapjain az új mérővel '
                          'újramért számhoz: `lapmeres/alap_*.tsv` és gép írta `_lista.tsv`-je, `lap_hibaszam.py --alap-ujramer`; '
-                         'hiányzó vagy hibás újramérés: HIBA); F4 kész ok a két kiadandó lapon (HAMART-001, ISTENTISZT-001) '
+                         'hiányzó vagy hibás újramérés: HIBA); F4 kész ok a nulla-mérce két lapján (HAMART-001, ISTENTISZT-001) '
                          'találattal, kivétel nélkül; F5 a kivétel DT-száma nincs a döntések közt, vagy sem DT-száma, sem érvényes '
                          'szerkesztői idézete nincs, vagy nem igazolt `forras-egyedi`; F6 mérő és lapbemenet egy PR-ban; F7 hibás séma (`adat/lap_hibaszam.tsv`, '
                          '`adat/lap_hibaszam_kivetelek.tsv`, SEMA 2.105–2.106); F9 a kivétel nincs a lapon jelölve; csak a `--ki18-kapu`: F8 '

@@ -1,0 +1,84 @@
+FIGYELEM: nem commitolt változás van; a CI csak a commitokat látja (alap..HEAD), a kapu is azokat.
+push_elott: alap 2c5ca7f3, fej acd74edf, 224 változott fájl, PR-cím: (nincs)
+FIGYELEM (E16): a diff érinti az ellenőrzőt, és még nincs nyitott PR: a leendő PR címe „[ELLENŐRZŐ]” előtaggal kezdődjön (`gh pr create --title "[ELLENŐRZŐ] …"`; kapu: eszkozok/pr_cim_or.py).
+push_elott --gyors: GYORS PRÓBA, nem push előtti kapu; a változás 2c5ca7f3 óta (az ág alapja): 224 fájl
+push_elott --gyors: lépések: E1, E38-E39, teszt-kinyer; tesztek: test_szabalyok.py, test_tanulmany.py, teszt_ellenoriz_31.py, teszt_ellenoriz_32.py, teszt_ellenoriz_33.py, teszt_ellenoriz_35.py, teszt_gyokerok_kapuk.py, teszt_hatastortenet.py, teszt_push_elott.py, teszt_lapgen_teszt_kapu.py, teszt_f280_gyoker.py, teszt_generalt_nezetek.py, teszt_tervor.py, teszt_lsj_forras_javit.py, teszt_helyorzo_atiras.py, teszt_folt_kapu.py, teszt_szamlalo_pontossag.py, teszt_hibaok_szamlalo.py, teszt_ki_sece_betucsere.py, teszt_szotari_gerinc.py, teszt_szerkezet.py, teszt_terv_taskok.py, teszt_lap_hibaszam.py
+RENDBEN  F244 helyőrző-átírás (helyorzo_atiras.py --ir) [10 mp]
+RENDBEN  F217 generált nézetek (generalt_nezetek.py --ir) [3 mp]
+HIBA     E2-E39 (futtat.py) [122 mp] (kilépési kód: 1)
+   ## E5 (HIBA: 2)
+   - `HIBA` `adat/SEMA.md:0` -- torolt cimsor "TÖRLÉS-SZÁNDÉKOS:" jeloles nelkul: ### 2.30 `bdb_szakaszok.tsv` — a BDB jelölt szövegrétege, szakaszonként (F107, FELADATOK #107, DT225, DT227)
+   - `HIBA` `adat/SEMA.md:0` -- torolt cimsor "TÖRLÉS-SZÁNDÉKOS:" jeloles nelkul: ### 2.31 `bdb_forras_javitas.tsv` — a BDB forráshibáinak javítótáblája (F107, FELADATOK #107, DT228)
+   ## E16 (HIBA: 1)
+   - `HIBA` `eszkozok/ellenoriz.py:0` -- a PR erinti az ellenorzot (eszkozok/ellenoriz.py, eszkozok/ellenorzes/szabalyok.py, eszkozok/ellenorzes/tesztek/test_szabalyok.py), de a cim nem "[ELLENŐRZŐ]" elotagu: ''
+   ## E27 (HIBA: 11, JELENTES: 12)
+   - `HIBA` `NYITOTT_FELADATOK.md:155` -- a hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `NYITOTT_FELADATOK.md:155` -- a hivatkozott `eszkozok/bdb_jelolt/forras_javit.py` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F128_BDB_SZAKASZ_ELOKESZITES_BRIEF.md:15` -- az `olvas` mezőben hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F129_BDB_KIADAS_BRIEF.md:13` -- az `olvas` mezőben hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F12_TEREMT002_PROZA_BRIEF.md:13` -- az `olvas` mezőben hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F133_BDB_FEJLEC_DT_BRIEF.md:13` -- az `olvas` mezőben hivatkozott `eszkozok/bdb_jelolt/forras_javit.py` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F197_BDB_HARMADIK_TANU_BRIEF.md:13` -- az `olvas` mezőben hivatkozott `eszkozok/bdb_jelolt/belso_tanu.py` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F202_BDB_LANC_BRIEF.md:13` -- az `olvas` mezőben hivatkozott `eszkozok/bdb_jelolt/forras_javit.py` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F213_SZOTARI_NEZET_BRIEF.md:16` -- az `olvas` mezőben hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F215_ANGOL_BDB_THAYER_BRIEF.md:14` -- az `olvas` mezőben hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - `HIBA` `F294_FOLT_KAPU_BRIEF.md:17` -- az `olvas` mezőben hivatkozott `adat/bdb_forras_javitas.tsv` a PR-ban átnevezve; frissítsd a mutatót ugyanabban a commitban.
+   - E28: a commitolt és az újragenerált nézet eltérése JELENTES (a main-en az Action generálja, F217); a generálás hibája, a helyben-út eltérése és a kiadott lap őrzése HIBA
+   ## E49 (HIBA: 3)
+   - `HIBA` `adat/szotar_hu_javitas.tsv:714` -- új javítósor ok nélkül: adat/szotar_hu_javitas.tsv / BDB|H8415|10|[תַּחְפֻּכָה] l. הפך. תָּו l. תוה. alább, -- köss okhoz a adat/javitosor_ok.tsv-ben (tabla, kulcs, ok_id), az okot a adat/hibaokok.tsv-ben számlálóval add meg; generált vagy adathibát az okán javíts (generátor, tábla), nem laponként (CSAPDAK „Az ok javul, nem a lap”)
+   - `HIBA` `archivum/bdb_egyreteg/bdb_forras_javitas.tsv:0` -- a leltározott adat/bdb_forras_javitas.tsv átnevezve: a javítótábla új néven is javítóréteg -- javítóréteg nincs: a javítás a forrásadatban áll, a nyerset csak az import olvassa (CSAPDAK „Az ok javul, nem a lap”)
+   - `HIBA` `naplok/F241_KI23_13_jelentes.md:0` -- a diff javítósort hoz vagy módosít, de a diffben változott jelentés (naplok/F*_jelentes.md) egyik fájl- vagy szakasz-első sora sem „**Hibajavítás (ok):** N; folt (kézi sor/kivétel): M” (BRIEF_SABLON „Jelentés”)
+   ## E51 (HIBA: 1, JELENTES: 4)
+   - `HIBA` `adat/szamlalo_meresek.tsv:30` -- HEBER-SORREND-MAGYAR-ATRENDEZ: a mérés elavult vagy hiányos: a mérés 0 találatot ítél, a számláló ma 6
+   ## E56 (HIBA: 2)
+   - `HIBA` `adat/lap_hibaszam.tsv:0` -- [F1 elavult a mérés] a mért fej (a5e02be) óta lapbemenet vagy mérő változott (adat/bdb_igehely_javitas.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_szakaszok.tsv, …): újramérés kell. Kijárat: python eszkozok/lap_hibaszam.py --generalj --elonezet-gyoker <repón kívüli mappa>, majd python eszkozok/lap_hibaszam.py --meres --elonezet-gyoker <ugyanaz a mappa> --fej HEAD, végül a tábla (adat/lap_hibaszam.tsv) és a találatlista (naplok/KI16_meres/lapmeres/) commitja
+   - `HIBA` `adat/lap_hibaszam.tsv:0` -- [F3 nő a szám] a mérő az alap (2c5ca7f32558b6d9aecd8bb4d85825bcd4c1e4d4) óta változott, és nincs alap-újramérés (naplok/KI16_meres/lapmeres/alap_a5e02be_91afa5a.tsv): az alap száma az új mérővel nem ismert. Kijárat: python eszkozok/lap_hibaszam.py --alap-ujramer --alap-elonezet-gyoker <az alap lapjainak mappája> --alap 2c5ca7f32558b6d9aecd8bb4d85825bcd4c1e4d4 --fej HEAD, majd a fájl commitja
+HIBA     F218 mérce hash-őr (hash_or_kapu.py) [2 mp] (kilépési kód: 1)
+   HIBA     F218 mérce hash-őr (munka mód): a mérce bemenete megváltozott: B17 adat/bdb_forras_javitas.tsv (hiányzik)
+RENDBEN  F243 kis kapuk (kis_kapuk.py) [3 mp]
+RENDBEN  F243 CLAUDE.md méretkapu (indulo_teher.py --kapu) [0 mp]
+RENDBEN  F245 ismert helyi bukások listája (ismert_helyi_kapu.py --kapu) [0 mp]
+RENDBEN  F251 lapgen ismert bukások listája (lapgen_teszt_kapu.py --kapu) [0 mp]
+RENDBEN  E1 szűrés (study_fajlok_szurese.py) [0 mp]
+RENDBEN  E1 (ellenoriz.py) [101 mp]
+RENDBEN  E39 követelménylista-kapu [0 mp]
+RENDBEN  E38 állítás-adat kapu [0 mp]
+RENDBEN  teszt: eszkozok/ellenorzes/tesztek/test_szabalyok.py [279 mp]
+RENDBEN  teszt: eszkozok/ellenorzes/tesztek/test_tanulmany.py [0 mp]
+RENDBEN  teszt: eszkozok/visszhang/tanu_kinyer.py ellenoriz [0 mp]
+RENDBEN  teszt: eszkozok/szakirodalom_kinyer.py ellenoriz [0 mp]
+RENDBEN  teszt: eszkozok/teszt_ellenoriz_31.py [0 mp]
+RENDBEN  teszt: eszkozok/teszt_ellenoriz_32.py [22 mp]
+RENDBEN  teszt: eszkozok/teszt_ellenoriz_33.py [0 mp]
+RENDBEN  teszt: eszkozok/teszt_ellenoriz_35.py [0 mp]
+RENDBEN  teszt: eszkozok/teszt_gyokerok_kapuk.py [14 mp]
+RENDBEN  teszt: eszkozok/teszt_hatastortenet.py [0 mp]
+RENDBEN  teszt: eszkozok/teszt_push_elott.py [16 mp]
+RENDBEN  teszt: eszkozok/teszt_lapgen_teszt_kapu.py [0 mp]
+RENDBEN  teszt: eszkozok/teszt_f280_gyoker.py [0 mp]
+RENDBEN  teszt: eszkozok/teszt_generalt_nezetek.py [1 mp]
+HIBA     teszt: eszkozok/olvaso_szerver/teszt_tervor.py [0 mp] (kilépési kód: 1)
+   FAIL: test_kereskor_futo_lekerdezes_nem_olvas_vegig_nagy_tablat (__main__.TestTervor.test_kereskor_futo_lekerdezes_nem_olvas_vegig_nagy_tablat)
+   Traceback (most recent call last):
+   AssertionError: Lists differ: [('_szakasz_szovegek', 'bdb_szakaszok', 'SCAN bdb_szakaszok')] != []
+   FAILED (failures=1, skipped=1)
+RENDBEN  teszt: eszkozok/teszt_lsj_forras_javit.py [1 mp]
+RENDBEN  teszt: eszkozok/teszt_helyorzo_atiras.py [3 mp]
+HIBA     teszt: eszkozok/teszt_folt_kapu.py [24 mp] (kilépési kód: 1)
+   FAIL: test_valodi_leltar_kulcsoszlopai (__main__.FoltKapuTeszt.test_valodi_leltar_kulcsoszlopai)
+   Traceback (most recent call last):
+   AssertionError: {} is not true : adat/bdb_forras_javitas.tsv
+   FAILED (failures=1)
+RENDBEN  teszt: eszkozok/teszt_szamlalo_pontossag.py [4 mp]
+RENDBEN  teszt: eszkozok/teszt_hibaok_szamlalo.py [15 mp]
+RENDBEN  teszt: eszkozok/teszt_ki_sece_betucsere.py [7 mp]
+RENDBEN  teszt: eszkozok/teszt_szotari_gerinc.py [34 mp]
+RENDBEN  teszt: eszkozok/lapgen/tesztek/teszt_szerkezet.py [5 mp]
+RENDBEN  teszt: eszkozok/teszt_terv_taskok.py [16 mp]
+RENDBEN  teszt: eszkozok/teszt_lap_hibaszam.py [43 mp]
+KIHAGYVA F282 helyszám-kapu (gyors próba: a lapgenerálás a teljes kapuban fut)
+KIHAGYVA olvasó-tesztek (gyors próba; az olvasó kódja vagy egy teszt bemenete változott: a teljes kapu futtatja)
+KIHAGYVA F251 lapgen-tesztsor (gyors próba; a lapot érintő diffnél a teljes kapu futtatja)
+
+HIBA: 4 bukott lépés: E2-E39 (futtat.py); F218 mérce hash-őr (hash_or_kapu.py); teszt: eszkozok/olvaso_szerver/teszt_tervor.py; teszt: eszkozok/teszt_folt_kapu.py
+A push ne menjen, amíg nincs 0 HIBA.

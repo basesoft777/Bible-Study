@@ -183,6 +183,7 @@ _k('hív', 'hívni', 'hívák', 'hívám', 'híván', 'hívj', 'hívnám', 'hív
 # F241-K36 (HF95, H:2190, H:2199): a lexikon-ág önmagára vitte az „elveszessek” alakot, a szabály-ág a „ragadománynyal”
 # -nyal ragját nem választotta le (a mai alak „ragadománnyal” lett); a HAMART-001 4.10 címszava ragozott alak volt
 _k('elveszt', 'elveszessek', ige=True)
+_k('megront', 'megrontotta', 'megrontottad', ige=True)  # DT-F241dnm: a múlt idejű igealak nem a „megrontott” melléknévi igenév (1Móz 6:12, Jel 19:2)
 _k('ragadomány', 'ragadománynyal')
 _k('visz', 'vivé', 'vivék', 'vivének', 'vigye', 'vidd', 'vitt', 'vitte', 'vivén', ige=True)
 _k('ő', 'néki', 'nékik', 'vele', 'velök', 'velük', 'őnéki', 'őnékik', 'őtet', 'őket', 'őt', 'ővele', 'ő', 'hozzá', 'reá')

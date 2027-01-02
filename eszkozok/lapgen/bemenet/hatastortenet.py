@@ -85,7 +85,7 @@ def okori_sorok(b, motivum):
     return b.egyszer('B38:okori:%s' % motivum.kod, lambda: _okori_betolt(b, motivum))
 
 
-def _okori_betolt(b, motivum):
+def _okori_betolt(b, motivum):  # ok: NINCS
     tabla = b._tabla('B38', oszlopok=_OKORI_OSZLOPOK)
     gepi = szavak_be.b13_heber_gepi(b)
     konyvek = b63_konyvek(b)

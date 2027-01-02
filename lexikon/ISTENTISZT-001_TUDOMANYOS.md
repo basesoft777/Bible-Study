@@ -1,49 +1,62 @@
 <!-- GENERÁLT: general.py --cel lexikon | rések: motivumok/ISTENTISZT-001.md;motivumlog/lexikon_pilot/ISTENTISZT-001_TUDOMANYOS.md -->
 
-# 📖 ISTENTISZT-001 — Segítségül hívni az Úr nevét
+# 📖 Segítségül hívni az Úr nevét
+
+<a id="a-motivum"></a>**A motívum.** Az Úr nevének segítségül hívása a Bibliában rögzült formula: a héberben קָרָא בְּשֵׁם יְהוָה (kárá besém Jahve), „segítségül hívni az Úr nevét”. Énós nemzedékében hangzik el először (1Móz 4:26), a pátriárkák oltárainál ismétlődik, a Kármel-próbán a Baál nevének hívásával áll szemben, Jóel próféciájában a megmenekülés ígérete (Jóel 2:32); az Újszövetség ezt az ígéretet idézi (ApCsel 2:21, Róm 10:13), és Pál a gyülekezetet azokkal együtt köszönti, akik Jézus Krisztus nevét segítségül hívják (1Kor 1:2). A motívum ezt a formulát foglalja magában ott, ahol a név után az Úr neve áll; az imádság és a segítségül hívás általában nem tartozik ide. Fordulat-motívum: azonosságát egy állandó szókapcsolat vagy fordulat adja.
+
+<a id="mi-tartozik-ide"></a>**Mi tartozik ide, és mi nem.** Az igehelyen a קָרָא (kárá, hív) ige és a בְּשֵׁם (besém, „a nevén”) együtt áll (a sorrend változhat), és a név után az Úr neve, a יְהוָה (Jahve) áll: segítségül hívó (invokáló) szerkezet („[valaki] segítségül hívja az Úr nevét”). Nem tartozik ide, ahol a név helyén névmási rag áll („nevemet”, „nevedet”, „nevét”: Zak 13:9, Zsolt 105:1, Jer 10:25, Ézs 43:1, 45:3), vagy más név (Ézs 44:5). Az Újszövetségben az ἐπικαλέω (epikaleó) mellett a névnek, az ὄνομα (onoma) szónak és az Úr megnevezésének kell állnia; a puszta „nevedet”, „ezt a nevet” (ApCsel 9:14, 21) és a név nélküli segítségül hívás (2Tim 2:22, Róm 10:12, 14) a tágabb körhöz tartozik. A mérce a Károli alapszövege, a Textus Receptus (ApCsel 22:16). Kivétel: a kontrasztként megtartott 1Kir 18:25–26, ahol a név után אֱלֹהֵיכֶם (elóhéchem, „a ti istenteknek”), illetve הַבַּעַל (habbaal, „a Baálnak”) áll. A szenvedő (passzív) נִקְרָא … עַל (nikrá … al) szerkezet (birtoklás, hovatartozás, nem segítségül hívás) kizárja a besorolást, még ha ugyanazt a két gyököt használja is (2Sám 6:2, Jer 7:10–14, 5Móz 28:10; az Újszövetségben a Zsid 11:16).
+
+<a id="a-tagabb-kor"></a>**A tágabb kör** (ha egy hely csak ezen át tartozna ide, kimarad). Istentisztelet/imádság általában (bármely invokációs forma, a קָרָא בְשֵׁם (kárá besém) formulán kívül).
+
+*Az azonosító és a kiadási adatok a [Kolofonban](#kolofon) találhatók.*
 
 ## Kivonat
 
 A motívum rövid összefoglalása: miről szól, és hol fordul elő a Bibliában.<!-- olvasói -->
 
-A motívum az ószövetségi קָרָא בְּשֵׁם יְהוָה (kárá besém JHVH), „segítségül hívni az Úr nevét” formulát és újszövetségi folytatását követi: formulaikus azonosság, 22 igehelyen (16 ószövetségi, 6 újszövetségi). A formula az 1Móz 4:26-ban jelenik meg először, a pátriárkák oltárépítéséhez kötődik, majd a zsoltárokban és a prófétáknál liturgikus és eszkatológiai formává válik (Jóel 2:32). A Septuaginta a 16 ószövetségi helyből 13-at az ἐπικαλέω (epikaleó) igével ad vissza; eltér a két isteni önkihirdetésnél (2Móz 33:19; 34:5: καλέω, kaleó), a Zsolt 116:17-ben pedig a tagmondat hiányzik a görögből. Az Újszövetség a Jóel 2:32-t szó szerint idézi (ApCsel 2:21; Róm 10:13), és a formulát Krisztusra alkalmazza: a „segítségül hívók” a korai gyülekezet önmegnevezésévé válnak (ApCsel 9:14, 21; 1Kor 1:2).
+A motívum azt a bibliai formulát követi, amelyben valaki az Úr nevét hívja segítségül: a héberben קָרָא בְּשֵׁם יְהוָה (kárá besém Jahve), szó szerint „hívni az Úr nevén”. A formula Énós nemzedékében kezdődik: „Akkor kezdték segítségül hívni az Úrnak nevét” (1Móz 4:26). Ábrám és Izsák oltáránál ismétlődik (1Móz 12:8, 13:4, 26:25), Beérsebában az örökkévaló Isten nevével (1Móz 21:33). A Kármel-hegyen Illés két név hívását állítja szembe egymással, és a Baál nevének hívására „nem jött szó, sem felelet” (1Kir 18:24-26); a zsoltáros a bajban és a szabadulás után is az Úr nevét hívja segítségül (Zsolt 116:4, 13, 17). A fordulópont Jóel mondata: itt a segítségül hívás már nem egy ember vagy egy nemzedék cselekvése, hanem általános ígéret, „mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül” (Jóel 2:32), és Sofóniásnál a népekre is kiterjed (Sof 3:9). Az Újszövetség Jóel mondatát idézi (ApCsel 2:21, Róm 10:13), az 1Kor 1:2-ben pedig a név után Jézus Krisztus neve áll: Pál a korinthusi gyülekezetet „mindazokkal egybe” köszönti, „a kik a mi Urunk Jézus Krisztus nevét segítségül hívják bármely helyen”.
 
-A motívum határát a szerkezet húzza meg: csak az aktív, invokáló קָרָא בְּשֵׁם יְהוָה (kárá besém JHVH) tartozik ide, amelyben a *besém* után az Úr neve, JHVH áll; ahol névmás áll a helyén („nevedet”, „nevét”), az nem tartozik ide. A passzív נִקְרָא (nikrá) … עַל (al) szerkezet, amely a név alatti hovatartozást fejezi ki (2Sám 6:2; Jer 7:10), akkor sem, ha ugyanazt a két gyököt használja. A motívum nem az imádság általában, hanem az, amikor valaki az Úr nevét kimondva fordul hozzá segítségért. Ha a név nem hangzik el, a segélykiáltás a tágabb körbe tartozik. Az Újszövetségben ezt nem az ige dönti el, mert az mindkét esetben ugyanaz, hanem a név (ApCsel 7:59; 2Tim 2:22; Róm 10:12, 14).
+A motívum 20 helyen, 10 bibliai könyvben áll: 16 az Ószövetségben, 4 az Újszövetségben. Az ószövetségi helyek közül öt a Genezisben áll, Énós nemzedékétől Izsákig; kettő Mózes második könyvében, az Úr Mózesnek tett ígéretében és a hozzá tartozó jelenetben (2Móz 33:19, 34:5); négy a Királyok könyveiben (a Kármel-hegyi jelenet három verse és Naámán elvárása, 2Kir 5:11); három a 116. zsoltárban; egy-egy Jóelnél és Sofóniásnál. Az újszövetségi helyek közül kettő Jóel idézete (ApCsel 2:21, Róm 10:13), egy Pál megtérésének elbeszélése (ApCsel 22:16), egy a korinthusi levél köszöntése (1Kor 1:2).
+
+A 2Móz 33:19 és 34:5 a formula szerkezetét hordozza, a név után az Úr nevével; a magyar fordítás ott kiáltásként adja vissza.
+
+Ha a név nem hangzik el, a segélykiáltás a tágabb körbe tartozik; az Újszövetségben ezt nem az ige dönti el, mert az mindkét esetben ugyanaz, hanem a név és az Úr megnevezése. A helyek listája a formula két héber szava, illetve a görög ige és a név együttes előfordulásainak a teljes Bibliában való átnézéséből áll össze; a kizárt versek okonként a kizárt helyek mellékletében szerepelnek.
 
 ## Tartalomjegyzék
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#tartalom | forrás:  | licenc: minden jog fenntartva | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#tartalom | forrás:  | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
-A lap szakaszai. Hogy melyik szakaszt ki írta, a Kolofon szerzőségi mondata mondja meg.<!-- olvasói -->
+A szócikk szakaszai. Hogy melyik szakaszt ki írta, a Kolofon szerzőségi mondata mondja meg.<!-- olvasói -->
 
-*Ez a blokk a lexikon-oldal 14 szakaszának tartalomjegyzékét adja (LEXV2_2_BRIEF.md G1).*
+*A szócikk szakaszainak száma: 15.*
 
 - [Kivonat](#kivonat)
 - [Jelmagyarázat és rövidítések](#jelmagyarázat-és-rövidítések)
-- [1. Előfordulások](#1-előfordulások)
-- [1/b. Kizárt és vizsgált helyek](#1b-kizárt-és-vizsgált-helyek)
-- [2. Szótári háttér](#2-szótári-háttér)
-- [3. LXX-fordítói döntések](#3-lxx-fordítói-döntések)
-- [4. Kereszthivatkozások](#4-kereszthivatkozások)
-- [5. Kapcsolatok](#5-kapcsolatok)
-- [5/b. Kapcsolódó motívumok](#5b-kapcsolódó-motívumok)
-- [6. Értelmezés](#6-értelmezés)
-- [6/b. Alkalmazás és tanítói egyezés](#6b-alkalmazás-és-tanítói-egyezés)
-- [7. Módszertan és nyitott kérdések](#7-módszertan-és-nyitott-kérdések)
-- [8. Irodalom és idézés](#8-irodalom-és-idézés)
+- [1. Döntési út](#1-döntési-út)
+- [2. Előfordulások](#2-előfordulások)
+- [3. Kizárt és vizsgált helyek](#3-kizárt-és-vizsgált-helyek)
+- [4. Szótári háttér](#4-szótári-háttér)
+- [5. A Septuaginta görög megfelelői](#5-a-septuaginta-görög-megfelelői)
+- [6. Kereszthivatkozások](#6-kereszthivatkozások)
+- [7. Kapcsolatok](#7-kapcsolatok)
+- [8. Kapcsolódó motívumok](#8-kapcsolódó-motívumok)
+- [9. Hatástörténet: ókori fordítások és értelmezők](#9-hatástörténet-ókori-fordítások-és-értelmezők)
+- [10. Értelmezés](#10-értelmezés)
+- [11. Módszertan és nyitott kérdések](#11-módszertan-és-nyitott-kérdések)
+- [12. Irodalom és idézés](#12-irodalom-és-idézés)
 - [Kolofon](#kolofon)
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#tartalom -->
 
 ## Jelmagyarázat és rövidítések
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#jelmagyarazat | forrás:  | licenc: minden jog fenntartva | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#jelmagyarazat | forrás:  | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
-A lapon használt rövidítések, jelek és forrásnevek feloldása. Ha a lap egy jelét nem érted, itt keresd.<!-- olvasói -->
+A szócikkben használt rövidítések, jelek és forrásnevek feloldása. Ha a szócikk egy jelét nem érted, itt keresd.<!-- olvasói -->
 
-*Ez a blokk közös, minden lexikon-oldalon szó szerint azonos szöveg (G10).*
+*Az alábbi jelek és rövidítések a szócikk egészében ugyanazt jelentik.*
 
-**PaRDeS-szintek** (`sablonok/PaRDeS_gyorsreferencia.md`):
+**PaRDeS-szintek:**
 - **Peshat** — a szöveg szerinti, szó szerinti értelem.
 - **Remez** — csak felismerés/azonosítás, következtetés nélkül.
 - **Drash** — normatív, következtető, alkalmazó.
@@ -52,40 +65,38 @@ A lapon használt rövidítések, jelek és forrásnevek feloldása. Ha a lap eg
 A szint olvasási módot jelöl, nem a szöveg jelentését: a zsidó írásmagyarázat négyes sémájának kategóriáival mondja
 meg, hogyan kapcsolódik a hely a motívumhoz (szó szerint, utalásként, következtetésként vagy spirituális olvasatban). Nem
 kritikai állítás arról, mit szándékolt a bibliai szerző, és nem a szöveg eredeti, történeti jelentésének szintje. A
-besorolást e munka adja, saját szabályai szerint; hogy egy nevesített magyarázó egy helyet ténylegesen hogyan olvasott,
-azt a Tanítói egyezés dokumentálja, ahol van. Egy hely motívumhoz tartozásának bizonyítéka a héber és a görög szöveg, nem
+besorolást e munka adja, saját szabályai szerint; nevesített magyarázók olvasatát a szócikk nem
+gyűjti; az ókori fordítások és értelmezők olvasatát a 9. szakasz mutatja. Egy hely motívumhoz tartozásának bizonyítéka a héber és a görög szöveg, nem
 a szint (részletesen: [A PaRDeS-szint mint recepciós címke](../kozlemeny/PARDES_RECEPCIOS_KERET.md)).
 
-**Funkció:** a vers szerepe a motívum ívében — az `adat/SEMA.md` szerint
-szabad szöveg (nincs zárt értékkészlet), az alábbi táblákban a motívum
-saját study-jából átvett megnevezéssel szerepel.
+**Funkció:** a vers szerepe a motívum ívében —
+szabad megnevezés, nincs előre rögzített listája; az alábbi táblákban a motívum
+szerkesztője által rögzített megnevezés áll.
 
-**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH/TBESG (Tyndale Bible
-Encyclopedia — Strong's Hebrew/Greek), Thayer (Thayer's Greek Lexicon),
+**Rövidítések:** BDB (Brown–Driver–Briggs), TBESH (héber rövid szótár, STEPBible), TBESG (görög rövid szótár, STEPBible),
+Thayer (Thayer's Greek Lexicon),
 UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai
 doménekkel), L–N (Louw–Nida doménkód), SDBH/SDGNT (Semantic Dictionary
 of Biblical Hebrew/Greek), OSHL (Open Scriptures Hebrew Lexicon), TWOT
 (Theological Wordbook of the Old Testament — csak számhivatkozás), TSK
 (Treasury of Scripture Knowledge), KH (Károli-kereszthivatkozás), LXX
-(Septuaginta), MT (Masoretic Text), KJV (King James Version).
+(Septuaginta, a héber Biblia ókori görög fordítása), MT (maszoréta szöveg, a héber Biblia hagyományos szövege), KJV (King James Version, angol bibliafordítás), TAHOT és TAGNT (héber, ill. görög bibliaszöveg, STEPBible), DBH és DNTG (az UBS héber, ill. újszövetségi görög szótára), SECE (a Strong-féle bővített szólista), MEK (Magyar Elektronikus Könyvtár).
 
 **Kiejtés:** a héber és a görög szó mellett zárójelben a magyaros kiejtés, mindkét nyelven szabályos átírás. A
 héber kiejtés a pontozott héber szövegből rögzített szabályokkal készül (pl. „וַיִּקְרָא (vajjikrá)”); ahol van kézzel
 jóváhagyott alak, az áll. A ragozott szó mellett a saját kiejtése áll, nem a szótári alaké.
 
+**A szótári kérdések** (4. Szótári háttér): nyelvenként és szavanként alapjelentés; részletes szócikk; teológiai szócikk; jelentésszerkezet, szemantikai mező; LXX-híd; megfelelők a másik nyelven; nyelvi háttér; versenkénti jelentés; a motívum egészéről tematikus index (témák és igehely-hivatkozások); Károli-megfelelők; rejtett / hamis párhuzam. A szócikkben csak az a pont áll, amelynek van tartalma; a számozás ehhez igazodik. A pontszám betűjele a blokkot jelöli: G görög, H héber, K a motívum egészére vonatkozó (közös) pont.
+
 **Olvasói bevezető** — minden blokk elején egy-két mondatos összefoglaló; az alatta álló dőlt, technikai
-mondat a lap készítőinek szól.
+mondat a forrásokat és a mérés módját adja meg; olvasáskor átugorható.
 
-**Proveniencia-sor** (dőlt, `scope=… | forras=… | ts=…` alakú): honnan és mikor származik a fölötte álló adat — milyen
-körre (`scope`), melyik adattáblából vagy lekérdezésből (`forras`), mikor (`ts`); a `manual` kézi rögzítést jelöl. Az
-ellenőrzéshez való, olvasáskor átugorható.
-
-**Közös forrásmegjelölés** (‹E1›, ‹K1›, ‹M1› …): ha egy blokk több sora ugyanabból a forrásból jön, a soron csak a jel
-áll, a teljes proveniencia-sor egyszer, a blokk alatt. Az előtag a blokkot jelöli: E az előfordulások, K a kizárt és
-vizsgált helyek, M a minősítés.
+**Forrásmegjelölés** (dőlt sor vagy a tábla alatti jegyzet, „forrás: …” alakú): honnan és mikor
+származik a fölötte álló adat; a „kézi szerkesztés” azt jelöli, hogy az adatot a szerkesztő rögzítette. A teljes
+forrássor a szócikk forrásszövegében áll. Az ellenőrzéshez való, olvasáskor átugorható.
 
 **Héber rövidítések a BDB-szövegben** (kiemelve; az egérmutató alatt a feloldás): a BDB a gyakori szavakat egy
-betűvel és a rövidítő jellel (׳, geres) írja. **י׳** = יְהוָה (JHVH), a Károliban „az Úr”; a szócikk címszavának
+betűvel és a rövidítő jellel (׳, geres) írja. **י׳** = יְהוָה (Jahve), a Károliban „az Úr”; a szócikk címszavának
 kezdőbetűje (pl. **ק׳** a קָרָא (kárá) szócikkében, **שׁ׳** a שֵׁם (sém) szócikkében) maga a címszó. Más betűnél a feloldás a
 szócikk szövegéből derül ki.
 
@@ -94,788 +105,808 @@ A szótári fordításokban a πνεῦμα (pneuma) mindig *szellem*, a ψυχ�
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#jelmagyarazat -->
 
-## 1. Előfordulások
+## 1. Döntési út
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#elofordulasok | forrás: adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, adat/forditasok.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/TAHOT_kivonat.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#dontesi_ut | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, naplok/F123_teljesseg_<ID>.tsv, naplok/F123_teljesseg_<ID>_blokkok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/res_forras.tsv, motivumok/<ID>.md, adat/karoli_strong/parok_*.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
-A motívum 22 igehelyen fordul elő, 10 bibliai könyvben (16 ószövetségi, 6 újszövetségi hely); a legtöbb hely: 1Móz (5). 22 hely azonosítása magas megbízhatóságú. **Következtetés:** a motívum a Biblia sok könyvében, mindkét szövetségben fordul elő, és a helyek szinte mind biztosan azonosítottak.<!-- olvasói -->
+Ez a szakasz azt mutatja meg, hogyan jutott el a vizsgálat az igehelyekig: mit keresett, hol, mi esett ki és miért, és mi maradt. Az 582 megvizsgált versből 20 tartozik a motívumhoz; minden vers egyszer számít, így a számok összeadódnak.<!-- olvasói -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum 22 igehely-sorát fedi az `elofordulasok.tsv`-ből, kanonikus sorrendben, a Károli-szöveggel (1/a) és az UBS-jelentés renderidejű hozzárendelésével (G3). A „Jelentés (a szó)” oszlop a szó jelentését a szótár tagolásában adja (`adat/szotar_szakasz_cimke.tsv`, `adat/bdb_vers_jelentes.tsv`, `adat/thayer_vers_jelentes.tsv`; a címke forrása a sor lábjegyzetében), a „Funkció (a motívumban)” a hely motívumbeli funkcióját (F131, DT272 (d)).*
+### 1.1. A keresés tárgya
 
-| Igehely | Kulcsszó | Jelentés (a szó) | Funkció (a motívumban) | PaRDeS-szint | Strong | UBS-jelentés | Megbízhatóság · azonosítás módja |
+A keresés tárgyát [Mi tartozik ide, és mi nem](#mi-tartozik-ide) határozza meg. A keresés 2 héber szóra, 1 görög szóra és 1 szópárra terjedt ki. A szavakat az 1.2., a kizárás okait az 1.3., a megmaradt helyeket az 1.4. pont ismerteti.
+
+### 1.2. A keresés forrásai
+
+**A motívum szavai:** קָרָא (kárá), hívni: megszólítani; שֵׁם (sém), név; ἐπικαλέω (epikaleó), hívni (segítségül)/nevezni.
+
+A Septuaginta szövegében külön keresés is futott: 17 vizsgált vers csak innen származik, az alábbi táblázat egyik keresésében sem szerepel.
+
+| Keresés | Vers | Mit nézett |
+|---|---|---|
+| A szavak együttes előfordulása | 204 | A teljes Ó- és Újszövetség versei, amelyekben a motívum héber, ill. görög szavai együtt állnak |
+| A magyar szavak | 96 | A motívum szavainak magyar megfelelői a teljes Károli-fordításban |
+| A szótárak idézőhelyei | 392 | ahol a héber és a görög szótár a két igénél (קָרָא (kárá), ἐπικαλέω (epikaleó)) egy verset idéz |
+| Kereszthivatkozások | 45 | A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai, amelyek a motívum igehelyeiről vagy a vizsgált versekről más versekre mutatnak |
+| **Összesen, minden vers egyszer számolva** | **582** | Az összes keresés együtt, a motívum helyeivel; a több keresésben is szereplő vers egyszer számít |
+
+*A versszámok a motívum szavainak teljes bibliai kereséséből ([a mérés forrássorai](ISTENTISZT-001_KIZARASOK.md#a-teljesség-mérés-forrássorai)).*
+
+### 1.3. Mi esett ki és miért
+
+| Lépés | Vers | Miért |
+|---|---|---|
+| **Megvizsgált versek összesen** | **582** | 1.2. pont: valamennyi találat. |
+| **Csoportosan kizárva** | **468** | A keresés találatai, amelyek ugyanazon okból nem tartoznak ide (6 ok; lent részletezve). |
+| **Egyenként elbírálva és elutasítva** | **94** | Egyenként olvasott versek, indokkal (11 ok; lent részletezve). |
+| **A motívumhoz tartozik** | **20** | 20 igehely, mindegyik egyetlen vers. |
+
+<details><summary><strong>a hívás igéje a név nélkül</strong> — 253 vers, csoportosan kizárva</summary><p>Így olvasható a Károli-fordításban:</p><ul><li>1Móz 1:5: <em>És nevezé Isten a világosságot nappalnak, és a setétséget nevezé éjszakának: és lőn este és lőn reggel, első nap.</em></li></ul><p>A csoport minden verse a <a href="ISTENTISZT-001_KIZARASOK.md#a-hívás-igéje-a-név-nélkül--253-vers">kizárt helyek mellékletében</a> áll.</p></details>
+<details><summary><strong>elnevezés vagy a név említése, nem a név segítségül hívása</strong> — 114 vers, csoportosan kizárva</summary><p>Így olvasható a Károli-fordításban:</p><ul><li>1Móz 2:19: <em>És formált vala az Úr Isten a földből mindenféle mezei vadat, és mindenféle égi madarat, és elvivé az emberhez, hogy lássa, minek nevezze azokat; mert a mely nevet adott az ember az élő állatnak, az annak neve.</em></li></ul><p>A csoport minden verse a <a href="ISTENTISZT-001_KIZARASOK.md#elnevezés-vagy-a-név-említése-nem-a-név-segítségül-hívása--114-vers">kizárt helyek mellékletében</a> áll.</p></details>
+<details><summary><strong>passzív szerkezet vagy megnevezés (negatív kritérium)</strong> — 53 vers (ebből csoportosan 31, egyenként 22)</summary><p>Így olvasható a Károli-fordításban:</p><ul><li>1Móz 48:6: <em>Ama szülötteid pedig, kiket ő utánok nemzettél, tiéid lésznek, és az ő bátyjaik nevéről neveztessenek az ő örökségökben.</em></li><li>5Móz 12:5: <em>Hanem azt a helyet, a melyet kiválaszt az Úr, a ti Istenetek minden ti törzsetek közül, hogy az ő nevét oda helyezze és ott lakozzék, azt gyakoroljátok és oda menjetek.</em></li></ul><p>A csoport minden verse a <a href="ISTENTISZT-001_KIZARASOK.md#passzív-szerkezet-vagy-megnevezés-negatív-kritérium--31-vers">kizárt helyek mellékletében</a> áll.</p><p>Versek: 5Móz 28:10, 2Sám 6:2, 2Sám 20:1, 1Krón 13:6, 2Krón 28:15, Jer 7:10, Jer 7:11, Jer 7:14, Jer 7:30, Mt 10:3, Mt 10:25, ApCsel 1:23, ApCsel 4:36, ApCsel 10:5, ApCsel 10:18, ApCsel 10:32, ApCsel 11:13, ApCsel 12:12, ApCsel 12:25, ApCsel 15:17, Zsid 11:16, Jak 2:7.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#passzív-szerkezet-vagy-megnevezés-negatív-kritérium--22-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>a Károli-szó más szót fordít</strong> — 41 vers, csoportosan kizárva</summary><p>Így olvasható a Károli-fordításban:</p><ul><li>2Móz 18:4: <em>A másiknak neve pedig Eliézer; mert: Az én atyám Istene segítségül volt nékem és megszabadított engem a Faraó fegyverétől.</em></li></ul><p>A csoport minden verse a <a href="ISTENTISZT-001_KIZARASOK.md#a-károli-szó-más-szót-fordít--41-vers">kizárt helyek mellékletében</a> áll.</p></details>
+<details><summary><strong>a formula nincs a versben</strong> — 31 vers, egyenként elbírálva</summary><p>Versek: Zsolt 66:1, Zsolt 66:2, Zsolt 66:3, Zsolt 66:4, Zsolt 66:5, Zsolt 75:2, Zsolt 106:1, Zsolt 113:3, Zsolt 118:1, Mk 16:15, Mk 16:16, ApCsel 2:38, ApCsel 10:34, ApCsel 10:35, Róm 2:6, Róm 2:7, Róm 2:8, Róm 2:9, Róm 2:10, Róm 2:11, Róm 3:22, Róm 9:15, Róm 10:11, 1Kor 6:11, Gal 1:23, Gal 4:6, Fil 4:19, Zsid 12:28, 1Pét 1:6, 1Pét 1:7, Jel 17:14.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#a-formula-nincs-a-versben--31-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>nem az Úr neve áll a név után</strong> — 28 vers (ebből csoportosan 14, egyenként 14)</summary><p>Így olvasható a Károli-fordításban:</p><ul><li>2Móz 31:2: <em>Ímé, név szerint meghívtam Bésaléelt, a Húr fiának Urinak fiát a Júda nemzetségéből.</em></li></ul><p>A csoport minden verse a <a href="ISTENTISZT-001_KIZARASOK.md#nem-az-úr-neve-áll-a-név-után--14-vers">kizárt helyek mellékletében</a> áll.</p><p>Versek: 1Krón 16:8, Zsolt 79:6, Zsolt 105:1, Ézs 12:4, Ézs 41:25, Ézs 43:1, Ézs 44:5, Ézs 45:3, Ézs 64:6, Jer 10:25, JSir 3:55, Zak 13:9, ApCsel 9:14, ApCsel 9:21.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#nem-az-úr-neve-áll-a-név-után--14-vers-egyenként-elbírálva">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>a hívás és a név egy versben, de nem a segítségül hívás szerkezetében</strong> — 15 vers, csoportosan kizárva</summary><p>Így olvasható a Károli-fordításban:</p><ul><li>4Móz 13:17: <em>Ezek ama férfiaknak nevei, a kiket elküldött Mózes a földnek megkémlelésére. És nevezé Mózes Hóseát, a Nún fiát Józsuénak.</em></li></ul><p>A csoport minden verse a <a href="ISTENTISZT-001_KIZARASOK.md#a-hívás-és-a-név-egy-versben-de-nem-a-segítségül-hívás-szerkezetében--15-vers">kizárt helyek mellékletében</a> áll.</p></details>
+<details><summary><strong>név nélküli forma</strong> — 9 vers, egyenként elbírálva</summary><p>Versek: Zsolt 50:15, Zsolt 86:5, Zsolt 91:15, Ézs 58:9, Ézs 65:24, Jer 29:12, Róm 10:12, Róm 10:14, 2Tim 2:22.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#név-nélküli-forma--9-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>erkölcsi intelem, nem a formula</strong> — 7 vers, egyenként elbírálva</summary><p>Versek: Zsolt 119:9, 1Kor 6:18, 1Tim 4:12, 1Tim 6:11, Zsid 12:14, 1Pét 2:11, 1Pét 3:11.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#erkölcsi-intelem-nem-a-formula--7-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>jogi fellebbezés</strong> — 6 vers, egyenként elbírálva</summary><p>Versek: ApCsel 25:11, ApCsel 25:12, ApCsel 25:21, ApCsel 25:25, ApCsel 26:32, ApCsel 28:19.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#jogi-fellebbezés--6-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>eskü vagy tanúhívás</strong> — 1 vers, egyenként elbírálva</summary><p>Versek: 2Kor 1:23.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#eskü-vagy-tanúhívás--1-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>invokáció a formulán kívül</strong> — 1 vers, egyenként elbírálva</summary><p>Versek: ApCsel 7:59.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#invokáció-a-formulán-kívül--1-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>megszólítás, nem a név segítségül hívása</strong> — 1 vers, egyenként elbírálva</summary><p>Versek: 1Pét 1:17.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#megszólítás-nem-a-név-segítségül-hívása--1-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>nincs meg a hívás + név szerkezete</strong> — 1 vers, egyenként elbírálva</summary><p>Versek: Zsolt 99:6.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#nincs-meg-a-hívás--név-szerkezete--1-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+<details><summary><strong>tartalmilag nem kapcsolódik</strong> — 1 vers, egyenként elbírálva</summary><p>Versek: Zsolt 105:15.</p><p>A versek a <a href="ISTENTISZT-001_KIZARASOK.md#tartalmilag-nem-kapcsolódik--1-vers">kizárt helyek mellékletében</a> is szerepelnek.</p></details>
+
+### 1.4. Mi maradt és miért
+
+<details open><summary><strong>קָרָא (kárá) + שֵׁם (sém)</strong> — 16 hely</summary><p>16 hely: 5 a Genezisben és 11 az Ószövetség többi könyvében.</p><ul><li><a href="#ige-1móz-4-26">1Móz 4:26</a>: kezdet.</li><li><a href="#ige-1móz-12-8">1Móz 12:8</a>: oltár és név.</li><li><a href="#ige-1móz-13-4">1Móz 13:4</a>: visszatérés.</li><li><a href="#ige-1móz-21-33">1Móz 21:33</a>: jelzővel bővült név.</li><li><a href="#ige-1móz-26-25">1Móz 26:25</a>: öröklés.</li><li><a href="#ige-2móz-33-19">2Móz 33:19</a>: kiáltás a néven.</li><li><a href="#ige-2móz-34-5">2Móz 34:5</a>: kiáltás a néven.</li><li><a href="#ige-1kir-18-24">1Kir 18:24</a>: szembeállítás.</li><li><a href="#ige-1kir-18-25">1Kir 18:25</a>: ellenpont.</li><li><a href="#ige-1kir-18-26">1Kir 18:26</a>: válasz nélküli hívás.</li><li><a href="#ige-2kir-5-11">2Kir 5:11</a>: kívülálló szemével.</li><li><a href="#ige-zsolt-116-4">Zsolt 116:4</a>: könyörgés.</li><li><a href="#ige-zsolt-116-13">Zsolt 116:13</a>: hála.</li><li><a href="#ige-zsolt-116-17">Zsolt 116:17</a>: ismétlés a hálaáldozatnál.</li><li><a href="#ige-jóel-2-32">Jóel 2:32</a>: ígéret.</li><li><a href="#ige-sof-3-9">Sof 3:9</a>: a népek ígérete.</li></ul></details>
+<details open><summary><strong>ἐπικαλέω (epikaleó) — hívni (segítségül)/nevezni</strong> — 4 hely</summary><p>Mind a 4 hely az Újszövetségben.</p><ul><li><a href="#ige-apcsel-2-21">ApCsel 2:21</a>: idézet.</li><li><a href="#ige-apcsel-22-16">ApCsel 22:16</a>: keresztség.</li><li><a href="#ige-róm-10-13">Róm 10:13</a>: idézet.</li><li><a href="#ige-1kor-1-2">1Kor 1:2</a>: Jézus Krisztus neve.</li></ul></details>
+
+### 1.5. Határesetek és nyitott kérdések
+
+- [**A 2Móz 34:5: ki kiált a néven.**](#10-értelmezés)
+- [**A Róm 10:13 „Ura”: az Úr Jóel könyvében, vagy Jézus.**](#10-értelmezés)
+- [**A Zsolt 116:17 görög szövege.**](#11-módszertan-és-nyitott-kérdések)
+- [**A névmási alak.**](#11-módszertan-és-nyitott-kérdések)
+
+A kérdéseket a 10. szakasz (Értelmezés) és a 11. szakasz (Módszertan és nyitott kérdések) tárgyalja.
+
+<!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#dontesi_ut -->
+
+## 2. Előfordulások
+
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#elofordulasok | forrás: adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, DONTESEK.md, dontesek/uj/*.md, adat/karoli_strong/parok_*.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/tematikus_sajat_szo.tsv, adat/szotar_hu_javitas.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
+
+A motívum 20 igehelyen fordul elő, 10 bibliai könyvben (16 ószövetségi, 4 újszövetségi hely). Mind a 20 hely azonosítása biztos.<!-- olvasói -->
+
+*A táblázat a motívum 20 igehelyét sorolja fel kanonikus sorrendben (forrás: a motívum előfordulás-táblája); a helyek Károli-szövege a 2.1. pontban áll. A „Jelentés (a szó)” oszlop a szó jelentését a szótár tagolásában adja, a „Funkció (a motívumban)” azt, milyen szerepet tölt be a hely a motívumban. A jelentés forrása: a szótári szakaszok címketáblája, a BDB-szótár és a Thayer-szótár; a címke forrása a sor lábjegyzetében.*
+
+| Igehely | Kulcsszó | Jelentés (a szó) | Funkció (a motívumban) | PaRDeS-szint | Strong-szótári szám | Az Egyesült Bibliatársaságok szótára szerinti jelentés | Az azonosítás bizonyossága és alapja |
 |---|---|---|---|---|---|---|---|
-| [1Móz 4:26](#ige-1móz-4-26) | segítségül hívni az Úrnak nevét — לִקְרֹ֖א (likró); בְּשֵׁ֥ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^1] | alap-előfordulás | Drash | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121); nevezni; nevet adni [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^1] |
-| [1Móz 12:8](#ige-1móz-12-8) | segítségűl hívá az Úr nevét — וַיִּקְרָ֖א (vajjikrá); בְּשֵׁ֥ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: név: Isten megjelölése · 3[^2] | ismétlődés | Drash | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^2] |
-| [1Móz 13:4](#ige-1móz-13-4) | segítségűl hívá ott Ábrám az Úrnak nevét — וַיִּקְרָ֥א (vajjikrá); בְּשֵׁ֥ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: név: Isten megjelölése · 3[^3] | küszöb-előfordulás | Drash | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^3] |
-| [1Móz 21:33](#ige-1móz-21-33) | segítségűl hívá ott az örökkévaló Úr Istennek nevét — וַיִּ֨קְרָא (vajjikrá); בְּשֵׁ֥ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: név: Isten megjelölése · 3[^4] | bővülés | Drash | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^4] |
-| [1Móz 26:25](#ige-1móz-26-25) | segítségűl hívá az Úrnak nevét — וַיִּקְרָא֙ (vajjikrá); בְּשֵׁ֣ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: név: Isten megjelölése · 3[^5] | öröklés | Drash | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^5] |
-| [2Móz 33:19](#ige-2móz-33-19) | kiáltom előtted az Úr nevét — וְקָרָ֧אתִֽי (vekárátí); בְשֵׁ֛ם (vesém) | H7121: a nevet kihirdetni · Qal 3.b; H8034: *(nincs hozzárendelés)*[^6] | be nem sorolható | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^6] |
-| [2Móz 34:5](#ige-2móz-34-5) | nevén kiáltá az Urat — וַיִּקְרָ֥א (vajjikrá); בְשֵׁ֖ם (vesém) | H7121: a nevet kihirdetni · Qal 3.b; H8034: *(nincs hozzárendelés)*[^7] | be nem sorolható | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · szó-szintű-gépi[^7] |
-| [1Kir 18:24](#ige-1kir-18-24) | segítségül hívom az Úrnak nevét — אֶקְרָ֣א (ekrá); בְשֵׁם (vesém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^8] | nyilvános versengés | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^8] |
-| [1Kir 18:25](#ige-1kir-18-25) | hívjátok segítségül a ti istenteknek nevét — וְקִרְאוּ֙ (vekireú); בְּשֵׁ֣ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^9] | nyilvános versengés (folytatás) | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^9] |
-| [1Kir 18:26](#ige-1kir-18-26) | segítségül hívák a Baálnak nevét — וַיִּקְרְא֣וּ (vajjikreú); בְשֵׁם (vesém) | H7121: segítségül hívni · Qal 2.c; H8034: név: hamis istenekről · 4[^10] | nyilvános versengés (folytatás) | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^10] |
-| [2Kir 5:11](#ige-2kir-5-11) | segítségül hívja az Úrnak, az ő Istenének nevét — וְקָרָא֙ (vekárá); בְּשֵׁם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^11] | ismétlődés, kívülálló szemszögéből | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^11] |
-| [Zsolt 116:4](#ige-zsolt-116-4) | az Úrnak nevét segítségül hívám — אֶקְרָ֑א (ekrá); וּבְשֵֽׁם (úvesém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^12] | ismétlődés, személyes könyörgésben | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^12] |
-| [Zsolt 116:13](#ige-zsolt-116-13) | az Úrnak nevét hívom segítségül — אֶקְרָֽא (ekrá); וּבְשֵׁ֖ם (úvesém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^13] | ismétlődés, személyes könyörgésben | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^13] |
-| [Zsolt 116:17](#ige-zsolt-116-17) | az Úr nevét hívom segítségül — אֶקְרָֽא (ekrá); וּבְשֵׁ֖ם (úvesém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^14] | ismétlődés, személyes könyörgésben | Remez | H7121+H8034 | H7121: kiáltani [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^14] |
-| [Jóel 2:32](#ige-jóel-2-32) | az Úrnak nevét hívja segítségül — קֹרֵֽא (kóré); בְּשֵׁ֥ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^15] | előkép/beteljesedés | Remez | H7121+H8034 | H7121: hívni; magához hívni; meghívni [ⓘ](/szo/H7121) *(MT: Jóel 3:5)*; (istenséget) elismerni [ⓘ](/szo/H7121) *(MT: Jóel 3:5)* · H8034: név [ⓘ](/szo/H8034) *(MT: Jóel 3:5)* | magas · tartalom-alapú[^15] |
-| [Sof 3:9](#ige-sof-3-9) | segítségül hívják az Úr nevét — לִקְרֹ֤א (likró); בְּשֵׁ֣ם (besém) | H7121: segítségül hívni · Qal 2.c; H8034: *(nincs hozzárendelés)*[^16] | eszkatológiai kitekintés | Remez | H7121+H8034 | H7121: (istenséget) elismerni [ⓘ](/szo/H7121) · H8034: név [ⓘ](/szo/H8034) | magas · tartalom-alapú[^16] |
-| [ApCsel 2:21](#ige-apcsel-2-21) | az Úrnak nevét segítségül hívja — ἐπικαλέσηται (epikaleszétai) | segítségül hívni, folyamodni valakihez · TBESG 2[^17] | előkép/beteljesedés (idézet) | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | magas · tartalom-alapú[^17] |
-| [ApCsel 9:14](#ige-apcsel-9-14) | segítségül hívják — ἐπικαλουμένους (epikalúmenúsz) | segítségül hívni, folyamodni valakihez · TBESG 2[^18] | előkép/beteljesedés (kiterjesztés) | Remez | G1941 | (Isten) népéhez tartozni; valakinek a népe lenni [ⓘ](/szo/G1941) | magas · tartalom-alapú[^18] |
-| [ApCsel 9:21](#ige-apcsel-9-21) | hívják segítségül — ἐπικαλουμένους (epikalúmenúsz) | segítségül hívni, folyamodni valakihez · TBESG 2[^19] | ismétlődés | Remez | G1941 | hívni; nevezni [ⓘ](/szo/G1941) | magas · tartalom-alapú[^19] |
-| [ApCsel 22:16](#ige-apcsel-22-16) | segítségül híván — ἐπικαλεσάμενος (epikaleszamenosz) | segítségül hívni, folyamodni valakihez · TBESG 2[^20] | előkép/beteljesedés (kiterjesztés) | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | magas · tartalom-alapú[^20] |
-| [Róm 10:13](#ige-róm-10-13) | segítségül hívja az Úr nevét — ἐπικαλέσηται (epikaleszétai) | segítségül hívni, folyamodni valakihez · TBESG 2[^21] | előkép/beteljesedés (idézet) | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | magas · tartalom-alapú[^21] |
-| [1Kor 1:2](#ige-1kor-1-2) | segítségül hívják — ἐπικαλουμένοις (epikalúmenoisz) | segítségül hívni, folyamodni valakihez · TBESG 2[^22] | előkép/beteljesedés (kiterjesztés) | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | magas · tartalom-alapú[^22] |
+| [1Móz 4:26](#ige-1móz-4-26) | segítségül hívni az Úrnak nevét — לִקְרֹ֖א (likró); בְּשֵׁ֥ם (besém) | לִקְרֹ֖א (likró): segítségül hívni · Qal 2.c; בְּשֵׁ֥ם (besém): név: Isten megjelölése · 3 | kezdet | Drash | H7121+H8034 | לִקְרֹ֖א (likró): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁ֥ם (besém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-1">[1]</a></sup> |
+| [1Móz 12:8](#ige-1móz-12-8) | segítségűl hívá az Úr nevét — וַיִּקְרָ֖א (vajjikrá); בְּשֵׁ֥ם (besém) | וַיִּקְרָ֖א (vajjikrá): segítségül hívni · Qal 2.c; בְּשֵׁ֥ם (besém): név: Isten megjelölése · 3 | oltár és név | Drash | H7121+H8034 | וַיִּקְרָ֖א (vajjikrá): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁ֥ם (besém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-2">[2]</a></sup> |
+| [1Móz 13:4](#ige-1móz-13-4) | segítségűl hívá ott Ábrám az Úrnak nevét — וַיִּקְרָ֥א (vajjikrá); בְּשֵׁ֥ם (besém) | וַיִּקְרָ֥א (vajjikrá): segítségül hívni · Qal 2.c; בְּשֵׁ֥ם (besém): név: Isten megjelölése · 3 | visszatérés | Drash | H7121+H8034 | וַיִּקְרָ֥א (vajjikrá): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁ֥ם (besém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-3">[3]</a></sup> |
+| [1Móz 21:33](#ige-1móz-21-33) | segítségűl hívá ott az örökkévaló Úr Istennek nevét — וַיִּ֨קְרָא (vajjikrá); בְּשֵׁ֥ם (besém) | וַיִּ֨קְרָא (vajjikrá): segítségül hívni · Qal 2.c; בְּשֵׁ֥ם (besém): név: Isten megjelölése · 3 | jelzővel bővült név | Drash | H7121+H8034 | וַיִּ֨קְרָא (vajjikrá): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁ֥ם (besém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-3">[3]</a></sup> |
+| [1Móz 26:25](#ige-1móz-26-25) | segítségűl hívá az Úrnak nevét — וַיִּקְרָא֙ (vajjikrá); בְּשֵׁ֣ם (besém) | וַיִּקְרָא֙ (vajjikrá): segítségül hívni · Qal 2.c; בְּשֵׁ֣ם (besém): név: Isten megjelölése · 3 | öröklés | Drash | H7121+H8034 | וַיִּקְרָא֙ (vajjikrá): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁ֣ם (besém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-4">[4]</a></sup> |
+| [2Móz 33:19](#ige-2móz-33-19) | kiáltom előtted az Úr nevét — וְקָרָ֧אתִֽי (vekárátí); בְשֵׁ֛ם (vesém) | וְקָרָ֧אתִֽי (vekárátí): a nevet kihirdetni · Qal 3.b; בְשֵׁ֛ם (vesém): — | kiáltás a néven | Remez | H7121+H8034 | וְקָרָ֧אתִֽי (vekárátí): kiáltani [ⓘ](/szo/H7121) · בְשֵׁ֛ם (vesém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-5">[5]</a></sup> |
+| [2Móz 34:5](#ige-2móz-34-5) | nevén kiáltá az Urat — וַיִּקְרָ֥א (vajjikrá); בְשֵׁ֖ם (vesém) | וַיִּקְרָ֥א (vajjikrá): a nevet kihirdetni · Qal 3.b; בְשֵׁ֖ם (vesém): — | kiáltás a néven | Remez | H7121+H8034 | וַיִּקְרָ֥א (vajjikrá): kiáltani [ⓘ](/szo/H7121) · בְשֵׁ֖ם (vesém): név [ⓘ](/szo/H8034) | biztos · a szó gépi azonosítása alapján<sup class="lj"><a href="#j-2-6">[6]</a></sup> |
+| [1Kir 18:24](#ige-1kir-18-24) | segítségül hívom az Úrnak nevét — אֶקְרָ֣א (ekrá); בְשֵׁם (vesém) | אֶקְרָ֣א (ekrá): segítségül hívni · Qal 2.c; בְשֵׁם (vesém): — | szembeállítás | Remez | H7121+H8034 | אֶקְרָ֣א (ekrá): kiáltani [ⓘ](/szo/H7121) · בְשֵׁם (vesém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-7">[7]</a></sup> |
+| [1Kir 18:25](#ige-1kir-18-25) | hívjátok segítségül a ti istenteknek nevét — וְקִרְאוּ֙ (vekireú); בְּשֵׁ֣ם (besém) | וְקִרְאוּ֙ (vekireú): segítségül hívni · Qal 2.c; בְּשֵׁ֣ם (besém): — | ellenpont | Remez | H7121+H8034 | וְקִרְאוּ֙ (vekireú): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁ֣ם (besém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-8">[8]</a></sup> |
+| [1Kir 18:26](#ige-1kir-18-26) | segítségül hívák a Baálnak nevét — וַיִּקְרְא֣וּ (vajjikreú); בְשֵׁם (vesém) | וַיִּקְרְא֣וּ (vajjikreú): segítségül hívni · Qal 2.c; בְשֵׁם (vesém): név: hamis istenekről · 4 | válasz nélküli hívás | Remez | H7121+H8034 | וַיִּקְרְא֣וּ (vajjikreú): kiáltani [ⓘ](/szo/H7121) · בְשֵׁם (vesém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-9">[9]</a></sup> |
+| [2Kir 5:11](#ige-2kir-5-11) | segítségül hívja az Úrnak, az ő Istenének nevét — וְקָרָא֙ (vekárá); בְּשֵׁם (besém) | וְקָרָא֙ (vekárá): segítségül hívni · Qal 2.c; בְּשֵׁם (besém): — | kívülálló szemével | Remez | H7121+H8034 | וְקָרָא֙ (vekárá): kiáltani [ⓘ](/szo/H7121) · בְּשֵׁם (besém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-10">[10]</a></sup> |
+| [Zsolt 116:4](#ige-zsolt-116-4) | az Úrnak nevét segítségül hívám — אֶקְרָ֑א (ekrá); וּבְשֵֽׁם (úvesém) | אֶקְרָ֑א (ekrá): segítségül hívni · Qal 2.c; וּבְשֵֽׁם (úvesém): — | könyörgés | Remez | H7121+H8034 | אֶקְרָ֑א (ekrá): kiáltani [ⓘ](/szo/H7121) · וּבְשֵֽׁם (úvesém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-11">[11]</a></sup> |
+| [Zsolt 116:13](#ige-zsolt-116-13) | az Úrnak nevét hívom segítségül — אֶקְרָֽא (ekrá); וּבְשֵׁ֖ם (úvesém) | אֶקְרָֽא (ekrá): segítségül hívni · Qal 2.c; וּבְשֵׁ֖ם (úvesém): — | hála | Remez | H7121+H8034 | אֶקְרָֽא (ekrá): kiáltani [ⓘ](/szo/H7121) · וּבְשֵׁ֖ם (úvesém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-11">[11]</a></sup> |
+| [Zsolt 116:17](#ige-zsolt-116-17) | az Úr nevét hívom segítségül — אֶקְרָֽא (ekrá); וּבְשֵׁ֖ם (úvesém) | אֶקְרָֽא (ekrá): segítségül hívni · Qal 2.c; וּבְשֵׁ֖ם (úvesém): — | ismétlés a hálaáldozatnál | Remez | H7121+H8034 | אֶקְרָֽא (ekrá): kiáltani [ⓘ](/szo/H7121) · וּבְשֵׁ֖ם (úvesém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-11">[11]</a></sup> |
+| [Jóel 2:32](#ige-jóel-2-32) | az Úrnak nevét hívja segítségül — יִקְרָ֛א (jikrá); בְּשֵׁ֥ם (besém) | יִקְרָ֛א (jikrá): segítségül hívni · Qal 2.c; בְּשֵׁ֥ם (besém): — | ígéret | Remez | H7121+H8034 | יִקְרָ֛א (jikrá): (istenséget) elismerni [ⓘ](/szo/H7121) · בְּשֵׁ֥ם (besém): név [ⓘ](/szo/H8034) *(a héber szöveg versszámozása szerint: Jóel 3:5)* | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-12">[12]</a></sup> |
+| [Sof 3:9](#ige-sof-3-9) | segítségül hívják az Úr nevét — לִקְרֹ֤א (likró); בְּשֵׁ֣ם (besém) | לִקְרֹ֤א (likró): segítségül hívni · Qal 2.c; בְּשֵׁ֣ם (besém): — | a népek ígérete | Remez | H7121+H8034 | לִקְרֹ֤א (likró): (istenséget) elismerni [ⓘ](/szo/H7121) · בְּשֵׁ֣ם (besém): név [ⓘ](/szo/H8034) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-13">[13]</a></sup> |
+| [ApCsel 2:21](#ige-apcsel-2-21) | az Úrnak nevét segítségül hívja — ἐπικαλέσηται (epikaleszétai) | segítségül hívni, folyamodni valakihez · TBESG 2 | idézet | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-14">[14]</a></sup> |
+| [ApCsel 22:16](#ige-apcsel-22-16) | segítségül híván — ἐπικαλεσάμενος (epikaleszamenosz) | segítségül hívni, folyamodni valakihez · TBESG 2 | keresztség | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-14">[14]</a></sup> |
+| [Róm 10:13](#ige-róm-10-13) | segítségül hívja az Úr nevét — ἐπικαλέσηται (epikaleszétai) | segítségül hívni, folyamodni valakihez · TBESG 2 | idézet | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-14">[14]</a></sup> |
+| [1Kor 1:2](#ige-1kor-1-2) | segítségül hívják — ἐπικαλουμένοις (epikalúmenoisz) | segítségül hívni, folyamodni valakihez · TBESG 2 | Jézus Krisztus neve | Remez | G1941 | segítségül hívni; folyamodni valakihez; segítséget kérni [ⓘ](/szo/G1941) | biztos · a vers tartalma alapján<sup class="lj"><a href="#j-2-14">[14]</a></sup> |
 
-[^1]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`); a BDB a verset a Qal 2.c szakaszban idézi (`adat/bdb_vers_jelentes.tsv` sorszam 92), de a versben a szó kétszer áll (`konkordancia/TAHOT_kivonat.tsv`), és a szótár nem jelöli, melyikre gondol; a BDB-példa ezért nem kerül erre a tokenre · H8034 — a BDB a verset a 3. szakaszban idézi (`adat/bdb_vers_jelentes.tsv` sorszam 116), de a versben a szó kétszer áll (`konkordancia/TAHOT_kivonat.tsv`), és a szótár nem jelöli, melyikre gondol; a BDB-példa ezért nem kerül erre a tokenre
-[^2]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 93); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 117)
-[^3]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 118)
-[^4]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 119)
-[^5]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — a BDB forrásszövege itt a „26:35” helyet idézi (sajtóhiba); javítva: 1Móz 26:25 — a javítás forrása: `adat/bdb_forras_javitas.tsv`, kézi sor (`hivatkozas_kezi`, `manual`; indok: a TAHOT és a szövegkörnyezet; DT381 (a)); BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 120)
-[^6]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 3.b szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 129); ez a kutatói hozzárendelés (3 → Qal 3) alá esik, a címke a finomabb útvonalé · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^7]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 3.b szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 130); ez a kutatói hozzárendelés (3 → Qal 3) alá esik, a címke a finomabb útvonalé · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^8]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`); a BDB a verset a Qal 2.c szakaszban idézi (`adat/bdb_vers_jelentes.tsv` sorszam 97, 99), de a versben a szó kétszer áll (`konkordancia/TAHOT_kivonat.tsv`), és a szótár nem jelöli, melyikre gondol; a BDB-példa ezért nem kerül erre a tokenre · H8034 — a BDB a verset a 4. szakaszban idézi (`adat/bdb_vers_jelentes.tsv` sorszam 208), de a versben a szó kétszer áll (`konkordancia/TAHOT_kivonat.tsv`), és a szótár nem jelöli, melyikre gondol; a BDB-példa ezért nem kerül erre a tokenre
-[^9]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`); a BDB a helyet nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”; `adat/bdb_vers_jelentes.tsv` sorszam 99); a tartomány nincs kibontva (DT382 (A)), ezért a hely nem BDB-példa · H8034 — a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”; `adat/bdb_vers_jelentes.tsv` sorszam 208); a tartomány nincs kibontva (DT382 (A)), ezért a hely nem BDB-példa
-[^10]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 100); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — BDB-példa: a BDB a 4. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 209)
-[^11]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 94); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^12]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^13]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^14]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^15]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^16]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely
-[^17]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 37)
-[^18]: proveniencia: ‹E2› | igazolas: nincs | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 39)
-[^19]: proveniencia: ‹E2› | igazolas: nincs | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 40)
-[^20]: proveniencia: ‹E2› | igazolas: nincs | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 41)
-[^21]: proveniencia: ‹E1› | igazolas: nincs | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 42)
-[^22]: proveniencia: ‹E2› | igazolas: nincs | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 43)
+A »—« a „Jelentés (a szó)” oszlopban azt jelzi, hogy a szótár az adott szóhoz ezen a helyen nem rendel jelentést.
 
-*A közös forrásmegjelölések: ‹E1› = `scope=manual | forras=Segitsegul_hivni_az_Urat_tematikus.md | ts=2026-09-05` (18 sor) · ‹E2› = `scope=manual | forras=Segitsegul_hivni_az_Urat_tematikus.md | ts=2026-09-08` (4 sor)*
+- <span class="lj-szam" id="j-2-1">[1]</span>A szó a STEPBible héber szövegében áll. Mindkét szónál (likró és besém): a BDB maga idézi a helyet.<!-- eredeti: [^1]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 92); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 116) -->
+- <span class="lj-szam" id="j-2-2">[2]</span>A szó a STEPBible héber szövegében áll. Mindkét szónál (vajjikrá és besém): a BDB maga idézi a helyet.<!-- eredeti: [^2]: proveniencia: ‹E3› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 93); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 117) -->
+- <span class="lj-szam" id="j-2-3">[3]</span>A szó a STEPBible héber szövegében áll. A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint; a besém szónál: a BDB maga idézi a helyet.<!-- eredeti: [^3]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 118) --><!-- eredeti: [^4]: proveniencia: ‹E2› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 119) -->
+- <span class="lj-szam" id="j-2-4">[4]</span>A szó a STEPBible héber szövegében áll. A vajjikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint; a besém szónál: a BDB maga idézi a helyet; a szótár szövegében sajtóhibával „26:35” áll.<!-- eredeti: [^5]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — a BDB forrásszövege itt a „26:35” helyet idézi (sajtóhiba); javítva: 1Móz 26:25 — a javítás forrása: `adat/bdb_szakaszok.tsv`, kézi sor (`hivatkozas_kezi`, `manual`; indok: a TAHOT és a szövegkörnyezet; DT381 (a)); BDB-példa: a BDB a 3. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 120) -->
+- <span class="lj-szam" id="j-2-5">[5]</span>A szó a STEPBible héber szövegében áll. A vekárátí szónál: a BDB maga idézi a helyet.<!-- eredeti: [^6]: proveniencia: ‹E2› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 3.b szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 129); ez a kutatói hozzárendelés (3 → Qal 3) alá esik, a címke a finomabb útvonalé · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely -->
+- <span class="lj-szam" id="j-2-6">[6]</span>A szó a STEPBible héber szövegében áll. A vajjikrá szónál: a BDB maga idézi a helyet.<!-- eredeti: [^7]: proveniencia: ‹E2› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 3.b szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 130); ez a kutatói hozzárendelés (3 → Qal 3) alá esik, a címke a finomabb útvonalé · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely -->
+- <span class="lj-szam" id="j-2-7">[7]</span>A szó a STEPBible héber szövegében áll. Mindkét szónál (ekrá és vesém): a BDB idézi a verset, de a szó kétszer áll benne, ezért nem példahely.<!-- eredeti: [^8]: proveniencia: ‹E3› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`); a BDB a verset a Qal 2.c szakaszban idézi (`adat/bdb_vers_jelentes.tsv` sorszam 97, 99), de a versben a szó kétszer áll (`konkordancia/TAHOT_kivonat.tsv`), és a szótár nem jelöli, melyikre gondol; a BDB-példa ezért nem kerül erre a tokenre · H8034 — a BDB a verset a 4. szakaszban idézi (`adat/bdb_vers_jelentes.tsv` sorszam 208), de a versben a szó kétszer áll (`konkordancia/TAHOT_kivonat.tsv`), és a szótár nem jelöli, melyikre gondol; a BDB-példa ezért nem kerül erre a tokenre -->
+- <span class="lj-szam" id="j-2-8">[8]</span>A szó a STEPBible héber szövegében áll. Mindkét szónál (vekireú és besém): a BDB a helyet csak az 1Kir 18:24–25 tartományban idézi, ezért nem példahely.<!-- eredeti: [^9]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`); a BDB a helyet nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”; `adat/bdb_vers_jelentes.tsv` sorszam 99); a tartomány nincs kibontva (DT382 (A)), ezért a hely nem BDB-példa · H8034 — a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”; `adat/bdb_vers_jelentes.tsv` sorszam 208); a tartomány nincs kibontva (DT382 (A)), ezért a hely nem BDB-példa -->
+- <span class="lj-szam" id="j-2-9">[9]</span>A szó a STEPBible héber szövegében áll. Mindkét szónál (vajjikreú és vesém): a BDB maga idézi a helyet.<!-- eredeti: [^10]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 100); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — BDB-példa: a BDB a 4. szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 209) -->
+- <span class="lj-szam" id="j-2-10">[10]</span>A szó a STEPBible héber szövegében áll. A vekárá szónál: a BDB maga idézi a helyet.<!-- eredeti: [^11]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — BDB-példa: a BDB a Qal 2.c szakaszban maga idézi a helyet (`adat/bdb_vers_jelentes.tsv` sorszam 94); ez a kutatói hozzárendelés (2.c → Qal 2.c) alá esik, a címke a finomabb útvonalé · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely -->
+- <span class="lj-szam" id="j-2-11">[11]</span>A szó a STEPBible héber szövegében áll. Az ekrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint.<!-- eredeti: [^12]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely --><!-- eredeti: [^13]: proveniencia: ‹E2› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely --><!-- eredeti: [^14]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely -->
+- <span class="lj-szam" id="j-2-12">[12]</span>A szó a STEPBible héber szövegében áll. A jikrá szónál: szerkesztői hozzárendelés a szótár tagolása szerint.<!-- eredeti: [^15]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely -->
+- <span class="lj-szam" id="j-2-13">[13]</span>A szó a STEPBible héber szövegében áll. A likró szónál: szerkesztői hozzárendelés a szótár tagolása szerint.<!-- eredeti: [^16]: proveniencia: ‹E1› | igazolas: TAHOT-igazolt | jelentés-címke: H7121 — kutatói hozzárendelés a BDB tagolása szerint (`elofordulasok.tsv` jelentes_szam „2.c” → Qal 2.c, `adat/szotar_szakasz_cimke.tsv`) · H8034 — ehhez a tokenhez nincs kutatói hozzárendelés és szótári példahely -->
+- <span class="lj-szam" id="j-2-14">[14]</span>Újszövetségi hely: a szó a görög szövegben áll. A jelentés: szerkesztői hozzárendelés a szótár tagolása szerint; a Thayer a helyet az 5. jelentésnél idézi.<!-- eredeti: [^17]: proveniencia: ‹E1› | igazolas: TAHOT-hatokoron-kivul | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 37) --><!-- eredeti: [^18]: proveniencia: ‹E1› | igazolas: TAHOT-hatokoron-kivul | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 41) --><!-- eredeti: [^19]: proveniencia: ‹E1› | igazolas: TAHOT-hatokoron-kivul | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 42) --><!-- eredeti: [^20]: proveniencia: ‹E1› | igazolas: TAHOT-hatokoron-kivul | jelentés-címke: kutatói hozzárendelés a TBESG tagolása szerint (`elofordulasok.tsv` jelentes_szam „2” → TBESG 2, `adat/szotar_szakasz_cimke.tsv`); a Thayer saját példahelye: Thayer 5 (`adat/thayer_vers_jelentes.tsv` sorszam 43) -->
 
-*Az UBS-jelentés az újszövetségi soroknál az UBS Dictionary of New Testament Greek (DNTG), az ószövetségi soroknál az UBS Dictionary of Biblical Hebrew (DBH) igehelyszintű jelentése (`konkordancia/UBS_DBH_referenciak.tsv`, a Károli-vers az MT-számozásra képezve, `konkordancia/Karoli_versmegfeleltetes.tsv`); tokenenként a hivatkozott jelentés(ek) kódja és rövid glosszája; az ⓘ a szónézetre mutat, ahol a teljes UBS-szócikk (definíció és glosszák) áll (DT393). A glossza magyarul a `forditasok.tsv`-ből jön, ahol van; ahol nincs, az angol eredeti áll `(fordításra vár)` jelöléssel. Ahol a DBH a versre nem hivatkozik, a cella ezt kimondja.*
+<!-- közös forrásmegjelölés: A közös forrásmegjelölések: ‹E1› = forrás: kézi szerkesztés, 2026-11-12 (14 sor) · ‹E2› = forrás: kézi szerkesztés, 2026-11-12 (4 sor) · ‹E3› = forrás: kézi szerkesztés, 2026-11-12 (2 sor) --><!-- eredeti: *A közös forrásmegjelölések: ‹E1› = `scope=manual | forras=F194 ISTENTISZT-001 2. kiadás, U3 (claude-opus-5-5; a Károli-vers: konkordancia/Karoli_1908.tsv; a 2Móz 33:19, 34:5: DT827) | ts=2026-11-12` (14 sor) · ‹E2› = `scope=manual | forras=F194 ISTENTISZT-001 2. kiadás, U3 (claude-opus-5-5; a Károli-vers: konkordancia/Karoli_1908.tsv; a 2Móz 33:19, 34:5: DT827); a kapcsolodas mező javítva: F241-KI23.26 (JAVÍTÁS 2, DT1331; állítás-ellenőrzés, 2026-12-28) | ts=2026-11-12` (4 sor) · ‹E3› = `scope=manual | forras=F194 ISTENTISZT-001 2. kiadás, U3 (claude-opus-5-5; a Károli-vers: konkordancia/Karoli_1908.tsv; a 2Móz 33:19, 34:5: DT827); a kapcsolodas mező javítva: F241-KI23.26 (JAVÍTÁS 2, DT1328; állítás-ellenőrzés, 2026-12-28) | ts=2026-11-12` (2 sor)* -->
 
-#### 1/a. Az igehelyek szövege
+*Az Egyesült Bibliatársaságok szótára szerinti jelentés az Egyesült Bibliatársaságok (UBS) szótárainak igehelyhez kötött jelentése: az újszövetségi soroknál az újszövetségi görög szótáré (DNTG), az ószövetségi soroknál a héber szótáré (DBH); az ószövetségi helyek Károli-számozását a héber szöveg számozására váltjuk át (a Károli-versmegfeleltetés). Szavanként a hivatkozott jelentés rövid magyarázata áll; az ⓘ a szó saját lapjára visz, ahol a teljes szócikk olvasható. A magyar szöveg forrása a lexikon fordítástáblája; ahol nincs magyar fordítás, az angol eredeti áll »magyar fordítása itt még nem szerepel« jelöléssel. Ahol a szótár a versre nem hivatkozik, a mező ezt kimondja.*
+
+#### 2.1. Az igehelyek szövege
 
 A fenti táblázat igehelyeinek teljes szövege a Károli-fordításban, a motívumot hordozó szavakkal.<!-- olvasói -->
-
 
 <a id="ige-1móz-4-26"></a>
 **1Móz 4:26**
 *Séthnek is született fia, és nevezé annak nevét Énósnak. Akkor kezdték segítségül hívni az Úrnak nevét.*
-A formula első előfordulása — Séth fia, Énós nemzedéke; a Kain-vonal önerős civilizációépítése utáni korszakváltás jele.
+Séth fiának, Énósnak születése után a vers egy kort jelöl meg: „Akkor kezdték segítségül hívni az Úrnak nevét”. A motívum helyei közül ez az első; a mondat nem nevez meg személyt, azt mondja ki, hogy ekkor kezdődött a segítségül hívás.
 
-Funkció: a motívum legelső megjelenése a kánonban, minden későbbi eset erre vezethető vissza
+Funkció: a motívum első helye: a segítségül hívás kezdetét mondja ki, személy megnevezése nélkül
 
 <a id="ige-1móz-12-8"></a>
 **1Móz 12:8**
 *Onnan azután a hegység felé méne Bétheltől keletre és felüté sátorát: Béthel vala nyugatra, Hái pedig keletre, és ott oltárt építe az Úrnak, és segítségűl hívá az Úr nevét.*
-Ábrám, Bétel-Ai között — oltárépítés + segítségül hívás első összekapcsolása.
+Ábrám Béthel és Hái között felüti a sátrát, „és ott oltárt építe az Úrnak, és segítségűl hívá az Úr nevét”. A motívum helyei közül itt kapcsolódik először a segítségül hívás az oltárépítéshez; oltárépítés a 26:25-ben is áll mellette, a 13:4-ben Ábrám a korábban épített oltárhoz tér vissza.
 
-Funkció: a formula második, még nem rögzült szokásként ismétlődő megjelenése
+Funkció: a segítségül hívás az oltárépítéshez kapcsolódik
 
 <a id="ige-1móz-13-4"></a>
 **1Móz 13:4**
 *Annak az oltárnak helyére, melyet ott elsőben készített vala: és segítségűl hívá ott Ábrám az Úrnak nevét.*
-Ábrám visszatér ugyanahhoz az oltárhoz Egyiptomból; a formula tudatos, felkeresett szokássá válik.
+Ábrám visszamegy annak az oltárnak a helyére, „melyet ott elsőben készített vala”, és ott ismét „segítségűl hívá ott Ábrám az Úrnak nevét”. A vers maga utal vissza az 1Móz 12:8 oltárára: a segítségül hívás ugyanazon a helyen ismétlődik.
 
-Funkció: a 3. genezisi eset, ami miatt a motívum elérte az önálló tematikus feldolgozáshoz szükséges gyakoriságot
+Funkció: ugyanannál az oltárnál ismétlődik a segítségül hívás
 
 <a id="ige-1móz-21-33"></a>
 **1Móz 21:33**
 *Ábrahám pedig tamariskusfákat ültete Beérsebában, és segítségűl hívá ott az örökkévaló Úr Istennek nevét.*
-Ábrahám, Beérseba — a formula kiegészül egy isteni jelzővel: אֵל עוֹלָם (él olám), „örökkévaló Isten”.
+Ábrahám tamariskusfákat (a héberben egy fát) ültet Beérsebában, „és segítségűl hívá ott az örökkévaló Úr Istennek nevét”. A név mellett itt isteni jelző is áll: az örökkévaló Isten, a héberben אֵל עוֹלָם (él olám); oltárt a vers nem említ.
 
-Funkció: a formula első alkalommal egészül ki isteni jelzővel, új teológiai tartalmat hordozva
+Funkció: a segítségül hívott név mellé az örökkévaló Isten jelzője kerül
 
 <a id="ige-1móz-26-25"></a>
 **1Móz 26:25**
 *Oltárt építe azért ott, és segítségűl hívá az Úrnak nevét, s felvoná ott az ő sátorát; Izsák szolgái pedig kútat ásának ottan.*
-Izsák, Beérseba — a minta szó szerint átöröklődik a második pátriárka-nemzedékre, ugyanazon a helyszínen.
+Izsák oltárt épít, „és segítségűl hívá az Úrnak nevét”, felüti a sátrát, szolgái pedig kutat ásnak. Ugyanaz a három elem áll itt, oltár, sátor és segítségül hívás, mint Ábrám helyén az 1Móz 12:8-ban: a gyakorlatot a következő nemzedék folytatja.
 
-Funkció: a gyakorlat generációk között, tudatos folytonossággal adódik át
+Funkció: Ábrahám gyakorlatát Izsák ugyanazokkal az elemekkel folytatja
 
 <a id="ige-2móz-33-19"></a>
 **2Móz 33:19**
 *És monda az Úr: Megteszem, hogy az én dicsőségem a te orczád előtt menjen el, és kiáltom előtted az Úr nevét: És könyörülök, a kin könyörülök, kegyelmezek, a kinek kegyelmezek.*
-Isten maga jelenti ki Mózesnek: „kiáltom előtted az Úr nevét” — nem az ember hívja segítségül Isten nevét, hanem Isten mondja ki a sajátját.
+Az Úr azt ígéri Mózesnek, hogy dicsősége elvonul előtte (a héberben itt nem a dicsőség szava áll, mint a 33:18-ban, hanem egy másik szó, amely jóságot, szépséget jelent), és azt mondja: „kiáltom előtted az Úr nevét”. A héber szerkezet ugyanaz, mint a segítségül hívás formulájában, a hívás igéje, a név és utána az Úr neve; a magyar fordítás itt kiáltásként adja vissza, nem segítségül hívásként.
 
-Funkció: a szereplők szerepe felcserélődik, egyik meglévő kategóriába sem illik tisztán (A/B/C tipológia, B-eset)
+Funkció: a formula szerkezete az Úr saját mondatában; a fordítás kiáltásként adja vissza
 
 <a id="ige-2móz-34-5"></a>
 **2Móz 34:5**
 *Az Úr pedig leszálla felhőben, és ott álla ő vele, és nevén kiáltá az Urat:*
-Ugyanaz a jelenet folytatása: „nevén kiáltá az Urat” — Isten végrehajtja az előző fejezetben megígért önkihirdetést.
+Az Úr felhőben leszáll, „és ott álla ő vele, és nevén kiáltá az Urat”. Ez a 2Móz 33:19-ben ígért jelenet; a héberben ugyanaz a szerkezet áll, a magyar fordítás itt is kiáltásként adja vissza, és a vers külön nem nevezi meg, ki áll ott és ki a kiáltó.
 
-Funkció: a szereplők szerepe felcserélődik, egyik meglévő kategóriába sem illik tisztán (A/B/C tipológia, B-eset)
+Funkció: a 2Móz 33:19-ben ígért jelenetben ugyanaz a szerkezet áll
 
 <a id="ige-1kir-18-24"></a>
 **1Kir 18:24**
 *Akkor hívjátok segítségül a ti istenteknek nevét, és én is segítségül hívom az Úrnak nevét; és a mely isten tűz által felel, az az Isten. És felelvén az egész sokaság, monda: Jó lesz!*
-Illés a Kármelen: „hívjátok segítségül a ti istenteknek nevét, és én is segítségül hívom az Úrnak nevét” — nyilvános, versengő kontextus, a kontraszt magán a versen belül.
+Illés két hívást állít szembe egymással: „hívjátok segítségül a ti istenteknek nevét, és én is segítségül hívom az Úrnak nevét”. Az lesz az Isten, aki tűz által felel: a mérce a tűzzel adott felelet, vagyis az, melyik név hívására jön válasz, és a vers a két név hívását egy mondatban mondja ki.
 
-Funkció: a formula először jelenik meg nyilvános, két isten közötti próbatételi kontextusban
+Funkció: a formula két név hívását állítja egymással szembe
 
 <a id="ige-1kir-18-25"></a>
 **1Kir 18:25**
 *És monda Illés a Baál prófétáinak: Válaszszátok el magatoknak az egyik tulkot, és készítsétek el ti először; mert ti többen vagytok, és hívjátok segítségül a ti istenteknek nevét, de tüzet ne tegyetek alája.*
-A Baál-próféták felszólítása: „hívjátok segítségül a ti istenetek nevét”. Kontraszt: a besém után nem JHVH áll, hanem elohéchem („a ti isteneteknek”).
+Illés felszólítja a Baál prófétáit, hogy készítsék el elsőként a tulkot, „és hívjátok segítségül a ti istenteknek nevét”. A név után itt nem az Úr neve áll, hanem a „ti istenteknek” neve, a héberben אֱלֹהֵיכֶם (elóhéchem); a hely ellenpontként tartozik a motívumhoz.
 
-Funkció: a próbatétel gyakorlati végrehajtása
+Funkció: Illés a Baál prófétáit a formulával szólítja fel, az Úr neve nélkül
 
 <a id="ige-1kir-18-26"></a>
 **1Kir 18:26**
 *És vevék a tulkot, a melyet nékik adott, és azt elkészíték, és segítségül hívák a Baálnak nevét reggeltől fogva délig, mondván: Baál! hallgass meg minket! De nem jött szó, sem felelet. És ott sántikáltak az oltár körül, a melyet készítettek.*
-A Baál-próféták ismétlődő, sikertelen invokációja — a formula kudarca a kontraszt kiteljesedése. Kontraszt: a besém után nem JHVH áll, hanem ha-Báal („a Baálnak”).
+A Baál prófétái reggeltől délig „segítségül hívák a Baálnak nevét”, de „nem jött szó, sem felelet”. A formula szerkezete megvan, a név helyén azonban a Baál neve áll, a héberben הַבַּעַל (habbaal), és a hívásra nincs válasz.
 
-Funkció: a próbatétel kudarca
+Funkció: a Baál nevének hívására nem jön felelet
 
 <a id="ige-2kir-5-11"></a>
 **2Kir 5:11**
 *Akkor megharaguvék Naámán és elment, és így szólt: Íme én azt gondoltam, hogy kijő hozzám, és előállván, segítségül hívja az Úrnak, az ő Istenének nevét, és kezével megilleti a beteg helyeket, és úgy gyógyítja meg a kiütést.*
-Naámán elvárása Elizeus felől — a formula ismertsége a nem-izraeli szereplő szájában is.
+Naámán haragjában elmondja, mit várt Elizeustól: hogy kijön hozzá, és „segítségül hívja az Úrnak, az ő Istenének nevét”. A formulát itt egy idegen mondja ki, Izrael prófétájának várt cselekvéseként, a gyógyítás mozdulata előtt.
 
-Funkció: ismétlődés, kívülálló szemszögéből
+Funkció: egy idegen ismeri a formulát, és a prófétától várja
 
 <a id="ige-zsolt-116-4"></a>
 **Zsolt 116:4**
 *És az Úrnak nevét segítségül hívám: Kérlek Uram, szabadítsd meg az én lelkemet!*
-A zsoltáros saját, személyes hála-könyörgésének első megfogalmazása: „az Úrnak nevét segítségül hívám”.
+A zsoltáros felidézi a bajt, amelyben volt: „És az Úrnak nevét segítségül hívám”, és kéri, hogy az Úr szabadítsa meg a lelkét. A formula itt első személyben, a szabadulásért mondott könyörgés szavaként áll.
 
-Funkció: ismétlődés, személyes könyörgésben
+Funkció: a segítségül hívás a bajban mondott személyes kérés
 
 <a id="ige-zsolt-116-13"></a>
 **Zsolt 116:13**
 *A szabadulásért való poharat felemelem, és az Úrnak nevét hívom segítségül.*
-A formula második, szó szerinti megismétlése ugyanabban a zsoltárban, a „szabadulás poharának” felemelése kontextusában.
+A megszabadult zsoltáros fogadalma: „A szabadulásért való poharat felemelem, és az Úrnak nevét hívom segítségül”. Ugyanaz a formula, amellyel a zsoltár 4. verse a bajban mondott segítségül hívást felidézi, itt a hála cselekvésének része.
 
-Funkció: ismétlődés, személyes könyörgésben
+Funkció: a szabadulás után ugyanaz a formula a hálaadás része
 
 <a id="ige-zsolt-116-17"></a>
 **Zsolt 116:17**
 *Néked áldozom hálaadásnak áldozatával, és az Úr nevét hívom segítségül.*
-A formula harmadik megismétlése, hála-áldozat felajánlása kontextusában.
+A zsoltár harmadszor mondja ki a formulát: „Néked áldozom hálaadásnak áldozatával, és az Úr nevét hívom segítségül”. A segítségül hívás itt a hálaáldozat mellett áll, a 13. vers fogadalmát ismételve.
 
-Funkció: ismétlődés, személyes könyörgésben
+Funkció: a zsoltár harmadik segítségül hívása
 
 <a id="ige-jóel-2-32"></a>
 **Jóel 2:32**
 *De mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül; mert a Sion hegyén és Jeruzsálemben lészen a szabadulás, a mint megigérte az Úr, és a megszabadultak közt lesznek azok, a kiket elhí az Úr!*
-Az ószövetségi megfogalmazás csúcspontja: „mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül” — ezt Péter (ApCsel 2:21) és Pál (Róm 10:13) is szó szerint idézi. Károli-számozás: Jóel 3:5.
+A próféta ígérete szerint „mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül”, mert a Sion hegyén és Jeruzsálemben lesz a szabadulás. A héber szöveg számozása szerint ez a Jóel 3:5; a vers görög fordítását idézi az Újszövetség (ApCsel 2:21, Róm 10:13).
 
-Funkció: az ÓSZ-i ígéret, amit az ÚSZ tételesen, szó szerint idéz
+Funkció: a segítségül hívás a megmenekülés feltétele; az Újszövetség ezt a mondatot idézi
 
 <a id="ige-sof-3-9"></a>
 **Sof 3:9**
 *Akkor változtatom majd a népek ajkát tisztává, hogy mind segítségül hívják az Úr nevét, hogy egy akarattal szolgálják őt.*
-Eszkatológiai ígéret — a népek megtisztított ajka egy akarattal hívja segítségül az Urat.
+Isten azt ígéri, hogy a népek ajkát tisztává változtatja, „hogy mind segítségül hívják az Úr nevét, hogy egy akarattal szolgálják őt”. A formula itt nem egy ember vagy Izrael cselekvése, hanem a népekre vonatkozó jövőbeli ígéret.
 
-Funkció: a formula jövőbeli, univerzális beteljesedésének előrevetítése
+Funkció: a segítségül hívás minden népre kiterjed
 
 <a id="ige-apcsel-2-21"></a>
 **ApCsel 2:21**
 *És lészen, hogy mindaz, a ki az Úrnak nevét segítségül hívja, megtartatik.*
-Péter pünkösdi beszéde szó szerint idézi a LXX Jóel 2:32-t: „mindaz, a ki az Úrnak nevét segítségül hívja, megtartatik.”
+Péter a pünkösdi beszédében Jóel próféciáját idézi: „mindaz, a ki az Úrnak nevét segítségül hívja, megtartatik”. A görög mondat szó szerint a Jóel 2:32 görög fordítása, az ἐπικαλέω (epikaleó) igével és a névvel.
 
-Funkció: az ÚSZ szó szerint idézi a Jóel 2:32-t
-
-<a id="ige-apcsel-9-14"></a>
-**ApCsel 9:14**
-*És itt is hatalma van a főpapoktól, hogy mindazokat megkötözze, kik a te nevedet segítségül hívják.*
-„…mindazokat…, kik a te nevedet segítségül hívják” — Saul üldözési célpontjainak leírása, a korai keresztények azonosító megnevezése.
-
-Funkció: a formula önálló egyházi azonosító-formulává válik
-
-<a id="ige-apcsel-9-21"></a>
-**ApCsel 9:21**
-*Álmélkodnak vala pedig mindnyájan, a kik hallák, és mondának: Nem ez-é az, a ki pusztította Jeruzsálemben azokat, a kik ezt a nevet hívják segítségül, és ide is azért jött, hogy őket fogva vigye a főpapokhoz?*
-„…a kik ezt a nevet hívják segítségül” — az ApCsel 9:14-es leírás közvetlen megismétlése ugyanabban a fejezetben.
-
-Funkció: az ApCsel 9:14-es leírás közvetlen megismétlése
+Funkció: a Jóel-ígéret az Újszövetségben, szó szerint
 
 <a id="ige-apcsel-22-16"></a>
 **ApCsel 22:16**
 *Most annakokáért mit késedelmezel? Kelj fel és keresztelkedjél meg és mosd le a te bűneidet, segítségül híván az Úrnak nevét.*
-„…segítségül híván az Úrnak nevét” — Pál saját megtérés-elbeszélésében, a keresztséggel összekapcsolva.
+Pál megtérésének elbeszélésében Ananiás így szól hozzá: „Kelj fel és keresztelkedjél meg és mosd le a te bűneidet, segítségül híván az Úrnak nevét.” A segítségül hívás a keresztség mellett áll; a Textus Receptus itt az Úr nevét mondja (τοῦ κυρίου, tú küriú), a kritikai szövegkiadás az ő nevét (αὐτοῦ, autú).
 
-Funkció: a formula önálló egyházi azonosító-formulává válik
+Funkció: a segítségül hívás a megtérés és a keresztség mellett
 
 <a id="ige-róm-10-13"></a>
 **Róm 10:13**
 *Mert minden, a ki segítségül hívja az Úr nevét, megtartatik.*
-Pál szó szerint idézi a LXX Jóel 2:32-t: „minden, a ki segítségül hívja az Úr nevét, megtartatik.” — erre épül a 10:14 kérdéssora.
+Pál a hitről és a vallástételről szóló érvelésében Jóelt idézi: „minden, a ki segítségül hívja az Úr nevét, megtartatik”. A görög mondat a Jóel 2:32 görög fordításának mondata, a bevezető tagmondat (καὶ ἔσται, kai esztai) nélkül és egy kötőszóval (γάρ, gar); az előző vers szerint ebben nincs különbség zsidó és görög között.
 
-Funkció: az ÚSZ szó szerint idézi a Jóel 2:32-t
+Funkció: Pál a Jóel-ígéretet mindenkire érvényesnek mondja
 
 <a id="ige-1kor-1-2"></a>
 **1Kor 1:2**
 *Az Isten gyülekezetének, a mely Korinthusban van, a Krisztus Jézusban megszentelteknek, elhívott szenteknek, mindazokkal egybe, a kik a mi Urunk Jézus Krisztus nevét segítségül hívják bármely helyen, a magokén és a miénken:*
-„…mindazokkal egybe, a kik a mi Urunk Jézus Krisztus nevét segítségül hívják bármely helyen” — a formula első explicit alkalmazása Krisztusra, a gyülekezet önmeghatározása.
+Pál a korinthusi gyülekezetet köszönti, „mindazokkal egybe, a kik a mi Urunk Jézus Krisztus nevét segítségül hívják bármely helyen”. A név után itt Jézus Krisztus neve áll, és a vers a gyülekezet mellé állítja mindazokat, akik őt segítségül hívják.
 
-Funkció: a formula önálló egyházi azonosító-formulává válik
+Funkció: a segítségül hívók Jézus Krisztus nevét hívják, a gyülekezettel együtt
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#elofordulasok -->
 
-## 1/b. Kizárt és vizsgált helyek
+## 3. Kizárt és vizsgált helyek
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kizart | forrás: adat/jeloltek.tsv, adat/motivumok.tsv | licenc: minden jog fenntartva | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kizart | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, naplok/F123_teljesseg_<ID>.tsv, naplok/F123_teljesseg_<ID>_blokkok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/karoli_strong/parok_*.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
-A motívum 22 helyén túl további 560 verset vizsgáltunk meg: a motívum szavait a teljes Ó- és Újszövetségben kerestük, és a kereszthivatkozások ajánlásait is megnéztük. Egyik sem tartozik a motívumhoz: 104 versről egyenként döntöttünk, 456 versről közös ok alapján, csoportosan. A leggyakoribb ok: „a hívás igéje a név nélkül” (246 vers), utána „elnevezés, nem a név segítségül hívása” (126 vers). A jelöltek forrása (vers): Gépi keresés 489, Károli-kereszthivatkozás 42, TSK-ajánlás 19, Kutatói felvetés 10. **Következtetés:** a motívum minden helyére átlagosan 25 vizsgált vers jut (560 vizsgált vers, 22 motívumhely). A határt leginkább ez az ok húzza meg: „a hívás igéje a név nélkül”.<!-- olvasói -->
+A vizsgált versek számát és megoszlását [az 1.3. pont](#13-mi-esett-ki-és-miért) adja; ez a szakasz az elutasítás okait és a vizsgált eseteket sorolja fel. A motívum minden helyére átlagosan 29 vizsgált vers jut. A leggyakoribb elutasítási ok: „a hívás igéje a név nélkül”.<!-- olvasói -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum 109 elutasított/nyitva maradt jelöltjét fedi a `jeloltek.tsv`-ből (G7).*
+*A táblázat 99 elutasított vizsgált esetet tartalmaz (forrás: a vizsgált helyek döntésnaplója); egy eset több versre is vonatkozhat.*
+
+*A kizárás mércéje a meghatározásnál olvasható: [Mi tartozik ide, és mi nem](#mi-tartozik-ide).*
 
 **Az elutasítás okai:**
 
 | Ok | Vers | Mit jelent | Példa |
 |---|---|---|---|
-| a hívás igéje a név nélkül | 246 | a kárá áll a versben, a sém nélkül: hívás, kiáltás, meghívás | 1Móz 1:5 |
-| elnevezés, nem a név segítségül hívása | 126 | a kárá és a sém elnevezésként áll együtt | 1Móz 2:19 |
-| a Károli-szó más szót fordít | 51 | a hív/kiált/segítségül szó más lexémát fordít | 2Móz 18:4 |
-| a formula nincs a versben | 40 | az indoklás szerint a versben nincs meg a motívum formulája | Róm 10:11, Róm 3:13 |
-| nem JHVH áll a név után | 23 | a besém után névmási rag, más név vagy elóhím | Zak 13:9, Zsolt 105:1 |
-| a hívás és a név nem egy szerkezetben | 21 | a kárá és a sém egy versben, de külön szerkezetben | 1Móz 41:52 |
-| passzív szerkezet vagy megnevezés (negatív kritérium) | 20 | a negatív kritérium a passzív / megnevező használatot zárja ki | ApCsel 1:23, ApCsel 4:36 |
-| név nélküli forma | 9 | a formula része (pl. a hívás) megvan, a név nincs | Róm 10:14, 2Tim 2:22 |
-| erkölcsi intelem, nem a formula | 7 | a kereszthivatkozás az erkölcsi intelmet köti össze | 1Pét 2:11, 1Pét 3:11 |
-| jogi fellebbezés | 6 | a görög ige jogi értelme (fellebbezni) | ApCsel 25:11, ApCsel 25:12 |
+| A hívás igéje a név nélkül | 253 | A kárá áll a versben, a sém nélkül: hívás, kiáltás, hirdetés, meghívás, olvasás vagy nevezés | 1Móz 1:5 |
+| Elnevezés vagy a név említése, nem a név segítségül hívása | 114 | A kárá és a sém névadásként, egy név viseléseként, hirdetéseként vagy emlegetéseként áll együtt | 1Móz 2:19 |
+| Passzív szerkezet vagy megnevezés (negatív kritérium) | 53 | A negatív kritérium a passzív / megnevező használatot zárja ki | 1Móz 48:6, 5Móz 12:5 |
+| A Károli-szó más szót fordít | 41 | A hív/kiált/segítségül szó más lexémát fordít, vagy egyik sem áll a versben | 2Móz 18:4 |
+| A formula nincs a versben | 31 | Az indoklás szerint a versben nincs meg a motívum formulája | Zsolt 66:1, Zsolt 66:2 |
+| Nem az Úr neve áll a név után | 28 | A név után névmási rag, névmás vagy más név áll, vagy egyik sem | 2Móz 31:2, 1Krón 16:8 |
+| A hívás és a név egy versben, de nem a segítségül hívás szerkezetében | 15 | A kárá és a sém egy versben, de nem a név segítségül hívásának szerkezetében | 4Móz 13:17 |
+| Név nélküli forma | 9 | A formula része (pl. a hívás) megvan, a név nincs | Zsolt 50:15, Zsolt 86:5 |
+| Erkölcsi intelem, nem a formula | 7 | A kereszthivatkozás az erkölcsi intelmet köti össze | Zsolt 119:9, 1Kor 6:18 |
+| Jogi fellebbezés | 6 | A görög ige jogi értelme (fellebbezni) | ApCsel 25:11, ApCsel 25:12 |
 
-További 6 ok, összesen 11 vers: névadás (6); eskü vagy tanúhívás (1); invokáció a formulán kívül (1); megszólítás, nem a név segítségül hívása (1); nincs meg a hívás + név szerkezete (1); tartalmilag nem kapcsolódik (1).
+További 5 ok, összesen 5 vers: eskü vagy tanúhívás (1); invokáció a formulán kívül (1); megszólítás, nem a név segítségül hívása (1); nincs meg a hívás + név szerkezete (1); tartalmilag nem kapcsolódik (1).
 
-**A jelölés forrása:** TSK-ajánlás 19 · Károli-kereszthivatkozás 42 · Gépi keresés 489 · Kutatói felvetés 10
+A kizárt versek közül a Treasury of Scripture Knowledge kereszthivatkozásai 25 verset, a Károli-fordítás kereszthivatkozásai 20 verset, a szavak keresése 507 verset és szerkesztői felvetés 10 verset hozott a vizsgálatba; a több forrásban is szereplő vers csak egynél számít.
 
-**TSK-ajánlás** (19)
+A kereszthivatkozások alapján vizsgált 45 eset (TSK-kereszthivatkozás: 25 és Károli-kereszthivatkozás: 20; egy eset csak egy gyűjteménynél számít) a [6. Kereszthivatkozások](#6-kereszthivatkozások) szakasz „Minősítés” táblázatában szerepel.
 
-| Igehely | Miért lett jelölt | Döntés és indok |
+**A szavak keresése** (45 eset, 507 vers)
+
+| Igehely | Miért került a vizsgálatba | Indok |
 |---|---|---|
-| Róm 10:12 | TSK-ajánlás a Zak 13:9 helyről a Róm 10:12 helyre[^k1] | **elutasítva** — név nélküli forma: A név nélküli görög sorok nem tartoznak a motívumba (a felhasználó döntése, 2026-11-01: „a név nélküli görög sorok kerüljenek ki (2Tim 2:22, Róm 10:12, Róm 10:14)”): a versben ἐπικαλέομαι (epikaleomai) áll, de [ὄνομα](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup> nélkül; a név nélküli segítségül hívás a tágabb körbe, a motívum fölérendelt fogalmához tartozik |
-| Zsolt 105:15 | TSK-ajánlás az 1Krón 16:8 helyről a Zsolt 105:15 helyre, szavazat: 22[^k2] | **elutasítva** — tartalmilag nem kapcsolódik: ellenőrizve, tartalmilag NEM releváns (a próféták érintetlenségéről szól, ugyanabban a zsoltárban) |
-| Róm 10:11 | TSK-ajánlás a Jóel 2:32 helyről a Róm 10:11 helyre, szavazat: 19[^k3] | **elutasítva** — a formula nincs a versben: ellenőrizve, nincs ἐπικαλέομαι / καλέω (kaleó) a versben, NEM releváns |
-| Zsolt 50:15 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^k4] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (H7121, שֵׁם (sém) nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Zsolt 91:15 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^k5] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Jer 29:12 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^k6] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Ézs 58:9 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^k7] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Ézs 65:24 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^k8] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Zsolt 86:5 | TSK-ajánlás[^k9] | **elutasítva** — név nélküli forma: név nélküli H7121: rokon, NEM a formula |
-| 1Pét 2:11 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k10] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Pét 3:11 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k11] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Kor 6:18 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k12] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| Zsolt 119:9 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k13] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Tim 6:11 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k14] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| Zsid 12:14 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k15] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Tim 4:12 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^k16] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| Jel 17:14 | TSK-ajánlás a Róm 10:12 helyről, szavazat: 15, 18, 15[^k17] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Fil 4:19 | TSK-ajánlás a Róm 10:12 helyről, szavazat: 15, 18, 15[^k18] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 3:22 | TSK-ajánlás a Róm 10:12 helyről, szavazat: 15, 18, 15[^k19] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
+| 1Móz 1:5 | A motívum szavainak teljes bibliai keresése (a szótárak idézőhelyei, a Károli magyar szava); a közös ok alapján kizárt 253 versből itt csak az első szerepel | A hívás igéje a név nélkül: a קָרָא (kárá, hív, kiált) igéje a név, a שֵׁם (sém) nélkül áll a versben: hívás, kiáltás, hirdetés, meghívás, olvasás („olvas”) vagy nevezés („nevez”), a név segítségül hívása nélkül. (a) (b) (c) Ezért egyik sem tartozik ide. |
+| 1Móz 2:19 | (d) A közös ok alapján kizárt 114 versből itt csak az első szerepel | Elnevezés vagy a név említése, nem a név segítségül hívása: a קָרָא (kárá) és a שֵׁם (sém) egy versben áll, de névadásként (például „nevét X-nek nevezte”), illetve egy név viseléseként, hirdetéseként vagy emlegetéseként, nem az Úr nevének segítségül hívásaként. (a) (b) (c) Ezért egyik sem tartozik ide. |
+| 1Móz 48:6 | A motívum szavainak teljes bibliai keresése (a héber vagy görög szó, a szótárak idézőhelyei); a közös ok alapján kizárt 17 versből itt csak az első szerepel | Passzív szerkezet vagy megnevezés (negatív kritérium): szenvedő (passzív) szerkezet: a קָרָא (kárá) szenvedő alakja a שֵׁם (sém) és az עַל (al) szóval együtt („nevéről neveztetik”) azt mondja, hogy valaki vagy valami kinek a nevét viseli. Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| 2Móz 18:4 | A motívum szavainak teljes bibliai keresése (a szótárak idézőhelyei, a Károli magyar szava); a közös ok alapján kizárt 41 versből itt csak az első szerepel | A Károli hív, kiált vagy segítségül szava ezekben a versekben más héber vagy görög szót fordít, 14 versben pedig egyik sem áll: 13 verset csak a szótár idéz, a Zsolt 52:11-ben a „híveid” szó hasonlít a hívásra. A vizsgált héber ige, a קָרָא (kárá, „hív, kiált”), és a görög ἐπικαλέω (epikaleó) a STEPBible héber és görög főszövege szerint egyik versben sem áll; négy versnél (4Móz 26:9, 2Sám 15:12, Luk 22:3, ApCsel 15:22) a szótár egy másik olvasat miatt idéz. (a) (b) (c) Ezért egyik sem tartozik ide. |
+| 2Móz 31:2 | (d) A közös ok alapján kizárt 14 versből itt csak az első szerepel | Nem az Úr neve áll a név után: a קָרָא (kárá) és a בְּשֵׁם (besém) egy szerkezetben áll, de a név után nem az Úr neve, a יְהוָה (Jahve) áll, hanem névmási rag vagy más név, vagy sem rag, sem név nem áll. (a) (b) (c) Ezért egyik sem tartozik ide. |
+| 4Móz 13:17 | (d) A közös ok alapján kizárt 15 versből itt csak az első szerepel | A hívás és a név egy versben, de nem a segítségül hívás szerkezetében: a קָרָא (kárá) és a שֵׁם (sém) egy versben áll, de nem a név segítségül hívásának szerkezetében: külön mondatrész, elnevezés, vagy a név hirdetése, kiejtése. (a) (b) (c) Ezért egyik sem tartozik ide. |
+| 5Móz 12:5 | (e) A közös ok alapján kizárt 14 versből itt csak az első szerepel | Passzív szerkezet vagy megnevezés (negatív kritérium): a héber szövegben a קָרָא (kárá) ige nem áll; a görög fordítás mondja szenvedő igével a helyről, hogy az Úr nevét viseli. Három versben (5Móz 12:26, 17:8, 17:10) a héber szöveg a nevet sem említi. Az 5Móz 12:5-ben: ἐπονομάσαι τὸ ὄνομα αὐτοῦ ἐκεῖ ἐπικληθῆναι (eponomaszai to onoma autú ekei epikléthénai). Itt csak az ἐπικληθῆναι szenvedő alak; az ἐπονομάσαι cselekvő, és a csoportból csak ebben a versben áll. A név viselése hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| 2Sám 20:1 | (e)<sup class="lj"><a href="#j-3-1">[1]</a></sup> | Passzív szerkezet vagy megnevezés (negatív kritérium): Megnevezés jellegű használat: „kinek neve Séba vala”; a görög fordítás ezt az ἐπικαλούμενος … ὄνομα αὐτῷ Σαβεε (epikalúmenosz … onoma autó Szabee) alakkal adja vissza. A héber szövegben nem a vizsgált קָרָא (kárá, „hív, kiált”) áll, hanem a vele azonos alakú másik ige, a קָרָא (kárá, „találkozni, akadni”), נִקְרָא (nikrá) alakban. |
+| 1Krón 16:8 | (f) | A קִרְאוּ (kireú) után בִשְׁמוֹ (vismó, „az ő nevét”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| 2Krón 28:15 | (e)<sup class="lj"><a href="#j-3-1">[1]</a></sup> | Passzív szerkezet vagy megnevezés (negatív kritérium): Megnevezés jellegű használat: „a névszerint megnevezett férfiak”; a görög fordítás ezt az οἳ ἐπεκλήθησαν ἐν ὀνόματι (hoi epekléthészan en onomati) alakkal adja vissza, a héber szövegben a קָרָא (kárá) nem áll. |
+| Zsolt 75:2 | (e)<sup class="lj"><a href="#j-3-1">[1]</a></sup> | Nincs meg a formula a versben: a héber szöveg szerint „neved közel van” (קָרוֹב שְׁמֶךָ, káróv semechá); a görög fordítás ezt ἐπικαλεσόμεθα τὸ ὄνομά σου (epikaleszometha to onoma szú, „segítségül hívjuk a nevedet”) alakban olvassa. A segítségül hívás csak a görög fordításé. |
+| Zsolt 79:6 | (f) | Nem az Úr neve áll a név után: A קָרָאוּ (káráú) mellett בְּשִׁמְךָ (besimchá, „a te nevedet”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| Zsolt 99:6 | Szópár keresése: קָרָא (kárá) + שֵׁם (sém) | Nincs meg a hívás + név szerkezete: A versben a בְּקֹרְאֵי שְׁמוֹ (bekóreé semó, „az ő nevét segítségül hívókkal”) áll, a második tagban pedig az Urat az אֶל (el, „-hoz”) elöljáróval hívják. A קָרָא (kárá) után sehol nem áll a בְּשֵׁם (besém) és az Úr neve: a segítségül hívó szerkezet nincs meg, ezért a hely nem tartozik ide (szerkesztői döntés). |
+| Zsolt 105:1 | (f) | A קִרְאוּ (kireú) után בִּשְׁמוֹ (bismó, „az ő nevét”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| Ézs 12:4 | (f) | A קִרְאוּ (kireú) után בִשְׁמוֹ (vismó, „az ő nevét”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| Ézs 41:25 | Szópár keresése: קָרָא (kárá) + שֵׁם (sém) | A יִקְרָא (jikrá) után בִשְׁמִי (vismí, „nevemet”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| Ézs 64:6 | Szópár keresése: קָרָא (kárá) + שֵׁם (sém) | A קוֹרֵא (kóré) után בְשִׁמְךָ (vesimchá, „nevedet”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| Jer 10:25 | (f) | Nem az Úr neve áll a név után: A קָרָאוּ (káráú) mellett בְּשִׁמְךָ (besimchá, „a te nevedet”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| JSir 3:55 | (d)<sup class="lj"><a href="#j-3-1">[1]</a></sup> | Nem az Úr neve áll a név után: Segítségül hívás, de a קָרָאתִי (kárátí) után שִׁמְךָ (simchá, „a te nevedet”) áll: névmási rag, nem az Úr neve; az utána álló יְהוָה (Jahve) megszólítás („oh Uram”). (g) |
+| Zak 13:9 | (f) | A יִקְרָא (jikrá) után בִשְׁמִי (vismí, „az én nevemet”) áll: névmási rag, nem az Úr neve, a יְהוָה (Jahve). (g) |
+| Mt 10:3 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| Mt 10:25 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | Passzív szerkezet vagy megnevezés (negatív kritérium): Megnevezés jellegű használat: „Ha a házigazdát Belzebubnak hívták” — gúnynév adása, nem a név segítségül hívása. |
+| ApCsel 1:23 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 4:36 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 7:59 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | Invokáció a formulán kívül: István imája („Uram Jézus, vedd magadhoz az én lelkemet!”) invokáció, de az ἐπικαλέω (epikaleó) mellett nem áll az ὄνομα (onoma): a formulán kívül, a tágabb körbe tartozik. |
+| ApCsel 9:14 | (f) | A név után nem az Úr neve áll, hanem névmás: τὸ ὄνομά σου (to onoma szú, „a te nevedet”), az Úr megnevezése nélkül. A mérce azonos a héber névmási ragos helyekével: a motívumba csak az a hely tartozik, ahol a név az Úr megnevezett neve (szerkesztői döntés); a hely a tágabb körbe tartozik. |
+| ApCsel 9:21 | (f) | A név után nem az Úr neve áll, hanem mutató névmás: τὸ ὄνομα τοῦτο (to onoma túto, „ezt a nevet”), az Úr megnevezése nélkül. A mérce azonos a héber névmási ragos helyekével: a motívumba csak az a hely tartozik, ahol a név az Úr megnevezett neve (szerkesztői döntés); a hely a tágabb körbe tartozik. |
+| ApCsel 10:5 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 10:18 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 10:32 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 11:13 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 12:12 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 12:25 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (h) Ez nem a név segítségül hívása. |
+| ApCsel 15:17 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | Passzív szerkezet vagy megnevezés (negatív kritérium): Szenvedő (passzív) szerkezet: a név a népeken áll („a kik az én nevemről neveztetnek”), ez hovatartozás, mint a héber נִקְרָא … עַל (nikrá … al); nem a név segítségül hívása. |
+| ApCsel 25:11–12 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (i) |
+| ApCsel 25:21 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (i) |
+| ApCsel 25:25 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (i) |
+| ApCsel 26:32 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (i) |
+| ApCsel 28:19 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | (i) |
+| Róm 10:14 | (f) | Név nélküli segítségül hívás: az ἐπικαλέω (epikaleó) áll („Mimódon hívják azért segítségül azt, a kiben nem hisznek?”), de az ὄνομα (onoma) nem áll mellette. A név nélküli segítségül hívás a tágabb körbe tartozik (szerkesztői döntés). |
+| 2Kor 1:23 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | Esküformás tanúhívás: „Én pedig az Istent hívom bizonyságul az én lelkemre” — Istent tanúnak hívja, nem segítségül. |
+| 2Tim 2:22 | (f) | Név nélküli segítségül hívás: az ἐπικαλέω (epikaleó) áll („a kik segítségül hívják az Urat tiszta szívből”), de az ὄνομα (onoma) nem áll mellette. A név nélküli segítségül hívás a tágabb körbe tartozik (szerkesztői döntés). |
+| Zsid 11:16 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | Passzív szerkezet vagy megnevezés (negatív kritérium): Szenvedő (passzív) szerkezet: Isten nevezteti magát az atyák Istenének („hogy Istenöknek neveztessék”), ez hovatartozás, mint a héber נִקְרָא … עַל (nikrá … al); nem a név segítségül hívása. |
+| Jak 2:7 | Szó keresése: ἐπικαλέω (epikaleó)<sup class="lj"><a href="#j-3-2">[2]</a></sup> | Passzív szerkezet vagy megnevezés (negatív kritérium): Szenvedő (passzív) szerkezet: a név a hívőkön áll („a melyről neveztettek”), ez hovatartozás, mint a héber נִקְרָא … עַל (nikrá … al); nem a név segítségül hívása. |
+| 1Pét 1:17 | (f) | Megszólítás, nem a név segítségül hívása: „Atyának hívjátok őt” — megszólítás, nem az Úr nevének segítségül hívása; a versben az ὄνομα (onoma) sem áll (szerkesztői döntés). |
 
-**Károli-kereszthivatkozás** (42)
+(a) A motívumhoz az a vers tartozik, amelyben a név segítségül hívásának nyelvi szerkezete áll, és a név helyén az Úr megnevezése: a héberben a קָרָא (kárá) ige a בְּשֵׁם (besém, »a nevén«) vonzattal, a görögben az ἐπικαλέω (epikaleó) ige az ὄνομα (onoma) szóval.
 
-| Igehely | Miért lett jelölt | Döntés és indok |
+(b) Ahol a név helyén csak névmási rag áll („nevedet”), az a vers nem tartozik ide.
+
+(c) Kimondott kivétel a Kármel-hegyi jelenet (1Kir 18:25–26), ahol a név után „a ti istenteknek” (18:25), illetve a Baál neve (18:26) áll, ellenpontként.
+
+(d) A motívum szavainak teljes bibliai keresése (a héber vagy görög szó, a szótárak idézőhelyei, a Károli magyar szava).
+
+(e) A motívum szavainak teljes bibliai keresése (a Septuaginta-híd).
+
+(f) Kifejezés keresése a szavak sorrendje alapján, szótári és bibliai összevetéssel.
+
+(g) A motívumba csak az a hely tartozik, ahol a név után az Úr neve áll (szerkesztői döntés).
+
+(h) Passzív szerkezet vagy megnevezés (negatív kritérium): Megnevezés: az ἐπικαλέω (epikaleó) itt szenvedő (passzív) alakban áll, és egy ember mellék- vagy ragadványnevét adja meg.
+
+(i) Az ἐπικαλέω (epikaleó) itt a császárhoz való fellebbezést jelenti, nem a név segítségül hívását.
+
+- <span class="lj-szam" id="j-3-1">[1]</span>Forrás: a motívum szavainak teljes bibliai keresése, egyenkénti döntés.<!-- eredeti: [^k8]: forrás: `F194 LXX-híd teljesség-mérés, Septuaginta-híd: a LXX-ben ἐπικαλέω + ὄνομα, a héberben a kárá nélkül | ‹K5›` · a döntés nyoma: `naplok/F194_lxx_hid_ISTENTISZT-001.tsv · DT1370` --><!-- eredeti: [^k10]: forrás: `F194 LXX-híd teljesség-mérés, Septuaginta-híd: a LXX-ben ἐπικαλέω + ὄνομα, a héberben a kárá nélkül | ‹K5›` · a döntés nyoma: `naplok/F194_lxx_hid_ISTENTISZT-001.tsv` --><!-- eredeti: [^k11]: forrás: `F194 LXX-híd teljesség-mérés, Septuaginta-híd: a LXX-ben ἐπικαλέω + ὄνομα, a héberben a kárá nélkül | ‹K5›` · a döntés nyoma: `naplok/F194_lxx_hid_ISTENTISZT-001.tsv` --><!-- eredeti: [^k19]: forrás: `F123 U1 teljesség-mérés, Strong-háló, Károli-szó háló, szótár (BDB H7121, Thayer G1941) háló, egyenként | scope=TAHOT-teljes: Sir 3:55, H7121+H8034+H9021 | forras=TAHOT_kivonat.tsv, Karoli_1908.tsv | ts=2026-12-28` · a döntés nyoma: `DT478 · DT1370` -->
+- <span class="lj-szam" id="j-3-2">[2]</span>Forrás: keresés az ἐπικαλέω (epikaleó) szóra; a STEPBible görög szövege (TAGNT).<!-- eredeti: [^k21]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k22]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `Károli-proveniencia (lekerdez.py karoli): scope=range:Mt 10:25 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=1 | ts=2026-10-21T10:14Z · F110 · DT283` --><!-- eredeti: [^k23]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k24]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k25]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `Károli-proveniencia (lekerdez.py karoli): scope=range:ApCsel 7:59 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=2 | ts=2026-10-21T10:14Z · F110 · DT283 · motivumok.tsv folerendelt_fogalom` --><!-- eredeti: [^k28]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k29]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k30]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k31]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k32]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k33]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k34]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k35]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K3` --><!-- eredeti: [^k36]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K3` --><!-- eredeti: [^k37]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K3` --><!-- eredeti: [^k38]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K3` --><!-- eredeti: [^k39]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K3` --><!-- eredeti: [^k41]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `Károli-proveniencia (lekerdez.py karoli): scope=range:2Kor 1:23 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=2 | ts=2026-10-21T10:14Z · F110 · DT283` --><!-- eredeti: [^k43]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` --><!-- eredeti: [^k44]: forrás: `scan G1941 | ‹K1›` · a döntés nyoma: `F110 · DT283 K1` -->
+
+**Szerkesztői felvetés** (9 eset, 10 vers)
+
+| Igehely | Miért került a vizsgálatba | Indok |
 |---|---|---|
-| Róm 3:13 | Károli-kereszthivatkozás a Zsolt 116:13 helyről[^k20] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Jak 3:8 | Károli-kereszthivatkozás a Zsolt 116:13 helyről[^k21] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 2Sám 7:9 | Károli-kereszthivatkozás a Zsolt 116:17 helyről[^k22] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 113:3 | Károli-kereszthivatkozás a Sof 3:9 helyről[^k23] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 114:2 | Károli-kereszthivatkozás a Sof 3:9 helyről[^k24] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 66:1–5 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^k25] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 118:1 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^k26] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 106:1 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^k27] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 9:15 | Károli-kereszthivatkozás a 2Móz 33:19 helyről[^k28] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Pét 1:6–7 | Károli-kereszthivatkozás a Zak 13:9 helyről[^k29] | **elutasítva** — a formula nincs a versben: Zak 13:9 Károli-KH célhelye. A napló (61. sor) szerint a Zak 13:9 célhelyei közül a formulát a már dokumentált Jóel 2:32, ApCsel 2:21 és Róm 10:14 mellett egyedül a Róm 10:12 tartalmazza, az 1Pét 1:6–7 nem; NEM releváns |
-| 1Móz 25:21–26 | Károli-kereszthivatkozás[^k30] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Sám 13:13–14 | TSK- és Károli-kereszthivatkozás[^k31] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 89:21–22 | TSK- és Károli-kereszthivatkozás[^k32] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Gal 1:23 | TSK- és Károli-kereszthivatkozás[^k33] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| ApCsel 2:38 | TSK- és Károli-kereszthivatkozás[^k34] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Jón 1:5 | TSK- és Károli-kereszthivatkozás[^k35] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Mk 16:15–16 | TSK- és Károli-kereszthivatkozás a Róm 10:14 helyről[^k36] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Móz 3:15 | TSK- és Károli-kereszthivatkozás a Róm 10:14 helyről[^k37] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Kor 6:11 | TSK- és Károli-kereszthivatkozás az 1Kor 1:2 helyről[^k38] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| ApCsel 10:34–35 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^k39] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Gal 4:6 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^k40] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:10–11 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^k41] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:6–9 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^k42] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsid 12:28 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^k43] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
+| 5Móz 28:10 | Tematikus tanulmány felvetése | (a) Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| 2Sám 6:2 | Tematikus tanulmány felvetése | (a) Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| 1Krón 13:6 | Tematikus tanulmány felvetése | Passzív szerkezet vagy megnevezés (negatív kritérium): Szenvedő (passzív) szerkezet: a נִקְרָא (nikrá), itt az עַל (al) elöljáró nélkül, azt mondja, hogy a láda az Úr nevéről neveztetik, vagyis az övé. Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| Ézs 43:1 | Tematikus tanulmány felvetése | A קָרָאתִי (kárátí) után בְשִׁמְךָ (vesimchá, „neveden”) áll: a név a megszólított Jákóbé, nem az Úr neve, a יְהוָה (Jahve). (b) |
+| Ézs 44:5 | Tematikus tanulmány felvetése | A יִקְרָא (jikrá) után בְשֵׁם יַעֲקֹב (vesém jaakóv, „Jákób nevét”) áll: más név, nem az Úr neve, a יְהוָה (Jahve). (b) |
+| Ézs 45:3 | Tematikus tanulmány felvetése | A הַקּוֹרֵא (hakkóré) után בְשִׁמְךָ (vesimchá, „neveden”) áll: a név a megszólított Círusé, nem az Úr neve, a יְהוָה (Jahve). (b) |
+| Jer 7:10–11 | Tematikus tanulmány felvetése | (a) Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| Jer 7:14 | Tematikus tanulmány felvetése | (a) Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
+| Jer 7:30 | Tematikus tanulmány felvetése | (a) Ez hovatartozás, nem a név segítségül hívása; a negatív kritérium kizárja. |
 
-**Gépi keresés** (38 sor, 489 vers)
+(a) Passzív szerkezet vagy megnevezés (negatív kritérium): Szenvedő (passzív) szerkezet: a נִקְרָא … עַל (nikrá … al) azt mondja, hogy az Úr neve egy házon, a ládán vagy a népen áll, vagyis az övé.
 
-| Igehely | Miért lett jelölt | Döntés és indok |
-|---|---|---|
-| Zak 13:9 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k44] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismí, „nevemet”) |
-| Róm 10:14 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k45] | **elutasítva** — név nélküli forma: A név nélküli görög sorok nem tartoznak a motívumba (a felhasználó döntése, 2026-11-01: „a név nélküli görög sorok kerüljenek ki (2Tim 2:22, Róm 10:12, Róm 10:14)”): a versben ἐπικαλέομαι áll, de [ὄνομα](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup> nélkül; a név nélküli segítségül hívás a tágabb körbe, a motívum fölérendelt fogalmához tartozik |
-| 2Tim 2:22 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k46] | **elutasítva** — név nélküli forma: A név nélküli görög sorok nem tartoznak a motívumba (a felhasználó döntése, 2026-11-01: „a név nélküli görög sorok kerüljenek ki (2Tim 2:22, Róm 10:12, Róm 10:14)”): a versben ἐπικαλέομαι áll, de [ὄνομα](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup> nélkül; a név nélküli segítségül hívás a tágabb körbe, a motívum fölérendelt fogalmához tartozik |
-| 1Pét 1:17 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k47] | **elutasítva** — megszólítás, nem a név segítségül hívása: A hely nem tartozik a motívumba (a felhasználó döntése, 2026-11-01: „az 1Pét 1:17 kerüljön ki”): „Atyának hívjátok” — megszólítás, nem az Úr nevének segítségül hívása; a versben [ὄνομα](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup> nincs |
-| Zsolt 105:1 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k48] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismó, „nevét”) |
-| 1Krón 16:8 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k49] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismó, „nevét”) |
-| Ézs 12:4 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k50] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismó, „nevét”) |
-| Jer 10:25 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k51] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismchá, „nevedet”) |
-| Zsolt 79:6 | gépi frázis-keresés a szavak helyzete szerint, szótári, TSK- és Septuaginta-ellenőrzéssel[^k52] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismchá, „nevedet”) |
-| 2Kor 1:23 | gépi Strong-keresés: G1941[^k53] | **elutasítva** — eskü vagy tanúhívás: A szűrő-szabály A osztálya (aktív ige, isteni névvel), kézi olvasással: Károli: „Én pedig az Istent hívom bizonyságul az én lelkemre” — esküformás tanúhívás, nem segítségül hívás/imádság; negatív kritérium: nem invokáció |
-| ApCsel 1:23 | gépi Strong-keresés: G1941[^k54] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívták”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 4:36 | gépi Strong-keresés: G1941[^k55] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „akit hívtak”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 7:59 | gépi Strong-keresés: G1941[^k56] | **elutasítva** — invokáció a formulán kívül: A szűrő-szabály A osztálya (aktív ige, isteni névvel), kézi olvasással: nincs ὄνομα — invokáció a קָרָא בְשֵׁם (kárá besém) / ἐπικαλέομαι τὸ ὄνομα (epikaleomai to onoma) formulán kívül (a motívum fölérendelt fogalma felé); Károli: „ki imádkozik és ezt mondja vala: Uram Jézus, vedd magadhoz az én lelkemet!” |
-| ApCsel 10:5 | gépi Strong-keresés: G1941[^k57] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívják”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 10:18 | gépi Strong-keresés: G1941[^k58] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívják”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 10:32 | gépi Strong-keresés: G1941[^k59] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívják”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 11:13 | gépi Strong-keresés: G1941[^k60] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívják”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 12:12 | gépi Strong-keresés: G1941[^k61] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívják”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 12:25 | gépi Strong-keresés: G1941[^k62] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „akit hívtak”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 15:17 | gépi Strong-keresés: G1941[^k63] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívattatott”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 25:11 | gépi Strong-keresés: G1941[^k64] | **elutasítva** — jogi fellebbezés: A szűrő-szabály szerint jogi fellebbezés: a környezetben a császár (Kaisar/Szebasztosz) áll (a görög ige tükörfordítása: „fellebbezek!”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 25:12 | gépi Strong-keresés: G1941[^k65] | **elutasítva** — jogi fellebbezés: A szűrő-szabály szerint jogi fellebbezés: a környezetben a császár (Kaisar/Szebasztosz) áll (a görög ige tükörfordítása: „fellebbeztél”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 25:21 | gépi Strong-keresés: G1941[^k66] | **elutasítva** — jogi fellebbezés: A szűrő-szabály szerint jogi fellebbezés: a környezetben a császár (Kaisar/Szebasztosz) áll (a görög ige tükörfordítása: „fellebbezve”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 25:25 | gépi Strong-keresés: G1941[^k67] | **elutasítva** — jogi fellebbezés: A szűrő-szabály szerint jogi fellebbezés: a környezetben a császár (Kaisar/Szebasztosz) áll (a görög ige tükörfordítása: „fellebbezve”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 26:32 | gépi Strong-keresés: G1941[^k68] | **elutasítva** — jogi fellebbezés: A szűrő-szabály szerint jogi fellebbezés: a környezetben a császár (Kaisar/Szebasztosz) áll (a görög ige tükörfordítása: „fellebbezett”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| ApCsel 28:19 | gépi Strong-keresés: G1941[^k69] | **elutasítva** — jogi fellebbezés: A szűrő-szabály szerint jogi fellebbezés: a környezetben a császár (Kaisar/Szebasztosz) áll (a görög ige tükörfordítása: „fellebbezni”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| Jak 2:7 | gépi Strong-keresés: G1941[^k70] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „akit hívtak”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| Mt 10:3 | gépi Strong-keresés: G1941[^k71] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „akit hívtak”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| Mt 10:25 | gépi Strong-keresés: G1941[^k72] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály B osztálya (aktív ige, isteni név nélkül), kézi olvasással: Károli: „Ha a házigazdát Belzebubnak hívták” — megnevezés, nem invokáció; negatív kritérium: passzív/megnevezés jellegű használat |
-| Zsid 11:16 | gépi Strong-keresés: G1941[^k73] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): A szűrő-szabály szerint passzív vagy megnevező alak (a görög ige tükörfordítása: „hívattatni”); negatív kritérium: passzív/megnevezés jellegű vagy jogi használat, nem aktív invokáció |
-| Ézs 41:25 | gépi szópár-keresés: H7121 + H8034[^k74] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”; az alkalmazását 2026-11-02-én jóváhagyta: „Igen, mind”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismí, „nevemet”; TAHOT: H9020 i) |
-| Ézs 64:6 | gépi szópár-keresés: H7121 + H8034[^k75] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „Csak ahol JHVH áll”): a besém után nem a [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> szó áll, hanem névmási rag (bismchá, „nevedet”) |
-| Zsolt 99:6 | gépi szópár-keresés: H7121 + H8034[^k76] | **elutasítva** — nincs meg a hívás + név szerkezete: Kézi olvasás (a lefedetlen helyek vizsgálata): Károli: „Sámuel az ő nevét segítségül hívókkal egybe, segítségül hívják vala az Urat, és meghallgatá őket” (TAHOT: קֹרְאֵי שְׁמוֹ, H7121+H8034; a versben H6030 is) — aktív קרא (kárá) + név, Isten segítségül hívása, meghallgatással; a motívum A-mintája. Eddig sem előfordulás, sem jelölt nem volt. Döntés (a felhasználó, 2026-10-29, szó szerint: „Igen, így”; a kérdés: „Ézs 64:6 beépítve, Zsolt 99:6 elutasítva?”): elutasítva a negatív kritérium szerint (a motívum negatív kritériuma: קָרָא + בְּ (be) aktív, invokáló szerkezet kell). Saját mérés, TAHOT: וּשְׁמוּאֵל בְּקֹרְאֵי שְׁמוֹ קֹרִאים אֶל־יְהוָה — a [בְּ](/szo/H9003)<sup class="strong" title="H9003 · -ban/-ben; -val/-vel">H9003</sup> az igenév előtt áll („azok között, akik hívják”), a név (H8034 + 3. sz. birtokos rag) az igenév birtokos szerkezetében, a második tagban [אֶל](/szo/H0413)<sup class="strong" title="H0413 · -hoz/-hez; felé">H0413</sup> + יְהוָה; kárá + בְּ + név szerkezet nincs, így a fenti „A-minta” olvasat nem áll. Előzmény: a szűrő-szabály döntése (JSir 3:55, 5Móz 32:3: a בְּ nélküli szerkezet kiszűrve marad, a kritérium nem változik). |
-| 1Móz 1:5 | gépi teljesség-mérés (szótári háló, Károli-szó háló); csoportos kizárás: 246 vers, az első itt[^k77] | **elutasítva** — a hívás igéje a név nélkül: Összesítő sor 246 versre (az első itt áll): a קָרָא (kárá, hív, kiált) igéje a név, a שֵׁם (sém) nélkül áll a versben: hívás, kiáltás vagy meghívás, a név segítségül hívása nélkül. A motívumhoz az a vers tartozik, amelyben a hívás az Úr nevére irányul (a héberben a kárá után a besém és az Úr neve, a JHVH, a görögben az epikaleó és az ónoma), ezért egyik sem tartozik ide; a teljes lista a lap készítőinek módszertani naplójában. |
-| 1Móz 2:19 | gépi teljesség-mérés (Strong-háló, szótári háló, Károli-szó háló); csoportos kizárás: 126 vers, az első itt[^k78] | **elutasítva** — elnevezés, nem a név segítségül hívása: Összesítő sor 126 versre (az első itt áll): a kárá és a sém egy versben áll, de elnevezésként („nevét X-nek nevezte”), nem a név segítségül hívásaként. A motívumhoz az a vers tartozik, amelyben a hívás az Úr nevére irányul (a héberben a kárá után a besém és az Úr neve, a JHVH, a görögben az epikaleó és az ónoma), ezért egyik sem tartozik ide; a teljes lista a lap készítőinek módszertani naplójában. |
-| 2Móz 18:4 | gépi teljesség-mérés (szótári háló, Károli-szó háló); csoportos kizárás: 51 vers, az első itt[^k79] | **elutasítva** — a Károli-szó más szót fordít: Összesítő sor 51 versre (az első itt áll): a Károli hív, kiált vagy segítségül szava ezekben a versekben más héber vagy görög szót fordít; a motívum szavai nem állnak a versben. A motívumhoz az a vers tartozik, amelyben a hívás az Úr nevére irányul (a héberben a kárá után a besém és az Úr neve, a JHVH, a görögben az epikaleó és az ónoma), ezért egyik sem tartozik ide; a teljes lista a lap készítőinek módszertani naplójában. |
-| 1Móz 41:52 | gépi teljesség-mérés (Strong-háló, szótári háló, Károli-szó háló); csoportos kizárás: 21 vers, az első itt[^k80] | **elutasítva** — a hívás és a név nem egy szerkezetben: Összesítő sor 21 versre (az első itt áll): a kárá és a sém egy versben áll, de nem egy szerkezetben: a hívás nem a névre irányul. A motívumhoz az a vers tartozik, amelyben a hívás az Úr nevére irányul (a héberben a kárá után a besém és az Úr neve, a JHVH, a görögben az epikaleó és az ónoma), ezért egyik sem tartozik ide; a teljes lista a lap készítőinek módszertani naplójában. |
-| 2Móz 31:2 | gépi teljesség-mérés (Strong-háló, szótári háló, Károli-szó háló); csoportos kizárás: 12 vers, az első itt[^k81] | **elutasítva** — nem JHVH áll a név után: Összesítő sor 12 versre (az első itt áll): a kárá és a besém egy szerkezetben áll, de a név után nem az Úr neve, a JHVH áll, hanem névmási rag, más név vagy az elóhím. A motívumhoz az a vers tartozik, amelyben a hívás az Úr nevére irányul (a héberben a kárá után a besém és az Úr neve, a JHVH, a görögben az epikaleó és az ónoma), ezért egyik sem tartozik ide; a teljes lista a lap készítőinek módszertani naplójában. |
+(b) A motívumba csak az a hely tartozik, ahol a név után az Úr neve áll (szerkesztői döntés).
 
-**Kutatói felvetés** (10)
-
-| Igehely | Miért lett jelölt | Döntés és indok |
-|---|---|---|
-| Ézs 43:1 | a tematikus tanulmány felvetése (C-minta)[^k82] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „itt ez az elhatárolás”; „Csak ahol JHVH áll”): a besém után nem [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> áll, hanem névmási rag (besimchá, „a te neveden”), amely a megszólított Jákóbra utal |
-| Ézs 44:5 | a tematikus tanulmány felvetése (C-minta)[^k83] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „itt ez az elhatárolás”; „Csak ahol JHVH áll”): a besém után nem [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> áll, hanem Jákób neve (besém Jaakóv) |
-| Ézs 45:3 | a tematikus tanulmány felvetése (C-minta)[^k84] | **elutasítva** — nem JHVH áll a név után: A motívumba csak az a hely tartozik, ahol a besém után az Úr neve, a JHVH áll (a felhasználó döntése, 2026-11-01: „itt ez az elhatárolás”; „Csak ahol JHVH áll”): a besém után nem [JHVH](/szo/H3068)<sup class="strong" title="H3068 · az ÚR">H3068</sup> áll, hanem névmási rag (besimchá, „a te neveden”), amely a megszólított Círusra utal |
-| 2Sám 6:2 | a tematikus tanulmány felvetése (D-minta)[^k85] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): D-minta: passzív נִקְרָא...עַל (nikrá … al) szerkezet, birtoklás/hovatartozás, nem invokáció; eltérő igealak (aktív vs. passzív), elöljárószó (בְּ vs. עַל) és jelentés — a motívum negatív kritériuma kizárja |
-| 1Krón 13:6 | a tematikus tanulmány felvetése (D-minta)[^k86] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): D-minta: passzív נִקְרָא...עַל (nikrá … al) szerkezet, birtoklás/hovatartozás, nem invokáció; eltérő igealak (aktív vs. passzív), elöljárószó (בְּ vs. עַל) és jelentés — a motívum negatív kritériuma kizárja |
-| Jer 7:10–11 | a tematikus tanulmány felvetése (D-minta)[^k87] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): D-minta: passzív נִקְרָא...עַל (nikrá … al) szerkezet, birtoklás/hovatartozás, nem invokáció; eltérő igealak (aktív vs. passzív), elöljárószó (בְּ vs. עַל) és jelentés — a motívum negatív kritériuma kizárja |
-| Jer 7:14 | a tematikus tanulmány felvetése (D-minta)[^k88] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): D-minta: passzív נִקְרָא...עַל (nikrá … al) szerkezet, birtoklás/hovatartozás, nem invokáció; eltérő igealak (aktív vs. passzív), elöljárószó (בְּ vs. עַל) és jelentés — a motívum negatív kritériuma kizárja |
-| Jer 7:30 | a tematikus tanulmány felvetése (D-minta)[^k89] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): D-minta: passzív נִקְרָא...עַל (nikrá … al) szerkezet, birtoklás/hovatartozás, nem invokáció; eltérő igealak (aktív vs. passzív), elöljárószó (בְּ vs. עַל) és jelentés — a motívum negatív kritériuma kizárja |
-| 5Móz 28:10 | a tematikus tanulmány felvetése (D-minta)[^k90] | **elutasítva** — passzív szerkezet vagy megnevezés (negatív kritérium): D-minta: passzív נִקְרָא...עַל (nikrá … al) szerkezet, birtoklás/hovatartozás, nem invokáció; eltérő igealak (aktív vs. passzív), elöljárószó (בְּ vs. עַל) és jelentés — a motívum negatív kritériuma kizárja |
-
-**Negatív kritérium:** az igehelynek a קָרָא (kárá) + בְּשֵׁם (besém) + יְהוָה (JHVH) mintát kell mutatnia (aktív, invokáló szerkezet: „[valaki] hívja segítségül az Úr nevét”), a besém után a JHVH szóval; ahol névmási rag áll a helyén („nevemet”, „nevedet”, „nevét”: Zak 13:9, Zsolt 105:1, Jer 10:25, Ézs 43:1, 45:3) vagy más név (Ézs 44:5), az nem tartozik ide. Az Újszövetségben az ἐπικαλέομαι mellett a névnek (ὄνομα) kell állnia; név nélkül a segítségül hívás a fölérendelt fogalomhoz tartozik. Kivétel: a kontrasztként megtartott 1Kir 18:25–26, ahol a besém után elohéchem, illetve ha-Báal áll. A passzív נִקְרָא...עַל (nikrá … al) szerkezet (birtoklás/hovatartozás kifejezése, nem invokáció) kizárja a besorolást, még akkor is, ha ugyanazt a két gyököt használja (l. D-minta, 2Sám 6:2, Jer 7:10-14, 5Móz 28:10, ÚSZ-párja Zsid 11:16)
-
-[^k1]: forrás: `TSK (Zak 13:9→Róm 10:12 Votes 18; ApCsel 2:21→Róm 10:12 Votes 29) + TAGNT G1941 + Thayer G1941 5. jelentés` · korábban (beépítve, 2026.09.22): "…ugyanaz az Ura mindeneknek, a ki kegyelemben gazdag mindenekhez, a kik őt segítségül hívják" — a 10:13-as Jóel-idézet közvetlen bevezetése: a segítségül hívók körét zsidóra és görögre egyaránt kiterjeszti. · a döntés nyoma: `‹K6› · DT476 K2 · motivumok.tsv folerendelt_fogalom`
-[^k2]: forrás: `TSK 1Krón 16:8 → Zsolt 105:15 (22); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k3]: forrás: `TSK Jóel 2:32 → Róm 10:11 (19); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k4]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k5]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k6]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k7]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k8]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k9]: forrás: `TSK ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k10]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k11]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k12]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k13]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k14]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k15]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k16]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k17]: forrás: `TSK Róm 10:12 (15, 18, 15); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k18]: forrás: `TSK Róm 10:12 (15, 18, 15); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k19]: forrás: `TSK Róm 10:12 (15, 18, 15); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k20]: forrás: `Károli-KH Zsolt 116:13; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k21]: forrás: `Károli-KH Zsolt 116:13; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k22]: forrás: `Károli-KH Zsolt 116:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k23]: forrás: `Károli-KH Zef 3:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k24]: forrás: `Károli-KH Zef 3:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k25]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k26]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k27]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k28]: forrás: `Károli-KH 2Móz 33:19; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k29]: forrás: `Károli-KH Zak 13:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k30]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k31]: forrás: `TSK/Károli-KH ApCsel 9:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k32]: forrás: `TSK/Károli-KH ApCsel 9:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k33]: forrás: `TSK/Károli-KH ApCsel 9:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k34]: forrás: `TSK/Károli-KH ApCsel 22:16; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k35]: forrás: `TSK/Károli-KH ApCsel 22:16; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k36]: forrás: `TSK/Károli-KH Róm 10:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k37]: forrás: `TSK/Károli-KH Róm 10:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k38]: forrás: `TSK/Károli-KH 1Kor 1:2; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k39]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k40]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k41]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k42]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k43]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹K1›`
-[^k44]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.08): Sof 3:9 párja: a megtisztított maradék segítségül hívja Isten nevét, és Isten válaszol — kétirányú szövetségi megerősítés. · a döntés nyoma: `‹K4› · DT478`
-[^k45]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.06): Pál közvetlenül folytatja az érvelést: "Mimódon hívják segítségül, a kiben nem hittek?" — ugyanaz a görög ige, mint 10:13-nál. · a döntés nyoma: `‹K6› · DT476 K2 · motivumok.tsv folerendelt_fogalom`
-[^k46]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.08): "…azokkal egyetembe, a kik segítségül hívják az Urat tiszta szívből" — a segítségül hívás mint közösségválasztási kritérium. · a döntés nyoma: `‹K6› · DT476 K2 · motivumok.tsv folerendelt_fogalom`
-[^k47]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.08): "…ha Atyának hívjátok őt…" — az invokáció "Atya" megszólításra alkalmazva; a görög ige azonos, a Károli nem tartja meg a "segítségül" szót. · a döntés nyoma: `‹K6› · DT476 K1`
-[^k48]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.05): "Hívjátok segítségül az ő nevét, hirdessétek a népek közt az ő cselekedeteit" — a genezisi hagyományból örökölt formula önálló, liturgikus felhasználása, nem a történetszál narratív folytatása. · a döntés nyoma: `‹K4› · DT478`
-[^k49]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.05): A Zsolt 105:1 szinte szó szerinti megismétlése a frigyláda Sátor elé állításának liturgiájában. · a döntés nyoma: `‹K4› · DT478`
-[^k50]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.05): Szó szerint majdnem azonos a Zsolt 105:1-gyel, eszkatológiai hálaének kontextusban. · a döntés nyoma: `‹K4› · DT478`
-[^k51]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.05): "…a nemzetségekre, akik a Te nevedet nem hívják segítségül" — a formula tagadó, vádló formában, fordított szórenddel. · a döntés nyoma: `‹K4› · DT478`
-[^k52]: forrás: `pozíció-alapú frázis-keresés + BDB/TSK/LXX audit, retroaktív F3.1 betöltés` · korábban (beépítve, 2026.09.05): A Jer 10:25 szinte szó szerinti párhuzama, azonos vádló szerkezettel. · a döntés nyoma: `‹K4› · DT478`
-[^k53]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `Károli-proveniencia (lekerdez.py karoli): scope=range:2Kor 1:23 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=2 | ts=2026-10-21T10:14Z · F110 · DT283`
-[^k54]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k55]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k56]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `Károli-proveniencia (lekerdez.py karoli): scope=range:ApCsel 7:59 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=2 | ts=2026-10-21T10:14Z · F110 · DT283 · motivumok.tsv folerendelt_fogalom`
-[^k57]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k58]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k59]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k60]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k61]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k62]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k63]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k64]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K3`
-[^k65]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K3`
-[^k66]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K3`
-[^k67]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K3`
-[^k68]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K3`
-[^k69]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K3`
-[^k70]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k71]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k72]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `Károli-proveniencia (lekerdez.py karoli): scope=range:Mt 10:25 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=1 | ts=2026-10-21T10:14Z · F110 · DT283`
-[^k73]: forrás: `scan G1941 | ‹K2›` · a döntés nyoma: `F110 · DT283 K1`
-[^k74]: forrás: `kollokacio H7121 H8034 | ‹K8›` · korábban (nyitva, 2026.10.21): A szűrő-szabály B osztálya (aktív ige, isteni név nélkül), kézi olvasással: Károli: „hirdeti nevemet” (TAHOT: „from [the] rising of [the] sun he will call on name my”) — aktív קרא + בְּ + שֵׁם, az Úr a beszélő. A szabály átengedi; elbírálatlan, a motívum feldolgozása dönt · a döntés nyoma: `scope=manual | forras=DONTESEK.md DT478 | ts=2026-11-02 · Károli-proveniencia (lekerdez.py karoli): scope=range:Ézs 41:25 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=3 | ts=2026-10-21T10:14Z · DT478 · F110 · DT283`
-[^k75]: forrás: `kollokacio H7121 H8034 | ‹K8›` · korábban (beépítve, 2026.10.29): A szűrő-szabály B osztálya (aktív ige, isteni név nélkül), kézi olvasással: Károli: „S nem volt, a ki segítségül hívta volna nevedet” (TAHOT: „there not [is one who] calls on name your”) — aktív קרא + בְּ + שֵׁם, Isten neve, tagadott invokáció (a beépített Jer 10:25 precedens). Döntés (a felhasználó, 2026-10-29, szó szerint: „Igen, így”; a kérdés: „Ézs 64:6 beépítve, Zsolt 99:6 elutasítva?”): beépítve. Saját mérés: TAHOT וְאֵין קוֹרֵא בְשִׁמְךָ (H0369 + H7121 + H9003 + H8034, 2. sz. birtokos rag) — aktív kárá + בְּ + Isten neve, emberi alany, tagadó forma; az LXX-ben οὐκ ἔστιν ὁ ἐπικαλούμενος τὸ ὄνομά σου (G1941). Precedens: Jer 10:25, Zsolt 79:6 (beépítve, tagadó forma). · a döntés nyoma: `‹K4› · Mérés 2026-10-29: ‹K9› · scope=range:Ézs 64:6 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=1 | ts=2026-10-29T08:31Z | csatorna=cli · scope=range:Ézs 64:6 | forras=LXX_OS/isaiah.tsv+TAGNT_kivonat.tsv | n=27 | ts=2026-10-29T08:32Z | csatorna=cli · ‹K10› · Károli-proveniencia (lekerdez.py karoli): scope=range:Ézs 64:6 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=1 | ts=2026-10-21T10:14Z · DT478 · F110 · DT283 · orkesztrátor-chat 2026-10-29`
-[^k76]: forrás: `kollokacio H7121 H8034 | scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7121+H8034 | n=196 | ts=2026-10-20T10:13Z | csatorna=cli (N59, naplok/F126_lefedetlen.py)` · a döntés nyoma: `Mérés 2026-10-29: ‹K9› · scope=range:Zsolt 99:6 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=2 | ts=2026-10-29T08:31Z | csatorna=cli · ‹K10› · Károli-proveniencia (lekerdez.py karoli): scope=range:Zsolt 99:6 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | n=2 | ts=2026-10-25T16:58Z · orkesztrátor-chat 2026-10-29 · N59 · motivumok.tsv negativ_kriterium · DT283`
-[^k77]: forrás: `F123 U1 teljesség-mérés, Károli-szó háló, szótár (BDB H7121, Thayer G1941) háló, blokk-kizárás (DT564 minta): 246 vers, az első itt; a lista: naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=qara_nev_nelkul), naplok/F123_teljesseg_ISTENTISZT-001.md | ‹K5›` · a döntés nyoma: `naplok/F123_teljesseg_ISTENTISZT-001.md 2. szakasz · naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=qara_nev_nelkul)`
-[^k78]: forrás: `F123 U1 teljesség-mérés, Strong-háló, Károli-szó háló, szótár (BDB H7121, Thayer G1941) háló, blokk-kizárás (DT564 minta): 126 vers, az első itt; a lista: naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=elnevezes_nev), naplok/F123_teljesseg_ISTENTISZT-001.md | ‹K5›` · a döntés nyoma: `naplok/F123_teljesseg_ISTENTISZT-001.md 2. szakasz · naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=elnevezes_nev)`
-[^k79]: forrás: `F123 U1 teljesség-mérés, Károli-szó háló, szótár (BDB H7121, Thayer G1941) háló, blokk-kizárás (DT564 minta): 51 vers, az első itt; a lista: naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=mas_lexema), naplok/F123_teljesseg_ISTENTISZT-001.md | ‹K5›` · a döntés nyoma: `naplok/F123_teljesseg_ISTENTISZT-001.md 2. szakasz · naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=mas_lexema)`
-[^k80]: forrás: `F123 U1 teljesség-mérés, Strong-háló, Károli-szó háló, szótár (BDB H7121, Thayer G1941) háló, blokk-kizárás (DT564 minta): 21 vers, az első itt; a lista: naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=kulon_kontextus), naplok/F123_teljesseg_ISTENTISZT-001.md | ‹K5›` · a döntés nyoma: `naplok/F123_teljesseg_ISTENTISZT-001.md 2. szakasz · naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=kulon_kontextus)`
-[^k81]: forrás: `F123 U1 teljesség-mérés, Strong-háló, Károli-szó háló, szótár (BDB H7121, Thayer G1941) háló, blokk-kizárás (DT564 minta): 12 vers, az első itt; a lista: naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=besem_JHVH_nelkul), naplok/F123_teljesseg_ISTENTISZT-001.md | ‹K5›` · a döntés nyoma: `naplok/F123_teljesseg_ISTENTISZT-001.md 2. szakasz · naplok/F123_teljesseg_ISTENTISZT-001_blokkok.tsv (blokk=besem_JHVH_nelkul)`
-[^k82]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (C-minta) | ‹K3›` · korábbi indok (2026.10.18): C-minta: Isten szólít néven egy embert (alany: Isten, tárgy: ember neve), nem a motívum A-mintája (alany: ember, tárgy: Isten neve); a קָרָא + שֵׁם szerkezet közös, a motívumhoz nem tartozik · a döntés nyoma: `‹K7› · DT476 K4 · DT478`
-[^k83]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (C-minta) | ‹K3›` · korábbi indok (2026.10.18): C-minta: Isten szólít néven egy embert (alany: Isten, tárgy: ember neve), nem a motívum A-mintája (alany: ember, tárgy: Isten neve); a קָרָא + שֵׁם szerkezet közös, a motívumhoz nem tartozik · a döntés nyoma: `‹K7› · DT476 K4 · DT478`
-[^k84]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (C-minta) | ‹K3›` · korábbi indok (2026.10.18): C-minta: Isten szólít néven egy embert (alany: Isten, tárgy: ember neve), nem a motívum A-mintája (alany: ember, tárgy: Isten neve); a קָרָא + שֵׁם szerkezet közös, a motívumhoz nem tartozik · a döntés nyoma: `‹K7› · DT476 K4 · DT478`
-[^k85]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (D-minta) | ‹K3›` · a döntés nyoma: `motivumok.tsv negativ_kriterium`
-[^k86]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (D-minta) | ‹K3›` · a döntés nyoma: `motivumok.tsv negativ_kriterium`
-[^k87]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (D-minta) | ‹K3›` · a döntés nyoma: `motivumok.tsv negativ_kriterium`
-[^k88]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (D-minta) | ‹K3›` · a döntés nyoma: `motivumok.tsv negativ_kriterium`
-[^k89]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (D-minta) | ‹K3›` · a döntés nyoma: `motivumok.tsv negativ_kriterium`
-[^k90]: forrás: `tematikus: Segitsegul_hivni_az_Urat_tematikus.md §1. Előfordulások összegyűjtése (D-minta) | ‹K3›` · a döntés nyoma: `motivumok.tsv negativ_kriterium`
-
-*A közös forrásmegjelölések: ‹K1› = `scope=manual | forras=Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md | ts=2026-10-11` (42 sor) · ‹K2› = `scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G1941 | n=31 | ts=2026-10-17T16:58Z | csatorna=cli` (21 sor) · ‹K3› = `scope=manual | forras=Segitsegul_hivni_az_Urat_tematikus.md | ts=2026-10-18` (9 sor) · ‹K4› = `scope=manual | forras=DONTESEK.md DT478 | ts=2026-11-01` (7 sor) · ‹K5› = `scope=ISTENTISZT-001 ELTÉRÉS × TAHOT_kivonat.tsv+TAGNT_kivonat.tsv (tokensorrend) | forras=naplok/F123_ISTTELJ_meres.py, naplok/F123_TUD1B_isttelj_sorok.py | ts=2026-11-04T07:34Z` (5 sor) · ‹K6› = `scope=manual | forras=DONTESEK.md DT476 | ts=2026-11-01` (4 sor) · ‹K7› = `scope=manual | forras=DONTESEK.md DT476+DT478 | ts=2026-11-01` (3 sor) · ‹K8› = `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7121+H8034 | n=196 | ts=2026-10-21T09:18Z | csatorna=cli` (2 sor) · ‹K9› = `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7121+H8034 | n=196 | ts=2026-10-29T08:32Z | csatorna=cli` (2 sor) · ‹K10› = `scope=range:Ézs 64:6, range:Zsolt 99:6 | forras=TAHOT_kivonat.tsv+BSB_Strongs.tsv (naplok/ISTENTISZT001_ezs64_zsolt99_meres.py, split('\t')) | n=43+12 | ts=2026-10-29T08:51Z` (2 sor)*
+<!-- közös forrásmegjelölés: A közös forrásmegjelölések: ‹K1› = forrás: a STEPBible görög szövege (TAGNT), 2026-10-17 (20 sor) · ‹K2› = forrás: a lap munkaanyaga; kézi szerkesztés, 2026-10-18 (9 sor) · ‹K3› = forrás: kézi szerkesztés, 2026-11-01 (7 sor) · ‹K4› = forrás: a lap munkanaplója, 2026-11-04 (5 sor) · ‹K5› = forrás: a lap munkaanyaga, 2026-11-12 (4 sor) · ‹K6› = forrás: kézi szerkesztés, 2026-11-01 (3 sor) · ‹K7› = forrás: kézi szerkesztés, 2026-11-01 (3 sor) · ‹K8› = forrás: a STEPBible görög szövege (TAGNT); a STEPBible héber szövege (TAHOT), 2026-10-21 (2 sor) · ‹K9› = forrás: a STEPBible görög szövege (TAGNT); a STEPBible héber szövege (TAHOT), 2026-10-29 (2 sor) · ‹K10› = forrás: a STEPBible héber szövege (TAHOT); a lap adattáblája, 2026-10-29 (2 sor) --><!-- eredeti: *A közös forrásmegjelölések: ‹K1› = `scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G1941 | n=31 | ts=2026-10-17T16:58Z | csatorna=cli` (20 sor) · ‹K2› = `scope=manual | forras=Segitsegul_hivni_az_Urat_tematikus.md | ts=2026-10-18` (9 sor) · ‹K3› = `scope=manual | forras=DONTESEK.md DT478 | ts=2026-11-01` (7 sor) · ‹K4› = `scope=ISTENTISZT-001 ELTÉRÉS × TAHOT_kivonat.tsv+TAGNT_kivonat.tsv (tokensorrend) | forras=naplok/F123_ISTTELJ_meres.py, naplok/F123_TUD1B_isttelj_sorok.py | ts=2026-11-04T07:34Z` (5 sor) · ‹K5› = `scope=LXX_OS-teljes: egy versben G1941+G3686 (≤6 szó) | forras=konkordancia/LXX_OS/*.tsv | n=67 | ts=2026-11-12T06:59Z` (4 sor) · ‹K6› = `scope=manual | forras=DONTESEK.md DT476 | ts=2026-11-01` (3 sor) · ‹K7› = `scope=manual | forras=DONTESEK.md DT476+DT478 | ts=2026-11-01` (3 sor) · ‹K8› = `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7121+H8034 | n=196 | ts=2026-10-21T09:18Z | csatorna=cli` (2 sor) · ‹K9› = `scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7121+H8034 | n=196 | ts=2026-10-29T08:32Z | csatorna=cli` (2 sor) · ‹K10› = `scope=range:Ézs 64:6, range:Zsolt 99:6 | forras=TAHOT_kivonat.tsv+BSB_Strongs.tsv (naplok/ISTENTISZT001_ezs64_zsolt99_meres.py, split('\t')) | n=43+12 | ts=2026-10-29T08:51Z` (2 sor)* -->
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#kizart -->
 
-## 2. Szótári háttér
+## 4. Szótári háttér
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#szocikkek | forrás: adat/bdb_szakasz_hu.tsv, adat/bdb_szakaszok.tsv, adat/bdb_vers_jelentes.tsv, adat/elofordulasok.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, adat/jeloltek.tsv, adat/karoli_strong, adat/lexikon_hivatkozasok.tsv, adat/nave_tema_hu.tsv, adat/szotar_szakasz_cimke.tsv, adat/szotar_szerepek.tsv, adat/szoto/karoli_szotari_alak.tsv, adat/tematikus_temak.tsv, adat/thayer_szakaszok.tsv, adat/thayer_vers_jelentes.tsv, adat/tiltott_fordulatok.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/Karoli_1908.tsv, konkordancia/LSJ_teljes.tsv, konkordancia/LXX_versszintu_parok.tsv, konkordancia/MCGED_teljes.tsv, konkordancia/Nave_basokant.tsv, konkordancia/OSHL_lexikalis_index.tsv, konkordancia/SDBH_domenek.tsv, konkordancia/SDGNT_domenek.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, konkordancia/Thayer_teljes.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/tW_szocikkek.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva, © Mounce 1993 | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#szocikkek | forrás: adat/licencek.tsv, adat/motivumok.tsv, adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, adat/szotar_szakasz_cimke.tsv, adat/bdb_szakaszok.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_vers_jelentes.tsv, adat/thayer_szakaszok.tsv, adat/thayer_forras_javitas.tsv, adat/thayer_vers_jelentes.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/BDB_rokon_irasok.tsv, adat/lexikon_hivatkozasok.tsv, konkordancia/LSJ_teljes.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/tW_szocikkek.tsv, konkordancia/OSHL_lexikalis_index.tsv, konkordancia/SDBH_domenek.tsv, konkordancia/SDGNT_domenek.tsv, konkordancia/SDBH_SDGNT_anomaliak.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/LXX_OS/*.tsv, konkordancia/LXX_versszintu_parok.tsv, adat/lxx_dontesek.tsv, adat/visszhang_megfelelok.tsv, konkordancia/Strong_szotar.tsv, adat/szotar_szerepek.tsv, adat/funkcio_kapcsolok.tsv, adat/karoli_strong/parok_*.tsv, adat/szoto/karoli_szotari_alak.tsv, konkordancia/Nave_basokant.tsv, adat/tiltott_fordulatok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/tematikus_sajat_szo.tsv, adat/grammatikai_strongok.tsv, adat/tematikus_temak.tsv, adat/nave_tema_hu.tsv, adat/lsj_forras_javitas.tsv, adat/szotar_hu_javitas.tsv, konkordancia/Thayer_teljes.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv, adat/sece_homonim_alsor.tsv, adat/sece_javitas.tsv, eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv, adat/thayer_versszam_atvaltas.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
-A motívumot hordozó szavak szótári háttere: héberül a kárá (H7121) és a sém (H8034), görögül az epikaleó (G1941). Minden szónál számozott pontok követik egymást; a 2. pont a fő szótár (héberül a BDB, görögül a Thayer) szócikke. Ott elöl, kibontva állnak azok a jelentések, amelyek a motívumot hordozzák; a többi szótár utána következik.<!-- olvasói -->
+A motívum helyeihez tartozó szókészlet: 2 héber szó és 1 görög szó; héberül: קָרָא (kárá) és שֵׁם (sém); görögül: ἐπικαλέω (epikaleó). A szavak szótári jelentéseit a héber rész [4.H2. pontja](#szotari-heber-2) és a görög rész [4.G2. pontja](#szotari-gorog-2) tárgyalja részletesen, elsősorban héberül a BDB, görögül a Thayer alapján.<!-- olvasói -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum 3 Strong-tokenjét fedi, szerepenként a szerepmátrix (`szotar_szerepek.tsv`) sorrendjében, van jelentés-hivatkozással a `lexikon_hivatkozasok.tsv`-ből.*
+*A szakasz a motívum 3 szavát tárgyalja, szavanként a szótári pontok rendjében (forrás: a lexikon szótári hivatkozástáblája).*
 
-### A motívum kulcsszavai
+### Áttekintés: a motívum szavai
 
-A motívumot 2 szókapcsolat hordozza: héberül a kárá és a sém együtt (16 hely); görögül az epikaleó (6 hely). **Következtetés:** az Ószövetségben két szó együttes jelenléte kell a motívumhoz, az Újszövetségben egy szó elég.<!-- olvasói -->
+A motívum 3 szavának kiejtését, alapjelentését és előfordulásainak számát a táblázat foglalja össze. Héber szavaknál azt a görög szót is feltünteti, amely a Septuaginta megfelelő verseiben gyakran társul hozzájuk. A részletek a görög és a héber rész pontjaiban olvashatók.<!-- olvasói -->
 
-*Gerinc-kombinációnként (az `elofordulasok.tsv` `strong` mezője, 22 sor); a jelentés az 1. szerep rövid jelentése; a Károli-kulcsszó a 14. szerep szabálya szerint (`eszkozok/szerep_karoli.py`: a motívumsorok Károli-szóalakjainak legalább felében álló szótári alak). Csak megjelenítés.*
-
-| Héber/görög szavak | Szavak (kiejtéssel) | Jelentés | Károli-kulcsszavak |
+| Szó (kiejtés) | Alapjelentés | Görög szó a Septuaginta megfelelő verseiben | Helyek a motívumban |
 |---|---|---|---|
-| G1941 | ἐπικαλέω (epikaleó) | hívni (segítségül)/nevezni | „hív”, „segítségül” |
-| H7121 + H8034 | קָרָא (kárá) + שֵׁם (sém) | hívni: megszólítani + név | „név”, „hív”, „segítségül” |
+| קָרָא (kárá) | hívni: megszólítani | καλέω (kaleó) · 346 vers | 16 |
+| שֵׁם (sém) | név | ὄνομα (onoma) · 721 vers | 16 |
+| ἐπικαλέω (epikaleó) | hívni (segítségül)/nevezni | héber megfelelője: קָרָא (kárá) · 108 vers | 4 |
 
-### Görög szavak: G1941
+*A görög szó és a héber szó ugyanazon versekben való előfordulása nem jelenti feltétlenül, hogy egymás fordításai. A szavak társulását valamennyi ószövetségi előfordulásuk alapján a héber rész [4.H5. pontja](#szotari-heber-6) mutatja, és ugyanott áll szavanként a motívumhoz tartozó versek összevetése is a görög fordítással; az 5. szakasz (A Septuaginta görög megfelelői) versenként egy héber kulcsszó görög megfelelőjét közli. Ezért a két adat eltérhet.*
 
-A motívumot hordozó görög szavak (görögül az epikaleó (G1941)) szótári anyaga, számozott pontokban: minden pont egy kérdésre felel (alapjelentés, fő szótár, teológiai szócikk, jelentésmező, …).<!-- olvasói -->
+### Görög szó: ἐπικαλέω (epikaleó)
 
-#### 1. Alapjelentés
+A motívumot hordozó görög szó: ἐπικαλέω (epikaleó). Szótári adatai a görög rész 4.G1–4.G7. pontjában állnak.<!-- olvasói -->
 
-A szó alapjelentése röviden, a STEPBible rövid szótára szerint.<!-- olvasói -->
+<a id="szotari-gorog-1"></a>
 
-##### TBESG G1941 — 1. jelentés
+#### 4.G1. Alapjelentés
 
-> to call, name, surname : with accusative (cl.), Mat.10:25; pass., Act.1:23 4:36 10:5, 18 10:22 11:13 12:12, 25 , Heb.11:16 ; τ. ὄνομα, before ἐπί (denoting possession, as Heb. עַל. . שֻׁם קָרָא), Act.15:17 (LXX), Jas.2:7 (see. CB on Amo.9:12 ).
+A görög szó rövid alapjelentése a STEPBible görög rövid szótára alapján; a szótár felhasználási feltétele: CC BY 4.0. A teljes szócikk a hivatkozásnál olvasható.<!-- olvasói -->
 
-**🇭🇺** hívni, nevezni, nevet adni: tárgyesettel (klasszikus), Mt 10:25; szenvedő alakban: ApCsel 1:23; 4:36; 10:5, 18, 22; 11:13; 12:12, 25; Zsid 11:16; τ. ὄνομα (t. onoma), ἐπί (epi) előtt (birtoklást jelölve, mint a héb. עַל. . שֻׁם קָרָא (kárá sum … al)): ApCsel 15:17 (LXX), Jak 2:7 (l. CB, Ámós 9:12-höz).
+**ἐπικαλέω (epikaleó)** — hívni (segítségül)/nevezni · Strong-szótári szám: G1941 · [szó-lap](/szo/G1941)
 
-*Forrás: konkordancia/TBESG.txt*
+<a id="szotari-gorog-2"></a>
 
-##### TBESG G1941 — 2. jelentés
-
-> Mid. (so also act.; cl., LXX), to call upon, invoke, appeal to (θεόν, θεούς, Hdt., Xen., al.; cf. Deiss., LAE , 426): Καίσαρα (Σεβαστόν, Act.25:25 ), Act.25:11-12, 21 26:32 28:19 ; sc. τ. Κύριον Ἰησοῦν, Act.7:59; μάρτυρα (cl.) τ. θεόν, 2Co.1:23; πατέρα, 1Pe.1:17; τ. κύριον, Rom.10:12 , 2Ti.2:22 ; τ. ὄνομα κυρίου (μου, σου; like Heb. יְהוָֹה שֻׁם קָרָא), Act.2:21 (LXX) Act.9:14, 21 22:16 , Rom.10:13-14 " (LXX) 1Co.1:2 (Cremer, 335, 742).† (AS)
-
-**🇭🇺** Közép alakban (így cselekvő alakban is; klasszikus, LXX): segítségül hívni, invokálni, folyamodni valakihez (θεόν (theon), θεούς (theúsz): Hérodotosz, Xenophón és mások; vö. Deissmann, LAE, 426): Καίσαρα (Kaiszara) (Σεβαστόν (Szebaszton), ApCsel 25:25), ApCsel 25:11-12, 21; 26:32; 28:19; ti. τ. Κύριον Ἰησοῦν (t. Kürion Iészún), ApCsel 7:59; μάρτυρα (martüra) (klasszikus) τ. θεόν (t. theon), 2Kor 1:23; πατέρα (patera), 1Pét 1:17; τ. κύριον (t. kürion), Róm 10:12; 2Tim 2:22; τ. ὄνομα κυρίου (t. onoma küriú) (μου (mú), σου (szú); mint a héb. יְהוָֹה שֻׁם קָרָא (kárá sum JHVH)), ApCsel 2:21 (LXX); 9:14, 21; 22:16; Róm 10:13-14 (LXX); 1Kor 1:2. † (Abbott-Smith; † = minden újszövetségi előfordulás felsorolva)
-
-*Forrás: konkordancia/TBESG.txt*
-
-#### 2. Mélységi szócikk
+#### 4.G2. Részletes szócikk
 
 A szó jelentéseinek teljes rendje a fő szótárban (Thayer). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.<!-- olvasói -->
 
-##### G1941 — ἐπικαλέω (epikaleó) · Thayer
+*A Thayer-szótár szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott a jelentéspont szerkesztői hozzárendelés, vagy nem áll jelentéspont. Utánuk a szócikk magyar fordítása következik: a motívum helyeihez tartozó jelentések teljes szövege, a többiből csak az első szavak („…”); a teljes szócikk a szó-lapon olvasható. A motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*
 
-*Szótári gerinc (DT272): a szó jelentéstartománya a Thayer tagolásában (`adat/thayer_szakaszok.tsv`), magyarul. A motívumot hordozó szakaszok kibontva állnak, a többi összecsukva. Kiemelve, felirat nélkül: a Thayer saját példahelyei a motívum igehelyei közül (`adat/thayer_vers_jelentes.tsv`). A szótári blokk a szóról szól; a hely motívumbeli funkcióját az 1. szakasz táblázata adja.*
+##### G1941 — ἐπικαλέω (epikaleó) · Thayer-szótár
 
-*A magyar szöveg a szakaszonkénti Thayer-fordításból (`adat/forditasok.tsv`, `sz<n>` sorok, #142; DT373).*
+**A jelentések rendje a Thayer szerint**
 
-**A szócikk feje (nyelvi háttér).** ἐπικαλῶ: 1. aorisztosz ἐπεκαλεσα; (szenvedő és közép alak, jelen idő ἐπικαλοῦμαι); perfektum szenvedő ἐπικέκλημαι; pluskvamperfektum egyes szám 3. személy ἐπεκέκλητο, és az augmentum elhagyásával (vö. Winers Grammar, § 12, 5; Buttmann, 33 (29)) ἐπικεκλητο (ApCsel 26:32 Lachmann); 1. aorisztosz szenvedő ἐπεκλήθην; jövő idő közép ἐπικαλέσομαι; 1. aorisztosz közép ἐπεκαλεσάμην; a Septuaginta nagyon gyakran a קָרָא szóra;
+- 1\. elnevezni
+- 2\. valakinek a neve kimondatik valaki fölött, azaz az ő nevén hívják…
+- 3\. valamit bűnül vagy szemrehányásul valakinek a terhére róni
+- 4\. segítségül hívni
+- **5.** segítségül hívni a név kimondásával
+
+**A motívum helyein:** ApCsel 2:21, 22:16, Róm 10:13, 1Kor 1:2 → 5. segítségül hívni a név kimondásával.
+
+<!-- APPARATUS-KEZDET: G1941 -->
 
 <details>
-<summary>1 – 4 (4 szakasz)</summary>
+<summary>A szótári szócikk</summary>
 
-- `1` — elnevezni
-- `2` — ἐπικαλεῖται τό ὄνομα τίνος ἐπί τινα, a héber פ עַל פ... שֵׁם נִקְרָא... mintájára, „valaki…
-- `3` — τίνι a tárgy tárgyesetével
-- `4` — segítségül hívni (mint a német anrufen), megidézni
+*A magyar szöveg a Thayer-szótár szakaszonkénti fordításából (a lexikon fordítástáblája; szerkesztői döntés).*<!-- forrás: `adat/forditasok.tsv`, `sz<n>` sorok, #142; DT373 -->
+
+**A szócikk nyelvi bevezetője.** ἐπικαλῶ: 1. aorisztosz ἐπεκάλεσα; (szenvedő és közép alak, jelen idő ἐπικαλοῦμαι); perfektum szenvedő ἐπικέκλημαι; pluskvamperfektum egyes szám 3. személy ἐπεκέκλητο, és az augmentum elhagyásával (vö. Winers Grammar, § 12, 5; Buttmann, 33 (29)) ἐπικέκλητο (ApCsel 26:32 Lachmann); 1. aorisztosz szenvedő ἐπεκλήθην; jövő idő közép ἐπικαλέσομαι; 1. aorisztosz közép ἐπεκαλεσάμην; a Septuaginta nagyon gyakran a קָרָא fordítására használja;
+
+<details>
+<summary>1. – 4. (4 szakasz): elnevezni · valakinek a neve kimondatik valaki fölött, azaz az ő nevén hívják… · valamit bűnül vagy szemrehányásul valakinek a terhére róni · segítségül hívni</summary>
+
+- 1 — elnevezni
+- 2 — ἐπικαλεῖται τό ὄνομα τίνος ἐπί τινα, a héber פ עַל פ... נִקְרָא שֵׁם (nikrá sém)... mintájára…
+- 3 — τίνι (tini) a tárgy tárgyesetével …
+- 4 — segítségül hívni (mint a német anrufen), megidézni …
 
 </details>
 
-- **`5` — segítségül hívni a név kimondásával**
+- **5 — segítségül hívni a név kimondásával**
 
-  > Hebraizmusként (mint a יְהוָה בְּשֵׁם קָרָא az Úr nevének kimondásával segítségül hívni, 1Móz 4:26; 1Móz 12:8; 2Kir 5:11, stb.; vö. Gesenius, Thesaurus, o. 1231{b} (vagy Hebrew Lexicon-ja, a קָרָא címszónál); ez a kifejezés abból magyarázódik, hogy az Istenhez intézett imák rendszerint az isteni név segítségül hívásával kezdődtek: Zsolt 3:2; Zsolt 6:2; Zsolt 7:2, stb.) ἐπικαλοῦμαι τό ὄνομα τοῦ κυρίου, segítségül hívom (a magam javára) az Úr nevét, azaz megidézem, imádom, tisztelem az Urat, azaz Krisztust: **ApCsel 2:21** (Jóel 2:32-ből ()); **ApCsel 9:14**,**21**; **22:16**>; **Róm 10:13**; **1Kor 1:2**; τόν κύριον, Róm 10:12; 2Tim 2:22; (a görög írásokban gyakran ἐπικαλεῖσθαι τούς Θεούς, mint Xenophón, Cyril 7, 1, 35; Platón, Tim., o. 27 c.; Polübiosz 15, 1, 13).
+  > Hebraizmusként (mint a קָרָא בְּשֵׁם יְהוָה az Úr nevének kimondásával segítségül hívni, <mark class="motivumhely" title="a motívum helye: 1Móz 4:26">1Móz 4:26</mark>; <mark class="motivumhely" title="a motívum helye: 1Móz 12:8">1Móz 12:8</mark>; <mark class="motivumhely" title="a motívum helye: 2Kir 5:11">2Kir 5:11</mark>, stb.; vö. Gesenius, Thesaurus, o. 1231b (vagy Hebrew Lexicon-ja, a קָרָא címszónál); ez a kifejezés abból magyarázódik, hogy az Istenhez intézett imák rendszerint az isteni név segítségül hívásával kezdődtek: Zsolt 3:2; Zsolt 6:2; Zsolt 7:2, stb.) ἐπικαλοῦμαι τό ὄνομα τοῦ κυρίου, segítségül hívom (a magam javára) az Úr nevét, azaz megidézem, imádom, tisztelem az Urat, azaz Krisztust: <mark class="motivumhely" title="a motívum helye: ApCsel 2:21">ApCsel 2:21</mark> (<mark class="motivumhely" title="a motívum helye: Jóel 2:32">Jóel 2:32</mark>-ből ([…])); ApCsel 9:14,21; <mark class="motivumhely" title="a motívum helye: ApCsel 22:16">22:16</mark>; <mark class="motivumhely" title="a motívum helye: Róm 10:13">Róm 10:13</mark>; <mark class="motivumhely" title="a motívum helye: 1Kor 1:2">1Kor 1:2</mark>; τόν κύριον, Róm 10:12; 2Tim 2:22; (a görög írásokban gyakran ἐπικαλεῖσθαι τούς Θεούς, mint Xenophón, Kürupaideia 7, 1, 35; Platón, Tim., o. 27 c.; Polübiosz 15, 1, 13).
 
-*A teljes szócikk: [szónézet: /szo/G1941](/szo/G1941) · forrás: `konkordancia/Thayer_teljes.tsv`*
+*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/G1941) · forrás: a Thayer-szótár*
 
-**UBS-domének (Louw–Nida):** 33.131 hívni; nevezni · 33.176 segítségül hívni; folyamodni valakihez; segítséget kérni · 56.15 ügyében fellebbezni; magasabb bírósághoz fellebbezni · 11.28 (Isten) népéhez tartozni; valakinek a népe lenni
+</details>
 
-#### 3. Teológiai szócikk
+<!-- APPARATUS-VÉGE: G1941 -->
 
-Teológiai szócikk a szóról (mit jelent a bibliai gondolkodásban), vagy a hivatkozás arra, ahol olvasható.<!-- olvasói -->
+**Jelentéskörök az UBS görög szótára szerint (Louw–Nida):** 33.131 hívni; nevezni · 33.176 segítségül hívni; folyamodni valakihez; segítséget kérni · 56.15 ügyében fellebbezni; magasabb bírósághoz fellebbezni · 11.28 (Isten) népéhez tartozni; valakinek a népe lenni
 
-**G1941** · tW: `kt/call-speakloudly` — a szócikkek szövege a szónézetben: [szónézet: /szo/G1941](/szo/G1941) · forrás: `konkordancia/tW_szocikkek.tsv`
+<a id="szotari-gorog-3"></a>
 
-#### 4. Jelentésszerkezet, szemantikai mező
+#### 4.G3. Teológiai szócikk
+
+A görög szavakhoz kapcsolódó teológiai szócikkek magyar címei következnek; a teljes szócikkek a hivatkozásoknál olvashatók. Felhasználási feltétel: CC BY-SA 4.0.<!-- olvasói -->
+
+**ἐπικαλέω (epikaleó)** — kapcsolódó szócikk: *hív, hívott, kiált, kiáltott* · [szó-lap](/szo/G1941)
+
+<a id="szotari-gorog-4"></a>
+
+#### 4.G4. Jelentésszerkezet, szemantikai mező
 
 A szó helye a jelentéstani mezők rendszerében: milyen rokon jelentésű szavakkal tartozik egy csoportba.<!-- olvasói -->
 
-**G1941** · **Szemantikai domén:** 011002 Socio-Religious, 033009 Name, 033012 Ask For, Request, 056004 Judicial Hearing, Inquiry
+**ἐπικαλέω (epikaleó)** · **Jelentésköre:** Társadalmi-vallási; Név; Kérés, kérelem; Bírói meghallgatás, vizsgálat
 
-#### 5. Tömör jelentés, előfordulás
+<a id="szotari-gorog-7"></a>
 
-A szó jelentései tömören, vagy a hivatkozás arra, ahol a jelentések teljes listája olvasható.<!-- olvasói -->
+#### 4.G5. Megfelelők a másik nyelven
 
-**G1941** · a teljes UBS DNTG-szócikk és a Mounce-glossza a szónézetben: [szónézet: /szo/G1941](/szo/G1941) · forrás: `konkordancia/UBS_DNTG_jelentesek.tsv`; a Louw–Nida-doménsor a fenti jelentéstartományban áll.
+Az Újszövetség görög szavai a görög Bibliában héber szavakat fordítanak. Ha a héber szó a motívum saját szava, a két rész szó szerint is összekapcsolódik. Az ἐπικαλέω (epikaleó) ilyen: a kétnyelvű szótár szerint héberül a קָרָא (kárá) felel meg neki, és a motívum ószövetségi helyein ez a szó áll (1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, …).<!-- olvasói -->
 
-#### 6. LXX-híd
+**G1941 — ἐπικαλέω (epikaleó)** · A Strong-féle bővített szólista héber megfelelői (8):
 
-A motívum 16 ószövetségi helyéből 13 helyen a görög fordítás (Septuaginta) ugyanazt a szót használja (epikaleó), mint az Újszövetség; 2 helyen mást, 1 helyen a görögből hiányzik. **Következtetés:** a görög Ószövetség a legtöbb helyen (81%) ugyanazzal a szóval adja vissza a motívumot, ezért az újszövetségi helyek nyelvileg is közvetlenül visszakapcsolódnak az ószövetségiekhez.<!-- olvasói -->
-
-**G1941** · az LXX a motívum 16 ószövetségi versében: egyező 13 · eltérő 2 · görögből hiányzik 1 *(egyező: a görög szövegben is G1941 áll)* — versenként: [3. LXX-fordítói döntések](#3-lxx-fordítói-döntések)
-
-#### 7. Megfelelők a másik nyelven
-
-A kétnyelvű szótár (SECE) az epikaleó szónak 8 megfelelőjét adja a másik bibliai nyelven; köztük van a motívum saját szava, a kárá. **Következtetés:** a szótár is megerősíti, hogy a két szó egymás párja.<!-- olvasói -->
-
-**G1941 — ἐπικαλέω (epikaleó)** · SECE — héber megfelelők (8):
-
-| Szó | Kiejtés | Strong | Rövid jelentés |
+| Szó | Kiejtés | Strong-szám | Rövid jelentés |
 |---|---|---|---|
 | זָכַר | záchar | H2142 | emlékezni |
 | מָצָא | mácá | H4672 | találni |
 | נָקַב | nákav | H5344 | átfúrni; név szerint kijelölni |
 | עָשָׂה | ászá | H6213 | csinálni |
-| **קָרָא** *(a motívum szava)* | kárá | H7121 vagy H7122 *(a SECE csak a szóalakot adja)* | H7121: hívni: megszólítani / H7122: szembejönni: találkozni |
-| שׂוּם | szúm | H7760 vagy H7761 *(a SECE csak a szóalakot adja)* | H7760: helyezni: létrehozni / H7761: tenni: csinálni; elrendelni |
+| **קָרָא** *(a motívum szava)* | kárá | H7121 vagy H7122 *(a szólista csak a szóalakot közli)* | H7121: hívni: megszólítani / H7122: szembejönni: találkozni |
+| שׂוּם | szúm | H7760 vagy H7761 *(a szólista csak a szóalakot közli)* | H7760: helyezni: létrehozni / H7761: tenni: csinálni; elrendelni |
 | שָׁכַן | sáchan | H7931 | lakni |
 | שֻׁם | sum | H8036 | név |
 
-*A szólista és a sorrend a SECE-é (gyakoriságot nem ad; az ismétlődő szóalak egyszer áll); a Strong-szám a TBESG/TBESH lemmájából vagy a SECE címszavából párosul; a rövid jelentés: héberül `adat/glosszak_heber_hu.tsv`, görögül a TBESG angol glosszája (magyar rövid glossza-tábla a görögre még nincs).*
+*A szavak és sorrendjük a Strong-féle bővített szólistát követik; a lista nem közöl gyakoriságot, az ismétlődő szóalak csak egyszer szerepel. A számozás a szólista címszavaihoz vagy a rövid szótárak címszavaihoz kapcsolódik. A rövid jelentések forrása: héberül a héber glosszák magyar táblája, görögül a lexikon fordítástáblája.*
 
-#### 8. Nyelvi háttér
+<a id="szotari-gorog-8"></a>
+
+#### 4.G6. Nyelvi háttér
 
 A szó tágabb nyelvi háttere a klasszikus görög nagyszótárban (LSJ).<!-- olvasói -->
 
-*Hivatkozás: G1941: az összetett ige LSJ-szócikke az alapigéhez irányít (καλέω, [kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>) (a `konkordancia/LSJ_teljes.tsv` sora: „ε (e)̓πικαλε (pikale)ìομαι (omai) Middle voice from G1909 and G2564”); az alapige LSJ-szócikke a rokon szavaknál áll (alább): G2564.*
+*Ez a szócikk az LSJ-szótár anyagát nem dolgozza fel, bár az ἐπικαλέω (epikaleó) önálló szócikk benne; a felsorolt rokon szó LSJ-szócikke a lexikon adatai között található: καλέω (kaleó).*
 
-#### 9. Versenkénti jelentés
+Honnan ered a szó? Az alábbi szótárak szerint. Ha egy szótár nem szól az eredetéről, azt is jelezzük; ez nem jelenti, hogy a szónak nincs eredete.<!-- olvasói -->
 
-A motívum 6 újszövetségi helyéből 6 helyen az epikaleó egyetlen jelentésben áll. **Következtetés:** a szó jelentése a motívum helyein szinte mindenütt egyértelmű.<!-- olvasói -->
+**ἐπικαλέω (epikaleó)** · eredete: Strong szerint: επι, καλεω · Thayer nem ír az eredetéről. · Az LSJ nem ír az eredetéről.
 
-**G1941 — ἐπικαλέω (epikaleó)** · a motívum 6 újszövetségi helyén a vers-szintű jelentést az [1. Előfordulások](#1-előfordulások) táblázatának „UBS-jelentés” oszlopa mutatja (6 helyen egy jelentés); a szó teljes versenkénti listája a szónézetben: [szónézet: /szo/G1941](/szo/G1941) · forrás: `konkordancia/UBS_DNTG_jelentesek.tsv`.
+<a id="szotari-gorog-9"></a>
 
-#### 10. Kiejtés (magyaros)
+#### 4.G7. Versenkénti jelentés
 
-A szó magyaros kiejtése.<!-- olvasói -->
+A szavak jelentése a motívum minden helyén egyértelmű.<!-- olvasói -->
 
-**G1941** · ἐπικαλέω (epikaleó)
+A versenkénti jelentést a [2. Előfordulások](#2-előfordulások) táblázatának „Az Egyesült Bibliatársaságok szótára szerinti jelentés” oszlopa mutatja; a szó további előfordulásaihoz külön szóismertetés tartozik. Forrás: az UBS Dictionary of New Testament Greek.
 
-### Héber szavak: H7121, H8034
+**ἐπικαλέω (epikaleó)** · G1941 · 4 újszövetségi hely: 4 helyen egy jelentés · [szó-lap](/szo/G1941)
 
-A motívumot hordozó héber szavak (héberül a kárá (H7121) és a sém (H8034)) szótári anyaga, számozott pontokban: minden pont egy kérdésre felel (alapjelentés, fő szótár, teológiai szócikk, jelentésmező, …).<!-- olvasói -->
+### Héber szavak: קָרָא (kárá), שֵׁם (sém)
 
-#### 1. Alapjelentés
+A motívumot hordozó héber szavak: קָרָא (kárá) és שֵׁם (sém). Szavanként a szótári adatok a héber rész 4.H1–4.H8. pontjában állnak.<!-- olvasói -->
 
-A szó alapjelentése röviden, a STEPBible rövid szótára szerint.<!-- olvasói -->
+<a id="szotari-heber-1"></a>
 
-**H7121** · hívni: megszólítani *(a TBESH rövid jelentése magyarul)* · a teljes TBESH-szócikk: [szónézet: /szo/H7121](/szo/H7121) · forrás: `konkordancia/TBESH.txt`
+#### 4.H1. Alapjelentés
 
-**H8034** · név *(a TBESH rövid jelentése magyarul)* · a teljes TBESH-szócikk: [szónézet: /szo/H8034](/szo/H8034) · forrás: `konkordancia/TBESH.txt`
+A héber szó rövid alapjelentése a STEPBible héber rövid szótára alapján; a szótár felhasználási feltétele: CC BY 4.0. A teljes szócikk a hivatkozásnál olvasható.<!-- olvasói -->
 
-#### 2. Mélységi szócikk
+**קָרָא (kárá)** — hívni: megszólítani · Strong-szótári szám: H7121 · [szó-lap](/szo/H7121)
+
+**שֵׁם (sém)** — név · Strong-szótári szám: H8034 · [szó-lap](/szo/H8034)
+
+<a id="szotari-heber-2"></a>
+
+#### 4.H2. Részletes szócikk
 
 A szó jelentéseinek teljes rendje a fő szótárban (BDB). Kibontva azok a jelentések állnak, amelyek a motívumot hordozzák; a többi összecsukva.<!-- olvasói -->
 
-##### H7121 — קָרָא (kárá) · BDB
+*A BDB szerint előbb a jelentések rövid magyar meghatározásai következnek; a motívum helyein előforduló jelentések félkövérrel szerepelnek. Ahol a szótár nem idézi az igehelyet, ott a jelentéspont szerkesztői hozzárendelés, vagy nem áll jelentéspont. Utánuk a szócikk magyar fordítása következik: a motívum helyeihez tartozó jelentések teljes szövege, a többiből csak az első szavak („…”); a teljes szócikk a szó-lapon olvasható. A motívum igehelyei kiemelve szerepelnek. A szótári jelentés és a vers motívumban betöltött szerepe nem feltétlenül azonos.*
 
-*Szótári gerinc (DT272): a szó jelentéstartománya a BDB tagolásában (`adat/bdb_szakaszok.tsv`), magyarul (`adat/bdb_szakasz_hu.tsv`). A motívumot hordozó szakaszok kibontva állnak, a többi összecsukva; a jel a BDB útvonalából készül. Kiemelve, felirat nélkül: a BDB saját példahelyei a motívum igehelyei közül (`adat/bdb_vers_jelentes.tsv`). A szótári blokk a szóról szól; a hely motívumbeli funkcióját az 1. szakasz táblázata adja.*
+##### H7121 — קָרָא (kárá) · BDB-szótár
 
-**A szócikk feje (nyelvi háttér).** H7121. qara I. קָרָא‎_724 ige: hívni, kihirdetni, olvasni (késői héber ua., felolvasni, olvasni; föníciai קרא hívni; arab felolvasni, recitálni (a Korán), a Korán; arámi קְלרא, hívni stb., így óarámi קרא, nabateus ua., palmürai ua., קרה); —
+**A jelentések rendje a BDB szerint**
+
+- Qal — a szótár csak alakot közöl (25 hely)
+  - Qal 1 *(külön meghatározás nélkül)*
+    - Qal 1.a — hívni, kiáltani, hangos hangot hallatni
+    - Qal 1.b — hívni, kiáltani, a tárgy oratio recta
+  - Qal 2 *(külön meghatározás nélkül)*
+    - Qal 2.a — hívni valakit
+    - Qal 2.b — segítségért kiáltani, abszolút használatban
+    - **Qal 2.c** — segítségül hívni
+    - Qal 2.d — későn, accusativus dei-vel
+  - **Qal 3** — kihirdetni
+    - Qal 3.a — a kihirdetett dolog tárgyesetével
+    - **Qal 3.b** — a nevet kihirdetni
+    - Qal 3.c *(külön meghatározás nélkül)*
+    - Qal 3.d — abszolút használatban kihirdetést tenni
+  - Qal 4 *(külön meghatározás nélkül)*
+    - Qal 4.a — felolvasni, gyakran
+    - Qal 4.b — olvasni, magában
+    - Qal 4.c — olvasni, felolvasást hallgatni értelemben
+  - Qal 5 — megidézni
+    - Qal 5.a — ל + személy
+    - Qal 5.b — אֶל + személy
+    - Qal 5.c — a személy tárgyesetével
+    - Qal 5.d — abszolút használatban hívni, megidézni
+    - Qal 5.e — elhívni és megbízni, kinevezni, a személy tárgyesetével
+    - Qal 5.f — elhívni és felruházni
+  - Qal 6 — hívni
+    - Qal 6.a *(külön meghatározás nélkül)*
+    - Qal 6.b — csak a megnevezés tárgyesetével
+    - Qal 6.c — a személy vagy a hely tárgyesete + megnevező tárgyeset
+    - Qal 6.d — a személy tárgyesete + mellékmondat
+    - Qal 6.e — nevet adni valaminek
+    - Qal 6.f *(külön meghatározás nélkül)*
+    - Qal 6.g — a dolgot jelölő ל
+    - Qal 6.h — elöljáróval nevekkel nevezni
+    - Qal 6.i — városokat
+- Niph'al — a szótár csak alakot közöl (8 hely)
+  - Niph'al 1 — visszaható
+  - Niph'al 2 — szenvedő
+    - Niph'al 2.a — kihirdettetni
+    - Niph'al 2.b — felolvastatni
+    - Niph'al 2.c — megidéztetni
+    - Niph'al 2.d — neveztetni
+- Pu'al *(külön meghatározás nélkül)*
+
+**A motívum helyein:** 1Móz 4:26, 12:8, 1Kir 18:24, 18:26, 2Kir 5:11 → Qal 2.c — segítségül hívni · 2Móz 33:19, 34:5 → Qal 3.b — a nevet kihirdetni. A szótár nem idézi: 1Móz 13:4, 21:33, 26:25, Zsolt 116:4, 116:13, 116:17, Jóel 2:32, Sof 3:9. Csak az 1Kir 18:24-25 verstartomány részeként idézi, a Qal 2.c pontnál (segítségül hívni): 1Kir 18:25.
+
+<!-- APPARATUS-KEZDET: H7121 -->
 
 <details>
-<summary>Qal – Qal 2.b (5 szakasz)</summary>
+<summary>A szótári szócikk</summary>
 
-- `Qal` — Qal_655 perfectum <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr>‎ 1Móz 11:9 és máshol, 3. nőnemű egyes szám consecutivummal וְקָרָזת Éz…
-- `Qal 1.a` — egyes szám אֶקְרָא‎ 5Móz 32:3 és máshol, וָאֶקְרָאֶר‎ 1Sám 28:15 (Ges § 48d Nes Marg. 15)
-- `Qal 1.b` — hívni, kiáltani, a tárgy oratio recta [egyenes beszéd]
-- `Qal 2.a` — hívni valakit
-- `Qal 2.b` — segítségért kiáltani, abszolút használatban (költészetben és későn) Zak 7:13
+**A szócikk nyelvi bevezetője.** I. קָרָא ige: hívni, kihirdetni, olvasni (késői héber ua., felolvasni, olvasni; föníciai קרא hívni; arab قَرَأَ felolvasni, recitálni (a Korán), a Korán; arámi קְרָא, hívni stb., így óarámi קרא, nabateus ua., palmürai ua., קרה); —
+
+<details>
+<summary>Qal – Qal 2.b (5 szakasz): hívni, kiáltani, hangos hangot hallatni · hívni, kiáltani, a tárgy oratio recta · hívni valakit · segítségért kiáltani, abszolút használatban</summary>
+
+- Qal — perfectum <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr>‎ 1Móz 11:9 és máshol, 3. nőnemű egyes szám consecutivummal וְקָרָאת (vekárát)…
+- Qal 1.a — hívni, kiáltani, hangos hangot hallatni …
+- Qal 1.b — hívni, kiáltani, a tárgy oratio recta [egyenes beszéd] …
+- Qal 2.a — hívni valakit …
+- Qal 2.b — segítségért kiáltani, abszolút használatban (költészetben és későn) Zak 7:13 …
 
 </details>
 
-- **`Qal 2.c` — segítségül hívni**
+- **Qal 2.c — segítségül hívni**
 
-  > <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> י ׳בְּשֵׁם hívni <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> nevével (azaz használni azt a segítségül hívásban): **1Móz 4:26**; **12:8**; **2Kir 5:11**; Jer 10:25 = Zsolt 79:6, összesen 16-szor (**1Kir 18:24** annak konkrét kérésére, hogy <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> mutassa meg hatalmát), továbbá Ézs 65:1 (l. Pu`al); Baál nevével **1Kir 18:24**-25, **26**.
+  > <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> בְּשֵׁם <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> hívni <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> nevével (azaz használni azt a segítségül hívásban): <mark class="motivumhely" title="a motívum helye: 1Móz 4:26">1Móz 4:26</mark>; <mark class="motivumhely" title="a motívum helye: 1Móz 12:8">12:8</mark>; <mark class="motivumhely" title="a motívum helye: 2Kir 5:11">2Kir 5:11</mark>; Jer 10:25 = Zsolt 79:6, összesen 16-szor (<mark class="motivumhely" title="a motívum helye: 1Kir 18:24">1Kir 18:24</mark> annak konkrét kérésére, hogy <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> mutassa meg hatalmát), továbbá Ézs 65:1 (l. Pual); Baál nevével <mark class="motivumhely" title="a motívum helye: 1Kir 18:24">1Kir 18:24</mark>-25, <mark class="motivumhely" title="a motívum helye: 1Kir 18:26">26</mark>.
 
 <details>
-<summary>Qal 2.d (1 szakasz)</summary>
+<summary>Qal 2.d — későn, accusativus dei-vel (a teljes szakaszban 3 hivatkozás)</summary>
 
-- `Qal 2.d` — későn, accusativus dei-vel Ézs 43:22
+- Qal 2.d — későn, accusativus dei-vel Ézs 43:22 …
 
 </details>
 
-- **`Qal 3` — kihirdetni**
+- **Qal 3 — kihirdetni**
 
   > kihirdetni:
 
 <details>
-<summary>Qal 3.a (1 szakasz)</summary>
+<summary>Qal 3.a — a kihirdetett dolog tárgyesetével (a teljes szakaszban 23 hivatkozás)</summary>
 
-- `Qal 3.a` — kihirdetett dolog tárgyesetével
+- Qal 3.a — kihirdetett dolog tárgyesetével …
 
 </details>
 
-- **`Qal 3.b` — a nevet kihirdetni**
+- **Qal 3.b — a nevet kihirdetni**
 
-  > <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> שֵׁם <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>‎ 5Móz 32:3; Zsolt 99:6; így (korábban) <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> י ׳בְשֵׁם‎ **2Móz 33:19**; **34:5** (JE); vö. <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> בְּשֵׁם יַעֲקֹב Ézs 44:5 (de olv. יִקָּרֵא, Lo Che és a legtöbben).
+  > <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> שֵׁם <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>‎ 5Móz 32:3; Zsolt 99:6; így (korábban) <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> בְשֵׁם <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>‎ <mark class="motivumhely" title="a motívum helye: 2Móz 33:19">2Móz 33:19</mark>; <mark class="motivumhely" title="a motívum helye: 2Móz 34:5">34:5</mark> (<abbr class="rovidites" title="a jahvista és az elohista forrás együtt (a BDB forrásbesorolása)">JE</abbr>); vö. <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> בְּשֵׁם יַעֲקֹב Ézs 44:5 (de olv. יִקָּרֵא, Lo <abbr class="rovidites" title="T. K. Cheyne">Che</abbr> és a legtöbben).
 
 <details>
-<summary>Qal 3.c – Pu'al (30 szakasz)</summary>
+<summary>Qal 3.c – Pu'al (30 szakasz): abszolút használatban kihirdetést tenni · felolvasni, gyakran · olvasni, magában · olvasni, felolvasást hallgatni értelemben …</summary>
 
-- `Qal 3.c` — <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> עֲלֵי׳בֵּשׁ Zsolt 49:12
-- `Qal 3.d` — abszolút használatban kihirdetést tenni (néha + לֵאמֹר אָמַר,) Bír 7:3
-- `Qal 4.a` — felolvasni, gyakran בְּאָוְבֵי, ritkábban לפְנֵי, a tekercset, könyvet jelölő ב elöljáróva…
-- `Qal 4.b` — olvasni, magában, (ב) tekercsben, könyvben, 5Móz 17:19
-- `Qal 4.c` — olvasni, felolvasást hallgatni értelemben, 2Kir 22:16.
-- `Qal 5` — megidézni
-- `Qal 5.a` — ל + személy
-- `Qal 5.b` — אֶל + személy 2Móz 10:24
-- `Qal 5.c` — személy tárgyesetével 1Móz 41:8, 14
-- `Qal 5.d` — abszolút használatban hívni, megidézni Ámós 7:4 (+ a dolgot jelölő ל), Ézs 22:12 (ua.), 1S…
-- `Qal 5.e` — elhívni és megbízni, kinevezni, a személy tárgyesetével, Ézs 48:15
-- `Qal 5.f` — elhívni és felruházni (kiváltsággal) Ézs 51:2
-- `Qal 6` — hívni = nevezni
-- `Qal 6.a` — (korai és leggyakoribb használat) valakinek a nevét (שֵׁם) így és így nevezni, két tárgyese…
-- `Qal 6.b` — csak a megnevezés tárgyesetével, Ez 39:11.
-- `Qal 6.c` — személy vagy a hely tárgyesete + megnevező tárgyeset Hós 2:18
-- `Qal 6.d` — személy tárgyesete + mellékmondat Zsolt 89:27.
-- `Qal 6.e` — = nevet adni valaminek
-- `Qal 6.f` — בְּשֵׁם + ל szerkezettel Ézs 40:26, vö. 65:11 (אַחֵר שֵׁם), Zsolt 147:4 (שֵׁמוֺת), Ruth 4:17…
-- `Qal 6.g` — dolgot jelölő ל + עַלאשֵׁם szerkezettel 2Sám 18:16.
-- `Qal 6.h` — ב elöljáróval nevekkel nevezni
-- `Qal 6.i` — városokat (tárgyeset) בְּשֵׁם nevezni, azaz megnevezni őket, Józs 21:9
-- `Niph'al` — Niph`al perfectum 3. hímnemű egyes szám נִקְרָא Jer 4:20 és máshol,
-- `Niph'al 1` — egyes szám נִקְרֵאתִי Eszt 4:11 stb.
-- `Niph'al 2` — szenvedő
-- `Niph'al 2.a` — kihirdettetni (vö. Qal 3), שֵׁם <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>-ról Jer 44:26 (בְּפֶה eszközhatározó)
-- `Niph'al 2.b` — felolvastatni (vö. Qal 4)
-- `Niph'al 2.c` — megidéztetni (vö. Qal 5)
-- `Niph'al 2.d` — neveztetni (vö. Qal 6.)
-- `Pu'al` — Pu`al (Ezékiel és Ézs 2) perfectum 3. hímnemű egyes szám קֹרָא hívatni, alanya megnev. + s…
+- Qal 3.c — <abbr class="rovidites" title="a címszó: קָרָא (kárá)">ק׳</abbr> בְּשׁ׳ עֲלֵי (bes alé) Zsolt 49:12 …
+- Qal 3.d — abszolút használatban kihirdetést tenni (néha + אָמַר (ámar), לֵאמֹר (lémór)) Bír 7:3 …
+- Qal 4.a — felolvasni, gyakran בְּאָזְנֵי, ritkábban לפְנֵי, a tekercset, könyvet jelölő ב…
+- Qal 4.b — olvasni, magában, (ב) tekercsben, könyvben, 5Móz 17:19 …
+- Qal 4.c — olvasni, felolvasást hallgatni értelemben, 2Kir 22:16.
+- Qal 5 — megidézni …
+- Qal 5.a — ל + személy …
+- Qal 5.b — אֶל (el) + személy 2Móz 10:24 …
+- Qal 5.c — személy tárgyesetével 1Móz 41:8, 14 …
+- Qal 5.d — abszolút használatban hívni, megidézni Ámós 7:4 (+ a dolgot jelölő ל), Ézs 22:12 (ua.)…
+- Qal 5.e — elhívni és megbízni, kinevezni, a személy tárgyesetével, Ézs 48:15 …
+- Qal 5.f — elhívni és felruházni (kiváltsággal) Ézs 51:2 …
+- Qal 6 — hívni = nevezni
+- Qal 6.a — (korai és leggyakoribb használat) valakinek a nevét (שֵׁם) így és így nevezni…
+- Qal 6.b — csak a megnevezés tárgyesetével, Ez 39:11.
+- Qal 6.c — személy vagy a hely tárgyesete + megnevező tárgyeset Hós 2:15 (héber számozás: 2:18) …
+- Qal 6.d — személy tárgyesete + mellékmondat Zsolt 89:27.
+- Qal 6.e — = nevet adni valaminek …
+- Qal 6.f — בְּשֵׁם (besém) + ל szerkezettel Ézs 40:26, vö. 65:11 [helyesen 65:15] (שֵׁם אַחֵר (sém achér)), Zsolt 147:4…
+- Qal 6.g — dolgot jelölő ל + עַל־שֵׁם (al sém) szerkezettel 2Sám 18:18.
+- Qal 6.h — ב elöljáróval nevekkel nevezni …
+- Qal 6.i — városokat (tárgyeset) בְּשֵׁם nevezni, azaz megnevezni őket, Józs 21:9 …
+- Niph'al — perfectum 3. hímnemű egyes szám נִקְרָא (nikrá) Jer 4:20 és máshol…
+- Niph'al 1 — visszaható, מֵעִיר הַקֹּדֶשׁ נִק׳ (méír hakkódes nik) Ézs 48:2 …
+- Niph'al 2 — szenvedő …
+- Niph'al 2.a — kihirdettetni (vö. Qal 3), שֵׁם <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>-ról Jer 44:26 (בְּפֶה (befe) eszközhatározó) …
+- Niph'al 2.b — felolvastatni (vö. Qal 4) …
+- Niph'al 2.c — megidéztetni (vö. Qal 5) …
+- Niph'al 2.d — neveztetni (vö. Qal 6.) …
+- Pu'al — (Ezékiel és a második Ézsaiás) perfectum 3. hímnemű egyes szám קֹרָא (kórá) hívatni…
 
 </details>
 
-*ⓘ Kutatói megjegyzés: a szótár nem idézi: 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9 · 1Kir 18:25: a BDB a helyet nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”; `adat/bdb_vers_jelentes.tsv` sorszam 99); a tartomány nincs kibontva (DT382 (A)), ezért a hely nem BDB-példa.*
+*ⓘ Megjegyzés: 1Kir 18:25: a BDB a helyet nem önállóan idézi, hanem a Qal 2.c szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”); a lexikon a tartományt nem bontja versekre, ezért a hely nem BDB-példa.*
 
-*A teljes szócikk: [szónézet: /szo/H7121](/szo/H7121) · forrás: `konkordancia/BDB_teljes_unabridged.tsv`*
+*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/H7121) · forrás: a BDB-szótár*
 
-##### H8034 — שֵׁם (sém) · BDB
+</details>
 
-*Szótári gerinc (DT272): a szó jelentéstartománya a BDB tagolásában (`adat/bdb_szakaszok.tsv`), magyarul (`adat/bdb_szakasz_hu.tsv`). A motívumot hordozó szakaszok kibontva állnak, a többi összecsukva; a jel a BDB útvonalából készül. Kiemelve, felirat nélkül: a BDB saját példahelyei a motívum igehelyei közül (`adat/bdb_vers_jelentes.tsv`). A szótári blokk a szóról szól; a hely motívumbeli funkcióját az 1. szakasz táblázata adja.*
+<!-- APPARATUS-VÉGE: H7121 -->
 
-**BDB8776 · I. שֵׁם** *(a H8034 1. BDB-szócikke a 2-ből)*
+##### H8034 — שֵׁם (sém) · BDB-szótár
 
-**A szócikk feje (nyelvi háttér).** H8034. shem I. שֵׁם‎_864 hímnemű főnév 2Sám 7:9: név (a √ ismeretlen; Thes שׁמה, vö. Ba ZMG xli (1887), 635; Lag BN 160 ושׁם, arab bélyeg, jel, vö. RS K 213, 303 kk. Kö ii. 1. 104; késői héber = bibliai héber (különösen הַשֵּׁם = יהוה); föníciai שם Lzb 377; asszír šumu; szabeus סם Hom Chr 124; etióp arab , , , ; arámi שְׁמָא שֵׁם, továbbá שֻׁם שׁוּם, (Kö ii. 1. 512), , , óarámi, palmürai שם Lzb 377); — status absolutus <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>‎ 1Móz 6:4 és máshol; status constructus <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>‎ **12:8** és máshol, ritkán שֶׁם‎ 1Sám 8:2 és máshol; suffixummal שְׁמִי‎ 2Móz 3:15 és máshol, שִׁמְךָ‎ 1Móz 32:9 és máshol, שְׁמֶ֑ךָ‎ 1Kir 18:31 és máshol, stb.; többes szám שֵׁמוֺת (ritkán שֵׁמֹת‎) 1Móz 2:20 és máshol; status constructus שְׁמוֺת‎ 2Móz 6:16 és máshol, suffixummal שְׁמוֺתָם‎ 4Móz 13:4 és máshol, שְׁמוֺתָן Ez 23:4 (a versben kétszer); — név:
+**A jelentések rendje a BDB szerint**
+
+- *első szócikk*
+  - 1\. *(külön meghatározás nélkül)*
+  - 2\. *(külön meghatározás nélkül)*
+    - 2.a rendszerint személyé
+    - 2.b hírnév
+    - 2.c különösen mint ami az embernek egyfajta halál utáni életet ad, főként…
+  - **3.** név: Isten megjelölése
+  - **4.** név: hamis istenekről
+  - 5\. emlékjel, emlékmű
+- *önálló arámi szó*
+  - A szócikk egésze (nincs számozott jelentése) — név
+
+**A motívum helyein:** 1Móz 4:26, 12:8, 13:4, 21:33, 26:25 → első szócikk, 3. név: Isten megjelölése · 1Kir 18:26 → első szócikk, 4. név: hamis istenekről. A szótár nem idézi: 2Móz 33:19, 34:5, 2Kir 5:11, Zsolt 116:4, 116:13, 116:17, Jóel 2:32, Sof 3:9. Csak az 1Kir 18:24-25 verstartomány részeként idézi, az első szócikk 4. pontjánál (név: hamis istenekről): 1Kir 18:25. A szótár idézi a verset, de a motívum szavának jelentéspontja ebből nem azonosítható biztosan: 1Kir 18:24.
+
+<!-- APPARATUS-KEZDET: H8034 -->
 
 <details>
-<summary>1 – 2.c (4 szakasz)</summary>
+<summary>A szótári szócikk</summary>
 
-- `1` — folyóé 1Móz 2:11, 13, 14, állatoké 2:19
-- `2.a` — rendszerint személyé
-- `2.b` — = hírnév
-- `2.c` — különösen mint ami az embernek egyfajta halál utáni életet ad, főként a fiaiban, שְׁמִי הַז…
+**A BDB-szótár 8776. szócikke · I. שֵׁם** *(H8034)*
 
-</details>
-
-- **`3` — név: Isten megjelölése**
-
-  > név, mint Isten megjelölése, kifejezetten a <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>-é (különösen Jeremiásnál, Ezékielnél, Ézs 2, 3-nál, a Zsoltárokban): — először (a Hexateuchban) a <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">ק׳</abbr> ׳בְּשׁ <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> kifejezésben **1Móz 4:26** (J): valamivel hívni, azaz a <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> nevet használni az istentiszteletben, így **12:8**; **13:4**; **21:33**; **26:35** és máshol (l. קרא‎ 2c); ezért az istentisztelet helyéről שָׁם מאת־שְׁמִי אַוְּכִּיר אֲשֶׁר בְּכָל־הַמָּקוֺם‎ 2Móz 20:24 (Gi 20:21); שָׁם אֶת־שְׁמוֺ [לְשַׁכֵּן] לָשׂוּם‎ 5Móz 12:5, 11 és máshol; בָּנָה בַּיִת לִשְׁמִי‎ 2Sám 7:13 + gyakran; a nép eljön ׳לְשׁ <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> Józs 9:9 (R D), így לְמֵעַן <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>‎ 1Kir 8:41 2Krón 6:32; Ézs 60:9; keresik Zsolt 83:17; ׳בְּשׁ <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>-val esküdni 1Sám 20:42; 5Móz 6:13; 10:20; 3Móz 19:12, vö. (לַשָּׁוְא‎) 2Móz 20:7 (a versben kétszer)=5Móz 5:11 (a versben kétszer); ׳תָּפַשׁ <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> Péld 30:9; נִקְרָא שְׁמִיעַל stb. a tulajdonjog jeleként (vö. 2a), Jer 7:10 és máshol ; = hírneve, dicsősége, לוֺ עָשָׁה-val, l. 1b (1), vö. Józs 7:9; ׳בְּשׁ <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>, azaz mint az ő képviselője 2Móz 5:23 (J), 1Sám 17:45; 5Móz 10:8; 2Sám 6:18; 2Kir 2:24 és máshol (l. a 2a végét); különösen mint ami a <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> (kinyilatkoztatott) jellemét testesíti meg: <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> שְׁמוֺ Ámós 5:8; 9:6; Jer 33:2, לְעֹלָם שְּׁמִי וֶה‎ 2Móz 3:15 (E; || זֵכֶר; alaphely), 6:3 (P); <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> שְׁמוֺ׳(א עְבָאוֺת ) Ámós 4:13; 5:27; Jer 10:16; 46:18, Jeremiásnál összesen 10-szer, Ézs 2, <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> קַנָּא שְׁמוֺ‎ 2Móz 34:14 (J; vö. 20:5; Náh 1:2), קָדוֺשׁ <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> Ézs 57:15, <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> [וֺ] קָדְשִׁי Ámós 2:7; Ez 39:7; 43:7; Zsolt 103:1 + gyakran; ezért a megismerés tárgya Ézs 52:6; Jer 48:17, שְׁמֶ֑ךָ יֹדְעֵי Zsolt 9:11 (|| דֹּרְשֶׁיךָ), a szereteté Ézs 56:5, אֹהֲבֵי <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> Zsolt 5:12; Zsolt 69:37; 119:132, a félelemé 61:6, különösen a dicséreté stb. (בֵּרַח הוֺדָה, הִןכִּיר, חִלֵּל, stb.): אֲוַמֵּר לְשִׁמְךָ‎ 2Sám 22:50 (|| אוֺדְךָ, és így igen gyakran || <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>) = Zsolt 18:50, vö. 1Krón 16:10; 29:13; Zsolt 45:18; Ézs 26:13; 1Kir 8:33, 35 2Krón 6:24, 26; Zsolt 8:2; Zsolt 8:10 és máshol; ׳חָבוּלי שְׁמוֺ כְּבוֺד‎ 29:2; 96:8, és sok más kapcsolat; ellentéte חִלֵּל אֶת־שׁ׳ <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr>‎ 3Móz 18:21 és máshol, נקב <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>‎ 24:16, שׁ ׳נִאֵץ Zsolt 74:10; 74:18 stb.; הַשּׁ׳ הַנִּכְבָּד וְהַנּוֺרָא‎ 5Móz 28:58, vö. Neh 1:11; לְמַעַן שִׁמְךָ a <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr>-hoz intézett kérésekben, hogy jelleme szerint cselekedjék Jer 14:7, 21; Ez 20:9, 14; Ézs 48:9; 66:5; Zsolt 25:11; 31:4 és máshol; a <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> hatalmas cselekvő, בְּשִׁמְךָ הוֺשִׁיעֵנִי‎ 54:3 (|| בִּגְבוּרָֽתְךָ), vö. 124:8; a <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> י-ról ׳מַלְאַךָ ezt mondja: שְׁמִי בְּקִרְבּוֺ‎ 2Móz 23:21 (E); a הַשֵּׁם a 3Móz 24:11-ben valószínűleg írnoki helyettesítés a <abbr class="rovidites" title="יְהוָה (JHVH), az Úr">י׳</abbr> szó helyett (amelyet már kezdtek kimondhatatlannak tartani, különösen וַיִקֹּב-val, vö. Gei Urschr.273 k. Di Dr-Wh Baen); e használat fejlődéséről és a ׳הַשּׁ megszemélyesített vagy hiposztázisként való zsidó használatáról l. Levy NHWB a címszónál, Jastr s.see — a קָרוֺב שְׁמֶ֑ךָ a Zsolt 75:2-ben feltűnő, de kétséges, < ᵐ5 Dy Che Gr Hup-Now שׁ ׳קֹרְאֵי, Du בִשׁ ׳קָרָנוּ (= קָרָאנוּ).
-
-- **`4` — név: hamis istenekről**
-
-  > hamis istenekről: használata tilos 2Móz 23:13 (E), Józs 23:7 (R D), vö. Hós 2:19; Zsolt 16:4; בְּשֵׁם אלהים אחרים szólni 5Móz 18:20; קָרָא בְשׁ׳ <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr>‎ **1Kir 18:24**-25, **26**; יֵלְכוּ בְשׁ׳ <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr> Mik 4:5.
+**A szócikk nyelvi bevezetője.** I. שֵׁם hímnemű főnév 2Sám 7:9: név (a √ ismeretlen; <abbr class="rovidites" title="W. Gesenius: Thesaurus">Thes</abbr> שׁמה, vö. Ba ZMG xli (1887), 635; <abbr class="rovidites" title="P. de Lagarde">Lag</abbr> BN 160 ושׁם, arab […] bélyeg, jel, vö. <abbr class="rovidites" title="W. Robertson Smith">RS</abbr> K 213, 303 kk. <abbr class="rovidites" title="E. König">Kö</abbr> ii. 1. 104; késői héber = bibliai héber (különösen הַשֵּׁם = יהוה); föníciai שם Lzb 377; asszír šumu; szabeus סם Hom Chr 124; etióp […] arab […]; arámi שֵׁם, שְׁמָא, továbbá שׁוּם, שֻׁם (<abbr class="rovidites" title="E. König">Kö</abbr> ii. 1. 512), […], […], óarámi, palmürai שם Lzb 377); — <abbr class="rovidites" title="a főnév önálló alakja (nem birtokos szerkezetben)">status absolutus</abbr> <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>‎ 1Móz 6:4 és máshol; <abbr class="rovidites" title="a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja">status constructus</abbr> <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>‎ <mark class="motivumhely" title="a motívum helye: 1Móz 12:8">12:8</mark> és máshol, ritkán שֶׁם‎ 1Sám 8:2 és máshol; suffixummal שְׁמִי‎ 2Móz 3:15 és máshol, שִׁמְךָ‎ 1Móz 32:8 (héber számozás: 32:9) [helyesen 32:28; a héber számozásban 32:29] és máshol, שְׁמֶ֑ךָ‎ 1Kir 18:31 és máshol, stb.; többes szám שֵׁמוֺת (ritkán שֵׁמֹת‎) 1Móz 2:20 és máshol; <abbr class="rovidites" title="a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja">status constructus</abbr> שְׁמוֺת‎ 2Móz 6:16 és máshol, suffixummal שְׁמוֺתָם‎ 4Móz 13:5 (héber számozás: 13:4) és máshol, שְׁמוֺתָן Ez 23:4 (a versben kétszer); — név:
 
 <details>
-<summary>5 (1 szakasz)</summary>
+<summary>1. – 2.c (4 szakasz): rendszerint személyé · hírnév · különösen mint ami az embernek egyfajta halál utáni életet ad, főként…</summary>
 
-- `5` — = emlékjel, emlékmű Ézs 55:13 (|| אוֺת; így Che Du > = hírnév Di-Kit), וגו מִבָּנִים ׳טוֺב… *(kutatói jelölés: a szakaszhatár horgonnyal illesztve, ellenőrzendő)*
+- 1 — folyóé 1Móz 2:11, 13, 14, állatoké 2:19 …
+- 2.a — rendszerint személyé …
+- 2.b — = hírnév …
+- 2.c — különösen mint ami az embernek egyfajta halál utáni életet ad, főként a fiaiban, אֵין־לִי (én lí)…
 
 </details>
 
-**BDB9963 · שֻׁם (sum) · arámi** *(a H8034 2. BDB-szócikke a 2-ből)*
+- **3 — név: Isten megjelölése**
 
-**A szócikk feje (nyelvi háttér).** שֻׁם hímnemű főnév: név (l. bibliai héber שֵׁם); — status constructus <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> Ezsd 5:1 és máshol; suffixummal שְׁמֵהּ Dán 2:20 és máshol; többes szám, status constructus שְׁמָהָת Ezsd 5:4, suffixummal תְהֹם‎- 5:10; — név, istenségé: Dán 2:20; 4:5; Ezsd 5:1; 6:12; emberé: Dán 2:26; 4:15; 4:16; 5:12 (mind Dániel), Ezsd 5:4, 10 (a versben kétszer), továbbá 5:14, amihez vö. S-C K 4, 5, s k., 12 k.
+  > név, mint Isten megjelölése, kifejezetten a <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>-é (különösen Jeremiásnál, Ezékielnél, a második és a harmadik Ézsaiásnál, a Zsoltárokban): — először (a Hexateuchban) a <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">ק׳</abbr> בְּשׁ׳ <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> kifejezésben <mark class="motivumhely" title="a motívum helye: 1Móz 4:26">1Móz 4:26</mark> (<abbr class="rovidites" title="jahvista forrás (a BDB forrásbesorolása a dokumentum-hipotézis szerint)">J</abbr>): valamivel hívni, azaz a <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> nevet használni az istentiszteletben, így <mark class="motivumhely" title="a motívum helye: 1Móz 12:8">12:8</mark>; <mark class="motivumhely" title="a motívum helye: 1Móz 13:4">13:4</mark>; <mark class="motivumhely" title="a motívum helye: 1Móz 21:33">21:33</mark>; <mark class="motivumhely" title="a motívum helye: 1Móz 26:25">26:25</mark> és máshol (l. קרא‎ 2c); ezért az istentisztelet helyéről בְּכָל־הַמָּקוֺם אֲשֶׁר אַזְכִּיר אֶת־שְׁמִי שָׁם‎ 2Móz 20:24 (Gi 20:21); אֶת־שְׁמוֺ שָׁם [לְשַׁכֵּן] לָשׂוּם‎ 5Móz 12:5, 11 és máshol; בָּנָה בַּיִת לִשְׁמִי‎ 2Sám 7:13 + gyakran; a nép eljön לְשׁ׳ <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> Józs 9:9 (R D), így לְמַעַן <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>‎ 1Kir 8:41 2Krón 6:32; Ézs 60:9; keresik Zsolt 83:17; בְּשׁ׳ <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>-val esküdni 1Sám 20:42; 5Móz 6:13; 10:20; 3Móz 19:12, vö. (לַשָּׁוְא‎) 2Móz 20:7 (a versben kétszer)=5Móz 5:11 (a versben kétszer); תָּפַשׂ <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> Péld 30:9; נִקְרָא שְׁמִי עַל־ stb. a tulajdonjog jeleként (vö. 2a), Jer 7:10 és máshol; = hírneve, dicsősége, עָשָׂה לוֺ-val, l. 1b (1), vö. Józs 7:9; בְּשׁ׳ <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>, azaz mint az ő képviselője 2Móz 5:23 (<abbr class="rovidites" title="jahvista forrás (a BDB forrásbesorolása a dokumentum-hipotézis szerint)">J</abbr>), 1Sám 17:45; 5Móz 10:8; 2Sám 6:18; 2Kir 2:24 és máshol (l. a 2a végét); különösen mint ami a <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> (kinyilatkoztatott) jellemét testesíti meg: <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> שְׁמוֺ Ámós 5:8; 9:6; Jer 33:2, זֶה שְּׁמִי לְעֹלָם‎ 2Móz 3:15 (E; <abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll">||</abbr> זֵכֶר; alaphely), 6:3 (<abbr class="rovidites" title="P: a papi irat, Mózes öt könyvének egyik feltételezett forrásrétege a bibliakritikában">P</abbr>); <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> (<abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr>) צְבָאוֺת שְׁמוֺ Ámós 4:13; 5:27; Jer 10:16; 46:18, Jeremiásnál összesen 10-szer, a második Ézsaiás, <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> קַנָּא שְׁמוֺ‎ 2Móz 34:14 (J; vö. 20:5; Náh 1:2), קָדוֺשׁ <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> Ézs 57:15, <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> קָדְשִׁי[וֺ] Ámós 2:7; Ez 39:7; 43:7; Zsolt 103:1 + gyakran; ezért a megismerés tárgya Ézs 52:6; Jer 48:17, יֹדְעֵי שְׁמֶ֑ךָ Zsolt 9:11 (<abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll">||</abbr> דֹּרְשֶׁיךָ), a szereteté Ézs 56:6, אֹהֲבֵי <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> Zsolt 5:12; Zsolt 69:37; 119:132, a félelemé 61:6, különösen a dicséreté stb. (הִלֵּל, הִזְכִּיר, הוֺדָה, בֵּרַךְ, stb.): לְשִׁמְךָ אֲזַמֵּר‎ 2Sám 22:50 (<abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll">||</abbr> אוֺדְךָ, és így igen gyakran <abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll">||</abbr> <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>) = Zsolt 18:50, vö. 1Krón 16:10; 29:13; Zsolt 45:18; Ézs 26:13; 1Kir 8:33, 35 2Krón 6:24, 26; Zsolt 8:2; Zsolt 8:10 és máshol; הָבוּ לי׳ כְּבוֺד שְׁמוֺ‎ 29:2; 96:8, és sok más kapcsolat; ellentéte חִלֵּל אֶת־שׁ׳ <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr>‎ 3Móz 18:21 és máshol, נקב <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>‎ 24:16, נִאֵץ <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> Zsolt 74:10; 74:18 stb.; הַשּׁ׳ הַנִּכְבָּד וְהַנּוֺרָא‎ 5Móz 28:58, vö. Neh 1:11; לְמַעַן שִׁמְךָ a <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>-hoz intézett kérésekben, hogy jelleme szerint cselekedjék Jer 14:7, 21; Ez 20:9, 14; Ézs 48:9; 66:5; Zsolt 25:11; 31:4 és máshol; a <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr> <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> hatalmas cselekvő, בְּשִׁמְךָ הוֺשִׁיעֵנִי‎ 54:3 (<abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll">||</abbr> בִּגְבוּרָֽתְךָ), vö. 124:8; a מַלְאַךְ <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr>-ról <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> ezt mondja: שְׁמִי בְּקִרְבּוֺ‎ 2Móz 23:21 (<abbr class="rovidites" title="elohista forrás (a BDB forrásbesorolása a dokumentum-hipotézis szerint)">E</abbr>); a הַשֵּׁם a 3Móz 24:11-ben valószínűleg írnoki helyettesítés a <abbr class="rovidites" title="יְהוָה (Jahve), az Úr">י׳</abbr> szó helyett (amelyet már kezdtek kimondhatatlannak tartani, különösen וַיִקֹּב-val, vö. Gei Urschr.273 k. <abbr class="rovidites" title="A. Dillmann">Di</abbr> <abbr class="rovidites" title="S. R. Driver">Dr</abbr>-Wh Baen); e használat fejlődéséről és a הַשּׁ׳ megszemélyesített vagy hiposztázisként való zsidó használatáról l. Levy NHWB a címszónál, <abbr class="rovidites" title="Marcus Jastrow: Dictionary of the Targumim, Talmud stb.; továbbá ifj. Morris Jastrow (a BDB rövidítésjegyzéke szerint)">Jastr</abbr> a címszónál — a קָרוֺב שְׁמֶ֑ךָ a Zsolt 75:2-ben feltűnő, de kétséges, < ᵐ5 <abbr class="rovidites" title="J. Dyserinck (a BDB rövidítésjegyzéke szerint)">Dy</abbr> <abbr class="rovidites" title="T. K. Cheyne">Che</abbr> <abbr class="rovidites" title="H. Graetz">Gr</abbr> <abbr class="rovidites" title="H. Hupfeld">Hup</abbr>-<abbr class="rovidites" title="W. Nowack">Now</abbr> קֹרְאֵי <abbr class="rovidites" title="a címszó: שֵׁם (sém)">שׁ׳</abbr>, <abbr class="rovidites" title="B. Duhm">Du</abbr> קָרָנוּ בִשׁ׳ (= קָרָאנוּ).
 
-*ⓘ Kutatói megjegyzés: a szótár nem idézi: 2Móz 33:19, 2Móz 34:5, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9 · 1Kir 18:25: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”; `adat/bdb_vers_jelentes.tsv` sorszam 208); a tartomány nincs kibontva (DT382 (A)), ezért a hely nem BDB-példa.*
+- **4 — név: hamis istenekről**
 
-*A teljes szócikk: [szónézet: /szo/H8034](/szo/H8034) · forrás: `konkordancia/BDB_teljes_unabridged.tsv`*
+  > hamis istenekről: használata tilos 2Móz 23:13 (<abbr class="rovidites" title="elohista forrás (a BDB forrásbesorolása a dokumentum-hipotézis szerint)">E</abbr>), Józs 23:7 (R D), vö. Hós 2:16 (héber számozás: 2:19); Zsolt 16:4; בְּשֵׁם אלהים אחרים szólni 5Móz 18:20; קָרָא בְשׁ׳ <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr>‎ <mark class="motivumhely" title="a motívum helye: 1Kir 18:24">1Kir 18:24</mark>-25, <mark class="motivumhely" title="a motívum helye: 1Kir 18:26">26</mark>; יֵלְכוּ בְשׁ׳ <abbr class="rovidites" title="a BDB rövidítése; a feloldás a szócikk szövegéből derül ki">א׳</abbr> Mik 4:5.
 
-#### 3. Teológiai szócikk
+<details>
+<summary>5. — emlékjel, emlékmű (a teljes szakaszban 2 hivatkozás)</summary>
 
-Teológiai szócikk a szóról (mit jelent a bibliai gondolkodásban), vagy a hivatkozás arra, ahol olvasható.<!-- olvasói -->
+- 5 — = emlékjel, emlékmű Ézs 55:13 (<abbr class="rovidites" title="párhuzamban áll vele: a vers másik felében vagy a szomszédos mondatban ezzel a szóval rokon értelmű kifejezés áll">||</abbr> אוֺת (ót); így <abbr class="rovidites" title="T. K. Cheyne">Che</abbr> <abbr class="rovidites" title="B. Duhm">Du</abbr> > = hírnév <abbr class="rovidites" title="A. Dillmann">Di</abbr>-<abbr class="rovidites" title="R. Kittel">Kit</abbr>), יָד וָשֵׁם טוֺב (jád vásém tóv)…
 
-**H7121** · **TWOT:** 2063
+</details>
 
-**H7121** · tW: `kt/call-speakloudly`, `kt/call-toname`, `kt/call-tosummon`, `other/cry`, `other/declare`, `other/praise`, `other/preach`, `other/renown` — a szócikkek szövege a szónézetben: [szónézet: /szo/H7121](/szo/H7121) · forrás: `konkordancia/tW_szocikkek.tsv`
+**A BDB-szótár 9963. szócikke · שֻׁם (sum) · arámi** *(önálló arámi szó)*
 
-**H8034** · **TWOT:** 2405
+**A szócikk nyelvi bevezetője.** שֻׁם hímnemű főnév: név (l. bibliai héber שֵׁם); — <abbr class="rovidites" title="a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja">status constructus</abbr> <abbr class="rovidites" title="a címszó: שֻׁם">שׁ׳</abbr> Ezsd 5:1 és máshol; suffixummal שְׁמֵהּ Dán 2:20 és máshol; többes szám, <abbr class="rovidites" title="a főnév kötött alakja, birtokos szerkezetben a birtokolt szó alakja">status constructus</abbr> שְׁמָהָת Ezsd 5:4, suffixummal תְהֹם‎- 5:10; — név, istenségé: Dán 2:20; 4:5; Ezsd 5:1; 6:12; emberé: Dán 2:26; 4:5; 4:16; 5:12 (mind Dániel), Ezsd 5:4, 10 (a versben kétszer), továbbá 5:14, amihez vö. S-C K 4, 5, s k., 12 k.
 
-**H8034** · tW: `kt/pray`, `other/renown`, `other/report` — a szócikkek szövege a szónézetben: [szónézet: /szo/H8034](/szo/H8034) · forrás: `konkordancia/tW_szocikkek.tsv`
+*ⓘ Megjegyzés: 1Kir 18:25: a BDB a helyet nem önállóan idézi, hanem a 4. szakaszban az 1Kir 18:24–25 verstartomány belsejében (a BDB-ben: „1Kin 18:24-25”); a lexikon a tartományt nem bontja versekre, ezért a hely nem BDB-példa.*
 
-#### 4. Jelentésszerkezet, szemantikai mező
+*A teljes szócikk és a szó további előfordulásai: [szó-lap](/szo/H8034) · forrás: a BDB-szótár*
+
+</details>
+
+<!-- APPARATUS-VÉGE: H8034 -->
+
+<a id="szotari-heber-3"></a>
+
+#### 4.H3. Teológiai szócikk
+
+A héber szavakhoz kapcsolódó teológiai szócikkek magyar címei és a Theological Wordbook of the Old Testament szócikkszámai következnek. A szócikkek szövegét ez a szócikk nem idézi, csak a számukat adja meg. Felhasználási feltétel: CC BY-SA 4.0.<!-- olvasói -->
+
+**קָרָא (kárá)** — kapcsolódó szócikkek: *hív, hívott, kiált, kiáltott* · *nevez, elnevez* · *hív, elhív, magához hív* · *kiált, felkiált, jajkiáltás* · *kijelent, hirdet, bejelent* · *dicsér, dicsért, dicséretre méltó* · *prédikál, igehirdetés, igehirdető, hirdet, kihirdetés* · *hírnév, híres, neves* · A Theological Wordbook of the Old Testament szócikkszáma: 2063. · [szó-lap](/szo/H7121)
+
+**שֵׁם (sém)** — kapcsolódó szócikkek: *imádkozik, imádság* · *hírnév, híres, neves* · *hír, hírül adott, elmond, hírnév* · A Theological Wordbook of the Old Testament szócikkszáma: 2405. · [szó-lap](/szo/H8034)
+
+<a id="szotari-heber-4"></a>
+
+#### 4.H4. Jelentésszerkezet, szemantikai mező
 
 A szó helye a jelentéstani mezők rendszerében: milyen rokon jelentésű szavakkal tartozik egy csoportba.<!-- olvasói -->
 
-**H7121** · **Szemantikai domén:** 002001002012 Great, 002002001012 Move, 002002001016 Search, 002002001017 Space, 002002003003 Happen, 002003002002 Associate, 002003002009 Dissociate, 002003002015 Meet, 002003002022 Serve, 002003003011 Engage, 002004001009005 Shout, 002004002007 Know, 002004002010 Name
+**קָרָא (kárá)** · **Jelentésköre:** Nagy; Mozgás; Keresés; Tér; Történés; Társulás; Elkülönülés; Találkozás; Szolgálat; Belefogás; Kiáltás; Tudás; Név
 
-**H8034** · **Szemantikai domén:** 002003002007 Control, 002004002007 Know, 002004002010 Name, 003001007 Names of People, 003001016 Self
+**שֵׁם (sém)** · **Jelentésköre:** Uralom; Tudás; Név; Személynevek; Önmaga
 
-#### 5. Tömör jelentés, előfordulás
+<a id="szotari-heber-6"></a>
 
-A szó jelentései tömören, vagy a hivatkozás arra, ahol a jelentések teljes listája olvasható.<!-- olvasói -->
+#### 4.H5. LXX-híd
 
-**H7121** · az UBS DBH jelentései a szónézetben: [szónézet: /szo/H7121](/szo/H7121) · forrás: `konkordancia/UBS_DBH_jelentesek.tsv`
+A Septuaginta és az Újszövetség szóhasználatának kapcsolata egy szónál (a קָרָא (kárá)) erős; a versenkénti összevetés és az arányok: [5. A Septuaginta görög megfelelői](#5-a-septuaginta-görög-megfelelői).<!-- olvasói -->
 
-**H8034** · az UBS DBH jelentései a szónézetben: [szónézet: /szo/H8034](/szo/H8034) · forrás: `konkordancia/UBS_DBH_jelentesek.tsv`
+A קָרָא (kárá) a motívum 16 ószövetségi versében áll; a görög fordításban 13 versben ugyanaz a görög szó áll, mint az Újszövetségben; 2 versben ugyanannak a szócsaládnak egy másik tagja áll; 1 versben a szónak nincs görög megfelelője.
 
-#### 6. LXX-híd
+A שֵׁם (sém) a motívum 16 ószövetségi versében áll; a motívum újszövetségi szava nem ennek a párja. A 16 ószövetségi helyből 15-ben az ὄνομα (onoma) áll.
 
-A motívum 16 ószövetségi helyéből 13 helyen a görög fordítás (Septuaginta) ugyanazt a szót használja (epikaleó), mint az Újszövetség; 2 helyen mást, 1 helyen a görögből hiányzik. **Következtetés:** a görög Ószövetség a legtöbb helyen (81%) ugyanazzal a szóval adja vissza a motívumot, ezért az újszövetségi helyek nyelvileg is közvetlenül visszakapcsolódnak az ószövetségiekhez.<!-- olvasói -->
+*Mely görög szavak szerepelnek leggyakrabban ugyanabban a versben a héber szóval, a szavak általános gyakoriságához mérve? Az együtt szereplés nem jelenti feltétlenül, hogy a görög szó éppen a héber szó fordítása.*
 
-*Hivatkozás: l. a 3. szakaszt (LXX-fordítói döntések).*
+**קָרָא (kárá)**<sup class="strong" title="H7121">H7121</sup>: a Septuaginta 680 versében szerepel, és mindegyikben található számításba vett görög szó. A legerősebben társuló szavak: καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>): 346 vers; ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>): 108 vers; ὄνομα ([onoma](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup>): 193 vers; ἀναγινώσκω ([anaginószkó](/szo/G0314)<sup class="strong" title="G0314 · olvasni">G0314</sup>): 36 vers; βοάω ([boaó](/szo/G0994)<sup class="strong" title="G0994 · kiáltani">G0994</sup>): 38 vers; λέγω ([legó](/szo/G3004)<sup class="strong" title="G3004 · mondani">G3004</sup>): 267 vers; ἐπονομάζω ([eponomadzó](/szo/G2028)<sup class="strong" title="G2028 · nevezni">G2028</sup>): 29 vers; κράζω ([kradzó](/szo/G2896)<sup class="strong" title="G2896 · kiáltozni">G2896</sup>): 31 vers; τίκτω ([tiktó](/szo/G5088)<sup class="strong" title="G5088 · szülni">G5088</sup>): 32 vers; εἰσακούω ([eiszakúó](/szo/G1522)<sup class="strong" title="G1522 · meghallgatni">G1522</sup>): 29 vers.
 
-**H7121 — קָרָא (kárá)** · a motívum 16 ószövetségi versében, ahol ez a szó áll, a görög szöveg a motívum görög szavát (G1941) használja-e: egyező 13 · eltérő 2 · görögből hiányzik 1 — versenként: [3. LXX-fordítói döntések](#3-lxx-fordítói-döntések)
+**שֵׁם (sém)**<sup class="strong" title="H8034">H8034</sup>: a Septuaginta 764 versében szerepel, és mindegyikben található számításba vett görög szó. A legerősebben társuló szavak: ὄνομα ([onoma](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup>): 721 vers; καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>): 116 vers; ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>): 67 vers; τίκτω ([tiktó](/szo/G5088)<sup class="strong" title="G5088 · szülni">G5088</sup>): 42 vers; ἐκεῖ ([ekei](/szo/G1563)<sup class="strong" title="G1563 · ott">G1563</sup>): 60 vers; υἱός ([ühiosz](/szo/G5207)<sup class="strong" title="G5207 · fia">G5207</sup>): 185 vers; οἶκος ([oikosz](/szo/G3624)<sup class="strong" title="G3624 · ház: otthon">G3624</sup>): 99 vers; οἰκοδομέω ([oikodomeó](/szo/G3618)<sup class="strong" title="G3618 · építeni">G3618</sup>): 46 vers; κύριος ([küriosz](/szo/G2962)<sup class="strong" title="G2962 · úr: Isten">G2962</sup>): 294 vers; θυγάτηρ ([thügatér](/szo/G2364)<sup class="strong" title="G2364 · leány">G2364</sup>): 47 vers.
 
-**H8034 — שֵׁם (sém)** · a motívum 16 ószövetségi versében, ahol ez a szó áll, a görög szöveg a motívum görög szavát (G1941) használja-e: egyező 13 · eltérő 2 · görögből hiányzik 1 — versenként: [3. LXX-fordítói döntések](#3-lxx-fordítói-döntések)
+*Forrás: a Septuaginta szövege; a névelőket, kötőszókat és más nyelvtani szavakat a számítás nem veszi figyelembe.*<!-- eredeti: *Proveniencia (a tábla soraiból): scope=LXX_OS-versszint | forras=LXX_OS/*.tsv+grammatikai_strongok.tsv | ts=2026-10-11T12:00Z* -->
 
-*Versszintű együtt-előfordulás, nem szóillesztés (a token összes ÓSZ-i helye, a grammatikai szavak szűrésével; nem LXX-fordítói döntés):*
+<a id="szotari-heber-7"></a>
 
-**H7121** · 680 vers a Septuagintában (ebből 680 vers görög tartalmi szóval); leggyakoribb görög társak: καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>): 346 vers; λέγω ([legó](/szo/G3004)<sup class="strong" title="G3004 · mondani">G3004</sup>): 267 vers; κύριος ([küriosz](/szo/G2962)<sup class="strong" title="G2962 · úr: Isten">G2962</sup>): 236 vers; ὄνομα ([onoma](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup>): 193 vers; εἰμί ([eimi](/szo/G1510)<sup class="strong" title="G1510 · lenni">G1510</sup>): 129 vers; πᾶς ([pasz](/szo/G3956)<sup class="strong" title="G3956 · minden">G3956</sup>): 129 vers; θεός ([theosz](/szo/G2316)<sup class="strong" title="G2316 · Isten">G2316</sup>): 127 vers; ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>): 108 vers; υἱός ([ühiosz](/szo/G5207)<sup class="strong" title="G5207 · fia">G5207</sup>): 98 vers; ἡμέρα ([hémera](/szo/G2250)<sup class="strong" title="G2250 · nap">G2250</sup>): 84 vers
+#### 4.H6. Megfelelők a másik nyelven
 
-**H8034** · 764 vers a Septuagintában (ebből 764 vers görög tartalmi szóval); leggyakoribb görög társak: ὄνομα ([onoma](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup>): 721 vers; κύριος ([küriosz](/szo/G2962)<sup class="strong" title="G2962 · úr: Isten">G2962</sup>): 294 vers; υἱός ([ühiosz](/szo/G5207)<sup class="strong" title="G5207 · fia">G5207</sup>): 185 vers; εἰμί ([eimi](/szo/G1510)<sup class="strong" title="G1510 · lenni">G1510</sup>): 180 vers; λέγω ([legó](/szo/G3004)<sup class="strong" title="G3004 · mondani">G3004</sup>): 171 vers; θεός ([theosz](/szo/G2316)<sup class="strong" title="G2316 · Isten">G2316</sup>): 138 vers; πᾶς ([pasz](/szo/G3956)<sup class="strong" title="G3956 · minden">G3956</sup>): 128 vers; καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>): 116 vers; οἶκος ([oikosz](/szo/G3624)<sup class="strong" title="G3624 · ház: otthon">G3624</sup>): 99 vers; γῆ ([gé](/szo/G1093)<sup class="strong" title="G1093 · föld: bolygó">G1093</sup>): 87 vers
+A görög Biblia a héber szavakat görög szavakkal adja vissza. Ha ez a görög szó ugyanaz, amely az Újszövetségben áll, a két rész szó szerint is összekapcsolódik. A קָרָא (kárá) ilyen: a kétnyelvű szótár szerint görögül ἐπικαλέω (epikaleó), és az Újszövetség is ezzel a szóval beszél (ApCsel 2:21, ApCsel 22:16, Róm 10:13, 1Kor 1:2). A többi szó szótári görög megfelelője nem tartozik a motívum újszövetségi szavai közé.<!-- olvasói -->
 
-*Proveniencia (a tábla soraiból): scope=LXX_OS-versszint | forras=LXX_OS/*.tsv+grammatikai_strongok.tsv | ts=2026-10-11T12:00Z*
+**H7121 — קָרָא (kárá)** · A Strong-féle bővített szólista görög megfelelői (49):
 
-#### 7. Megfelelők a másik nyelven
-
-A kétnyelvű szótár (SECE) a kárá szónak 49 megfelelőjét adja a másik bibliai nyelven; köztük van a motívum saját szava, az epikaleó. **Következtetés:** a szótár is megerősíti, hogy a két szó egymás párja. A kétnyelvű szótár (SECE) a sém szónak 6 megfelelőjét adja a másik bibliai nyelven; a motívum másik nyelvű szava nincs köztük. **Következtetés:** a szókapcsolatban nem ez a szó, hanem a kárá felel meg a másik nyelv szavának.<!-- olvasói -->
-
-**H7121 — קָרָא (kárá)** · SECE — görög megfelelők (49):
-
-| Szó | Kiejtés | Strong | Rövid jelentés |
+| Szó | Kiejtés | Strong-szám | Rövid jelentés |
 |---|---|---|---|
 | ἄγω | agó | G0071 | hozni |
 | ἀναβοάω | anaboaó | G0310 | kiáltani |
@@ -899,7 +930,7 @@ A kétnyelvű szótár (SECE) a kárá szónak 49 megfelelőjét adja a másik b
 | ἐναντίον | enantion | G1726 | szemben |
 | ἐναντίος | enantiosz | G1727 | ellenséges |
 | ἐπάγω | epagó | G1863 | ráhozni |
-| **ἐπικαλέομαι** *(a motívum szava)* | epikaleomai | G1941 | hívni (segítségül)/nevezni |
+| **ἐπικαλέω** *(a motívum szava)* | epikaleó | G1941 | hívni (segítségül)/nevezni |
 | ἐπιλαμβάνομαι | epilambanomai | G1949 | elkapni |
 | ἐπονομάζω | eponomadzó | G2028 | nevezni |
 | καλέω | kaleó | G2564 | hívni |
@@ -920,16 +951,16 @@ A kétnyelvű szótár (SECE) a kárá szónak 49 megfelelőjét adja a másik b
 | παρακαλέω | parakaleó | G3870 | kérni/vigasztalni |
 | περιποιέομαι | peripoieomai | G4046 | nyerni |
 | προσκαλέομαι | proszkaleomai | G4341 | magához hívni |
-| ῥήγνυμι | rhégnümi | G4486 | erőszakosan ledobni |
+| ῥήγνυμι | rhégnümi | G4486 | szétszakítani, széttörni; ledobni |
 | συμβαίνω | szümbainó | G4819 | megtörténni |
 | συναντάω | szünantaó | G4876 | találkozni |
 | σχίζω | szkhidzó | G4977 | hasítani |
 | ὑπάντησις | hüpantészisz | G5222 | találkozás |
 | φωνέω | fóneó | G5455 | hívni |
 
-**H8034 — שֵׁם (sém)** · SECE — görög megfelelők (6):
+**H8034 — שֵׁם (sém)** · A Strong-féle bővített szólista görög megfelelői (6):
 
-| Szó | Kiejtés | Strong | Rövid jelentés |
+| Szó | Kiejtés | Strong-szám | Rövid jelentés |
 |---|---|---|---|
 | θρόνος | thronosz | G2362 | trón |
 | καλέω | kaleó | G2564 | hívni |
@@ -938,478 +969,341 @@ A kétnyelvű szótár (SECE) a kárá szónak 49 megfelelőjét adja a másik b
 | ὄνομα | onoma | G3686 | név |
 | Σήμ | Szém | G4590 | Sém |
 
-*A szólista és a sorrend a SECE-é (gyakoriságot nem ad; az ismétlődő szóalak egyszer áll); a Strong-szám a TBESG/TBESH lemmájából vagy a SECE címszavából párosul; a rövid jelentés: héberül `adat/glosszak_heber_hu.tsv`, görögül a TBESG angol glosszája (magyar rövid glossza-tábla a görögre még nincs).*
+<a id="szotari-heber-8"></a>
 
-#### 8. Nyelvi háttér
+#### 4.H7. Nyelvi háttér
 
 A szó eredete és nyelvi háttere.<!-- olvasói -->
 
-**H7121 — קָרָא (kárá)** · alapjelentés: hívni, kihirdetni, olvasni · rokon nyelvi adat: késői héber, föníciai, arab, arámi, óarámi, nabateus, palmürai — a teljes szócikkfej a 2. szerepben („A szócikk feje (nyelvi háttér)”).
+**קָרָא (kárá)** · alapjelentés: hívni, kihirdetni, olvasni
 
-**H8034 — שֵׁם (sém)** · alapjelentés: név · gyök (√): ismeretlen · rokon nyelvi adat: arab, késői héber, föníciai, asszír, szabeus, etióp, arámi, óarámi, palmürai — a teljes szócikkfej a 2. szerepben („A szócikk feje (nyelvi háttér)”).
+**שֵׁם (sém)** · alapjelentés: név · gyök (√): ismeretlen
 
-#### 9. Versenkénti jelentés
+A szavak teljes BDB-szócikkének nyelvi bevezetője, a nyelvtani alakokkal együtt, a [4.H2 pontban](#szotari-heber-2) áll.
 
-A motívum 16 ószövetségi helyéből 14 helyen a kárá egyetlen jelentésben áll, 2 helyen a jelentés nem egyértelmű; a motívum 16 ószövetségi helyéből 16 helyen a sém egyetlen jelentésben áll. **Következtetés:** a szavak jelentése a motívum helyein szinte mindenütt egyértelmű.<!-- olvasói -->
+##### Háttér: rokon nyelvek a BDB-szótárban
 
-**H7121 — קָרָא (kárá)** · a motívum 16 ószövetségi helyén a vers-szintű jelentést az [1. Előfordulások](#1-előfordulások) táblázatának „UBS-jelentés” oszlopa mutatja (14 helyen egy jelentés, 2 helyen több vagy jelölt, nem egyértelmű jelentés); a szó teljes versenkénti listája a szónézetben: [szónézet: /szo/H7121](/szo/H7121) · forrás: `konkordancia/UBS_DBH_jelentesek.tsv`.
+A héber szavak rokon nyelvi alakjai a BDB-szótár szerint, kiejtéssel és magyar jelentéssel. A rokon nyelvi adatok a szavak eredetét világítják meg, nem a motívumban betöltött szerepüket.<!-- olvasói -->
 
-**H8034 — שֵׁם (sém)** · a motívum 16 ószövetségi helyén a vers-szintű jelentést az [1. Előfordulások](#1-előfordulások) táblázatának „UBS-jelentés” oszlopa mutatja (16 helyen egy jelentés); a szó teljes versenkénti listája a szónézetben: [szónézet: /szo/H8034](/szo/H8034) · forrás: `konkordancia/UBS_DBH_jelentesek.tsv`.
+| Szó | Rokon nyelv · szó (kiejtés) | Jelentés | Megjegyzés |
+|---|---|---|---|
+| קָרָא (kárá) — hívni: megszólítani | arámi קְרָא (kerá) | hív, stb. | — |
+| קָרָא (kárá) — hívni: megszólítani | óarámi קרא | hív | — |
+| קָרָא (kárá) — hívni: megszólítani | arab القُرْآنُ (al-kurán) · قَرَأَ (kara'a) | a Korán; hangosan olvas, recitál (a Korán) | — |
 
-#### 10. Kiejtés (magyaros)
+Honnan ered a szó? Az alábbi szótárak szerint. Ha egy szótár nem szól az eredetéről, azt is jelezzük; ez nem jelenti, hogy a szónak nincs eredete.<!-- olvasói -->
 
-A szó magyaros kiejtése.<!-- olvasói -->
+**קָרָא (kárá)** · eredete: Strong megjegyzést fűz hozzá, de abból az eredet nem olvasható ki biztosan. · Az OSHL szerint a gyöke: קרא
 
-**H7121** · קָרָא (kárá)
+**שֵׁם (sém)** · eredete: Strong szerint: שׂוּם · A BDB szerint a gyöke: ismeretlen
 
-**H8034** · שֵׁם (sém)
+<a id="szotari-heber-9"></a>
 
-### Nyelvfüggetlen szerepek
+#### 4.H8. Versenkénti jelentés
 
-A szavakon túli, a motívum egészére vonatkozó pontok: tematikus mutató, a Károli-fordítás magyar szavai, és a rejtett vagy hamis párhuzamok.<!-- olvasói -->
+A szavak jelentése a motívum minden helyén egyértelmű.<!-- olvasói -->
 
-#### 12. Tematikus index (témák és igehely-hivatkozások)
+A versenkénti jelentést a [2. Előfordulások](#2-előfordulások) táblázatának „Az Egyesült Bibliatársaságok szótára szerinti jelentés” oszlopa mutatja; a szó további előfordulásaihoz külön szóismertetés tartozik. Forrás: az UBS Dictionary of Biblical Hebrew.
 
-Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum helyeinek jelentős részét érintik: 5 téma (például: ébredések). Mindegyiknél látszik, a motívum melyik versei tartoznak hozzá. Ezek a témák a motívum környezetét mutatják, nem a meghatározását; a tágabb, általános témák (istentisztelet/imádság általában) szándékosan kimaradtak.<!-- olvasói -->
+**קָרָא (kárá)** · H7121 · 16 ószövetségi hely: 16 helyen egy jelentés · [szó-lap](/szo/H7121)
 
-*Nave tematikus indexe (Nave's Topical Bible, 1897, közkincs). Jelölt az a téma, amely legalább 2 motívumverset érint, a motívumversek aránya a téma összes verséhez legalább 1%, és nem a fölérendelt fogalom felé mutat (4 tiltott téma); a 13 jelöltből a motívumhoz kiválasztott 5 téma áll itt — a döntés és a kimaradt jelöltek indoka: `adat/tematikus_temak.tsv`. Csak megjelenítés: ezekből a témákból jelölt csak döntéssel lesz, a jelölt- és döntéstáblán át (`adat/jeloltek.tsv`).*
+**שֵׁם (sém)** · H8034 · 16 ószövetségi hely: 16 helyen egy jelentés · [szó-lap](/szo/H8034)
 
-- **<span title="REVIVALS">ébredések</span>** — 4 motívumvers / 145 témavers (2,8%): 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, ApCsel 2:21
-  - <span title="At Pentecost, and times after Pentecost">pünkösdkor és a pünkösd utáni időkben</span>: ApCsel 2:21
-  - <span title="Elijah">Illés</span>: 1Kir 18:24, 1Kir 18:25, 1Kir 18:26
-- **<span title="OBLIGATION">kötelezettség</span>** — 2 motívumvers / 19 témavers (10,5%): Zsolt 116:13, Zsolt 116:17
-  - <span title="Acknowledgment of">elismerése</span>: Zsolt 116:13, Zsolt 116:17
-- **<span title="IDOL">bálvány</span>** — 2 motívumvers / 46 témavers (4,3%): 1Kir 18:25, 1Kir 18:26
-  - <span title="Prayer to, unanswered">a hozzá szóló imádság meghallgatatlan</span>: 1Kir 18:25, 1Kir 18:26
-- **<span title="GLORY">dicsőség</span>** — 2 motívumvers / 80 témavers (2,5%): 2Móz 33:19, 2Móz 34:5
-  - <span title="Exhibited to Moses">Mózesnek megmutatva</span>: 2Móz 33:19, 2Móz 34:5
-- **<span title="SEEKERS">keresők</span>** — 2 motívumvers / 173 témavers (1,2%): ApCsel 2:21, Róm 10:13
-  - <span title="General scriptures concerning">általános igehelyek</span>: ApCsel 2:21, Róm 10:13
+### A motívum egészére vonatkozó adatok
 
-*(proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001) | forras=Nave_basokant.tsv+adat/tematikus_temak.tsv+adat/nave_tema_hu.tsv (eszkozok/szerep_nave.py) | n=5 | ts=2026-11-04)*
+A motívum egészéhez kapcsolódó témák, a Károli-fordítás magyar szavai, valamint a látszólagos párhuzamok következnek.<!-- olvasói -->
 
-#### 13. Károli-megfelelők
+<a id="szotari-kozos-12"></a>
 
-A motívum 22 igehelyén a Károli 13 különböző magyar szót használ. A leggyakoribbak (igehelyek száma): „hív” 20, „segítségül” 20, „név” 18. Ahol nem a „hív” áll (2 helyen), ott a Károli jellemzően ezt írja helyette: „kiált” 2. **Következtetés:** a Károli a motívumot szinte mindenütt (a helyek 91%-án) ugyanazzal a szóval adja vissza, ezért magyarul olvasva is jól követhető. A sorokban a ragozott alakok és az igehelyek állnak.<!-- olvasói -->
+#### 4.K1. Tematikus index (témák és igehely-hivatkozások)
 
-*A motívum igehelyeinek Károli-szóalakjai (`adat/elofordulasok.tsv`, `karoli_szo`), szótári alakonként (`adat/szoto/karoli_szotari_alak.tsv`, mai helyesírás), névelő nélkül: a szóalakok, és hány igehelyen, melyiken.*
+Egy régi, klasszikus bibliai tárgymutató (Nave, 1897) témái közül azok, amelyek a motívum több versét is érintik: 5 téma (például: ébredések). Mindegyiknél látszik, a téma hány verse közül hány tartozik a motívumhoz, és melyek ezek. Ezek a témák a motívum környezetét mutatják, nem a meghatározását; a tágabb, általános témák (istentisztelet/imádság általában) szándékosan kimaradtak.<!-- olvasói -->
 
-- **hív** (20) — hívá, hívom, hívjátok, hívja, hívják, hívák, hívám, hívni, híván: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9, ApCsel 2:21, ApCsel 9:14, ApCsel 9:21, ApCsel 22:16, Róm 10:13, 1Kor 1:2
-- **segítségül** (20) — segítségül, segítségűl: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9, ApCsel 2:21, ApCsel 9:14, ApCsel 9:21, ApCsel 22:16, Róm 10:13, 1Kor 1:2
-- **név** (18) — nevét, nevén: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 2Móz 33:19, 2Móz 34:5, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9, ApCsel 2:21, Róm 10:13
-- **úr** (16) — Úrnak, Úr, Urat: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 2Móz 33:19, 2Móz 34:5, 1Kir 18:24, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9, ApCsel 2:21, Róm 10:13
-- **isten** (3) — Istennek, Istenének, istenteknek: 1Móz 21:33, 1Kir 18:25, 2Kir 5:11
+*Nave bibliai tárgymutatójából (1897) 5 téma szerepel itt a 11 szóba jöhető téma közül. Mindegyik legalább 2 motívumverset érint, és a hozzá tartozó versek legalább 1%-a a motívumhoz kapcsolódik.*
+
+- **<span title="angol eredeti: REVIVALS">ébredések</span>** — a motívum 4 verse a téma 145 verse közül (2,8%): 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, ApCsel 2:21
+  - <span title="angol eredeti: At Pentecost, and times after Pentecost">pünkösdkor és a pünkösd utáni időkben</span>: ApCsel 2:21
+  - <span title="angol eredeti: Elijah">Illés</span>: 1Kir 18:24, 1Kir 18:25, 1Kir 18:26
+- **<span title="angol eredeti: OBLIGATION">kötelezettség</span>** — a motívum 2 verse a téma 19 verse közül (10,5%): Zsolt 116:13, Zsolt 116:17
+  - <span title="angol eredeti: Acknowledgment of">elismerése</span>: Zsolt 116:13, Zsolt 116:17
+- **<span title="angol eredeti: IDOL">bálvány</span>** — a motívum 2 verse a téma 46 verse közül (4,3%): 1Kir 18:25, 1Kir 18:26
+  - <span title="angol eredeti: Prayer to, unanswered">a hozzá szóló imádság meghallgatatlan</span>: 1Kir 18:25, 1Kir 18:26
+- **<span title="angol eredeti: GLORY">dicsőség</span>** — a motívum 2 verse a téma 80 verse közül (2,5%): 2Móz 33:19, 2Móz 34:5
+  - <span title="angol eredeti: Exhibited to Moses">Mózesnek megmutatva</span>: 2Móz 33:19, 2Móz 34:5
+- **<span title="angol eredeti: SEEKERS">keresők</span>** — a motívum 2 verse a téma 173 verse közül (1,2%): ApCsel 2:21, Róm 10:13
+  - <span title="angol eredeti: General scriptures concerning">általános igehelyek</span>: ApCsel 2:21, Róm 10:13
+
+*(forrás: Nave tárgymutatója (1897); a tematikus index döntései; a Nave-témák magyar nevei)*<!-- eredeti: *(proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001) | forras=Nave_basokant.tsv+adat/tematikus_temak.tsv+adat/nave_tema_hu.tsv (eszkozok/szerep_nave.py) | n=5 | ts=2026-12-30)* -->
+
+<a id="szotari-kozos-13"></a>
+
+#### 4.K2. Károli-megfelelők
+
+A motívum 20 igehelyén a Károli 4 különböző magyar szót használ (szócsaládonként). A motívumot több héber és görög szó hordozza, ezért a magyar szavakat szavanként érdemes nézni: a legalább 3 helyen álló szavaknál — azokon a helyeken, ahol a motívumot csak ez a szó vagy szókapcsolat hordozza — a leggyakoribb magyar szó a קָרָא (kárá) + שֵׁם (sém) 16 helyéből 16 helyen „név”; az ἐπικαλέω (epikaleó) 4 helyéből 4 helyen „hív”. **Következtetés:** a קָרָא (kárá) + שֵׁם (sém) és az ἐπικαλέω (epikaleó) helyein a Károli többnyire ugyanazzal a magyar szóval fordít, ezért ezek a szavak a motívum helyein magyarul is követhetők; a teljes Károliban a magyar szóra keresés más helyeket is hoz (l. a rejtett és a hamis párhuzamot). A következő felsorolás a ragozott alakokat és az igehelyeket mutatja.<!-- olvasói -->
+
+*A motívum igehelyein az itt vizsgált szavak Károli-megfelelői: a motívum előfordulás-táblája. A mai helyesírás szerinti szótári alakok forrása: a Károli-szavak szótári alakjai. A felsorolás a ragozott alakokat és előfordulási helyeiket is megadja; egy magyar szó csak ott számít, ahol az itt vizsgált szót fordítja.*
+
+- **hív** (18) — hívni, hívá, hívom, hívjátok, hívák, hívja, hívám, hívják, híván: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9, ApCsel 2:21, ApCsel 22:16, Róm 10:13, 1Kor 1:2
+- **segítségül** (18) — segítségül, segítségűl: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9, ApCsel 2:21, ApCsel 22:16, Róm 10:13, 1Kor 1:2
+- **név** (16) — nevét, nevén: 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 2Móz 33:19, 2Móz 34:5, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9
 - **kiált** (2) — kiáltom, kiáltá: 2Móz 33:19, 2Móz 34:5
-- **ott** (2) — ott: 1Móz 13:4, 1Móz 21:33
-- **baál** (1) — Baálnak: 1Kir 18:26
-- **előtt** (1) — előtted: 2Móz 33:19
-- **ti** (1) — ti: 1Kir 18:25
-- **ábrám** (1) — Ábrám: 1Móz 13:4
-- **örökkévaló** (1) — örökkévaló: 1Móz 21:33
-- **ő** (1) — ő: 2Kir 5:11
 
-*(proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, karoli_szo) | forras=adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv (eszkozok/szerep_karoli.py) | n=22 | ts=2026-11-04)*
+*(forrás: a motívum előfordulás-táblája; a Károli-szavak szótári alakjai)*<!-- eredeti: *(proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, karoli_szo) | forras=adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv (eszkozok/szerep_karoli.py) | n=20 | ts=2026-12-30)* -->
 
-#### 14. Rejtett / hamis párhuzam
+<a id="szotari-kozos-14"></a>
 
-A motívum 22 helye közül 2 helyen a héber vagy görög szövegben megvan a motívum szava (héberül a kárá és a sém, görögül az epikaleó), de a Károli más magyar szóval fordítja, például: 2Móz 33:19 — „kiáltom előtted az Úr nevét”. Ez a **rejtett párhuzam**. Ezeken a helyeken a Károli a motívum magyar kulcsszavai helyett jellemzően ezt írja: „kiált” (2 hely). Ugyanakkor 17 olyan vers van, amelyben magyarul ugyanazok a szavak állnak („hív”, „segítségül” és „név”), de az eredetiben nem a motívum szavai, például: 1Kir 8:52 — „mikor téged segítségül hívnak”. Ez a **hamis párhuzam**. **Következtetés:** aki a Károliban ezekre a magyar szavakra keres, a motívum 2 helyét nem találja meg, hacsak nem keres ezekre is: „kiált”, és a 37 találat 46%-a nem a motívumhoz tartozik. A motívumot ezért az eredeti szavak alapján kell keresni, nem a magyar fordítás alapján.<!-- olvasói -->
+#### 4.K3. Rejtett / hamis párhuzam
 
-*Kulcsszavak gerinc-kombinációnként: G1941: „hív”, „segítségül”; H7121+H8034: „név”, „hív”, „segítségül” — az e kombinációjú motívumsorok Károli-szóalakjainak legalább felében álló szótári alak, a Károli–Strong párosításban csak idegen Strongra párosuló szavak nélkül. Csak megjelenítés: jelölt ezekből csak az `adat/jeloltek.tsv`-n át lesz.*
+A rejtett és a hamis párhuzam a Károli állandó magyar kulcsszavával mérhető: azzal a magyar szóval, amely a szó motívumhelyeinek legalább felében ugyanabban a szótári alakban áll (legalább 3 helyen álló szónál). Ilyen kulcsszava a motívum mindegyik szavának van: az ἐπικαλέω (epikaleó): „hív”, „segítségül” és a קָרָא (kárá) + שֵׁם (sém): „név”, „hív”, „segítségül”. A Károliban 18 vers van, amelyben a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata nem; például 1Kir 8:52 (a versben: קָרָא (kárá)), 1Krón 4:10 (a versben: קָרָא (kárá)), 1Krón 21:26 (a versben: קָרָא (kárá)), Jób 9:16 (a versben: קָרָא (kárá)) és Jób 27:10 (a versben: קָרָא (kárá)). **Hamis párhuzam** (a magyar kulcsszó áll, de az eredetiben a motívum szókapcsolata nem): a „hív” mögött leggyakrabban a קָרָא (kárá) (16 versben); a „segítségül” mögött leggyakrabban a קָרָא (kárá) (17 versben). Aki a Károliban egy-egy szó kulcsszavaira együtt keres („hív” és „segítségül”, ill. „név”, „hív” és „segítségül”), a 49 találat 63%-a nem a motívumhoz tartozik, és a motívum 2 helyét nem találja meg; a motívum ezért ezeknél a szavaknál is az eredeti szavak alapján kereshető, nem a magyar fordítás alapján.<!-- olvasói -->
 
-**Rejtett párhuzam** (ugyanaz a Strong, más magyar szó): a motívum igehelyei, ahol a Károli a saját szókapcsolatának valamely kulcsszavát nem használja — 2 hely.
+**Rejtett párhuzam** (a motívum szava áll, de a Károli nem a kulcsszóval fordítja) — 2 hely.
 
-- 2Móz 33:19 — „kiáltom előtted az Úr nevét” (H7121+H8034; hiányzik: hív, segítségül)
-- 2Móz 34:5 — „nevén kiáltá az Urat” (H7121+H8034; hiányzik: hív, segítségül)
+- 2Móz 33:19 — „kiáltom előtted az Úr nevét” (az eredeti szó: קָרָא (kárá); a jellemző magyar megfelelő: „hív”, „segítségül”)
+- 2Móz 34:5 — „nevén kiáltá az Urat” (az eredeti szó: קָרָא (kárá); a jellemző magyar megfelelő: „hív”, „segítségül”)
 
-**Hamis párhuzam** (ugyanaz a magyar szó, a motívum szókapcsolata nélkül): Károli-versek valamely szókapcsolat minden kulcsszavával, amelyekben a motívum egyik szókapcsolata sem teljes — 17 vers. A versben álló motívumszó (a szókapcsolat egy része) a vers után áll; a magyar kulcsszavak mindkét szövetségben ugyanazt a kifejezést keresik.
+**Hamis párhuzam:** 18 olyan Károli-vers következik könyvenként, amelyben szerepel a jellemző magyar megfelelő, de a hozzá tartozó eredeti szókapcsolat nem. Ha a versben a motívum valamelyik szava mégis áll (például a szókapcsolatnak csak az egyik tagja), az a hely után zárójelben olvasható.
 
 <details>
-<summary>A 17 vers</summary>
+<summary>A 18 vers</summary>
 
-- 1Kir 8:52 — Hogy a te szemeid nézzenek a te szolgádnak imádságára és a te népednek az Izráelnek könyörgésére; meghallgatván őket mindenkor, mikor téged segítségül hívnak. · *a motívum szavaiból a versben: kárá (H7121)*
-- 1Krón 4:10 — És Jábes az Izráel Istenét hívá segítségül, mondván: Ha engem megáldanál és az én határomat megszélesítenéd, és a te kezed én velem lenne, és engem minden veszedelemtől megoltalmaznál, hogy bút ne lássak! És megadá Isten néki, a mit kért vala. · *a motívum szavaiból a versben: kárá (H7121)*
-- 1Krón 21:26 — És építe ott oltárt Dávid az Úrnak, és áldozék égő- és hálaáldozatokkal és segítségül hívá az Urat, a ki meghallgatá őt, mennyből tüzet bocsátván az égőáldozat oltárára. · *a motívum szavaiból a versben: kárá (H7121)*
-- Jób 9:16 — Ha segítségül hívnám és felelne is nékem, még sem hinném, hogy szavamat fülébe vevé; · *a motívum szavaiból a versben: kárá (H7121)*
-- Zsolt 14:4 — Nem tudják-é ezt mind a gonosztévők, a kik megeszik az én népemet, mintha kenyeret ennének, az Urat pedig segítségül nem hívják? · *a motívum szavaiból a versben: kárá (H7121)*
-- Zsolt 50:15 — És hívj segítségül engem a nyomorúság idején, én megszabadítlak téged és te dicsőítesz engem. · *a motívum szavaiból a versben: kárá (H7121)* · *jelölt: elutasítva*
-- Zsolt 53:5 — Avagy nincs értelem a hamisságnak cselekvőiben, a kik az én népemet megeszik, mintha kenyeret ennének, a kik az Istent segítségül nem hívják? · *a motívum szavaiból a versben: kárá (H7121)*
-- Zsolt 81:8 — A nyomorúságban segítségül hívtál és én megszabadítottalak téged; meghallgattalak téged a mennydörgésnek rejtekében; megpróbáltalak téged a versengések vizénél. Szela. · *a motívum szavaiból a versben: kárá (H7121)*
-- Zsolt 91:15 — Segítségül hív engem, ezért meghallgatom őt; vele vagyok háborúságában: megmentem és megdicsőítem őt. · *a motívum szavaiból a versben: kárá (H7121)* · *jelölt: elutasítva*
-- Zsolt 116:2 — Mert az ő fülét felém fordítja, azért segítségül hívom őt egész életemben. · *a motívum szavaiból a versben: kárá (H7121)*
-- Zsolt 118:5 — Szükségemben segítségül hívám az Urat, meghallgatott és tágas térre tett engem az Úr. · *a motívum szavaiból a versben: kárá (H7121)*
-- Zsolt 119:146 — Segítségül hívlak: tarts meg engem, és megőrzöm a te bizonyságaidat. · *a motívum szavaiból a versben: kárá (H7121)*
-- Péld 1:28 — Akkor segítségül hívnak engem, de nem hallgatom meg: keresnek engem, de meg nem találnak. · *a motívum szavaiból a versben: kárá (H7121)*
-- Ézs 43:22 — És még sem engem hívtál segítségül Jákób, hanem megfáradtál én bennem Izráel! · *a motívum szavaiból a versben: kárá (H7121)*
-- Ézs 55:6 — Keressétek az Urat, a míg megtalálható, hívjátok őt segítségül, a míg közel van. · *a motívum szavaiból a versben: kárá (H7121)*
-- Sir 3:8 — Sőt ha kiáltok és segítségül hívom is, nem hallja meg imádságomat. · *a motívum szavaiból a versben: nincs*
-- Sir 3:57 — Közelegj hozzám, mikor segítségül hívlak téged; mondd: Ne félj! · *a motívum szavaiból a versben: kárá (H7121)*
+- 1Kir 8:52 (a versben: קָרָא (kárá)) — 1 vers
+- 1Krón 4:10 (a versben: קָרָא (kárá)), 21:26 (a versben: קָרָא (kárá)) — 2 vers
+- Jób 9:16 (a versben: קָרָא (kárá)), 27:10 (a versben: קָרָא (kárá)) — 2 vers
+- Zsolt 14:4 (a versben: קָרָא (kárá)), 50:15 (a versben: קָרָא (kárá)), 53:5 (a versben: קָרָא (kárá)), 81:8 (a versben: קָרָא (kárá)), 91:15 (a versben: קָרָא (kárá)), 116:2 (a versben: קָרָא (kárá)), 118:5 (a versben: קָרָא (kárá)), 119:146 (a versben: קָרָא (kárá)) — 8 vers
+- Péld 1:28 (a versben: קָרָא (kárá)) — 1 vers
+- Ézs 43:22 (a versben: קָרָא (kárá)), 55:6 (a versben: קָרָא (kárá)) — 2 vers
+- JSir 3:8, 3:57 (a versben: קָרָא (kárá)) — 2 vers
 
 </details>
 
-*(proveniencia: scope=Károli teljes (G1941: „hív”, „segítségül”; H7121+H8034: „név”, „hív”, „segítségül”) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv+TAGNT_kivonat.tsv+adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv+adat/karoli_strong (eszkozok/szerep_karoli.py) | n=19 | ts=2026-11-04)*
-
-### Rokon szavak
-
-A motívum szavaival rokon, a lapon hivatkozott szavak (görögül a kaleó (G2564)) szótári anyaga.<!-- olvasói -->
-
-#### G2564 — καλέω (kaleó)
-
-**TWOT:** —
-
-**Szemantikai domén:** 033009 Name, 033029 Call, 033030 Invite
-
-##### LSJ G2564 — (részlet)
-
-> ...**II 1. call by name, name**: ὃν Βριάρεων καλέουσι θεοί ("akit Briareósznak neveznek az istenek"), Il. 1.403; ὄνομα καλεῖν τινα — "néven nevezni valakit", Od. 8.550; κ. ὄνομα ἐπί τινι — "nevet adni valaminek", Pl. Prm. 147d; κ. τινὰ ἐπὶ τῷ ὀνόματι τοῦ πατρός — "apja nevén nevezni", **Luk 1:59**... Passzívban: ὁ καλούμενος — "az úgynevezett"... **2.** Passzívban: "neveztetni", majdnem = "lenni", különösen rokonsági/státusz-kifejezésekkel...
-
-**🇭🇺** … II 1. néven nevezni, nevezni: ὃν Βριάρεων καλέουσι θεοί (hon Briareón kaleúszi theoi) („akit Briareósznak neveznek az istenek”), Iliász 1.403; ὄνομα καλεῖν τινα (onoma kalein tina), „néven nevezni valakit”, Odüsszeia 8.550; κ. ὄνομα ἐπί τινι (k. onoma epi tini), „nevet adni valaminek”, Platón, Parmenidész 147d; κ. τινὰ ἐπὶ τῷ ὀνόματι τοῦ πατρός (k. tina epi tó onomati tú patrosz), „apja nevén nevezni”, Luk 1:59 … Szenvedő alakban: ὁ καλούμενος (ho kalúmenosz), „az úgynevezett” … 2. Szenvedő alakban: „neveztetni”, majdnem = „lenni”, különösen rokonsági/státusz-kifejezésekkel …
-
-*Forrás: konkordancia/LSJ_teljes.tsv*
-
-##### TBESG G2564 — (részlet)
-
-> **καλέω**, -ῶ, [in LXX chiefly for קרא] — **1.** *to call, summon*: with accusative of person(s), Mat.20:8, 25:14, Mrk.3:31, Luk.19:13, Act.4:18; before ἐκ, Mat.2:15 (LXX); metaphorically, 1Pe.2:9. **2.** *to call to one's house, invite*: Luk.14:16, 1Co.10:27, Rev.19:9; ... metaphorically, of inviting to partake of the blessings of the kingdom of God: Rom.8:30, 9:24-25, 1Co.7:17-18... **3.** *to call, name, call by name*: pass., Mat.2:23, Luk.1:32, al.; with pred. nom., Mat.5:9, Luk.1:35, Rom.9:26, Jas.2:23, 1Jn.3:1. (AS)
-
-**🇭🇺** καλέω (kaleó) (összevont alakban: καλῶ (kaló)) — a Septuagintában többnyire a קרא (kárá) fordítására szolgál. 1. hívni, odahívni: személy(ek) tárgyesetével, Mt 20:8; 25:14; Mk 3:31; Luk 19:13; ApCsel 4:18; ἐκ (ek) előtt, Mt 2:15 (LXX); átvitt értelemben, 1Pét 2:9. 2. házába hívni, meghívni: Luk 14:16; 1Kor 10:27; Jel 19:9; … átvitt értelemben: meghívni Isten országa áldásaiban való részesedésre: Róm 8:30; 9:24-25; 1Kor 7:17-18 … 3. hívni, nevezni, néven nevezni: szenvedő alakban, Mt 2:23; Luk 1:32 és máshol; állítmánykiegészítő alanyesettel, Mt 5:9; Luk 1:35; Róm 9:26; Jak 2:23; 1Ján 3:1. (Abbott-Smith)
-
-*Forrás: konkordancia/TBESG.txt*
-
-##### G2564 — καλέω (kaleó) · SECE — héber megfelelők (11)
-
-Mely szavak felelnek meg ennek a szónak a másik bibliai nyelven, egy kétnyelvű szótár (SECE) szerint; a motívum saját szava kiemelve.<!-- olvasói -->
-
-| Szó | Kiejtés | Strong | Rövid jelentés |
-|---|---|---|---|
-| אָמַר | ámar | H0559 | mondani |
-| בֹּוא | bó | H0935 | bejönni: jönni |
-| דָבַר | dávar | H1696 | szólni: beszélni |
-| הָיָה | hájá | H1961 | lenni |
-| זָכַר | záchar | H2142 | emlékezni |
-| זָעַק | záak | H2199 | kiáltani; összehívni; összegyűlni |
-| לָקַח | lákach | H3947 | venni: fogni |
-| עֲלַל | alal | H5954 | bemenni, bejönni; bevinni |
-| **קָרָא** *(a motívum szava)* | kárá | H7121 vagy H7122 *(a SECE csak a szóalakot adja)* | H7121: hívni: megszólítani / H7122: szembejönni: találkozni |
-| רוּם | rúm | H7311 vagy H7312 vagy H7313 vagy H7314 *(a SECE csak a szóalakot adja)* | H7311: felmagasztalni / H7312: magasság / H7313: felemelkedni; felmagasztalni / H7314: magasság |
-| **שֵׁם** *(a motívum szava)* | sém | H8034 vagy H8035 *(a SECE csak a szóalakot adja)* | H8034: név / H8035: Sém |
-
-*A szólista és a sorrend a SECE-é (gyakoriságot nem ad; az ismétlődő szóalak egyszer áll); a Strong-szám a TBESG/TBESH lemmájából vagy a SECE címszavából párosul; a rövid jelentés: héberül `adat/glosszak_heber_hu.tsv`, görögül a TBESG angol glosszája (magyar rövid glossza-tábla a görögre még nincs).*
+*(forrás: a Károli-fordítás (1908); a STEPBible héber szövege (TAHOT); a STEPBible görög szövege (TAGNT); a motívum előfordulás-táblája; a Károli-szavak szótári alakjai)*<!-- eredeti: *(proveniencia: scope=Károli teljes (G1941: „hív”, „segítségül”; H7121+H8034: „név”, „hív”, „segítségül”) | forras=Karoli_1908.tsv+TAHOT_kivonat.tsv+TAGNT_kivonat.tsv+adat/elofordulasok.tsv+adat/szoto/karoli_szotari_alak.tsv+adat/karoli_strong (eszkozok/szerep_karoli.py) | n=20 | ts=2026-12-30)* -->
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#szocikkek -->
 
-### Miért fontos ez a lelet
+### Miért fontos ez a szótári adat
 
 Miért jelentős a fenti szótári anyag a motívum szempontjából.<!-- olvasói -->
 
-#### G1941
-
-**Miért fontos ez a lelet:** a Thayer **explicit** szétválasztja a „héberies” (Hebraistically) 5. jelentésárnyalatot a sima 4. „invokálni” jelentésárnyalattól — ez egy **harmadik, tőlünk teljesen független forrás** (BDB és Abbott-Smith után), ami megerősíti, hogy a mi motívumunk nem csupán „invokáció általában”, hanem egy **specifikusan héber eredetű, azonosított nyelvi mintázat**, amit a görög fordítói/kommentár-hagyomány is külön kategóriaként kezel.
-
-#### G0994
-
-*(Megjegyzés: a G0994 nem a motívum saját tokenje, ezért a 2. szakasz generált része nem ad hozzá szócikket; a motívum helyei közül az 1Kir 18:24 görög szövegében áll, a Baál-hívók felszólításában.)*
-
-**Miért fontos ez a lelet:** a Thayer megerősíti az Abbott-Smith szinonima-magyarázatát (βοάω (boaó) ≠ ἐπικαλέομαι (epikaleomai), más érzelmi regiszter), és pontosítja, hogy az Ézs 12:4-nél használt fordítói döntés (βοάω, boaó) illeszkedik a βοάω (boaó) tipikus LXX-forrásaihoz (Ézs 40:3, Ézs 54:1 — mindkettő Ézsaiás-részlet, ahogy az Ézs 12:4 is) — vagyis a fordító **stílusregiszterben és forráskönyvben is konzisztens** választást tett, nem véletlenszerű eltérést az ἐπικαλέομαι-tól (epikaleomai).
-
-#### Kiemelt módszertani jelentőség
-
-**Kiemelt módszertani jelentőség:** mindhárom ige SECE-listája tartalmazza a קָרָא-t (kárá) (kiemelve) mint egyik lehetséges héber forrását — ez **független megerősítés** arra, amit a mai LXX-audit talált: a קָרָא (kárá) fordítása mindhárom göröggel (ἐπικαλέομαι – epikaleomai, καλέω – kaleó, βοάω – boaó) **általánosan bevett, dokumentált gyakorlat** volt, nem a motívum két „kivételes” versére (2Móz 33:19/34:5) és az Ézs 12:4-re jellemző egyedi eset. A Louw-Nida domain-számok egy teljesen új, **jelentés szerinti** keresési dimenziót nyitnak meg a jövőre nézve — a jelenlegi Strong-szám-alapú módszertan csak azonos-gyökű szavakat talál meg, a Louw-Nida-alapú keresés viszont *azonos jelentésmezőbe* tartozó, eltérő gyökű szavakat is felszínre hozhatna.
-
 #### H7121 — קָרָא (kárá) · BDB
 
-**Kiemelés jelentősége:** a kárá BDB-szócikkében (2. szerep) a **Qal 2.c**
-(„segítségül hívni”) és a **Qal 3.** („kihirdetni”) jelentés áll
-kibontva, mert a motívum funkcionális kettéválasztásának (emberi
-invokáció vs. isteni önki­hirdetés) ez a lexikográfiai, BDB-szintű
-alapja. A **Qal 2.c** idézett helyei (1Móz 4:26; 12:8; 2Kir 5:11; Jer
-10:25 = Zsolt 79:6; 1Kir 18:24; Baállal: 1Kir 18:24–26) **önállóan, a mi
-kutatásunktól függetlenül** csaknem pontosan egyeznek a korábbi feldolgozás saját
-ellenőrzésének eredményével. A 2.c a Jer 10:25 = Zsolt 79:6 párt is idézi (ez a
-szó jelentése); a motívum határa a *besém* utáni JHVH szó, ezért a pár nem a
-motívum helye (a *besém* után ott névmási rag áll: *bismchá*, „nevedet”).
+**Jelentősége:** a BDB a hívás igéjének két jelentését választja szét, és a motívum helyei mindkettőben előfordulnak. A Qal 2.c jelentés a segítségül hívás: a szótár meghatározása szerint az Úr nevével hívni, azaz a nevet használni a segítségül hívásban, és ide sorolja az 1Móz 4:26-ot, a 12:8-at, a 2Kir 5:11-et, az 1Kir 18:24-et, a Baál nevével pedig az 1Kir 18:24-26-ot. Ugyanide teszi a Jer 10:25-öt és a vele párhuzamos Zsolt 79:6-ot is; ezeket a motívum nem veszi fel, mert bennük az Úr neve helyén névmási rag áll. A Qal 3.b jelentés a név kihirdetése, és ide a 2Móz 33:19-et és a 34:5-öt teszi, az 5Móz 32:3 és a Zsolt 99:6 mellé. A motívum ezek közül csak a 2Móz 33:19-et és a 34:5-öt veszi fel, mert bennük a szerkezet ugyanaz, mint a segítségül hívás helyein: a hívás igéje, a név és utána az Úr neve áll. Az 5Móz 32:3 és a Zsolt 99:6 nincs a listán; az 5Móz 32:3-ban a név előtt nem áll elöljáró. A szótári jelentés a szóról szól, a motívum a formula szerkezetéről; a kettő egymás mellett áll. A motívum ószövetségi helyei közül a szócikk ezeket nem idézi: 1Móz 13:4, 21:33, 26:25, a Zsolt 116 három verse, Jóel 2:32 és Sof 3:9.
 
 #### H8034 — שֵׁם (sém) · BDB
 
-**Jelentősége:** a sém BDB-szócikkének fejében (2. szerep, „A szócikk
-feje”) álló **„√ ismeretlen”** (a gyök ismeretlen) jelölés azt jelzi:
-nincs tovább vezethető etimológia.
+**Jelentősége:** a név szavánál a BDB külön jelentésként tárgyalja a nevet mint Isten megjelölését, és ennek első helyeként a formulát hozza: az 1Móz 4:26-ot, ahol a szótár magyarázata szerint a nevet az istentiszteletben használják. A Kármel-hegyi jelenet verseit (1Kir 18:24-26) egy másik jelentés alá teszi: a név a hamis istenekről. Az 1Kir 18:24-et a más isten nevének segítségül hívására szóló felszólításért idézi („hívjátok segítségül a ti istenteknek nevét”), nem Illés ugyanott álló mondatáért, amelyben az Úr nevét hívja. A szótár tagolása így ugyanott húzza meg a határt, mint a motívum: a név után álló szónál (az Úr neve vagy egy másik isten neve). Az egyik különbség az, hogy a motívum a másik isten nevével álló 1Kir 18:25-26-ot ellenpontként, kimondott kivételként benne tartja; a másik az, hogy a névmási raggal álló helyeket („nevedet”) nem veszi fel.
 
-#### G2564 — καλέω (kaleó) · LSJ
+#### G1941 — ἐπικαλέω (epikaleó) · Thayer
 
-**Jelentősége:** a καλέω (kaleó) a klasszikus görögben (Homérosztól kezdve) elsősorban **„néven nevezni, elnevezni”** jelentésben áll — ez pontosan megegyezik azzal a jelentés-ággal, amit a 2Móz 33:19/34:5-nél azonosítottunk (BDB Qal 3., „kihirdetni”; Thayer 1., „elnevezni”). **Az LSJ tehát klasszikus görög irodalmi háttérrel is megerősíti**: a καλέω (kaleó) elsődleges, legrégebbi jelentése a „megnevezés” aktusa, nem az „invokáció” — így nyelvtörténetileg is indokolt, hogy a fordító pont ezt az igét választotta Isten *önmegnevező* aktusára, nem az ἐπικαλέομαι-t (epikaleomai) (ami maga is a καλέω-ból (kaleó) képzett, de már specializálódott „segítségül hívás” jelentéssel).
+**Jelentősége:** a Thayer-szótár a görög ige jelentései között külön pontban tárgyalja a név kimondásával való segítségül hívást, és hebraizmusnak nevezi: a héber formula görög mása, amelyre az 1Móz 4:26-ot, a 12:8-at és a 2Kir 5:11-et hozza példának. Ugyanide sorolja a motívum mind a négy újszövetségi helyét (ApCsel 2:21, 22:16, Róm 10:13, 1Kor 1:2), és az ApCsel 9:14 és 9:21 két mondatát is; ugyanitt idézi a Róm 10:12-t és a 2Tim 2:22-t is, amelyek nincsenek a motívum listáján. A szótár magyarázata szerint a formula onnan ered, hogy az Istenhez szóló ima rendszerint az isteni név kimondásával kezdődött. A motívum az ApCsel 9:14-et és 9:21-et nem veszi fel, mert ott a név után nem az Úr megnevezése áll, hanem „nevedet”, illetve „ezt a nevet”: a szótár a szó jelentését írja le, a motívum határát a név után álló szó adja.
 
-*(Az ἐπικαλέω (epikaleó) LSJ-szócikke maga csak átirányít a καλέω (kaleó) alapigéhez — klasszikus lexikográfiai gyakorlat összetett igéknél, önálló LSJ-tartalom nincs rá.)*
+#### A görög fordítás szavai
 
-**Kereszt-elemzés a három ige között (a szótár SYN.-jegyzete alapján):**
-a βοάω (boaó) saját szinonima-magyarázata explicit szembeállítja magát a
-καλέω-val (kaleó) és a κράζω-val (kradzó) — ez azt jelenti, hogy az Ézs 12:4 fordítója
-egy **tudatos, a szótár által is dokumentált stilisztikai spektrumból**
-választott, nem véletlenül tért el a „szabvány” ἐπικαλέομαι-tól (epikaleomai).
+**Jelentősége:** a héber hívás-ige görög megfelelőiből a héber szó „Megfelelők a másik nyelven” pontja 49 különböző szót sorol fel, a formula helyein viszont a görög fordítás többnyire ugyanazt az igét választja. A 16 ószövetségi versből 13-ban az ἐπικαλέω (epikaleó) áll, ugyanaz, amelyet az Újszövetség használ: a formula igéjét 12-ben egyedül ez adja, az 1Kir 18:24-ben pedig Illés hívásánál áll, ahol a hívás igéje kétszer szerepel, és a görög a másik isten nevének hívását a kiáltás igéjével (βοάω, boaó) adja vissza. A 2Móz 33:19-ben és a 34:5-ben ugyanennek a szócsaládnak egy másik tagja, az előtag nélküli καλέω (kaleó) áll. A Zsolt 116:17-ben az itt használt görög szövegkiadásban hiányzik a segítségül hívás mondata (l. a nyitott kérdéseket). A görög fordító tehát a formulát többnyire a segítségül hívás igéjével hozza; az Úr Mózesnek tett ígéretében és a hozzá tartozó jelenetben az előtag nélküli igét írja.
 
-## 3. LXX-fordítói döntések
+*Forrás: a BDB-szótár; a Thayer-szótár; a lexikon szótári hivatkozástáblája; a visszhang-megfelelők táblája; a Károli-fordítás (1908).*<!-- eredeti: *Proveniencia: scope=H7121 Qal 2.c, Qal 3.b; H8034 3, 4 (a BDB két jelentése és idézett helyei) | forras=adat/bdb_vers_jelentes.tsv + a 4.2 pont | ts=2026-11-12 · a Thayer 5. jelentése: scope=G1941 sz5 | forras=adat/thayer_vers_jelentes.tsv + a 4.2 pont | ts=2026-11-12 · a görög megfelelők száma: scope=H7121 | forras=adat/lexikon_hivatkozasok.tsv (SECE_H) | n=49 | ts=2026-11-12 · a görög fordítás a 16 versen: scope=ISTENTISZT-001, lxx + az 5. szakasz Összesítése | forras=adat/visszhang_megfelelok.tsv | n=16 (egyező 12, szócsalád 3, hiányzik 1) | ts=2026-11-12 · az 1Kir 18:24 a H8034 4. jelentésében és a Károli szövege: scope=H8034 4; 1Kir 18:22–25 | forras=adat/bdb_vers_jelentes.tsv, konkordancia/Karoli_1908.tsv | ts=2026-12-22* -->
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#lxx | forrás: adat/lxx_dontesek.tsv, konkordancia/LXX_OS/1-kings.tsv, konkordancia/LXX_OS/2-kings.tsv, konkordancia/LXX_OS/exodus.tsv, konkordancia/LXX_OS/genesis.tsv, konkordancia/LXX_OS/joel.tsv, konkordancia/LXX_OS/psalms-lxx.tsv, konkordancia/LXX_OS/zephaniah.tsv | licenc: CC BY 4.0, minden jog fenntartva | ts=2026-11-04 -->
+## 5. A Septuaginta görög megfelelői
 
-A motívum 16 ószövetségi helyéből 13 helyen a görög fordítás (Septuaginta) ugyanazt a szót használja (epikaleó), mint az Újszövetség; 2 helyen mást, 1 helyen a görögből hiányzik. **Következtetés:** a görög Ószövetség a legtöbb helyen (81%) ugyanazzal a szóval adja vissza a motívumot, ezért az újszövetségi helyek nyelvileg is közvetlenül visszakapcsolódnak az ószövetségiekhez.<!-- olvasói -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#lxx | forrás: adat/licencek.tsv, adat/elofordulasok.tsv, konkordancia/Karoli_1908.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/kiejtes_szabalyok.tsv, adat/kiejtes_kivetelek.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/LXX_OS/*.tsv, adat/lxx_dontesek.tsv, adat/visszhang_megfelelok.tsv, konkordancia/Strong_szotar.tsv, adat/karoli_strong/parok_*.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv, adat/sece_homonim_alsor.tsv, adat/sece_javitas.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum ÓSZ-i előfordulásait veti össze az `LXX_OS`-szel (G5), soronként a Károli-vers minden versére.*
+A motívum ószövetségi helyei 16 versre terjednek. A görög Ószövetség és az Újszövetség szavai egy szón keresztül kapcsolódnak össze: a קָרָא (kárá). E szó 16 ószövetségi versében a görög fordítás 13 versben ugyanazt a szót használja, mint az Újszövetség, 2 versben ugyanannak a szócsaládnak egy másik tagját. A szónak 1 versben nincs görög megfelelője. Ez a kapcsolat erős.<!-- olvasói -->
 
-| Igehely (Károli) | LXX-igehely | Héber kulcsszó | Görög megfelelő | Egyezés | Forrás |
-|---|---|---|---|---|---|
-| 1Móz 4:26 | 1Móz 4:26 | לִקְרֹ֖א (likró) | ἐπικαλεῖσθαι (epikaleiszthai) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Móz 12:8 | 1Móz 12:8 | וַיִּקְרָ֖א (vajjikrá) | ἐπεκαλέσατο (epekaleszato) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Móz 13:4 | 1Móz 13:4 | וַיִּקְרָ֥א (vajjikrá) | ἐπεκαλέσατο (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Móz 21:33 | 1Móz 21:33 | וַיִּ֨קְרָא (vajjikrá) | ἐπεκαλέσατο (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Móz 26:25 | 1Móz 26:25 | וַיִּקְרָא֙ (vajjikrá) | ἐπεκαλέσατο (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Kir 18:24 | 1Kir 18:24 | אֶקְרָ֣א (ekrá) | ἐπικαλέσομαι (epikaleszomai) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Kir 18:25 | 1Kir 18:25 | וְקִרְאוּ֙ (vekireú) | ἐπικαλέσασθε (epikaleszaszthe) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 1Kir 18:26 | 1Kir 18:26 | וַיִּקְרְא֣וּ (vajjikreú) | ἐπεκαλοῦντο (epekalúnto) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 2Kir 5:11 | 2Kir 5:11 | וְקָרָא֙ (vekárá) | ἐπικαλέσεται (epikaleszetai) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| Sof 3:9 | Sof 3:9 | לִקְרֹ֤א (likró) | ἐπικαλεῖσθαι (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| Zsolt 116:4 | Zsolt(LXX) 114:4 | אֶקְרָ֑א (ekrá) | ἐπεκαλεσάμην (epekaleszamén) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| Zsolt 116:13 | Zsolt(LXX) 115:4 | אֶקְרָֽא (ekrá) | ἐπικαλέσομαι (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| Zsolt 116:17 | Zsolt(LXX) 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő a görögben (LXX-minusz) | LXX-minusz | adat/lxx_dontesek.tsv |
-| Jóel 2:32 | Jóel(LXX) 3:5 | קֹרֵֽא (kóré) | ἐπικαλέσηται (epikaleszétai) (ἐπικαλέω, [epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező | Septuaginta |
-| 2Móz 33:19 | 2Móz 33:19 | וְקָרָ֧אתִֽי (vekárátí) | καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>) | eltérő | adat/lxx_dontesek.tsv |
-| 2Móz 34:5 | 2Móz 34:5 | וַיִּקְרָ֥א (vajjikrá) | καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>) | eltérő | adat/lxx_dontesek.tsv |
+*A motívum ószövetségi helyei mellett versenként a görög fordításuk, a Septuaginta szavai állnak.*
 
-*Összesítés: egyező=13, eltérő=2, LXX-minusz=1, kutatói azonosítás függőben=0, szamozas_elteres=0.*
+| Igehely (Károli) | Septuaginta-igehely | Héber kulcsszó | Görög megfelelő | Egyezés |
+|---|---|---|---|---|
+| 1Móz 4:26 | 1Móz 4:26 | לִקְרֹ֖א (likró) | ἐπικαλεῖσθαι (epikaleiszthai), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 1Móz 12:8 | 1Móz 12:8 | וַיִּקְרָ֖א (vajjikrá) | ἐπεκαλέσατο (epekaleszato), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 1Móz 13:4 | 1Móz 13:4 | וַיִּקְרָ֥א (vajjikrá) | ἐπεκαλέσατο, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 1Móz 21:33 | 1Móz 21:33 | וַיִּ֨קְרָא (vajjikrá) | ἐπεκαλέσατο, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 1Móz 26:25 | 1Móz 26:25 | וַיִּקְרָא֙ (vajjikrá) | ἐπεκαλέσατο, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 2Móz 33:19 | 2Móz 33:19 | וְקָרָ֧אתִֽי (vekárátí) | καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>) | ugyanaz a szócsalád |
+| 2Móz 34:5 | 2Móz 34:5 | וַיִּקְרָ֥א (vajjikrá) | καλέω ([kaleó](/szo/G2564)<sup class="strong" title="G2564 · hívni">G2564</sup>) | ugyanaz a szócsalád |
+| 1Kir 18:24 | 1Kir 18:24 | אֶקְרָ֣א (ekrá) | ἐπικαλέσομαι (epikaleszomai), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 1Kir 18:25 | 1Kir 18:25 | וְקִרְאוּ֙ (vekireú) | ἐπικαλέσασθε (epikaleszaszthe), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 1Kir 18:26 | 1Kir 18:26 | וַיִּקְרְא֣וּ (vajjikreú) | ἐπεκαλοῦντο (epekalúnto), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| 2Kir 5:11 | 2Kir 5:11 | וְקָרָא֙ (vekárá) | ἐπικαλέσεται (epikaleszetai), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| Zsolt 116:4 | Zsolt 114:4 | אֶקְרָ֑א (ekrá) | ἐπεκαλεσάμην (epekaleszamén), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| Zsolt 116:13 | Zsolt 115:4 | אֶקְרָֽא (ekrá) | ἐπικαλέσομαι, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| Zsolt 116:17 | Zsolt 115:8 | אֶקְרָֽא (ekrá) | nincs megfelelő szó a görög fordításban | nincs megfelelő szó a görög fordításban |
+| Jóel 2:32 | Jóel 3:5 | יִקְרָ֛א (jikrá) | ἐπικαλέσηται (epikaleszétai), szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+| Sof 3:9 | Sof 3:9 | לִקְרֹ֤א (likró) | ἐπικαλεῖσθαι, szótári alakja ἐπικαλέω ([epikaleó](/szo/G1941)<sup class="strong" title="G1941 · hívni (segítségül)/nevezni">G1941</sup>) | egyező |
+
+*A görög szavak a Septuaginta szövegéből származnak. Ha nem a motívum görög szava szerepel a versben, a fordítás szóválasztása látható.*
+
+*Összesen: 13 egyező, 2 azonos szócsaládba tartozó és 1 görög megfelelő nélküli eset.*
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#lxx -->
 
-## 4. Kereszthivatkozások
+## 6. Kereszthivatkozások
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kereszthivatkozasok | forrás: konkordancia/TSK_kereszthivatkozasok.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv | licenc: CC BY 4.0, közkincs | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kereszthivatkozasok | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
-A motívum 22 helyéből 9 helyről mutat utalás más bibliai helyre a hagyományos gyűjteményekben (TSK, Károli), összesen 20. **Következtetés:** a helyek 41%-át a régi kereszthivatkozások is összekötik más helyekkel; hogy ezek közül melyik mutat a motívum saját helyeire, azt a Minősítés mondja meg.<!-- olvasói -->
+A motívum 20 helye közül 8 helyhez, a helyek 40%-ához kapcsolnak más bibliai helyet a hagyományos kereszthivatkozás-gyűjtemények; összesen 19 utalás szerepel. Hogy közülük melyik köti össze a motívum saját helyeit, azt a Minősítés mutatja.<!-- olvasói -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum 22 igehelyét veti össze a TSK (Votes ≥ 15) és a Károli-KH táblával; 9 igehely ad legalább egy találatot (20 találat összesen), 0 igehely versenkénti kereséssel nem vizsgálható. 9 Károli-KH sor nem áll itt (6 igehelyen): a MEK 00161 kiadás nem erősíti meg.*
+*A motívum 20 helye közül 8 helyhez összesen 19 utalás szerepel a Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozásai között. Az előbbi gyűjteményből azok az utalások szerepelnek, amelyeket legalább 15 olvasó tartott hasznosnak (a gyűjtemény online változatában az olvasók szavazhatnak az egyes utalásokra; a szócikk ezt hívja olvasói szavazatnak).*
 
 #### 1Móz 13:4
-- Károli-KH: 1Móz 12:8
+- Károli-fordítás kereszthivatkozása: 1Móz 12:8
 
 #### 2Móz 33:19
-- Károli-KH: Róm 9:15
+- Károli-fordítás kereszthivatkozása: Róm 9:15
 
 #### 2Móz 34:5
-- Károli-KH: 2Móz 33:19
+- Károli-fordítás kereszthivatkozása: 2Móz 33:19
 
 #### Jóel 2:32
-- TSK: Róm 10:11 (Votes: 19)
-- TSK: Róm 10:14 (Votes: 19)
-- Károli-KH: Róm 10:13
-- Károli-KH: Ézs 10:21
-- Károli-KH: Ézs 10:22
-- Károli-KH: Abd 1:17
+- Treasury of Scripture Knowledge: Róm 10:11 (19 olvasói szavazat)
+- Treasury of Scripture Knowledge: Róm 10:14 (19 olvasói szavazat)
+- Károli-fordítás kereszthivatkozása: Róm 10:13
+- Károli-fordítás kereszthivatkozása: Ézs 10:21
+- Károli-fordítás kereszthivatkozása: Ézs 10:22
+- Károli-fordítás kereszthivatkozása: Abd 1:17
 
 #### ApCsel 2:21
-- TSK: Róm 10:12 (Votes: 29)
-- TSK: Róm 10:13 (Votes: 29)
-- TSK: Jóel 2:32 (Votes: 26)
-- TSK: Zsolt 86:5 (Votes: 20)
-
-#### ApCsel 9:21
-- Károli-KH: Gal 1:23
+- Treasury of Scripture Knowledge: Róm 10:12 (29 olvasói szavazat)
+- Treasury of Scripture Knowledge: Róm 10:13 (29 olvasói szavazat)
+- Treasury of Scripture Knowledge: Jóel 2:32 (26 olvasói szavazat)
+- Treasury of Scripture Knowledge: Zsolt 86:5 (20 olvasói szavazat)
 
 #### ApCsel 22:16
-- TSK: ApCsel 2:38 (Votes: 15)
+- Treasury of Scripture Knowledge: ApCsel 2:38 (15 olvasói szavazat)
 
 #### Róm 10:13
-- TSK: ApCsel 2:21 (Votes: 106)
-- TSK: Jóel 2:32 (Votes: 103)
-- Károli-KH: Jóel 2:32
-- Károli-KH: ApCsel 2:21
+- Treasury of Scripture Knowledge: ApCsel 2:21 (106 olvasói szavazat)
+- Treasury of Scripture Knowledge: Jóel 2:32 (103 olvasói szavazat)
+- Károli-fordítás kereszthivatkozása: Jóel 2:32
+- Károli-fordítás kereszthivatkozása: ApCsel 2:21
 
 #### 1Kor 1:2
-- Károli-KH: 1Kor 6:11
+- Károli-fordítás kereszthivatkozása: 1Kor 6:11
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#kereszthivatkozasok -->
 
 ### Minősítés
 
-A 20 utalásból 9 a motívum két saját helyét köti össze, ez 7 helyet érint a 22-ból. **Következtetés:** a motívum helyeinek a 32%-a két független gyűjteményben is összetartozik, ez gyenge külső megerősítés.<!-- olvasói -->
+A 19 utalásból 9 a motívum két saját helyét köti össze; ez a 20 hely közül 7 helyet érint. Ez a motívum helyeinek a 35%-a; közepes külső megerősítés.<!-- olvasói -->
 
-<!-- GENERÁLT-RÉS: minosites | general.py --cel lexikon | forrás: adat/jeloltek.tsv, adat/elofordulasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv -->
+<!-- GENERÁLT-RÉS: minosites | general.py --cel lexikon | forrás: adat/elofordulasok.tsv, adat/jeloltek.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/elutasitasi_okok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, adat/lapgen_sablonok.tsv, adat/tematikus_sajat_szo.tsv, konkordancia/Karoli_KH_javitott.tsv, adat/olvasoi_indoklasok.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv -->
 
-*Generált: a független megerősítés a TSK (Votes ≥ 15) és a Károli-KH találatainak metszete a motívum előfordulás-igehelyeivel; a minősített jelöltek a `jeloltek.tsv`-ből (`forras_kereses`: TSK / Károli-KH).*
+*A külső megerősítés azokat az utalásokat sorolja fel, amelyek a motívum két saját helyét kötik össze a TSK (legalább 15 olvasói szavazattal) vagy a Károli-fordítás kereszthivatkozásai között; alatta a kereszthivatkozásból vizsgált helyek és a döntésük (forrás: a vizsgált helyek döntésnaplója).*
 
-**Független megerősítés** (9 pár):
+**Külső megerősítés** (9 utalás, 5 helypár):
 
-- 1Móz 13:4 → 1Móz 12:8 — Károli-KH
-- Jóel 2:32 → Róm 10:13 — Károli-KH
-- 2Móz 34:5 → 2Móz 33:19 — Károli-KH
-- ApCsel 2:21 → Róm 10:13 — TSK (Votes 29)
-- ApCsel 2:21 → Jóel 2:32 — TSK (Votes 26)
-- Róm 10:13 → Jóel 2:32 — TSK (Votes 103)
-- Róm 10:13 → ApCsel 2:21 — TSK (Votes 106)
-- Róm 10:13 → Jóel 2:32 — Károli-KH
-- Róm 10:13 → ApCsel 2:21 — Károli-KH
+- 1Móz 13:4 → 1Móz 12:8 — Károli-fordítás kereszthivatkozása
+- 2Móz 34:5 → 2Móz 33:19 — Károli-fordítás kereszthivatkozása
+- Jóel 2:32 → Róm 10:13 — Károli-fordítás kereszthivatkozása
+- ApCsel 2:21 → Róm 10:13 — Treasury of Scripture Knowledge (29 olvasói szavazat)
+- ApCsel 2:21 → Jóel 2:32 — Treasury of Scripture Knowledge (26 olvasói szavazat)
+- Róm 10:13 → Jóel 2:32 — Treasury of Scripture Knowledge (103 olvasói szavazat)
+- Róm 10:13 → ApCsel 2:21 — Treasury of Scripture Knowledge (106 olvasói szavazat)
+- Róm 10:13 → Jóel 2:32 — Károli-fordítás kereszthivatkozása
+- Róm 10:13 → ApCsel 2:21 — Károli-fordítás kereszthivatkozása
 
 <details>
-<summary>Kereszthivatkozásból minősített jelöltek (61 sor; elutasítva 61)</summary>
+<summary>Kereszthivatkozások alapján vizsgált helyek (45 hely; elutasítva: 45)</summary>
 
-| Igehely | Miért lett jelölt | Döntés és indok |
+| Igehely | Miért került a vizsgálatba | Indok |
 |---|---|---|
-| Róm 10:12 | TSK-ajánlás a Zak 13:9 helyről a Róm 10:12 helyre[^mj1] | **elutasítva** — név nélküli forma: A név nélküli görög sorok nem tartoznak a motívumba (a felhasználó döntése, 2026-11-01: „a név nélküli görög sorok kerüljenek ki (2Tim 2:22, Róm 10:12, Róm 10:14)”): a versben ἐπικαλέομαι áll, de [ὄνομα](/szo/G3686)<sup class="strong" title="G3686 · név">G3686</sup> nélkül; a név nélküli segítségül hívás a tágabb körbe, a motívum fölérendelt fogalmához tartozik |
-| Zsolt 105:15 | TSK-ajánlás az 1Krón 16:8 helyről a Zsolt 105:15 helyre, szavazat: 22[^mj2] | **elutasítva** — tartalmilag nem kapcsolódik: ellenőrizve, tartalmilag NEM releváns (a próféták érintetlenségéről szól, ugyanabban a zsoltárban) |
-| Róm 10:11 | TSK-ajánlás a Jóel 2:32 helyről a Róm 10:11 helyre, szavazat: 19[^mj3] | **elutasítva** — a formula nincs a versben: ellenőrizve, nincs ἐπικαλέομαι / καλέω a versben, NEM releváns |
-| Róm 3:13 | Károli-kereszthivatkozás a Zsolt 116:13 helyről[^mj4] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Jak 3:8 | Károli-kereszthivatkozás a Zsolt 116:13 helyről[^mj5] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 2Sám 7:9 | Károli-kereszthivatkozás a Zsolt 116:17 helyről[^mj6] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 113:3 | Károli-kereszthivatkozás a Sof 3:9 helyről[^mj7] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 114:2 | Károli-kereszthivatkozás a Sof 3:9 helyről[^mj8] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 66:1 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj9] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 66:2 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj10] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 66:3 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj11] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 66:4 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj12] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 66:5 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj13] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 118:1 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj14] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 106:1 | Károli-kereszthivatkozás az Ézs 12:4 helyről[^mj15] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 9:15 | Károli-kereszthivatkozás a 2Móz 33:19 helyről[^mj16] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Pét 1:6 | Károli-kereszthivatkozás a Zak 13:9 helyről[^mj17] | **elutasítva** — a formula nincs a versben: Zak 13:9 Károli-KH célhelye. A napló (61. sor) szerint a Zak 13:9 célhelyei közül a formulát a már dokumentált Jóel 2:32, ApCsel 2:21 és Róm 10:14 mellett egyedül a Róm 10:12 tartalmazza, az 1Pét 1:6–7 nem; NEM releváns |
-| 1Pét 1:7 | Károli-kereszthivatkozás a Zak 13:9 helyről[^mj18] | **elutasítva** — a formula nincs a versben: Zak 13:9 Károli-KH célhelye. A napló (61. sor) szerint a Zak 13:9 célhelyei közül a formulát a már dokumentált Jóel 2:32, ApCsel 2:21 és Róm 10:14 mellett egyedül a Róm 10:12 tartalmazza, az 1Pét 1:6–7 nem; NEM releváns |
-| Zsolt 50:15 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^mj19] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Zsolt 91:15 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^mj20] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Jer 29:12 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^mj21] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Ézs 58:9 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^mj22] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Ézs 65:24 | TSK-ajánlás a Zak 13:9 helyről, a forráshelyen 46 TSK-találat[^mj23] | **elutasítva** — név nélküli forma: név nélküli segítségül hívás (שֵׁם nélkül): rokon igei használat, nem a formula, NEM a motívum része |
-| Zsolt 86:5 | TSK-ajánlás[^mj24] | **elutasítva** — név nélküli forma: név nélküli H7121: rokon, NEM a formula |
-| 1Móz 25:21 | Károli-kereszthivatkozás[^mj25] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Móz 25:22 | Károli-kereszthivatkozás[^mj26] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Móz 25:23 | Károli-kereszthivatkozás[^mj27] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Móz 25:24 | Károli-kereszthivatkozás[^mj28] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Móz 25:25 | Károli-kereszthivatkozás[^mj29] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Móz 25:26 | Károli-kereszthivatkozás[^mj30] | **elutasítva** — névadás: a 25:25-26-ban a H7121+H8034 névadás („nevezék nevét Ézsaunak”), nem segítségül hívás — NEM releváns |
-| 1Pét 2:11 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj31] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Pét 3:11 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj32] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Kor 6:18 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj33] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| Zsolt 119:9 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj34] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Tim 6:11 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj35] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| Zsid 12:14 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj36] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Tim 4:12 | TSK-ajánlás a 2Tim 2:22 helyről, a forráshelyen 7 TSK-találat[^mj37] | **elutasítva** — erkölcsi intelem, nem a formula: az erkölcsi intelmet köti össze — NEM releváns |
-| 1Sám 13:13 | TSK- és Károli-kereszthivatkozás[^mj38] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Sám 13:14 | TSK- és Károli-kereszthivatkozás[^mj39] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 89:21 | TSK- és Károli-kereszthivatkozás[^mj40] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsolt 89:22 | TSK- és Károli-kereszthivatkozás[^mj41] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Gal 1:23 | TSK- és Károli-kereszthivatkozás[^mj42] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| ApCsel 2:38 | TSK- és Károli-kereszthivatkozás[^mj43] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Jón 1:5 | TSK- és Károli-kereszthivatkozás[^mj44] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Mk 16:15 | TSK- és Károli-kereszthivatkozás a Róm 10:14 helyről[^mj45] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Mk 16:16 | TSK- és Károli-kereszthivatkozás a Róm 10:14 helyről[^mj46] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Móz 3:15 | TSK- és Károli-kereszthivatkozás a Róm 10:14 helyről[^mj47] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| 1Kor 6:11 | TSK- és Károli-kereszthivatkozás az 1Kor 1:2 helyről[^mj48] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| ApCsel 10:34 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj49] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| ApCsel 10:35 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj50] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Gal 4:6 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj51] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:10 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj52] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:11 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj53] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:6 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj54] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:7 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj55] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:8 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj56] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 2:9 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj57] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Zsid 12:28 | TSK- és Károli-kereszthivatkozás az 1Pét 1:17 helyről[^mj58] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Jel 17:14 | TSK-ajánlás a Róm 10:12 helyről, szavazat: 15, 18, 15[^mj59] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Fil 4:19 | TSK-ajánlás a Róm 10:12 helyről, szavazat: 15, 18, 15[^mj60] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
-| Róm 3:22 | TSK-ajánlás a Róm 10:12 helyről, szavazat: 15, 18, 15[^mj61] | **elutasítva** — a formula nincs a versben: ellenőrizve, nem tartalmazza a H7121+H8034 / ἐπικαλέομαι formulát, NEM releváns |
+| Róm 10:12 | A Treasury of Scripture Knowledge utalása innen: a Zak 13:9, ide: a Róm 10:12. | Név nélküli segítségül hívás: az ἐπικαλέω (epikaleó) áll („a kik őt segítségül hívják”), de az ὄνομα (onoma) nem áll mellette. A név nélküli segítségül hívás a tágabb körbe tartozik (szerkesztői döntés). |
+| Zsolt 105:15 | A Treasury of Scripture Knowledge utalása innen: az 1Krón 16:8, ide: a Zsolt 105:15 (olvasói szavazat: 22). | Tartalmilag nem kapcsolódik: A próféták érintetlenségéről szól ugyanabban a zsoltárban („Meg ne illessétek az én felkentjeimet”); tartalmilag nem releváns. |
+| Róm 10:11 | A Treasury of Scripture Knowledge utalása innen: a Jóel 2:32, ide: a Róm 10:11 (olvasói szavazat: 19). | Nincs meg a formula a versben: sem az ἐπικαλέω (epikaleó), sem a καλέω (kaleó) nem áll benne. |
+| Zsolt 113:3 | A Treasury of Scripture Knowledge utalása innen: a Sof 3:9 (olvasói szavazat: 1). | (a) |
+| Zsolt 66:1 | (b) | (a) |
+| Zsolt 66:2 | (b) | (a) |
+| Zsolt 66:3 | (b) | (a) |
+| Zsolt 66:4 | (b) | (a) |
+| Zsolt 66:5 | (b) | (a) |
+| Zsolt 118:1 | (b) | (a) |
+| Zsolt 106:1 | (b) | (a) |
+| Róm 9:15 | A Károli-fordítás kereszthivatkozása innen: a 2Móz 33:19. | (a) |
+| 1Pét 1:6 | A Károli-fordítás kereszthivatkozása innen: a Zak 13:9. | A formula nincs a versben: A Zak 13:9 Károli-kereszthivatkozásának célhelye: a kapcsolat a próbatétel képe, a formula nem áll a versben. |
+| 1Pét 1:7 | A Károli-fordítás kereszthivatkozása innen: a Zak 13:9. | A formula nincs a versben: A Zak 13:9 Károli-kereszthivatkozásának célhelye: a kapcsolat a próbatétel képe („tűz által kipróbált aranynál”), a formula nem áll a versben. |
+| Zsolt 50:15 | (c) | (d) (e) |
+| Zsolt 91:15 | (c) | (d) (e) |
+| Jer 29:12 | (c) | (d) (e) |
+| Ézs 58:9 | (c) | (d) (e) |
+| Ézs 65:24 | (c) | (d) (e) |
+| Zsolt 86:5 | A Treasury of Scripture Knowledge utalása innen: az ApCsel 2:21. | (d) (e) |
+| 1Pét 2:11 | (f) | (g) |
+| 1Pét 3:11 | (f) | (g) |
+| 1Kor 6:18 | (f) | (g) |
+| Zsolt 119:9 | (f) | (g) |
+| 1Tim 6:11 | (f) | (g) |
+| Zsid 12:14 | (f) | (g) |
+| 1Tim 4:12 | (f) | (g) |
+| Gal 1:23 | A Károli-fordítás kereszthivatkozása innen: az ApCsel 9:21. | (a) |
+| ApCsel 2:38 | A Treasury of Scripture Knowledge utalása innen: az ApCsel 22:16 (olvasói szavazat: 15). | (a) |
+| Mk 16:15 | A Treasury of Scripture Knowledge utalása innen: a Róm 10:14 (olvasói szavazat: 23). | (a) |
+| Mk 16:16 | A Treasury of Scripture Knowledge utalása innen: a Róm 10:14 (olvasói szavazat: 23). | (a) |
+| 1Kor 6:11 | A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: az 1Kor 1:2. | (a) |
+| ApCsel 10:34 | A Treasury of Scripture Knowledge utalása innen: az 1Pét 1:17 (olvasói szavazat: 20). | (a) |
+| ApCsel 10:35 | A Treasury of Scripture Knowledge utalása innen: az 1Pét 1:17 (olvasói szavazat: 20). | (a) |
+| Gal 4:6 | (h) | (a) |
+| Róm 2:10 | (i) | (a) |
+| Róm 2:11 | (i) | (a) |
+| Róm 2:6 | (h) | (a) |
+| Róm 2:7 | (h) | (a) |
+| Róm 2:8 | (h) | (a) |
+| Róm 2:9 | (h) | (a) |
+| Zsid 12:28 | (i) | (a) |
+| Jel 17:14 | A Treasury of Scripture Knowledge utalása innen: a Róm 10:12 (olvasói szavazat: 15). | (a) |
+| Fil 4:19 | A Treasury of Scripture Knowledge utalása innen: a Róm 10:12 (olvasói szavazat: 18). | (a) |
+| Róm 3:22 | A Treasury of Scripture Knowledge utalása innen: a Róm 10:12 (olvasói szavazat: 15). | (a) |
+
+(a) Nincs meg a formula a versben: sem a קָרָא בְּשֵׁם (kárá besém) szerkezet, sem az ἐπικαλέω (epikaleó) a névvel.
+
+(b) A Károli-fordítás kereszthivatkozása innen: az Ézs 12:4.
+
+(c) A Treasury of Scripture Knowledge utalása innen: a Zak 13:9, a forráshelyen 46 TSK-találat.
+
+(d) Név nélküli segítségül hívás: a קָרָא (kárá) Istenhez szól, de a בְּשֵׁם (besém) és az Úr neve nem áll mellette.
+
+(e) Ez az imádság általános formája, a tágabb körbe tartozik.
+
+(f) A Treasury of Scripture Knowledge utalása innen: a 2Tim 2:22, a forráshelyen 7 TSK-találat.
+
+(g) Erkölcsi intelem, nem a formula: A 2Tim 2:22 kereszthivatkozása ide az erkölcsi intelmet köti össze („Az ifjúkori kivánságokat pedig kerüld”), nem a segítségül hívást.
+
+(h) A Károli-fordítás kereszthivatkozása innen: az 1Pét 1:17.
+
+(i) A Treasury of Scripture Knowledge és a Károli-fordítás kereszthivatkozása innen: az 1Pét 1:17.
 
 </details>
 
-[^mj1]: forrás: `TSK (Zak 13:9→Róm 10:12 Votes 18; ApCsel 2:21→Róm 10:12 Votes 29) + TAGNT G1941 + Thayer G1941 5. jelentés` · korábban (beépítve, 2026.09.22): "…ugyanaz az Ura mindeneknek, a ki kegyelemben gazdag mindenekhez, a kik őt segítségül hívják" — a 10:13-as Jóel-idézet közvetlen bevezetése: a segítségül hívók körét zsidóra és görögre egyaránt kiterjeszti. · a döntés nyoma: `scope=manual | forras=DONTESEK.md DT476 | ts=2026-11-01 · DT476 K2 · motivumok.tsv folerendelt_fogalom`
-[^mj2]: forrás: `TSK 1Krón 16:8 → Zsolt 105:15 (22); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj3]: forrás: `TSK Jóel 2:32 → Róm 10:11 (19); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj4]: forrás: `Károli-KH Zsolt 116:13; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj5]: forrás: `Károli-KH Zsolt 116:13; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj6]: forrás: `Károli-KH Zsolt 116:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj7]: forrás: `Károli-KH Zef 3:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj8]: forrás: `Károli-KH Zef 3:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj9]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj10]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj11]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj12]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj13]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj14]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj15]: forrás: `Károli-KH Ézs 12:4; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj16]: forrás: `Károli-KH 2Móz 33:19; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj17]: forrás: `Károli-KH Zak 13:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj18]: forrás: `Károli-KH Zak 13:9; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj19]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj20]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj21]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj22]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj23]: forrás: `TSK Zak 13:9 (46 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj24]: forrás: `TSK ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj25]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj26]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj27]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj28]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj29]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj30]: forrás: `Károli-KH ApCsel 2:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj31]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj32]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj33]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj34]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj35]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj36]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj37]: forrás: `TSK 2Tim 2:22 (7 találat); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj38]: forrás: `TSK/Károli-KH ApCsel 9:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj39]: forrás: `TSK/Károli-KH ApCsel 9:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj40]: forrás: `TSK/Károli-KH ApCsel 9:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj41]: forrás: `TSK/Károli-KH ApCsel 9:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj42]: forrás: `TSK/Károli-KH ApCsel 9:21; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj43]: forrás: `TSK/Károli-KH ApCsel 22:16; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj44]: forrás: `TSK/Károli-KH ApCsel 22:16; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj45]: forrás: `TSK/Károli-KH Róm 10:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj46]: forrás: `TSK/Károli-KH Róm 10:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj47]: forrás: `TSK/Károli-KH Róm 10:14; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj48]: forrás: `TSK/Károli-KH 1Kor 1:2; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj49]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj50]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj51]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj52]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj53]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj54]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj55]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj56]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj57]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj58]: forrás: `TSK/Károli-KH 1Pét 1:17; napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj59]: forrás: `TSK Róm 10:12 (15, 18, 15); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj60]: forrás: `TSK Róm 10:12 (15, 18, 15); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
-[^mj61]: forrás: `TSK Róm 10:12 (15, 18, 15); napló: Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md §Tartalmi minősítés | ‹M1›`
+<!-- közös forrásmegjelölés: A közös forrásmegjelölések: ‹M1› = forrás: a motívum korábbi kereszthivatkozás-naplója; kézi szerkesztés, 2026-10-11 (44 sor) --><!-- eredeti: *A közös forrásmegjelölések: ‹M1› = `scope=manual | forras=Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md | ts=2026-10-11` (44 sor)* -->
 
-*A közös forrásmegjelölések: ‹M1› = `scope=manual | forras=Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md | ts=2026-10-11` (60 sor)*
+*Forrás: a vizsgált helyek döntésnaplója; a motívum előfordulás-táblája; a Treasury of Scripture Knowledge; a Károli-kereszthivatkozások.*<!-- eredeti: *Proveniencia: `scope=id:ISTENTISZT-001 | forras=adat/elofordulasok.tsv+adat/jeloltek.tsv+konkordancia/TBESG.txt+konkordancia/TBESH.txt+adat/forditasok.tsv+adat/glosszak_heber_hu.tsv+konkordancia/Karoli_versmegfeleltetes.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+adat/elutasitasi_okok.tsv+konkordancia/Konyv_normalizalo_tabla.tsv+adat/olvasoi_nevtabla.tsv+adat/lapgen_sablonok.tsv+adat/tematikus_sajat_szo.tsv+konkordancia/Karoli_KH_javitott.tsv+adat/olvasoi_indoklasok.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-30`* -->
 
-*Proveniencia: `scope=id:ISTENTISZT-001 | forras=adat/jeloltek.tsv+adat/elofordulasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv | ts=2026-11-04`*
+## 7. Kapcsolatok
 
-## 5. Kapcsolatok
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kapcsolatok | forrás: adat/kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kapcsolatok | forrás: adat/kapcsolatok.tsv | licenc: minden jog fenntartva | ts=2026-11-04 -->
+A motívum helyei közötti 16 kapcsolat 20 igehelyet köt össze: 13 párhuzam, 2 beteljesedés, 1 variáns; bizonyosság szerint 13 biztos, 3 kevésbé biztos. **Következtetés:** a motívum helyeit túlnyomórészt párhuzam köti össze: a későbbi hely ugyanazt a szót vagy szerkezetet hozza vissza, nem egy korábbi ígéretet teljesít be, és a kapcsolatok többsége biztos.<!-- olvasói -->
 
-18 kapcsolat 22 helyet köt össze: 15 párhuzam, 2 beteljesedés, 1 variáns; 14 magas, 4 alacsonyabb bizonyosságú. **Következtetés:** a motívum helyei túlnyomórészt párhuzamos előfordulások, nem egymásra épülő lánc, és a kapcsolatok többsége biztos.<!-- olvasói -->
+*A táblázat a motívum 16 kapcsolatát sorolja fel (forrás: a kapcsolat-tábla); a kapcsolatok 20 igehelyet kötnek össze. Az „Értelmezési szint” oszlop a kapcsolat jellegét írja le (Remez: a két hely egymásra mutat), nem a célhely saját szintjét; a helyek szintje a 2. szakasz táblázatának „PaRDeS-szint” oszlopában áll.*
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum 18 kapcsolat-sorát fedi a `kapcsolatok.tsv`-ből, 22 igehely-csomóponttal.*
-
-| Forrás | Cél | Típus | Funkció | Bizonyosság | PaRDeS-szint |
+| Forrás | Kapcsolódó igehely | Típus | Funkció | Bizonyosság | Értelmezési szint |
 |---|---|---|---|---|---|
-| 1Móz 4:26 | Sof 3:9 | Párhuzam | azonos szereposztás (ember hívja segítségül Isten nevét), más kánoni ponton | magas | Remez |
-| 1Móz 4:26 | 2Kir 5:11 | Párhuzam | azonos szereposztás, parafrazált formában — nincs szó szerinti egyezés | közepes | Remez |
-| 1Móz 4:26 | Jóel 2:32 | Párhuzam | azonos szereposztás, az ószövetségi megfogalmazás csúcspontjáig | magas | Remez |
-| Jóel 2:32 | ApCsel 2:21 | Beteljesedés | szó szerinti LXX-idézés, ÓSZ-prófécia → ÚSZ-beteljesedés | magas | Remez |
-| Jóel 2:32 | Róm 10:13 | Beteljesedés | szó szerinti LXX-idézés, ÓSZ-prófécia → ÚSZ-beteljesedés | magas | Remez |
-| Róm 10:13 | 1Kor 1:2 | Párhuzam | azonos görög ige és név (ἐπικαλέομαι τὸ ὄνομα (epikaleomai to onoma)), egyházi azonosító-formulává válás — nincs szó szerinti idézés | közepes | Remez |
-| Róm 10:13 | ApCsel 9:14 | Párhuzam | azonos görög ige és név, üldözési kontextus | közepes | Remez |
-| ApCsel 9:14 | ApCsel 9:21 | Párhuzam | szó szerinti megismétlés ugyanabban a fejezetben | magas | Remez |
-| Róm 10:13 | ApCsel 22:16 | Párhuzam | azonos görög ige és név, megtérés-elbeszélés | közepes | Remez |
-| 1Móz 4:26 | 2Móz 33:19 | Variáns | A/B/C tipológia B-esete — azonos szerkezet (קָרָא+שֵׁם – kárá + sém), felcserélt alany/tárgy (Isten mondja ki a saját nevét) | magas | Remez |
-| 2Móz 33:19 | 2Móz 34:5 | Párhuzam | ugyanaz a jelenet, ugyanaz a szereposztás (Isten önkinyilatkoztatása) | magas | Remez |
-| 1Móz 12:8 | 1Móz 13:4 | Párhuzam | Ábrám explicit visszatér ugyanahhoz az oltárhoz | magas | Drash |
-| 1Móz 13:4 | 1Móz 26:25 | Párhuzam | öröklés — azonos szereposztás nemzedékek közt, azonos helyszín (Beérseba) | magas | Drash |
-| 1Móz 21:33 | 1Móz 26:25 | Párhuzam | öröklés — azonos szereposztás nemzedékek közt, azonos helyszín | magas | Drash |
-| 1Kir 18:24 | 1Kir 18:25 | Párhuzam | egyazon pericope közvetlenül egymást követő versei | magas | Remez |
-| 1Kir 18:25 | 1Kir 18:26 | Párhuzam | egyazon pericope közvetlenül egymást követő versei | magas | Remez |
-| Zsolt 116:4 | Zsolt 116:13 | Párhuzam | egyazon zsoltáros, szó szerinti ismétlés | magas | Remez |
-| Zsolt 116:13 | Zsolt 116:17 | Párhuzam | egyazon zsoltáros, szó szerinti ismétlés | magas | Remez |
+| 1Móz 4:26 | Sof 3:9 | Párhuzam | Azonos szereposztás (ember hívja segítségül Isten nevét), más kánoni ponton | biztos | Remez |
+| 1Móz 4:26 | 2Kir 5:11 | Párhuzam | Azonos szereposztás: a formula egy idegen szájában, a név mellett az ő Istene megnevezésével | kevésbé biztos | Remez |
+| 1Móz 4:26 | Jóel 2:32 | Párhuzam | Azonos szereposztás, az ószövetségi megfogalmazás csúcspontjáig | biztos | Remez |
+| Jóel 2:32 | ApCsel 2:21 | Beteljesedés | Szó szerinti LXX-idézés, ÓSZ-prófécia → ÚSZ-beteljesedés | biztos | Remez |
+| Jóel 2:32 | Róm 10:13 | Beteljesedés | LXX-idézés a bevezető tagmondat nélkül, ÓSZ-prófécia → ÚSZ-beteljesedés | biztos | Remez |
+| Róm 10:13 | 1Kor 1:2 | Párhuzam | Azonos görög ige és név (ἐπικαλέομαι τὸ ὄνομα), egyházi azonosító-formulává válás — nincs szó szerinti idézés | kevésbé biztos | Remez |
+| Róm 10:13 | ApCsel 22:16 | Párhuzam | Azonos görög ige és név, megtérés-elbeszélés | kevésbé biztos | Remez |
+| 1Móz 4:26 | 2Móz 33:19 | Variáns | Azonos szerkezet (kárá + besém + Jahve) — a 2Móz 33:19-ben az Úr mondatában; a magyar fordítás kiáltásként adja vissza | biztos | Remez |
+| 2Móz 33:19 | 2Móz 34:5 | Párhuzam | Ugyanaz a jelenet: a 33:19 ígérete és a 34:5 jelenete, azonos szerkezettel; a 34:5 a kiáltót nem nevezi meg | biztos | Remez |
+| 1Móz 12:8 | 1Móz 13:4 | Párhuzam | Ábrám explicit visszatér ugyanahhoz az oltárhoz | biztos | Drash |
+| 1Móz 13:4 | 1Móz 26:25 | Párhuzam | Öröklés — azonos szereposztás nemzedékek közt | biztos | Drash |
+| 1Móz 21:33 | 1Móz 26:25 | Párhuzam | Öröklés — azonos szereposztás nemzedékek közt, azonos helyszín | biztos | Drash |
+| 1Kir 18:24 | 1Kir 18:25 | Párhuzam | Egyazon pericope közvetlenül egymást követő versei | biztos | Remez |
+| 1Kir 18:25 | 1Kir 18:26 | Párhuzam | Egyazon pericope közvetlenül egymást követő versei | biztos | Remez |
+| Zsolt 116:4 | Zsolt 116:13 | Párhuzam | Egyazon zsoltáros, szó szerinti ismétlés | biztos | Remez |
+| Zsolt 116:13 | Zsolt 116:17 | Párhuzam | Egyazon zsoltáros, szó szerinti ismétlés | biztos | Remez |
 
 <details>
-<summary>Mermaid-ábra</summary>
+<summary>A kapcsolatok ábrája</summary>
 
 ```mermaid
 graph LR
@@ -1430,20 +1324,16 @@ graph LR
     n15["Jóel 2:32"]
     n16["Sof 3:9"]
     n17["ApCsel 2:21"]
-    n18["ApCsel 9:14"]
-    n19["ApCsel 9:21"]
-    n20["ApCsel 22:16"]
-    n21["Róm 10:13"]
-    n22["1Kor 1:2"]
+    n18["ApCsel 22:16"]
+    n19["Róm 10:13"]
+    n20["1Kor 1:2"]
     n1 -->|Párhuzam| n16
     n1 -->|Párhuzam| n11
     n1 -->|Párhuzam| n15
     n15 -->|Beteljesedés| n17
-    n15 -->|Beteljesedés| n21
-    n21 -->|Párhuzam| n22
-    n21 -->|Párhuzam| n18
-    n18 -->|Párhuzam| n19
-    n21 -->|Párhuzam| n20
+    n15 -->|Beteljesedés| n19
+    n19 -->|Párhuzam| n20
+    n19 -->|Párhuzam| n18
     n1 -->|Variáns| n6
     n6 -->|Párhuzam| n7
     n2 -->|Párhuzam| n3
@@ -1461,565 +1351,276 @@ graph LR
 
 ### Alátámasztás
 
-Soronként, miért kapta a fenti kapcsolat a funkcióját és a bizonyossági szintjét.<!-- olvasói -->
+A kapcsolatok indoklása és bizonyossága.<!-- olvasói -->
 
-<!-- GENERÁLT-RÉS: alatamasztas | general.py --cel lexikon | forrás: adat/kapcsolatok.tsv -->
+<!-- GENERÁLT-RÉS: alatamasztas | general.py --cel lexikon | forrás: adat/kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv -->
 
-*Generált a `kapcsolatok.tsv` `indoklas` mezőjéből: soronként miért ez a funkció-címke, miért ez a bizonyossági szint.*
+A következő indoklások a kapcsolatok jellegét és bizonyosságát magyarázzák.
 
 | Kapcsolat | Alátámasztás |
 |---|---|
-| 1Móz 4:26 → Sof 3:9 | Mindkettő explicit a formulát alkalmazza istentiszteleti kontextusban („segítségül hívni az Úr nevét” / „segítségül hívják mindnyájan az Úr nevét”) — közös, felismerhető hitvallási nyelvezet, nem csak tematikus rokonság. |
-| 1Móz 4:26 → 2Kir 5:11 | Naámán nem szó szerint idézi a formulát, hanem parafrazálja („segítségül hívja az Úr, az ő Istene nevét”) — a tartalmi kapcsolat egyértelmű, de nincs szó szerinti szövegi egyezés, innen a Közepes (nem Magas) bizonyosság. |
-| 1Móz 4:26 → Jóel 2:32 | A formula szó szerint egyezik: a קָרָא בְּשֵׁם יְהוָה (kárá besém JHVH) az 1Móz 4:26-ban, a motívum első ószövetségi helyén áll („Akkor kezdték segítségül hívni az Úrnak nevét”), és a Jóel 2:32-ben éri el prófétai csúcspontját („mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül”): a motívum első ószövetségi helye és prófétai csúcspontja ugyanazt a kifejezést hordozza, innen a Magas bizonyosság. |
-| Jóel 2:32 → ApCsel 2:21; Jóel 2:32 → Róm 10:13 | Az ApCsel és a Róma-levél **szó szerint**, görögül idézi a LXX Jóel-szöveget (πᾶς ὃς ἂν ἐπικαλέσηται τὸ ὄνομα Κυρίου σωθήσεται – pász hosz an epikaleszétai to onoma Küriú szóthészetai) — ez verbális, nem csak tematikus idézés, innen a Magas bizonyosság mindkét NT-kapcsolatnál. |
-| Róm 10:13 → 1Kor 1:2 | Azonos görög ige és név: a Róm 10:13-ban „τὸ ὄνομα κυρίου (to onoma küriú)” (ἐπικαλέσηται (epikaleszétai)), itt „a mi Urunk Jézus Krisztus nevét” (ἐπικαλέομαι (epikaleomai) + ὄνομα (onoma)); szó szerinti idézési kapcsolat nincs, a kapcsolat lexikai, innen a közepes bizonyosság. Áthorgonyozva a Róm 10:14-ről \| scope=manual \| forras=DONTESEK.md DT479 \| ts=2026-11-01 |
-| Róm 10:13 → ApCsel 9:14 | Azonos görög ige és név: a Róm 10:13-ban „τὸ ὄνομα κυρίου” (ἐπικαλέσηται), itt „a te nevedet” (ἐπικαλέομαι + ὄνομα); szó szerinti idézési kapcsolat nincs, a kapcsolat lexikai, innen a közepes bizonyosság. Áthorgonyozva a Róm 10:14-ről \| scope=manual \| forras=DONTESEK.md DT479 \| ts=2026-11-01 |
-| ApCsel 9:14 → ApCsel 9:21 | Ugyanaz a leírás, ugyanabban a fejezetben, néhány verssel később szó szerint megismételve („kik ezt a nevet hívják segítségül”) — Magas bizonyosság. |
-| Róm 10:13 → ApCsel 22:16 | Azonos görög ige és név: a Róm 10:13-ban „τὸ ὄνομα κυρίου” (ἐπικαλέσηται), itt „az Úrnak nevét” (ἐπικαλέομαι + ὄνομα); szó szerinti idézési kapcsolat nincs, a kapcsolat lexikai, innen a közepes bizonyosság. Áthorgonyozva a Róm 10:14-ről \| scope=manual \| forras=DONTESEK.md DT479 \| ts=2026-11-01 |
+| 1Móz 4:26 → Sof 3:9 | Mindkét hely a formulát hozza: az 1Móz 4:26 a segítségül hívás kezdetét mondja ki, a Sof 3:9 azt ígéri, hogy a népek mind segítségül hívják az Úr nevét; a közös szókapcsolat hitvallási nyelv, nem csak tematikus rokonság. |
+| 1Móz 4:26 → 2Kir 5:11 | A versben a formula mindhárom szava áll (a hívás igéje, a név és utána az Úr neve), a név mellett Naámán az Urat a próféta Istenének is nevezi; a hely a korábbi helyet nem idézi, a kapcsolat a közös formulán áll, idézés nélkül, innen a közepes bizonyosság. |
+| 1Móz 4:26 → Jóel 2:32 | A formula szó szerint egyezik: a קָרָא בְּשֵׁם יְהוָה (kárá besém Jahve) az 1Móz 4:26-ban, a motívum első ószövetségi helyén áll („Akkor kezdték segítségül hívni az Úrnak nevét”), és a Jóel 2:32-ben éri el prófétai csúcspontját („mindaz, a ki az Úrnak nevét hívja segítségül, megmenekül”): a motívum első ószövetségi helye és prófétai csúcspontja ugyanazt a kifejezést hordozza, innen a Magas bizonyosság. |
+| Jóel 2:32 → ApCsel 2:21; Jóel 2:32 → Róm 10:13 | Az ApCsel **szó szerint**, görögül idézi a LXX Jóel-szöveget (πᾶς ὃς ἂν ἐπικαλέσηται τὸ ὄνομα Κυρίου σωθήσεται – pász hosz an epikaleszétai to onoma Küriú szóthészetai); a Róma-levél ugyanezt a mondatot a bevezető tagmondat (καὶ ἔσται, kai esztai) nélkül, egy kötőszóval (γάρ, gar) hozza — ez verbális, nem csak tematikus idézés, innen a Magas bizonyosság mindkét NT-kapcsolatnál. |
+| Róm 10:13 → 1Kor 1:2 | Azonos görög ige és név: a Róm 10:13-ban „τὸ ὄνομα κυρίου” (ἐπικαλέσηται), itt „a mi Urunk Jézus Krisztus nevét” (ἐπικαλέομαι + ὄνομα); szó szerinti idézési kapcsolat nincs, a kapcsolat lexikai, innen a közepes bizonyosság. |
+| Róm 10:13 → ApCsel 22:16 | Azonos görög ige és név: a Róm 10:13-ban „τὸ ὄνομα κυρίου” (ἐπικαλέσηται), itt „az Úrnak nevét” (ἐπικαλέομαι + ὄνομα); szó szerinti idézési kapcsolat nincs, a kapcsolat lexikai, innen a közepes bizonyosság. |
 | 1Móz 4:26 → 2Móz 33:19 | A lexikai kapocs (azonos H7121+H8034 pár) önmagában Magas bizonyosságú — de a BDB eltérő jelentés alá sorolja (2.c vs. 3.) és a LXX eltérő igét használ (ἐπικαλέομαι – epikaleomai vs. καλέω – kaleó), ezért a *funkcionális* besorolás marad nyitott, a *lexikai* kapcsolat bizonyossága nem. |
-| 1Móz 12:8 → 1Móz 13:4 | A szöveg explicit jelzi: Ábrám „**visszatér** ugyanahhoz az oltárhoz” — azonos helyszín, azonos szereplő, közvetlen szövegi utalás, nem rekonstrukció. |
-| 1Móz 13:4 → 1Móz 26:25; 1Móz 21:33 → 1Móz 26:25 | Izsák explicit Ábrahám fia, ugyanazon a földrajzi ponton (Beérseba) cselekszik — a genealógiai és helyrajzi kapcsolat mindkét irányban a szövegből, nem következtetésből ered. |
+| 2Móz 33:19 → 2Móz 34:5 | Ugyanaz a jelenet: a 33:19 ígérete és a 34:5 jelenete, azonos szerkezettel (kárá + besém + Jahve). |
+| 1Móz 12:8 → 1Móz 13:4 | A 13:4 maga mondja ki, hogy Ábrám annak az oltárnak a helyére megy, „melyet ott elsőben készített vala”: azonos helyszín, azonos szereplő, közvetlen szövegi utalás, nem rekonstrukció. |
+| 1Móz 13:4 → 1Móz 26:25 | Izsák explicit Ábrahám fia, és ugyanazt teszi, amit Ábrahám az 1Móz 13:4-ben: oltárnál segítségül hívja az Úr nevét — a nemzedéki kapcsolat a szövegből ered, nem következtetésből. |
+| 1Móz 21:33 → 1Móz 26:25 | Izsák explicit Ábrahám fia, ugyanazon a földrajzi ponton (Beérseba) cselekszik — a genealógiai és helyrajzi kapcsolat mindkét irányban a szövegből, nem következtetésből ered. |
 | 1Kir 18:24 → 1Kir 18:25; 1Kir 18:25 → 1Kir 18:26 | Egyazon pericope (a Kármel-hegyi próbatétel) közvetlenül egymást követő versei — a narratív folytonosság szövegi tény, nem értelmezés. |
 | Zsolt 116:4 → Zsolt 116:13; Zsolt 116:13 → Zsolt 116:17 | Egyazon zsoltár, egyazon beszélő (a zsoltáros) — a formula szó szerinti, azonos szövegű megismétlése ugyanabban a zsoltárban, három versben (116:4, 116:13, 116:17). |
 
-*Rögzített indoklás nélküli kapcsolat-sor (1): 2Móz 33:19 → 2Móz 34:5.*
+*Az egyezéseket a héber és a görög szöveg, a Septuaginta és a két kereszthivatkozás-gyűjtemény (TSK, Károli) méri; az indoklás a szerkesztőé.*<!-- scope=manual | forras=DONTESEK.md DT479 (áthorgonyozva a Róm 10:14-ről) | ts=2026-11-01 (2026-11-01) -->
 
-*Proveniencia: `scope=id:ISTENTISZT-001 | forras=adat/kapcsolatok.tsv | ts=2026-11-04`*
+*Forrás: a kapcsolat-tábla.*<!-- eredeti: *Proveniencia: `scope=id:ISTENTISZT-001 | forras=adat/kapcsolatok.tsv+DONTESEK.md+dontesek/uj/*.md+konkordancia/Konyv_normalizalo_tabla.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-30`* -->
 
-## 5/b. Kapcsolódó motívumok
+## 8. Kapcsolódó motívumok
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kapcsolodo | forrás: adat/motivum_kapcsolatok.tsv, adat/jeloltek.tsv | licenc: minden jog fenntartva | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kapcsolodo | forrás: adat/motivumok.tsv, adat/jeloltek.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/TSK_kereszthivatkozasok.tsv, adat/motivum_kapcsolatok.tsv, DONTESEK.md, dontesek/uj/*.md, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_javitott.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: CC BY 4.0, közkincs, minden jog fenntartva | ts=2026-12-30 -->
 
-3 kapcsolat 2 másik motívummal (ALVIL-001 2, HAMART-001 1), mind „szomszédos”; további 3 döntésre vár. **Következtetés:** a motívum más motívumokhoz eddig csak szövegközelség révén kapcsolódik, tartalmi kapcsolat még nincs igazolva.<!-- olvasói -->
+A motívumot 3 kapcsolat köti 2 másik motívumhoz (Hádész/Seol: 2 kapcsolat, Bűn gyűrűzése: 1 kapcsolat), mind „szomszédos”; további 3 kapcsolat megítélése nyitott. Ez a szövegközelség (ugyanaz a fejezet vagy ugyanaz a vers) tartalmi kapcsolatot még nem igazol.<!-- olvasói -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum motívumközi kapcsolatait adja a `motivum_kapcsolatok.tsv`-ből (minden sor mögött beépített motívumközi jelölt áll, DT277); a sor mindkét érintett motívum lapján megjelenik.*
+*A táblázat a motívum más motívumokkal való kapcsolatait adja (forrás: a motívumközi kapcsolatok táblája; minden sort a szerkesztő hagyott jóvá, 2026-10-19); a sor mindkét érintett motívum lapján megjelenik.*
 
-| Kapcsolódó motívum | Itt | Ott | Típus | Funkció | Bizonyosság | PaRDeS-szint | Indoklás |
+| Kapcsolódó motívum | Az itt tárgyalt motívum igehelye | A másik motívum igehelye | Típus | Funkció | Bizonyosság | Értelmezési szint | Indoklás |
 |---|---|---|---|---|---|---|---|
-| [ALVIL-001](ALVIL-001_TUDOMANYOS.md) | ApCsel 2:21 | ApCsel 2:27 | szomszédos | a hívás ígéretének (2:21) alapja, hogy a Messiás nem marad a Seolban | közepes | Remez | Mért: azonos fejezet (ApCsel 2), 6 vers távolság; mindkét vers előfordulás a saját motívumában. A közös fejezet önmagában nem bizonyít szándékos utalást. |
-| [ALVIL-001](ALVIL-001_TUDOMANYOS.md) | ApCsel 2:21 | ApCsel 2:31 | szomszédos | a hívás ígéretének (2:21) alapja, hogy a Messiás nem marad a Seolban | közepes | Remez | Mért: azonos fejezet (ApCsel 2), 10 vers távolság; mindkét vers előfordulás a saját motívumában. A közös fejezet önmagában nem bizonyít szándékos utalást. |
-| [HAMART-001](HAMART-001_TUDOMANYOS.md) | 1Móz 12:8 | 1Móz 12:3 | szomszédos | a megfordított lánc után az első oltár és hívás | közepes | Remez | Mért: azonos fejezet (1Móz 12), 5 vers távolság; mindkét vers előfordulás a saját motívumában. A közös fejezet önmagában nem bizonyít szándékos utalást. |
+| [Hádész/Seol](ALVIL-001_TUDOMANYOS.md) | ApCsel 2:21 | ApCsel 2:27 | szomszédos | a hívás ígéretének (2:21) alapja, hogy a Messiás nem marad a Seolban | kevésbé biztos | Remez | Mért: azonos fejezet (ApCsel 2), 6 vers távolság; mindkét vers előfordulás a saját motívumában. (a) |
+| [Hádész/Seol](ALVIL-001_TUDOMANYOS.md) | ApCsel 2:21 | ApCsel 2:31 | szomszédos | a hívás ígéretének (2:21) alapja, hogy a Messiás nem marad a Seolban | kevésbé biztos | Remez | Mért: azonos fejezet (ApCsel 2), 10 vers távolság; mindkét vers előfordulás a saját motívumában. (a) |
+| [Bűn gyűrűzése](HAMART-001_TUDOMANYOS.md) | 1Móz 12:8 | 1Móz 12:3 | szomszédos | A megfordított lánc után Ábrám először hívja segítségül az Úr nevét | kevésbé biztos | Remez | Mért: azonos fejezet (1Móz 12), 5 vers távolság; mindkét vers előfordulás a saját motívumában. (a) |
 
-*Döntésre váró motívumközi jelölt (`jeloltek.tsv`, `nyitva`): 3 — ALVIL-001: 1, HAMART-001: 1, TEREMT-001: 1.*
+(a) A közös fejezet önmagában nem bizonyít szándékos utalást.
 
-*Proveniencia: `scope=id:ISTENTISZT-001 | forras=adat/motivum_kapcsolatok.tsv+adat/jeloltek.tsv | ts=2026-11-04`*
+*Más motívumokkal való, még eldöntetlen kapcsolatok: 3 (Hádész/Seol: 1, Bűn gyűrűzése: 1, Tehóm/Abüsszosz: 1).*
+
+*Forrás: a motívumközi kapcsolatok táblája; a vizsgált helyek döntésnaplója.*<!-- eredeti: *Proveniencia: `scope=id:ISTENTISZT-001 | forras=adat/motivumok.tsv+adat/jeloltek.tsv+konkordancia/Karoli_versmegfeleltetes.tsv+konkordancia/Karoli_kereszthivatkozasok.tsv+konkordancia/TSK_kereszthivatkozasok.tsv+adat/motivum_kapcsolatok.tsv+DONTESEK.md+dontesek/uj/*.md+konkordancia/Konyv_normalizalo_tabla.tsv+adat/olvasoi_nevtabla.tsv+konkordancia/Karoli_KH_javitott.tsv+konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | ts=2026-12-30`* -->
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#kapcsolodo -->
 
-## 6. Értelmezés
+## 9. Hatástörténet: ókori fordítások és értelmezők
+
+A legkorábbi fordítók és értelmezők szóválasztása az ószövetségi helyeknél a Targum, a Vulgata és a Septuaginta, az újszövetségi helyeknél a latin fordítás és a szövegváltozatok alapján követhető. Ezeket az ókori keresztény értelmezések egészítik ki.<!-- olvasói -->
+
+### Ókori fordítások: Ószövetség
+
+A táblázat azt mutatja, hogyan adja vissza az ókori fordító a formulát a motívum ószövetségi helyein. A formulát két szó hordozza együtt, a hívás igéje és a név (a kárá és a sém), és a név után az Úr neve áll; a táblázat a formula igéjét követi, mert a fordítás szavát a táblázat igénként rögzíti, a név pedig minden versben a formula része. A versek a motívum azon ószövetségi helyei, amelyekben az ige a héber szövegben áll (16 vers). Az összevetett fordítások egyike sem adja vissza az igét minden versben ugyanazzal a szóval vagy szócsaláddal. Azt, hogy a fordítás máshol is szokásos-e, a táblázat itt nem méri, mert a Septuaginta nem minden versben adja ugyanazt a szót vagy szócsaládot.<!-- olvasói -->
+
+| Héber kulcsszó · versek | Targum | Vulgata | Septuaginta | Mit mutat |
+|---|---|---|---|---|
+| קָרָא (kárá) — hívni: megszólítani<br>1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 2Móz 33:19, 2Móz 34:5, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Zsolt 116:17, Jóel 2:32, Sof 3:9 | צְלָא (celá) · 5/7; két versben más szó: 2Móz 33:19: קְרָא (kerá); 2Móz 34:5: קְרָא (kerá); hat vershez itt nincs ellenőrzött adat: 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Jóel 2:32, Sof 3:9; Zsolt 116:4, Zsolt 116:13, Zsolt 116:17: nincs Targum-forrás (a szabad Targum-szöveg ezt a könyvet nem tartalmazza) | *invoco* · 12/13; egy versben más szó: 2Móz 33:19: *voco*; három vershez itt nincs ellenőrzött adat: Zsolt 116:4, Zsolt 116:13, Zsolt 116:17 | ἐπικαλέω (epikaleó) · καλέω (kaleó) · βοάω (boaó) · 15/16; egy versben: Zsolt 116:17: nincs megfelelő szó | Septuaginta: egy versben nincs megfelelő szó. |
+
+*Egy-egy mezőben a fordítás szava (kiejtéssel), és hogy a vizsgált versek közül hányban áll ugyanaz (például 3/3: mindháromban). A „Mit mutat” oszlop azt jelzi, hány versben hiányzik a Septuaginta szava; hogy az egyes versekben melyik görög szó áll, azt az 5. szakasz mutatja, versenként egy szóval. Targum: Onkelos (közkincs); Vulgata: Clementina (közkincs); Septuaginta: Rahlfs kiadása (CC BY 4.0). A megfelelő szavakat a fordítások szövegéből versenként társítottuk, és a forrásszövegen ellenőriztük; ellenőrizetlen sor nem áll a táblázatban.*
+
+Az ókori fordítások szavai összevethetők azokon az igehelyeken, ahol ugyanaz a héber szó szerepel. Az újszövetségi görög szavakkal való egyezést az [5. szakasz](#5-a-septuaginta-görög-megfelelői) mutatja.
+
+A héber szavak rokon nyelvi hátteréről a BDB-szótár alapján a héber rész [4.H7. pontja](#szotari-heber-8) szól.
+
+### Ókori fordítások: Újszövetség
+
+A motívum újszövetségi helyein a fordulat görög szavai állnak. A táblázat megmutatja, hogyan fordítja e szavakat a latin Vulgata, érinti-e őket szövegváltozat, és a fordulat mely ószövetségi verseinek görög fordításában fordulnak elő. A vizsgált görög szócsaládnál a Vulgata nem használja mindkét szövetségben mindenütt ugyanazt a latin szócsaládot.<!-- olvasói -->
+
+| Görög szó · helyek | Vulgata | Szövegváltozat | Ugyanez a szó a fordulat ószövetségi verseinek görög fordításában | Mit mutat |
+|---|---|---|---|---|
+| ἐπικαλέω (epikaleó)<br>ApCsel 2:21, ApCsel 22:16, Róm 10:13, 1Kor 1:2 | ApCsel 2:21 *invocaverit*; ApCsel 22:16 *invocato*; Róm 10:13 *invocaverit*; 1Kor 1:2 *invocant* · 4/4 | nincs az itt vizsgált szót érintő változat | 1Móz 4:26, 1Móz 12:8, 1Móz 13:4, 1Móz 21:33, 1Móz 26:25, 2Móz 33:19, 2Móz 34:5, 1Kir 18:24, 1Kir 18:25, 1Kir 18:26, 2Kir 5:11, Zsolt 116:4, Zsolt 116:13, Jóel 2:32, Sof 3:9 (ἐπικαλέω, καλέω) | A Vulgata az újszövetségi helyeken 4/4 versben az *invoc-* szócsaládot használja; a formula azon 15 ószövetségi versében, ahol a görög fordításban ugyanez a görög szócsalád áll, a 13 ellenőrzött latin versből 12-ben szintén ezt használja (2 vershez itt nincs ellenőrzött latin adat): a latin szóválasztás a két szövetség között csak részben egyezik. |
+
+*A Vulgata latin szavai közül a fő szócsalád előfordulásait az újszövetségi versek számához viszonyítjuk. A szövegváltozatok forrása az SBL görög Újszövetségének szövegkritikai jegyzéke és a STEPBible görög szövegének változatjegyzéke; csak az itt vizsgált szót érintő eltérések szerepelnek. Az ószövetségi összevetés ugyanannak a görög szócsaládnak az előfordulásait mutatja, nem értelmezési kapcsolatot állít. A latin szöveg forrása a Vulgata Clementina. A szír fordítás (Peshitta) nem vizsgált: szabad, digitális forrása nem áll rendelkezésre.*
+
+### Ókori értelmezők
+
+Az ókori értelmezők egyes tanúi megmagyarázzák a motívum egy helyét; más források több bibliai hely együttes idézését rögzítik, értelmezésük megadása nélkül. Az itt szereplő hagyományok: görög és latin. Helyenként és hagyományonként legfeljebb egy tanú szerepel. A motívum 2 helyén 2 értelmező tanú szerepel.<!-- olvasói -->
+
+| Hely | Tanú · hagyomány · kor (az évszázad a felhasznált tanúindex évszámából) | Mit lát | Forrás |
+|---|---|---|---|
+| [Jóel 2:32](#ige-jóel-2-32) | Szent Jeromos, *Commentarii in prophetas minores, Jóel* · latin · 5. sz. | Az ígéretet a feltámadás után teljesedni látja: akik Jeruzsálemben és a Sion hegyén az Úr nevét segítségül hívták, megmenekültek, és a megmaradtak a hívővé lett zsidók. | HistoricalChristianFaith kommentár-adatbázis |
+| [Róm 10:13](#ige-róm-10-13) | Órigenész, *Commentarii in epistulam ad Romanos (8. könyv)* · görög · 3. sz. | Pál mondatát Jóel próféciájaként azonosítja, és a segítségül hívást az Írás kiemelkedő alakjainak jegyeként mutatja be: Énósnál, majd a zsoltárban Mózesnél, Áronnál és Sámuelnél. (Az értelmezett helyek: Róm 10:13; Jóel 2:32; 1Móz 4:26.) | HistoricalChristianFaith kommentár-adatbázis |
+
+*A tanúk forrása: a HistoricalChristianFaith kommentár-adatbázis. Az összefoglaló mondat a forrásszövegen ellenőrizve áll a táblázatban. A tanúk szövegét a szócikk nem idézi.*
+
+## 10. Értelmezés
 
 A motívum értelmezése a PaRDeS négy szintjén: szó szerinti értelem, utalás, tanítás, mélyebb réteg. Az állítások alatt a mért adat forrása áll.<!-- olvasói -->
 
 ### PaRDeS keretrendszer
 
-**PaRDeS keretrendszer — a motívum egészére alkalmazva**
+**Mit jelent ez a négy szint?** A PaRDeS a zsidó bibliaértelmezés négy rétegének kezdőbetűiből áll össze. A **Peshat** a szöveg szó szerinti értelme: mit mond a vers. A **Remez** a kapcsolatok rétege: milyen más helyekre mutat a szöveg, és melyek mutatnak rá. A **Drash** a tanítás: mit mond az olvasónak a helyek együttese. A **Sod** a legmélyebb réteg, és csak annyit állít, amennyi a helyek szavaiból levezethető. Az állítások alatt a forrássor mondja meg, melyik adat igazolja őket.
 
-**Mit jelent ez a négy szint?** A PaRDeS a zsidó bibliaértelmezés
-négy hagyományos rétegének kezdőbetűiből áll össze — mindegyik más
-kérdést tesz fel ugyanarról a szövegről:
+**Peshat — a formula szavai.** A formula három szóból áll: a hívás igéjéből (kárá), a névből egy elöljárószóval (besém, „a nevén”, „a névvel”) és az Úr nevéből (Jahve). Szó szerint tehát nem kérést mond, hanem azt, hogy valaki az Úrhoz a nevén szól. Az ige önmagában hívást, kiáltást vagy elnevezést jelent; a motívum legtöbb helyén a segítségül hívás jelentését az ige és a név együttese adja meg, ezért a Károli a Baál nevének hívását is „segítségül hív”-nak fordítja (1Kir 18:25-26), és a BDB is ugyanabba a jelentésbe sorolja. A motívumhoz az a hely tartozik, ahol a név után az Úr neve áll; kimondott kivételként, ellenpontként az 1Kir 18:25-26 is benne maradt, ahol a név után egy másik isten áll („a ti istenteknek”, majd a Baál). A Genezis négy helyén a formula cselekvést rögzít: oltárépítés után (1Móz 12:8, 26:25), ugyanannál az oltárnál visszatérve (1Móz 13:4), fa ültetése után (1Móz 21:33). A Targum, a héber szöveg arámi fordítása, ezen a négy helyen a hívás igéje helyett az imádkozás igéjét (celá) írja; ugyanezt az igét használja az 1Móz 4:26-ban is, ott azonban a mondatot megfordítja: szerinte Énós napjaiban az emberek felhagytak az imádkozással az Úr nevében. A görög fordítás ugyanitt azt mondja, hogy Énós „remélte” (ἤλπισεν, élpiszen) segítségül hívni az Úr nevét. A motívum a héber szöveget és a Károlit követi, amely a kezdetet mondja ki. A 2Móz 33:19-ben és 34:5-ben a Targum megtartja a hívás igéjét (kerá).
 
-- **Peshat** (פְּשָׁט, pesát: „egyszerű”) — mit mond a szöveg a
-  legközvetlenebb, szó szerinti értelmében? Mi történik a
-  történetben, mit tesznek a szereplők?
-- **Remez** (רֶמֶז, remez: „utalás”) — hová mutat ez a szöveg még? Milyen más
-  bibliai helyekkel cseng össze, milyen nagyobb ívbe illeszkedik? Itt
-  még csak a kapcsolat *felismerése* a cél, következtetés nélkül —
-  azt már a következő szint vonja le.
-- **Drash** (דְּרַשׁ, deras: „keresés/magyarázat”) — mit tanulhatunk ebből,
-  mit kell tennünk vele? Ez a normatív, alkalmazó szint: erkölcsi
-  vagy gyakorlati tanulság, amit a szöveg felkínál.
-- **Sod** (סוֹד, szód: „titok”) — van-e ennek mélyebb, spirituális rétege?
-  Ez a legfegyelmezettebb szint: csak akkor szólal meg, ha
-  ténylegesen levezethető a szövegből, nem szabad, hogy találgatás
-  vagy allegorizálás legyen.
+*Forrás: a visszhang-megfelelők táblája; a STEPBible héber szövege (TAHOT); a BDB-szótár; a Károli-fordítás (1908); a Septuaginta szövege.*<!-- eredeti: *Proveniencia: scope=adat/visszhang_megfelelok.tsv (ISTENTISZT-001, targum, Mózes öt könyve: 7 vers) | forras=adat/visszhang_megfelelok.tsv (a 9. szakasz ószövetségi táblázata) | n=7 (צְלָא 5, קְרָא 2) | ts=2026-11-12 · a formula szavai az ószövetségi helyeken: scope=ISTENTISZT-001, a 16 ószövetségi vers | forras=konkordancia/TAHOT_kivonat.tsv | strong=H7121+H8034(+H3068) | n=16 (14-ben az Úr nevével; az 1Kir 18:25-26 a másik két vers) | ts=2026-12-28 · a hívás igéjének jelentései: scope=H7121, Qal | forras=adat/bdb_vers_jelentes.tsv + a 4.2 pont | ts=2026-12-28 · a Károli-szöveg: scope=1Móz 4:26, 12:8, 13:4, 21:33, 26:25, 1Kir 18:25-26 | forras=konkordancia/Karoli_1908.tsv | ts=2026-12-28 · a görög szöveg: scope=1Móz 4:26 | forras=konkordancia/LXX_OS/genesis.tsv | ts=2026-12-28* -->
 
-**Peshat:** a genezisi öt előfordulás (4:26, 12:8, 13:4, 21:33, 26:25)
-egyetlen, folytonos gyakorlatot ír le: a hívő ember Isten nevének
-invokálásával fejezi ki függőségét és hódolatát — jellemzően egy
-konkrét, helyhez kötött kultikus jelhez kapcsolva (oltárépítés 12:8,
-13:4 és 26:25 esetén; fa ültetése 21:33-nál). A gyakorlat nem
-egyszeri esemény, hanem nemzedékeken át öröklődő szokás (Ábrahám →
-Izsák), amely konkrét földrajzi pontokhoz kötődik (Bétel-Ai,
-Beérseba).
+**Remez — hová mutat a formula.** A motívum helyei közötti erős kapcsolatok közül három csoport emelkedik ki; a többi erős kapcsolat a Genezis helyeit köti egymáshoz, az 1Móz 4:26-ot a későbbi helyekhez (Sof 3:9, Jóel 2:32, 2Móz 33:19), a 2Móz 33:19-et pedig a 34:5-höz. Az első csoport Jóel ígéretétől vezet az Újszövetségig: az ApCsel 2:21 görögül szó szerint a Jóel 2:32 görög fordítását hozza, a Róm 10:13 ugyanezt a mondatot a bevezető tagmondat (καὶ ἔσται, kai esztai) nélkül, egy kötőszóval (γάρ, gar). A második a Kármel-hegyi jelenet: Illés ugyanazzal az igével és szerkezettel szólítja fel a Baál prófétáit (1Kir 18:25), amellyel ő maga az Úr nevét hívja, és a jelenet kimondja a mércét: „a mely isten tűz által felel, az az Isten” (1Kir 18:24). A harmadik a 116. zsoltár: ugyanaz a beszélő háromszor mondja ki ugyanazt a mondatot, előbb a bajban (116:4), aztán a szabadulás után a pohárnál és a hálaáldozatnál (116:13, 17). Közepes erősségű kapcsolat köti az 1Móz 4:26-ot a 2Kir 5:11-hez, ahol az Úr neve mellett „az ő Istenének” megnevezése is áll, és a Róm 10:13-at az 1Kor 1:2-höz és az ApCsel 22:16-hoz: ezekben a kapcsolat a közös szavakon áll, idézés nélkül.
 
-- **1Móz 13:4** — Nem új esemény, hanem tudatos visszatérés: a hűtlenség (egyiptomi kitérő) helyéről az imádat helyére.
-- **1Móz 21:33** — az egyetlen genezisi hely, ahol a formula önmagában teológiai kijelentést is hordoz Isten természetéről.
+*Forrás: a kapcsolat-tábla; a Septuaginta szövege; a STEPBible görög szövege (TAGNT).*<!-- eredeti: *Proveniencia: scope=id=ISTENTISZT-001 | forras=adat/kapcsolatok.tsv | n=16 (bizonyosság: magas 13, közepes 3) | ts=2026-11-12 · Jóel 2:32 és az újszövetségi idézetek görög szövege: scope=Jóel(LXX) 3:5, ApCsel 2:21, Róm 10:13 | forras=konkordancia/LXX_OS/joel.tsv + TAGNT_kivonat.tsv | ts=2026-11-12* -->
 
-**Peshat — a motívum közepe:**
+**Drash — mit tanít.** A helyek együttese három tételt mutat. Az első: a formula a névhez kötött. A Kármel-hegyen a hívás igéje és a név szerkezete mindkét oldalon ugyanaz, a különbség a név után álló szó: az Úr neve vagy a másik istené („a ti istenteknek”, 1Kir 18:24-25; a Baál, 18:26), és a Baál nevének hívására „nem jött szó, sem felelet” (1Kir 18:26). A második: a segítségül hívás egy-egy ember cselekvéséből általános ígéretté tágul. A Genezis helyein egy ember vagy egy nemzedék hívja segítségül az Urat; Jóelnél „mindaz”, aki segítségül hívja, megmenekül (Jóel 2:32), Sofóniásnál a népek ajka változik meg, hogy „mind segítségül hívják az Úr nevét” (Sof 3:9), és Pál a Jóel-idézet előtt kimondja, hogy „nincs különbség zsidó meg görög között” (Róm 10:12). A harmadik: az Újszövetség egyik helyén a név után Jézus Krisztus neve áll: a korinthusi levél a gyülekezetet azokkal együtt köszönti, „a kik a mi Urunk Jézus Krisztus nevét segítségül hívják bármely helyen” (1Kor 1:2); hogy a Róm 10:13 „Ura” is őt jelenti-e, az a vitatott pontok kérdése. Ez a vizsgálat olvasata: a helyek azt mutatják, hogy a formulát a név határozza meg, és hogy a formula köre a helyek sorában egyre tágul.
 
-**A Kármel-jelenet (1Kir 18:24–26).** A 18:24-ben Illés a próbát két név szembeállításaként mondja ki: „Akkor hívjátok segítségül a ti istenteknek nevét, és én is segítségül hívom az Úrnak nevét; és a mely isten tűz által felel, az az Isten.” A 18:25-ben Baál prófétái kapják a felszólítást: „hívjátok segítségül a ti istenteknek nevét”. A 18:26-ban végrehajtják: „segítségül hívák a Baálnak nevét reggeltől fogva délig, mondván: Baál! hallgass meg minket! De nem jött szó, sem felelet.” A segítségül hívás szerkezete (קָרָא בְּשֵׁם, kárá besém) a két félnél azonos; a 18:25-ben a megszólított név „a ti istenteknek” neve (H0430), a 18:26-ban Baálé (H1168), a 18:24-ben Illésé az Úré (H3068). A „felel” ige (H6030) a 18:24-ben és a 18:26-ban áll. A motívum helyei közül csak ebben a két versben (18:25, 18:26) nem JHVH áll a *besém* után, hanem *elohéchem*, illetve *ha-Báal*: a két vers kontrasztként tartozik a motívumhoz, a negatív kritérium kivételeként.
+*Forrás: a Károli-fordítás (1908); a motívum előfordulás-táblája.*<!-- eredeti: *Proveniencia: scope=1Kir 18:26, Jóel 2:32, Sof 3:9, Róm 10:12, 1Kor 1:2 (a Károli-szöveg) | forras=konkordancia/Karoli_1908.tsv | ts=2026-11-12 · a helyek sora: scope=id=ISTENTISZT-001 | forras=adat/elofordulasok.tsv | n=20 | ts=2026-11-12* -->
 
-Értelmezés (Peshat): a két fél ugyanazt teszi — egy nevet hív segítségül —, és a próba azt dönti el, melyik név az Istené: Baálé vagy az Úré.
+**Sod — a név, amelyet hívnak, és amelyet kimondanak.** A formula szerkezete két irányban áll a motívumban. Az ember szájában segítségül hívás: Énós nemzedéke, Ábrám és Izsák, a zsoltáros, és mindaz, akinek Jóel a menekülést ígéri, az Úr nevét hívja segítségül. Az Úr saját mondatában ugyanez a szerkezet szól: „kiáltom előtted az Úr nevét” (2Móz 33:19). A 34:5 ugyanezt a szerkezetet hozza a kiáltó megnevezése nélkül, és a következő versben „az Úr elvonula ő előtte és kiálta: Az Úr, az Úr” (2Móz 34:6). A segítségül hívás héber helyein tehát, a Baál-ellenpont kivételével, az ember ugyanazt a nevet hívja, amelyet az Úr a 2Móz 33:19-ben kiáltani ígér.
 
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=TAHOT_kivonat.tsv+Karoli_1908.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=range:1Kir 18:24, range:1Kir 18:25, range:1Kir 18:26 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | ts=2026-10-20T10:08Z | csatorna=cli · scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=33) | forras=elofordulasok.tsv (funkcio, jelentes_szam, jelentes_hu)+TAHOT_kivonat.tsv (naplok/ISTENTISZT001_arany_javitas_meres.py, split('\t')) | ts=2026-10-29T09:20Z*
+*Forrás: a Károli-fordítás (1908); a STEPBible héber szövege (TAHOT).*<!-- eredeti: *Proveniencia: scope=2Móz 33:19, 34:5, 34:6 (a Károli-szöveg és a héber szerkezet) | forras=konkordancia/Karoli_1908.tsv + TAHOT_kivonat.tsv | ts=2026-11-12* -->
 
-**A kívülálló elvárása (2Kir 5:11).** Naámán azt várta, hogy a próféta „kijő hozzám, és előállván, segítségül hívja az Úrnak, az ő Istenének nevét, és kezével megilleti a beteg helyeket”; a vers azzal kezdődik, hogy Naámán ezért megharagudott és elment. Az előfordulás funkciója a táblában: „ismétlődés, kívülálló szemszögéből”.
+### ⚠️ Vitatott pontok
 
-Értelmezés (Peshat): a kívülálló a próféta Istenének, az Úrnak a nevét várja segítségül hívni, szemmel látható szertartásként; a történet ezt az elvárást nem teljesíti.
+**A 2Móz 34:5: ki kiált a néven.** A 2Móz 33:19-ben az Úr beszél („kiáltom előtted az Úr nevét”), a kérdés a 34:5, ahol ugyanez a szerkezet a kiáltó megnevezése nélkül áll: „és ott álla ő vele, és nevén kiáltá az Urat” (2Móz 34:5). Az egyik olvasat szerint itt az Úr kiáltja ki a saját nevét, ahogy a 33:19-ben ígérte: a következő versben „az Úr elvonula ő előtte és kiálta: Az Úr, az Úr” (2Móz 34:6); a BDB a két helyet a név kihirdetéséhez sorolja, a görög fordítás az előtag nélküli καλέω (kaleó) igét írja, a Targum pedig nem az imádkozás igéjét, hanem a hívásét. A másik olvasat szerint a 34:5-ben Mózes hívja segítségül az Úr nevét: a héber mondat a kiáltót külön nem nevezi meg, a szerkezet ugyanaz, mint az emberi segítségül hívás helyein, és a latin fordítás, a Vulgata így is érti: nála Mózes áll ott az Úrral, és ő hívja segítségül az Úr nevét (stetit Moyses cum eo, invocans nomen Domini). A vizsgálat a kérdést nem dönti el; mindkét hely a formula szerkezete miatt tartozik a motívumhoz.
 
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=elofordulasok.tsv (funkcio)+Karoli_1908.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=range:2Kir 5:11 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | ts=2026-10-20T10:08Z | csatorna=cli*
+*Szakirodalom:* A kérdésről (a 2Móz 34:5-ben az Úr kiáltja-e ki a saját nevét, vagy Mózes hívja segítségül az Úr nevét) lektorált forrás a vizsgált adatbázisokban nem került elő. *(A keresés az OpenAlex és a Crossref adatbázisában történt, 2026-12-19.)*
 
-**ApCsel 9:21.** A vers az ApCsel 9:14 megnevezését ismétli meg, más beszélő szájából. A 9:14 a megszólított Úrhoz szól („kik a te nevedet segítségül hívják”); a 9:21-ben a hallgatók beszélnek harmadik személyben arról, aki üldözte „azokat, a kik ezt a nevet hívják segítségül”. A vers „mindnyájan” szava (πάντες, pantesz) a hallgatókra vonatkozik („Álmélkodnak vala pedig mindnyájan, a kik hallák”), a hívókra nem.
+**A Róm 10:13 „Ura”: az Úr Jóel könyvében, vagy Jézus.** Pál a Jóel 2:32-t idézi, ahol a héber szövegben az Úr neve, a יְהוָה (Jahve) áll, és a görög fordítás ezt κύριος (küriosz) szóval adja vissza. Az egyik olvasat szerint a Róm 10:13 „Úr”-a ugyanaz, mint Jóelnél: Pál mondata a Jóel 2:32 görög fordításának mondata, amelyben a κύριος a héber Jahve helyén áll, és a mondat az idézetben sem kap új alanyt. A másik szerint az Úr itt Jézus: négy verssel korábban Pál azt írja: „ha a te száddal vallást teszel az Úr Jézusról, és szívedben hiszed, hogy az Isten feltámasztotta őt a halálból, megtartatol” (Róm 10:9), és az 1Kor 1:2-ben a segítségül hívott név Jézus Krisztus neve. A Thayer-szótár a görög ige ezen jelentésénél a második olvasatot adja. A vizsgálat a kérdést nem dönti el.
 
-Értelmezés (Peshat): a kívülállók szájában a csoport ismertetőjegye a név, amelyet segítségül hívnak („ezt a nevet”); ezen túl a hely a 9:14 ismétléseként tartozik a motívumhoz (Párhuzam, magas bizonyosság), további értelmezést a szöveg nem kínál.
+*Szakirodalom:* A szerzők George Howard tételét vizsgálják, amely szerint az Újszövetség ószövetségi idézeteiben eredetileg a tetragrammaton állt, és csak a későbbi másolók írták át κύριος-ra; próbaesetként a Róm 10:13 Jóel-idézetét elemzik, és szerintük a szövegösszefüggés és a nyelvtani jelek arra mutatnak, hogy ott az „Úr” Jézus, Howard tételét pedig a kéziratos adatokkal együtt sem tartják meggyőzőnek. (Span, 2020; a teljes hivatkozás a 12. szakaszban.)
 
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=TAGNT_kivonat.tsv+Karoli_1908.tsv+kapcsolatok.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=range:ApCsel 9:14, range:ApCsel 9:21 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | ts=2026-10-20T10:08Z | csatorna=cli*
+*Forrás: a Károli-fordítás (1908); a Vulgata (Clementina); a visszhang-megfelelők táblája; a Septuaginta szövege; a STEPBible görög szövege (TAGNT).*<!-- eredeti: *Proveniencia: scope=2Móz 33:19, 34:5, 34:6 (a Károli-szöveg) | forras=konkordancia/Karoli_1908.tsv | ts=2026-11-12 · a Vulgata 2Móz 34:5: scope=2Móz 34:5 | forras=konkordancia/Vulgata_Clementina.tsv, adat/visszhang_megfelelok.tsv | ts=2026-11-12 · a Targum és a görög fordítás az 1Móz 4:26-ban: scope=1Móz 4:26 | forras=adat/visszhang_megfelelok.tsv (targum, lxx) + konkordancia/LXX_OS/genesis.tsv | ts=2026-11-12 · a Róm 10:9, 10:13 és a Thayer 5. jelentése: scope=Róm 10:9, 10:13; G1941 sz5 | forras=Karoli_1908.tsv + TAGNT_kivonat.tsv + a 4.2 pont | ts=2026-11-12* -->
 
-**Remez:** a minta a Séthita vonaltól a pátriárkákon át húzódik
-tovább, a próféták nyilvános, versengő kontextusán (1Kir 18) és a
-zsoltáros személyes könyörgésén (Zsolt 116) át egy eszkatológiai,
-univerzális ígéretig (Sof 3:9; Jóel 3:5/2:32), amely
-Pünkösdkor (ApCsel 2:21) és Pál evangéliumi érvelésében (Róm
-10:13) nyeri el végső alkalmazását.
-
-**Miért nem csak véletlen szóegyezés ez:**
-amikor Péter és Pál görögül idézik a formulát, egy görög igét
-használnak (ἐπικαλέομαι, epikaleomai), aminek önmagában elég tág, általános
-jelentése van — bárkit meg lehet vele „szólítani”, akár egy pogány
-istent is. Felmerülhetne tehát a kérdés: tényleg ugyanarról a
-dologról van szó, mint a genezisi történetben, vagy csak egy tág
-jelentésű szót választottak, ami történetesen illik ide?
-
-A válasz most, hogy három egymástól teljesen független szótár
-(a héber BDB, és két külön görög szótár, a TBESG és Thayer)
-is elérhető, egyértelműbb, mint korábban volt. A Thayer
-ugyanis **külön kategóriába** teszi azt az esetet, amikor ezt a görög
-igét kifejezetten **egy héber kifejezés fordításaként** használják —
-külön véve attól az esettől, amikor csak simán „hívnak/szólítanak”
-valakit. Vagyis maga a szótár mondja ki: ez nem esetleges
-szóhasználat, hanem tudatos fordítás egy már ismert héber mintára.
-
-Ez azért erősebb bizonyíték, mint egyetlen forrásra támaszkodni:
-három, egymástól független szótárkészítő, más korban, más módszerrel
-dolgozva jutott ugyanarra a következtetésre. Egyetlen olvasat esetén
-felmerülhetne, hogy a kapcsolat csak belelátás, nem valódi — de mivel
-maguk a szótárak, egymástól függetlenül, külön kezelik ezt az esetet,
-ez megerősíti a motívum valódiságát: Pál és Péter nem véletlenül
-fogalmaznak úgy, mint a Genezis, hanem tudatosan ugyanazt a régi
-mintát viszik tovább, csak már görögül.
-
-**Lexikai kiegészítés — Remez-szint:** a lexikon-oldal
-adatrétege (1-4. szakasz) három olyan leletet hozott, amely a fenti
-Remez-ívet pontosítja.
-
-**1. A Septuaginta fordítói következetessége.** A 16 ószövetségi
-igehely közül 13-ban ugyanaz a görög ige áll, az ἐπικαλέομαι
-(epikaleomai). A három eltérés nem szórvány, hanem magyarázható:
-a 2Móz 33:19-ben és a 34:5-ben a καλέω (kaleó) alapige áll, és ez
-pontosan a fenti A/B/C tipológia B-esete — ott nem ember hívja Isten
-nevét, hanem Isten hirdeti ki a sajátját, és a fordító is jelzi a
-szereposztás megfordulását. A Zsolt 116:17-nél pedig a görögből maga a tagmondat
-hiányzik (LXX-minusz), tehát ott nincs fordítói döntés, amit
-értelmezni lehetne. A formula görög megfelelője tehát stabil, és
-ahol nem az, ott az eltérésnek önálló jelentése van.
-
-**2. A Thayer jelentés-tagolása.** A Thayer öt jelentés-ágra bontja
-az igét: elnevezni (1.), valakinek a nevét rá-hívni
-valakire (2.), váddal illetni (3.), segítségül hívni — segítőként,
-tanúként, illetve bíróként, azaz valakihez fellebbezni (4.), és
-külön, ötödikként azt az esetet, amikor a szó a héber
-קָרָא בְּשֵׁם יְהוָה (kárá besém JHVH) fordítása. A motívum
-újszövetségi helyei — ApCsel 2:21; 9:14, 21; 22:16; Róm 10:13;
-1Kor 1:2 — ebben az ötödik ágban állnak. Vagyis nem a tág
-„hívni” jelentésről van szó, hanem arról a szűk kategóriáról,
-amelyet maga a szótár köt a héber formulához. Az ötödik ágon belül a
-Thayer külön sorolja a névvel álló alakot
-(ἐπικαλοῦμαι τὸ ὄνομα τοῦ κυρίου, epikalúmai to onoma tú küriú: ez a hat hely)
-és a név nélkülit (τὸν κύριον, ton kürion: Róm 10:12; 2Tim 2:22); ez utóbbi kettő a név nélküli segítségül hívás, amely a
-motívum határán kívül, a tágabb körben áll.
-
-**Remez — a motívum közepe:** az alábbi felismerések a név segítségül hívását követik a motívum helyein; a versek kísérő szavai csak mért tényként állnak. Ahol két hely közös szókészlete áll egymás mellett, az közös szókészlet, nem idézés és nem szándékos utalás.
-
-**Két oltár.** Az „oltár” (מִזְבֵּחַ, [mizbéah](/szo/H4196)<sup class="strong" title="H4196 · oltár">H4196</sup>) a motívum 22 helye közül négyben áll: a pátriárkák három oltáránál (1Móz 12:8; 13:4; 26:25) és a Kármelen, ahol Baál prófétái „sántikáltak az oltár körül, a melyet készítettek” (1Kir 18:26).
-
-Értelmezés (Remez): a külső forma — oltár és a név segítségül hívása — a pátriárkáknál és Baál prófétáinál ugyanaz; a két helycsoportot a megszólított név választja el: ott az Úr neve, itt Baálé. A próba tárgyát a szöveg maga nevezi meg: melyik „az Isten” (1Kir 18:24).
-
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=TAHOT_kivonat.tsv+Karoli_1908.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7121+H4196 | n=18 | ts=2026-10-20T10:08Z | csatorna=cli · scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=33) | forras=TAHOT_kivonat.tsv (naplok/ISTENTISZT001_ezs64_zsolt99_meres.py, split('\t')) | ts=2026-10-29T08:37Z*
-
-**Zsolt 116:4.** A vers a formula első előfordulása a zsoltárban: „És az Úrnak nevét segítségül hívám: Kérlek Uram, szabadítsd meg az én lelkemet!” A hívó az Úr nevét hívja segítségül, és a vers többi része maga a kérés. A hely a zsoltáron belüli ismétlés révén kapcsolódik a motívumhoz (Zsolt 116:4 → 116:13 → 116:17); a név segítségül hívásáról a motívum többi helyéhez az adat új összefüggést nem ad, ezért a próza itt nem értelmez tovább.
-
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=TAHOT_kivonat.tsv+Karoli_1908.tsv+kapcsolatok.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=range:Zsolt 116:4 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | ts=2026-10-20T10:08Z | csatorna=cli*
-
-**Zsolt 116:13.** A vers a formula második előfordulása ugyanabban a zsoltárban: „A szabadulásért való poharat felemelem, és az Úrnak nevét hívom segítségül.” Kísérő szavai közül a „szabadulás” (H3444), a „pohár” (H3563) és a „felemel” (H5375) a motívum 22 helye közül csak itt áll; a Jóel 2:32 „szabadulás” szava más héber szó (H6413). A hely a zsoltáron belüli ismétlés révén tartozik a motívumhoz (Zsolt 116:4 → 116:13 → 116:17); a motívum többi helyéhez az adat új összefüggést nem ad, ezért a próza itt nem értelmez tovább.
-
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=TAHOT_kivonat.tsv+Karoli_1908.tsv+kapcsolatok.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=33) | forras=TAHOT_kivonat.tsv (naplok/ISTENTISZT001_ezs64_zsolt99_meres.py, split('\t')) | ts=2026-10-29T08:37Z*
-
-**„Mindaz, a ki”.** A hívókra vonatkozó „mind” az ószövetségi helyek közül a Jóel 2:32-ben („mindaz, a ki az Úrnak nevét hívja segítségül”) és a Sof 3:9-ben („hogy mind segítségül hívják az Úr nevét”) áll (כֹּל, [kol](/szo/H3605)<sup class="strong" title="H3605 · minden">H3605</sup>), az újszövetségiek közül négy helyen (πᾶς, pász: ApCsel 2:21; 9:14; Róm 10:13; 1Kor 1:2). A genezisi helyeken a hívó egyetlen személy (Károli: „segítségűl hívá”, 1Móz 12:8; 13:4; 21:33; 26:25).
-
-Értelmezés (Remez): az Úr nevének segítségül hívása egyes szereplők gyakorlatából mindazok jegyévé tágul, akik a nevet hívják; az 1Kor 1:2 a nevet meg is nevezi („a mi Urunk Jézus Krisztus nevét”).
-
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv+Karoli_1908.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=range:1Kor 1:2 | forras=Karoli_1908.tsv+Karoli_kereszthivatkozasok.tsv | ts=2026-10-20T10:08Z | csatorna=cli*
-
-**Drash:** a motívum azt tanítja, hogy az istentisztelet magja nem a
-nyilvános teljesítmény vagy a rituálé pontossága, hanem a
-**függőség tudatos, névvel azonosított kifejezése**. Ábrahám és
-Izsák párhuzama azt is megmutatja, hogy ez a fajta istentisztelet
-**taníthatóvá és örökölhetővé** válik.
-
-*(Remez-szintű kiegészítés, l. 7. szakasz — Módszertani napló, A/B/C tipológia):* ugyanez a קָרָא+שֵׁם (kárá + sém)
-szókapcsolat, felcserélt alany/tárgy-szereposztásban, Isten
-önkinyilatkoztatását (2Móz 33:19/34:5) és Isten névadó tettét egy
-emberen (Ézs 43:1, 44:5, 45:3) is kifejezheti — a motívum tehát nem
-elszigetelt emberi gyakorlat, hanem egy tágabb, kölcsönös isteni-emberi
-kommunikációs mintázat egyik pólusa.
-
-**Sod** *(fegyelmezetten, csak a fenti rétegekből levezetve)*: a
-bűneset és Kain testvérgyilkossága utáni emberiség első dokumentált
-lelki válasza nem az önmegváltás kísérlete, hanem a segítségül
-hívás — a névbe vetett függőség beismerése, éles ellentétben a
-Bábel-építőkkel, akik „nevet akarnak szerezni maguknak” (1Móz 11:4).
-Ez tematikus, nem lexikai párhuzam. A réteg fegyelmezetten
-változatlan marad.
-
-⚠️ *(a Rashi-vita itt is releváns: ha a 4:26 valójában a
-bálványimádás kezdetét jelzi, a Sod-szintű „első pozitív lelki
-válasz” olvasat módosulna — a projekt a többségi olvasatot követi, de
-a vitát nem hallgatja el)*
-
-⚠️ Vitatott pont: 1Móz 4:26 értelmezése — a többségi olvasat (Wenham, Hamilton, Cassuto) pozitív istentiszteleti kezdetként érti, míg Rashi és a targumim egy ága a בְּ שֵׁם (besém) formulát a *chalal* („profanizálni”) gyökkel köti össze, a bálványimádás kezdeteként olvasva a verset; a projekt a többségi olvasatot követi, a vitát dokumentálja.
-
-### Új felismerés — a D-minta görög folytatása
-
-A motívum korábbi feldolgozása a D-mintát (נִקְרָא...עַל, nikrá … al — „valakinek
-a nevét hívják valakire”, a birtoklás és a hovatartozás kifejezése)
-héber oldalon azonosította. A lexikon-oldal két, egymástól független
-görög szótára ennek a szerkezetnek **önálló újszövetségi folytatását**
-mutatja.
-
-A Thayer a 2. jelentés-ágban kifejezetten a héber mintára hivatkozva
-adja meg az ἐπικαλεῖται τό ὄνομα τίνος ἐπί τινα (epikaleitai to onoma
-tinosz epi tina) szerkezetet, és két helyet sorol ide: az ApCsel
-15:17-et — amely az Ámós 9:12-t idézi — és a Jak 2:7-et. Az UBS szótár
-ugyanezt külön jelentésként kezeli (Louw–Nida 11.28: „elismertnek
-lenni úgy, mint aki ahhoz tartozik, akinek a nevét rá hívták”), és
-**az ApCsel 9:14-et is ide sorolja**, nem a „segítségül hívni”
-jelentéshez; a szócikk megjegyzése ezt a verset a hagyományos
-értelmezéstől eltérőként nevezi meg. Az 1Pét 1:17 hozzárendelése a
-forrásban kettős marad; a vers nem a motívum helye: az „Atyának hívjátok”
-megszólítás, nem az Úr nevének segítségül hívása, és a versben a „név”
-szó nem áll.
-
-Ez azt jelenti, hogy a formula két iránya az Újszövetségben is
-megmarad. Az egyik irányban az ember hívja segítségül a nevet
-(ApCsel 2:21; Róm 10:13); a másikban a név hívatik rá az emberre,
-és ez teszi őt odatartozóvá (ApCsel 15:17; Jak 2:7). Az ApCsel 9:14
-azért érdekes, mert a szövege az első irányhoz áll közel („akik a te
-nevedet segítségül hívják”), a szótár mégis a másodikba sorolja: a
-tanítványok itt már *azok, akikre a Név hívatott*, vagyis a formula
-azonosító, csoportmegnevező szerepet kap.
-
-**Amit ez a felismerés NEM állít.** Nem állítja, hogy az ApCsel 9:14
-fordítása hibás volna, sem azt, hogy a „segítségül hívni” olvasat
-elvetendő — csak azt, hogy az UBS besorolása egy második olvasati
-lehetőséget dokumentál. Nem állítja, hogy az Ámós 9:12, az ApCsel 15:17
-és a Jak 2:7 a motívum előfordulása volna: ezek a helyek a
-vizsgált jelöltek között nem szerepelnek, és a negatív kritérium (aktív
-קָרָא בְּ, kárá be szerkezet) szerint nem is felelnének meg neki. És
-nem állít semmit a Sod-szintről: a megfigyelés lexikai és Remez-szintű.
-
-**Nyitott kérdés a folytatáshoz.** Fel kell-e venni a D-minta görög
-folytatását külön vizsgált (nem beépített) jelölt-körként a
-vizsgált jelöltek közé, negatív kritériummal együtt — és át kell-e vezetni a
-felismerést a lap 1. és 1/b. szakaszába? A döntésig ez a
-szakasz a lexikon-oldalon marad.
-
-## 6/b. Alkalmazás és tanítói egyezés
-
-### Alkalmazás és tanítványság
-
-Mit jelent a motívum a hívő életében ma.<!-- olvasói -->
-
-**Alkalmazási kérdések** *(a 6. Értelmezés Peshat/Remez/Drash/Sod rétegeiből, kiegészítve a nevesített tanítói egyezés-keresés forrásával: Derek Prince ⚠️ részleges/beágyazott; a többi jóváhagyott tanítónál, Kenneth Hagint is beleértve, nincs igazolt forrás)*:
-
-1. *Mit jelent ez a mai hívő mindennapi életében?* A segítségül hívás nem passzív érzés, hanem cselekvés: a hívó kimondja az Úr nevét, és hozzá fordul (Jóel 2:32; Róm 10:13); a genezisi pátriárkák pedig azt mutatják, hogy ez egy visszatérő, helyhez köthető, akár nemzedékről nemzedékre átadható gyakorlattá is válhat.
-2. *Milyen konkrét lépést, döntést vagy szokásváltozást von maga után?* Ábrahám és Izsák mintája szerint: a segítségül hívás nem egyszeri esemény, hanem tudatosan felkeresett/fenntartott gyakorlat — érdemes „saját Beérsebát” (állandó imádati pontot/szokást) kialakítani.
-3. *Milyen érzelmi/lelki ellenállás merülhet fel?* A Bábel-mintázat (saját név felmagasztalása) folyamatos kísértés az önerőből való megfelelésre; Derek Prince a levertségből való saját szabadulásáról szóló beszámolóiban a Jóel 2:32 ígéretére támaszkodva hívta segítségül az Úr nevét (l. lent: Tanítói egyezés) — a szöveg is azt mutatja, hogy pontosan ez (a függőség beismerése) a helyes válasz.
-
-### Tanítói egyezés
-
-Nevesített bibliatanítók, akik a motívumról ugyanerre jutottak, forrásmegjelöléssel.<!-- olvasói -->
-
-A vizsgált 13 tanítóból **1 tanítónál (Derek Prince) van megbízható, URL-lel igazolt, nevesíthető anyag; 12 tanítónál nincs igazolt forrás.** Egyik találat sem ✅ (dedikált mű): a motívumra Prince-nél sem ismert önálló tanítás.
-
-| Tanító | Legjobb erősség | ✅ | ⚠️ | hiány |
-|---|---|---|---|---|
-| Derek Prince | ⚠️ | 0 | 6 | 1 (1Móz 4:26, Zsolt 116, Kármel, ApCsel 22:16, 1Kor 1:2) |
-| Kenneth Hagin | nincs | 0 | 0 | 1 |
-| Andrew Wommack | nincs | 0 | 0 | 2 |
-| Smith Wigglesworth | nincs | 0 | 0 | 1 |
-| F. F. Bosworth | nincs | 0 | 0 | 1 |
-| John G. Lake | nincs | 0 | 0 | 1 |
-| Kenneth Copeland | nincs | 0 | 0 | 2 (önálló és csoportos) |
-| Charles Capps, Oral Roberts | nincs | 0 | 0 | csoportos keresésből |
-| Ern Baxter, Bob Mumford, Don Basham, Charles Simpson | nincs | 0 | 0 | csoportos keresésből |
-
-Összesen: 0 ✅, 6 ⚠️ (mind Derek Prince); a többi tanítónál nincs igazolt forrás.
-
-**Mi igazolt Prince-nél:**
-- **Jóel 2:32:** ötször is (*War on Earth*, *How I Came To Grips With Demons*, *Deliverance From The Fleshly Nature*, *The Prayer of Release*, *You've Got to Have Hope*), mindig a szabadulás-ígéret alapjaként, nem a formula exegézisével; a *How I Came To Grips With Demons* köti a leginkább a Jóel-könyv Lélek-kitöltés-gondolatához.
-- **Róm 10:12–13:** *The Roman Pilgrimage (Part 15)*, a zsidó–görög egyenlőség keretében; a 10:14 nem szerepel.
-- **Az 1Móz 4:26, az 1Kir 18, a Zsolt 116, az ApCsel 22:16, az 1Kor 1:2** (és a motívum többi igehelye): nincs igazolt anyag.
-
-**Forrás-ellenőrzés (2026.10.20):** a 6 ⚠️ forrást és Wommack *Receive Jesus* oldalát egy második, gépi (modell) ellenőrzés újra megnyitotta; Wommack tanulmányi füzetét (PDF) nem. Az erősségek nem változtak; a *Deliverance From The Fleshly Nature* Jóel 2:32-azonosítása a KJV-szövegegyezésből tett következtetés.
-
-**Figyelmeztetések a felhasználónak:**
-- A találatok a szabadulás/deliverance témakörben jelennek meg; a „segítségül hívni az Úr nevét” formula tipológiáját, a név jelentését vagy az ószövetségi gyakorlatot egyik forrás sem tárgyalja. Használatuk: a Jóel 2:32 igehelyre való tényleges hivatkozás, nem a motívum értelmezése.
-- A Hagin- és Wommack-hiány forrás-hozzáférési korlát is (403, olvashatatlan PDF), nem csak tartalmi hiány; ez kézi, böngészős ellenőrzéssel pótolható. A Wommack *Receive Jesus* oldal ténylegesen idézi a Róm 10:13-at, de csak üdvösség-ima részeként; a besorolás (hiány) mérlegelhető.
-- A keresőmotor (általános, nem könyvtár- vagy átirat-specifikus) korlátozott; a hiány nem bizonyítja, hogy a tanító nem tanított a témáról, csak azt, hogy ezen a menetben nem volt igazolható forrás.
-
-## 7. Módszertan és nyitott kérdések
+## 11. Módszertan és nyitott kérdések
 
 Hogyan készült a kutatás: a döntések, a korlátok és a nyitva maradt kérdések.<!-- olvasói -->
 
-A H7121+H8034 együttes előfordulásainak teljes ószövetségi átvizsgálása a „call [X’s] name” („valakinek a nevét/nevén hívni”) gyermeknévadási formulát zajként hozta felszínre: a puszta gyökpár-egyezés nem elég a besoroláshoz, a versen belüli és szomszédos versre kiterjedő, pozíció-alapú keresés ezért szükséges feltétele a lelet megbízhatóságának.
+**Hogyan készült a lista.** A helyeket három keresés ellenőrzi; a számok a 2026. december 28-i mérésé. Az első a formula két héber szavát (a hívás igéjét és a nevet) és a görög igét kereste a teljes Ó- és Újszövetségben, és azokat a verseket vette, amelyekben a héber pár, illetve a görög ige és a név együtt áll: 204 verset talált. A második a Károli-fordítás szavait kereste a teljes magyar szövegben (segítségül, valamint a hív és a kiált ige a név szavával egy versben): 96 verset. A harmadik a szótárak által a két igénél idézett helyeket vetette össze a listával: 392 verset. A három keresés nem független egymástól: az első és a harmadik ugyanabból a két igéből indul, az első a név szavával együtt kereste őket, a második ezeknek a szavaknak a magyar megfelelőiből. Ahol több keresés ugyanazt a helyet hozza, az egybeesés, nem független megerősítés; a keresések arra szolgálnak, hogy egyik se hagyjon ki olyan helyet, amelyet a másik megtalál. A kereszthivatkozás-gyűjteményekből átvett helyekkel és a görög fordítás és a görög ige külön keresésével együtt 582 verset vizsgált meg a lista; ebből 468 csoportosan, közös ok miatt esett ki (legtöbbször azért, mert a hívás igéje a név nélkül áll, vagy mert a két szó elnevezést mond ki), 94 egyenként, indokkal, és 20 tartozik a motívumhoz. E versek közül döntés nélkül egy sem maradt.
 
-A BDB H7121 2.c citációs listájának egyezése a motívum saját audit-eredményével a Jer 10:25 = Zsolt 79:6 párnál nem független megerősítés volt: ezt a párt a kutatás a BDB-idézet alapján találta meg, nem önálló kereséssel. A pár nem a motívum helye: a *besém* után névmási rag áll, nem JHVH.
+*Forrás: a STEPBible héber szövege (TAHOT); a STEPBible görög szövege (TAGNT); a Károli-fordítás (1908); a Károli-szavak szótári alakjai; a BDB-szótár; a Thayer-szótár.*<!-- eredeti: *Proveniencia: scope=TAHOT-teljes+TAGNT-teljes: egy versben (H7121)+(H8034) | (G1941)+(G3686) | forras=TAHOT_kivonat.tsv+TAGNT_kivonat.tsv | strong=G1941+H7121+H8034 | n=204 | ts=2026-12-28 · scope=Karoli_1908-teljes | forras=Karoli_1908.tsv+adat/szoto/karoli_szotari_alak.tsv | szotari_alak=segítségül; hív∧név; kiált∧név | n=96 | ts=2026-12-28 · scope=H7121+G1941 | forras=adat/bdb_vers_jelentes.tsv+adat/thayer_vers_jelentes.tsv (karoli_vers) | n=392 | ts=2026-12-28 · a Döntési út összeadása: scope=az 1.3 pont | n=582 = 20 + 468 + 94 | ts=2026-12-28* -->
 
-**Négy forrás egybeesése a határeseteken.** A 2Móz 33:19-ben és a 34:5-ben — ahol nem az ember hívja segítségül Isten nevét, hanem Isten kiáltja ki a sajátját — négy forrás jelöli ugyanazt az eltérést a motívum többi helyétől: a BDB a 3. jelentéshez sorolja („kihirdetni”; a többi hely 2.c), a görög fordítás a καλέω (kaleó) igét adja (a 16 ószövetségi hely közül 13-ban ἐπικαλέομαι (epikaleomai) áll), a BSB „proclaim”-et ír (a többi helyen a „call” valamely alakját), a Károli „kiált”-ot (csak e két helyen). A B-eset határa tehát nem egyetlen szótári besoroláson áll: négy fordítói és szótári forrás ugyanazt a két verset különíti el. Korlát: a négy forrás egybeesése mért, a függetlenségük nem (a BSB fordítóinak szótárhasználatát a repó adata nem mutatja), ezért ez egybeesés, nem független megerősítés. A βοάω (boaó) a motívum helyei közül az 1Kir 18:24-ben áll: a Baál-hívók felszólítását ez adja, Illés saját hívását ott az ἐπικαλέομαι (epikaleomai), ezért a vers az egyező helyek között van.
+**A határ második ellenőrzése.** A listát kétszer nézte át egy második olvasó, aki nem vett részt az összeállításában, és a határ következetességét kérdezte; a kérdésekben a szerkesztő döntött. Az első kör a 33 helyes listán futott. Nyomán kikerültek azok a helyek, amelyekben a név után nem az Úr neve, hanem névmási rag áll (például a Zak 13:9), és az újszövetségi helyek közül azok, amelyekben a név nem hangzik el (Róm 10:12, 10:14, 2Tim 2:22, 1Pét 1:17); a Zsolt 99:6 kint maradt, mert benne a hívás és a név nem a formula szerkezetében áll. A 2Móz 33:19 és 34:5 bent maradt, mert a név után az Úr neve áll, és az 1Kir 18:25-26 ellenpontként maradt bent, kimondott kivételként. Így a 33 helyből 22 maradt. A második kör ugyanezt a mércét alkalmazta az Újszövetségre: az ApCsel 9:14 és 9:21 kikerült, mert bennük a név után nem az Úr megnevezése áll, hanem „nevedet”, illetve „ezt a nevet”. Így lett a 22 helyből 20.
 
-*Proveniencia: scope=adat/elofordulasok.tsv (id=ISTENTISZT-001, n=32) | forras=elofordulasok.tsv (jelentes_szam, karoli_szo)+BSB_Strongs.tsv+Konyv_normalizalo_tabla.tsv+lxx_dontesek.tsv (naplok/F126_meres.py, split('\t')) | ts=2026-10-20T10:11Z · scope=range:<a 22 ószövetségi hely> | forras=LXX_OS/*.tsv+TAGNT_kivonat.tsv | ts=2026-10-20T10:07Z–10:08Z | csatorna=cli (23 sor: naplok/F126_lekerdezesek.tsv; összesítés: naplok/F126_lxx_osszesit.py) · scope=range:Ézs 64:6 | forras=LXX_OS/isaiah.tsv+TAGNT_kivonat.tsv | n=27 | ts=2026-10-29T08:32Z | csatorna=cli · scope=range:Ézs 64:6, range:Zsolt 99:6 | forras=TAHOT_kivonat.tsv+BSB_Strongs.tsv (naplok/ISTENTISZT001_ezs64_zsolt99_meres.py, split('\t')) | n=43+12 | ts=2026-10-29T08:51Z (BSB Isa.64.7: „one calls”)*
+*Forrás: a vizsgált helyek döntésnaplója.*<!-- eredeti: *Proveniencia: scope=naplok/HATAR_ISTENTISZT-001.md (Modelles rész: első kör K1–K5, 2026-11-01; második kör K6–K8, 2026-11-09) + adat/jeloltek.tsv (ISTENTISZT-001) | forras=adat/jeloltek.tsv (a szerkesztő döntései: DT476, DT478, DT826–d) | ts=2026-11-12* -->
 
-#### A „be nem sorolható” eset mögötti hármas tipológia (A/B/C)
+**Melyik görög szöveg a mérce.** Az újszövetségi helyeknél a Károli alapszövege, a Textus Receptus a mérce. A négy újszövetségi hely közül egyben érinti a formulát a kritikai szövegkiadás eltérése, és ott sem a görög igét, hanem a név után álló szót: az ApCsel 22:16-ban a Textus Receptus az Urat mondja (τοῦ κυρίου, tú küriú), a kritikai kiadás névmást, az ő nevét (αὐτοῦ, autú); a latin Vulgata itt a kritikai szöveget követi. A görög igét érintő szövegváltozat egyik helyen sincs (l. a 9. szakasz újszövetségi táblázatát); az ApCsel 2:21 és az 1Kor 1:2 szövegváltozatai a formulát nem érintik, a Róm 10:13-on nincs szövegváltozat.
 
-Az elutasított jelöltek (Ézs 43:1, 44:5, 45:3
-— „Isten néven szólít egy embert”) és a „be nem sorolható” eset
-(2Móz 33:19/34:5 — „Isten kihirdeti saját nevét”) **együtt nézve nem
-véletlen zaj, hanem egy koherens, háromtagú mintázat** részei. A
-קָרָא (kárá) + שֵׁם (sém) szerkezet ugyanazokkal a szavakkal, de szisztematikusan
-variálódó alany/tárgy-szereposztással három, egymástól élesen
-elkülönülő teológiai aktust fejez ki:
+*Forrás: az SBL Greek New Testament apparátusa; a STEPBible görög szövege (TAGNT); a visszhang-megfelelők táblája.*<!-- eredeti: *Proveniencia: scope=ApCsel 2:21, 22:16, Róm 10:13, 1Kor 1:2 | forras=konkordancia/SBLGNT_apparatus.tsv + TAGNT_kivonat.tsv + adat/visszhang_megfelelok.tsv (vulgata, ApCsel 22:16) | ts=2026-11-12* -->
 
-| Minta | Alany | Tárgy | Igehelyek | Eddigi kezelés |
-|---|---|---|---|---|
-| **A — fő motívum** | ember | Isten neve | 20 emberi invokáció (l. 1. pont), ebből 2 a Kármel-próbán hamis isten nevével (1Kir 18:25–26, kontrasztként, a negatív kritérium kivétele) | ✅ a motívum fő tárgya |
-| **B** | Isten | saját neve | 2Móz 33:19, 34:5 | „be nem sorolható” — l. 1. pont |
-| **C** | Isten | ember neve | Ézs 43:1, 44:5, 45:3 | ❌ elutasítva, „hamis pozitív”; a *besém* után nem JHVH áll |
+### Nyitott kérdések
 
-**Miért fontos ez:** a „B” eset eddig elszigetelt anomáliaként szerepelt
-a korábbi feldolgozásban („nem sorolható be a meglévő funkciók egyikébe sem”). A
-„C” jelöltek pedig egyszerűen ki lettek zárva, mint a motívumhoz nem
-tartozó zaj. Együtt nézve viszont kiderül: **mindhárom minta ugyanannak
-a nyelvi szerkezetnek a szisztematikus variánsa**, nem esetleges
-egybeesés — a „B” tehát nem a „be nem sorolható” kategóriába, hanem egy
-**önálló, felismerhető harmadik mintázatba** tartozik, aminek a „C” is
-tagja.
+1. **A Zsolt 116:17 görög szövege.** A görög fordítás szövegében (Zsolt 115:8 a görög számozás szerint) csak a vers első fele áll, a hálaáldozat mondata; a segítségül hívás mondata hiányzik, holott ugyanez a mondat a 116:13-nak megfelelő görög versben megvan. Nyitott, hogy ez a görög szöveghagyomány egészére jellemző-e, vagy csak az itt használt szövegkiadásra.
+2. **A névmási alak.** A dicséretre hívó „hívjátok segítségül az ő nevét” mondat (Zsolt 105:1, 1Krón 16:8) ugyanazt az igét és a névvel álló elöljárót hordozza, de a név után névmási rag áll; ezek a helyek ezért kimaradnak. Nyitott, hogy önálló, szomszédos motívumot alkotnak-e: a dicséret és a hálaadás felszólítását, amely az Úr tetteit hirdeti a népek között.
 
-**Amit ez a felismerés NEM állít:**
+*Forrás: a Septuaginta szövege; a Károli-fordítás (1908); a STEPBible héber szövege (TAHOT); a vizsgált helyek döntésnaplója.*<!-- eredeti: *Proveniencia: scope=Zsolt 116:13, 116:17 | forras=konkordancia/LXX_OS/psalms-lxx.tsv (Psalms (LXX) 115:4, 115:8) | ts=2026-11-12 · scope=Zsolt 105:1, 1Krón 16:8 | forras=Karoli_1908.tsv + TAHOT_kivonat.tsv + adat/jeloltek.tsv (elutasítva: nem az Úr neve áll a név után) | ts=2026-11-12* -->
 
-- Nem állítja, hogy A/B/C motívum-szinten összetartozna (a motívum
-  fókusza jogosan marad az A mintán) — csak azt, hogy a **lexikai
-  szerkezet szintjén** van egy magasabb rendű, közös minta.
-- Nem old meg semmit a KAPCSOLATOK-réteg funkció-készletében — a
-  „be nem sorolható” címke marad, amíg nincs döntés arról,
-  hogy a lexikonban legyen-e egy negyedik, formális funkció-kategória
-  (pl. „TIPOLÓGIAI VÁLTOZAT” vagy hasonló) erre a jelenségre.
+## 12. Irodalom és idézés
 
-##### D — negyedik minta: נִקְרָא...עַל (nikrá … al; birtoklás/hovatartozás), kizárva
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#idezes | forrás: adat/licencek.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/vitatott_forrasok.tsv, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
-A H7121+H8034 együttes előfordulásainak teljes átvizsgálása
-egy negyedik, nyelvtanilag élesen elkülönülő szerkezetet is
-felszínre hozott: **נִקְרָא...עַל** (*nikrá...al*, „[egy név] hivatik ...
-felette/rajta”) — passzív nifal ige + עַל (al) elöljárószó, szemben a fő
-motívum aktív קָרָא (kárá) + בְּ (be) szerkezetével. Ez nem invokációt fejez ki, hanem
-**birtoklást/hovatartozást**: „X az Ő nevéről neveztetik”, azaz X
-Istenhez tartozik, az Ő tulajdona. Példák: a frigyláda (2Sám 6:2, 1Krón
-13:6), a jeruzsálemi templom (Jer 7:10-11,14,30), Izráel egésze (5Móz
-28:10).
+Hogyan hivatkozz erre a szócikkre, és mely szótárakból, adatforrásokból készült.<!-- olvasói -->
 
-**Ez a motívumhoz NEM tartozik** — Q3-fegyelem: azonos két gyök, de
-eltérő grammatikai forma (aktív vs. passzív), eltérő elöljárószó (בְּ – be
-vs. עַל – al), és eltérő jelentés (invokáció vs. birtoklás). **ÚSZ-párja:**
-Zsid 11:16 (ugyanez a D-minta, passzív „neveztetni” értelemben, G1941)
-— emiatt explicit kizárva, annak ellenére, hogy Strong-szinten (G1941)
-azonos szót használ, mint a fő motívum ÚSZ-i helyei.
+**Hogyan hivatkozz:** az idézési forma a [Kolofon](#kolofon) „Hogyan idézd” bekezdésében áll.
 
-**Kapcsolata az A/B/C tipológiához:** a D-minta ugyanannak a
-קָרָא+שֵׁם (kárá + sém) szerkezetnek egy negyedik szisztematikus variánsa — de mivel
-az alany itt nem személy (Isten vagy ember), hanem egy tárgy/hely/nép,
-amire a név *rájuk mondatik*, ez nem simán illeszkedik az A/B/C sorba
-(ahol mindhárom esetben egy invokáló/megnevező cselekvő és egy
-megnevezett/invokált fél áll szemben); a D inkább egy ötödik dimenzió
-(birtoklás-kifejezés), nem az A/B/C egyenes folytatása.
+**Felhasznált források:** a szócikk forrásait licencükkel a [Kolofon](#kolofon) forrástáblája sorolja fel.
 
-### Nyitott kérdések és séma-korlátok
+**Szakirodalom (a vitatott pontokhoz):**
 
-5. **UBS-besorolás** — az UBS Greek New Testament Dictionary az ApCsel 9:14 ἐπικαλουμένους (epikalúmenúsz) alakját nem a 33.176-os „segítségül hívni” jelentéshez sorolja, hanem a 11.28-hoz („Isten népéhez tartozni”, szó szerint: „akire valakinek a nevét hívják”), és a 11.28 megjegyzése ezt a verset a hagyományos értelmezéstől eltérőként kifejezetten megnevezi; az 1Pét 1:17 hozzárendelése kettős (33.131 és 33.176; a vers nem a motívum helye, l. a 6. Értelmezésben). Mindkettő a 6. Értelmezés feldolgozandó kérdése; a lexikon-adat (1. szakasz, UBS-oszlop) a forrás besorolását mutatja.
-
-## 8. Irodalom és idézés
-
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#idezes | forrás:  | licenc: minden jog fenntartva | ts=2026-11-04 -->
-
-Hogyan hivatkozz erre a lapra, és mely szótárakból, adatforrásokból készült.<!-- olvasói -->
-
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum hivatkozási adatait, a ténylegesen felhasznált szótárakat (teljes névvel, forrásfájlonként) és az adatforrásokat adja (G9, LEXV2_3-ig szűkítve).*
-
-**Hogyan hivatkozz:**
-- ID: `ISTENTISZT-001`
-- Cím: Segítségül hívni az Úr nevét
-- Státusz: publikálható (`v4`, 2026.11.02)
-- Generálva: 2026-11-04
-- Hely: `<KANONIKUS_FORRAS_URL>`
-- Idézési forma: a Kolofon „Hogyan idézd” bekezdése
-
-**Felhasznált szótárak:**
-- BDB (Brown–Driver–Briggs, A Hebrew and English Lexicon of the Old Testament, 1906) (`konkordancia/BDB_teljes_unabridged.tsv`, közkincs)
-- LSJ (Liddell-Scott-Jones, A Greek-English Lexicon) (`konkordancia/LSJ_teljes.tsv`, CC BY-SA 4.0)
-- LXX (Septuaginta — lxx-morph + GreekWordList szövegkorpusz) (`konkordancia/LXX_OS/1-kings.tsv`, `konkordancia/LXX_OS/2-kings.tsv`, `konkordancia/LXX_OS/exodus.tsv`, `konkordancia/LXX_OS/genesis.tsv`, `konkordancia/LXX_OS/joel.tsv`, `konkordancia/LXX_OS/psalms-lxx.tsv`, `konkordancia/LXX_OS/zephaniah.tsv`, CC BY 4.0)
-- Mounce (Mounce Concise Greek-English Dictionary) (`konkordancia/MCGED_teljes.tsv`, © Mounce 1993)
-- OSHL (Open Scriptures Hebrew Lexicon) — csak TWOT-szám (`konkordancia/OSHL_lexikalis_index.tsv`, CC BY 4.0)
-- SDBH (Semantic Dictionary of Biblical Hebrew) (`konkordancia/SDBH_domenek.tsv`, CC BY-SA 4.0)
-- SDGNT (Semantic Dictionary of Biblical Greek) (`konkordancia/SDGNT_domenek.tsv`, CC BY-SA 4.0)
-- SECE (Strong's Exhaustive Concordance, Enhanced) (`konkordancia/SECE_G_teljes.tsv`, `konkordancia/SECE_H_teljes.tsv`, közkincs)
-- TBESG (Tyndale Brief lexicon of Extended Strongs for Greek) (`konkordancia/TBESG.txt`, CC BY 4.0)
-- TBESH (Tyndale Brief lexicon of Extended Strongs for Hebrew) (`konkordancia/TBESH.txt`, CC BY 4.0)
-- TSK (Treasury of Scripture Knowledge) (`konkordancia/TSK_kereszthivatkozasok.tsv`, CC BY 4.0)
-- Thayer (Thayer's Greek-English Lexicon of the New Testament) (`konkordancia/Thayer_teljes.tsv`, közkincs)
-- UBS (UBS Dictionary of New Testament Greek — Louw–Nida szemantikai domének) (`konkordancia/UBS_DNTG_jelentesek.tsv`, `konkordancia/UBS_DNTG_referenciak.tsv`, CC BY-SA 4.0)
-- UBS DBH (UBS Dictionary of Biblical Hebrew — Semantic Dictionary of Biblical Hebrew) (`konkordancia/UBS_DBH_jelentesek.tsv`, `konkordancia/UBS_DBH_referenciak.tsv`, CC BY-SA 4.0)
-- tW (Translation Words — unfoldingWord) (`konkordancia/tW_szocikkek.tsv`, CC BY-SA 4.0)
-
-**Adatforrások:**
-- `adat/bdb_szakasz_hu.tsv` (közkincs)
-- `adat/bdb_szakaszok.tsv` (közkincs)
-- `adat/bdb_vers_jelentes.tsv` (közkincs)
-- `adat/elofordulasok.tsv` (minden jog fenntartva)
-- `adat/forditasok.tsv` (közkincs, minden jog fenntartva)
-- `adat/glosszak_heber_hu.tsv` (CC BY 4.0)
-- `adat/jeloltek.tsv` (minden jog fenntartva)
-- `adat/kapcsolatok.tsv` (minden jog fenntartva)
-- `adat/karoli_strong` (minden jog fenntartva)
-- `adat/lexikon_hivatkozasok.tsv` (CC BY 4.0, CC BY-SA 4.0, közkincs)
-- `adat/lxx_dontesek.tsv` (minden jog fenntartva)
-- `adat/motivumok.tsv` (minden jog fenntartva)
-- `adat/nave_tema_hu.tsv` (minden jog fenntartva)
-- `adat/szotar_szakasz_cimke.tsv` (minden jog fenntartva)
-- `adat/szotar_szerepek.tsv` (minden jog fenntartva)
-- `adat/szoto/karoli_szotari_alak.tsv` (minden jog fenntartva)
-- `adat/tematikus_temak.tsv` (minden jog fenntartva)
-- `adat/thayer_szakaszok.tsv` (közkincs)
-- `adat/thayer_vers_jelentes.tsv` (közkincs)
-- `adat/tiltott_fordulatok.tsv` (minden jog fenntartva)
-- `konkordancia/Karoli_1908.tsv` (közkincs)
-- `konkordancia/Karoli_kereszthivatkozasok.tsv` (közkincs)
-- `konkordancia/Karoli_versmegfeleltetes.tsv` (minden jog fenntartva)
-- `konkordancia/LXX_versszintu_parok.tsv` (minden jog fenntartva)
-- `konkordancia/TAHOT_kivonat.tsv` (CC BY 4.0)
-- `konkordancia/Nave_basokant.tsv` (közkincs)
-- `konkordancia/TAGNT_kivonat.tsv` (CC BY 4.0)
+- A. Tim Span, Stuart T. Rochester, Fika J. van Rensburg, 2020: *Rendering the Divine Name in Romans 10:13*. In die Skriflig / In Luce Verbi 54/1. DOI: 10.4102/ids.v54i1.2560
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#idezes -->
 
 ## Kolofon
 
-<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kolofon | forrás: adat/bdb_szakasz_hu.tsv, adat/bdb_szakaszok.tsv, adat/bdb_vers_jelentes.tsv, adat/elofordulasok.tsv, adat/forditasok.tsv, adat/glosszak_heber_hu.tsv, adat/jeloltek.tsv, adat/kapcsolatok.tsv, adat/karoli_strong, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, adat/lexikon_hivatkozasok.tsv, adat/lxx_dontesek.tsv, adat/motivumok.tsv, adat/nave_tema_hu.tsv, adat/res_forras.tsv, adat/szotar_szakasz_cimke.tsv, adat/szotar_szerepek.tsv, adat/szoto/karoli_szotari_alak.tsv, adat/tematikus_temak.tsv, adat/thayer_szakaszok.tsv, adat/thayer_vers_jelentes.tsv, adat/tiltott_fordulatok.tsv, konkordancia/BDB_teljes_unabridged.tsv, konkordancia/Karoli_1908.tsv, konkordancia/Karoli_kereszthivatkozasok.tsv, konkordancia/Karoli_versmegfeleltetes.tsv, konkordancia/LSJ_teljes.tsv, konkordancia/LXX_OS/1-kings.tsv, konkordancia/LXX_OS/2-kings.tsv, konkordancia/LXX_OS/exodus.tsv, konkordancia/LXX_OS/genesis.tsv, konkordancia/LXX_OS/joel.tsv, konkordancia/LXX_OS/psalms-lxx.tsv, konkordancia/LXX_OS/zephaniah.tsv, konkordancia/LXX_versszintu_parok.tsv, konkordancia/MCGED_teljes.tsv, konkordancia/Nave_basokant.tsv, konkordancia/OSHL_lexikalis_index.tsv, konkordancia/SDBH_domenek.tsv, konkordancia/SDGNT_domenek.tsv, konkordancia/SECE_G_teljes.tsv, konkordancia/SECE_H_teljes.tsv, konkordancia/TAGNT_kivonat.tsv, konkordancia/TAHOT_kivonat.tsv, konkordancia/TBESG.txt, konkordancia/TBESH.txt, konkordancia/TSK_kereszthivatkozasok.tsv, konkordancia/Thayer_teljes.tsv, konkordancia/UBS_DBH_jelentesek.tsv, konkordancia/UBS_DBH_referenciak.tsv, konkordancia/UBS_DNTG_jelentesek.tsv, konkordancia/UBS_DNTG_referenciak.tsv, konkordancia/tW_szocikkek.tsv | licenc: CC BY 4.0, CC BY-SA 4.0, közkincs, minden jog fenntartva, © Mounce 1993 | ts=2026-11-04 -->
+<!-- GENERÁLT-KEZDET: general.py --cel lexikon#ISTENTISZT-001#kolofon | forrás: adat/licencek.tsv, adat/motivumok.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/res_forras.tsv, motivumok/<ID>.md, adat/kiadasok.tsv, adat/lap_atnezesek.tsv, adat/lap_javitasok.tsv, naplok/KIADAS_<ID>_lektor.md, adat/kozel_keleti_hatar.tsv, konkordancia/Konyv_normalizalo_tabla.tsv, adat/olvasoi_nevtabla.tsv, konkordancia/Karoli_KH_MEK_konyvaliasok.tsv | licenc: minden jog fenntartva | ts=2026-12-30 -->
 
-A lap technikai adatai: a motívum azonosítója és állapota, és minden forrás, amelyből a lap készült.<!-- olvasói -->
+A motívum azonosítója, kiadási állapota és felhasznált forrásai.<!-- olvasói -->
 
-*Ez a blokk a `[ID: ISTENTISZT-001]` motívum törzsadatait (`motivumok.tsv`) és a lexikon-oldalon ténylegesen felhasznált forrásokat sorolja fel.*
+**Szerzőség.** Az értelmező szakaszokat (Kivonat, Miért fontos ez a szótári adat, Értelmezés, Módszertan és nyitott kérdések) mesterséges intelligencia (claude-opus-5-5, claude-opus-5-6) írta az adatok alapján; a szerző jóváhagyta. A többi szakasz az adattáblákból generált. A mesterséges intelligencia szerepét, az ellenőrzés menetét és azt, amit az ellenőrzés nem állít, a [Nyilatkozat a mesterséges intelligencia használatáról](../kozlemeny/MI_NYILATKOZAT.md) írja le.
 
-**Szerzőség.** Az értelmező szakaszokat (Kivonat, Miért fontos ez a lelet, Értelmezés, Alkalmazás és tanítványság, Tanítói egyezés, Módszertan és nyitott kérdések) mesterséges intelligencia (`claude-opus-5-5`) írta az adatok alapján; a szerző átnézte (2026.11.04) és jóváhagyta. A többi szakasz az adattáblákból generált. A mesterséges intelligencia szerepét, az ellenőrzés menetét és azt, amit az ellenőrzés nem állít, a [Nyilatkozat a mesterséges intelligencia használatáról](../kozlemeny/MI_NYILATKOZAT.md) írja le.
+**Hogyan idézd.** Demeter Tamás: *Biblia-Lexikon*, „Segítségül hívni az Úr nevét” (ISTENTISZT-001), 2. kiadás, 2026.12.29, https://biblialex.org/ISTENTISZT-001/2. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: https://doi.org/10.5281/zenodo.24141612.
 
-**Hogyan idézd.** [HELYŐRZŐ: SZERZŐ NEVE]: *[HELYŐRZŐ: A LEXIKON CÍME]*, „Segítségül hívni az Úr nevét” (`ISTENTISZT-001`), 1. kiadás (2026.11.04), `<KANONIKUS_FORRAS_URL>`. A lap adatai (előfordulások, kizárt helyek) nyílt adatkészletként is elérhetők: DOI: `<DOI>`.
+**Módszertani elvek.** A bibliai intertextualitás-kutatás bevett mércéje Richard B. Hays hét kérdése arról, valóban visszhangoz-e egy szöveg egy korábbit. A módszer a tematikus koherenciát fedi (a kizáró feltétel és a tágabb kör); részben fedi a hozzáférhetőséget (a Septuaginta-megfelelés), a „hangerőt” (mennyire hallható a visszhang: a közös szavak és szópárok) és az értelmezéstörténetet; a visszatérést a teljes korpuszon méri, nem szerzőnként; a kielégítő értelem csak értelmezésként, mérés nélkül áll; a történeti hihetőséget nem fedi, mert az ókori közel-keleti összehasonlító anyag és a szövegek keltezése nincs a munkában. A részletes leképezés a lexikon módszertani közleményében áll („A módszer Hays hét kritériumának tükrében”).
 
-**Módszertani elvek.** Hogy a módszer elemei a bibliai intertextualitás-kutatásban bevett mérce, Richard B. Hays hét kritériuma közül melyiknek felelnek meg, és melyiket nem fedik (a történeti hihetőséget nem), [A módszer Hays hét kritériumának tükrében](../kozlemeny/HAYS_LEKEPEZES.md) mutatja be.
+**Hatókör.** A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (ugariti, mezopotámiai, egyiptomi) összehasonlító réteg a munkában nincs, ezért ha a lap nem hoz közel-keleti párhuzamot, az a módszer határa, nem azt jelenti, hogy ilyen párhuzam nincs ([Az ókori közel-keleti háttér határa](../kozlemeny/KOZEL_KELETI_HATAR.md)).
 
-**Hatókör.** A lap állításai a bibliai korpuszra (héber Ószövetség, görög Újszövetség, Septuaginta) vonatkoznak. Ókori közel-keleti (ugariti, mezopotámiai, egyiptomi) összehasonlító réteg a munkában nincs, ezért ha a lap nem hoz közel-keleti párhuzamot, az a módszer határa, nem negatív lelet ([Az ókori közel-keleti háttér határa](../kozlemeny/KOZEL_KELETI_HATAR.md)).
-
-| Mező | Érték |
+| Adat | Érték |
 |---|---|
-| ID | `ISTENTISZT-001` |
-| Rövid UI-címke | Névbe vetett segítségülhívás |
+| A motívum azonosítója | ISTENTISZT-001 |
+| Rövid cím | Névbe vetett segítségülhívás |
 | Teljes cím | Segítségül hívni az Úr nevét |
 | Téma | Pneumatológia/istentisztelet |
-| PaRDeS-szint | Drash |
-| Státusz | publikálható (`v4`, 2026.11.02) |
-| Azonosság típusa | formulaikus |
-| Negatív kritérium | az igehelynek a קָרָא (kárá) + בְּשֵׁם (besém) + יְהוָה (JHVH) mintát kell mutatnia (aktív, invokáló szerkezet: "[valaki] hívja segítségül az Úr nevét"), a besém után a JHVH szóval; ahol névmási rag áll a helyén („nevemet”, „nevedet”, „nevét”: Zak 13:9, Zsolt 105:1, Jer 10:25, Ézs 43:1, 45:3) vagy más név (Ézs 44:5), az nem tartozik ide (DT478, DT476 K4). Az Újszövetségben az ἐπικαλέομαι (epikaleomai) mellett a névnek (ὄνομα (onoma)) kell állnia; név nélkül a segítségül hívás a fölérendelt fogalomhoz tartozik (2Tim 2:22, Róm 10:12, 14; DT476 K2). Kivétel: a kontrasztként megtartott 1Kir 18:25–26, ahol a besém után elohéchem, illetve ha-Báal áll (DT476 K5). A passzív נִקְרָא...עַל (nikrá … al) szerkezet (birtoklás/hovatartozás kifejezése, nem invokáció) kizárja a besorolást, még akkor is, ha ugyanazt a két gyököt használja (l. D-minta, 2Sám 6:2, Jer 7:10-14, 5Móz 28:10, ÚSZ-párja Zsid 11:16) |
-| Fölérendelt fogalom | istentisztelet/imádság általában (bármely invokációs forma, a קָרָא בְשֵׁם (kárá besém) formulán kívül) |
-| Forrás-study | `motivumok/ISTENTISZT-001.md`<br>`motivumlog/lexikon_pilot/ISTENTISZT-001_TUDOMANYOS.md` |
-| Kereszthivatkozás-napló | generált (`adat/jeloltek.tsv`); a régi napló archívum: `archivum/ISTENTISZT-001/Segitsegul_hivni_az_Urat_kereszthivatkozas_naplo.md` |
-| Sablon-megfelelőség | v12 |
-| Kiadás | 1 |
-| Próza modellje | `claude-opus-5-5` |
-| Emberi lektorálás | 29 hely (2026.11.04); lektorálók: felhasználó |
+| Olvasási szint a PaRDeS szerint | Drash |
+| Státusz | 2. kiadás (2026.12.29) |
+| Meghatározás | A lap elején olvasható: [A motívum](#a-motivum). |
+| A motívum fajtája | fordulat-motívum |
+| Kizárás feltétele | A meghatározásnál olvasható: [Mi tartozik ide, és mi nem](#mi-tartozik-ide). |
+| A tágabb kör | A lap elején olvasható: [A tágabb kör](#a-tagabb-kor). |
+| Elkészítés dátuma | 2026-12-30 |
+| Kiadás | 2 |
+| A szöveg készítéséhez használt modell | claude-opus-5-5, claude-opus-5-6 |
+| Szerkesztői átnézés és javítás | A teljes szócikket a szerkesztő átnézte (2026.12.29); az ellenőrzés során jelzett helyekről ő döntött (2026.11.04–2026.12.30). |
 
 **Változásjegyzék**
 
 | Kiadás | Dátum | Mi változott |
 |---|---|---|
-| 1 | 2026.11.04 | Az arany lap első kiadása, amely a 2026.11.04-i lektori javítással vált véglegessé: a K1–K5 átvezetve, az 1/a idézetei a Károli-szövegre igazítva, a kézi próza belső és angol szavai olvasói szövegre cserélve, a szótári rész jelhibái javítva, és az olvasói kapu 0 BUKÁS-sal zárult. Az 1/b. blokk összesítője verseket számol, nem táblasort (560 vers, ebből 456 a teljesség-mérés öt összesítő sorában), és az indoklások Strong-száma jelölt alakban áll. 2026.11.04: generált kiegészítés, a próza nem változott: a Kolofonba az MI-nyilatkozatra mutató hivatkozás, a „Hogyan idézd” bekezdés, a módszertani elvek (Hays-leképezés) és a hatókör (ókori közel-keleti határ), a Jelmagyarázatba a PaRDeS-szint recepciós keretezése került; a 8. blokkból kimaradt a GitHub-cím. |
+| 1 | 2026.11.04 | A lap első, mintalapként készült kiadása, amely a 2026.11.04-i lektori javítással vált véglegessé: a határ első ellenőrzésének öt szerkesztői döntése átvezetve, az igehelyek alatti idézetek a Károli-szövegre igazítva, a kézi próza belső és angol szavai olvasói szövegre cserélve, a szótári rész jelhibái javítva, és az olvasói szöveg ellenőrzése hibát már nem talált. A kizárt helyek összesítője verseket számol, nem táblasorokat (az akkori mérés szerint 560 vers, ebből 456 a teljes szókeresés öt csoportos sorában), és az indoklásokban a szavak Strong-száma megjelölve áll. 2026.11.04: a próza nem változott, a gép a következőkkel egészítette ki a lapot: a Kolofonba a mesterséges intelligencia használatáról szóló nyilatkozatra mutató hivatkozás, a „Hogyan idézd” bekezdés, a módszertani elvek (Hays-leképezés) és a hatókör (ókori közel-keleti határ), a Jelmagyarázatba a PaRDeS-szint recepciós keretezése került; az Irodalom és idézés szakaszából kimaradt a GitHub-cím. |
+| 2 | 2026.12.29 | A lap 2., újraírt kiadása. A motívum 20 helyen áll: az ApCsel 9:14 és 9:21 kikerült, mert ott „a te nevedet”, illetve „ezt a nevet” áll, az Úr megnevezése nélkül. Új a döntési út, a hatástörténet és a vitatott pontok szakasza; az értelmezés szövege újraíródott; a szótári szakasz hibás igehelyei és idézetei javítva. Az alkalmazási és a tanítói rész kikerült. |
 
 ---
 
-| Forrás | Fájl | Licenc | Blokk |
-|---|---|---|---|
-| `bdb_szakasz_hu.tsv` | `adat/bdb_szakasz_hu.tsv` | közkincs | szocikkek |
-| `bdb_szakaszok.tsv` | `adat/bdb_szakaszok.tsv` | közkincs | szocikkek |
-| `bdb_vers_jelentes.tsv` | `adat/bdb_vers_jelentes.tsv` | közkincs | elofordulasok, szocikkek |
-| `elofordulasok.tsv` | `adat/elofordulasok.tsv` | minden jog fenntartva | elofordulasok, szocikkek |
-| `forditasok.tsv` | `adat/forditasok.tsv` | közkincs, minden jog fenntartva | elofordulasok, szocikkek |
-| `glosszak_heber_hu.tsv` | `adat/glosszak_heber_hu.tsv` | CC BY 4.0 | szocikkek |
-| `jeloltek.tsv` | `adat/jeloltek.tsv` | minden jog fenntartva | kizart, szocikkek |
-| `kapcsolatok.tsv` | `adat/kapcsolatok.tsv` | minden jog fenntartva | kapcsolatok |
-| `karoli_strong` | `adat/karoli_strong` | minden jog fenntartva | szocikkek |
-| `lexikon_hivatkozasok.tsv` | `adat/lexikon_hivatkozasok.tsv` | CC BY 4.0, CC BY-SA 4.0, közkincs | szocikkek |
-| `lxx_dontesek.tsv` | `adat/lxx_dontesek.tsv` | minden jog fenntartva | lxx |
-| `motivumok.tsv` | `adat/motivumok.tsv` | minden jog fenntartva | kizart |
-| `nave_tema_hu.tsv` | `adat/nave_tema_hu.tsv` | minden jog fenntartva | szocikkek |
-| `szotar_szakasz_cimke.tsv` | `adat/szotar_szakasz_cimke.tsv` | minden jog fenntartva | elofordulasok, szocikkek |
-| `szotar_szerepek.tsv` | `adat/szotar_szerepek.tsv` | minden jog fenntartva | szocikkek |
-| `karoli_szotari_alak.tsv` | `adat/szoto/karoli_szotari_alak.tsv` | minden jog fenntartva | szocikkek |
-| `tematikus_temak.tsv` | `adat/tematikus_temak.tsv` | minden jog fenntartva | szocikkek |
-| `thayer_szakaszok.tsv` | `adat/thayer_szakaszok.tsv` | közkincs | szocikkek |
-| `thayer_vers_jelentes.tsv` | `adat/thayer_vers_jelentes.tsv` | közkincs | elofordulasok, szocikkek |
-| `tiltott_fordulatok.tsv` | `adat/tiltott_fordulatok.tsv` | minden jog fenntartva | szocikkek |
-| `BDB_teljes_unabridged.tsv` | `konkordancia/BDB_teljes_unabridged.tsv` | közkincs | szocikkek |
-| `Karoli_1908.tsv` | `konkordancia/Karoli_1908.tsv` | közkincs | elofordulasok, szocikkek |
-| `Karoli_kereszthivatkozasok.tsv` | `konkordancia/Karoli_kereszthivatkozasok.tsv` | közkincs | kereszthivatkozasok |
-| `Karoli_versmegfeleltetes.tsv` | `konkordancia/Karoli_versmegfeleltetes.tsv` | minden jog fenntartva | elofordulasok |
-| `LSJ_teljes.tsv` | `konkordancia/LSJ_teljes.tsv` | CC BY-SA 4.0 | szocikkek |
-| `1-kings.tsv` | `konkordancia/LXX_OS/1-kings.tsv` | CC BY 4.0 | lxx |
-| `2-kings.tsv` | `konkordancia/LXX_OS/2-kings.tsv` | CC BY 4.0 | lxx |
-| `exodus.tsv` | `konkordancia/LXX_OS/exodus.tsv` | CC BY 4.0 | lxx |
-| `genesis.tsv` | `konkordancia/LXX_OS/genesis.tsv` | CC BY 4.0 | lxx |
-| `joel.tsv` | `konkordancia/LXX_OS/joel.tsv` | CC BY 4.0 | lxx |
-| `psalms-lxx.tsv` | `konkordancia/LXX_OS/psalms-lxx.tsv` | CC BY 4.0 | lxx |
-| `zephaniah.tsv` | `konkordancia/LXX_OS/zephaniah.tsv` | CC BY 4.0 | lxx |
-| `LXX_versszintu_parok.tsv` | `konkordancia/LXX_versszintu_parok.tsv` | minden jog fenntartva | szocikkek |
-| `MCGED_teljes.tsv` | `konkordancia/MCGED_teljes.tsv` | © Mounce 1993 | szocikkek |
-| `Nave_basokant.tsv` | `konkordancia/Nave_basokant.tsv` | közkincs | szocikkek |
-| `OSHL_lexikalis_index.tsv` | `konkordancia/OSHL_lexikalis_index.tsv` | CC BY 4.0 | szocikkek |
-| `SDBH_domenek.tsv` | `konkordancia/SDBH_domenek.tsv` | CC BY-SA 4.0 | szocikkek |
-| `SDGNT_domenek.tsv` | `konkordancia/SDGNT_domenek.tsv` | CC BY-SA 4.0 | szocikkek |
-| `SECE_G_teljes.tsv` | `konkordancia/SECE_G_teljes.tsv` | közkincs | szocikkek |
-| `SECE_H_teljes.tsv` | `konkordancia/SECE_H_teljes.tsv` | közkincs | szocikkek |
-| `TAGNT_kivonat.tsv` | `konkordancia/TAGNT_kivonat.tsv` | CC BY 4.0 | szocikkek |
-| `TAHOT_kivonat.tsv` | `konkordancia/TAHOT_kivonat.tsv` | CC BY 4.0 | elofordulasok, szocikkek |
-| `TBESG.txt` | `konkordancia/TBESG.txt` | CC BY 4.0 | szocikkek |
-| `TBESH.txt` | `konkordancia/TBESH.txt` | CC BY 4.0 | szocikkek |
-| `TSK_kereszthivatkozasok.tsv` | `konkordancia/TSK_kereszthivatkozasok.tsv` | CC BY 4.0 | kereszthivatkozasok |
-| `Thayer_teljes.tsv` | `konkordancia/Thayer_teljes.tsv` | közkincs | szocikkek |
-| `UBS_DBH_jelentesek.tsv` | `konkordancia/UBS_DBH_jelentesek.tsv` | CC BY-SA 4.0 | elofordulasok |
-| `UBS_DBH_referenciak.tsv` | `konkordancia/UBS_DBH_referenciak.tsv` | CC BY-SA 4.0 | elofordulasok |
-| `UBS_DNTG_jelentesek.tsv` | `konkordancia/UBS_DNTG_jelentesek.tsv` | CC BY-SA 4.0 | elofordulasok, szocikkek |
-| `UBS_DNTG_referenciak.tsv` | `konkordancia/UBS_DNTG_referenciak.tsv` | CC BY-SA 4.0 | elofordulasok |
-| `tW_szocikkek.tsv` | `konkordancia/tW_szocikkek.tsv` | CC BY-SA 4.0 | szocikkek |
+| Forrás | Licenc | Szakasz |
+|---|---|---|
+| BDB-szótár | közkincs, magyar fordítás: minden jog fenntartva. (a) | 2. Előfordulások, 4. Szótári háttér, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| BDB-szótár rokon nyelvi írásai | közkincs | 4. Szótári háttér |
+| Elutasítási okok táblája | CC BY 4.0, a nyílt adatmagban | 1. Döntési út, 3. Kizárt és vizsgált helyek, 6. Kereszthivatkozások |
+| HistoricalChristianFaith kommentár-adatbázis (metaadat) | közkincs | 9. Hatástörténet |
+| Héber glosszák magyar táblája | magyar fordítás: minden jog fenntartva. (a) | 1. Döntési út, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 6. Kereszthivatkozások, 9. Hatástörténet |
+| Kapcsolat-tábla | CC BY 4.0, a nyílt adatmagban | 7. Kapcsolatok, 10. Értelmezés |
+| Károli-fordítás (1908) | közkincs | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| Károli-kereszthivatkozások | közkincs | 1. Döntési út, 3. Kizárt és vizsgált helyek, 6. Kereszthivatkozások, 7. Kapcsolatok, 8. Kapcsolódó motívumok |
+| Károli-kereszthivatkozások javított táblája | CC BY 4.0 | 1. Döntési út, 3. Kizárt és vizsgált helyek, 6. Kereszthivatkozások, 7. Kapcsolatok, 8. Kapcsolódó motívumok |
+| Károli-versmegfeleltetés | minden jog fenntartva | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 6. Kereszthivatkozások, 8. Kapcsolódó motívumok |
+| Károli–Strong párosítás | CC BY 4.0, https://doi.org/10.5281/zenodo.24141884 | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 9. Hatástörténet |
+| Lexikon fordítástáblája | magyar fordítás: minden jog fenntartva. (a) | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 6. Kereszthivatkozások, 9. Hatástörténet |
+| LSJ-szótár | CC BY-SA 4.0 | 4. Szótári háttér |
+| MACULA héber nyelvi adatkészlet (Biblica) | CC BY 4.0 | 2. Előfordulások, 4. Szótári háttér, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| Motívum előfordulás-táblája | adatoszlopok: CC BY 4.0, a nyílt adatmagban; igehelyenkénti magyarázat: minden jog fenntartva | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 6. Kereszthivatkozások, 9. Hatástörténet, 10. Értelmezés |
+| Motívumközi kapcsolatok táblája | CC BY 4.0, a nyílt adatmagban | 8. Kapcsolódó motívumok |
+| Motívumtábla | CC BY 4.0, a nyílt adatmagban | 4. Szótári háttér, 8. Kapcsolódó motívumok, 9. Hatástörténet |
+| Nave tárgymutatója (1897) | közkincs | 4. Szótári háttér |
+| Open Scriptures héber lexikona | CC BY 4.0 | 2. Előfordulások, 4. Szótári háttér, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| SBL Greek New Testament apparátusa | CC BY 4.0 | 9. Hatástörténet, 11. Módszertan és nyitott kérdések |
+| SDBH szemantikai szótár | CC BY-SA 4.0 | 4. Szótári háttér |
+| SDBH és SDGNT elemzetlen bejegyzései | CC BY-SA 4.0 | 4. Szótári háttér |
+| SDGNT szemantikai szótár | CC BY-SA 4.0 | 4. Szótári háttér |
+| SECE szólista | közkincs | 4. Szótári háttér, 5. A Septuaginta görög megfelelői |
+| Septuaginta szövege | CC BY 4.0 | 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 7. Kapcsolatok, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| Septuaginta versszintű szópárjai | minden jog fenntartva | 4. Szótári háttér |
+| STEPBible görög rövid szótára (TBESG) | CC BY 4.0 | 1. Döntési út, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 6. Kereszthivatkozások, 9. Hatástörténet |
+| STEPBible görög szövege (TAGNT) | CC BY 4.0 | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 7. Kapcsolatok, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| STEPBible héber rövid szótára (TBESH) | CC BY 4.0 | 1. Döntési út, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 6. Kereszthivatkozások, 9. Hatástörténet |
+| STEPBible héber szövege (TAHOT) | CC BY 4.0 | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 7. Kapcsolatok, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| Strong-szótár | CC BY 4.0 | 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 9. Hatástörténet |
+| Targum | közkincs | 9. Hatástörténet |
+| Thayer-szótár | közkincs | 2. Előfordulások, 4. Szótári háttér, 9. Hatástörténet, 11. Módszertan és nyitott kérdések |
+| Thayer-szótár forrásjavításai | közkincs | 4. Szótári háttér |
+| TranslationWords szócikkei | CC BY-SA 4.0 | 4. Szótári háttér |
+| Treasury of Scripture Knowledge | CC BY 4.0 | 1. Döntési út, 3. Kizárt és vizsgált helyek, 6. Kereszthivatkozások, 7. Kapcsolatok, 8. Kapcsolódó motívumok |
+| UBS Dictionary of Biblical Hebrew | CC BY-SA 4.0 | 2. Előfordulások, 4. Szótári háttér |
+| UBS Dictionary of New Testament Greek | CC BY-SA 4.0 | 2. Előfordulások, 4. Szótári háttér |
+| Vizsgált helyek döntésnaplója | CC BY 4.0, a nyílt adatmagban | 1. Döntési út, 3. Kizárt és vizsgált helyek, 6. Kereszthivatkozások, 8. Kapcsolódó motívumok, 11. Módszertan és nyitott kérdések |
+| Vulgata (Clementina) | közkincs | 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
+| A lexikon további belső munkatáblái (15 tábla, a fenti soroktól külön: a szótári és a fordítási döntések, a mérések és egyéb belső nyilvántartások) | minden jog fenntartva | 1. Döntési út, 2. Előfordulások, 3. Kizárt és vizsgált helyek, 4. Szótári háttér, 5. A Septuaginta görög megfelelői, 6. Kereszthivatkozások, 9. Hatástörténet, 10. Értelmezés, 11. Módszertan és nyitott kérdések |
 
-*Mounce Concise Greek-English Dictionary, Copyright 1993 All Rights Reserved, www.teknia.com/greek-dictionary*
+(a) A lefordított szótárszöveg licence a szótár saját soránál áll.
 
-*LSJ forrás: Liddell-Scott-Jones, Perseus Digital Library (`lexica` repó), CC BY-SA 4.0.*
+*Az LSJ-szótár (Liddell–Scott–Jones) forrása a Perseus Digital Library átdolgozott változata, CC BY-SA 4.0; az adat Eliran Wong biblematedata-moduljából származik, letöltve 2026-09-07. A licenc előírt megjelölése eredeti nyelven: Text provided under a CC BY-SA license by Perseus Digital Library, http://www.perseus.tufts.edu, with funding from The National Endowment for the Humanities. Data accessed from https://github.com/PerseusDL/lexica/ 2026-09-07.*
 
-*lxx-morph, © Seth Kushniryk, CC BY 4.0, github.com/OpenScriptorium/lxx-morph.*
+*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scriptures Hebrew Bible Project), a mű szövegét ez a szócikk nem idézi.*
 
-*Data created by www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)*
+*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A licenc előírt megjelölése eredeti nyelven: The original work by unfoldingWord is available from unfoldingword.org/utw. Felhasználás: ez a szócikk a Translation Words szócikkeinek azonosítóit és a forrást nevezi meg a szó-lap mutatójaként; a szócikkek szövegét nem közli.*
 
-*TWOT: Theological Wordbook of the Old Testament — csak a szócikk száma áll hivatkozásként (az OSHL-indexből, Open Scriptures Hebrew Bible Project), a mű szövegét a lexikonoldal nem idézi.*
+**A licencek előírt forrásmegjelölései** (a licencadó szövegével, eredeti nyelven):
 
-*(UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023.  Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies.)*
+*lxx-morph:* lxx-morph, © Seth Kushniryk, CC BY 4.0, github.com/OpenScriptorium/lxx-morph. LXX morphology data by Seth Kushniryk, CC BY 4.0, derived from Rahlfs Septuagint (Eliran Wong digital edition).
 
-*(UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testa­ment: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989.)*
+*STEPBible-adatok:* Data created by www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0) · Refer others to github.com/STEPBible as the source of the data. (You MAY make changes yourself, but you should include a note of changes that can be viewed by those who use your new data)
 
-*Translation Words (tW), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The original work by unfoldingWord is available from unfoldingword.org/utw. Felhasználás: a lexikonoldal a szócikkek azonosítóit és a forrásfájlt nevezi meg a szónézet mutatójaként; a szócikkek szövegét nem közli.*
+*UBS Dictionary of Biblical Hebrew:* (UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies.)
+
+*UBS Dictionary of New Testament Greek:* (UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testa­ment: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989.)
+
+*Open Scriptures:* For attribution purposes, credit the Open Scriptures Hebrew Bible Project. For attribution purposes, credit the Open Scriptures Septuagint Project.
+
+*SBL Greek New Testament apparátusa:* SBL Greek New Testament, Copyright 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0 (https://sblgnt.com)
+
+*MACULA héber nyelvi adatkészlet (Biblica):* MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/
+
+*Károli-fordítás (1908):* Országos Széchényi Könyvtár, Magyar Elektronikus Könyvtár (MEK 00161)
 
 <!-- GENERÁLT-VÉGE: lexikon#ISTENTISZT-001#kolofon -->

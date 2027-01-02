@@ -87,8 +87,9 @@ def _versek(ny, versek):
 
 
 def _szocikk_nev(ny, sorszam, arami):
-    nev = ny.s(_SZOCIKK_KULCS.get(sorszam, 's4.p2.szocikk.tovabbi'))
-    return ny.s('s4.p2.szocikk.arami', nev=nev) if arami else nev
+    if arami:   # az arámi szócikk önálló szó, nem a héber szó „második szócikke” (DT-F241dnm, ismert 133)
+        return ny.s('s4.p2.szocikk.arami')
+    return ny.s(_SZOCIKK_KULCS.get(sorszam, 's4.p2.szocikk.tovabbi'))
 
 
 def _pont_nev(ny, nev):
@@ -185,7 +186,8 @@ def _tartomany_pont(ny, nev):
 def _futam(iro, ny, oc, szo_fn):
     iro.sor(I.DETAILS_NYIT)
     if len(oc.jelek) == 1:
-        hiv = ny.s('s4.p2.app.hiv', n=oc.hely_db) if oc.hely_db else ny.s('s4.p2.app.hiv.nincs')
+        hiv = (ny.s('s4.p2.app.hiv.szakasz' if oc.reszleges else 's4.p2.app.hiv', n=oc.hely_db) if oc.hely_db
+               else ny.s('s4.p2.app.hiv.nincs'))
         cim = (ny.s('s4.p2.app.summary.egy', jel=oc.jelek[0], glossza=_gl(ny, oc.glosszak[0]), hiv=hiv)
                if oc.glosszak else ny.s('s4.p2.app.summary.egy.ures', jel=oc.jelek[0], hiv=hiv))
     elif not oc.glosszak:
@@ -211,8 +213,18 @@ def _app_elem(iro, ny, elem, kartya, szo_fn):
         if elem.arami:
             kulcs = ny.kulcs(kulcs, 'arami')
         if elem.van_cimszo:
-            iro.sor(ny.s(ny.kulcs(kulcs, 'eleje'), szam=elem.szam), *darabok(ny, elem.darabok, szo_fn),
-                    ny.s(ny.kulcs(kulcs, 'vege'), strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
+            # az arámi szócikk Strong-száma más (שֻׁם: H8036, nem H8034): a mondata nem nevezi meg (F241-KI23.26)
+            if elem.arami:
+                vege = ny.s(ny.kulcs(kulcs, 'vege'))
+            elif elem.osszes == 1:
+                vege = ny.s('s4.p2.app.fejcim.vege.egy', strong=kartya.strong)
+            else:
+                vege = ny.s(ny.kulcs(kulcs, 'vege'), i=elem.sorszam, n=elem.osszes, strong=kartya.strong)
+            iro.sor(ny.s(ny.kulcs(kulcs, 'eleje'), szam=elem.szam), *darabok(ny, elem.darabok, szo_fn), vege)
+        elif elem.arami:
+            iro.sor(ny.s(kulcs, szam=elem.szam))
+        elif elem.osszes == 1:
+            iro.sor(ny.s('s4.p2.app.fejcim.ures.egy', szam=elem.szam, strong=kartya.strong))
         else:
             iro.sor(ny.s(kulcs, szam=elem.szam, strong=kartya.strong, i=elem.sorszam, n=elem.osszes))
     elif elem.fajta is AppFajta.FEJ:
@@ -250,6 +262,9 @@ def kartya(iro, ny, kartya, szo, szo_iras, allapot_fn):
         iro.ures()
     for elem in kartya.apparatus:
         _app_elem(iro, ny, elem, kartya, szo_fn)
+    if kartya.hianyjel:   # 241 KI23.4: a Thayer-szócikk végén egyszer
+        iro.sor(ny.s('s4.p2.app.hianyjel'))
+        iro.ures()
     if kartya.megjegyzes:
         reszek = tuple(ny.s('s4.p2.app.tartomany', vers=m.vers, jel=m.jel, kezdo=m.kezdo, veg=m.veg, nyers=m.nyers,
                             folytatas=m.folytatas) for m in kartya.megjegyzes)

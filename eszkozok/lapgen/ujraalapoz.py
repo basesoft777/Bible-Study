@@ -41,7 +41,7 @@ if _ESZKOZOK not in sys.path:
 from lapgen import regresszio as R  # noqa: E402
 
 GENERALO_CEL = 'lexikon'   # a generátor kimenete a `<kimenet>/lexikon/` alá kerül (konfig.CEL_NEV)
-# `lexikon2`, nem `lexikon`: a `--cel lexikon` a nem átállt motívumra (ma mind, `ATALLT_MOTIVUMOK = ()`) a régi
+# `lexikon2`, nem `lexikon`: a `--cel lexikon` a nem átállt, commitolt lapú motívumra (`general.ATALLT_MOTIVUMOK`) a régi
 # generátort futtatja, amely olvasási naplót nem ír; a `lexikon2` mindig az új lapgenerátor (general.py, F241.2)
 GENERALO_PARANCS = 'lexikon2'
 
@@ -56,7 +56,7 @@ def tiszta_munkafa(gyoker):
         raise R.MerceHiba('piszkos munkafa: az újraalapozás csak commitolt állapotra fut')
 
 
-def aktualis_commit(gyoker):
+def aktualis_commit(gyoker):  # ok: NINCS
     p = subprocess.run(['git', '-C', gyoker, 'rev-parse', '--short', 'HEAD'], capture_output=True)
     return p.stdout.decode('utf-8').strip() if p.returncode == 0 else 'manual'
 

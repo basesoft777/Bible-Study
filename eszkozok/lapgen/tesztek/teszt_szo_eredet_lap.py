@@ -89,7 +89,7 @@ class ZarojelSzuro(unittest.TestCase):
         self.assertIsNone(self.szuro(z, 'κατά', meg))
         a = _allitasok('G2671')
         self.assertEqual([unicodedata.normalize('NFC', x) for x in _szoveg(a[Forras.THAYER]).split(', ')],
-                         [unicodedata.normalize('NFC', 'κατά'), unicodedata.normalize('NFC', 'ἄρα')])
+                         [unicodedata.normalize('NFC', 'κατά'), unicodedata.normalize('NFC', 'ἀρά')])
 
     def test_az_egesz_strong_gorog_tabla_tisztan_szurve(self):
         """Mérés a teljes görög táblán: minden átengedett alak Strong-címszó, és egyik sem a szó saját alakja."""

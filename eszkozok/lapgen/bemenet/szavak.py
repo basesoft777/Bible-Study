@@ -32,7 +32,7 @@ _SZO_RX = re.compile(r'\w+')
 _VERS_KONYV_RX = re.compile(r'^(\S+) \d+:\d+$')
 _STRONG_TOKEN_RX = re.compile(r'^[HG]\d{4}[A-Za-z]?$')
 _ALAP_STRONG_RX = re.compile(r'^([HG]\d{4})[a-zA-Z]?$')
-_LEMMA_OSZLOP, _ATIRAS_OSZLOP = 3, 4
+_ALSOR_OSZLOP, _LEMMA_OSZLOP, _ATIRAS_OSZLOP = 1, 3, 4
 _LEMMA_VALASZTO = ','
 _SZOTO_OSZLOP = 'Szótő'
 _GLOSSZA_OSZLOP = 'Angol tükörfordítás'
@@ -183,7 +183,7 @@ def parositas_konyvtara(b):
     return b.utvonal_ertek('B54', b.jegyzek_sor('B54').utvonal.strip().rsplit('/', 1)[0])
 
 
-def b54_karoli_parok(b):
+def b54_karoli_parok(b):  # ok: DT868, #729
     """B54 — a Károli–Strong párosítás könyvenként (modell-kimenet, javaslat; minden pár használható, szűrő
     nélkül). A könyvet a fájl első adatsora nevezi meg, így a kódban fájlnév-képzés és könyvnév-alias nem áll."""
     def betolt():
@@ -225,6 +225,26 @@ def b10_lemmak(b):
     return b.egyszer('B10', betolt)
 
 
+def heber_alsorok(b):
+    """B10 — a héber rövid szótár alsorainak címszava: {alsor (`H7451C`): a címszó összevetési kulcsai}. Egy Strong-szám
+    alatt több szó is állhat (H7451: רַע melléknév és רָעָה főnév); a kulcs a B15 `entry_id` mezőjével azonos."""
+    def betolt():
+        ki = {}
+        for utvonal in b._utvonalak('B10'):
+            for sor in b._szoveg('B10', utvonal=utvonal).split('\n'):
+                mezok = sor.split('\t')
+                if len(mezok) <= _ATIRAS_OSZLOP or not _STRONG_TOKEN_RX.match(mezok[0]) \
+                        or not mezok[0].startswith(_HEBER_ELOTAG) or not mezok[_ALSOR_OSZLOP].split():
+                    continue
+                ki.setdefault(mezok[_ALSOR_OSZLOP].split()[0], _cimszo_kulcsok(mezok[_LEMMA_OSZLOP]))
+        return ki
+    return b.egyszer('heber_alsorok', betolt)
+
+
+def _cimszo_kulcsok(lemma):
+    return frozenset(_heber_kulcs(x.strip()) for x in lemma.split(_LEMMA_VALASZTO) if x.strip())
+
+
 def heber_pontozott(alak):
     """Pontozott-e a héber alak (van-e magánhangzó-, sevá- vagy dágespont): a pontozatlan alakra nincs gépi kiejtés.
     A kiejtés egy útja (GK-13): a kiejtés-modult csak ez a modul hívja."""
@@ -250,8 +270,9 @@ class Kiejtes:
         self._parok = b54_karoli_parok(b)
 
     def token_szam(self, vers, strong):
-        """Hányszor áll a héber Strong-szám a versben."""
-        return self._tahot.token_szam(vers.kod, strong.kod)
+        """Hányszor áll a Strong-szám a versben: héber szónál a TAHOT, görögnél a TAGNT szerint."""
+        szoveg = self._tahot if strong.kod.startswith(_HEBER_ELOTAG) else self._tagnt
+        return szoveg.token_szam(vers.kod, strong.kod)
 
     def _kotott_hely(self, sorok, vers, strong, karoli_szo):
         """A Károli-szóhoz a párosításban kötött előfordulás helye a vers sorai között; None, ha nincs ilyen.
@@ -274,20 +295,7 @@ class Kiejtes:
         versben sem áll."""
         heber = strong.kod.startswith(_HEBER_ELOTAG)
         szoveg = self._tahot if heber else self._tagnt
-        valasztott = None
-        for vers in versek:
-            sorok = szoveg.sorok(vers.kod)
-            kotott = self._kotott_hely(sorok, vers, strong, karoli_szo)
-            if kotott is not None:
-                valasztott = (vers, kotott)
-                break
-            helyek = [k for k, s in enumerate(sorok) if s[0] == strong.kod]
-            if helyek and valasztott is None:
-                tars = [k for k, s in enumerate(sorok) if s[0] in kozel] if len(helyek) > 1 and kozel else []
-                if tars:
-                    valasztott = (vers, min(helyek, key=lambda k: (min(abs(k - t) for t in tars), -k if utolso else k)))
-                else:
-                    valasztott = (vers, helyek[-1] if utolso else helyek[0])
+        valasztott = self._elofordulas(szoveg, versek, strong, karoli_szo, utolso, kozel)
         for vers, i in ((valasztott,) if valasztott is not None else ()):
             sorok = szoveg.sorok(vers.kod)
             if not heber:
@@ -305,6 +313,37 @@ class Kiejtes:
                        self._b.forrasszoveg('B13', 'kiejtes', gepi, vers))
         return None
 
+    def elofordulas_sorszam(self, versek, vers, strong, karoli_szo=None):
+        """(hányadik, hányból) a `ragozott` választotta előfordulás a szó versbeli előfordulásai között, a megadott versen;
+        None, ha a szó a versben legfeljebb egyszer áll, vagy több vers közül a kiírt alak másik versé (akkor ezen a
+        versen nem tudni, melyik előfordulás a motívum szava)."""
+        szoveg = self._tahot if strong.kod.startswith(_HEBER_ELOTAG) else self._tagnt
+        helyek = [k for k, s in enumerate(szoveg.sorok(vers.kod)) if s[0] == strong.kod]
+        if len(helyek) < 2:
+            return None
+        valasztott = self._elofordulas(szoveg, versek, strong, karoli_szo, False, ())
+        if valasztott is None or valasztott[0] != vers:
+            return None
+        return helyek.index(valasztott[1]), len(helyek)
+
+    def _elofordulas(self, szoveg, versek, strong, karoli_szo, utolso, kozel):
+        """A `ragozott` választása: (a vers, a szó helye a vers sorai között), vagy None."""
+        valasztott = None
+        for vers in versek:
+            sorok = szoveg.sorok(vers.kod)
+            kotott = self._kotott_hely(sorok, vers, strong, karoli_szo)
+            if kotott is not None:
+                valasztott = (vers, kotott)
+                break
+            helyek = [k for k, s in enumerate(sorok) if s[0] == strong.kod]
+            if helyek and valasztott is None:
+                tars = [k for k, s in enumerate(sorok) if s[0] in kozel] if len(helyek) > 1 and kozel else []
+                if tars:
+                    valasztott = (vers, min(helyek, key=lambda k: (min(abs(k - t) for t in tars), -k if utolso else k)))
+                else:
+                    valasztott = (vers, helyek[-1] if utolso else helyek[0])
+        return valasztott
+
 
     def _valtozat(self, strong, versek, pontos):
         """A betű nélküli héber Strong-szám szótári változata (`H2403a` / `H2403b`), amely a megadott versekben
@@ -318,6 +357,25 @@ class Kiejtes:
         talalt = [k for k in valtozatok
                   if any(_heber_kulcs(x.strip()) in tovek for x in pontos[k][0].split(_LEMMA_VALASZTO))]
         return pontos[talalt[0]] if len(talalt) == 1 else None
+
+    def cimszo_alsor(self, strong, versek, alsorok, fo):
+        """Annak a szótári alsornak az azonosítója, amelynek a rövid jelentése a kiírt címszó (`szotari`) mellé való
+        (H7451, F241-KI25.1). Az `alsorok` a szó alsorai a szótár rendjében, a `fo` a tábla fő sora. Ha a fő sor másik
+        szóé, mint a kiírt címszó (H7451: a cím רַע, a fő sor a רָעָה), a kiírt címszó első alsora áll, feltéve hogy a
+        megadott versekben ez a szó legalább annyiszor szerepel, mint a fő soré; különben a fő sor marad (a H7497
+        verseiben a רְפָאִים a gyakoribb)."""
+        szo = self.szotari(strong, versek)
+        if szo is None or not versek:
+            return fo
+        cimszavak = heber_alsorok(self._b)
+        kiirt, foe = _cimszo_kulcsok(szo.alak.ertek), cimszavak.get(fo, frozenset())
+        if kiirt & foe:
+            return fo
+        sajat = next((a for a in alsorok if kiirt & cimszavak.get(a, frozenset())), None)
+        tovek = [_heber_kulcs(s[3]) for kod in dict.fromkeys(v.kod for v in versek)
+                 for s in self._tahot.sorok(kod) if s[0] == strong.kod]
+        db = sum(1 for t in tovek if t in kiirt)
+        return sajat if sajat is not None and db and db >= sum(1 for t in tovek if t in foe) else fo
 
     def szotari(self, strong, versek=()):
         """A szó szótári alakja (lemma) és kiejtése; None, ha a szótárban nincs ilyen szó. A kiejtés None, ha
@@ -387,7 +445,7 @@ class Kiejtes:
 
 
     # --- a szövegben álló szó kiejtése (a 4.2 kártya kiejtés-pótlása; a régi `kiejtes_szoveg.heber_kiejtes`) ---------
-    def _jovahagyott_szovegszo(self):
+    def _jovahagyott_szovegszo(self):  # ok: NINCS
         if not hasattr(self, '_jovahagyott'):
             d = {kiejtes_szoveg.heber_kulcs(alak): k for alak, k in self._heber_kivetelek.items()
                  if re.search(kiejtes_szoveg.HEBER, alak)}
@@ -413,7 +471,7 @@ class Kiejtes:
             k = kiejtes_szoveg.heber_kulcs(w)
             m0 = kiejtes_szoveg.ELOTAG_RE.match(k)
             if m0 and m0.end() == len(k) and wi < len(szavak) - 1:
-                elo = kiejtes_szoveg.ELOTAG_KIEJTES[m0.group(1)]
+                elo = kiejtes_szoveg.elotag_kiejtes(m0)
                 continue
             if k in jo:
                 ki.append(elo + jo[k])
@@ -421,7 +479,7 @@ class Kiejtes:
                 continue
             m = kiejtes_szoveg.ELOTAG_RE.match(k)
             if m and k[m.end():] in jo:
-                ki.append(kiejtes_szoveg.ELOTAG_KIEJTES[m.group(1)] + jo[k[m.end():]])
+                ki.append(kiejtes_szoveg.elotag_kiejtes(m) + jo[k[m.end():]])
                 continue
             massalhangzok = ''.join(c for c in k if 'א' <= c <= 'ת')
             if massalhangzok == k and len(vaz.get(k, ())) == 1:
@@ -481,7 +539,7 @@ def gorog_alak_tovek(alak):
     return frozenset(tovek)
 
 
-def gorog_gepi_atiras(szo):
+def gorog_gepi_atiras(szo):  # ok: DT426
     """A görög szó determinisztikus, betűnkénti latin átírása (a szótár átírása híján): ékezetek nélkül, a
     kettőshangzó υ-ja „u”, a szókezdő erős hehezet „h” (a kezdő ρ kivételével). A betűtábla: `konfig`."""
     nfd = unicodedata.normalize('NFD', szo)

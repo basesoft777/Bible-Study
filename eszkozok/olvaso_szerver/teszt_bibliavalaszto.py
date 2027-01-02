@@ -53,6 +53,12 @@ class TestSegedek(unittest.TestCase):
         self.assertEqual(''.join(w['kiir'] for w in ws), 'In the beginning God created the heaven and the earth.')
         self.assertEqual([(w['kiir'], w['fo']) for w in ws if w['fo']], [('beginning', 'H7225'), ('God', 'H0430'), ('created', 'H1254')])
 
+    def test_kjv_jel(self):
+        self.assertEqual(bibliak._kjv_jel(['3:1'], 3, 1), '')
+        self.assertEqual(bibliak._kjv_jel(['3:0'], 3, 1), 'KJV felirat')
+        self.assertEqual(bibliak._kjv_jel(['66:0', '66:1'], 66, 1), '')
+        self.assertEqual(bibliak._kjv_jel(['3:30', '3:31'], 3, 30), 'KJV 3:30, 3:31')
+
     def test_lxx_szovegforma(self):
         tl = [('daniel-theodotion', 'x', 'a', ''), ('daniel', 'y', 'b', ''), ('daniel', 'y', 'c', '')]
         self.assertEqual([t[2] for t in bibliak._lxx_valaszt(tl)], ['b', 'c'])

@@ -6,12 +6,12 @@ authors:
   - family-names: "Demeter"
     given-names: "Tamás"
     orcid: "https://orcid.org/0009-0005-9254-9731"
-doi: "10.5281/zenodo.24141612"
+doi: "10.5281/zenodo.24141611"
 license:
   - CC-BY-4.0
   - CC-BY-SA-4.0
 abstract: >-
-  Bibliai motívumok nyílt adatkészlete: 9 motívum, 251 előfordulás és 584
+  Bibliai motívumok nyílt adatkészlete: 9 motívum, 251 előfordulás és 635
   kizárás-sor. Minden motívumhoz rögzített kizáró jegy és a tágabb fogalom
   tartozik, amely felé hígulna; minden előfordulás a héber vagy görög szöveg
   egy szaván áll, mellette a Károli-fordítás szavával; a megvizsgált, de
@@ -20,7 +20,7 @@ abstract: >-
   4.0. A nyílt adatmag a lexikon adatrétege; maga a lexikon önálló mű, minden
   jog fenntartva.
   (English) An open dataset of biblical motifs: 9 motifs, 251 occurrences and
-  584 exclusion rows. Every motif has a fixed exclusion criterion and the broader
+  635 exclusion rows. Every motif has a fixed exclusion criterion and the broader
   concept towards which it would dilute; every occurrence rests on a word of
   the Hebrew or Greek text, with the word of the Károli translation; passages
   examined but excluded are listed with a rationale; every row names its
@@ -42,13 +42,13 @@ references:
     authors:
       - family-names: "Demeter"
         given-names: "Tamás"
-    doi: "10.5281/zenodo.24141884"
+    doi: "10.5281/zenodo.24141883"
   - type: dataset
     title: "Modernizált Károli – Strong / Modernised Károli – Strong"
     authors:
       - family-names: "Demeter"
         given-names: "Tamás"
-    doi: "10.5281/zenodo.24141950"
+    doi: "10.5281/zenodo.24141949"
   - type: generic
     title: "Biblia-Lexikon / Bible Lexicon"
     authors:

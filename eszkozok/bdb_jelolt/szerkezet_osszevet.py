@@ -52,7 +52,7 @@ SEED101 = [
 
 
 # DT-F107g (b): a nyers forrásban (DictBDB.json ÉS BDB.lexicon) igazolt forráshibás csomópontok — külön számolva; mindegyiknek
-# kézi sora van az adat/bdb_forras_javitas.tsv-ben (forras_javit.py KEZI; naplok/F107_BDB_JELOLT_SZOVEG_naplo.md 4.6)
+# kézi javítása a gondozott adatban áll (korábban a javítótábla KEZI sorai; naplok/F107_BDB_JELOLT_SZOVEG_naplo.md 4.6)
 FORRAS_HIBA_ARANY = {
     ('H0559', 'Qal'), ('H0559', 'Qal/1'), ('H0559', 'Qal/2'), ('H0559', 'Qal/3'), ('H0559', 'Qal/4'),   # „Qal” jelöletlen; „1” (JSON)
     ('H4900', 'Qal/6'), ('H4900', 'Qal/7'),                                                            # „Niph`al 6.” hamis fej

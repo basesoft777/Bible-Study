@@ -1,0 +1,461 @@
+... 2000/9694 hely
+... 4000/9694 hely
+... 6000/9694 hely
+... 8000/9694 hely
+angol 5700/5712; `-` 3982: szövegcsere, a másik nyelv szövege más (3982)
+magyar 5694/5707; `-` 3987: a hely a másik nyelvben nem jelenik meg (1), szövegcsere, a másik nyelv szövege más (3986)
+cikk (lap nélkül mérve) 878/880; `-` 8814: a cikk a bdb_szakasz_hu-t olvassa (4827), a hely a másik nyelvben nem jelenik meg (1), szövegcsere, a másik nyelv szövege más (3986)
+olvasó 8322/8493; `-` 1201: nem jelenik meg (1201)
+olvaso bdb_igehely-00277 BDB H0120: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-00356 BDB H0410: R a régi hivatkozás Ézs 9:6 még áll
+olvaso bdb_igehely-00512 BDB H0585: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-00545 BDB H0730: R a régi hivatkozás 2Krón 2:3 még áll
+olvaso bdb_igehely-00584 BDB H0842: R a régi hivatkozás Mik 5:14 még áll
+olvaso bdb_igehely-00832 BDB H1478: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-00878 BDB H1624: H az új hivatkozás nem látszik, pedig a hely az alapállapotban megjelent
+olvaso bdb_igehely-00956 BDB H1870: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01086 BDB H1980: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01213 BDB H2204: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01255 BDB H2346: H a hely környezete látszik, a hely nem mérhető be
+cikk bdb_igehely-01291 BDB H2398: R a cikk száma a Károliban más vers (jelölés nélküli héber szám, vagy rossz Károli-szám): Préd 5:5
+olvaso bdb_igehely-01323 BDB H2534: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01469 BDB H2896: R a kivett szó a másik nyelvben még áll: 'טוב'
+olvaso bdb_igehely-01481 BDB H2940: R a régi hivatkozás 1Sám 21:13 még áll
+olvaso bdb_igehely-01514 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01645 BDB H3220: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01680 BDB H3318: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01731 BDB H3381: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01732 BDB H3381: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-01821 BDB H3559: H a környező szavak több helyre illenek
+olvaso bdb_igehely-01913 BDB H3637: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02114 BDB H3915: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02128 BDB H3948: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02131 BDB H3985: R a régi hivatkozás 2Móz 22:17 még áll
+olvaso bdb_igehely-02302 BDB H4310: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02448 BDB H4672: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02549 BDB H4910: R a régi hivatkozás Mik 5:2 még áll
+olvaso bdb_igehely-02630 BDB H5038: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02679 BDB H5057: R a régi hivatkozás 1Krón 12:27 még áll
+olvaso bdb_igehely-02713 BDB H5090: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02759 BDB H5148: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02760 BDB H5148: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-02881 BDB H5381: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-03061 BDB H5869: H a hely környezete látszik, a hely nem mérhető be
+cikk bdb_igehely-03165 BDB H6086: R a cikk száma a Károliban más vers (jelölés nélküli héber szám, vagy rossz Károli-szám): 1Kir 5:24
+olvaso bdb_igehely-03177 BDB H6153: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-03217 BDB H6256: R a régi hivatkozás 1Krón 12:22 még áll
+olvaso bdb_igehely-03220 BDB H6256: R az előtte-alak áll: 'בְּיוֺם 1Krón 12:22, ׳ע (ה)קָצִיר'
+olvaso bdb_igehely-03327 BDB H6601: R a régi hivatkozás 2Móz 22:16 még áll
+olvaso bdb_igehely-03347 BDB H6635: R a régi hivatkozás 1Krón 12:8 még áll
+olvaso bdb_igehely-03418 BDB H6731: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-03419 BDB H6731: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-03508 BDB H7070: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-03533 BDB H7121: H a környező szavak több helyre illenek
+olvaso bdb_igehely-03570 BDB H7200: H a megjelenítő átírja a környezetet, a csere nem igazolható: 'רֹאֶה1Móz13:15ésmáshol,'
+magyar bdb_igehely-03729 BDB H7462: H a mai cella: ('táplálkozz biztonságban (Bae; I.רעה; táplálkozz (az ő) hűségéből AmRV); participium רֹעֶה כְסִילִים Péld 13:20 aki bolondokkal társul, így ר ׳זֹלְלְים 28:7, ׳ר זוֺנוֺת', 'táplálkozz biztonságban (Bae; I.רעה; táplálkozz (az ő) hűségéből AmRV); participium רֹעֶה כְסִילִים Péld 13:20 aki bolondokkal társul, így ר ׳זֹלְלְים 28:7, ׳ר זוֺנוֺת')
+magyar bdb_igehely-03730 BDB H7462: H a mai cella: ('kétszer); 11:9; a tanításról שִׂפְתֵי צַדִּיק יִרְעוּ רַבִּים Péld 10:21; ב -val a népre vonatkozóan Zsolt 78:71; abszolút használatban Mik 5:3; személy tárgyesetével visszaható értelemben: legeltették (táplálták, gazdagították) magukat Ez 34:2, 8, 10. d. különösen a participium רֹעֶה, stb., főnévként = pásztor, csordás: (I) szó szerint רֹעֵה צאֹן 1Móz 4:2; 46:32, 34; 47:3 (mind J), בַּצּ ׳רֹעֶה 37:2 (E), 1Sám 16:11; 17:34; רֹעֵי מִקְנֶה 1Móz 13:7 (a versben kétszer) (J); ׳(ה)ר egyedül, egyes szám Ámós 3:12 összesen 7-szer (mind hasonlatban); רֹעָה pásztorlány, 1Móz 29:9 (J); כְּלִי רֹעֶה אֱוִילִי Zak 11:15 (l. כְּלִי 2c), jelképként; többes szám (הָ)רֹעִים Ámós 1:2; 2Móz 2:17, 19 (J) 1Sám 21:8 (אַבִּיר הָר׳; Gr Dr Bu Kit Löhr ׳א חָרָצִים; ᵐ5 LagBN 45 HPS אֹבִיל הָעְַיָרִים, de vö. We) + 8-szor + Ézs 31:4 (hasonlat), 38:12 (olv. רֹעִים רֹעִי helyett Perles29 Du CheHpt vö. Di), vö. (suffixummal) 1Móz 13:8 (a versben kétszer) (J); כְּלִי הָרֹעִים 1Sám 17:40 (l. כְּלִי 3); — הָרִעִיס בֵּיד־עֵקֶד. (2) képes értelemben az uralkodóról (mint gyakran az asszírban; vö. görög (Homérosz) ποιμένα λαῶν), abszolút egyes szám Jer 17:16 képes értelemben a prófétáról (de Aq Symm ᵑ6 Gie Du Co מֵרָעָה); Zak 10:2; 11:16; 13:7b + 8-szor Jeremiásnál, Ezékielnél; suffixummal רֹעִי ׳י, Ézs 44:28 (Círuszról), Zak 13:7a.; Zak 13:17 (olv. רֹעִי הָאֱוִילִי We Now GASm); abszolút többes szám Ézs 56:11; Jer 2:8; 3:15; Mik 5:4; Zak 10:3; 11:5, 8 összesen 18-szor Jeremiásnál Ezékiel 34, + (asszír vezetőkről) Náh 3:18; רֹעֵי יִשׂ׳ Ez 34:2; רֹעֵי צאֹנוֺ Ézs 63:11 (de olv. רֹעֵה [Mózesről] ᵐ5 Targam Di Du és mások). (3) jelző ׳י י ׃ ׳רֹעִי Zsolt 23:1, רֹעֵה יִשׂ׳ 80:2, רֹעֶה אֶבֶן יִשׂ׳ 1Móz 49:24 (költemény J-ben; olv. status constructus רֹעֵה. vö. kommentárok); מֵרֹעֶה אֶחָד Préd 12:11 De Wild,', 'kétszer); 11:9; a tanításról שִׂפְתֵי צַדִּיק יִרְעוּ רַבִּים Péld 10:21; ב -val a népre vonatkozóan Zsolt 78:71; abszolút használatban Mik 5:3; személy tárgyesetével visszaható értelemben: legeltették (táplálták, gazdagították) magukat Ez 34:2, 8, 10. d. különösen a participium רֹעֶה, stb., főnévként = pásztor, csordás: (I) szó szerint רֹעֵה צאֹן 1Móz 4:2; 46:32, 34; 47:3 (mind J), בַּצּ ׳רֹעֶה 37:2 (E), 1Sám 16:11; 17:34; רֹעֵי מִקְנֶה 1Móz 13:7 (a versben kétszer) (J); ׳(ה)ר egyedül, egyes szám Ámós 3:12 összesen 7-szer (mind hasonlatban); רֹעָה pásztorlány, 1Móz 29:9 (J); כְּלִי רֹעֶה אֱוִילִי Zak 11:15 (l. כְּלִי 2c), jelképként; többes szám (הָ)רֹעִים Ámós 1:2; 2Móz 2:17, 19 (J) 1Sám 21:8 (אַבִּיר הָר׳; Gr Dr Bu Kit Löhr ׳א חָרָצִים; ᵐ5 LagBN 45 HPS אֹבִיל הָעְַיָרִים, de vö. We) + 8-szor + Ézs 31:4 (hasonlat), 38:12 (olv. רֹעִים רֹעִי helyett Perles29 Du CheHpt vö. Di), vö. (suffixummal) 1Móz 13:8 (a versben kétszer) (J); כְּלִי הָרֹעִים 1Sám 17:40 (l. כְּלִי 3); — הָרִעִיס בֵּיד־עֵקֶד. (2) képes értelemben az uralkodóról (mint gyakran az asszírban; vö. görög (Homérosz) ποιμένα λαῶν), abszolút egyes szám Jer 17:16 képes értelemben a prófétáról (de Aq Symm ᵑ6 Gie Du Co מֵרָעָה); Zak 10:2; 11:16; 13:7b + 8-szor Jeremiásnál, Ezékielnél; suffixummal רֹעִי ׳י, Ézs 44:28 (Círuszról), Zak 13:7a.; Zak 13:17 (olv. רֹעִי הָאֱוִילִי We Now GASm); abszolút többes szám Ézs 56:11; Jer 2:8; 3:15; Mik 5:4; Zak 10:3; 11:5, 8 összesen 18-szor Jeremiásnál Ezékiel 34, + (asszír vezetőkről) Náh 3:18; רֹעֵי יִשׂ׳ Ez 34:2; רֹעֵי צאֹנוֺ Ézs 63:11 (de olv. רֹעֵה [Mózesről] ᵐ5 Targam Di Du és mások). (3) jelző ׳י י ׃ ׳רֹעִי Zsolt 23:1, רֹעֵה יִשׂ׳ 80:2, רֹעֶה אֶבֶן יִשׂ׳ 1Móz 49:24 (költemény J-ben; olv. status constructus רֹעֵה. vö. kommentárok); מֵרֹעֶה אֶחָד Préd 12:11 De Wild,')
+angol bdb_igehely-03736 BDB H7462: H nem egyértelmű hely
+olvaso bdb_igehely-03736 BDB H7462: R a régi hivatkozás Mik 5:6 még áll
+olvaso bdb_igehely-03760 BDB H7561: H az új hivatkozás nem látszik, pedig a hely az alapállapotban megjelent
+olvaso bdb_igehely-03789 BDB H7650: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-03840 BDB H7725: H nem egyértelmű hely
+olvaso bdb_igehely-03840 BDB H7725: H nem egyértelmű hely
+angol bdb_igehely-03842 BDB H7725: H nem egyértelmű hely
+olvaso bdb_igehely-03842 BDB H7725: H nem egyértelmű hely
+magyar bdb_igehely-03844 BDB H7725: H nem egyértelmű hely
+olvaso bdb_igehely-03844 BDB H7725: H nem egyértelmű hely
+magyar bdb_igehely-03845 BDB H7725: H nem egyértelmű hely
+olvaso bdb_igehely-03845 BDB H7725: H nem egyértelmű hely
+olvaso bdb_igehely-03879 BDB H7832: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-03926 BDB H7926: H a megjelenítő átírja a környezetet, a csere nem igazolható: '48:22ésmáshol,שְׁכֶ֑ם33:19ésmáshol,שֶׁ֑כֶם'
+magyar bdb_igehely-03965 BDB H8034: H a mai cella: ('kezdtek kimondhatatlannak tartani, különösen וַיִקֹּב-val, vö. GeiUrschr.273 k. Di Dr-Wh Baen); e használat fejlődéséről és a ׳הַשּׁ megszemélyesített vagy hiposztázisként való zsidó használatáról l. LevyNHWB a címszónál, Jastrs.see — a קָרוֺב שְׁמֶ֑ךָ a Zsolt 75:2-ben feltűnő, de kétséges,', 'kezdtek kimondhatatlannak tartani, különösen וַיִקֹּב-val, vö. GeiUrschr.273 k. Di Dr-Wh Baen); e használat fejlődéséről és a ׳הַשּׁ megszemélyesített vagy hiposztázisként való zsidó használatáról l. LevyNHWB a címszónál, Jastrs.see — a קָרוֺב שְׁמֶ֑ךָ a Zsolt 75:2-ben feltűnő, de kétséges,')
+magyar bdb_igehely-03966 BDB H8034: H a mai cella: ('a ׳י szó helyett (amelyet már kezdtek kimondhatatlannak tartani, különösen וַיִקֹּב-val, vö. GeiUrschr.273 k. Di Dr-Wh Baen); e használat fejlődéséről és a ׳הַשּׁ megszemélyesített vagy hiposztázisként való zsidó használatáról l. LevyNHWB a címszónál, Jastrs.see — a קָרוֺב שְׁמֶ֑ךָ a Zsolt 75:2-ben feltűnő, de kétséges,', 'a ׳י szó helyett (amelyet már kezdtek kimondhatatlannak tartani, különösen וַיִקֹּב-val, vö. GeiUrschr.273 k. Di Dr-Wh Baen); e használat fejlődéséről és a ׳הַשּׁ megszemélyesített vagy hiposztázisként való zsidó használatáról l. LevyNHWB a címszónál, Jastrs.see — a קָרוֺב שְׁמֶ֑ךָ a Zsolt 75:2-ben feltűnő, de kétséges,')
+olvaso bdb_igehely-04068 BDB H8267: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04078 BDB H8289: H a környező szavak több helyre illenek
+olvaso bdb_igehely-04082 BDB H8313: H az új hivatkozás nem látszik, pedig a hely az alapállapotban megjelent
+olvaso bdb_igehely-04239 BDB H1144: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04264 BDB H0068: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04315 BDB H0168: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04345 BDB H0202: H a környező szavak több helyre illenek
+olvaso bdb_igehely-04355 BDB H0215: H a környező szavak több helyre illenek
+olvaso bdb_igehely-04391 BDB H0251: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04395 BDB H0259: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04439 BDB H0343: H a környező szavak több helyre illenek
+olvaso bdb_igehely-04634 BDB H0602: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04721 BDB H0780: H a környező szavak több helyre illenek
+olvaso bdb_igehely-04778 BDB H0834: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04812 BDB H0854: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04814 BDB H0884: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04817 BDB H0889: H a környező szavak több helyre illenek
+olvaso bdb_igehely-04841 BDB H0935: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04855 BDB H0953: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-04975 BDB H1008: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05300 BDB H1497: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05386 BDB H1598: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05514 BDB H1755: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05619 BDB H1847: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05622 BDB H1869: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05645 BDB H1875: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05714 BDB H1935: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05845 BDB H1980: H a környező szavak több helyre illenek
+olvaso bdb_igehely-05857 BDB H1984: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05890 BDB H2011: H a környező szavak több helyre illenek
+olvaso bdb_igehely-05949 BDB H2113: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-05974 BDB H2142: H a környező szavak több helyre illenek
+olvaso bdb_igehely-06076 BDB H2233: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06077 BDB H2233: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06105 BDB H2266: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06355 BDB H2459: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-06416 BDB H2502: H nem egyértelmű hely
+olvaso bdb_igehely-06416 BDB H2502: H nem egyértelmű hely
+magyar bdb_igehely-06418 BDB H2502: H nem egyértelmű hely
+olvaso bdb_igehely-06418 BDB H2502: H nem egyértelmű hely
+olvaso bdb_igehely-06509 BDB H2603: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06524 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06532 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06534 BDB H2617: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-06656 BDB H2729: H a környező szavak több helyre illenek
+olvaso bdb_igehely-06924 BDB H3027: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-07278 BDB H3409: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-07355 BDB H3510: H a környező szavak több helyre illenek
+olvaso bdb_igehely-07429 BDB H3577: H a környező szavak több helyre illenek
+olvaso bdb_igehely-07917 BDB H3865: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-07996 BDB H3956: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-08005 BDB H3956: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-08081 BDB H3976: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-08088 BDB H3988: H nem egyértelmű hely
+olvaso bdb_igehely-08088 BDB H3988: H nem egyértelmű hely
+magyar bdb_igehely-08090 BDB H3988: H a mai cella: ('15:32; הלא זה העם אשׁר מ׳ בוֺ Bír 9:38 nem ez-e a nép, amelyet megvetettél? עָרִים׳מ Ézs 33:8; a tárgy elhagyva Jób 7:16 (', '15:32; הלא זה העם אשׁר מ׳ בוֺ Bír 9:38 nem ez-e a nép, amelyet megvetettél? עָרִים׳מ Ézs 33:8; a tárgy elhagyva Jób 7:16 (')
+olvaso bdb_igehely-08213 BDB H4150: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-08377 BDB H4347: H a környező szavak több helyre illenek
+olvaso bdb_igehely-08464 BDB H4445: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-08483 BDB H4467: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-08508 BDB H4468: H a környező szavak több helyre illenek
+olvaso bdb_igehely-08797 BDB H4809: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-09002 BDB H5034: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-09076 BDB H5079: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-09210 BDB H5243: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-09215 BDB H5253: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-09331 BDB H5315: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-09738 BDB H5756: H a környező szavak több helyre illenek
+olvaso bdb_igehely-09742 BDB H5766: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-09821 BDB H5797: H nem egyértelmű hely
+olvaso bdb_igehely-09821 BDB H5797: H nem egyértelmű hely
+magyar bdb_igehely-09825 BDB H5797: H nem egyértelmű hely
+olvaso bdb_igehely-09825 BDB H5797: H nem egyértelmű hely
+olvaso bdb_igehely-10340 BDB H6098: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10489 BDB H6279: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10583 BDB H6430: H a beírt részlet a helyén nem látszik: '׳בַּפּ'; ott: 'בַּפּ׳', várt: '׳בַּפּ'
+olvaso bdb_igehely-10584 BDB H6430: H a beírt részlet a helyén nem látszik: '׳הַפּ'; ott: ':הַפּ׳a', várt: ':׳הַפּa'
+olvaso bdb_igehely-10646 BDB H6555: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10754 BDB H6672: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10758 BDB H6680: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10884 BDB H6946: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10886 BDB H6946: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-10914 BDB H6999: H a hely környezete látszik, a hely nem mérhető be
+magyar bdb_igehely-10988 BDB H7121: H nem egyértelmű hely
+olvaso bdb_igehely-10988 BDB H7121: H nem egyértelmű hely
+olvaso bdb_igehely-11042 BDB H7186: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11119 BDB H7219: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11129 BDB H7227: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11176 BDB H7291: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-11256 BDB H7368: H nem egyértelmű hely
+olvaso bdb_igehely-11256 BDB H7368: H nem egyértelmű hely
+magyar bdb_igehely-11258 BDB H7368: H nem egyértelmű hely
+olvaso bdb_igehely-11258 BDB H7368: H nem egyértelmű hely
+angol bdb_igehely-11259 BDB H7368: H nem egyértelmű hely
+olvaso bdb_igehely-11259 BDB H7368: H nem egyértelmű hely
+magyar bdb_igehely-11261 BDB H7368: H nem egyértelmű hely
+olvaso bdb_igehely-11261 BDB H7368: H nem egyértelmű hely
+olvaso bdb_igehely-11293 BDB H7442: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11296 BDB H7442: H a környező szavak több helyre illenek
+angol bdb_igehely-11334 BDB H7462: H nem egyértelmű hely
+olvaso bdb_igehely-11334 BDB H7462: H nem egyértelmű hely
+olvaso bdb_igehely-11402 BDB H7592: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11404 BDB H7592: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11411 BDB H7600: H a környező szavak több helyre illenek
+olvaso bdb_igehely-11516 BDB H7703: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11519 BDB H7703: H a környező szavak több helyre illenek
+olvaso bdb_igehely-11526 BDB H7706: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-11594 BDB H7737: H nem egyértelmű hely
+olvaso bdb_igehely-11594 BDB H7737: H nem egyértelmű hely
+magyar bdb_igehely-11596 BDB H7737: H nem egyértelmű hely
+olvaso bdb_igehely-11596 BDB H7737: H nem egyértelmű hely
+olvaso bdb_igehely-11722 BDB H7911: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11731 BDB H7919: H a hely környezete látszik, a hely nem mérhető be
+angol bdb_igehely-11853 BDB H8034: H nem egyértelmű hely
+olvaso bdb_igehely-11853 BDB H8034: H nem egyértelmű hely
+angol bdb_igehely-11854 BDB H8034: H nem egyértelmű hely
+olvaso bdb_igehely-11854 BDB H8034: H nem egyértelmű hely
+olvaso bdb_igehely-11918 BDB H8138: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-11944 BDB H8178: H a környező szavak több helyre illenek
+olvaso bdb_igehely-12027 BDB H8269: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-12101 BDB H8414: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-12102 BDB H8414: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-12110 BDB H8415: H a környező szavak több helyre illenek
+olvaso bdb_igehely-12171 BDB H8454: H a környező szavak több helyre illenek
+olvaso bdb_igehely-12348 BDB H9000: H a hely környezete látszik, a hely nem mérhető be
+olvaso bdb_igehely-12362 BDB H6306: H a beírt részlet a helyén nem látszik: '׳פּ'; ott: 'ua.;—פּ׳נֶפֶשׁ2', várt: 'ua.;—׳פּנֶפֶשׁ2'
+olvaso bdb_igehely-12365 BDB H6511: H a beírt részlet a helyén nem látszik: '׳הַפּ'; ott: ',הַפּ׳', várt: ',׳הַפּ'
+olvaso bdb_igehely-12368 BDB H6572: H a beírt részlet a helyén nem látszik: '׳פּ'; ott: 'פּ׳(הַ)כְּתָב', várt: '׳פּ(הַ)כְּתָב'
+olvaso bdb_igehely-12373 BDB H6573: H a beírt részlet a helyén nem látszik: '׳פּת'; ott: '-eaפּת׳', várt: '-ea׳פּת'
+olvaso bdb_igehely-12374 BDB H6573: H a beírt részlet a helyén nem látszik: '׳פַּר'; ott: 'aפַּר׳', várt: 'a׳פַּר'
+olvaso bdb_igehely-12378 BDB H7588: H a beírt részlet a helyén nem látszik: '׳פּ'; ott: '46:17פּ׳(VulgataPesittaLXX)קִרְאוּשֵׁם', várt: '46:17׳פּ(ᵑ9ᵑ6ᵐ5)קִרְאוּשֵׁם'
+olvaso bdb_igehely-12380 BDB H7588: H a környező szavak több helyre illenek
+olvaso bdb_igehely-12415 BDB H6903: H a beírt részlet a helyén nem látszik: '׳כָּל־קֳבֵל'; ott: ',וגמִן־דִּידִּנָהדִּנָהכָּל׳־קֳבֵלon', várt: ',וגמִן־דִּידִּנָהדִּנָה׳כָּל־קֳבֵלon'
+olvaso bdb_igehely-12417 BDB H6903: H a beírt részlet a helyén nem látszik: '׳כָּל־קֳבֵל'; ott: ',וגמִן־דִּידִּנָהדִּנָהכָּל׳־קֳבֵל', várt: ',וגמִן־דִּידִּנָהדִּנָה׳כָּל־קֳבֵל'
+alap: 23692f109712
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/betu_meres.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/betu_osszes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/fedett.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/igehely_meres.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/igehely_osszes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/itelet_kezi.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/kotes_osszes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/mellekcella_kimaradt.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/mert_betu.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/mert_igehely.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/mert_szorend.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/nevsor.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/nevsor_kezi.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/nevsor_osszesito.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/nyitott.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/osszesito.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/regi_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/sorrend_valtozas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/szorend_meres.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/szorend_meres_eltero.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/szorend_osszes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/csere/kimaradt.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/csere/tilto_kerdes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/folt/szotar_hu_javitas_igazolas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/eredmeny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/eredmeny3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/eredmeny4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/itelet_kotes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/itelet_olvasas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/itelet_regi.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/itelet_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/kulcs_kotes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_5.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_6.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_7.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_8.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_o1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_o2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_o3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_o4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_r1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_igehely/vak/valasz_r2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/OLVASAS_70_sor.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/atvaltas_cikk.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/atvaltas_nyitott.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/atvaltas_tabla.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/belso_fejek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/ketertelmu_maradek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/csere/ki23_7_nyitva.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/eredmeny_jel2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/feladat_jel.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/feladat_vers.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/itelet_jel.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/itelet_jel2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/itelet_vers.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/kulcs_jel.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/kulcs_jel2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/kulcs_jel3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/kulcs_vers.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/valasz_j1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/valasz_j2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/valasz_j3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_jel/vak/valasz_j4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/atolvasas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/azon_terkep.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/ellentmondas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/gazdatlan.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/javitotabla_besorolas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/jel_igen_eset.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek_mind.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/jel_magyar_nelkul.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/kategoriak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/lap_ma_es_utana.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/m1_hivatkozasok.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/naplo_helyesbites.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/nyitott_cserek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/nyitott_kieg.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/nyitott_konyvfeloldas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/nyitott_kotesek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/nyitott_szorend_atrendez.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/pe_mem_versproba.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/sajat_igazolas_hianya.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/sajat_igazolas_nelkul.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/sefaria_szorend.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/valodi_sorrend_proba.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/valoszinu_hamis_jel.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vesszo_javitosorok.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vesszo_jel.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vesszo_tanuk.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/visszaallitas_javaslat.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/listak/par_elteres.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/listak/par_potlas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/listak/tilto_ket_tanu_nelkul.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/listak/vegso_valtozasok.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/listak/vegso_valtozasok_2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/ujraiteles/resz1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/ujraiteles/resz1_eredmeny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/ujraiteles/resz2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/ujraiteles/resz2_eredmeny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/B78_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/B78_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/B78_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/atiras_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/atiras_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/atiras_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/egyeb_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/egyeb_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/egyeb_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/heber_sorrend_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/heber_sorrend_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/heber_sorrend_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/hivatkozas_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/hivatkozas_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/hivatkozas_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/jel_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/jel_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/jel_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/konyvszam_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/maqqef_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/maqqef_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/maqqef_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/massalhangzos_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/massalhangzos_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/massalhangzos_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/pe_mem_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/pe_mem_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/pe_mem_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/res_dalet_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/res_dalet_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/res_dalet_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/rontott.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/utana_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/utana_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/bdb_pr/vak/utana_vak.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/sece/vak_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/be_jelzo.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/be_kezi.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/be_versszam.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/elavulo_hash.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/glossza_valtozas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/heber_sorrend_meres.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/jel_magyarazat.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/kieso_hivatkozasok.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/kieso_jelek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/kiiras_minta.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/normalizalo_hamis.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/nyitott_nev_szerint.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osszesito.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osz_szamozas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osz_szamozas_atvaltas.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osz_szamozas_kezi30.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osz_szamozas_lapok.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osz_szamozas_minta_nemzsolt.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/osz_szamozas_osszesito.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/eredmeny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/eredmeny_teljes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/feladat_1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/feladat_2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/feladat_3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/feladat_4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/feladat_5.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/jelzo66_eredmeny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/jelzo66_feladat.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/jelzo66_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/jelzo66_valasz.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/kulcs_teljes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/rontott.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/rontott_teljes.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/valasz_1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/valasz_2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/valasz_3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/valasz_4.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/valasz_5.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_kulcs_e2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_kulcs_ny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_kulcs_zs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_valasz_e2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_valasz_ny.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_valasz_zs1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_valasz_zs2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam2_valasz_zs3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_elso98.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_feladat_1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_feladat_2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_feladat_3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_kulcs.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_valasz_1.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_valasz_2.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/thayer/vak/versszam_valasz_3.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/bemenet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/itelet.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/jeloletlen_31.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/meres.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/meres_utana.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/osszevont_versek.tsv
+  figyelem: nem naplóalak (nincs `fajl`/`tabla` és `kulcs` oszlop), kimarad: naplok/BEOLVASZTAS/versszam/ures_igazolt.tsv
+M5: 12737 szópár a Macula igazolása nélkül, a rögzített átemelt napló alapján
+igazolt hivatkozás BDB: 146023 -> 147411
+igazolt hivatkozás Thayer: 55489 -> 55489
+ismert alak héber (BDB): 89.5572% -> 93.7644%
+ismert alak görög (Thayer): 88.0299% -> 88.0299%
+megváltozott kulcs: 118453 · szórendcsere-sor: 22575 · nem dönthető: 1508
+nem mért változott fájlok (15): adat/SEMA.md, adat/datasetek.tsv, adat/hibaok_kivetel.tsv, adat/hibaokok.tsv, adat/javitosor_ok.tsv, adat/kovetelmenyek.tsv, adat/lap_hibaszam.tsv, adat/lap_hibaszam_kivetelek.tsv, adat/lapgen_bemenetek.tsv, adat/olvasoi_nevtabla.tsv …
+M1 igazolt hely: HIBA (1)
+  BDB: 2 igazolt hivatkozás veszett el naplózott ok nélkül (pl. H4803 Ezsd 9:3, H5262 4Móz 28:24)
+M2 bájtazonosság: HIBA (3)
+  adat/bdb_forras_jelolt.tsv: új tábla napló nélkül
+  adat/bdb_forras_jelolt.tsv: 22455 naplón kívüli megváltozott kulcs (pl. H0001|3|BDB17|pe_mem|5|1|לָֽרִמָּה, H0001|3|BDB17|pe_mem|7|1|אִמִּי, H0001|10|BDB17|pe_mem|2|1|לַמָּטָר, H0003|2||pe_mem|9|1|הָֽרִמֹּנִים׃, H0006|4|BDB6|pe_mem|18|1|כַמִּדְבָּר)
+  adat/szotar_hu_javitas.tsv: 868 naplón kívüli megváltozott kulcs (pl. BDB|H8415|5|׳ת ׳אֶלתֿ קוֺרַא 42:8 (|| גַּלִּים מִשְׁבָּרִים,; de itt, BDB|H8415|9|2. 5. örvény (si vera lectio): הָאָרֶץ תְּהוֺמוֺת = Seol, Zsolt 71:20, de Ol We תַּחְתִיּוֺת., BDB|H8415|10|[תַּחְמֻּכָה] l. הפך. תָּו l. תוה. alább,, BDB|H7121|6|׳י-hoz (אֶלׅ (Isten), BDB|H7121|6|׳י-hoz (לׅ (Isten))
+M3 arány: OK
+M4 vak minta: HIBA (5)
+  vak minta (bdb_igehely): hiányzik naplok/MINOSEG_meres/vak_bdb_igehely.tsv (készítsd el: minta --lanc bdb_igehely)
+  vak minta (bdb_jel): hiányzik naplok/MINOSEG_meres/vak_bdb_jel.tsv (készítsd el: minta --lanc bdb_jel)
+  vak minta (bdb_pr): hiányzik naplok/MINOSEG_meres/vak_bdb_pr.tsv (készítsd el: minta --lanc bdb_pr)
+  vak minta (csere): hiányzik naplok/MINOSEG_meres/vak_csere.tsv (készítsd el: minta --lanc csere)
+  vak minta (listak): hiányzik naplok/MINOSEG_meres/vak_listak.tsv (készítsd el: minta --lanc listak)
+M5 szórend: HIBA (8467)
+  adat/bdb_szakasz_hu.tsv H0001|3: a Biblia nem igazolja az új szórendet: ואחתי לרמה
+  adat/bdb_szakasz_hu.tsv H0001|5: a Biblia nem igazolja az új szórendet: בית א
+  adat/bdb_szakasz_hu.tsv H0001|6: a Biblia nem igazolja az új szórendet: עם אב, עם אבותיו
+  adat/bdb_szakasz_hu.tsv H0001|10: a Biblia nem igazolja az új szórendet: היש למטר, למטר אב
+  adat/bdb_szakasz_hu.tsv H0001|11: a Biblia nem igazolja az új szórendet: אנכי לאביונים
+  adat/bdb_szakasz_hu.tsv H0006|4: a Biblia nem igazolja az új szórendet: לנצח א, נצתה כמדבר
+  adat/bdb_szakasz_hu.tsv H0008|2: a Biblia nem igazolja az új szórendet: עדי א
+  adat/bdb_szakasz_hu.tsv H0012|2: a Biblia nem igazolja az új szórendet: והרג וא
+  adat/bdb_szakasz_hu.tsv H0024|4: a Biblia nem igazolja az új szórendet: ליהוה א, קלוי באש
+  adat/bdb_szakasz_hu.tsv H0034|2: a Biblia nem igazolja az új szórendet: בני אב
+  adat/bdb_szakasz_hu.tsv H0041|4: a Biblia nem igazolja az új szórendet: אבינר ב
+  adat/bdb_szakasz_hu.tsv H0047|3: a Biblia nem igazolja az új szórendet: אביל העירים
+  adat/bdb_szakasz_hu.tsv H0058|11: a Biblia nem igazolja az új szórendet: אבל מ
+  adat/bdb_szakasz_hu.tsv H0060|2: a Biblia nem igazolja az új szórendet: ב משתה, בגדי א, בית א
+  adat/bdb_szakasz_hu.tsv H0068|5: a Biblia nem igazolja az új szórendet: אבני שיש, חצבי הא, חרשי א
+  adat/bdb_szakasz_hu.tsv H0068|6: a Biblia nem igazolja az új szórendet: אבני אקדח, חרש א
+  adat/bdb_szakasz_hu.tsv H0068|8: a Biblia nem igazolja az új szórendet: כיס אבני
+  adat/bdb_szakasz_hu.tsv H0068|10: a Biblia nem igazolja az új szórendet: אבני הברד
+  adat/bdb_szakasz_hu.tsv H0068|11: a Biblia nem igazolja az új szórendet: לב הא
+  adat/bdb_szakasz_hu.tsv H0068|12: a Biblia nem igazolja az új szórendet: הא האזל, הארגב הלאז
+  … és még 8447
+MINŐSÉGŐR: SÉRÜL (4 mérce)
+minőségőr: BUKÁS (kód 1)futásidő: 1024 s
+
+kod 1

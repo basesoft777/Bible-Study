@@ -1,0 +1,20 @@
+# proveniencia: scope=a kihagyásjel egyenként kijelölt helyei (manual; claude-opus-5-6) | forras=PARDES_TANU_BDB + konkordancia/Macula_heber_*.tsv | ts=2026-12-25
+# manual; soronként a Sefaria szövegével vagy a verssel összevetve; a magyar pár ugyanezt a helyet kapja
+strong	sorszam	regi	uj	uj_jellel	fajl	idezet	indok
+H0413	7	֗֗֗ אֶל הִנְנִי	הִנְנִי אֶל	הִנְנִי אֶל ֗֗֗	-	-	a Sefaria „הִנְנִי אֶל …”: az אֶל tárgya marad el („Behold I am against”), a jel a végén
+H1931	25	֗֗֗ הֵם אֵלֶּה	אֵלֶּה הֵם	אֵלֶּה הֵם ֗֗֗	-	-	a Sefaria „אֵלֶּה הֵם …”: a folytatás marad el, a jel a végén
+H0369	12	אִם ֗֗֗ דַּע מֵשִׁיב אֵינְךָ	אִם אֵינְךָ מֵשִׁיב דַּע	אִם אֵינְךָ מֵשִׁיב דַּע ֗֗֗	-	-	a Sefaria „… מֵשִׁיב דַּע …”: a jel a דַּע után (1Móz 20:7: דַּע כִּי מוֹת תָּמוּת), nem az אִם mellett
+H1571	3	֗֗֗ הִגֵּה גַּם	גַּם הִגֵּה	גַּם הִגֵּה ֗֗֗	-	-	a Sefaria „גַּם הִגֵּה …”: a folytatás marad el, a jel a végén
+H1932	3	֗֗֗ אִנוּן דִּי	דִּי אִנוּן	דִּי אִנוּן ֗֗֗	-	-	a Sefaria mindhárom helyen a két szó után ír „…”-t („thou art”, „who is . . .”), a jel a végén
+H1932	3	֗֗֗ הוּא דִּי	דִּי הוּא	דִּי הוּא ֗֗֗	-	-	a Sefaria mindhárom helyen a két szó után ír „…”-t („thou art”, „who is . . .”), a jel a végén
+H1932	3	֗֗֗ הוּא אַנְתְּה	אַנְתְּה הוּא	אַנְתְּה הוּא ֗֗֗	-	-	a Sefaria mindhárom helyen a két szó után ír „…”-t („thou art”, „who is . . .”), a jel a végén
+H2063	15	֗֗֗ אשׁר זה	זה אשׁר	זה אשׁר ֗֗֗	200c3c414626178288fab70b7e16edee.json	זה אשׁר … this is what (or how) …	a szócikk saját Sefaria-szövegében a sor nincs meg; a זֶה szócikkében (H2088) „זה אשׁר … this is what (or how) …” áll, a jel a végén
+H3651	15	֗֗֗ כאשׁר כן	כן כאשׁר	כן כאשׁר ֗֗֗	-	-	a Sefaria „כן כאשׁר …”: a jel a végén (a szakasz címsora)
+H3808	5	֗֗֗ לנצח לא	לא לנצח	לא לנצח ֗֗֗	-	-	a Sefaria „לא לנצח … not for ever”: a jel a végén
+H3956	5	לְדַבֵּר ׳ל תְּמַהֵר ֗֗֗	ל׳ תְּמַהֵר לְדַבֵּר	ל׳ ֗֗֗ תְּמַהֵר לְדַבֵּר	-	-	a Sefaria „ל׳..תְּמַהֵר לְדַבֵּר”: a jel a ל׳ után; az Ézs 32:4-ben ott marad el az עִלְּגִים szó
+H5920	12	֗֗֗֗ שֵׁם עַל	עַל שֵׁם	עַל שֵׁם ֗֗֗֗	-	-	a Sefaria „עַל שֵׁם … according to the name of …”: a jel a végén; a mai, négy jelből álló alak marad
+H5920	32	֗֗֗ יְמִין על	על יְמִין	על יְמִין ֗֗֗	-	-	a Sefaria „על יְמִין … on the right of …”: a jel a végén
+H7054	2	֗֗֗ קֻמְךָ לְפָנַי	לְפָנַי קֻמְךָ	לְפָנַי קֻמְךָ ֗֗֗	-	-	a Sefaria „לְפָנַי קֻמְךָ … and join to v 28”: a jel a végén
+H7453	4	רֵעֵהוּ ֗֗֗ אִישׁ	אִישׁ רֵעֵהוּ	אִישׁ ֗֗֗ רֵעֵהוּ	-	2Móz 21:18 אִישׁ אֶת־רֵעֵהוּ	a sor a Sefaria-archívumban nincs meg; a 2Móz 21:18 אִישׁ אֶת־רֵעֵהוּ: a kimaradó szó a kettő között áll, ahogy a mai alakban is
+H4481	17	וְעַד ֗֗֗ מִן	מִן וְעַד	מִן ֗֗֗ וְעַד	0d6013a85d0a45b5fe41e10437699477.json	Dn 2:20 (מִן … וְעַד)	a szócikk más helyén más elrendezés is áll; ezen a ponton (Dán 2:20) a Sefaria „מִן … וְעַד”, a versben is מִן עָלְמָא וְעַד
+H5920	45	על ֗֗֗ אל ֗֗֗ אל	אל אל על	אל ֗֗֗ אל ֗֗֗ על	27cfef6ae4453ce644d9dc8eac20a942.json	‖ Is 36:12 אל … אל … על	a szócikk más helyén más elrendezés is áll; ezen a ponton (Ézs 36:12) a Sefaria „אל … אל … על”, a vers is אֶל … וְאֵלֶיךָ … עַל

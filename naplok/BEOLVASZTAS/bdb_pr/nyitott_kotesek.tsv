@@ -1,0 +1,323 @@
+# NYITOTT SZÓKÖTÉSEK (F241-KI23.9): a nyers alakon álló kötések név szerint (korábbi 87 + 107 és az archivum/bdb_egyreteg/kotes_hatarjel.py visszaállításai). Fogyasztó nem olvassa.
+nyelv	strong	hely	mai_alak	elvetett_kotes	ok
+en	H0270	2	אחֿדֿ	א־חדֿ	nincs_tanu: idézett versek: –
+en	H0309	2	אחֿחֿר	א־חחֿר	nincs_tanu: idézett versek: –
+en	H0834	66	שׁלאֿהרן	שׁל־אהרן	nincs_tanu: idézett versek: Én 3:7
+en	H0834	66	שֶׁלמִֿצְוֺת	שֶׁל־מִצְוֺת	nincs_tanu: idézett versek: –
+en	H0834	66	שׁלמֿלכות	שׁל־מלכות	nincs_tanu: idézett versek: 1Móz 12:13
+en	H0874	4	עַלֿ וּבָאֵר	עַל־וּבָאֵר	nincs_tanu: idézett versek: 5Móz 1:5; Hab 2:2; 5Móz 27:8; Hab 2:2
+en	H0874	4	עַלֿ וְכָתַבְתָּ	עַל־וְכָתַבְתָּ	nincs_tanu: idézett versek: 5Móz 27:8; 5Móz 1:5
+en	H1004	5	בְּרִיתיֿ לַאֲרוֺן	בְּרִיתי־לַאֲרוֺן	nincs_tanu: idézett versek: Mal 3:10; 1Kir 6:3; 2Krón 2:3; 2Krón 2:11
+en	H1026	3	בֵּיתהָֽֿע	בֵּית־הָֽע	nincs_tanu: idézett versek: 2Sám 23:31; 1Krón 11:32
+en	H1132	2	בֶּןזֿוֺהֵת	בֶּן־זוֺהֵת	nincs_tanu: idézett versek: 1Krón 4:20
+en	H1132	2	וּבֶןוֿוֺהֵת	וּבֶן־ווֺהֵת	nincs_tanu: idézett versek: 1Krón 4:20
+en	H1237	4	עַלמְּֿבֵי	עַל־מְּבֵי	nincs_tanu: idézett versek: 1Móz 11:2; Ez 3:22; Ez 8:4; Ez 37:1
+en	H1272	4	אֶתהַֿבְּרִיחַלִ֗֗֗בְרֹחַ	אֶת־הַבְּרִיחַלִ֗֗֗בְרֹחַ	nincs_tanu: idézett versek: 2Móz 36:33
+en	H1303	2	וְאֶתהַֿבּ	וְאֶת־הַבּ	nincs_tanu: idézett versek: Bír 8:7; Bír 8:16
+en	H1916	2	בְּרִיתיֿ לַאֲרוֺן	בְּרִיתי־לַאֲרוֺן	nincs_tanu: idézett versek: Ézs 60:13; Zsolt 99:5; Zsolt 132:7; 1Krón 28:2
+en	H1933	3	הֱוֵאאָֿ֑רֶץ	הֱוֵא־אָ֑רֶץ	nincs_tanu: idézett versek: Jób 37:6
+en	H1948	3	הַלֲלוּיָהֿ הַלֲלוּיָהּ	הַלֲלוּיָה־הַלֲלוּיָהּ	nincs_tanu: idézett versek: –
+en	H1980	15	לֶךְלְֿךָאֶל	לֶךְ־לְךָאֶל	nincs_tanu: idézett versek: 1Sám 26:11; 1Sám 26:12; Én 2:11; 1Móz 22:2
+en	H1980	21	בִּי וַיֵּלֶךְ	בִּי־וַיֵּלֶךְ	nincs_tanu: idézett versek: Bír 4:24; 1Móz 26:13; 1Móz 8:3
+en	H1984	13	אֶתיֿ יְרוּשָׁלַםִ	אֶתי־יְרוּשָׁלַםִ	nincs_tanu: idézett versek: Zsolt 117:1; Zsolt 148:7; Zsolt 147:12
+en	H2022	5	הַריֿ צְבָאוֺת	הַרי־צְבָאוֺת	nincs_tanu: idézett versek: Ézs 10:32; Ézs 16:1; Ézs 2:3; Mik 4:2
+en	H2063	10	אֶתכָּֿלאֲֿשֶׁר	אֶת־כָּלאֲֿשֶׁר	nincs_tanu: idézett versek: 1Sám 16:8; 2Sám 13:17; 1Kir 22:27; Mik 5:4
+en	H2274	2	עִםאַֿנְשֵׁיאשֵׁירֶֿשַׁע	עִם־אַנְשֵׁיאשֵׁירֶֿשַׁע	nincs_tanu: idézett versek: Jób 34:8
+en	H2561	2	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָבתִּשְׁתֶּהחָֿ֑מֶר	nincs_tanu: idézett versek: 5Móz 32:14; Ézs 27:2
+en	H2691	9	חצֿר	ח־צר	nincs_tanu: idézett versek: –
+en	H2695	2	חצֿר	ח־צר	nincs_tanu: idézett versek: 2Sám 23:35; 1Krón 11:37
+en	H3021	4	לֹאהֿוּנַּתלָֿ֑נוּ	לֹא־הוּנַּתלָֿ֑נוּ	nincs_tanu: idézett versek: Ézs 47:12; Ézs 49:4; Ézs 65:23; Jer 51:58
+en	H3034	4	אֶלֿ יְדוּ	אֶל־יְדוּ	nincs_tanu: idézett versek: Jer 50:14
+en	H3068	4	יְהוֺֿ יָֿהוּ	יְהוֺ־יָֿהוּ	nincs_tanu: idézett versek: Zsolt 74:6; Ézs 33:11
+en	H3135	2	אלעֿותֿ	אל־עותֿ	nincs_tanu: idézett versek: –
+en	H3225	9	מִןהַֿדָּבָריָ֗֗֗מִין	מִן־הַדָּבָריָ֗֗֗מִין	nincs_tanu: idézett versek: Józs 17:1; Neh 12:31; 5Móz 17:11; 5Móz 5:29
+en	H3254	9	אֶתיֿהוהמִ֗֗֗כֹּל	אֶת־יהוהמִ֗֗֗כֹּל	nincs_tanu: idézett versek: Préd 1:16; Préd 2:9; 3Móz 19:25; 1Kir 16:33
+en	H3270	4	מעדֿר	מע־דר	nincs_tanu: idézett versek: –
+en	H3290	4	יַעֲקֹבאֵֿל	יַעֲקֹב־אֵל	nincs_tanu: idézett versek: 1Móz 27:36
+en	H3559	21	אֶתיֿ לִדְרוֺשׁ	אֶתי־לִדְרוֺשׁ	nincs_tanu: idézett versek: Jób 11:13; Zsolt 78:8; 2Krón 12:14; 2Krón 19:3
+en	H3588	23	אִםֿ כִּי	אִם־כִּי	nincs_tanu: idézett versek: Jób 22:29; 1Móz 15:4; 4Móz 35:33; Neh 2:2
+en	H3588	30	אִםהֵֿבֵיאתָ	אִם־הֵבֵיאתָ	nincs_tanu: idézett versek: 2Krón 23:6; 1Móz 42:15; 4Móz 35:33; 2Sám 3:13
+en	H3605	6	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּלאֲֿשֶׁר	nincs_tanu: idézett versek: Józs 1:7; Józs 1:16; 1Móz 39:4; 1Móz 39:5
+en	H3651	10	כִּיכֵֿןוַיִּרְאוּ	כִּי־כֵןוַיִּרְאוּ	nincs_tanu: idézett versek: 1Móz 50:3; Bír 14:10; 2Sám 13:18; Eszt 2:12
+en	H3669	5	מֶלֶךְעֲֿרָדהַכּ	מֶלֶךְ־עֲרָדהַכּ	nincs_tanu: idézett versek: 4Móz 21:1; 4Móz 33:40; 1Móz 46:10; 2Móz 6:15
+en	H3722	19	אִםֿ וּבְמִנְחָה	אִם־וּבְמִנְחָה	nincs_tanu: idézett versek: 1Sám 3:14; Ézs 22:14
+en	H4098	2	מְדֻשָֿׁה	מְדֻ־שָׁה	nincs_tanu: idézett versek: Ézs 21:10
+en	H4217	7	עַדמִֿזְ	עַד־מִזְ	nincs_tanu: idézett versek: 1Krón 26:17; Neh 3:26; Dán 8:9
+en	H4290	2	אִםבַּֿמּ	אִם־בַּמּ	nincs_tanu: idézett versek: 2Móz 22:1; Jer 2:34
+en	H4365	3	עַלפְּֿנֵימּמַיִם	עַל־פְּנֵימּמַיִם	nincs_tanu: idézett versek: Ézs 19:8
+en	H4458	2	עַלהַֿמ	עַל־הַמ	nincs_tanu: idézett versek: 2Kir 10:22
+en	H4480	8	אתֿ השׁמיעך	את־השׁמיעך	nincs_tanu: idézett versek: 1Móz 4:10; 4Móz 24:19; Zsolt 110:1; 5Móz 4:35
+en	H4480	28	וְעַדבֶּֿן	וְעַד־בֶּן	nincs_tanu: idézett versek: Bír 20:48; 1Sám 30:19; 3Móz 11:42; 4Móz 8:4
+en	H4480	32	גםֿ ויאהב	גם־ויאהב	nincs_tanu: idézett versek: Zsolt 118:9; 1Móz 19:9; 1Móz 25:23; 1Móz 26:16
+en	H4803	12	מְרִיבבַּֿ֫עַל	מְרִיב־בַּ֫עַל	nincs_tanu: idézett versek: –
+en	H4803	12	מְרִיבַֿ֫עַל	מְרִי־בַ֫עַל	nincs_tanu: idézett versek: –
+en	H4868	2	עַלשִֿׁבְתָּהּ	עַל־שִׁבְתָּהּ	nincs_tanu: idézett versek: –
+en	H4868	2	עַלשְֿׁבִיתָהּ	עַל־שְׁבִיתָהּ	nincs_tanu: idézett versek: –
+en	H4915	3	עַדיָֿםמָשְׁלוֺמִיָּם	עַד־יָםמָשְׁלוֺמִיָּם	nincs_tanu: idézett versek: Zak 9:10; Dán 11:4
+en	H4931	7	עַלמֿ עֹמְדִים	עַלמ־עֹמְדִים	nincs_tanu: idézett versek: –
+en	H5006	9	אינֿצם	אי־נצם	nincs_tanu: idézett versek: –
+en	H5066	8	אֶלהַֿמִּוְבֵּךְַ	אֶל־הַמִּוְבֵּךְַ	nincs_tanu: idézett versek: 1Móz 48:13; 1Móz 48:10; 2Móz 21:6; 1Sám 13:9
+en	H5144	4	אֶתבְּֿנֵייִֿשׂ	אֶת־בְּנֵייִֿשׂ	nincs_tanu: idézett versek: 3Móz 15:31; Ez 3:18; Ez 33:8
+en	H5155	2	אֶלהַֿנֹּחֶלֶת	אֶל־הַנֹּחֶלֶת	nincs_tanu: idézett versek: Zsolt 5:1
+en	H5155	2	אֶלהַֿנְּחָלֹת	אֶל־הַנְּחָלֹת	nincs_tanu: idézett versek: –
+en	H5576	3	קִרְיַתסַֿנָּה	קִרְיַת־סַנָּה	nincs_tanu: idézett versek: –
+en	H5578	2	חֲצַרסֿוּסִים	חֲצַר־סוּסִים	nincs_tanu: idézett versek: Józs 15:31; Józs 19:5; 1Krón 4:31
+en	H5799	2	עזזאֿל	עזז־אל	nincs_tanu: idézett versek: 3Móz 16:8; 3Móz 16:8; 3Móz 16:8; 3Móz 16:26
+en	H5848	5	יַ׳שִֿׁית	יַ׳־שִׁית	nincs_tanu: idézett versek: Zsolt 73:6; Zsolt 65:14; Zsolt 73:6
+en	H5920	13	אֶתיֿ נַסּוֺתָם	אֶתי־נַסּוֺתָם	nincs_tanu: idézett versek: 2Móz 17:7; Jer 2:35; Jer 9:12; Jer 16:18
+en	H5920	16	כָלעֿבּנֵיאָֿדָם	כָל־עבּנֵיאָֿדָם	nincs_tanu: idézett versek: 2Móz 12:4; 2Móz 29:36; 2Móz 30:16; 5Móz 27:13
+en	H6094	2	עַצְּבַתלֵֿב	עַצְּבַת־לֵב	nincs_tanu: idézett versek: Péld 10:10; Péld 15:13; Jób 9:28; Jób 7:15
+en	H6364	2	פִּיבֶֿ֫סֶת	פִּי־בֶ֫סֶת	nincs_tanu: idézett versek: –
+en	H6965	53	הָקִיםאֹֿתְךָל֗֗֗וֺ	הָקִים־אֹתְךָל֗֗֗וֺ	nincs_tanu: idézett versek: 5Móz 29:12; 5Móz 28:9; Jób 16:12; Zsolt 107:29
+en	H7157	3	קִרְיַתסַֿנָּה	קִרְיַת־סַנָּה	nincs_tanu: idézett versek: –
+en	H7227	2	רָבֿ רֹב	רָב־רֹב	nincs_tanu: idézett versek: Ézs 63:7; Zsolt 145:7; Ézs 21:7; Jer 16:16
+en	H7227	7	רַבחֶֿעֲלִיָּה	רַב־חֶעֲלִיָּה	nincs_tanu: idézett versek: Péld 28:20; Zsolt 147:5; Péld 28:27; Ez 22:5
+en	H7534	6	לֹאתָֿהֵ֫נָּה	לֹא־תָהֵ֫נָּה	nincs_tanu: idézett versek: 1Móz 19:8; 1Móz 24:8; 2Móz 8:24; 2Móz 8:25
+en	H7602	7	לְַעֲֿפַר	לְַ־עֲפַר	nincs_tanu: idézett versek: Ézs 3:15
+en	H7807	2	שַׁחעֵֿינַיִם	שַׁח־עֵינַיִם	nincs_tanu: idézett versek: –
+en	H7937	4	בָּלהָֿרֶץ	בָּל־הָרֶץ	nincs_tanu: idézett versek: Jer 51:7; Hab 2:15
+en	H7948	2	עַלהַֿשְּׁ	עַל־הַשְּׁ	nincs_tanu: idézett versek: 1Kir 7:28; 1Kir 7:29
+en	H8210	10	עַלֿ אֶת	עַל־אֶת	nincs_tanu: idézett versek: 1Sám 1:15; Zsolt 42:5; Zsolt 102:1; Zsolt 142:3
+en	H8389	2	פְרִיתֿ יְפֵה	פְרִית־יְפֵה	nincs_tanu: idézett versek: 1Kir 1:6; 1Sám 28:14; 1Móz 41:18; 1Móz 41:19
+en	H8415	5	אֶלתֿ קוֺרַא	אֶלת־קוֺרַא	nincs_tanu: idézett versek: Hab 3:10; Jób 38:30; Jón 2:6; Jób 41:24
+en	H8484	2	וּמִןֿ לַהִּיכוֺנָה	וּמִן־לַהִּיכוֺנָה	nincs_tanu: idézett versek: 1Kir 6:6; 1Kir 6:8; Ez 41:7; Ez 42:5
+en	H8503	3	עַדתֿ עִםהֿשֶׁךְ	עַדת־עִםהֿשֶׁךְ	nincs_tanu: idézett versek: Neh 3:21; Jób 26:10; Jób 28:3; Jób 11:7
+en	H8593	5	אֶלתַּֿרְעֵךְ	אֶל־תַּרְעֵךְ	nincs_tanu: idézett versek: 2Sám 20:8; 1Sám 17:51; Ez 21:8; Ez 21:10
+en	H8669	2	אֶלאִֿישֵׁח	אֶל־אִישֵׁח	nincs_tanu: idézett versek: 1Móz 3:16; Én 7:11; Én 4:7
+en	H9005	29	למהרשֿׁללחֿשׁבֿז	למהר־שׁללחֿשׁבֿז	nincs_tanu: idézett versek: Ez 38:16; Ez 38:17; Ézs 8:1
+en	H9005	37	כָּלכָּֿתוכ	כָּל־כָּתוכ	nincs_tanu: idézett versek: 2Sám 15:2; Zsolt 69:22; Neh 9:15; 2Móz 29:36
+hu	H8415	teljes	אֶלתֿ קוֺרַא	אֶלת־קוֺרַא	nincs_tanu: idézett versek: Hab 3:10; Jób 38:30; Jón 2:6; Jób 41:24
+hu	H3068	teljes	יְהוֺֿ יָֿהוּ	יְהוֺ־יָֿהוּ	nincs_tanu: idézett versek: Zsolt 74:6; Ézs 33:11
+hu	H3605	teljes	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּלאֲֿשֶׁר	nincs_tanu: idézett versek: 1Móz 13:1; Józs 1:7; Józs 1:16; 1Móz 39:4
+hu	H0834	teljes	שׁלאֿהרן	שׁל־אהרן	nincs_tanu: idézett versek: Én 3:7
+hu	H0834	teljes	שֶׁלמִֿצְוֺת	שֶׁל־מִצְוֺת	nincs_tanu: idézett versek: –
+hu	H0834	teljes	שׁלמֿלכות	שׁל־מלכות	nincs_tanu: idézett versek: –
+hu	H9005	teljes	למהרשֿׁללחֿשׁבֿז	למהר־שׁללחֿשׁבֿז	nincs_tanu: idézett versek: Ez 38:16; Ez 38:17; Ézs 8:1; 2Móz 29:29
+hu	H9005	teljes	כָּלכָּֿתוכ	כָּל־כָּתוכ	nincs_tanu: idézett versek: Zsolt 69:22; Neh 9:15; 2Móz 29:36; Ézs 4:3
+hu	H3588	teljes	אִםֿ כִּי	אִם־כִּי	nincs_tanu: idézett versek: 1Móz 15:4; 4Móz 35:33; Neh 2:2; Jer 26:15
+hu	H3588	teljes	אִםהֵֿבֵיאתָ	אִם־הֵבֵיאתָ	nincs_tanu: idézett versek: 2Krón 23:6; 1Móz 42:15; 4Móz 35:33; 2Sám 3:13
+hu	H1004	teljes	בְּרִיתיֿ לַאֲרוֺן	בְּרִיתי־לַאֲרוֺן	nincs_tanu: idézett versek: 1Kir 6:3; 2Krón 2:3; 2Krón 2:11; 1Krón 28:2
+hu	H1980	teljes	לֶךְלְֿךָאֶל	לֶךְ־לְךָאֶל	nincs_tanu: idézett versek: 1Sám 26:11; 1Sám 26:12; Én 2:11; 1Móz 22:2
+hu	H1980	teljes	בִּי וַיֵּלֶךְ	בִּי־וַיֵּלֶךְ	nincs_tanu: idézett versek: 2Sám 5:10; 1Krón 11:9; Bír 4:24; 1Móz 26:13
+hu	H4480	teljes	אתֿ השׁמיעך	את־השׁמיעך	nincs_tanu: idézett versek: 1Móz 4:10; 4Móz 24:19; Zsolt 110:1; 5Móz 4:35
+hu	H4480	teljes	וְעַדבֶּֿן	וְעַד־בֶּן	nincs_tanu: idézett versek: Bír 20:48; 1Sám 30:19; 3Móz 11:42; 4Móz 8:4
+hu	H4480	teljes	גםֿ ויאהב	גם־ויאהב	nincs_tanu: idézett versek: 1Móz 19:9; 1Móz 25:23; 1Móz 26:16; 1Móz 29:30
+hu	H3651	teljes	כִּיכֵֿןוַיִּרְאוּ	כִּי־כֵןוַיִּרְאוּ	nincs_tanu: idézett versek: Ámós 4:5; 1Móz 50:3; Bír 14:10; 2Sám 13:18
+hu	H6965	teljes	הָקִיםאֹֿתְךָל֗֗֗וֺ	הָקִים־אֹתְךָל֗֗֗וֺ	nincs_tanu: idézett versek: Ámós 6:14; 1Sám 22:8; 1Kir 11:14; Hab 1:6
+hu	H2022	teljes	הַריֿ צְבָאוֺת	הַרי־צְבָאוֺת	nincs_tanu: idézett versek: Ézs 10:32; Ézs 16:1; Ézs 2:3; Mik 4:2
+hu	H7227	teljes	רָבֿ רֹב	רָב־רֹב	nincs_tanu: idézett versek: Ézs 63:7; Zsolt 145:7; Ézs 21:7; Jer 16:16
+hu	H7227	teljes	רַבחֶֿעֲלִיָּה	רַב־חֶעֲלִיָּה	nincs_tanu: idézett versek: Péld 28:20; Zsolt 147:5; Péld 28:27; Ez 22:5
+hu	H3290	teljes	יַעֲקֹבאֵֿל	יַעֲקֹב־אֵל	nincs_tanu: idézett versek: 1Móz 27:36
+hu	H3559	teljes	אֶתיֿ לִדְרוֺשׁ	אֶתי־לִדְרוֺשׁ	nincs_tanu: idézett versek: 2Krón 29:36; Jób 11:13; Zsolt 78:8; 2Krón 12:14
+hu	H3254	teljes	אֶתיֿהוהמִ֗֗֗כֹּל	אֶת־יהוהמִ֗֗֗כֹּל	nincs_tanu: idézett versek: Préd 1:16; Préd 2:9; 3Móz 19:25; 1Kir 16:33
+hu	H2691	teljes	חצֿר	ח־צר	nincs_tanu: idézett versek: Ez 42:6; Neh 11:25; Józs 19:8
+hu	H1984	teljes	אֶתיֿ יְרוּשָׁלַםִ	אֶתי־יְרוּשָׁלַםִ	nincs_tanu: idézett versek: Zsolt 117:1; Zsolt 148:7; Zsolt 147:12; Zsolt 135:3
+hu	H3225	teljes	מִןהַֿדָּבָריָ֗֗֗מִין	מִן־הַדָּבָריָ֗֗֗מִין	nincs_tanu: idézett versek: Józs 17:1; Neh 12:31; 5Móz 17:11; 5Móz 5:29
+hu	H5066	teljes	אֶלֿ אֶתֿ	אֶל־אֶתֿ	nincs_tanu: idézett versek: 2Sám 10:13; 1Krón 19:14; 1Sám 9:18; 1Sám 30:21
+hu	H5066	teljes	אֶלהַֿמִּוְבֵּךְַ	אֶל־הַמִּוְבֵּךְַ	nincs_tanu: idézett versek: 1Móz 48:13; 1Móz 48:10; 2Móz 21:6; 1Sám 13:9
+hu	H8210	teljes	עַלֿ אֶת	עַל־אֶת	nincs_tanu: idézett versek: 1Sám 1:15; Zsolt 42:5; Zsolt 102:1; Zsolt 142:3
+hu	H3034	teljes	אֶלֿ יְדוּ	אֶל־יְדוּ	nincs_tanu: idézett versek: Jer 50:14; Zak 2:4
+hu	H3722	teljes	אִםֿ וּבְמִנְחָה	אִם־וּבְמִנְחָה	nincs_tanu: idézett versek: 2Móz 29:33; 1Sám 3:14; Ézs 22:14; 5Móz 21:8
+hu	H4931	teljes	עַלמֿ עֹמְדִים	עַלמ־עֹמְדִים	nincs_tanu: idézett versek: 4Móz 4:32; 1Krón 9:27; 1Krón 25:8; 1Krón 26:12
+hu	H4217	teljes	עַדמִֿזְ	עַד־מִזְ	nincs_tanu: idézett versek: 1Krón 26:17; Neh 3:26; 2Krón 31:14; Dán 8:9
+hu	H3669	teljes	מֶלֶךְעֲֿרָדהַכּ	מֶלֶךְ־עֲרָדהַכּ	nincs_tanu: idézett versek: 2Móz 6:15; 1Krón 2:3; Neh 9:24; 1Móz 38:2
+hu	H0270	teljes	אחֿדֿ	א־חדֿ	nincs_tanu: idézett versek: 2Móz 15:14; Jób 23:11; Ézs 33:14; 2Sám 1:9
+hu	H1272	teljes	אֶתהַֿבְּרִיחַלִ֗֗֗בְרֹחַ	אֶת־הַבְּרִיחַלִ֗֗֗בְרֹחַ	nincs_tanu: idézett versek: 1Sám 23:6; Jón 1:3; 1Kir 2:7; 1Móz 31:5
+hu	H7157	3	קִרְיַתסַֿנָּה	קִרְיַת־סַנָּה	nincs_tanu: idézett versek: –
+hu	H3068	4	יְהוֺֿ יָֿהוּ	יְהוֺ־יָֿהוּ	nincs_tanu: idézett versek: Zsolt 74:6; Ézs 33:11
+hu	H0834	66	שׁלאֿהרן	שׁל־אהרן	nincs_tanu: idézett versek: Én 3:7
+hu	H0834	66	שֶׁלמִֿצְוֺת	שֶׁל־מִצְוֺת	nincs_tanu: idézett versek: –
+hu	H0834	66	שׁלמֿלכות	שׁל־מלכות	nincs_tanu: idézett versek: –
+hu	H3605	6	אֶלכָּֿלאֲֿשֶׁר	אֶל־כָּלאֲֿשֶׁר	nincs_tanu: idézett versek: Józs 1:7; Józs 1:16; 1Móz 39:4; 1Móz 39:5
+hu	H3588	23	אִםֿ כִּי	אִם־כִּי	nincs_tanu: idézett versek: Jób 22:29; 1Móz 15:4; 4Móz 35:33; Neh 2:2
+hu	H3588	30	אִםהֵֿבֵיאתָ	אִם־הֵבֵיאתָ	nincs_tanu: idézett versek: 2Krón 23:6; 1Móz 42:15; 4Móz 35:33; 2Sám 3:13
+hu	H1004	5	בְּרִיתיֿ לַאֲרוֺן	בְּרִיתי־לַאֲרוֺן	nincs_tanu: idézett versek: 1Kir 6:3; 2Krón 2:3; 2Krón 2:11; 1Krón 28:2
+hu	H1980	15	לֶךְלְֿךָאֶל	לֶךְ־לְךָאֶל	nincs_tanu: idézett versek: 1Sám 26:11; 1Sám 26:12; Én 2:11; 1Móz 22:2
+hu	H1980	21	בִּי וַיֵּלֶךְ	בִּי־וַיֵּלֶךְ	nincs_tanu: idézett versek: 1Móz 26:13
+hu	H4480	8	אתֿ השׁמיעך	את־השׁמיעך	nincs_tanu: idézett versek: 1Móz 4:10; 4Móz 24:19; Zsolt 110:1; 5Móz 4:35
+hu	H4480	28	וְעַדבֶּֿן	וְעַד־בֶּן	nincs_tanu: idézett versek: Bír 20:48; 1Sám 30:19; 3Móz 11:42; 4Móz 8:4
+hu	H4480	32	גםֿ ויאהב	גם־ויאהב	nincs_tanu: idézett versek: Zsolt 118:9; 1Móz 19:9; 1Móz 25:23; 1Móz 26:16
+hu	H7227	2	רָבֿ רֹב	רָב־רֹב	nincs_tanu: idézett versek: Ézs 63:7; Zsolt 145:7; Ézs 21:7; Jer 16:16
+hu	H7227	7	רַבחֶֿעֲלִיָּה	רַב־חֶעֲלִיָּה	nincs_tanu: idézett versek: Péld 28:20; Zsolt 147:5; Péld 28:27; Ez 22:5
+hu	H3254	9	אֶתיֿהוהמִ֗֗֗כֹּל	אֶת־יהוהמִ֗֗֗כֹּל	nincs_tanu: idézett versek: Préd 1:16; Préd 2:9; 3Móz 19:25; 1Kir 16:33
+hu	H1984	13	אֶתיֿ יְרוּשָׁלַםִ	אֶתי־יְרוּשָׁלַםִ	nincs_tanu: idézett versek: Zsolt 117:1; Zsolt 148:7; Zsolt 147:12
+hu	H3722	19	אִםֿ וּבְמִנְחָה	אִם־וּבְמִנְחָה	nincs_tanu: idézett versek: 1Sám 3:14; Ézs 22:14
+hu	H4217	7	עַדמִֿזְ	עַד־מִזְ	nincs_tanu: idézett versek: 1Krón 26:17; Neh 3:26; Dán 8:9
+hu	H3021	4	לֹאהֿוּנַּתלָֿ֑נוּ	לֹא־הוּנַּתלָֿ֑נוּ	nincs_tanu: idézett versek: Ézs 47:12; Ézs 49:4; Ézs 65:23; Jer 51:58
+hu	H5006	9	אינֿצם	אי־נצם	nincs_tanu: idézett versek: –
+hu	H1237	4	עַלמְּֿבֵי	עַל־מְּבֵי	nincs_tanu: idézett versek: 1Móz 11:2; Ez 3:22; Ez 8:4; Ez 37:1
+hu	H7937	4	בָּלהָֿרֶץ	בָּל־הָרֶץ	nincs_tanu: idézett versek: Jer 51:7; Hab 2:15
+hu	H0309	2	אחֿחֿר	א־חחֿר	nincs_tanu: idézett versek: –
+hu	H5848	5	יַ׳שִֿׁית	יַ׳־שִׁית	nincs_tanu: idézett versek: Zsolt 73:6; Zsolt 65:14; Zsolt 73:6
+hu	H8389	2	פְרִיתֿ יְפֵה	פְרִית־יְפֵה	nincs_tanu: idézett versek: 1Kir 1:6; 1Sám 28:14; 1Móz 41:18; 1Móz 41:19
+hu	H4803	12	מְרִיבבַּֿ֫עַל	מְרִיב־בַּ֫עַל	nincs_tanu: idézett versek: –
+hu	H4803	12	מְרִיבַֿ֫עַל	מְרִי־בַ֫עַל	nincs_tanu: idézett versek: –
+hu	H7602	7	לְַעֲֿפַר	לְַ־עֲפַר	nincs_tanu: idézett versek: Ézs 3:15
+hu	H3270	4	מעדֿר	מע־דר	nincs_tanu: idézett versek: –
+hu	H5576	3	קִרְיַתסַֿנָּה	קִרְיַת־סַנָּה	nincs_tanu: idézett versek: –
+hu	H8593	5	אֶלתַּֿרְעֵךְ	אֶל־תַּרְעֵךְ	nincs_tanu: idézett versek: 2Sám 20:8; 1Sám 17:51; Ez 21:8; Ez 21:10
+hu	H8484	2	וּמִןֿ לַהִּיכוֺנָה	וּמִן־לַהִּיכוֺנָה	nincs_tanu: idézett versek: 1Kir 6:6; 1Kir 6:8; Ez 41:7; Ez 42:5
+hu	H5144	4	אֶתבְּֿנֵייִֿשׂ	אֶת־בְּנֵייִֿשׂ	nincs_tanu: idézett versek: 3Móz 15:31; Ez 3:18; Ez 33:8
+hu	H0682	7	אֶלאַָֿ צל	אֶלאַָ־צל	nincs_tanu: idézett versek: –
+hu	H1026	3	בֵּיתהָֽֿע	בֵּית־הָֽע	nincs_tanu: idézett versek: 2Sám 23:31; 1Krón 11:32
+hu	H1916	2	בְּרִיתיֿ לַאֲרוֺן	בְּרִיתי־לַאֲרוֺן	nincs_tanu: idézett versek: Ézs 60:13; Zsolt 99:5; Zsolt 132:7; 1Krón 28:2
+hu	H1933	3	הֱוֵאאָֿ֑רֶץ	הֱוֵא־אָ֑רֶץ	nincs_tanu: idézett versek: Jób 37:6
+hu	H6094	2	עַצְּבַתלֵֿב	עַצְּבַת־לֵב	nincs_tanu: idézett versek: Péld 10:10; Péld 15:13; Jób 9:28; Jób 7:15
+hu	H8503	3	עַדתֿ עִםהֿשֶׁךְ	עַדת־עִםהֿשֶׁךְ	nincs_tanu: idézett versek: Neh 3:21; Jób 26:10; Jób 28:3; Jób 11:7
+hu	H5799	2	עזזאֿל	עזז־אל	nincs_tanu: idézett versek: 3Móz 16:8; 3Móz 16:8; 3Móz 16:8; 3Móz 16:26
+hu	H5920	13	אֶתיֿ נַסּוֺתָם	אֶתי־נַסּוֺתָם	nincs_tanu: idézett versek: 2Móz 17:7; Jer 2:35; Jer 9:12; Jer 16:18
+hu	H5920	16	כָלעֿבּנֵיאָֿדָם	כָל־עבּנֵיאָֿדָם	nincs_tanu: idézett versek: 2Móz 12:4; 2Móz 29:36; 2Móz 30:16; 5Móz 27:13
+hu	H0874	4	עַלֿ וּבָאֵר	עַל־וּבָאֵר	nincs_tanu: idézett versek: 5Móz 27:8; Hab 2:2; 5Móz 27:8
+hu	H0874	4	עַלֿ וְכָתַבְתָּ	עַל־וְכָתַבְתָּ	nincs_tanu: idézett versek: 5Móz 27:8; 5Móz 1:5
+hu	H4365	3	עַלפְּֿנֵימּמַיִם	עַל־פְּנֵימּמַיִם	nincs_tanu: idézett versek: Ézs 19:8
+hu	H7534	6	לֹאתָֿהֵ֫נָּה	לֹא־תָהֵ֫נָּה	nincs_tanu: idézett versek: 1Móz 19:8; 1Móz 24:8; 2Móz 8:24; 2Móz 8:25
+hu	H7948	2	עַלהַֿשְּׁ	עַל־הַשְּׁ	nincs_tanu: idézett versek: 1Kir 7:28; 1Kir 7:29
+hu	H8669	2	אֶלאִֿישֵׁח	אֶל־אִישֵׁח	nincs_tanu: idézett versek: 1Móz 3:16; Én 7:11; Én 4:7
+hu	H1132	2	בֶּןזֿוֺהֵת	בֶּן־זוֺהֵת	nincs_tanu: idézett versek: 1Krón 4:20
+hu	H1132	2	וּבֶןוֿוֺהֵת	וּבֶן־ווֺהֵת	nincs_tanu: idézett versek: 1Krón 4:20
+hu	H1303	2	וְאֶתהַֿבּ	וְאֶת־הַבּ	nincs_tanu: idézett versek: Bír 8:7; Bír 8:16
+hu	H2695	2	חצֿר	ח־צר	nincs_tanu: idézett versek: 2Sám 23:35; 1Krón 11:37
+hu	H3135	2	אלעֿותֿ	אל־עותֿ	nincs_tanu: idézett versek: –
+hu	H4290	2	אִםבַּֿמּ	אִם־בַּמּ	nincs_tanu: idézett versek: 2Móz 22:1; Jer 2:34
+hu	H4915	3	עַדיָֿםמָשְׁלוֺמִיָּם	עַד־יָםמָשְׁלוֺמִיָּם	nincs_tanu: idézett versek: Zak 9:10; Dán 11:4
+hu	H6364	2	פִּיבֶֿ֫סֶת	פִּי־בֶ֫סֶת	nincs_tanu: idézett versek: –
+hu	H2274	2	עִםאַֿנְשֵׁיאשֵׁירֶֿשַׁע	עִם־אַנְשֵׁיאשֵׁירֶֿשַׁע	nincs_tanu: idézett versek: Jób 34:8
+hu	H4458	2	עַלהַֿמ	עַל־הַמ	nincs_tanu: idézett versek: 2Kir 10:22
+hu	H7807	2	שַׁחעֵֿינַיִם	שַׁח־עֵינַיִם	nincs_tanu: idézett versek: –
+hu	H1948	3	הַלֲלוּיָהֿ הַלֲלוּיָהּ	הַלֲלוּיָה־הַלֲלוּיָהּ	nincs_tanu: idézett versek: –
+hu	H5155	2	אֶלהַֿנֹּחֶלֶת	אֶל־הַנֹּחֶלֶת	nincs_tanu: idézett versek: Zsolt 5:1
+hu	H5155	2	אֶלהַֿנְּחָלֹת	אֶל־הַנְּחָלֹת	nincs_tanu: idézett versek: Zsolt 5:1
+hu	H4098	2	מְדֻשָֿׁה	מְדֻ־שָׁה	nincs_tanu: idézett versek: Ézs 21:10
+hu	H5578	2	חֲצַרסֿוּסִים	חֲצַר־סוּסִים	nincs_tanu: idézett versek: Józs 15:31; Józs 19:5; 1Krón 4:31
+hu	H2561	2	וְדַםעֵֿנָבתִּשְׁתֶּהחָֿ֑מֶר	וְדַם־עֵנָבתִּשְׁתֶּהחָֿ֑מֶר	nincs_tanu: idézett versek: 5Móz 32:14; Ézs 27:2
+hu	H4868	2	עַלשִֿׁבְתָּהּ	עַל־שִׁבְתָּהּ	nincs_tanu: idézett versek: –
+hu	H4868	2	עַלשְֿׁבִיתָהּ	עַל־שְׁבִיתָהּ	nincs_tanu: idézett versek: –
+hu	H2022	teljes	הוֺרֵיעָֿד	הוֺרֵי־עָד	nincs_tanu: nincs tanú (javasolt olvasat)
+en	H2022	2	הוֺרֵיעָֿד	הוֺרֵי־עָד	nincs_tanu: nincs tanú (javasolt olvasat)
+en	H0045	2	אביבֿעל	אבי־בֿעל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H0220	2	כלבֿהמה	כל־בֿהמה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H0828	2	רַבסָֿרִיסִים	רַב־סָֿרִיסִים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1012	2	וְאֶתהַֿיַּרְדֵּן	וְאֶת־הַֿיַּרְדֵּן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1211	2	׳וְאֶתהַֿבּ	׳וְאֶת־הַֿבּ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1211	2	וְאֵתהַֿשּׁוּמִים	וְאֵת־הַֿשּׁוּמִים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1211	2	וְאֶתהֶֿחָצִיר	וְאֶת־הֶֿחָצִיר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1303	2	וְאֶתקֿוֺצֵי	וְאֶת־קֿוֺצֵי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1768	20	כָּלקֳֿבֵל	כָּל־קֳֿבֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1878	4	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1961	17	לָהֶםחָקעֿוֺלָם	לָהֶםחָק־עֿוֺלָם	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H1961	30	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָההַכֹּהֵןבֶּן־אַֿהֲרֹן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2000	5	בְּכָלצָֿרָה	בְּכָל־צָֿרָה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2027	2	אַבְדָֿ֑ן	אַבְ־דָֿ֑ן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2038	2	ְלַכְתֶּנָֿה	ְלַכְתֶּ־נָֿה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2063	10	אֶתכָּֿלאֲֿ	אֶת־כָּֿלאֲֿ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2063	18	מִיזֹֿאת	מִי־זֹֿאת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2063	19	מַהזֶּֿה	מַה־זֶּֿה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2063	21	לָמָּהזֶּֿה	לָמָּה־זֶּֿה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2063	29	בְּכָלזֹֿאת	בְּכָל־זֹֿאת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2145	6	אנתֿים	אנת־ים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2274	2	עִםאַֿנְ	עִם־אַֿנְ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H2776	2	ַעַלְבִֿים	ַעַלְ־בִֿים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3423	15	אֶתהָֿהָר	אֶת־הָֿהָר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3605	6	אֶלכָּֿלאֲֿ	אֶל־כָּֿלאֲֿ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3722	12	עלשֿׁגגתוֺ	על־שֿׁגגתוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3722	17	לָכֶםאִםיְֿכֻפַּר	לָכֶםאִם־יְֿכֻפַּר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3733	2	בְּכַרהַֿגָּמָל	בְּכַר־הַֿגָּמָל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3864	2	לֻבִֿים	לֻבִ־ים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H3963	2	׳חֹמֶרשְֿׂעֹרִים	׳חֹמֶר־שְֿׂעֹרִים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4136	9	אלמֿול	אל־מֿול	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4136	9	וְאַליִֿרְעוּ	וְאַל־יִֿרְעוּ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4290	2	אִםבַּֿמּ׳	אִם־בַּֿמּ׳	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4480	9	מכלהֿעמים	מכל־הֿעמים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4480	33	מִכָּלבָּֿנָיו	מִכָּל־בָּֿנָיו	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4480	39	חָלִילָהלִֿי	חָלִילָה־לִֿי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4480	39	מִזְּבֻללֿוֺ	מִזְּבֻל־לֿוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H4839	2	וְאֶתהַֿמָּרָק	וְאֶת־הַֿמָּרָק	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6253	2	עתֿתר	עת־תר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6307	2	מַּדַּןאֲֿרָם	מַּדַּן־אֲֿרָם	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6435	4	ָמֶרלְֿךָ	ָמֶר־לְֿךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6631	4	וְכָלצֶֿאֱצָאֶ֑יהָ	וְכָל־צֶֿאֱצָאֶ֑יהָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6903	9	כָּלקֳֿבֵל	כָּל־קֳֿבֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6903	12	׳כָּלקֳֿבֵל	׳כָּל־קֳֿבֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H6965	76	בְּכָלהַֿמָּקוֺם	בְּכָל־הַֿמָּקוֺם	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7130	14	כָּלקְֿרָבַי	כָּל־קְֿרָבַי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7257	2	מרבצֿן	מרב־צֿן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7418	6	בַּעֲלַתבְּֿאֵר	בַּעֲלַת־בְּֿאֵר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7589	2	׳בְּכָלשָֽֿׁאטְךָ	׳בְּכָל־שָֽֿׁאטְךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7655	4	עַלדִּֿי	עַל־דִּֿי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7903	3	׳בְּכָלבְּֿהֵמָה	׳בְּכָל־בְּֿהֵמָה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H7944	2	לְַהַֿשַּׁל	לְַהַ־שַּׁל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H8089	2	בְּכָלהַֿמְּדִינוֺת	בְּכָל־הַֿמְּדִינוֺת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H8669	2	אֶלאִֿי	אֶל־אִֿי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9003	44	בְּכָלזֿאת	בְּכָל־זֿאת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9004	17	אתמֿרימיו	את־מֿרימיו	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	34	לְכָלנֶֿפֶ	לְכָל־נֶֿפֶ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	34	יֵחָבֶללֿוֺ	יֵחָבֶל־לֿוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	36	כָּלטָֿמֵא	כָּל־טָֿמֵא	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	42	וַתָּבֶןלָֿהּ	וַתָּבֶן־לָֿהּ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	42	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר־לְֿךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	44	לְכָלאַֿוַּת	לְכָל־אַֿוַּת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+en	H9005	44	לְכָלחֶֿפְצוֺ	לְכָל־חֶֿפְצוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9003	teljes	בְּכָלזֿאת	בְּכָל־זֿאת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	לְכָלנֶֿפֶ	לְכָל־נֶֿפֶ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	יֵחָבֶללֿוֺ	יֵחָבֶל־לֿוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	כָּלטָֿמֵא	כָּל־טָֿמֵא	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	וַתָּבֶןלָֿהּ	וַתָּבֶן־לָֿהּ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	הִשָּׁמֶרלְֿךָ	הִשָּׁמֶר־לְֿךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	לְכָלאַֿוַּת	לְכָל־אַֿוַּת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9005	teljes	לְכָלחֶֿפְצוֺ	לְכָל־חֶֿפְצוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1961	teljes	לָהֶםחָקעֿוֺלָם	לָהֶםחָק־עֿוֺלָם	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1961	teljes	וְהָיָההַכֹּהֵןבֶּןאַֿהֲרֹן	וְהָיָההַכֹּהֵןבֶּן־אַֿהֲרֹן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H9004	teljes	אתמֿרימיו	את־מֿרימיו	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6965	teljes	בְּכָלהַֿמָּקוֺם	בְּכָל־הַֿמָּקוֺם	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2063	teljes	מִיזֹֿאת	מִי־זֹֿאת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2063	teljes	מַהזֶּֿה	מַה־זֶּֿה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2063	teljes	לָמָּהזֶּֿה	לָמָּה־זֶּֿה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2063	teljes	בְּכָלזֹֿאת	בְּכָל־זֹֿאת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1768	teljes	כָּלקֳֿבֵל	כָּל־קֳֿבֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7130	teljes	כָּלקְֿרָבַי	כָּל־קְֿרָבַי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6435	teljes	ָמֶרלְֿךָ	ָמֶר־לְֿךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2145	teljes	אנתֿים	אנת־ים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H0926	6	אַלתְּֿבַהֵל	אַל־תְּֿבַהֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3605	6	אֶלכָּֿלאֲֿ	אֶל־כָּֿלאֲֿ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H4480	9	מכלהֿעמים	מכל־הֿעמים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H4480	33	מִכָּלבָּֿנָיו	מִכָּל־בָּֿנָיו	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H4480	39	חָלִילָהלִֿי	חָלִילָה־לִֿי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H4480	39	מִזְּבֻללֿוֺ	מִזְּבֻל־לֿוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3423	15	אֶתהָֿהָר	אֶת־הָֿהָר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3789	8	אֶתהָֿאָרֶץ	אֶת־הָֿאָרֶץ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3722	12	עלשֿׁגגתוֺ	על־שֿׁגגתוֺ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3722	17	לָכֶםאִםיְֿכֻפַּר	לָכֶםאִם־יְֿכֻפַּר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7257	2	מרבצֿן	מרב־צֿן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6903	9	כָּלקֳֿבֵל	כָּל־קֳֿבֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6903	12	׳כָּלקֳֿבֵל	׳כָּל־קֳֿבֵל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7418	6	בַּעֲלַתבְּֿאֵר	בַּעֲלַת־בְּֿאֵר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3733	2	בְּכַרהַֿגָּמָל	בְּכַר־הַֿגָּמָל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H5377	5	אַליַֿשִּׁאֲךָ	אַל־יַֿשִּׁאֲךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2000	5	בְּכָלצָֿרָה	בְּכָל־צָֿרָה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7602	7	לְַעֲֿפַראֶֿרֶץ	לְַעֲפַר־אֶֿרֶץ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7131	3	אֶלדָּֿוִד	אֶל־דָּֿוִד	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1878	4	יְדַשְּׁנֶהֶֿסּלָה	יְדַשְּׁנֶהֶ־סּלָה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6307	2	מַּדַּןאֲֿרָם	מַּדַּן־אֲֿרָם	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6631	4	וְכָלצֶֿאֱצָאֶ֑יהָ	וְכָל־צֶֿאֱצָאֶ֑יהָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2027	2	אַבְדָֿ֑ן	אַבְ־דָֿ֑ן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1012	2	וְאֶתהַֿיַּרְדֵּן	וְאֶת־הַֿיַּרְדֵּן	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3864	2	לֻבִֿים	לֻבִ־ים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H8089	2	בְּכָלהַֿמְּדִינוֺת	בְּכָל־הַֿמְּדִינוֺת	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H4839	2	וְאֶתהַֿמָּרָק	וְאֶת־הַֿמָּרָק	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H6253	2	עתֿתר	עת־תר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7589	2	׳בְּכָלשָֽֿׁאטְךָ	׳בְּכָל־שָֽֿׁאטְךָ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H8669	2	אֶלאִֿי	אֶל־אִֿי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H0045	2	אביבֿעל	אבי־בֿעל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1303	2	וְאֶתקֿוֺצֵי	וְאֶת־קֿוֺצֵי	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2776	2	ַעַלְבִֿים	ַעַלְ־בִֿים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H4290	2	אִםבַּֿמּ׳	אִם־בַּֿמּ׳	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7689	2	ַגִּיאכֹֿח	ַגִּיא־כֹֿח	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H0828	2	רַבסָֿרִיסִים	רַב־סָֿרִיסִים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2274	2	עִםאַֿנְ	עִם־אַֿנְ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H7944	2	לְַהַֿשַּׁל	לְַהַ־שַּׁל	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H2038	2	ְלַכְתֶּנָֿה	ְלַכְתֶּ־נָֿה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1211	2	׳וְאֶתהַֿבּ	׳וְאֶת־הַֿבּ	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1211	2	וְאֵתהַֿשּׁוּמִים	וְאֵת־הַֿשּׁוּמִים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H1211	2	וְאֶתהֶֿחָצִיר	וְאֶת־הֶֿחָצִיר	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H3963	2	׳חֹמֶרשְֿׂעֹרִים	׳חֹמֶר־שְֿׂעֹרִים	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott
+hu	H0220	2	כלבֿהמה	כל־בֿהמה	rafe_maradt: a két fél külön-külön szó a TAHOT-ban, egyben nem; a szöveg nem változott

@@ -1,0 +1,12 @@
+# Melyik lap készül el az új generátorral (general.py --cel lexikon2 --mod munka, repón kívüli kimenet)
+# proveniencia: scope=mind a kilenc motívum | forras=VPS, eldobható klón: 99f624faf; ismert8-klon utan_proza (e6ab17a3b); ua. + a 31fa0105a listája + folt/01–04 (az ALVIL-001-en a 06. is) | ts=2026-12-27
+lap	kuszobos	99f624faf_a_beirasok_elott	a_het_beiras_utan_foltok_nelkul	a_nyolc_beiras_es_a_foltok_utan
+ALVIL-001	igen	nem: kézi forrássor (`LXX_OS/*.tsv`, B47)	nem: Ján 11:31 indoka (B76); előtte a jel lépés óta: a kiemelés címe	nem: a Kivonat ismétli a kritériumot (régi ok)
+ANTROP-001	igen	igen	igen	igen
+HAMART-001	igen	igen	igen	igen
+ISTENTISZT-001	igen	igen	igen	igen
+TEREMT-001	igen	igen	nem: 1Kir 4:29 taglistája (B06)	igen
+TEREMT-002	igen	nem: forrássor vagy belső jelölő a Kivonatban (B47)	nem: forrássor vagy belső jelölő a Kivonatban (B47)	nem: forrássor vagy belső jelölő a Kivonatban (B47)
+HODIT-001	nem	nem: a kivonat forrása a régi tanulmány (B47)	nem: a kivonat forrása a régi tanulmány (B47)	nem: a kivonat forrása a régi tanulmány (B47)
+KIRALY-001	nem	nem: a kivonat forrása a régi tanulmány (B47)	nem: a kivonat forrása a régi tanulmány (B47)	nem: a kivonat forrása a régi tanulmány (B47)
+MENNY-001	nem	nem: a kivonat forrása a régi tanulmány (B47)	nem: a kivonat forrása a régi tanulmány (B47)	nem: a kivonat forrása a régi tanulmány (B47)

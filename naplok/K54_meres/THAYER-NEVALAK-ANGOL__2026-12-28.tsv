@@ -1,0 +1,15 @@
+lap	sor	csoport	itelet	reteg	bizonyitek
+G2532	sz17	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:30521 „Fritzsche, Quaest. Lucian, o. 9kk.” latin műcím; a naplok/BEOLVASZTAS/thayer/normalizalo_hamis.tsv is változatlannak veszi
+G2316	sz3	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:31310 „Nagelsbach, Homer. Theol., 129. o.” modern mű rövidített címe (Homerische Theologie)
+G2443	sz10	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:31483 „(Sophocles, mint fent)” E. A. Sophocles modern szótára: a visszautalás a thayer_szakaszok.tsv G2443 sz9 „Sophocles’ Lexicon” helyére megy
+G2443	sz15	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:31488 „Sophocles, mint fent, § 88, 3, 4” E. A. Sophocles (G2443 sz14 „Sophocles, Glossary etc. § 88”)
+G3756	sz2	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:37059 „Sophocles, Hist. of Greek Alphab., 1. kiadás 1848” modern szerző
+G2309	sz8	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:37546 „Crosby, Lex. to Xenophon, an.” modern szótár címe
+G2309	sz8	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:37546 „Observations, phil. in N. T. ex Diodorus Siculus” latin műcím
+G2588	sz6	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:37814 „Nägelsbach, Homer. Theol., 319k. o.” modern mű címe
+G4521	sz6	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:38743 „prof. Sophocles” E. A. Sophocles, modern szerző
+G4893	sz4	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:40017 „Dionysius Halicarnassus, jud. Thucydides 8” latin műcím (iudicium de Thucydide)
+G5288	sz4	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:45631 „Reiske, Index graecit. Demosthenes” latin műcím (a mondat eleje magyarul: Démoszthenésznél)
+G1967	sz2	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:47830 „Bonitz, Index to Aristotle, 544. o.” mű címe (angolul idézve)
+G0445	sz2	THAYER-NEVALAK-ANGOL	ÁLPOZITÍV	-	adat/forditasok.tsv:52578 „Plutarkhosz, comp. Demosthenes c. Cicero” latin műcím (Comparatio)
+G5356	sz2	THAYER-NEVALAK-ANGOL	NEM IGAZOLT	-	Ismert (F286 HAMART-001 „Aeschylus és Hérodotosz óta”): adat/forditasok.tsv:8056 „Aiszkhülosz és Hérodotosz óta”; javítva. Megjegyzés: angol Aeschylus ma a G2671 sz2~3 sorban áll (forditasok.tsv:8054, allapot=elavult), nem olvasói szöveg

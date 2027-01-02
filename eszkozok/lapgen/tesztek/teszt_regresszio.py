@@ -363,6 +363,62 @@ class Regresszio(unittest.TestCase):
             R.hash_or(repo.gyoker, R.MOD_MUNKA)
         self.assertIn('hiányzik', '%s' % hiba.exception)
 
+    def _megszunt_repo(self, jegyzek='adat/uj.tsv', sorok=(('B17', 'adat/bdb_forras_javitas.tsv'), ('B17', 'adat/bdb_szakaszok.tsv')),
+                       fajlok=('adat/bdb_szakaszok.tsv',), szoveg='a\n1\n'):
+        """Hamis repó a KI23.9 állapotával: a referencia-tábla `sorok`-at ismeri, a fában csak a `fajlok` állnak."""
+        tartalom = {ut: szoveg for ut in fajlok}
+        tartalom[R.REFERENCIA_TSV] = tsv('# teszt', R.REFERENCIA_OSZLOPOK,
+                                         *[('bemenet', b, ut, _sha(szoveg), '2') for b, ut in sorok])
+        if jegyzek is not None:
+            tartalom[R.JEGYZEK_TSV] = tsv('# teszt', ('id', 'utvonal', 'leiras'), ('B17', jegyzek, 'x'))
+        repo = MiniRepo(tartalom)
+        self.repok.append(repo)
+        return repo.gyoker
+
+    def test_hash_or_ismert_megszunes(self):
+        """F241 KI23.9: a név szerint megadott, az utódjába olvadt bemenet hiánya munka módban figyelmeztetés (nem
+        hallgatja el), kiadási módban HIBA; ha a fájl megvan, a hash-e ugyanúgy mérődik."""
+        utod = 'adat/bdb_szakaszok.tsv'
+        gy = self._megszunt_repo(jegyzek=utod)
+        db, megvaltozott = R.hash_or_reszletes(gy, R.MOD_MUNKA)
+        self.assertEqual((db, megvaltozott),
+                         (1, [('B17', 'adat/bdb_forras_javitas.tsv', 'megszűnt, beolvadt: %s' % utod)]))
+        with self.assertRaises(R.MerceHiba) as hiba:
+            R.hash_or(gy, R.MOD_KIADAS)
+        self.assertIn('megszűnt', '%s' % hiba.exception)
+        mind = ('adat/bdb_forras_javitas.tsv', utod)
+        self.assertEqual(R.hash_or_reszletes(self._megszunt_repo(jegyzek=' ; '.join(mind), fajlok=mind), R.MOD_MUNKA), (2, []))
+
+    def test_hash_or_felig_megszunt_bemenet_hiba(self):
+        """A megszűnés csak teljesen elfogadott: a jegyzék nem sorolja fel a fájlt, az utódnak sora és fájlja van."""
+        javitas, utod = 'adat/bdb_forras_javitas.tsv', 'adat/bdb_szakaszok.tsv'
+        esetek = {
+            'a jegyzék még felsorolja': {'jegyzek': '%s ; %s' % (utod, javitas)},
+            'a jegyzék az utódot nem ismeri': {'jegyzek': 'adat/mas.tsv'},
+            'nincs jegyzék': {'jegyzek': None},
+            'az utódnak nincs sora': {'jegyzek': utod, 'sorok': (('B17', javitas),)},
+            'az utód fájlja hiányzik': {'jegyzek': utod, 'fajlok': ()},
+            'más kód alatt': {'jegyzek': utod, 'sorok': (('B18', javitas), ('B17', utod))},
+            'más tábla hiányzik': {'jegyzek': utod, 'sorok': (('B17', 'adat/mas.tsv'), ('B17', utod))},
+        }
+        for nev, kw in esetek.items():
+            with self.subTest(nev), self.assertRaises(R.MerceHiba) as hiba:
+                R.hash_or(self._megszunt_repo(**kw), R.MOD_MUNKA)
+            self.assertIn('hiányzik', '%s' % hiba.exception)
+
+    def test_hash_or_ures_utod_hiba(self):
+        """Az utód csak adatsorral utód: a 0 bájtos, a csak fejléces és a csak üres sorokat tartalmazó fájl mellett a megszűnt
+        tábla mindkét módban hiányzó bemenet (a referencia hash-e itt egyezik: egyedül az üresség buktat)."""
+        utod = 'adat/bdb_szakaszok.tsv'
+        esetek = {'0 bájt': '', 'csak fejléc': '# komment\na\tb\n', 'csak üres sorok': '\n \n\t\n',
+                  'fejléc és üres sorok': 'a\tb\n\n\t\n# komment\n'}
+        for nev, szoveg in esetek.items():
+            for mod in (R.MOD_MUNKA, R.MOD_KIADAS):
+                with self.subTest(nev, mod=mod):
+                    with self.assertRaises(R.MerceHiba) as hiba:
+                        R.hash_or(self._megszunt_repo(jegyzek=utod, szoveg=szoveg), mod)
+                    self.assertIn('adat/bdb_forras_javitas.tsv (hiányzik)', '%s' % hiba.exception)
+
     def test_meres_munka_modban_a_hash_figyelmeztet_a_visszaesesi_kapu_bukik(self):
         """A visszaesés-kapu (a régi laphoz mért kategóriák) munka módban is megállít; a hash-eltérés csak
         figyelmeztetés a jelentésben."""
@@ -536,22 +592,35 @@ class SzamlaloMondatok(unittest.TestCase):
                   'A megfelelő 3 esetben nincs megállapítva.*')
         ertek = R._lxx_osszesites(kozos.GYOKER, szoveg)
         self.assertEqual(ertek, {'egyező': 13, 'ugyanaz a szócsalád': 2, 'eltérő': 0, 'pár nélkül': 0,
-                                 'LXX-minusz': 1, 'függőben': 3, 'számozás miatt': 0})
+                                 'LXX-minusz': 1, 'függőben': 3, 'számozás miatt': 0,
+                                 'szó nélküli vers': 0})   # a kulcs a DT-F241dnm #11 (f4aae9886) óta
 
     def test_a_par_nelkuli_tag_vesszovel_es_az_osszevont_mondat(self):
         """#90/#92/#93: a pár nélküli tag a keret végén (vesszővel), a két külön eset egy mondatban."""
         import kozos
         szoveg = ('*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög '
-                  'szó a motívum újszövetségi helyein nem fordul elő. A megfelelő 13 esetben nincs megállapítva, 1 '
+                  'szó nem tartozik az itt vizsgált újszövetségi szavak közé. A megfelelő 13 esetben nincs megállapítva, 1 '
                   'esetben pedig a versszámozás eltérése miatt nincs párosítás.*')
         self.assertEqual(R._lxx_osszesites(kozos.GYOKER, szoveg),
                          {'egyező': 7, 'ugyanaz a szócsalád': 6, 'eltérő': 1, 'pár nélkül': 20, 'LXX-minusz': 0,
-                          'függőben': 13, 'számozás miatt': 1})
-        csak = ('*Összesen: 2 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő. A versszámozás '
+                          'függőben': 13, 'számozás miatt': 1, 'szó nélküli vers': 0})   # DT-F241dnm, #11
+        csak = ('*Összesen: 2 eset, ahol a görög szó nem tartozik az itt vizsgált újszövetségi szavak közé. A versszámozás '
                 'eltérése miatt 4 esetben nincs párosítás.*')
         self.assertEqual(R._lxx_osszesites(kozos.GYOKER, csak),
                          {'egyező': 0, 'ugyanaz a szócsalád': 0, 'eltérő': 0, 'pár nélkül': 2, 'LXX-minusz': 0,
-                          'függőben': 0, 'számozás miatt': 4})
+                          'függőben': 0, 'számozás miatt': 4, 'szó nélküli vers': 0})
+
+    def test_a_szo_nelkuli_versek_szama(self):
+        """DT-F241dnm, #11 (f4aae9886), DT-F241dno: a motívum héber szavai nélküli versek külön mondata is olvasott; a
+        HAMART-001 összegsora szó szerint."""
+        import kozos
+        szoveg = ('*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 21 eset, ahol a görög szó '
+                  'nem tartozik az itt vizsgált újszövetségi szavak közé. A megfelelő 9 esetben nincs megállapítva, 1 esetben '
+                  'pedig a versszámozás eltérése miatt nincs párosítás. Van 3 vers, amelyben a motívum héber szavai közül '
+                  'egyik sem áll.*')
+        self.assertEqual(R._lxx_osszesites(kozos.GYOKER, szoveg),
+                         {'egyező': 7, 'ugyanaz a szócsalád': 6, 'eltérő': 1, 'pár nélkül': 21, 'LXX-minusz': 0,
+                          'függőben': 9, 'számozás miatt': 1, 'szó nélküli vers': 3})
 
     def test_ismeretlen_tag_megall(self):
         import kozos

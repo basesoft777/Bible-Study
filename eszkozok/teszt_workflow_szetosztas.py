@@ -8,6 +8,8 @@ teszt_workflow_szetosztas.py -- a KU14.1 (F241 D54) tesztjei: a Workflow taskonk
   SzkriptTeszt          a `eszkozok/workflow/task_szetosztas.js` Node-ban, csonkolt agent()/pipeline()-nal: a lépés- és
                         alágenskorlát indulás előtt, az átfedő írás, az olvasó mód, a jelentésfájlok, az egysoros kimenet
   ValodiTablaTeszt      a valódi `adat/terv_taskok.tsv` minden `vegrehajtas` értéke érvényes
+  HashOrWorkflowTeszt   az `ellenorzes.yml` `e2_e37` jobja: a bukó F218 hash-őr nem hagyja ki az F217-et és az E2-E37-et,
+                        a job végén viszont bukik (a viselkedés-teszt bash nélkül kimarad, jelezve)
 
 Futtatás: python eszkozok/teszt_workflow_szetosztas.py   (a SzkriptTeszt Node nélkül kimarad, jelezve)
 """
@@ -389,6 +391,94 @@ class ValodiTablaTeszt(unittest.TestCase):
         for x in sorok[1:]:
             m = x.split('\t')
             self.assertEqual(W.vegrehajtas_bont(m[i] if len(m) > i else '')['hibak'], [], m[:2])
+
+
+WORKFLOW = os.path.join(GYOKER, '.github', 'workflows', 'ellenorzes.yml')
+
+
+def _e2_e37_lepesek():
+    """Az `e2_e37` job lépései szövegként, sorrendben (yaml-könyvtár nélkül: a CI-ben nincs telepítve)."""
+    with open(WORKFLOW, encoding='utf-8') as f:
+        szoveg = f.read().replace('\r\n', '\n')
+    job = szoveg.split('\n  e2_e37:\n', 1)[1].split('\n  e1:\n', 1)[0]
+    fej, *lepesek = job.split('\n      - name: ')
+    return fej, lepesek
+
+
+def _run_blokk(lepes):
+    sorok = lepes.split('        run: |\n', 1)[1].split('\n')
+    ki = []
+    for s in sorok:
+        if s.strip() and not s.startswith('          '):
+            break
+        ki.append(s[10:])
+    return '\n'.join(ki)
+
+
+def _bash():
+    if os.name != 'nt':
+        return shutil.which('bash')
+    git = shutil.which('git')   # Windowson a PATH `bash`-e a WSL-é lehet: a Git saját bash-e kell
+    mappa = os.path.dirname(git) if git else ''
+    for _ in range(3):
+        ut = os.path.join(mappa, 'bin', 'bash.exe')
+        if mappa and os.path.isfile(ut):
+            return ut
+        mappa = os.path.dirname(mappa)
+    return None
+
+
+class HashOrWorkflowTeszt(unittest.TestCase):
+    def setUp(self):
+        self.fej, self.lepesek = _e2_e37_lepesek()
+
+    def index(self, kezdet):
+        talalat = [i for i, s in enumerate(self.lepesek) if s.startswith(kezdet)]
+        self.assertEqual(len(talalat), 1, kezdet)
+        return talalat[0]
+
+    def test_or_az_f217_elott_es_zaro_lepes_a_vegen(self):
+        orr = self.index('F218 merce hash-or (')
+        zaro = self.index('F218 merce hash-or eredmenye')
+        self.assertLess(orr, self.index('F217 -- generalt'))
+        self.assertEqual(zaro, len(self.lepesek) - 1, 'a záró lépés a job utolsó lépése')
+        self.assertIn('id: hashor\n', self.lepesek[orr])
+        for i in (orr, zaro):
+            self.assertIn("if: always() && github.event_name == 'pull_request'\n", self.lepesek[i])
+            self.assertNotIn('continue-on-error', self.lepesek[i])
+        self.assertIn('HASHOR_KILEPES: ${{ steps.hashor.outputs.kilepes }}', self.lepesek[zaro])
+        self.assertNotIn('continue-on-error', self.fej)
+
+    def futtat(self, szkript, **env):
+        bash = _bash()
+        if not bash:
+            self.skipTest('bash nincs')
+        # a GitHub alap shellje: bash -e
+        return subprocess.run([bash, '-e', '-c', szkript], capture_output=True, text=True, encoding='utf-8',
+                              env=dict(os.environ, **env))
+
+    def test_bukott_or_tovabbmegy_es_kodot_ir(self):
+        szkript = _run_blokk(self.lepesek[self.index('F218 merce hash-or (')])
+        for kod in (0, 1, 2):
+            with tempfile.TemporaryDirectory() as d:
+                ki = os.path.join(d, 'out').replace(os.sep, '/')
+                r = self.futtat('python() { return %d; }\n%s' % (kod, szkript), GITHUB_OUTPUT=ki)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                with open(ki, encoding='utf-8') as f:
+                    self.assertEqual(f.read().strip(), 'kilepes=%d' % kod)
+                self.assertIn('kilepes: %d' % kod, r.stdout)
+
+    def test_zaro_lepes_itelete(self):
+        szkript = _run_blokk(self.lepesek[self.index('F218 merce hash-or eredmenye')])
+        self.assertEqual(self.futtat(szkript, HASHOR_KILEPES='0').returncode, 0)
+        for kod in ('1', '2', ''):
+            self.assertEqual(self.futtat(szkript, HASHOR_KILEPES=kod).returncode, 1, repr(kod))
+
+    def test_osszegzo_job_a_job_eredmenyt_nezi(self):
+        with open(WORKFLOW, encoding='utf-8') as f:
+            osszegzo = f.read().replace('\r\n', '\n').split('\n  ellenorzes:\n', 1)[1].split('\n  titokkereses:', 1)[0]
+        self.assertIn('needs: [e2_e37,', osszegzo)
+        self.assertIn("grep -Eq 'failure|cancelled|skipped'", osszegzo)
 
 
 if __name__ == '__main__':

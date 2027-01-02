@@ -27,7 +27,9 @@ A döntés (helyenként)
                                  (a mező forrása megváltozott);
                   adat           az `idezet:B<nn>` bemenet sha256-ja az olvasási naplóban eltér a Z19-koritól.
     ELTŰNT, OK NEM IGAZOLT  egyik út sem igazol; külön számot kap (nem_igazolt). A kapu a növekedését JELZÉSSEL listázza (nem HIBA).
-Fajtánkénti felülírás: `FELTETELEK` (HF-azonosító vagy `idezet=<címke>` -> függvény). Jelenleg egy sor van: az `ISMETLODO`
+Fajtánkénti felülírás: `FELTETELEK` (HF-azonosító vagy `idezet=<címke>` -> függvény). Két sor van. Az egyik az
+`idezet=ezekben a versekben` (F282): a többes szám nem hiba, ha a kulcs minden ilyen sorában a „Miért” cella vagy a hivatkozott
+jegyzet 1-nél több kizárt verset mond. A másik az `ISMETLODO`
 gyűjtősor (HAMART 779: „összesen 56 hely”, 852: „összesen 31 hely”): az idézet nem szöveg, a minta (`baj`: `grep-minta: …`) a lapon
 való ismétlődése dönt: ÉL, ha a minta a mai lapon legalább 2-szer áll; az `ok` a mai és a Z19-kori előfordulásszámot írja.
 
@@ -357,6 +359,35 @@ def ismetlodo_feltetel(h, mai, z19):
     return 'javitva', ok + ' (az ismétlés megszűnt)'
 
 
+CSOPORT_RX = re.compile(r'kizárt (\d+) versből')
+JEGYZETJEL_RX = re.compile(r'(?<![\w])\(([a-z]{1,2})\)')
+
+
+def csoport_meret(lap, n):
+    """Az `n`-edik (1-től) lapsor táblasorának csoportmérete: hány kizárt verset mond a „Miért” cella vagy a cella valamelyik
+    jegyzete (a jel első, a sor UTÁNI jegyzetsora: a jelek szakaszonként újraindulnak). 0, ha a sor nem táblasor, vagy nem mond
+    számot."""
+    sor = lap.sorok[n - 1] if 0 < n <= len(lap.sorok) else ''
+    if not sor.startswith('|') or sor.count('|') < 4:
+        return 0
+    cella = sor.split('|')[2]
+    szamok = [int(x) for x in CSOPORT_RX.findall(cella)]
+    for jel in JEGYZETJEL_RX.findall(cella):
+        jegyzet = next((s for s in lap.sorok[n:] if s.startswith('(%s) ' % jel)), '')
+        szamok += [int(x) for x in CSOPORT_RX.findall(jegyzet)]
+    return max(szamok, default=0)
+
+
+def tobbes_csoport_feltetel(h, mai, z19):
+    """F282: az „ezekben a versekben” többes szám a lista kifogása szerint hiba, ha a sor egyetlen versre vonatkozik. Ha a kulcs
+    MINDEN ilyen sora 1-nél több kizárt verset mond ki, a többes szám helyes (a hely nem él); különben az alapszabály dönt."""
+    q = latszo(h['idezet'])
+    sorok = [n for n in sorted(mai.kulcs_sorok.get(h['kulcs'], ())) if q in mai.sor_latszo(n)[0]]
+    if sorok and all(csoport_meret(mai, n) > 1 for n in sorok):
+        return 'javitva', 'a kulcs mind a %d ilyen sora 1-nél több kizárt verset mond (a többes szám helyes)' % len(sorok)
+    return None
+
+
 # Fajtánkénti felülírás: {kulcs: függvény(h, mai, z19) -> (állapot, ok) | None}; a kulcs `HF..` (a fajta azonosítója) vagy
 # `idezet=<szöveg>` (a fajtátlan gyűjtősorok: az idézet mezőjük egy címke). Az alapszabály (idézet a lapon áll) helyett dönt, ha nem
 # None-t ad. Új sor csak az indokával együtt kerülhet ide.
@@ -364,6 +395,9 @@ FELTETELEK = {
     # HAMART 779 és 852 (összesen 56, ill. 31 hely): az idézet `ISMETLODO`, nem szöveg: a minta (`baj`) a lapon való ismétlődése dönt,
     # nem az idézet állása; a hely egynek számít, ahogy a helylista sora.
     'idezet=ISMETLODO': ismetlodo_feltetel,
+    # F282, a Z19 „ezekben a versekben” helyei (proza:indoklas_kh): a jóváhagyott mondat többes száma csoportot fed, ezt a lap
+    # a „Miért” cellában vagy a jegyzetben kimondja; csak a csoport nélküli sor a hiba, amelyet a lista kifogott.
+    'idezet=ezekben a versekben': tobbes_csoport_feltetel,
 }
 
 

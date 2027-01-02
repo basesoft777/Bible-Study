@@ -1,0 +1,42 @@
+diff --git a/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv b/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
+index 3fe2914b8..cc1828ef8 100644
+--- a/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
++++ b/naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
+@@ -10,7 +10,7 @@ c	H0410	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy
+ c	H0410	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	45ab6823c7e41811
+ c	H0413	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	70a286b927d12744
+ c	H0413	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	dc78114e969b37b6
+-c	H0413	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv)	a4cd09bdb4c45816
++c	H0413	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórend- vagy betűcsere (zaro/osszevet_itelet.tsv); az új bekezdésben 2Móz 24:1 helyett a helyes 4Móz 24:1	d4042a1dba8c2bd6
+ c	H0518	en	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	f43b21de2d824438
+ c	H0518	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	71ec54d136ee483a
+ c	H0518	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	szórendcsere, a kihagyásjel megvan (zaro/osszevet_itelet.tsv)	21d717eedc7e1b3f
+@@ -133,7 +133,7 @@ jel	H0834	en	több […]	VÁRT	kiesésjel	ad3d51eb7c6b3764
+ jel	H0834	en	több […]	VÁRT	kiesésjel	51645eb247dba40a
+ jel	H0834	hu	több […]	VÁRT	kiesésjel	6ea0c57e476d54aa
+ jel	H0834	hu	több […]	VÁRT	kiesésjel	36c6e2449963ced2
+-jel	H0834	teljes	több […]	VÁRT	kiesésjel	3bd991720895bd45
++jel	H0834	teljes	több […]	VÁRT	kiesésjel; a 27. pontban 4:6, a téves 5Móz 4:6 kivéve	016cd6565acdbccc
+ jel	H0859	hu	több […]	VÁRT	kiesésjel	2342eaa4784f6f3d
+ jel	H0859	teljes	több […]	VÁRT	kiesésjel	58917d407b96f87a
+ jel	H0860	hu	több […]	VÁRT	kiesésjel	bb8e76ee9dda430f
+@@ -358,7 +358,7 @@ adatok	H0127	hu	tanúsított héber alak helyett tanúsítatlan	VÁRT	רֶמֶס
+ adatok	H0127	teljes	tanúsított héber alak helyett tanúsítatlan	VÁRT	רֶמֶס → רֶמֶשׂ; TAHOT 1Móz 1:25	d7db976472fd4e34
+ jeloles	H0001	hu	elveszett hivatkozás: 36	VÁRT	angol ismétlés tűnt el	a30db756ac088d88
+ jeloles	H0123	hu	elveszett hivatkozás: 8	VÁRT	a szöveg a saját pontjához került	ea8f75556e42a0aa
+-jeloles	H0256	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a saját pontjához került	721da0a0921a535e
++jeloles	H0256	hu	elveszett hivatkozás: 2	VÁRT	a szöveg a fejrészbe került, a kártya nem írja ki; kiadás után javítandó	721da0a0921a535e
+ jeloles	H0310	hu	elveszett hivatkozás: 4	VÁRT	angol ismétlés tűnt el	b914bfe8822736f3
+ jeloles	H0349	hu	elveszett hivatkozás: 20	VÁRT	angol ismétlés tűnt el	05025d60b7faed6c
+ jeloles	H0349	hu	elveszett hivatkozás: 9	VÁRT	angol ismétlés tűnt el	6215e8ae682e1bda
+@@ -367,8 +367,8 @@ jeloles	H0369	hu	elveszett hivatkozás: 3	VÁRT	angol ismétlés tűnt el	8ccb93
+ jeloles	H0389	hu	elveszett hivatkozás: 10	VÁRT	angol ismétlés tűnt el	a831faf0d9b5e7a5
+ jeloles	H0413	hu	elveszett hivatkozás: 48	VÁRT	angol ismétlés tűnt el	bf32f1975e1c74a1
+ jeloles	H0518	hu	elveszett hivatkozás: 61	VÁRT	angol ismétlés tűnt el	9dac23f4e33aebfe
+-jeloles	H0559	hu	elveszett hivatkozás: 47	VÁRT	a szöveg a saját pontjához került	32168b88ba7cf0f4
+-jeloles	H0559	hu	elveszett hivatkozás: 137	VÁRT	a szöveg a saját pontjához került	62eba6c72d41002b
++jeloles	H0559	hu	elveszett hivatkozás: 47	VÁRT	a szöveg a fejrészbe került, a kártya nem írja ki; kiadás után javítandó	32168b88ba7cf0f4
++jeloles	H0559	hu	elveszett hivatkozás: 137	VÁRT	a szöveg a fejrészbe került, a kártya nem írja ki; kiadás után javítandó	62eba6c72d41002b
+ jeloles	H0560	hu	elveszett hivatkozás: 14	VÁRT	angol ismétlés tűnt el	19af2811c9b37666
+ jeloles	H0595	hu	elveszett hivatkozás: 42	VÁRT	angol ismétlés tűnt el	1ecddbfb6177b1d9
+ jeloles	H0622	hu	elveszett hivatkozás: 15	VÁRT	angol ismétlés tűnt el	7c7176c545ecc2cc

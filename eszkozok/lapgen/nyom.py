@@ -17,6 +17,7 @@ cellában tab és sortörés nincs (szóközre cserélve).
 import collections
 import json
 
+from lapgen import konfig
 from lapgen.megjelenites.md.iro import JELOLES, MEGJEGYZES, KeszSor
 from lapgen.szoveg import Fajta
 
@@ -90,6 +91,14 @@ def iras(ut, nezetek, hivasok):
                 verem.append((azon[h][0], veg))
     with open(ut, 'w', encoding='utf-8', newline='\n') as f:
         f.write(''.join(ki))
+
+
+def takaritas_szoveg(torlesek):
+    """A `<ID>_takaritas.tsv` szövege (F241): a szótári idézetekből törölt írásjelek, a lap rendjében. `torlesek`:
+    (Strong, szótár, szakasz, `kartya.TakaritasTorles`)."""
+    ki = [konfig.TAKARITAS_OSZLOPOK]
+    ki.extend((strong, szotar, jel, t.ok, t.torolt, t.maradt, t.elotte, t.utana) for strong, szotar, jel, t in torlesek)
+    return ''.join('\t'.join(_cella(c) for c in sor) + '\n' for sor in ki)
 
 
 def _beolvas(ut):

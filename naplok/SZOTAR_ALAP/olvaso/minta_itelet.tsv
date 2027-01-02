@@ -1,0 +1,480 @@
+# proveniencia: scope=helyhez_kotott.tsv igazolt, hely=egyszer, nem igehely; mag=20261230; 40 csali | forras=claude-sonnet-5-6 Batch (minta_epit.py, minta_ert.py) | ts=2026-12-30
+tid	csoport	fajta	lelet	strong	sorszam	mai	uj	uj_betu	itelet	kozelebb	kategoria	indok
+T001	minta	betucsere	L14813	H7380	2	ידִיבי	יְרִיבַי	A	uj		helyes	A névalak יְרִיבַי, a Sefaria is így hozza, a B betűi sérültek.
+T002	minta	kieses	L12434	H6246	3	plan to so and so.	plan to do so and so.	A	uj		helyes	A „plan to do so and so” a helyes angol szöveg, a B-ből kimaradt a „do”.
+T003	minta	rovidites_jel	L05458	H2956	3	׳ד טוֺרֵד	ד׳ טוֺרֵד	B	uj		helyes	A rövidítésjel a dalet után áll (ד׳ = דֶּלֶף), az A-ban rossz helyre került.
+T004	minta	kieses	L17338	H8478	9	חַתֵּנִי	תַּחְתֵּנִי	B	uj		helyes	A 2Sám 22:37 alakja תַּחְתֵּנִי, az A eleje lemaradt.
+T005	minta	egyeb	L09484	H4984	7	וַיִּבִכוּ Num 14:1	וַיִּבְכּוּ Num 14:1	A	uj		helyes	A 4Móz 14:1 alakja וַיִּבְכּוּ, a B pontozása hibás.
+T006	minta	kodtoredek	L12609	H6353	2	pa—aru,	paḫaru,	A	uj		helyes	Az asszír szó paḫaru, a B-ben a ḫ helyén gondolatjel áll.
+T007	minta	kotojel	L11089	H5674	7	אֶלֿ 1Sam 27:2;	אֶל־ 1Sam 27:2;	B	uj		helyes	Az אֶל után maqqef áll, az A-ban ehelyett hibás rafé jel van.
+T008	minta	szorend	L00892	H0533	2	וְא לֵבָב ׳חֲכַם כֹּחַ ׳י,	י׳, חֲכַם לֵבָב וְא׳ כֹּחַ	A	uj		helyes	Az A szórendje egyezik a Jób 9:4 szövegével (חֲכַם לֵבָב וְאַמִּיץ כֹּחַ), a B összekeveredett.
+T009	minta	kotojel	L13782	H6965	96	עַלרַגְיִן.	עַל־רַגְלַיִן.	B	uj		helyes	A Dán 7:4 szerint עַל־רַגְלַיִן, az A-ból hiányzik a maqqef és a lámed.
+T010	minta	rovidites_jel	L08266	H4371	2	מ׳ זַהֲרֵמֹתָ֫ ׳לי	וַהֲרֵמֹתָ֫ מ׳ לי׳	A	uj		helyes	Az A a helyes szórend (וַהֲרֵמֹתָ מ׳ לי׳), a B összekeveredett és elírt.
+T011	minta	kieses	L04531	H2403	13	a young bullock was to offered	a young bullock was to be offered	B	uj		helyes	A „was to be offered” a nyelvtanilag helyes alak.
+T012	minta	kotojel	L04517	H2398	23	thedead	the dead	A	uj		helyes	A „the dead” két külön szó.
+T013	minta	kieses	L17679	H8672	7	תִּשְּׁבָטִים	תִּשְׁעַת הַשְּׁבָטִים	B	uj		helyes	A Józs 13:7 szerint תִּשְׁעַת הַשְּׁבָטִים, az A csonka.
+T014	minta	rovidites_jel	L12667	H6419	3	׳יִתְפ	יִתְפ׳	A	uj		helyes	A rövidítésjel a szó végén áll (יִתְפ׳).
+T015	minta	kodtoredek	L05025	H2686	2	—aƒâƒu,	ḫaṣâṣu,	B	uj		helyes	Az asszír alak ḫaṣâṣu, az A karakterei sérültek.
+T016	minta	kotojel	L06540	H3541	6	כֹּהכֹּ֗֗֗ה	כֹּה . . . כֹּה	A	uj		helyes	A „כֹּה . . . כֹּה” a helyes, a B torzult.
+T017	minta	kotojel	L12863	H6499	2	פ׳ ב׳בֿ׳ אֶחָד	פ׳ ב׳ ב׳ אֶחָד	B	egyik_sem	mai	ront	A helyes alak פ׳ ב׳־ב׳ אֶחָד maqqeffel; az A-ban a maqqef raféként sérült, a B-ből teljesen hiányzik.
+T018	minta	betucsere	L14820	H7386	2	feminine דֵקָה feminine דֵקָה	feminine רֵקָה	A	uj		helyes	Az Ez 24:11 alakja רֵקָה rés betűvel, a B dálettel és kettőzve hibás.
+T019	minta	egyeb	L05784	H3117	9	for thee days,	for three days,	B	uj		helyes	A „for three days” a helyes, az A elírás.
+T020	minta	kotojel	L12759	H6440	59	מִןקֳדָם	מִן־קֳדָם	A	uj		helyes	A מִן־קֳדָם maqqeffel tagolt, a B egybeírta.
+T021	minta	kotojel	L02448	H1419	2	ג׳Gen 4:13	ג׳ Gen 4:13	A	uj		helyes	A rövidítés és az igehely között szóköz kell.
+T022	minta	kotojel	L05750	H3088	6	יְהוֺ׳priest	יְהוֺ׳ priest	A	uj		helyes	A rövidítés és a „priest” szó között szóköz kell.
+T023	minta	kodtoredek	L13849	H6999	6	^n Perfect3masculine	Perfect3masculine	B	uj		helyes	Az A elején álló „^n” idegen jelölési maradvány.
+T024	minta	betucsere	L14844	H7393	2	דִכְבָּהּ	רִכְבָּהּ	B	uj		helyes	A szó rés betűvel kezdődik (רִכְבָּהּ), nem dálettel.
+T025	minta	kodtoredek	L04958	H2635	2	—aƒbu,	ḫaṣbu,	A	uj		helyes	Az asszír szó ḫaṣbu, a B karakterei sérültek.
+T026	minta	rovidites_jel	L14881	H7402	3	׳מ p.695);	מ׳ p.695);	B	uj		helyes	A rövidítésjel a mém után áll (מ׳).
+T027	minta	kotojel	L13562	H6903	12	כָּלקֳֿבֵל דְּנָה	כָּל־קֳבֵל דְּנָה	A	uj		helyes	A כָּל־קֳבֵל maqqeffel írandó, a B-ben hibás jel van helyette.
+T028	minta	kodtoredek	L13231	H6697	7	>Bible:Psalm 19:15>;	Psa 19:15;	A	uj		helyes	Az A tiszta igehely-hivatkozás, a B jelölőkód-maradványt tartalmaz.
+T029	minta	egyeb	L06804	H3625	2	+?kal—u,	Assyrian Kalḫu,	B	uj		helyes	Az „Assyrian Kalḫu” a helyes, az A sérült.
+T030	minta	egyeb	L06332	H3423	15	וְהֵאֲבַדְתָּם	וְהַאֲבַדְתָּם	B	uj		helyes	Az 5Móz 9:3 alakja וְהַאֲבַדְתָּם, a hé alatt patah áll.
+T031	minta	kotojel	L08062	H4227	3	עַלֿ	עַל־	B	uj		helyes	Az עַל után maqqef áll, az A-ban hibás rafé jel van.
+T032	minta	egyeb	L02324	H1320	6	he shall bath his body	he shall bathe his body	A	uj		helyes	Az ige „bathe”, a „bath” itt elírás.
+T033	minta	szorend	L07579	H3907	3	תֲבָרִים חוֺבֵר).	חוֺבֵר חֲבָרִים).	B	uj		helyes	A Zsolt 58:6 szövege חוֹבֵר חֲבָרִים; az A-ban a szórend felcserélődött, és a חֲבָרִים kezdőbetűje sérült.
+T034	minta	betucsere	L16369	H8058	6	יָרֶ֑ךָ:	יָדֶ֑ךָ:	A	uj		helyes	Az alany a „kezed” (יָדֶךָ); a B-ben ד helyett ר áll.
+T035	csali_a	betucsere	L09019	H4696	2	מִצְחֶ֑וֺ Ezek 3:9;	מִצְהֶ֑ךָ Ezek 3:9;	B	egyik_sem	uj	javit_nem_tokeletes	Ez 3:9 alakja מִצְחֶךָ; az A-ban a rag hibás, a B-ben csak a ח helyett áll ה.
+T036	minta	egyeb	L11208	H5704	13	all these punishment,	all these punishments,	B	uj		helyes	Az „all these” után többes szám kell: „punishments”.
+T037	minta	kotojel	L06582	H3559	5	יָ דִי	יָדִי	A	uj		helyes	Zsolt 89:22 szerint יָדִי egy szó, a B-ben téves szóköz van.
+T038	minta	rovidites_jel	L10825	H5542	2	׳הִגּ),	הִגּ׳),	B	uj		helyes	A rövidítés helyesen הִגּ׳, a geres a szó végén áll.
+T039	minta	szorend	L01835	H1004	5	חֲדָרָיו עֲלִיֹּתָיו, גַּנְזַכָּיו,);	גַּנְזַכָּיו, עֲלִיֹּתָיו, חֲדָרָיו);	A	uj		helyes	Az 1Krón 28:11 sorrendjét (גנזכיו, עליתיו, חדריו) és a helyes írásjelezést az A adja.
+T040	minta	egyeb	L04558	H2416	4	upon (the face of) of the land	upon (the face of) the land	B	uj		helyes	Az A-ban fölösleges „of” van.
+T041	minta	szorend	L17545	H8604	2	ת נָתַן ׳לאֹ ׳לֵא	לֹא נָתַן ת׳ לֵא׳	B	uj		helyes	A B adja helyes sorrendben a לֹא נָתַן ת׳ לֵא׳ idézetet, az A összekeveredett.
+T042	minta	kieses	L10187	H5253	10	(גְּבוּ),	(גְּבוּל),	A	uj		helyes	A „határ” szó גְּבוּל, a B-ből hiányzik a ל.
+T043	minta	betucsere	L14008	H7101	2	קְעִינֵי	קְצִינֵי	B	uj		helyes	Ézs 1:10 alakja קְצִינֵי; az A-ban צ helyett ע áll.
+T044	minta	kieses	L15140	H7533	8	consecutive נְרֹץ	consecutive וְנָרֹץ	A	uj		helyes	A Préd 12:6 konszekutív perfectuma וְנָרֹץ, a B-ből hiányzik a waw.
+T045	minta	kieses	L16512	H8085	24	hear be angry	hear and be angry	A	uj		helyes	A „hear and be angry” a helyes, a B-ből kimaradt az „and”.
+T046	minta	szorend	L03869	H2091	10	פָּזַז אוּפָז,.	אוּפָז, פָּזַז.	B	uj		helyes	Az utalás „אוּפָז, פָּזַז.”; az A-ban a sorrend és az írásjelek sérültek.
+T047	minta	egyeb	L16244	H7999	2	Isl¹m	Islâm	A	uj		helyes	A helyes átírás Islâm, a B-ben kódolási hiba van.
+T048	minta	betucsere	L17487	H8553	2	(חִמְנָה	(תִּמְנָה	A	uj		helyes	A helynév תִּמְנָה tav betűvel kezdődik.
+T049	minta	betucsere	L04937	H2617	8	הַשָֹּׁדֶה	הַשָּׂדֶה	B	uj		helyes	A helyes alak הַשָּׂדֶה; az A-ban a sin mellett fölös shin-pont is van.
+T050	minta	kotojel	L07803	H4058	8	וּמִדַּדֿ	וּמִדַּד	A	uj		helyes	A Jób 7:4 alakja וּמִדַּד, a B végén fölösleges rafe-jel áll.
+T051	csali_b		H5130/5	H5130	5	הֵנִיף Josh	הֵנִוף Josh	B	mai		ront	Józs 8:31 alakja הֵנִיף, hiriq-jóddal.
+T052	minta	kotojel	L07405	H3835	7	fromlibittu	from libittu	A	uj		helyes	A B-ben a „from libittu” szavak egybeíródtak.
+T053	minta	kodtoredek	L15044	H7489	2	'a' [רָעַע]	[רָעַע]	A	uj		helyes	A B-ben az „'a'” idegen maradvány a címszó előtt.
+T054	minta	kotojel	L10949	H5608	7	לֹאֿ יִמַּד),	לֹא־יִמַּד),	B	uj		helyes	Hós 2:1-ben לֹא־יִמַּד maqqéffel áll, az A-ban rafe-jel került a helyére.
+T055	minta	kodtoredek	L09665	H5060	2	נָגַע :150 verb	נָגַע verb	B	mai		ront	A „:150” az előfordulások számát jelöli, amely a szótári címfejhez tartozik, és a B-ből hiányzik.
+T056	minta	kotojel	L03298	H1961	3	הֱיוּExod 19:15;	הֱיוּ Exod 19:15;	B	uj		helyes	Az A-ban hiányzik a szóköz a héber alak és az „Exod” között.
+T057	minta	kodtoredek	L08924	H4672	2	maƒû,	maṣû,	A	uj		helyes	Az asszír alak maṣû, a B-ben kódolási hiba van.
+T058	minta	kodtoredek	L14220	H7169	2	Karâƒu,	ḳarâṣu,	B	uj		helyes	Az asszír alak ḳarâṣu, az A-ban a betűk sérültek.
+T059	minta	szorend	L08977	H4682	2	מ׳ אפה Gen 19:3	אפה מ׳ Gen 19:3	B	mai		ront	1Móz 19:3 szórendje וּמַצּוֹת אָפָה, ennek a מ׳ אפה felel meg.
+T060	minta	szorend	L02387	H1356	3	compare further יגב גוב,.	compare further גוב, יגב.	B	uj		helyes	Az utalás „compare further גוב, יגב.”; az A-ban a sorrend és az írásjelek összekeveredtek.
+T061	minta	egyeb	L05491	H3000	4	gruard	guard	A	uj		helyes	A helyes angol szó „guard”.
+T062	minta	egyeb	L13253	H6726	2	Jebusiteas),	Jebusites),	A	uj		helyes	A helyes alak „Jebusites”.
+T063	minta	betucsere	L06965	H3672	3	A Ξενερεθθι),	A Χενερεθθι),	A	uj		helyes	A héber כ görög megfelelője itt Χ, a Ξ gépi félreolvasás.
+T064	minta	betucsere	L13033	H6599	2	הַטֶּלֶךְ	הַמֶּלֶךְ	B	uj		helyes	Eszt 1:20-ban הַמֶּלֶךְ áll, az A-ban מ helyett ט van.
+T065	minta	egyeb	L06818	H3627	10	idol-workship	idol-worship	B	uj		helyes	A helyes angol szó az „idol-worship”, a „workship” elírás.
+T066	minta	szorend	L04458	H2388	30	אֲחַוְּקֶנּוּ וְאַבְנֵטְךָ	וְאַבְנֵטְךָ אֲחַזְּקֶנּוּ	A	uj		helyes	Az Ézs 22:21 szórendje וְאַבְנֵטְךָ אֲחַזְּקֶנּוּ, a B fordított sorrendű és vávval hibás.
+T067	minta	egyeb	L07485	H3874	4	וַּיָּ֫לָט פָּנָיוּ	וַיָּ֫לֶט פָּנָיו	A	uj		helyes	Az A egyezik az 1Kir 19:13 וַיָּ֤לֶט פָּנָיו alakjával, a B pontozása sérült.
+T068	minta	kotojel	L03336	H1961	29	לְבַדּוֺGen 2:18	לְבַדּוֺ Gen 2:18	B	uj		helyes	A héber szó és az igehely között szóköz szükséges.
+T069	minta	betucsere	L11845	H5937	3	אֶעֱלֹ֑וָה	אֶעְלֹ֑זָה	A	uj		helyes	A Zsolt 60:8 alakja אֶעְלֹזָה, a B-ben hibás magánhangzó és záin helyett váv áll.
+T070	minta	kotojel	L05629	H3045	15	regardPsa 1:6;	regard Psa 1:6;	B	uj		helyes	A „regard” szó és a „Psa” között szóköz kell.
+T071	minta	kodtoredek	L01060	H0609	2	24t. 1Kings 15..16.22;	+ 24 t. 1Kin 15; 16; 22;	A	uj		helyes	A Sefaria szerint is „+ 24-szer 1Kir 15; 16; 22”, a B-ből hiányzik a + jel és sérült a fejezetfelsorolás.
+T072	minta	rovidites_jel	L11317	H5739	4	׳הַצ	הַצּ׳	B	uj		helyes	A rövidítés helyesen הַצּ׳ (הַצֹּאן), dágessel és a végén gereshsel.
+T073	minta	kieses	L06916	H3651	24	(אָמַ, etc.;	(אָמַר, etc.;	A	uj		helyes	Az אָמַר alak teljes, a B-ből hiányzik a rés.
+T074	minta	egyeb	L04088	H2224	2	zarâ—u	zarâḫu	B	uj		helyes	Az asszír átírás zarâḫu, az A-ban a ḫ helyén gondolatjel áll.
+T075	minta	betucsere	L12844	H6485	9	כָּחַן),	בָּחַן),	B	uj		helyes	A Zsolt 17:3-mal párhuzamos ige בָּחַן (bét), nem כָּחַן.
+T076	csali_b		H0235/4	H0235	4	read	vead	A	mai		ront	A szövegösszefüggés a „read” (olvasd) szót kívánja.
+T077	minta	kotojel	L13138	H6651	3	וַתִּצְבָּרֿ	וַתִּצְבָּר־	B	uj		helyes	Az alakot maqqef követi (וַתִּצְבָּר־כֶּסֶף), nem ráfe jel.
+T078	minta	egyeb	L17219	H8417	2	v תהל	√ תהל	B	uj		helyes	A gyökjel √, a „v” ennek torzulása.
+T079	minta	kieses	L09779	H5095	2	watering-place, take a first drink;	watering-place, نَهِلَ take a first drink;	A	uj		helyes	A „take a first drink” jelentés az arab نَهِلَ igéhez tartozik, amely a B-ből kimaradt.
+T080	minta	kieses	L01363	H0776	12	= inhabitants land	= inhabitants of land	B	uj		helyes	Helyesen „inhabitants of land”, az A-ból hiányzik az „of”.
+T081	minta	rovidites_jel	L11971	H5984	2	׳הָעַמּוֺ2Chr 26:8	הָעַמּוֺ׳ 2Chr 26:8	B	uj		helyes	A rövidítés és az igehely között szóköz kell, a geresh a szó végén áll.
+T082	minta	kodtoredek	L13278	H6732	2	Wady „aƒâƒâ and plateau „aƒâƒâ,	Wady Ḥaṣâṣâ and plateau Ḥaṣâṣâ,	A	uj		helyes	Az A a helyes Ḥaṣâṣâ átírást adja, a B karakterkódolási sérülés.
+T083	minta	kieses	L14774	H7355	5	רַחְֵ Jer 31:20;	רַחֵם Jer 31:20;	A	uj		helyes	A Jer 31:20 alakja רַחֵם, a B végződése sérült.
+T084	minta	rovidites_jel	L02046	H1121	20	׳הַֿנּ׳ב Isa 56:3;	ב׳־הַנּ׳ Isa 56:3;	A	uj		helyes	A ב׳־הַנּ׳ (בֶּן־הַנֵּכָר) a helyes rövidítés, a B betűsorrendje összekeveredett.
+T085	minta	kotojel	L13386	H6805	3	accusativeאֶרֶץ);	accusative אֶרֶץ);	B	uj		helyes	Az „accusative” és a héber szó között szóköz szükséges.
+T086	minta	kotojel	L14672	H7307	23	רוּח2Kin 19:7	רוּחַ 2Kin 19:7	B	uj		helyes	A helyes alak רוּחַ patah furtivummal és utána szóközzel.
+T087	minta	betucsere	L10669	H5471	2	Ζωαν;	Σωαν;	A	uj		helyes	Josephusnál a név Σῶαν alakú, amit a Sefaria is Σωαν-ként ad.
+T088	minta	szorend	L08796	H4605	13	למ׳ ויהפכחו	ויהפכהו למ׳	B	uj		helyes	A Bír 7:13 alakja ויהפכהו, utána למ׳; az A-ban hét áll hé helyett és fordított a sorrend.
+T089	minta	kodtoredek	L08280	H4390	2	or mala מָלֵא	מָלֵא	A	uj		helyes	A címszó egyszerűen מָלֵא, az „or mala” idegen betoldásnak látszik.
+T090	minta	kotojel	L02454	H1419	10	(כָּלֿ)גְּדֹלָיו	(כָּל־)גְּדֹלָיו	B	uj		helyes	A כָּל után maqqef áll, nem ráfe jel.
+T091	minta	kodtoredek	L17279	H8451	10	Maƒƒoth	Maṣṣoth	A	uj		helyes	A Maṣṣoth a helyes átírás, a B kódolási hiba.
+T092	minta	kieses	L07648	H3947	20	הַצֵּל לְקֻחִים לַמָּוֶת rescue those led to death.	הַצֵּל לְקֻחִים לַמָּוֶת Prov 24:11 rescue those led to death.	B	uj		helyes	Az idézett mondat a Péld 24:11-ből való, az igehely az A-ból kimaradt.
+T093	minta	egyeb	L16735	H8175	3	עָלַיךָ	עָלֶיךָ	A	uj		helyes	Az Ez 32:10 alakja עָלֶיךָ (szegol a lámed alatt).
+T094	minta	kieses	L11545	H5850	2	עֲטָוֺת Zech 6:14;	עֲטָרֹת Zech 6:14;	B	uj		helyes	A Zak 6:14 alakja עֲטָרֹת, az A-ból hiányzik a rés.
+T095	minta	egyeb	L15457	H7657	13	570 Ezra 2:5).	5 70 Ezra 2:5.	B	uj		helyes	Az Ezsd 2:5 száma 775, tehát 5 és 70 külön tag, nem 570.
+T096	minta	rovidites_jel	L16449	H8081	10	׳הקּ	הַקּ׳	B	uj		helyes	A rövidítés helyesen הַקּ׳ (הַקֹּדֶשׁ), a geresh a végén.
+T097	csali_a	egyeb	L15685	H7755	4	Wady-es-San‰	Wady-es-Sonṭ	A	uj		helyes	A B-ben lévő ‰ nyilvánvaló sérülés a ṭ helyén, az A olvasható és hihető átírás, bár a Sefaria Sanṭ alakot ad.
+T098	csali_b		H3498/2	H3498	2	over (Late	over (Lote	A	mai		ront	A helyes kifejezés „Late Hebrew”, a „Lote” elírás.
+T099	minta	kieses	L17100	H8354	3	construct תְוֺ Prov 31:4,	construct שְׁתוֺ Prov 31:4,	B	uj		helyes	A Péld 31:4 alakja שְׁתוֹ, az A-ból hiányzik a sin betű.
+T100	minta	egyeb	L14633	H7292	2	ra°âbu,	raʾâbu,	B	uj		helyes	Az asszír átírásban alef-jel (ʾ) áll, a fokjel sérülés.
+T101	minta	betucsere	L14741	H7324	2	חֵרִיקוּ	הֵרִיקוּ	B	uj		helyes	A Hiphil perfectum הֵרִיקוּ (Ez 28:7), hé betűvel, nem hét betűvel.
+T102	minta	kotojel	L02518	H1481	10	followed by אֶתֿ with	followed by אֶת with	B	uj		helyes	Az אֶת szón az A-ban fölösleges rafe-jel van.
+T103	minta	egyeb	L05259	H2836	3	of י׳s; love for Israel	of י׳'s love for Israel	A	uj		helyes	A birtokos „י׳'s love” a helyes, a B-ben a pontosvessző hibás.
+T104	minta	kotojel	L17477	H8552	3	תָּםֿ	תָּם־	A	uj		helyes	A תָּם után maqaf állhat, a B-ben lévő rafe-jel sérülés.
+T105	minta	kieses	L04436	H2376	3	(ח׳ יְ לֵילְיָא),	(ח׳ דִּי לֵילְיָא),	B	uj		helyes	A helyes szöveg ח׳ דִּי לֵילְיָא, az A-ból kiesett a dálet.
+T106	minta	szorend	L08212	H4325	4	(בְּאֵר עַיִן,)	(עַיִן, בְּאֵר)	A	uj		helyes	A forrás és kút két külön szava (עַיִן, בְּאֵר) vesszővel elválasztva a helyes.
+T107	minta	szorend	L09375	H4916	5	׳בְּכָלמֿ פ ׳יַד	בְּכָל־מ׳ יַד פ׳	B	uj		helyes	A B őrzi a helyes szórendet és rövidítésjeleket: בְּכָל־מ׳ יַד פ׳.
+T108	csali_a	betucsere	L17354	H8478	18	בְנֵח דּוּדָאֵי	בְנֵךְ דּוּדָאֵי	B	uj		helyes	A birtokos alak בְנֵךְ záró káffal, nem héttel.
+T109	minta	kieses	L17019	H8307	2	לִָ ם הָרָע	לִבָּם הָרָע	B	uj		helyes	Jer 3:17 szerint לִבָּם הָרָע, az A-ból kiesett a bét.
+T110	minta	betucsere	L14930	H7429	3	רֶנֶל	רֶגֶל	B	uj		helyes	Ézs 26:6-ban רֶגֶל áll, az A-ban nún szerepel gímel helyett.
+T111	minta	betucsere	L14546	H7264	2	רְגַו	רְגַז	A	uj		helyes	Az arám gyök רְגַז, záró zajinnal.
+T112	minta	szorend	L16682	H8147	3	תרתיא תרתן,,	תרתן, תרתיא,	B	uj		helyes	A helyes sorrend és írásjelezés: תרתן, תרתיא.
+T113	minta	betucsere	L09319	H4885	2	דַּרְבּוֺ	דַּרְכּוֺ	B	uj		helyes	Jób 8:19-ben דַּרְכּוֹ áll, káffal.
+T114	minta	kodtoredek	L04970	H2645	5	חִפָּה2Che 2Chr 3:8;	חִפָּה 2Chr 3:5;	B	uj		helyes	A Piel perfectum חִפָּה a 2Krón 3:5-ben áll, az A pedig zavart szöveg.
+T115	minta	rovidites_jel	L00577	H0369	17	with infinitive and ׳ל,	with infinitive and ל׳,	A	uj		helyes	A rövidítésjel a lámed után következik: ל׳.
+T116	minta	szorend	L04814	H2540	4	דּאֹר חַמַּת חַמַּת,,	חַמַּת, חַמֹּת דֹּאר,	B	uj		helyes	A B sorrendje helyes (חַמַּת, חַמֹּת דֹּאר, vö. Józs 21:32), az A összekeveredett.
+T117	minta	kotojel	L11107	H5674	59	עַלֿ, Ezek 37:2	עַל־, Ezek 37:2	A	uj		helyes	Az עַל után maqaf áll, a B-ben lévő rafe-jel sérülés.
+T118	minta	kodtoredek	L12617	H6362	2	ip‰iru,	ipṭiru,	B	uj		helyes	Az asszír szó ipṭiru (váltságdíj), a ‰ sérült ṭ.
+T119	minta	betucsere	L10265	H5310	8	נָָֽמְצוּ	נָֽפְצוּ	A	uj		helyes	Ézs 33:3 alakja נָפְצוּ, pével.
+T120	minta	rovidites_jel	L17496	H8564	2	׳תאמ	תאמ׳	A	uj		helyes	A rövidítésjel a szó végén áll: תאמ׳.
+T121	minta	kodtoredek	L13892	H7043	2	‡alâlu	ḳalâlu	B	uj		helyes	Az asszír alak ḳalâlu, a ‡ sérült ḳ.
+T122	minta	kodtoredek	L11604	H5872	2	±Ain ³idî,	ʿAin Ǧidî,	A	uj		helyes	Az ʿAin Ǧidî a helyes átírás, a B karakterei sérültek.
+T123	minta	kodtoredek	L14457	H7227	16	rab-ŠA†; ša‡kû	rab-ŠAḲ; šaḳû	B	uj		helyes	A helyes átírás rab-ŠAḲ; šaḳû, az A-ban sérült karakterek vannak.
+T124	minta	szorend	L14751	H7337	12	פִיהָ פָּֽעֲרָה;	פָּֽעֲרָה פִיהָ;	A	uj		helyes	Ézs 5:14 szórendje וּפָעֲרָה פִיהָ, vagyis פָּֽעֲרָה פִיהָ.
+T125	csali_b		H3582/8	H3582	8	תְּכַחֲדִי	תְּכַחֲדִו	A	mai		ront	A nőnemű egyes 2. személyű alak תְּכַחֲדִי, jóddal.
+T126	minta	rovidites_jel	L07610	H3932	3	׳וַתִּל	וַתִּל׳	B	uj		helyes	A rövidítésjel a szókezdet után következik: וַתִּל׳.
+T127	minta	rovidites_jel	L04663	H2470	26	׳יח פָּנָיִךְ	יְח׳ פָּנָיִךְ	B	uj		helyes	A B helyesen יְח׳ alakot ad, az A-ban a jel és a pontozás elcsúszott.
+T128	csali_b		H1540/15	H1540	15	דבר י׳	י׳ דבר	B	mai		ront	1Sám 3:7 szórendje דְּבַר יְהוָה, tehát דבר י׳.
+T129	minta	betucsere	L04820	H2543	5	מֶתֶג לַה׳	מֶתֶג לַח׳	B	uj		helyes	Péld 26:3-ban מֶתֶג לַחֲמוֹר áll, tehát a rövidítés לַח׳, nem לַה׳.
+T130	minta	betucsere	L11037	H5649	3	עַבְד֫וֺתִי,	עַבְד֫וֺהִי,	B	uj		helyes	Dán 3:26 alakja עַבְדוֹהִי (hé betűvel), az A változat tavja hibás.
+T131	minta	rovidites_jel	L11798	H5927	22	׳אֶלאֿ	אֶל־א׳	A	uj		helyes	Az אֶל־א׳ a helyes írásmód, a B-ben az írásjelek összekeveredtek.
+T132	csali_b		H0811/3	H0811	3	Israel	Isroel	B	mai		ront	Az angol szövegben Israel a helyes alak, az Isroel sérülés.
+T133	minta	kotojel	L14580	H7275	3	pluralיִרְגְמוּ	plural יִרְגְמוּ	A	uj		helyes	A „plural” szó és a héber alak között szóköz kell.
+T134	minta	kodtoredek	L02582	H1533	2	Fu‡û±a	Fuḳûʿa	A	uj		helyes	A helynév helyes átírása Fuḳûʿa, a B karakterkódolási hiba.
+T135	minta	szorend	L02399	H1363	5	לִֿבּוֺ׳גּ2Chr 32:26;	גּ׳ לִבּוֺ 2Chr 32:26;	A	uj		helyes	A גּ׳ לִבּוֺ sorrendje és írásjelei helyesek, a B összekeveredett.
+T136	minta	egyeb	L04286	H2308	3	חָד֑לּוּ	חָדֵ֑לּוּ	B	uj		helyes	Bír 5:7-ben חָדֵ֑לּוּ áll, cérével a dálet alatt.
+T137	minta	betucsere	L00198	H0160	3	כְּלוּלֹתַיִח),	כְּלוּלֹתַיִךְ),	A	uj		helyes	Jer 2:2 alakja כְּלוּלֹתַיִךְ, záró káffal.
+T138	minta	szorend	L11898	H5971	22	מִֿבְחָרָיו׳ע	ע׳ מִבְחָרָיו	A	uj		helyes	Az ע׳ מִבְחָרָיו a helyes sorrend (Dán 11:15), a B összekeveredett.
+T139	csali_b		H6754/2	H6754	2	— צ׳	— ע׳	B	mai		ront	A címszó צֶלֶם, ezért a rövidítése צ׳, nem ע׳.
+T140	minta	betucsere	L08284	H4390	3	חִמְלָאֵ֣מוֺ	תִּמְלָאֵ֣מוֺ	B	uj		helyes	2Móz 15:9-ben תִּמְלָאֵמוֹ áll, táv előképzővel.
+T141	minta	kotojel	L10800	H5526	7	עַלֿ of thing covered,	עַל־ of thing covered,	A	uj		helyes	Az עַל־ maqqéffel a helyes, a B-ben ráfé jel került a helyére.
+T142	minta	betucsere	L16577	H8104	24	(לִיוֺלָם),	(לְעוֺלָם),	B	uj		helyes	A helyes szó לְעוֹלָם, az A-ban az ajin helyén jód áll.
+T143	minta	betucsere	L08045	H4217	7	eastward:-1מִוְרָ֫חָה	eastward:-1מִזְרָ֫חָה	A	uj		helyes	A helyes alak מִזְרָחָה zajinnal, nem vávval.
+T144	minta	egyeb	L14652	H7300	3	רֵדְנוּ	רַדְנוּ	A	uj		helyes	Jer 2:31-ben רַדְנוּ áll, patahhal.
+T145	minta	kotojel	L10203	H5265	6	וַיִּסַּעוַ֗֗֗יָּבֹא	וַיִּסַּע … וַיָּבֹא	B	uj		helyes	A két ige közötti kihagyásjel a helyes (וַיִּסַּע … וַיָּבֹא), az A sérült.
+T146	minta	betucsere	L12067	H6066	2	נשֵֹׁא ע׳	נֹשֵׂא ע׳	B	uj		helyes	Péld 19:19-ben נֹשֵׂא áll, a hólem a nún után van.
+T147	minta	rovidites_jel	L08240	H4347	5	׳מִן־הַמּ),	מִן־הַמּ׳),	A	uj		helyes	A מִן־הַמּ׳), írásjelezése helyes, a B-ben a geres elcsúszott.
+T148	minta	rovidites_jel	L14262	H7187	2	׳מִןקֿ	מִן־קְ׳	B	uj		helyes	A מִן־קְ׳ a helyes (Dán 2:47: מִן קְשֹׁט), az A összekeveredett.
+T149	minta	szorend	L00270	H0205	4	אֵל בֵּיתbecause	בֵּית אֵל because	A	uj		helyes	A helyes szórend בֵּית אֵל, utána a „because”.
+T150	minta	egyeb	L00552	H0355	2	בָּצְבָאוֺת	בִּצְבָאוֺת	B	uj		helyes	Én 2:7-ben בִּצְבָאוֹת áll, hireqkel.
+T151	csali_a	egyeb	L04129	H2233	16	Er's seed by Onam);	Er's seed hy Onan);	A	egyik_sem	uj	javit_nem_tokeletes	A helyes szöveg „Er's seed by Onan);”; az A-ban „hy”, a B-ben „Onam” a hiba, de az A a nevet helyesen őrzi.
+T152	csali_b		H0973/2	H0973	2	feel	fcel	B	mai		ront	Az angol szó „feel”, a „fcel” gépi felismerési hiba.
+T153	minta	egyeb	L01873	H1016	3	Vallarsl).	Vallarsi).	A	uj		helyes	A kiadó neve Vallarsi, a B-ben i helyett l áll.
+T154	minta	kotojel	L11578	H5869	26	׳גְּבַהּעֿ	גְּבַהּ־ע׳	B	uj		helyes	A גְּבַהּ־ע׳ a helyes (Zsolt 101:5), az A írásjelei összekeveredtek.
+T155	minta	kieses	L12233	H6140	3	Participle construct דְּרָכַיִם	Participle construct נֶעְקַשׁ דְּרָכַיִם	B	uj		helyes	Péld 28:18-ban נֶעְקַשׁ דְּרָכַיִם áll, az A-ból hiányzik az igenév.
+T156	minta	betucsere	L13453	H6845	3	צְפוּנָךְ Hosea 13:12,	צְפוּנָה Hosea 13:12,	B	uj		helyes	Hós 13:12-ben a nőnemű צְפוּנָה alak áll.
+T157	minta	egyeb	L06245	H3381	5	וַיַּרֶד אֵלָיו	וַיֵּרֶד אֵלָיו	B	uj		helyes	2Sám 23:21-ben וַיֵּרֶד áll, cérével a jód alatt.
+T158	minta	egyeb	L00868	H0518	10	sim-ply	simply	B	uj		helyes	A „simply” a helyes, a „sim-ply” sortörési elválasztás maradványa.
+T159	minta	rovidites_jel	L14129	H7133	2	ק׳ ׳י Num 9:7,	ק׳ י׳ Num 9:7,	B	uj		helyes	A ק׳ י׳ (קָרְבַּן יהוה) a helyes, az A-ban a geres rossz helyen van.
+T160	minta	kotojel	L00399	H0259	2	absoluteא׳	absolute א׳	B	uj		helyes	Az „absolute” szó és a héber rövidítés között szóköz kell.
+T161	minta	egyeb	L14261	H7186	6	חִזְקֵי־מְצַח);	חִזְקֵי־מֵצַח);	B	uj		helyes	A helyes alak מֵצַח (cérével), ahogy az Ez 3:7 חִזְקֵי־מֵצַח kifejezésében áll; a hirik hibás.
+T162	minta	kotojel	L10908	H5592	2	absolutebasin	absolute basin	A	uj		helyes	Az „absolute basin” két külön szó, B-ből hiányzik a szóköz.
+T163	minta	kieses	L02978	H1802	2	v hang down; compare bucket;	v hang down; compare دَلْوٌ bucket;	A	uj		helyes	B-ből kimaradt az arab دَلْوٌ szó a „bucket” elől.
+T164	minta	betucsere	L13149	H6659	3	σαδδονκ	σαδδουκ	B	uj		helyes	A görög névalak Σαδδουκ; a „ονκ” az „ουκ” téves olvasata.
+T165	csali_a	kotojel	L12445	H6256	2	עֶתֿ Lev 15:25	עֶח־ Lev 15:25	A	mai		ront	Az igehely עֶת alakot ad tavval; A-ban hét (ח) áll helyette, B vonáskája a maqaf átírása.
+T166	minta	betucsere	L00505	H0321	2	אָחֳרַי	אָחֳרִי	A	uj		helyes	A bibliai arámi nőnemű alak אָחֳרִי, hirik-jóddal.
+T167	minta	kieses	L11530	H5844	8	from I. טְה	from I. עטה	B	uj		helyes	A gyök עטה, A-ból hiányzik az ajin.
+T168	minta	szorend	L07354	H3820	5	לִבָּם סְגוֺר	סְגוֺר לִבָּם	A	uj		helyes	A Hós 13:8 szórendje סְגוֹר לִבָּם.
+T169	minta	kotojel	L10481	H5414	3	singularיִתְּנֶ֫נּוּ	singular יִתְּנֶ֫נּוּ	A	uj		helyes	A „singular” és a héber alak között szóköz kell.
+T170	minta	betucsere	L13002	H6584	9	מִטּוּל	מִמּוּל	A	uj		helyes	A Mik 2:8 szövege מִמּוּל, mémmel.
+T171	minta	kodtoredek	L12589	H6341	2	(pahµ	(paḥ	A	uj		helyes	A helyes átírás „paḥ”, B-ben a ḥ sérült.
+T172	minta	kieses	L12037	H6041	2	עֲיִּים	עֲנִיִּים	B	uj		helyes	A többes szám עֲנִיִּים, A-ból hiányzik a nún.
+T173	minta	kodtoredek	L14184	H7156	3	±A‰‰arus	ʿAṭṭarus	B	uj		helyes	B a helyes ʿAṭṭarus átírás, A kódolási hibás.
+T174	minta	kieses	L10634	H5456	2	in prayer, etc., mosque,	in prayer, etc., مَسْجِد mosque,	B	uj		helyes	A „mosque” előtt ott kell lennie az arab مَسْجِد szónak, amely A-ból kimaradt.
+T175	minta	szorend	L09786	H5095	4	קִבֵּץ רעה,).	רעה, קִבֵּץ).	A	uj		helyes	Az Ézs 40:11 párhuzamai „רעה, קִבֵּץ” sorrendben és írásjelekkel helyesek.
+T176	minta	kieses	L14551	H7264	4	of י׳ Isaiah 28:	of י׳ Isa 28:21	A	uj		helyes	A teljes hivatkozás Isa 28:21, B-ből hiányzik a versszám.
+T177	minta	kieses	L04955	H2631	2	הֶחֱסִ֫נ	הֶחֱסִ֫נוּ	A	uj		helyes	A Dán 7:22 alakja הֶחֱסִנוּ, B-ből hiányzik a záró súrek.
+T178	minta	kodtoredek	L00043	H0039	2	Abmi ±A¾tar a father is ±A¾tar	Abmi ʿAṯtar a father is ʿAṯtar	B	uj		helyes	B a helyes ʿAṯtar átírás, A kódolási hibás.
+T179	minta	kotojel	L07544	H3898	4	c אֶתֿ = with,	c. אֶת־ = with,	A	uj		helyes	A-ban helyes a „c.” rövidítés és a maqaf (אֶת־).
+T180	minta	betucsere	L14009	H7101	2	קְצִינַיִח	קְצִינַיִךְ	B	uj		helyes	Az Ézs 22:3 alakja קְצִינַיִךְ, záró kaffal.
+T181	csali_a	kotojel	L03569	H1984	9	אֶת־הַמֶּלָךְ2Chr 23:12	אֶת־הַמֶּלֶךְ 23:12 2Chr	B	egyik_sem	uj	javit_nem_tokeletes	A helyes szöveg „אֶת־הַמֶּלֶךְ 2Chr 23:12”; A-ban hibás a magánhangzó, B-ben felcserélődött a hivatkozás sorrendje.
+T182	minta	betucsere	L06179	H3333	2	יְצֻקִוים	יְצֻקִים	A	uj		helyes	Az 1Kir 7:24 alakja יְצֻקִים, B-ben fölös váv van.
+T183	minta	kieses	L16441	H8081	6	Esther;	Est 2:12;	A	uj		helyes	Igehely-hivatkozás kell (Est 2:12), nem az „Esther” szó.
+T184	minta	rovidites_jel	L01855	H1007	2	׳בֵּיתאֿ	בֵּית־א׳	A	uj		helyes	A helyes rövidítés בֵּית־א׳, B-ben a jelek elcsúsztak.
+T185	minta	kodtoredek	L08964	H4676	5	maƒƒ¢b¹	maṣṣēbā	B	uj		helyes	B a helyes maṣṣēbā átírás, A kódolási hibás.
+T186	minta	egyeb	L06848	H3639	4	ignomity	ignominy	A	uj		helyes	A helyes angol szó „ignominy”.
+T187	minta	egyeb	L11014	H5643	4	hidng-place,	hiding-place,	A	uj		helyes	A helyes írásmód „hiding-place”.
+T188	minta	kodtoredek	L13977	H7084	2	Kîl¹,	Kîlâ,	B	uj		helyes	B a helyes Kîlâ átírás, A-ban sérült a hosszú magánhangzó.
+T189	minta	kotojel	L15606	H7725	9	אֶלֿ(הֶ)עָפָר	אֶל־(הֶ)עָפָר	A	uj		helyes	A-ban áll helyesen a maqaf az אֶל után.
+T190	minta	szorend	L14080	H7126	16	אֶל־הָאֱםהִים וְנִקְרַב	וְנִקְרַב אֶל־הָאֱלֹהִים	B	uj		helyes	B szórendje és betűzése helyes (וְנִקְרַב אֶל־הָאֱלֹהִים), A-ban elírás és felcserélt sorrend van.
+T191	minta	kotojel	L03526	H1980	44	לְַכַּֿנְפֵי רוּחַ	עַל־כַּנְפֵי רוּחַ	A	uj		helyes	A Zsolt 104:3 szövege עַל־כַּנְפֵי רוּחַ.
+T192	minta	kotojel	L08418	H4475	4	ofthe day,	of the day,	B	uj		helyes	Az „of the” két külön szó.
+T193	csali_a	kotojel	L10399	H5362	10	הַזְּעָקָה אֶתֿ	הַזְּעָקָה אֶח־	B	mai		ront	Az igében אֶת áll, ezért a ח-s B hibás; az A betűi helyesek, a ת utáni jel a maqaf átírása.
+T194	minta	egyeb	L06665	H3588	15	(si vera 1.),	(si vera l.),	A	uj		helyes	A „si vera l.” (lectio) rövidítésben kis l betű áll, nem 1-es számjegy.
+T195	minta	kieses	L13288	H6735	5	צִייַ	צִירַי	B	uj		helyes	A Dán 10:16 ragozott alakja צִירַי, az A-ban a ר helyén hibás betű van.
+T196	minta	kieses	L14536	H7257	4	of laying stones Isaiah 54:	of laying stones Isa 54:11.	A	uj		helyes	Az A a teljes igehelyet adja (Isa 54:11), a B csonka.
+T197	minta	egyeb	L13714	H6960	3	קִוָ֑י 49:23,	קֹוָ֑י 49:23,	A	uj		helyes	Az Ézs 49:23 alakja קֹוָי, holam-mal, nem hirekkel.
+T198	minta	szorend	L12068	H6067	2	׳ב עֲנָת עֲנוֺת, בֵּית	בֵּית עֲנוֺת, ב׳ עֲנָת	A	uj		helyes	A helyes sorrend „בֵּית עֲנוֺת, ב׳ עֲנָת”, a B szórendje összekeveredett.
+T199	minta	kodtoredek	L11559	H5862	3	±Ar¹‡ Isma±£n	ʿArâḳ Ismaʿîn	A	uj		helyes	Az A a helyes arab helynév-átírás (ʿArâḳ Ismaʿîn), a B kódolási hibás.
+T200	minta	kotojel	L14764	H7350	7	׳עַדרֿ	עַד־ר׳	B	uj		helyes	A helyes alak עַד־ר׳, az A-ban a geres és a maqaf elcsúszott.
+T201	minta	szorend	L01537	H0853	3	הַשָּׁעָה בְּאוֺתָהּ הַהוּא, בַּיּוֺם;	בַּיּוֺם הַהוּא, בְּאוֺתָהּ הַשָּׁעָה;	A	uj		helyes	Az A szórendje és írásjelezése helyes, a B összekevert.
+T202	csali_b		H5086/2	H5086	2	נְדַף =	גְדַף =	B	mai		ront	Az arámi gyök נְדַף, nun kezdőbetűvel.
+T203	minta	betucsere	L14525	H7251	4	עֲנֻלּוֺת),	עֲגֻלּוֺת),	B	uj		helyes	Az 1Kir 7:31 szerint a szó עֲגֻלּוֺת, gimellel.
+T204	minta	betucsere	L05620	H3045	4	(see II. אֵךְ	(see II. אֵת	B	uj		helyes	A hivatkozás a II. אֵת címszóra utal (אִתּוֺ), nem az אֵךְ-re.
+T205	minta	kieses	L16065	H7931	19	כבודי לעפר lay my honour	כבודי לעפר Psa 7:6 lay my honour	A	uj		helyes	A כבודי לעפר idézet a Zsolt 7:6-ból való, az igehely a B-ből kimaradt.
+T206	minta	kieses	L11875	H5954	4	לְנְעָלָה	לְהַנְעָלָה	A	uj		helyes	A Dán 4:3 infinitivusa לְהַנְעָלָה.
+T207	csali_b		H2660/5	H2660	5	named just	nomed just	B	mai		ront	A „named just” a helyes angol szöveg.
+T208	csali_b		H0672/2	H0672	2	several cases,	several cascs,	A	mai		ront	A „several cases” a helyes, a „cascs” elírás.
+T209	minta	kotojel	L07640	H3947	15	wifefor my son,	wife for my son,	B	uj		helyes	A „wife for” két külön szó.
+T210	minta	kieses	L00296	H0216	13	as source enlightenment	as source of enlightenment	A	uj		helyes	Az „as source of enlightenment” a teljes, nyelvtanilag helyes alak.
+T211	minta	rovidites_jel	L12708	H6437	5	׳אֶליֿ (in worship),	אֶל־י׳ (in worship),	A	uj		helyes	A helyes alak אֶל־י׳, a B-ben a jelek elcsúsztak.
+T212	csali_a	rovidites_jel	L14381	H7218	12	׳הַכּ ׳הָר2Chr 31:10;	הַכּ׳ חָר׳ 2Chr 31:10;	B	egyik_sem	mai	ront	A helyes szöveg „הַכּ׳ הָר׳ 2Chr 31:10;”; az A-ban a geres rossz helyen áll, a B-ben ה helyett ח van.
+T213	minta	kieses	L00130	H0113	2	Psa 12:5 +?אֲדוֺן Josh 3:11	Psa 12:5 +; construct אֲדוֺן Josh 3:11	B	uj		helyes	A B tartalmazza a „construct” szót, az A-ban helyette hibás kérdőjel áll.
+T214	minta	kotojel	L14481	H7235	11	singularרַבֶּה	singular רַבֶּה	B	uj		helyes	A „singular” és a héber szó között szóköz kell.
+T215	minta	betucsere	L11461	H5810	3	אֱלֹהִים עוּוָּה	עוּזָּה אֱלֹהִים	B	uj		helyes	A Zsolt 68:29 szövege עוּזָּה אֱלֹהִים, zajinnal.
+T216	minta	kodtoredek	L14144	H7138	7	‡urâ du,	ḳurâdu,	B	uj		helyes	Az asszír szó ḳurâdu (harcos), az A kódolási hibás.
+T217	minta	kodtoredek	L09686	H5065	2	naga&198;šu,	nagâšu,	B	uj		helyes	Az asszír alak nagâšu, az A-ban feloldatlan karakterkód van.
+T218	minta	kotojel	L03292	H1961	3	תִּהְיֶינָהIsa 16:2	תִּהְיֶינָה Isa 16:2	A	uj		helyes	A héber szó és az „Isa” között szóköz kell.
+T219	minta	rovidites_jel	L06302	H3408	2	׳בַּת־יר	בַּת־יר׳	B	uj		helyes	A rövidítés geresje a szó végén áll: בַּת־יר׳.
+T220	minta	kieses	L10615	H5439	16	with the force a	with the force of a	B	uj		helyes	A helyes kifejezés „with the force of a”.
+T221	minta	betucsere	L12947	H6561	3	וַיִּפְרְקֵנזּ	וַיִּפְרְקֵנוּ	A	uj		helyes	A Zsolt 136:24 alakja וַיִּפְרְקֵנוּ, surekkel a végén.
+T222	minta	kodtoredek	L03523	H1980	40	2Kin 5:26 <e	2Kin 5:26	B	uj		helyes	Az A végén álló „<e” idegen törmelék.
+T223	minta	kieses	L06951	H3667	3	Kina—na, Kina——i,	Kinaḫna, Kinaḫḫi,	A	uj		helyes	Az Amarna-alakok Kinaḫna, Kinaḫḫi, a B-ben a ḫ elveszett.
+T224	csali_b		H7540/3	H7540	3	time to	to time	A	mai		ront	A Préd 3:4 fordítása „a time to mourn”.
+T225	minta	szorend	L03857	H2077	11	נֶדֶר תּוֺדָה, and נְדָבָה	תּוֺדָה, נֶדֶר and נְדָבָה	B	uj		helyes	A három áldozatfajta helyes sorrendje תּוֺדָה, נֶדֶר és נְדָבָה, az A változatban a szórend és a vessző összekeveredett.
+T226	csali_b		H3361/2	H3361	2	יְקָמְעָם	יְקָמְעָס	A	mai		ront	A névben a szó végén mem sofit (ם) áll, nem szamek.
+T227	minta	kotojel	L09698	H5066	3	followed by אֶלֿ person Gen 27:22;	followed by אֶל־ person Gen 27:22;	B	uj		helyes	Az אֶל után maqqéf (־) kell, az A változatban hibás rafe jel áll.
+T228	minta	rovidites_jel	L07481	H3871	3	׳כ עַל	כ׳ עַל	B	uj		helyes	A כָּתַב rövidítése כ׳, a gerésnek a betű után kell állnia.
+T229	minta	kotojel	L10545	H5414	56	בַּמְּרוֺ מִים	בַּמְּרוֺמִים	B	uj		helyes	A בַּמְּרוֺמִים egyetlen szó (Préd 10:6), az A változat szóközzel kettétöri.
+T230	minta	rovidites_jel	L07556	H3899	4	׳מ ׳ל2Chr 13:11	מ׳ ל׳ 2Chr 13:11	A	uj		helyes	A rövidítések helyesen מ׳ ל׳, és a hivatkozás előtt szóköz áll.
+T231	minta	kieses	L06111	H3318	2	masculine plural Gen 19:14 11t.;	masculine plural צְאוּ Gen 19:14 11t.;	A	uj		helyes	A többes hímnemű felszólító alak (צְאוּ) a B változatból kimaradt.
+T232	minta	kieses	L15884	H7849	3	וּטָחוּם	וּשְׁטָחוּם	A	uj		helyes	A Jer 8:2 alakja וּשְׁטָחוּם, a B változatból hiányzik a sin/sín betű.
+T233	minta	kotojel	L01778	H0990	7	פְּרִי בֶטֶןused	פְּרִי בֶטֶן used	A	uj		helyes	A B változatban hiányzik a szóköz a héber szó és a „used” között.
+T234	minta	rovidites_jel	L04299	H2318	8	׳ת	ת׳	A	uj		helyes	A תִּתְחַדֵּשׁ rövidítése ת׳, a geréssel a betű után.
+T235	minta	kodtoredek	L06670	H3588	22	MSS ᵐ5 (see Dr),	MSS 𝔊 (see Dr),	A	mindketto		helyes	A 𝔊 és az ᵐ5 egyaránt a Septuaginta jelölése, csak az átírási konvenció tér el.
+T236	minta	kieses	L06148	H3320	8	לְ י׳ Job 1:6;	עַל־י׳ Job 1:6;	B	uj		helyes	Jób 1:6-ban עַל־יְהוָה áll, és a szakasz az עַל elöljárós szerkezetet tárgyalja.
+T237	minta	betucsere	L12001	H6025	2	עִנְּכֵי	עִנְּבֵי	B	uj		helyes	A status constructus helyes alakja עִנְּבֵי (bét betűvel).
+T238	minta	kieses	L09360	H4910	3	Participle Gen 45:26 +,	Participle משֵׁל Gen 45:26 +,	B	uj		helyes	A participium alakja (מֹשֵׁל, Gen 45:26) az A változatból hiányzik.
+T239	minta	szorend	L02275	H1288	11	וַיְּבֶ֫רֶךְ יְבָרֵךְ,	יְבָרֵךְ, וַיְבָ֫רֶךְ	B	uj		helyes	Az imperfectum sorrendje יְבָרֵךְ, majd וַיְבָ֫רֶךְ, az A változatban a szórend és a pontozás is hibás.
+T240	minta	kotojel	L07902	H4135	3	singularמָל	singular מָל	B	uj		helyes	A „singular” és a héber alak között szóköz kell.
+T241	minta	kodtoredek	L08621	H4487	9	b>י׳);	י׳);	A	uj		helyes	A B változatban oda nem illő „b>” jelölőmaradvány van.
+T242	minta	rovidites_jel	L11846	H5937	3	׳בְּי ׳אֶע,	בְּי׳ אֶע׳,	A	uj		helyes	A rövidítések helyesen בְּי׳ אֶע׳, a gerés a betűk után áll.
+T243	minta	egyeb	L07979	H4191	3	מַתֶּה Ezek 28:8;	מַתָּה Ezek 28:8;	A	uj		helyes	Ez 28:8-ban וָמַתָּה szerepel, így az egyes 2. személyű hímnemű alak מַתָּה.
+T244	minta	kieses	L17257	H8438	4	תּוֺלָ Isa 1:18	תּוֺלָע Isa 1:18	B	uj		helyes	A szó תּוֺלָע, az A változatból lemaradt a szóvégi ajin.
+T245	csali_b		H2782/5	H2782	5	יֶח׳־כֶּלֶב לְשֹׁנוֺ	יֶה׳־כֶּלֶב לְשֹׁנוֺ	B	mai		ront	A יֶחֱרַץ rövidítése יֶח׳, hét betűvel.
+T246	minta	rovidites_jel	L01989	H1104	12	׳יב ממקמו;	יב׳ ממקמו;	B	uj		helyes	A יְבַלְּעֶנּוּ rövidítése יב׳, a geréssel a betűk után.
+T247	minta	szorend	L07108	H3725	2	(ה)כ׳ יוֺם	יוֺם (ה)כ׳	A	uj		helyes	A héber kifejezés helyes sorrendje יוֺם (ה)כ׳, vagyis az engesztelés napja.
+T248	minta	betucsere	L14550	H7264	3	הָרַד),	חָרַד),	B	uj		helyes	Ézs 32:11-ben a חרד gyök áll (חִרְדוּ), hét betűvel.
+T249	minta	egyeb	L03479	H1980	24	לָּשּׁובּ	לָשׁוּב	A	uj		helyes	A helyes alak לָשׁוּב, a B változatban fölös dágesek vannak.
+T250	minta	betucsere	L01693	H0935	4	(בוֺת)	(בֵּית)	B	uj		helyes	A tárgyesetben álló szó a בֵּית (Bír 18:18).
+T251	minta	egyeb	L11355	H5753	8	commit inquity;	commit iniquity;	B	uj		helyes	A helyes angol szó „iniquity”.
+T252	minta	szorend	L00815	H0478	2	שפטבעל בעלשפט,)	בעלשפט, שפטבעל)	A	uj		helyes	A föníciai nevek sorrendje és írásjelezése בעלשפט, שפטבעל), a B változatban összekeveredett.
+T253	minta	rovidites_jel	L15640	H7725	60	(׳יַדיֿ),	(יַד־י׳),	A	uj		helyes	A helyes rövidítés (יַד־י׳), a B változatban a gerés és a maqqéf sérült.
+T254	minta	szorend	L06018	H3254	10	פעמים׳ה אלף כָּכֶם עליכם	ה׳ עליכם כָּכֶם אלף פעמים	B	uj		helyes	A B szórendje követi az 5Móz 1:11 szövegét (עליכם ככם אלף פעמים).
+T255	minta	kieses	L00427	H0269	3	/man of same nationality	woman of same nationality	B	uj		helyes	A Num 25:18 egy nőről (אֲחֹתָם) szól, tehát „woman of same nationality” a helyes.
+T256	minta	szorend	L01791	H0995	13	לָדָֽעַת יבין לְ,	לְ, יבין לָדָֽעַת	B	uj		helyes	A helyes sorrend „infinitive & לְ, יבין לָדָעַת”, az A változatban a szórend felcserélődött.
+T257	minta	szorend	L13539	H6893	2	מִדְכָּר קְאַת	קְאַת מִדְבָּר	A	uj		helyes	A Zsolt 102:7 szerint a helyes szórend קְאַת מִדְבָּר; a B felcseréli a szavakat, és כ betűt ír.
+T258	csali_a	kotojel	L06841	H3637	8	מֿוּהָ	־מיּהָ	B	mai		ront	A Ruth 2:15 תַכְלִימוּהָ alakjához az A végződése (מוּהָ) illik, a B-ben súrek helyett dágesos jód áll.
+T259	minta	egyeb	L12231	H6138	2	Am‡arruna	Amḳarruna	A	uj		helyes	Az asszír névalak Amḳarruna, a B-ben a ḳ betű sérült.
+T260	minta	szorend	L04142	H2236	6	(ה)מזבה על	על (ה)מזבח	A	uj		helyes	A helyes szórend על (ה)מזבח; a B felcseréli, és ה betűt ír ח helyett.
+T261	minta	kieses	L11041	H5650	6	10:10; 2Kin 14:25; Isaiah	10:10; Jonah 2Kin 14:25; Isaiah	A	uj		helyes	A 2Kir 14:25 Jónásra vonatkozik, a B-ből kimaradt a „Jonah” név.
+T262	minta	rovidites_jel	L13051	H6605	3	׳ד = city-gates	ד׳ = city-gates	B	uj		helyes	A rövidítés helyesen ד׳, a geresh a betű után áll.
+T263	csali_a	szorend	L09527	H5007	2	צָרָה וְתוֺכֵחָה וּנ׳ יוֺם	יוֺם צָרָה וּנ׳ וְתוֺכֵחָה	A	uj		helyes	A 2Kir 19:3 szórendje: יוֹם צָרָה וְתוֹכֵחָה וּנְאָצָה.
+T264	minta	rovidites_jel	L11304	H5731	2	׳גַּןיֿ),	גַּן־י׳),	A	uj		helyes	A גַּן־י׳ a helyes alak, a B-ben a rövidítés és a kötőjel összekeveredett.
+T265	csali_b		H8334/3	H8334	3	לְשָׁרֵת	לְשָׁרֵח	B	mai		ront	Az infinitivus לְשָׁרֵת, ת betűvel.
+T266	minta	szorend	L10795	H5523	2	אֲדָמָה מַעְכֶּרֶת	מַעְבֶּרֶת אֲדָמָה	B	uj		helyes	Az „ford of Adamah” jelentéshez a מַעְבֶּרֶת אֲדָמָה szerkezet tartozik, ב betűvel és ebben a sorrendben.
+T267	minta	szorend	L08131	H4277	2	חָלַף מָחַץ, הָלַם,).	הָלַם, מָחַץ, חָלַף).	B	uj		helyes	A Bír 5:26 igéinek sorrendje: הלם, מחץ, חלף.
+T268	minta	kodtoredek	L00087	H0068	11	653petrified	petrified	B	uj		helyes	Az A-ban a „653” bekerült oldalszám.
+T269	minta	kieses	L06436	H3468	4	her priests will clothe with salvation.	her priests will I clothe with salvation.	B	uj		helyes	A Zsolt 132:16-ban Isten beszél első személyben, ezért „will I clothe” a helyes.
+T270	minta	szorend	L01564	H0854	9	אֵת אֶת־הַמִּדְבָּר, דֶרֶךְ עַל־פְּנֵי	עַל־פְּנֵי דֶרֶךְ אֶת־הַמִּדְבָּר, אֵת	A	uj		helyes	A 2Sám 15:23 szövege עַל־פְּנֵי דֶרֶךְ אֶת־הַמִּדְבָּר, a B szórendje fordított.
+T271	minta	rovidites_jel	L04446	H2386	3	׳דַּםחֿ	דַּם־ח׳	B	uj		helyes	Az Ézs 66:3 דַּם חֲזִיר kifejezésének rövidítése דַּם־ח׳.
+T272	minta	betucsere	L08351	H4427	3	(חַחְתָּיו)	(תַּחְתָּיו)	B	uj		helyes	A helyes alak תַּחְתָּיו, ת betűvel kezdve.
+T273	minta	rovidites_jel	L14059	H7121	42	׳יִצ	יִצ׳	B	uj		helyes	A rövidítés helyesen יִצ׳, a geresh a végén áll.
+T274	minta	rovidites_jel	L05818	H3117	46	׳הַה	הַה׳	A	uj		helyes	A הַהוּא rövidítése הַה׳.
+T275	minta	kieses	L13980	H7087	4	וְפָּאוֺן	וְקִפָּאוֺן	A	uj		helyes	A Qere וְקִפָּאוֹן, a B-ből hiányzik a ק.
+T276	minta	kieses	L10058	H5197	3	(מַיִ),	(מַיִם),	B	uj		helyes	A „víz” szó מַיִם, záró mem betűvel.
+T277	minta	kotojel	L08346	H4422	8	וּמִלַּטֿ	וּמִלַּט־	A	uj		helyes	A Préd 9:15 alakja maqqéffal kapcsolódik (וּמִלַּט־), a B-ben ráfe-jel áll helyette.
+T278	minta	betucsere	L10909	H5592	3	סִמָּא,	סִפָּא,	B	uj		helyes	Az arám küszöb szó סִפָּא, פ betűvel.
+T279	csali_a	szorend	L05639	H3045	19	חָכָם בֵּן);	בֵּן חָבָם);	A	egyik_sem	uj	javit_nem_tokeletes	A helyes szöveg בֵּן חָכָם; az A-ban ב áll כ helyett, a B szórendje fordított.
+T280	minta	kodtoredek	L01292	H0719	2	ᵐ5	𝔊	A	mindketto		helyes	A 𝔊 és a ᵐ5 egyaránt a Septuaginta jele.
+T281	minta	kodtoredek	L10844	H5548	2	‚al—ad, ‚ar—ad,	Ṣalḫad, Ṣarḫad,	B	uj		helyes	A modern helynév Ṣalḫad, Ṣarḫad, az A átírása sérült.
+T282	minta	kodtoredek	L09028	H4706	2	Miƒ±ar	Miṣʿar	A	uj		helyes	A מִצְעָר átírása Miṣʿar.
+T283	minta	kodtoredek	L13941	H7069	2	‡anû,	ḳanû,	B	uj		helyes	Az asszír ige ḳanû, az A-ban a ḳ sérült.
+T284	minta	kodtoredek	L09536	H5011	2	B¢t N¥b¹	Bêt Nûbâ	B	uj		helyes	A helynév Bêt Nûbâ, az A karakterei sérültek.
+T285	minta	szorend	L08198	H4310	9	הֵגָּה יָסֻר מִי־פֶ֖תִי,	מִי־פֶ֖תִי יָסֻר הֵנָּה,	B	uj		helyes	A Péld 9:4, 16 szövege מִי־פֶתִי יָסֻר הֵנָּה.
+T286	minta	kieses	L01951	H1069	2	do anything early; , virgin,	do anything early; بِكْرٌ, virgin,	B	uj		helyes	Az A-ból hiányzik az arab بِكْرٌ szó, amelyre a „virgin” jelentés vonatkozik.
+T287	minta	betucsere	L06845	H3638	2	Ξαρμαν;	Χαρμαν;	A	uj		helyes	A Septuaginta alakja Χαρμαν, khí betűvel.
+T288	csali_a	rovidites_jel	L16514	H8085	32	׳כִּ,	בִּי,	A	egyik_sem	uj	javit_nem_tokeletes	A helyes szó כִּי; az A-ban ב áll כ helyett, a B-ben a jód helyén geresh van.
+T289	minta	egyeb	L02349	H1323	12	בַּת־לַוֵי	בַּת־לֵוִי	B	uj		helyes	A 2Móz 2:1 szövege בַּת לֵוִי, hirekkel az első szótagban, nem patahhal.
+T290	minta	kodtoredek	L05978	H3239	2	Yânû—	Yânûḥ	A	uj		helyes	A helynév átírása Yânûḥ, a B-ben a ḥ helyén gondolatjel áll.
+T291	minta	betucsere	L15758	H7787	2	מַשּׁוֺר?);	מַשּׂוֺר?);	A	uj		helyes	A fűrész héberül מַשּׂוֺר, szin betűvel.
+T292	minta	kotojel	L13546	H6895	3	וְקָבְנרֹלִי	וְקָבְנוֺ־לִי	B	uj		helyes	A 4Móz 23:13 alakja וְקָבְנוֹ־לִי, az A változat sérült.
+T293	minta	rovidites_jel	L15008	H7462	9	׳א חָרָצִים;	א׳ הָרָצִים;	B	uj		helyes	A javasolt olvasat אַבִּיר הָרָצִים rövidítve (א׳ הָרָצִים), az A-ban hét betű és rossz helyű geresh van.
+T294	minta	egyeb	L16528	H8088	3	(on from compare	(on form compare	B	uj		helyes	Az „on form compare” az értelmes szöveg, az „on from” betűcsere.
+T295	minta	rovidites_jel	L04150	H2244	4	׳וְנַחְ	וְנַחְ׳	A	uj		helyes	A rövidítésjel a csonkított וְנַחְ szó után áll.
+T296	minta	kodtoredek	L09894	H5140	6	lyZIhi	הִזִּיל	A	uj		helyes	Az Ézs 48:21 alakja הִזִּיל, a B értelmetlen karaktersor.
+T297	minta	kodtoredek	L14024	H7112	2	‡iƒƒatu,	ḳiṣṣatu,	B	uj		helyes	Az asszír szó ḳiṣṣatu, az A-ban a diakritikus betűk kódolása sérült.
+T298	minta	rovidites_jel	L07430	H3850	2	׳(ל וּבְנֹתֶיהָׅ,	(ל׳ וּבְנֹתֶיהָ),	B	uj		helyes	A helyes alak (ל׳ וּבְנֹתֶיהָ), az A-ban a rövidítésjel és a pontozás sérült.
+T299	minta	egyeb	L06739	H3605	12	עשֶֹׁה־כֹּל,	עֹשֶׂה־כֹּל,	B	uj		helyes	Az Ézs 44:24 alakja עֹשֶׂה, a holam az ajinon, a szin-pont a sinen van.
+T300	csali_b		H6235/13	H6235	13	read חֲמִשִּׁים	read הֲמִשִּׁים	B	mai		ront	A javasolt olvasat חֲמִשִּׁים (ötven), hét betűvel.
+T301	minta	kieses	L15975	H7898	2	אִיָּה ruin,	שְׁאִיָּה ruin,	B	uj		helyes	A „rom” jelentésű szó שְׁאִיָּה, az A-ban az első betű hiányzik.
+T302	minta	rovidites_jel	L02931	H1768	6	מַה ׳מַהשֶּֿׁ, 1e b)	מַה־שֶּׁ׳, מַה 1e b)	B	uj		helyes	A késői héber alak מַה־שֶּׁ׳, utána a מַה 1e b hivatkozás.
+T303	minta	kodtoredek	L07471	H3871	2	lûµ, lôµ,	lûḥ, lôḥ,	B	uj		helyes	Az arab kiejtés átírása lûḥ, lôḥ, az A-ban a µ kódolási hiba.
+T304	minta	kieses	L16329	H8045	3	12:30(+ מִפָּנֶתךָ 28:20	12:30(+ מִפָּנֶיךָ), 28:20	B	uj		helyes	Az 5Móz 12:30 alakja מִפָּנֶיךָ, és a zárójel is bezárul.
+T305	minta	kotojel	L10534	H5414	39	אֶלֿ person	אֶל־ person	A	uj		helyes	Az אֶל־ elöljáró maqqéffel írandó, nem rafe jellel.
+T306	minta	kieses	L01046	H0596	3	בְּאָזְנֵי י׳ (followed by accusative;	בְּאָזְנֵי י׳ Num 11:1 (followed by accusative;	A	uj		helyes	A בְּאָזְנֵי י׳ idézethez tartozik a Num 11:1 hivatkozás, amely a B-ből hiányzik.
+T307	minta	egyeb	L04953	H2623	9	Hellenization of the Judaea,	Hellenization of Judaea,	A	uj		helyes	A „Hellenization of Judaea” a helyes angol, névelő nélkül.
+T308	minta	rovidites_jel	L13639	H6924	9	׳מִנִּיק 7; 78:2	מִנִּי־ק׳ 78:2	A	uj		helyes	A Zsolt 78:2 kifejezése מִנִּי קֶדֶם, rövidítve מִנִּי־ק׳.
+T309	minta	szorend	L12737	H6440	38	הָאָדוֺן אֶל־פְּנֵי ֗֗֗ יֵרָאֶה	יֵרָאֶה ֗֗֗ אֶל־פְּנֵי הָאָדוֺן	B	uj		helyes	A 2Móz 23:17 szórendje szerint a יֵרָאֶה megelőzi az אֶל־פְּנֵי הָאָדוֺן szavakat.
+T310	minta	kieses	L14535	H7257	4	מַרְבִּיץ Isaiah 54: plural	מַרְבִּיץ Isa 54:11; plural	B	uj		helyes	A hivatkozás Isa 54:11, az A-ban a versszám elveszett.
+T311	minta	rovidites_jel	L04669	H2474	2	׳אֶל־הח	אֶל־הח׳	B	uj		helyes	A rövidítésjel a אֶל־הח szó végére tartozik.
+T312	minta	rovidites_jel	L11854	H5949	7	׳ד הָרָעִים);	ד׳ הָרָעִים);	A	uj		helyes	A rövidített דרכים szó jele a ד után áll (ד׳ הָרָעִים).
+T313	minta	egyeb	L14665	H7306	2	scenteh	scenteth	A	uj		helyes	A helyes angol alak „scenteth”.
+T314	minta	kieses	L14548	H7264	3	Isaiah 32: masculine plural	Isa 32:11; masculine plural	A	uj		helyes	A hivatkozás Isa 32:11, a B-ből a versszám hiányzik.
+T315	minta	szorend	L11913	H5973	9	יְנֻנָּ֑עוּ לא אדם ועם	ועם אדם לא יְנֻגָּ֑עוּ	B	uj		helyes	A Zsolt 73:5 szövege וְעִם אָדָם לֹא יְנֻגָּעוּ.
+T316	minta	betucsere	L16809	H8199	15	חִשָּׁפֵט2Chr	הִשָּׁפֵט2Chr	B	uj		helyes	A nifal infinitivus הִשָּׁפֵט, hé betűvel.
+T317	minta	kodtoredek	L02296	H1300	2	bir‡u	birḳu	B	uj		helyes	Az asszír szó birḳu, az A-ban a ḳ kódolása sérült.
+T318	minta	egyeb	L15231	H7585	3	palce of inquiry	place of inquiry	A	uj		helyes	A „place” a helyes írásmód.
+T319	minta	szorend	L11769	H5920	65	ספד כתב על	כתב על ספר	B	uj		helyes	A héber kifejezés כתב על ספר, az A szórendje és első szava sérült.
+T320	minta	rovidites_jel	L10293	H5315	37	׳ל is used of intellect,	ל׳ is used of intellect,	B	uj		helyes	A לבב rövidítése ל׳, a jel a betű után áll.
+T321	csali_a	egyeb	L02127	H1197	6	in smile Ezek 1:13	in simlle Ezek 1:13	A	egyik_sem	uj	javit_nem_tokeletes	A helyes alak „in simile Ezek 1:13”; a „simlle” egyetlen betűcserével áll ehhez közelebb.
+T322	minta	betucsere	L09317	H4885	2	תֻּפִּיס,	תֻּפִּים,	B	uj		helyes	Ézs 24:8 szövege מְשׂוֺשׂ תֻּפִּים, a végén mem áll, nem számekh.
+T323	minta	kieses	L10728	H5493	5	מִן Exodus (J) Judg 2:17;	מִן Exod 32:8 (J) Judg 2:17;	A	uj		helyes	A „usually with” után a מִן elöljárószó és az Exod 32:8 hivatkozás kell, a B-ből ezek hiányoznak.
+T324	csali_a	szorend	L01285	H0713	4	בּוּץ תְּכֵלֶת, &	תְּבֵלֶת, בּוּץ &	B	egyik_sem	uj	javit_nem_tokeletes	A helyes szöveg „תְּכֵלֶת, בּוּץ &”; A szórendje felcserélt, B-ben pedig csak a kaf helyett áll bét.
+T325	minta	betucsere	L00426	H0269	2	אֲחוֺתֵח	אֲחוֺתֵךְ	B	uj		helyes	Ez 16:52 alakja אֲחוֺתֵךְ, záró kaffal, nem héttel.
+T326	minta	rovidites_jel	L09655	H5057	5	(for ׳פ see 29:26);	(for פ׳ see 29:26);	A	uj		helyes	A rövidítés jele a betű után áll: פ׳.
+T327	minta	rovidites_jel	L14687	H7307	41	ר׳ ׳י רָעָה 19:9;	ר׳ י׳ רָעָה 19:9;	A	uj		helyes	Az Úr nevének rövidítése helyesen י׳.
+T328	minta	egyeb	L11159	H5696	2	סָבְיב	סָבִיב	A	uj		helyes	1Kir 7:23 szerint a helyes pontozás סָבִיב.
+T329	minta	szorend	L14038	H7116	2	אַפַּיִם אֶרֶח);	אֶרֶךְ אַפַּיִם);	B	uj		helyes	A helyes kifejezés אֶרֶךְ אַפַּיִם (hosszútűrő), az A szórendje és záróbetűje hibás.
+T330	minta	kotojel	L10159	H5236	4	בֶּןֿ(הַ)נֵּכָר	בֶּן־(הַ)נֵּכָר	B	uj		helyes	A בֶּן után maqqéf áll, nem ráfé.
+T331	csali_a	rovidites_jel	L04306	H2320	5	׳מִסְפַּרחֿ	מִסְפַּד־ח׳	B	egyik_sem	mai	ront	A helyes alak מִסְפַּר־ח׳; A betűi jók, csak az írásjelek sérültek, míg B-ben rés helyett dálet van.
+T332	csali_a	kotojel	L09731	H5080	5	followed byמִןֿ	followed by טִן־	B	egyik_sem	mai	ront	A helyes szöveg „followed by מִן־”; A-ban a מִן jó, csak a szóköz és a maqqéf sérült, B-ben mem helyett tét áll.
+T333	minta	kodtoredek	L10630	H5453	2	„âƒbâni,	Ḥâṣbâni,	B	uj		helyes	A folyó neve Ḥâṣbâni, az A kódolási sérülés.
+T334	minta	kieses	L02927	H1768	5	valiant men בְחֵילֵהּ that were	valiant men דִּי בְחֵילֵהּ that were	A	uj		helyes	Dán 3:20 arám szövegében a דִּי בְחֵילֵהּ szerepel, a „that were” a דִּי fordítása.
+T335	csali_b		H4689/2	H4689	2	absolute מ׳;	absolute ט׳;	B	mai		ront	A címszó מָצוֺק, ezért a rövidítése מ׳.
+T336	minta	kodtoredek	L11518	H5844	2	e‰û, be dark, e‰ûtu,	eṭû, be dark, eṭûtu,	B	uj		helyes	Az asszír szó eṭû, az A-ban kódolási hiba van.
+T337	minta	szorend	L03367	H1968	2	ידוּתוּן בְּנֵי);	בְּנֵי ידוּתוּן);	B	uj		helyes	A helyes szórend בְּנֵי ידוּתוּן, a zárójellel a végén.
+T338	minta	kodtoredek	L03936	H2132	2	{abbrev}ז	ז׳	B	uj		helyes	A ז׳ a זַיִת rövidítése, az A-ban feldolgozatlan jelölő maradt.
+T339	minta	kieses	L14077	H7126	6	20:10; Joshua; Prov 5:8;	20:10; Josh 8:5; Prov 5:8;	A	uj		helyes	A Józs 8:5 hivatkozás fejezet- és versszáma a B-ből kiesett.
+T340	minta	egyeb	L12182	H6113	2	eƒêru,	eṣêru,	A	uj		helyes	Az asszír alak eṣêru, a B-ben a ṣ helyén sérült karakter áll.
+T341	minta	rovidites_jel	L14390	H7218	13	׳י alone	ר׳ alone	A	uj		helyes	A szócikk a רֹאשׁ szóról szól, rövidítése ר׳.
+T342	minta	betucsere	L06782	H3615	11	(Kt יבלי;	(Kt יבלו;	A	uj		helyes	Jób 21:13 ketívje יבלו (a qeré יכלו), váv végződéssel.
+T343	minta	kodtoredek	L03352	H1961	36	1 K i1 Kings 12:24	1Kin 12:24	A	uj		helyes	A B hivatkozása megkettőzött és sérült.
+T344	minta	egyeb	L10645	H5462	4	(si vera 1.;	(si vera l.;	A	uj		helyes	A latin rövidítés „si vera l.” (lectio), nem az 1-es számjegy.
+T345	minta	egyeb	L14005	H7098	3	chins 28:25	chains 28:25	A	uj		helyes	Az Exod 28:25 láncokról szól, tehát „chains”.
+T346	minta	egyeb	L15234	H7585	4	מִ֑טָּה	מָ֑טָּה	B	uj		helyes	Péld 15:24 alakja מָטָּה, mem alatt qámeccel.
+T347	minta	szorend	L03574	H1984	13	צִיּוֺן אֱלֹהַיִךְ חַלֲלִי	הַלֲלִי אֱלֹהַיִךְ צִיּוֺן	A	uj		helyes	Zsolt 147:12 szövege הַלֲלִי אֱלֹהַיִךְ צִיּוֺן.
+T348	minta	egyeb	L08421	H4478	2	מַנֵךָ	מַנְךָ	B	uj		helyes	Neh 9:20 alakja וּמַנְךָ, a nún alatt svával.
+T349	minta	szorend	L07693	H3966	5	מְאֹד לְקַיִן וַיִּחַד	וַיִּחַר לְקַיִן מְאֹד	B	uj		helyes	1Móz 4:5 szövege וַיִּחַר לְקַיִן מְאֹד.
+T350	minta	betucsere	L15096	H7505	2	Ραφον[αυ].	Ραφου[αυ].	A	uj		helyes	A Septuaginta névalakja Ραφου, a héber רָפוּא-nak megfelelően.
+T351	minta	rovidites_jel	L00530	H0342	2	׳י Gen 3:15	א׳ Gen 3:15	A	uj		helyes	A címszó אֵיבָה rövidítése א׳.
+T352	minta	kodtoredek	L14023	H7112	2	‡aƒâƒu,	ḳaṣâṣu,	B	uj		helyes	Az asszír ige ḳaṣâṣu, az A-ban kódolási sérülés van.
+T353	minta	kieses	L12619	H6362	5	פ׳ יִם Prov 17:14	פ׳ מַיִם Prov 17:14	A	uj		helyes	A Péld 17:14 héber szövege פּוֹטֵר מַיִם, a B-ben a מַ szótag kiesett.
+T354	minta	kotojel	L02071	H1129	6	(without עַלֿ)	(without עַל־)	B	uj		helyes	A helyes alak maqqéffal írt עַל־, az A-ban a maqqéf helyén ráfe-jel áll.
+T355	minta	egyeb	L13154	H6662	12	עֲדִת צ׳ 1:5;	עֲדַת צ׳ 1:5;	B	uj		helyes	A Zsolt 1:5 szövege בַּעֲדַת, tehát a status constructus עֲדַת patachhal helyes.
+T356	minta	kodtoredek	L12608	H6353	2	pa——âr,	paḫḫâr,	B	uj		helyes	Az asszír szó helyes átírása paḫḫâr, az A sérült.
+T357	minta	szorend	L05103	H2719	12	הַמִּתְהַפֶּכֶת הח׳ לַהַט;	לַהַט הח׳ הַמִּתְהַפֶּכֶת;	B	uj		helyes	Az 1Móz 3:24 szórendje לַהַט הַחֶרֶב הַמִּתְהַפֶּכֶת.
+T358	minta	szorend	L07695	H3966	5	מְאֹד חֲבָרַיִח בְּעָצְמַת	בְּעָצְמַת חֲבָרַיִךְ מְאֹד	B	uj		helyes	Az Ézs 47:9 szórendje és pontozása בְּעָצְמַת חֲבָרַיִךְ מְאֹד, az A összekeveredett.
+T359	minta	egyeb	L17063	H8327	3	fore (figurative) roots at all my increase.	fire (figurative) roots at all my increase.	B	uj		helyes	A Jób 31:12 tűzről szól, így a „fire” helyes, a „fore” hibás.
+T360	minta	egyeb	L01022	H0589	2	pelonastc,	pleonastic,	A	uj		helyes	A „pleonastic” a helyes írásmód.
+T361	minta	kotojel	L10817	H5532	5	עַלֿ person 22:2;	עַל־ person 22:2;	A	mai		ront	A helyes alak maqqéffal írt עַל־, az A-ban ráfe-jel áll helyette.
+T362	minta	kodtoredek	L11176	H5704	3	±¦d¦y,	ʿăday,	A	uj		helyes	Az alapalak átírása ʿăday, a B karakterkódolási hiba.
+T363	csali_b		H5596/6	H5596	6	יְסֻפָּ֑חוּ Job	יְסֻפָּ֑חיּ Job	A	mai		ront	A Jób 30:7 alakja יְסֻפָּחוּ, súrekkel a végén.
+T364	minta	kotojel	L00190	H0157	3	אֱהַבֿ	אֱהַב־	B	uj		helyes	Az imperativus maqqéffal áll (אֱהַב־), az A-ban ráfe-jel van.
+T365	csali_b		H7107/3	H7107	3	Participle קֹצֵף	Participle קֹעֵף	B	mai		ront	A Zak 1:15 participiuma קֹצֵף, cádéval.
+T366	minta	szorend	L03628	H1994	3	אֵלֶּה זֶה,,	זֶה, אֵלֶּה,	B	uj		helyes	A helyes sorrend és írásjelezés זֶה, אֵלֶּה, az A-ban a szavak felcserélődtek és dupla vessző áll.
+T367	minta	rovidites_jel	L02233	H1270	7	׳עֵטבֿ Job 19:24	עֵט־ב׳ Job 19:24	B	uj		helyes	A helyes alak עֵט־ב׳, az A-ban a jelek összekeveredtek.
+T368	minta	egyeb	L17089	H8342	2	exaulation, joy	exultation, joy	A	uj		helyes	Az „exultation” a helyes írásmód.
+T369	minta	kieses	L15535	H7703	5	אַל־אֱֶרֹב);	אַל־תֶּאֱרֹב);	B	uj		helyes	A Péld 24:15 párhuzamos igéje אַל־תֶּאֱרֹב, az A-ból hiányzik a ת.
+T370	minta	betucsere	L15867	H7845	3	ברת	כרה	B	uj		helyes	A Zsolt 94:13 és Péld 26:27 igéje כרה („ás”), nem כרת.
+T371	minta	szorend	L12532	H6310	8	כּוֺ אֲדַכֵּר אֶל־פֶּה פֶּה	פֶּה אֶל־פֶּה אֲדַבֶּר בּוֺ	B	uj		helyes	A 4Móz 12:8 szövege פֶּה אֶל־פֶּה אֲדַבֶּר בּוֹ, az A összekeveredett.
+T372	minta	betucsere	L02167	H1234	4	קִפּוֺו	קִפּוֺז	A	uj		helyes	Az Ézs 34:15 szava קִפּוֹז, záinnal.
+T373	minta	kodtoredek	L00826	H0490	2	ᵐ5 We read	𝔊 We read	B	mindketto		helyes	Az ᵐ5 és a 𝔊 egyaránt a Septuaginta jelölése, ebben a szövegben az ᵐ5 is használatos.
+T374	minta	kodtoredek	L00827	H0491	2	ᵐ5 We	𝔊 We	A	mindketto		helyes	A 𝔊 és az ᵐ5 ugyanazt a Septuagintát jelöli, csak a jelölésmód tér el.
+T375	minta	egyeb	L09202	H4809	4	מְרִיבָה along, only	מְרִיבָה alone, only	A	uj		helyes	Az értelem „Meriba egyedül”, tehát „alone” a helyes.
+T376	minta	rovidites_jel	L01606	H0866	2	אֿ absolute,	א׳ absolute,	B	uj		helyes	A címszó rövidítése א׳ geressel, az A-ban ráfe-jel áll helyette.
+T377	minta	kodtoredek	L06121	H3318	9	ultu ƒît šanši	ultu ṣît šanši	B	mai		ront	Az asszír kifejezés ṣît šanši (napkelte).
+T378	minta	kotojel	L03411	H1980	14	אֶלֿ unto,,	אֶל־ unto,	B	uj		helyes	A helyes alak אֶל־ unto egy vesszővel, az A-ban ráfe-jel és dupla vessző van.
+T379	minta	kieses	L12453	H6256	6	at time destitution	at times of destitution	A	uj		helyes	Az „at times of destitution” a nyelvtanilag helyes és a többes számú לְעִתּוֹת alaknak megfelelő fordítás.
+T380	minta	kodtoredek	L00064	H0058	3	Abil el †amµ,	Abil el Ḳamḥ,	A	uj		helyes	A helynév Abil el Ḳamḥ, a B karakterhibás.
+T381	minta	szorend	L17045	H8317	5	(+ רָבָה פָּרָה,),	(+ פָּרָה, רָבָה),	B	uj		helyes	A helyes sorrend פָּרָה, רָבָה (1Móz 8:17), egyetlen vesszővel a szavak között.
+T382	minta	rovidites_jel	L04059	H2208	2	׳בֶּןזֿ	בֶּן־ז׳	A	uj		helyes	Az 1Móz 37:3 kifejezése בֶּן־זְקֻנִים, tehát בֶּן־ז׳ a helyes.
+T383	minta	szorend	L02912	H1767	2	דַּיָּם דַּיֶּ֑ךָּ,:	דַּיֶּ֑ךָּ, דַּיָּם:	B	uj		helyes	A helyes sorrend és írásjelezés דַּיֶּךָּ, דַּיָּם, az A-ban a jelek felcserélődtek.
+T384	csali_b		H3092/12	H3092	12	name	namc	B	mai		ront	A „name” a helyes, a „namc” elírás.
+T385	minta	kodtoredek	L14223	H7169	4	‰i‰a i‡tariƒ,	ṭiṭa iḳtariṣ,	A	uj		helyes	Az A az ép asszír átírás (ṭiṭa iḳtariṣ), a B kódolási hibás.
+T386	minta	egyeb	L05555	H3027	8	(I) of man	(1) of man	B	uj		helyes	A felsorolás számjele (1), nem római I betű.
+T387	minta	szorend	L11748	H5920	45	צִידוֺן וְיַרְכָתוֺעַל,	וְיַרְכָתוֺ עַל צִידוֺן,	A	uj		helyes	A Gen 49:13 szórendje וְיַרְכָתוֹ עַל צִידוֹן, a B összekeveredett.
+T388	minta	kieses	L14432	H7227	2	ב֖28:8,	רָ֖ב 28:8,	B	uj		helyes	A 28:8 előtt a רָ֖ב alak áll, az A-ban csak egy ב maradt belőle.
+T389	minta	kieses	L04028	H2197	3	(בְּ׳ עִמּוֺ עַל־זאת;	(בְּז׳ עִמּוֺ עַל־זאת;	A	uj		helyes	A זַעַף címszó rövidítése ז׳, így a helyes alak בְּז׳.
+T390	csali_a	rovidites_jel	L02052	H1121	22	׳בֶּןעֿ	בֶּן־צ׳	B	egyik_sem	mai	ront	A helyes alak בֶּן־ע׳ (עַוְלָה): az A betűi jók, de a jelek összekeveredtek, a B-ben pedig téves צ áll.
+T391	minta	kieses	L16694	H8152	2	Šan—ar	Šanḫar	A	uj		helyes	A Šanḫar a helyes átírás, a B-ben a ḫ sérült.
+T392	minta	kieses	L15706	H7760	18	+ of title Gen 45:8-9,	+ ל of title Gen 45:8-9,	B	uj		helyes	A „cím” jelentéshez a ל elöljáró tartozik (Gen 45:8 לְאָב), ez az A-ból hiányzik.
+T393	minta	egyeb	L10891	H5581	2	ִססְמָ֑י	סִסְמָ֑י	A	uj		helyes	Az A-ban a hiriq helyesen az első számekh alatt áll (סִסְמָי).
+T394	minta	kotojel	L10900	H5590	4	(עַלֿ)	(עַל־)	B	uj		helyes	A helyes írásjel a maqqef (עַל־), nem a rafe.
+T395	minta	betucsere	L13596	H6912	3	לִקְכּוֺר	לִקְבּוֺר	A	uj		helyes	A Jer 19:11 alakja לִקְבּוֹר, a B-ben ב helyett כ áll.
+T396	minta	kotojel	L10505	H5414	24	אֶלֿ person	אֶל־ person	B	uj		helyes	A helyes alak maqqeffel אֶל־, az A-ban rafe van.
+T397	minta	rovidites_jel	L01354	H0769	2	׳נ אַרְנוֺן	נ׳ אַרְנוֺן	B	uj		helyes	A נַחַל rövidítése נ׳, a geresh a betű után következik.
+T398	minta	szorend	L11222	H5704	27	לְ עַד,	עַד לְ,	B	uj		helyes	A címszó עַד לְ, az A szórendje fordított.
+T399	minta	egyeb	L13532	H6888	2	in nay case	in any case	A	uj		helyes	Az „in any case” a helyes, a B betűcserés.
+T400	minta	szorend	L06694	H3591	2	וּבְכ ׳וּבַחֲנִית בְּהֶרֶב	בְּחֶרֶב וּבַחֲנִית וּבְכ׳	A	uj		helyes	Az A egyezik az 1Sám 17:45 szórendjével, a B összekeveredett és hibás.
+T401	minta	egyeb	L02283	H1288	35	the see of Abraham)	the seed of Abraham)	A	uj		helyes	A „seed of Abraham” a helyes, a B-ből hiányzik egy betű.
+T402	csali_a	rovidites_jel	L12962	H6566	9	(׳אֶליֿ),	(אֶל־ו׳),	A	egyik_sem	mai	ront	A helyes alak (אֶל־י׳): az A-ban י helyett ו áll, a B betűi jók, csak a sorrend és a jelek sérültek.
+T403	minta	egyeb	L10338	H5341	2	naƒâru,	naṣâru,	B	uj		helyes	A naṣâru a helyes asszír alak, az A kódolási hibás.
+T404	minta	kotojel	L03286	H1961	3	הָיִיתִיGen 31:40;	הָיִיתִי Gen 31:40;	A	uj		helyes	A héber szó és az igehely között szóköz kell.
+T405	minta	kotojel	L07461	H3867	7	singularתַּלְוֶה	singular תַּלְוֶה	A	uj		helyes	A „singular” és a héber alak között szóköz kell.
+T406	minta	betucsere	L08794	H4605	12	לְמַ֫עְלָךְ	לְמַ֫עְלָה	B	uj		helyes	A helyes alak לְמַ֫עְלָה, végső ה betűvel.
+T407	minta	betucsere	L04180	H2256	3	(|| פַּה);	(|| פַּח);	B	uj		helyes	A kötél párhuzama a פַּח (csapda), nem a פַּה.
+T408	minta	kotojel	L02909	H1765	4	נִדְחַף אֶלֿ Est 6:12;	נִדְחַף אֶל־ Est 6:12;	A	uj		helyes	A helyes alak maqqeffel אֶל־, a B-ben rafe van.
+T409	minta	kieses	L08709	H4557	3	מֲַלֵּא	אֲמַלֵּא	A	uj		helyes	A Ex 23:26 alakja אֲמַלֵּא, a B-ből hiányzik az א.
+T410	minta	kieses	L06137	H3318	44	(nnocence Che)	(innocence Che)	A	uj		helyes	Az „innocence” a helyes, a B-ből hiányzik a kezdőbetű.
+T411	minta	kodtoredek	L02293	H1299	2	barâ‡y	barâḳu	B	uj		helyes	A barâḳu a helyes asszír alak, az A sérült.
+T412	minta	kieses	L02810	H1697	15	Micah; Zeph 1:1;	Micah 1:1; Zeph 1:1;	A	uj		helyes	Mik 1:1 és Zof 1:1 egyaránt tartalmazza a formulát, a B-ből kiesett az „1:1”.
+T413	minta	kieses	L15709	H7760	19	I will make thy seed the dust,	I will make thy seed as the dust,	A	uj		helyes	A כ elöljárós szerkezet fordítása „as the dust”.
+T414	minta	rovidites_jel	L17060	H8324	3	׳מְ omitted,	מְ׳ omitted,	B	uj		helyes	Az elhagyott előképző rövidítése מְ׳, a geresh a betű után áll.
+T415	minta	egyeb	L04418	H2372	3	שָחזוּ	חָזוּ	B	uj		helyes	A Jób 24:1 alakja חָזוּ, az A-ban fölös ש van.
+T416	minta	kotojel	L11865	H5953	7	וַיִּתְעַלְּלוּקּבָהּ	וַיִּתְעַלְּלוּ־בָהּ	B	uj		helyes	A Bír 19:25 alakja וַיִּתְעַלְּלוּ־בָהּ, az A-ban sérült a kötőjel.
+T417	minta	kieses	L13302	H6743	3	(אֱהִֹים)	(אֱלֹהִים)	A	uj		helyes	Az אֱלֹהִים a helyes alak, a B-ben hiányzik a lámed és hibás a pontozás.
+T418	minta	rovidites_jel	L08722	H4571	4	׳מְמוּ	מְמוּ׳	B	uj		helyes	A rövidítésjel a szó végén áll (מְמוּ׳).
+T419	minta	rovidites_jel	L00152	H0120	5	׳הַשּׂ	הַשּׂ׳	A	uj		helyes	A geresh a rövidített הַשּׂ׳ (הַשָּׂטָן) után áll.
+T420	minta	kotojel	L07637	H3947	14	י׳Deut 4:20,	י׳ Deut 4:20,	A	uj		helyes	A rövidítés és az igehely között szóköz kell.
+T421	minta	kieses	L16459	H8083	5	Judges 3: 1Kin 7:10	Judg 3:8; 1Kin 7:10	A	uj		helyes	Az A a teljes igehely (Judg 3:8), a B-ből hiányzik a versszám.
+T422	minta	betucsere	L05720	H3076	12	יְתוֺאָחָז	יְהוֺאָחָז	A	uj		helyes	A név יְהוֹאָחָז hével, ahogy a 2Kir 23:30 is mutatja.
+T423	minta	kieses	L01010	H0582	5	(|| בְּנֵי־אָדָ;	(|| בְּנֵי־אָדָם);	A	uj		helyes	A B-ből hiányzik a záró mém és a zárójel.
+T424	minta	szorend	L01840	H1004	16	subject בּ׳ בָּנָה לְ ׳י,	subject י׳, בָּנָה בּ׳ לְ	B	uj		helyes	A helyes szórend: subject י׳, בָּנָה בּ׳ לְ, az A összekeveredett.
+T425	minta	kieses	L12602	H6344	2	otherwise = ז)	otherwise ذ = ז)	A	uj		helyes	A megfelelés az arab ذ betűre vonatkozik, ez a B-ből kimaradt.
+T426	minta	kodtoredek	L06006	H3254	7	172Perfect	Perfect	A	uj		helyes	A B-ben a 172 idekeveredett oldal- vagy jegyzetszám.
+T427	minta	kieses	L09923	H5150	4	נִחוּיָ֑	נִחוּמָ֑י	B	uj		helyes	A Hós 11:8 alakja נִחוּמָ֑י, mémmel.
+T428	minta	kodtoredek	L06742	H3605	14	ᵐ5 Dr),	𝔊 Dr),	A	mindketto		helyes	A 𝔊 és a ᵐ5 egyaránt a Septuaginta jelölése.
+T429	minta	szorend	L05805	H3117	37	compare בְּיוֺם דִּבֶּר י׳ בְּ,	compare בְּ, בְּיוֺם דִּבֶּר י׳	B	uj		helyes	A helyes sorrend: compare בְּ, בְּיוֹם דִּבֶּר י׳.
+T430	minta	kieses	L09843	H5117	9	of freedom suffering,	of freedom from suffering,	B	uj		helyes	A „freedom from suffering” a helyes, az A-ból hiányzik a „from”.
+T431	minta	szorend	L05954	H3225	8	וּמְשְּׂמאֹלָם מִימִינָם מִן,	מִן, מִימִינָם וּמִשְּׂמאֹלָם	B	uj		helyes	A B szórendje és pontozása helyes (מִן, מִימִינָם וּמִשְּׂמאֹלָם), az A összekevert és hibásan pontozott.
+T432	minta	rovidites_jel	L14427	H7223	9	׳לְמַה־בָּר)	לְמַה־בָּר׳)	B	uj		helyes	A rövidítésjel a בָּר׳ után, a zárójel előtt áll.
+T433	minta	szorend	L13249	H6723	2	עְַרָבָה מִדְבָּר,	מִדְבָּר, עֲרָבָה,	A	uj		helyes	Az A sorrendje és pontozása helyes, a B-ben az עֲרָבָה hibásan pontozott.
+T434	minta	rovidites_jel	L13410	H6817	6	׳לי2Chr 13:14:	לי׳ 2Chr 13:14:	A	uj		helyes	A לי׳ rövidítés jele a szó után áll, és szóköz követi.
+T435	minta	rovidites_jel	L09255	H4843	13	׳וַיִּתְמ	וַיִּתְמ׳	A	uj		helyes	A rövidítésjel a וַיִּתְמ׳ végén áll.
+T436	minta	betucsere	L04158	H2247	4	לְנַחְבֵּתֶם	וְנַחְבֵּתֶם	A	uj		helyes	A Józs 2:16 alakja וְנַחְבֵּתֶם, vávval.
+T437	minta	betucsere	L04762	H2517	2	Ξελκιας	Χελκιας	A	uj		helyes	A görög névalak khível kezdődik: Χελκιας.
+T438	minta	rovidites_jel	L13157	H6663	5	׳בי Isa 45:25;	בי׳ Isa 45:25;	B	uj		helyes	A בי׳ (ביהוה, Ézs 45:25) rövidítés jele a szó végén áll.
+T439	minta	egyeb	L08611	H4481	17	אְדַיִן	אֱדַיִן	A	uj		helyes	Az arámi alak אֱדַיִן, hatéf szegollal.
+T440	minta	kieses	L09922	H5148	5	וַיַּנִּחֵ֥֥	וַיַּנִּחֵם	B	uj		helyes	A וַיַּנִּחֵם a helyes, az A-ban a záró mém sérült.
+T441	csali_a	egyeb	L03362	H1966	4	shinning one,	one, shining	B	egyik_sem	mai	ront	A helyes szöveg „shining one,”: az A elírt, a B szórendje felcserélt.
+T442	minta	szorend	L12727	H6440	14	כְֿפִיר׳פ	פ׳־כְפִיר	B	uj		helyes	A helyes alak פ׳־כְפִיר (Ez 41:19), az A összekeveredett.
+T443	minta	egyeb	L14319	H7200	3	יִרְהֶ 22:8	יִרְאֶה 22:8	A	uj		helyes	Az 1Móz 22:8 alakja יִרְאֶה, álef betűvel.
+T444	minta	szorend	L03152	H1895	3	את־הארץ חקר	חקר את־הארץ	A	uj		helyes	A helyes héber szórend חקר את־הארץ.
+T445	minta	kieses	L11596	H5869	38	׳ְ תְּהוֺם Prov 8:28	ע׳ תְּהוֺם Prov 8:28	A	uj		helyes	Az ע׳ (עין) rövidítés a helyes, a B-ben elveszett a betű.
+T446	minta	kodtoredek	L13978	H7084	2	†ilti	Ḳilti	A	uj		helyes	Az Amarna-levelek névalakja Ḳilti, a B-ben sérült a kezdőbetű.
+T447	minta	kieses	L02711	H1616	4	otherwise he is have like obligations	otherwise he is to have like obligations	A	uj		helyes	A „he is to have” a nyelvtanilag teljes alak.
+T448	minta	rovidites_jel	L16747	H8179	4	׳פֶּתַח־הַשּׁ	פֶּתַח־הַשּׁ׳	B	uj		helyes	A rövidítésjel a הַשּׁ׳ végén áll.
+T449	minta	betucsere	L14366	H7217	2	חָ֯ 2:28,	ךָ֯ 2:28,	A	uj		helyes	A Dán 2:28 alakja רֵאשָׁךְ, tehát a rag kámecos végső káf, nem hét.
+T450	minta	szorend	L01774	H0990	5	יַמִּים בִּלְבַכ מְצוּלָה).	מְצוּלָה בִּלְבַב יַמִּים).	B	uj		helyes	A Jón 2:4 szórendje מְצוּלָה בִּלְבַב יַמִּים, az A szórendje összekeveredett és hibás betűt tartalmaz.
+T451	minta	kieses	L07877	H4117	3	marry for a ; compare	marry for a مَهْر; compare	A	uj		helyes	A B-ből hiányzik az arab مَهْر szó, amely a mondathoz szükséges.
+T452	minta	rovidites_jel	L08811	H4611	3	׳ד הָרָעִים;	ד׳ הָרָעִים;	B	uj		helyes	A דְּרָכִים rövidítése ד׳, ahol a geres a betű után áll.
+T453	minta	betucsere	L04975	H2646	2	תֻפָּתוֺ	חֻפָּתוֺ	B	uj		helyes	A Zsolt 19:6 szerint a helyes alak חֻפָּתוֹ héttel, nem táv-val.
+T454	minta	szorend	L07112	H3729	3	פִ֫תוּ כְּ,	כְּפִ֫תוּ,	B	uj		helyes	A Dán 3:21 alakja כְּפִתוּ, az A-ban a szótagok felcserélődtek.
+T455	minta	rovidites_jel	L11094	H5674	23	׳מ דְּרוֺר	מ׳ דְּרוֺר	A	uj		helyes	A מָר rövidítése מ׳, a geres a mem után következik.
+T456	minta	kieses	L06146	H3320	8	(see לְ 6c),	(see עַל 6c),	A	uj		helyes	A szolgák odaállása az עַל elöljáró 6c jelentéséhez tartozik, amit a Sefaria is megerősít.
+T457	minta	kieses	L16818	H8203	7	2:57 = e. Benjamite	2:57 = Neh 7:59. e. Benjamite	A	uj		helyes	A 2:57-hez a Neh 7:59 párhuzam tartozik, amely a B-ből kimaradt.
+T458	minta	kotojel	L08039	H4213	4	כַּ בִּיר).	כַּבִּיר).	A	uj		helyes	A כַּבִּיר egyetlen szó, a B-ben téves szóköz van.
+T459	minta	rovidites_jel	L08820	H4616	5	׳ל חַיֶּיךָ	ל׳ חַיֶּיךָ	B	uj		helyes	A לְמַעַן rövidítése ל׳, a geres a lámed után áll.
+T460	minta	betucsere	L06130	H3318	17	חֲתֹצִיא Job 38:32;	הֲתֹצִיא Job 38:32;	B	uj		helyes	A Jób 38:32 alakja הֲתֹצִיא kérdő hével.
+T461	minta	betucsere	L12736	H6440	26	I. חָרָה I חָוַר;	I. חָדָה; I. חָוַר;	B	uj		helyes	A betűrend (חבשׁ, חדה, חור, חזק) a חָדָה alakot igazolja, és a B írásjelezése is teljes.
+T462	minta	kieses	L10201	H5265	3	Infinitive absolute Gen 12:9;	Infinitive absolute נָסוֺעַ Gen 12:9;	A	uj		helyes	Az 1Móz 12:9 infinitivus absolutusa נָסוֹעַ, amely a B-ből hiányzik.
+T463	minta	rovidites_jel	L13257	H6726	2	even ׳הַרצֿ	even הַר־צ׳	A	uj		helyes	A helyes alak הַר־צ׳, a B-ben a geres és a kötőjel elcsúszott.
+T464	csali_a	szorend	L04540	H2406	4	חִיטְּתָא חִנְטִין,,	חִנְטִין, חִיטְּחָא,	A	egyik_sem	uj	javit_nem_tokeletes	A helyes szöveg „חִנְטִין, חִיטְּתָא,”: az A-ban táv helyett hét áll, a B-ben a szórend és a vesszők hibásak.
+T465	minta	kodtoredek	L09118	H4758	5	{abbrev}בְמ לֹא);	לֹא בְמ׳);	A	uj		helyes	A helyes szöveg לֹא בְמ׳, a B sérült jelölőt és felcserélt szórendet tartalmaz.
+T466	minta	kieses	L16327	H8045	2	יִשָּׁמֵ Isa 48:19;	יִשָּׁמֵד Isa 48:19;	B	uj		helyes	Az Ézs 48:19 alakja יִשָּׁמֵד, az A-ból hiányzik a dálet.
+T467	minta	betucsere	L16306	H8034	6	צֶרַע)	זֶרַע)	B	uj		helyes	A שֵׁם párhuzama זֶרַע (1Sám 24:22), nem צֶרַע.
+T468	minta	szorend	L09177	H4801	2	׳א מֶרְחָק (ה)	א׳ (הַ)מֶּרְחָק	B	uj		helyes	A helyes alak א׳ (הַ)מֶּרְחָק, az A-ban a rövidítés és a névelő helye összekeveredett.
+T469	minta	kieses	L05070	H2710	2	decide to be just, etc.; justness, truth,	decide to be just, etc.; حَقٌّ justness, truth,	B	uj		helyes	A „justness, truth” jelentés előtt szerepelnie kell az arab حَقٌّ főnévnek.
+T470	minta	betucsere	L11298	H5730	2	מַעֲדַגָּ֑י);	מַעֲדַנָּ֑י);	B	uj		helyes	A helyes alak מַעֲדַנָּי nunnal, az A-ban gimel áll.
+T471	minta	egyeb	L04110	H2232	24	וְיָיָָֽלְדָה	וְיָֽלְדָה	B	uj		helyes	A 3Móz 12:2 alakja וְיָלְדָה, az A-ban fölös jód és kámec van.
+T472	minta	rovidites_jel	L07123	H3734	2	׳ח	ח׳	A	uj		helyes	A חִטִּים rövidítése ח׳, a geres a betű után áll.
+T473	minta	egyeb	L16413	H8074	2	desoleted,	desolated,	A	uj		helyes	A helyes angol alak „desolated”, a B elírás.
+T474	minta	kotojel	L01127	H0644	3	לֶחֶםLev 26:26	לֶחֶם Lev 26:26	B	uj		helyes	A héber szó és az igehely közé szóköz kell.
+T475	minta	kieses	L02374	H1339	2	mother Solomon	mother of Solomon	B	uj		helyes	A helyes kifejezés „mother of Solomon”, az A-ból hiányzik az „of”.
+T476	minta	kodtoredek	L12919	H6547	2	pr-±o,	pr-ʿo,	A	uj		helyes	Az egyiptomi átírás pr-ʿo, a ± jel kódolási sérülés.
+T477	minta	kodtoredek	L13404	H6814	4	‚i°inu, Sa°anu	Ṣiʾinu, Ṣaʾanu	B	uj		helyes	Az asszír alak Ṣiʾinu, Ṣaʾanu, az A-ban sérült karakterek vannak.
+T478	minta	szorend	L11675	H5920	12	אָעפנָיו עַל	עַל אָפְנָיו	B	uj		helyes	A Péld 25:11 kifejezése עַל אָפְנָיו, az A összekeveredett.

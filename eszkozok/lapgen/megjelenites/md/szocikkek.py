@@ -16,7 +16,7 @@ from lapgen.szamitas.szocikkek import KOZOS, HatterFajta, Nyelv, pont_horgony
 from lapgen.szamitas.vizsgalat import KapuHiba
 
 AZONOSITO = 'szocikkek'
-HATASTORTENET, ELOFORDULASOK = 'hatastortenet', 'elofordulasok'
+LXX, ELOFORDULASOK = 'lxx', 'elofordulasok'
 FEJLEC_ATTEKINTES = ('s4.att.fejlec.szo', 's4.att.fejlec.jelentes', 's4.att.fejlec.lxx', 's4.att.fejlec.helyek')
 FEJLEC_SECE = ('s4.p7.fejlec.szo', 's4.p7.fejlec.kiejtes', 's4.p7.fejlec.strong', 's4.p7.fejlec.jelentes')
 PONT_NEV_TIPUS = 'szotari_pont'
@@ -115,8 +115,7 @@ def _attekintes(iro, ny, szakasz, modell, keret):
     iro.ures()
     resz = ny.s(ny.kulcs('s4.att.labjegyzet.resz', _hiv_nyelv(keret, konfig.PONT_LXX_HID)))
     _bekezdes(iro, ny.s('s4.att.labjegyzet.hiany' if hiany else 's4.att.labjegyzet', szakasz=szakasz, resz=resz,
-                        **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(HATASTORTENET),
-                        hat_nev=ny.s('cim.hatastortenet.rovid')))
+                        **_hiv(keret, konfig.PONT_LXX_HID), hat=keret.rend.sorszam(LXX), hat_nev=ny.s('cim.lxx')))
 
 
 # --- az egyszerű pontok ------------------------------------------------------------------------------------------
@@ -145,7 +144,14 @@ def _teologiai(iro, ny, szakasz, resz, keret):
             reszek = [ny.s('s4.p3.nincs')]
         if sor.twot is not None and sor.cimek:
             reszek.append(ny.s('s4.p3.twot', szamok=sor.twot) if sor.twot else ny.s('s4.p3.twot.nincs'))
-        _bekezdes(iro, ny.s('s4.p3.sor', szo=szo_iras(ny, sor.szo), reszek=tuple(reszek), strong=sor.szo.strong))
+        # a „kapcsolódó szócikkek:” csak ott áll, ahol van szócikkcím (a „nem szerepel” és a „csak szám” mondat elé nem kerül);
+        # egyetlen szócikknél egyes szám (F275): a részek (cím, TWOT-szám) egy mezőben, ugyanazzal az elválasztóval
+        if len(sor.cimek) == 1:
+            _bekezdes(iro, ny.s('s4.p3.sor.cikkek.egy', szo=szo_iras(ny, sor.szo),
+                                resz=ny.s('e2.ubs.tokenek', tokenek=tuple(reszek)), strong=sor.szo.strong))
+        else:
+            _bekezdes(iro, ny.s('s4.p3.sor.cikkek' if sor.cimek else 's4.p3.sor', szo=szo_iras(ny, sor.szo),
+                                reszek=tuple(reszek), strong=sor.szo.strong))
 
 
 def _domen(iro, ny, szakasz, resz, keret):
@@ -237,6 +243,12 @@ def _sece_bevezeto(ny, resz):
                 's4.p7.csalad.gorog', tagok=_alany(ny, tuple(t.szo for t in cs.tagok)),
                 megfelelo=szo_nevelovel(ny, cs.megfelelo.szo), szo=szo_nevelovel(ny, cs.szo),
                 helyek=_helyek(ny, cs.helyek)))
+    listatlan = {t.szo.strong for t in sece.tablak if t.sorok is None}
+    for szo, gorogok in sece.forditott:
+        # saját görög megfelelő-lista nélküli héber szónál nem állítható, hogy a saját listáján nem áll (DT-F241dno, 6.)
+        kulcs = 's4.p7.forditott.nincs_lista' if szo.strong in listatlan else 's4.p7.forditott'
+        mondatok.append(ny.s(kulcs, szavak=_alany(ny, (szo,)),
+                             gorogok=tuple(szo_nevelovel(ny, g) for g in gorogok)))
     if sece.maradek.value != 'nincs':
         mondatok.append(ny.s(ny.kulcs('s4.p7.zaro', sece.maradek.value)))
     return ny.s('s4.mondatok', mondatok=tuple(mondatok))
@@ -267,11 +279,19 @@ def _masik_nyelv(iro, ny, szakasz, resz, keret):
             _bekezdes(iro, ny.s(ny.kulcs('s4.p7.nincs_lista', nyelv), szo=szo_iras(ny, tabla.szo),
                                 strong=tabla.szo.strong))
             continue
+        if tabla.forras_elemszam is not None and resz.nyelv is not Nyelv.HEBER:
+            raise KapuHiba('4.7: %s: görög szó listájából maradt ki elem, ennek a címnek nincs jóváhagyott mondata'
+                           % tabla.szo.strong.kod)
+        # a forrás listájából kivett elemmel a cím a forrás elemszámát is mondja (DT-F241dno, 3.)
+        kulcs, adat = ['s4.p7.tabla_cim', nyelv], dict(strong=tabla.szo.strong, n=len(tabla.sorok))
         if tabla.szo.alak is None:
-            cim = ny.s(ny.kulcs('s4.p7.tabla_cim', nyelv, 'csak_strong'), strong=tabla.szo.strong, n=len(tabla.sorok))
+            kulcs.append('csak_strong')
         else:
-            cim = ny.s(ny.kulcs('s4.p7.tabla_cim', nyelv), strong=tabla.szo.strong, szo=szo_iras(ny, tabla.szo),
-                       n=len(tabla.sorok))
+            adat['szo'] = szo_iras(ny, tabla.szo)
+        if tabla.forras_elemszam is not None:
+            kulcs.append('kivett')
+            adat['m'] = tabla.forras_elemszam
+        cim = ny.s(ny.kulcs(*kulcs), **adat)
         _bekezdes(iro, cim)
         iro.tabla_sor(tuple(ny.s(kulcs) for kulcs in FEJLEC_SECE))
         iro.tabla_elvalaszto(len(FEJLEC_SECE))
@@ -298,10 +318,12 @@ def _versenkent(iro, ny, szakasz, resz, keret):
     bevezeto = _versenkenti_bevezeto(ny, nyelv, v)
     if bevezeto is not None:
         K.olvasoi_bekezdes(iro, bevezeto)
-    _bekezdes(iro, ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK), oszlop=ny.s(FEJLEC_UBS),
-                        cim=ny.s(keret.rend.cim_kulcs(ELOFORDULASOK)),
-                        horgony=K.szakasz_horgony(keret, ELOFORDULASOK),
-                        forras=ny.nev('forras', 'B32' if resz.nyelv is Nyelv.GOROG else 'B33')))
+    mutato = ny.s('s4.p9.mutato', szam=keret.rend.sorszam(ELOFORDULASOK), oszlop=ny.s(FEJLEC_UBS),
+                  cim=ny.s(keret.rend.cim_kulcs(ELOFORDULASOK)), horgony=K.szakasz_horgony(keret, ELOFORDULASOK),
+                  forras=ny.nev('forras', 'B32' if resz.nyelv is Nyelv.GOROG else 'B33'))
+    if v.mashol:        # a 2. táblázat soronként egy kulcsszó jelentését adja (F241-KI23.26)
+        mutato = ny.s('s4.p9.mutato.tobbi', mutato=mutato, n=v.mashol)
+    _bekezdes(iro, mutato)
     for s in v.szavak:
         if not s.helyek:
             _bekezdes(iro, ny.s(ny.kulcs('s4.p9.sor.nincs', nyelv), szo=szo_iras(ny, s.szo), strong=s.szo.strong))
@@ -453,7 +475,12 @@ def _gorog_hatter(iro, ny, resz):
         _bekezdes(iro, ny.s('s4.p8.gorog.nincs'))
     elif h.fajta is HatterFajta.ROKON:
         kulcs = 's4.p8.gorog.rokon.egy' if len(h.rokon) == 1 else 's4.p8.gorog.rokon'
-        _bekezdes(iro, ny.s(kulcs, rokon=tuple(szo_iras(ny, szo) for szo in h.rokon)))
+        rokon = tuple(szo_iras(ny, szo) for szo in h.rokon)
+        if h.sajat:   # a saját szónak is önálló LSJ-szócikke van (DT-F241dnm, ismert 143)
+            _bekezdes(iro, ny.s(ny.kulcs(kulcs, 'sajat'), rokon=rokon,
+                                sajat=tuple(szo_nevelovel(ny, szo) for szo in h.sajat)))
+        else:
+            _bekezdes(iro, ny.s(kulcs, rokon=rokon))
     else:
         szulok = tuple(ny.s('s4.p8.gorog.szulo', szo=szo_iras(ny, sz.szo), jelzes=sz.jelzes) for sz in h.szulok)
         _bekezdes(iro, ny.s('s4.p8.gorog.szulok', szulok=szulok))
@@ -500,8 +527,11 @@ def _nyelvresz(iro, ny, szakasz, resz, keret):
     if len(resz.szavak) == 1:   # „A motívumot hordozó görög szó” (DT-F280b, HF94, HF104)
         K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv, 'egy'), szo=szo_iras(ny, resz.szavak[0]), **pontok))
     else:
-        K.olvasoi_bekezdes(iro, ny.s(ny.kulcs('s4.nyelv', nyelv), szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak),
-                                     **pontok))
+        kulcs = ny.kulcs('s4.nyelv', nyelv, 'resz') if resz.tematikus_szo else ny.kulcs('s4.nyelv', nyelv)
+        mondat = ny.s(kulcs, szavak=tuple(szo_iras(ny, szo) for szo in resz.szavak), **pontok)
+        if resz.hianyzo:
+            mondat = ny.s('s4.nyelv.hianyzo', mondat=mondat, szavak=tuple(szo_iras(ny, szo) for szo in resz.hianyzo))
+        K.olvasoi_bekezdes(iro, mondat)
     for pont in resz.pontok:
         if pont not in _PONTOK:
             continue   # a pont megjelenítője még nem készült el (részleges lap); a láthatóságot a modell adja (O70)

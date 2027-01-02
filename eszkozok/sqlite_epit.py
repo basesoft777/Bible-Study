@@ -168,7 +168,9 @@ KONKORDANCIA_ALTALANOS = [
 # (etym_cel -> oshl_id) feloldasa a szo-lapon oshl_id-n keres.
 ALTALANOS_TOVABBI_INDEX = {'oshl_lexikalis_index': ['oshl_id'],
                            # F241-K45: az olvasó Strong + vers szerint keres (a teszt_tervor teljes-olvasás kapuja)
-                           'vers_szabaly_pont': ['strong', 'karoli_vers']}
+                           'vers_szabaly_pont': ['strong', 'karoli_vers'],
+                           # F241 KI23.9: az olvasó minden szócikknél Strong szerint olvassa a gondozott BDB-szöveget
+                           'bdb_szakaszok': ['strong']}
 
 # adat/ tabla, amelynek SAJAT licencek.tsv-sora van (nem projekt_adat); a tobbi adat/ tabla projekt_adat
 ADAT_LICENC = {'morf_kulcs_heber': ['morf_kulcs_heber'], 'morf_nyelv_aramai': ['morf_nyelv_aramai'],
@@ -201,6 +203,25 @@ class LicencHiany(Exception):
 
 
 BSB_ILLESZKEDES_KUSZOB = 0.5   # F120 (DT-F120a): a bsb_import F41-es mércéje (a TAHOT-vers Strong-halmazának BSB-ben levő hányada)
+
+
+def bsb_kjv_fejezetek(jeloltek, tahot_halmaz):
+    """A BSB azon fejezetei, amelyek a KJV számozását követik (a BSB_Strongs.tsv kulcsa nem egységesen MT).
+
+    jeloltek: {(könyv, 'fejezet:vers'): (MT szerinti Károli-cél, KJV szerinti Károli-cél, set(Strong))}. Csak a két különböző
+    célú versek szavaznak: a célvers TAHOT-Strongjainak a BSB-versben meglévő hányada, a fejezetre összegezve. Fejezetenként és
+    nem versenként dönt, mert az ismétlődő szövegű szomszéd versek (pl. „és szóla az Úr Mózesnek”) mindkét célhoz teljesen
+    illenek. Egyenlőségnél az MT marad. A választott célt a `bsb_bizonytalan` versenként tovább ellenőrzi."""
+    def illik(kk, b):
+        t = tahot_halmaz.get(kk) or set()
+        return len(t & b) / len(t) if t else 0.0
+    ossz = {}
+    for (konyv, fv), (mt, kjv, b) in jeloltek.items():
+        if mt != kjv:
+            o = ossz.setdefault((konyv, fv.split(':')[0]), [0.0, 0.0])
+            o[0] += illik(mt, b)
+            o[1] += illik(kjv, b)
+    return {f for f, (a, k) in ossz.items() if k > a}
 
 
 def bsb_bizonytalan(versek, tahot_halmaz, kuszob=BSB_ILLESZKEDES_KUSZOB):
@@ -814,11 +835,13 @@ class Epito(object):
                 p = hu_igehely_parse(r['igehely_karoli'])
                 if p:
                     mt_kk[(p[0], r['igehely_mt'])] = r['igehely_karoli']
-        # BSB: a Karoli-celt a versmegfeleltetes MT-oszlopan at, kulonben azonos szammal kepezzuk (jelolve a
-        # `kk_leképezés` oszlopban). A mai BSB_Strongs.tsv kulcsa nem egysegesen MT (F120, DT-F120a): az 1. kor
-        # a celt es a vers Strong-halmazat gyujti, a bsb_bizonytalan() a tartalommal nem igazolt es az utkozo
-        # verseket kihagyja (jelentessorral), a 2. kor csak a megmaradtakat irja.
-        nyers, versek, step_kulcs = [], {}, {}
+        # BSB: a Karoli-celt a versmegfeleltetes MT-oszlopan at, kulonben azonos szammal kepezzuk; a KJV-szamozasu
+        # fejezetben (bsb_kjv_fejezetek) a KJV-versek szabalyaval (_kjv_cel). A mod a `kk_leképezés` oszlopban all.
+        # A mai BSB_Strongs.tsv kulcsa nem egysegesen MT (F120, DT-F120a): az 1. kor a ket jelolt celt es a vers
+        # Strong-halmazat gyujti, a bsb_bizonytalan() a tartalommal nem igazolt es az utkozo verseket kihagyja
+        # (jelentessorral), a 2. kor csak a megmaradtakat irja.
+        kjv_cel = self._kjv_cel()
+        nyers, jeloltek, step_kulcs = [], {}, {}
         for r in G.tsv_beolvas(os.path.join(self.konk, 'BSB_Strongs.tsv'))[1]:
             m = STEP_IGEHELY_RE.match(r['Igehely'])
             if not m:
@@ -833,20 +856,32 @@ class Epito(object):
                 kk, mod = mt_kk[(konyv, mtkulcs)], 'mt_tabla'
             else:
                 kk, mod = '%s %s' % (konyv, mtkulcs), 'azonos_feltetelezett'
-            if kk not in self.vi.halmaz:
-                self.jelent_norm('bsb', kk, 'nincs ilyen Károli-vers')
-                continue
             try:
                 s = strong_normalizal(r['Strong-szám'])
             except ValueError:
                 s = None   # jelentve a 2. korben, a beirt sorra (mint korabban)
             kulcs = (konyv, mtkulcs)
-            halmaz = versek.setdefault(kulcs, (kk, set()))[1]
+            kjv = kjv_cel(konyv, int(m.group(2)), int(m.group(3)))
+            halmaz = jeloltek.setdefault(kulcs, (kk, kjv[0], set()))[2]
             for e in (s.split('+') if s else []):
                 if e not in self.grammatikai and not ('H9001' <= e <= 'H9049'):
                     halmaz.add(e)
             step_kulcs.setdefault(kulcs, '%s.%s.%s' % (m.group(1), m.group(2), m.group(3)))
-            nyers.append((kulcs, kk, mod, s, r))
+            nyers.append((kulcs, kk, mod, kjv, s, r))
+        kjv_fejezet = bsb_kjv_fejezetek(jeloltek, self.ot_vers_strongok)
+
+        def valaszt(kulcs, kk, mod, kjv):
+            if kk != kjv[0] and (kulcs[0], kulcs[1].split(':')[0]) in kjv_fejezet:
+                return kjv[0], 'kjv_szamozas'
+            return kk, mod
+        nyers = [(kulcs,) + valaszt(kulcs, kk, mod, kjv) + (s, r) for kulcs, kk, mod, kjv, s, r in nyers]
+        nincs_cel = {}
+        for kulcs, kk, _mod, _s, _r in nyers:
+            if kk not in self.vi.halmaz:
+                self.jelent_norm('bsb', kk, 'nincs ilyen Károli-vers')
+                nincs_cel[kulcs] = kk
+        nyers = [x for x in nyers if x[0] not in nincs_cel]
+        versek = {kulcs: (kk, jeloltek[kulcs][2]) for kulcs, kk, _mod, _s, _r in nyers}
         kihagy = bsb_bizonytalan(versek, self.ot_vers_strongok)
         for kulcs, ok in sorted(kihagy.items()):
             self.jelent_norm('bsb', step_kulcs[kulcs], ok)   # BSB-kulcs STEP-alakban (nem tévesztheto ossze a Karoli-kulccsal)
@@ -897,16 +932,35 @@ class Epito(object):
                    sorok, SZARMAZTATOTT_LICENC['vers_szamozas'], ['igehely'])
 
     # -- KJV, Karoli_Strong_kivonat, TBESG/TBESH (DT-F79a M0 sema-terv) ---------------------
+    def _kjv_cel(self):
+        """-> cel(könyv, fejezet, vers) = (Károli-igehely, leképezési mód) egy KJV-versre; a `kjv` és a `szoveg_kjv` közös szabálya.
+
+        Sorrend: a zsoltárfelirat (0. vers) a Károli-zsoltár 1. verséhez; a szövegösszevetéssel elhelyezett versek
+        (KJV_karoli_elhelyezes.tsv: ahol a versmegfeleltetés nem ad helyet, vagy a célvers más tartalmú); a
+        Karoli_versmegfeleltetes.tsv; végül az azonos számozás."""
+        kjv_kk = {}
+        for r in G.tsv_beolvas(os.path.join(self.konk, 'Karoli_versmegfeleltetes.tsv'))[1]:
+            p = hu_igehely_parse(r['igehely_karoli']) if r['igehely_kjv'] else None
+            if p:
+                kjv_kk[(p[0], r['igehely_kjv'])] = r['igehely_karoli']
+        kezi = {(r['konyv'], r['kjv_vers']): '%s %s' % (r['konyv'], r['karoli_vers'])
+                for r in G.tsv_beolvas(os.path.join(self.konk, 'KJV_karoli_elhelyezes.tsv'))[1]}
+
+        def cel(konyv, fej, vers):
+            if vers == 0:
+                return '%s %d:1' % (konyv, fej), 'felirat'
+            kulcs = (konyv, '%d:%d' % (fej, vers))
+            if kulcs in kezi:
+                return kezi[kulcs], 'szoveg_osszevetes'
+            if kulcs in kjv_kk:
+                return kjv_kk[kulcs], 'kjv_tabla'
+            return '%s %s' % kulcs, 'azonos_feltetelezett'
+        return cel
+
     def _kjv(self):
         if not self.licenc_ellenorzes('kjv', SZARMAZTATOTT_LICENC['kjv']):
             return
-        vm = G.tsv_beolvas(os.path.join(self.konk, 'Karoli_versmegfeleltetes.tsv'))[1]
-        kjv_kk = {}
-        for r in vm:
-            if r['igehely_kjv']:
-                p = hu_igehely_parse(r['igehely_karoli'])
-                if p:
-                    kjv_kk[(p[0], r['igehely_kjv'])] = r['igehely_karoli']
+        cel = self._kjv_cel()
         ki, szamlalo = [], {}
         for r in G.tsv_beolvas(os.path.join(self.konk, 'KJV_Strongs_teljes.tsv'))[1]:
             m = STEP_IGEHELY_RE.match(r['Igehely'])
@@ -914,11 +968,7 @@ class Epito(object):
             if konyv is None:
                 self.jelent_norm('kjv', r['Igehely'], 'nem leképezhető')
                 continue
-            kulcs = '%d:%d' % (int(m.group(2)), int(m.group(3)))
-            if (konyv, kulcs) in kjv_kk:
-                kk, mod = kjv_kk[(konyv, kulcs)], 'kjv_tabla'
-            else:
-                kk, mod = '%s %s' % (konyv, kulcs), 'azonos_feltetelezett'
+            kk, mod = cel(konyv, int(m.group(2)), int(m.group(3)))
             if kk not in self.vi.halmaz:
                 self.jelent_norm('kjv', kk, 'nincs ilyen Károli-vers')
                 continue
@@ -945,7 +995,7 @@ class Epito(object):
           `token_karoli` (oldal='hu') sorszáma, ezért a Strong-párosítás a meglévő `token_par`-ból jön (új párosítás nincs).
           A kieső token (pl. a „vala” segédige) üres alakkal nem kerül át.
         - `szoveg_kjv`: a KJV teljes szövege (a `kjv` tábla csak a Strong-címkés szavakat hordozza); a Károli-kulcs a
-          `_kjv` leképezésével (Karoli_versmegfeleltetes, különben azonos számozás feltételezve).
+          `_kjv_cel` szabályából jön.
         A választóba csak szószintű Strong-kapcsolatú szöveg kerül (a felhasználó, 2026-11-12): a Targum és a Vulgata nem.
         """
         km = os.path.join(self.gyoker, 'adat', 'karoli_modern')
@@ -969,13 +1019,7 @@ class Epito(object):
             self.tabla('token_modern', [('igehely', 'TEXT'), ('sorszam', 'INTEGER'), ('alak', 'TEXT')],
                        ki, SZARMAZTATOTT_LICENC['token_modern'], ['igehely, sorszam'])
         if self.licenc_ellenorzes('szoveg_kjv', SZARMAZTATOTT_LICENC['szoveg_kjv']):
-            vm = G.tsv_beolvas(os.path.join(self.konk, 'Karoli_versmegfeleltetes.tsv'))[1]
-            kjv_kk = {}
-            for r in vm:
-                if r['igehely_kjv']:
-                    p = hu_igehely_parse(r['igehely_karoli'])
-                    if p:
-                        kjv_kk[(p[0], r['igehely_kjv'])] = r['igehely_karoli']
+            cel = self._kjv_cel()
             ki = []
             for sor, r in enumerate(G.tsv_beolvas(os.path.join(self.konk, 'KJV_teljes_szoveg.tsv'))[1]):
                 m = STEP_IGEHELY_RE.match(r['Igehely'])
@@ -983,11 +1027,7 @@ class Epito(object):
                 if konyv is None:
                     self.jelent_norm('szoveg_kjv', r['Igehely'], 'nem leképezhető')
                     continue
-                kulcs = '%d:%d' % (int(m.group(2)), int(m.group(3)))
-                if (konyv, kulcs) in kjv_kk:
-                    kk, mod = kjv_kk[(konyv, kulcs)], 'kjv_tabla'
-                else:
-                    kk, mod = '%s %s' % (konyv, kulcs), 'azonos_feltetelezett'
+                kk, mod = cel(konyv, int(m.group(2)), int(m.group(3)))
                 if kk not in self.vi.halmaz:
                     self.jelent_norm('szoveg_kjv', kk, 'nincs ilyen Károli-vers')
                     continue

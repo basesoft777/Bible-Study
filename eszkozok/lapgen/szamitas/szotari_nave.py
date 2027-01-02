@@ -2,11 +2,12 @@
 
 A tematikus index (Nave, 1897) témái közül szóba jön az, amely a motívum legalább `NAVE_MIN_VERS` versét érinti,
 a motívumversek aránya a téma összes verséhez legalább `NAVE_MIN_ARANY`, és a motívum döntése nem tiltja (a
-tiltott téma a tágabb kör felé mutat). Ha a motívumnak van kiválasztott témája, csak a kiválasztottak állnak a
+tiltott téma a tágabb kör felé mutat). Az altétel sora kimarad, ha a döntéstáblában `téma-azonosító|angol altétel`
+kulccsal `kizart` (a téma versszámát ez nem érinti). Ha a motívumnak van kiválasztott témája, csak a kiválasztottak állnak a
 lapon; különben a szóba jöhetők a kizártak nélkül. A pont csak akkor épül, ha a motívumnak van döntése.
 
-A motívum verse itt a motívumsor igehelye, ahogy a táblában áll (a verstartomány nem bomlik versekre: a régi
-szabály szerint a tartománnyal álló sor a tematikus index egyes verseivel nem egyezik).
+A motívum verse a motívumsor igehelyének minden Károli-verse: a verstartomány versekre bomlik (az 1Móz 4:10-11 sor az
+1Móz 4:11 témaverssel egyezik; DT-F241dnm, #1).
 """
 import collections
 import dataclasses
@@ -55,7 +56,7 @@ def _nev(n):
     return TemaNev(idezet(n.angol), idezet(n.magyar) if n.magyar is not None else None)
 
 
-def szamit(f, motivum):
+def szamit(f, motivum):  # ok: DT424
     """A pont lapmodellje; None, ha a motívumnak nincs döntése a témákról, vagy egy téma sem áll a lapon."""
     index = nave_be.nave(f.b, motivum)
     if not index.dontesek:
@@ -66,7 +67,7 @@ def szamit(f, motivum):
         return (karoli.sorrend(nave_be.vers(kod)), kod)
 
     tiltott = {t for t, d in index.dontesek.items() if d == nave_be.DONTES_TILTOTT}
-    sajat = {s.igehely.kod for s in f.sorok}
+    sajat = {v.kod for s in f.sorok for v in karoli.versek(s.igehely)}
     nevek, tema_vers = {}, collections.defaultdict(set)
     talalat = collections.OrderedDict()
     for tema_id, tema, cimke, versek in index.sorok:
@@ -100,7 +101,8 @@ def szamit(f, motivum):
             temavers=len(tema_vers[tema_id]),
             szazalek=100 * arany,
             altetelek=tuple(Altetel(_nev(index.nev(tema_id, cimke, cimke)), tuple(nave_be.vers(v) for v in versek))
-                            for cimke, versek in cimkek if cimke))
+                            for cimke, versek in cimkek if cimke
+                            and not index.altetel_kizart(tema_id, cimke)))
             for tema_id, motivumversek, arany, cimkek in temak),
         szoba_johet=len(jeloltek),
         tiltott=len(tiltott),

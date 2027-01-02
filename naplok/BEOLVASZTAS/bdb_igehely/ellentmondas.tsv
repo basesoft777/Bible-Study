@@ -1,0 +1,40 @@
+# proveniencia: scope=a KI23.5 szórendet változtató cseréi a megnevezett vers ellen (ellentmond sorok); vizsgált 7883 sor: egyezik/indok 961, egyezik/tanu 2344, ellentmond/indok 38, hianyos/indok 3760, hianyos/tanu 780; egyezik, de egy másik megnevezett vers ellentmond: 2; a mentő körrel egyezik: 16 sor | forras=naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv@2ab88d9401a3 + adat/bdb_szakaszok.tsv@4fd2557ed901 + adat/forditasok.tsv@10107ce484ff | ts=2026-12-25
+strong	szakasz	nyelv	fajlsor	regi	uj	vers	vers_forras	vers_szavai	itelet	osztaly	lap	szetszort
+H1540	22	angol	1938	לעיני צִדְקָתוֺ גִּלָּה	גִּלָּה צִדְקָתוֺ לעיני	Zsolt 98:2	indok	לְעֵינֵ֥י הַ֝גּוֹיִ֗ם גִּלָּ֥ה צִדְקָתֽוֹ	ellentmond	teljes		
+H1540	teljes	magyar	7663	לעיני צִדְקָתוֺ גִּלָּה	גִּלָּה צִדְקָתוֺ לעיני	Zsolt 98:2	indok	לְעֵינֵ֥י הַ֝גּוֹיִ֗ם גִּלָּ֥ה צִדְקָתֽוֹ	ellentmond	teljes		
+H1925	2	angol	2089	ה מַעֲבִיר ׳נוֺגֵשׂ	נוֺגֵשׂ מַעֲבִיר ה׳	Dán 11:20	indok	מַעֲבִ֥יר נוֹגֵ֖שׂ הֶ֣דֶר	ellentmond	rovidites		
+H1925	2	magyar	7791	ה מַעֲבִיר ׳נוֺגֵשׂ	נוֺגֵשׂ מַעֲבִיר ה׳	Dán 11:20	indok	מַעֲבִ֥יר נוֹגֵ֖שׂ הֶ֣דֶר	ellentmond	rovidites		
+H2403	5	angol	2323	בח ׳דבק	דבק בח׳	2Kir 3:3	indok	בְּחַטֹּ֞אות דָּבֵ֑ק	ellentmond	rovidites	HAMART-001:gerinc	igen
+H2403	teljes	magyar	7999	בח ׳דבק	דבק בח׳	2Kir 3:3	indok	בְּחַטֹּ֞אות דָּבֵ֑ק	ellentmond	rovidites	HAMART-001:gerinc	igen
+H2673	6	angol	2453	גוים לשׁני עוד יֵחָ֫צוּ ולא	ולא יֵחָ֫צוּ עוד לשׁני גוים	Ez 37:22	indok	וְלֹ֤א יִֽהְיוּ עוֹד֙ לִשְׁנֵ֣י גוֹיִ֔ם וְלֹ֨א יֵחָ֥צוּ	ellentmond	teljes		
+H2673	6	magyar	8102	גוים לשׁני עוד יֵחָ֫צוּ ולא	ולא יֵחָ֫צוּ עוד לשׁני גוים	Ez 37:22	indok	וְלֹ֤א יִֽהְיוּ עוֹד֙ לִשְׁנֵ֣י גוֹיִ֔ם וְלֹ֨א יֵחָ֥צוּ	ellentmond	teljes		
+H3032	3	angol	2620	עַל גוֺרָל יַדוּ	יַדוּ גוֺרָל עַל	Náh 3:10	indok	וְעַל נִכְבַּדֶּ֨יהָ֙ יַדּ֣וּ גוֹרָ֔ל	ellentmond	elotag		
+H3032	3	magyar	8218	עַל גוֺרָל יַדוּ	יַדוּ גוֺרָל עַל	Náh 3:10	indok	וְעַל נִכְבַּדֶּ֨יהָ֙ יַדּ֣וּ גוֹרָ֔ל	ellentmond	elotag		
+H3527	3	angol	2815	אכל יתן לְמַכְֶבִּיר	לְמַכְֶבִּיר יתן אכל	Jób 36:31	indok	יִֽתֶּן אֹ֥כֶל לְמַכְבִּֽיר	ellentmond	teljes		
+H3527	3	magyar	8351	אכל יתן לְמַכְֶבִּיר	לְמַכְֶבִּיר יתן אכל	Jób 36:31	indok	יִֽתֶּן אֹ֥כֶל לְמַכְבִּֽיר	ellentmond	teljes		
+H3617	5	angol	2885	כ ׳עָשָׂה	עָשָׂה כ׳	Ézs 10:23	indok	כָלָ֖ה וְנֶחֱרָצָ֑ה אֲדֹנָ֤י יְהוִה֙ צְבָא֔וֹת עֹשֶׂ֖ה	ellentmond	rovidites		igen
+H3617	5	magyar	8413	כ ׳עָשָׂה	עָשָׂה כ׳	Ézs 10:23	indok	כָלָ֖ה וְנֶחֱרָצָ֑ה אֲדֹנָ֤י יְהוִה֙ צְבָא֔וֹת עֹשֶׂ֖ה	ellentmond	rovidites		igen
+H3644	7	angol	2900	הַשַּׁחַר עָלָה כְּמוֺ	כְּמוֺ עָלָה הַשַּׁחַר	1Móz 19:15	indok	וּכְמוֹ֙ הַשַּׁ֣חַר עָלָ֔ה	ellentmond	elotag		
+H3644	7	magyar	8428	הַשַּׁחַר עָלָה כְּמוֺ	כְּמוֺ עָלָה הַשַּׁחַר	1Móz 19:15	indok	וּכְמוֹ֙ הַשַּׁ֣חַר עָלָ֔ה	ellentmond	elotag		
+H3664	4	angol	2925	אֶל־אַדְמָתָם וְכִנַּסְתִּים	וְכִנַּסְתִּים אֶל־אַדְמָתָם	Ez 39:28	indok	אֶל הַגּוֹיִ֔ם וְכִנַּסְתִּ֖ים עַל אַדְמָתָ֑ם	ellentmond	teljes		
+H3664	4	magyar	8436	אֶל־אַדְמָתָם וְכִנַּסְתִּים	וְכִנַּסְתִּים אֶל־אַדְמָתָם	Ez 39:28	indok	אֶל הַגּוֹיִ֔ם וְכִנַּסְתִּ֖ים עַל אַדְמָתָ֑ם	ellentmond	teljes		
+H3741	2	angol	2970	והיתה רעים נות כֶרת	והיתה כֶרת נות רעים	Sof 2:6	indok	וְֽהָיְתָ֞ה חֶ֣בֶל הַיָּ֗ם נְוֺ֛ת כְּרֹ֥ת רֹעִ֖ים	ellentmond	teljes		
+H3741	2	magyar	8473	והיתה רעים נות כֶרת	והיתה כֶרת נות רעים	Sof 2:6	indok	וְֽהָיְתָ֞ה חֶ֣בֶל הַיָּ֗ם נְוֺ֛ת כְּרֹ֥ת רֹעִ֖ים	ellentmond	teljes		
+H5071	7	angol	3549	נ ׳עשׂה	עשׂה נ׳	Ez 46:12	indok	נְדָבָ֜ה וְעָשָׂ֤ה	ellentmond	rovidites		igen
+H5071	7	magyar	8917	נ ׳עשׂה	עשׂה נ׳	Ez 46:12	indok	נְדָבָ֜ה וְעָשָׂ֤ה	ellentmond	rovidites		igen
+H5647	5	angol	3779	׳ע על עבדה	ע׳ עבדה על	Ez 29:18	indok	עֲבֹדָ֤ה עַל עָבַ֥ד	ellentmond	rovidites		igen
+H5647	teljes	magyar	6658	׳ע על עבדה	ע׳ עבדה על	Ez 29:18	indok	עֲבֹדָ֤ה עַל עָבַ֥ד	ellentmond	rovidites		igen
+H6119	3	angol	4093	אָחִיו בַּעֲקֵב אֹחֶזֶת וְיָדוֺ	וְיָדוֺ אֹחֶזֶת בַּעֲקֵב אָחִיו	1Móz 25:26	indok	אָחִ֗יו וְיָד֤וֹ אֹחֶ֨זֶת֙ בַּעֲקֵ֣ב	ellentmond	teljes		
+H6119	3	magyar	9338	אָחִיו בַּעֲקֵב אֹחֶזֶת וְיָדוֺ	וְיָדוֺ אֹחֶזֶת בַּעֲקֵב אָחִיו	1Móz 25:26	indok	אָחִ֗יו וְיָד֤וֹ אֹחֶ֨זֶת֙ בַּעֲקֵ֣ב	ellentmond	teljes		
+H6440	47	angol	4194	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם	1Móz 18:22	indok	וְאַ֨בְרָהָ֔ם עוֹדֶ֥נּוּ עֹמֵ֖ד לִפְנֵ֥י	ellentmond	elotag	HAMART-001:lapon	
+H6440	48	angol	1130	י ׳לפני	לפני י׳	1Móz 17:1	indok	יְהוָ֜ה לְפָנַ֖י	ellentmond	rovidites	HAMART-001:lapon	igen
+H6440	teljes	magyar	5133	י ׳לפני	לפני י׳	1Móz 17:1	indok	יְהוָ֜ה לְפָנַ֖י	ellentmond	rovidites	HAMART-001:lapon	igen
+H6440	teljes	magyar	5137	אַבְרָהָם לִפְנֵי עֹמֵד	עֹמֵד לִפְנֵי אַבְרָהָם	1Móz 18:22	indok	וְאַ֨בְרָהָ֔ם עוֹדֶ֥נּוּ עֹמֵ֖ד לִפְנֵ֥י	ellentmond	elotag	HAMART-001:lapon	
+H8178	2	angol	4762	עַל נָשַׁמּוּ	נָשַׁמּוּ עַל	Jób 18:20	indok	עַל י֭וֹמוֹ נָשַׁ֣מּוּ	ellentmond	teljes		
+H8178	2	magyar	9853	עַל נָשַׁמּוּ	נָשַׁמּוּ עַל	Jób 18:20	indok	עַל י֭וֹמוֹ נָשַׁ֣מּוּ	ellentmond	teljes		
+H8334	12	angol	4820	י בְּרִית ׳אֲרוֺן ׳שׁ לִפְנֵי	שׁ׳ לִפְנֵי אֲרוֺן בְּרִית י׳	1Krón 16:37	indok	לִפְנֵי֙ אֲר֣וֹן בְּרִית יְהוָ֔ה לְאָסָ֖ף וּלְאֶחָ֑יו לְשָׁרֵ֞ת	ellentmond	rovidites		
+H8334	teljes	magyar	9903	י בְּרִית ׳אֲרוֺן ׳שׁ לִפְנֵי	שׁ׳ לִפְנֵי אֲרוֺן בְּרִית י׳	1Krón 16:37	indok	לִפְנֵי֙ אֲר֣וֹן בְּרִית יְהוָ֔ה לְאָסָ֖ף וּלְאֶחָ֑יו לְשָׁרֵ֞ת	ellentmond	rovidites		
+H8549	7	angol	4899	׳י ׳בְּת וּבֶאֱמֶת עִבְדוּ	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	Józs 24:14	indok	יְהוָ֛ה בְּתָמִ֣ים וּבֶֽאֱמֶ֑ת עָבְד֨וּ	ellentmond	rovidites		igen
+H8549	teljes	magyar	9962	׳י ׳בְּת וּבֶאֱמֶת עִבְדוּ	עִבְדוּ י׳ בְּת׳ וּבֶאֱמֶת	Józs 24:14	indok	יְהוָ֛ה בְּתָמִ֣ים וּבֶֽאֱמֶ֑ת עָבְד֨וּ	ellentmond	rovidites		igen
+H8668	3	angol	4927	ת יִשְׂרָאֵל ׳נוֺשַׁע עולמים	נוֺשַׁע יִשְׂרָאֵל ת׳ עולמים	Ézs 45:17	indok	יִשְׂרָאֵל֙ נוֹשַׁ֣ע בַּיהוָ֔ה תְּשׁוּעַ֖ת עוֹלָמִ֑ים	ellentmond	rovidites		
+H8668	3	magyar	9996	ת יִשְׂרָאֵל ׳נוֺשַׁע עולמים	נוֺשַׁע יִשְׂרָאֵל ת׳ עולמים	Ézs 45:17	indok	יִשְׂרָאֵל֙ נוֹשַׁ֣ע בַּיהוָ֔ה תְּשׁוּעַ֖ת עוֹלָמִ֑ים	ellentmond	rovidites		

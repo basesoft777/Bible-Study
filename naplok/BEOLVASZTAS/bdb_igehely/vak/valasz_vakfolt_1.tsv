@@ -1,0 +1,80 @@
+azon	itelet	jo_szam	orokolt	indok
+V002	igazolt	Ez 48:21	könyv és fejezet (Ez 48:10-ből)	A másik kiadás itt „48:10, 18(×2), 20b, 21a, 21c”; תְּרוּמָה a 48:21-ben áll, a 45:21-ben nem. A cella szomszédos 45:18, 20b tagja ugyanígy hibás marad.
+V004	igazolt	1Sam 18:6	-	Ugyanazon a ponton 1 S 18:6; וְהַמְּחֹלוֺת a 18:6-ban áll. A 21:12; 29:5 továbbra is 1Sám.
+V006	nem_igazolt	Ruth 2:11	-	A szám jó, és a Ruth könyvnév már közvetlenül előtte áll („5:8Ruth 2:11”); csak az elválasztás hiányzik, a csere kettőzné a könyvnevet.
+V008	igazolt	2Kin 12:17	-	Ugyanott 2 K 12:17; כֶּסֶף אָשָׁם a 12:17-ben áll. A cella következő „v.12:7 sin-money” tagja szintén 12:17 volna, az külön javítandó.
+V010	igazolt	Gen 43:34	-	Ugyanott Gn 43:34; וַתֵּרֶב a 43:34-ben áll, a 43:24-ben nincs.
+V012	nem_igazolt	Job 30:8	-	A másik kiadás ugyanott Jb 30:8-at ír, nem 30:18-at; a 30:18-ban nincs שֵׁם.
+V014	igazolt	Prov 10:14	könyv (Pr 8:9-ből)	Ugyanott 10:14; דָעַת a 10:14-ben áll, a 10:4-ben nem. A 11:9; 18:15 könyve nem változik.
+V016	igazolt	2Sam 13:4	-	Ugyanott 2 S 13:4 +; אַבְשָׁלֹם a 13:4-ben áll, a 13:14-ben nem.
+V018	igazolt	Job 5:12	-	Ugyanott Jb 5:12; מֵפֵר מַחְשְׁבוֺת az 5:12-ben áll.
+V020	igazolt	2Chr 26:15	könyv és fejezet (2 Ch 26:9-ből)	Ugyanott 26:9, 10, 15; הַמִּגְדָּלִים a 26:15-ben áll, a 26:11-ben nem. Az utána álló 27:4; 32:5 jó marad.
+V022	igazolt	Exod 21:6	-	Ugyanott Ex 21:6 (all JE); הַדֶּלֶת a 21:6-ban áll.
+V024	igazolt	Jonah 3:8	-	Ugyanott Jon 3:8 (שַׂקִּים); וְיִתְכַּסּוּ a 3:8-ban áll, a 3:5-ben לבשׁ van.
+V026	igazolt	2Kin 14:10	-	Ugyanott 2 K 14:10 = 2 Ch 25:19; תִתְגָּרֶה בְּרָעָה a 14:10-ben áll.
+V028	igazolt	Ez 48:12	könyv és fejezet („v 12”, Ez 48:10-ből)	Ugyanott „v 12” a 48. fejezeten belül; מִתְּרוּמַת הָאָרֶץ קֹדֶשׁ קָדָשִׁים a 48:12 szövege. A cella előtte álló „Ezekiel 45:” maradványa külön tisztítandó.
+V030	igazolt	1Kin 18:1	könyv (1 K 8:35-ből)	Ugyanott 18:1; מָטָר a 18:1-ben áll, a 18:12-ben nem. A 2 a következő „2 Ch” számából tapadhatott át: a cella utána álló „1Chr 6:26” tagja a másik kiadásban 2 Ch, külön javítandó.
+V032	igazolt	Num 32:25	könyv (Nu 11:28-ból)	Ugyanott 32:25, 27; אֲדֹנִי a 32:25-ben áll, a 32:26-ban nem. 4. pont: puszta cserével „32:25-27” tartomány lenne, helyesen „32:25, 27”.
+V034	nem_eldontheto	Psa 78:38	-	Az idézett יָעִיר כָּל־חֲמָתוֺ valóban a 78:38 szövege, a 78:39-ben nincs; de a másik kiadás részlete más sorrendű, más megfogalmazású felsorolás (ψ 78:38 az Is 42:13 előtt), fájl nincs megnevezve, így az azonos pont nem igazolható.
+V036	igazolt	Ezek 34:20	-	Ugyanott Ez 34:20; רָזָה a 34:20-ban áll.
+V038	nem_igazolt	Dan 4:5	-	A másik kiadás ugyanott „Dn 2:26; 4:5, 16; 5:12”; a 4:7-ben nincs שֻׁם.
+V040	nem_eldontheto	1Kin 2:32	-	A másik kiadás ezen a helyen 1 K 2:32-t ír, és רֹאשׁוֺ ott áll; de a cella szövege a hivatkozás előtt megszakad, így nem látszik, hogy a könyvnév ott áll-e már a szám előtt.
+V042	nem_igazolt	Exod 21:6	-	A másik kiadás ugyanott Ex 21:6-ot ír; a 21:16-ban nincs דֶּלֶת.
+V044	nem_igazolt	Job 19:26	-	A másik kiadás ugyanott Jb 19:26; 19:36 vers nincs.
+V046	igazolt	Josh 24:32	-	Ugyanott Jos 24:32; שְׁכֶם a 24:32-ben áll, a 24:3-ban nem.
+V048	igazolt	Lev 26:10	könyv (Lv 25:22-ből)	Ugyanott 26:10(×2); יָשָׁן kétszer áll a 26:10-ben, a 26:12-ben nem.
+V050	nem_igazolt	Isa 25:12; 26:5	-	A cella „25:5, 12” alakja a „25:12; 26:5” két hivatkozás torzulása; puszta számcserével „26:5, 12” lenne, azaz a 12 hamisan a 26. fejezethez kerülne. A pár egészét kell helyreállítani.
+V052	nem_igazolt	Isa 7:8	-	A másik kiadás „7:8(×2), 9(×2)”; a 7:9 a cellában már kétszeresként ott áll, a 7:3 helyén 7:8 a jó.
+V054	igazolt	Job 27:18	könyv (Jb 4:19-ből)	Ugyanott 27:18 read prob. עַכָּבִישׁ; כָעָשׁ a 27:18-ban áll.
+V056	igazolt	Ezra 4:12	-	Ugyanott Ezr 4:12; יְדִיעַ ott áll, a Dán 4:12-ben nem. 4. pont: az utána álló könyv nélküli 2:30; 5:22 Dániel, a csere után Ezsdrást örökölne; oda „Dan” kell (a másik kiadás is kiírja: Dn 2:30).
+V058	igazolt	Isa 36:17	-	Ugyanott Is 36:17 = 2 K 18:32; אֶרֶץ a 36:17-ben áll, a 36:7-ben nem.
+V060	igazolt	Isa 21:8	-	Ugyanott Is 21:8 (‖ מִצְפֶּה); מִשְׁמַרְתִּי a 21:8-ban áll.
+V062	nem_igazolt	1Kin 16:31	-	A részlet a szócikk más pontjáról való (רַב + מִן inf.); a cella a הֲנָקֵל לֶכְתּוֺ szerkezet analógiájára hivatkozik, ami éppen a 16:31-ben áll: a mai szám jó.
+V064	nem_eldontheto	-	-	A részlet más pontról való („of Egypt Nu 16:13”), a cella a Kánaánról szóló felsorolásban áll; a 16:13-ban van ugyan דְּבַשׁ, a 16:18-ban nincs, de az ezen a ponton kiírt szám nem látszik, fájl nincs megnevezve.
+V066	igazolt	Prov 10:29	-	Ugyanott Pr 10:29 +; לַתֹּם a 10:29-ben áll.
+V068	igazolt	Hosea 9:15	-	Ugyanott Ho 9:15; לֹא אוֹסֵף a 9:15-ben áll, a 9:13-ban nincs יסף.
+V070	igazolt	Deut 5:13	-	Ugyanott = Dt 5:13; שֵׁשֶׁת יָמִים az 5:13-ban áll.
+V072	igazolt	1Chr 20:2	-	Ugyanott 2 S 12:30 = 1 Ch 20:2; הַרְבֵּה מְאֹד ott áll, a 2Sám 20:2-ben nincs. A cella „+?” jele az „=” torzulása. Utána könyvnév (Josh) áll.
+V074	igazolt	Job 36:26	-	Ugyanott Jb 36:26; שַׂגִּיא a 36:26-ban áll. A 37:24 könyve nem változik (a száma a másik kiadásban 37:23, külön kérdés).
+V076	igazolt	Dan 6:23	-	Ugyanott Dn 6:23; זָכוּ a 6:23-ban áll.
+V078	igazolt	Dan 6:19	-	Ugyanott Dn 6:19; טְוָת a 6:19-ben áll.
+V080	igazolt	Num 1:51	-	Ugyanott Nu 1:51; יוּמָת az 1:51-ben áll. A 3:10, 38; 18:7 továbbra is 4Móz.
+V082	igazolt	Judg 16:14	-	Ugyanott Ju 16:14; הָאֶרֶג a 16:14-ben áll.
+V084	igazolt	Josh 10:1	-	Ugyanott Jos 10:1 +; יְרוּשָׁלִַם a 10:1-ben áll, a 10:10-ben nem.
+V086	igazolt	2Sam 10:17	könyv és fejezet (2 S 10:9-ből)	Ugyanott, az עָרַךְ után: 2 S 10:9, 10, 17 +; וַיַּעַרְכוּ … לִקְרַאת a 10:17-ben áll, a 10:7-ben nem. A cella vége a lapon csonka, a pontot a megelőző szöveg rögzíti.
+V088	igazolt	Lev 19:31	-	Ugyanott Lv 19:31 (H); תְּבַקְשׁוּ a 19:31-ben áll.
+V090	igazolt	Ezek 47:3	-	Ugyanott Ez 47:3; מֵי אָפְסָיִם a 47:3-ban áll.
+V092	igazolt	Deut 24:8	-	Ugyanott Dt 24:8 +; הַצָּרַעַת a 24:8-ban áll.
+V094	nem_igazolt	1Sam 18:6	-	A másik kiadás ugyanott 1 S 18:6; a 18:8-ban nincs מְחֹלָה.
+V096	igazolt	1Chr 4:24	-	Ugyanott 1 Ch 4:24; יָרִיב a 4:24-ben áll.
+V098	nem_eldontheto	Lev 7:25	könyv és fejezet (Lv 7:20-ból)	A másik kiadás sora Lv 7:20, 21, 25, 27, és מֵעַמֶּיהָ a 7:25-ben áll, a 7:23-ban nem; de a cella idevágó része a lapon nem látszik, így nem ellenőrizhető, hogy a 23 a 25 vagy a 27 helyén áll-e.
+V100	igazolt	Eccl 7:3	-	Ugyanott Ec 7:3; בְרֹעַ פָּנִים a 7:3-ban áll.
+V102	igazolt	Jer 20:8	könyv (Je 6:7-ből)	Ugyanott 20:8; חָמָס וָשֹׁד a 20:8-ban áll. Utána Ezek könyvnévvel folytatódik.
+V104	igazolt	Isa 49:25	-	Ugyanott Is 49:25; יְרִיבֵךְ a 49:25-ben áll, a 49:26-ban nem.
+V106	nem_eldontheto	Lev 13, 14 (fejezetek)	-	Tartalmilag jónak látszik: a másik kiadás ugyanott „60 times Lv 13, 14”, két fejezet, és a 13:14-ben nincs נֶגַע; de versszöveg nincs a lapon, a 2. pont nem ellenőrizhető. A 13:5-6 könyve jó maradna.
+V108	igazolt	Gen 31:16	-	Ugyanott Gn 31:16 + 27 times; הָעֹשֶׁר a 31:16-ban áll.
+V110	igazolt	Jer 1:8	-	Ugyanott Je 1:8, 19 +; אִתְּךָ אֲנִי az 1:8-ban áll, az 1:18-ban nem. 4. pont: puszta cserével „1:8-19” tartomány lenne, helyesen „1:8, 19”.
+V112	igazolt	Prov 23:22	könyv (Pr 17:21-ből)	Ugyanott 23:22, 24; יְלָדֶךָ a 23:22-ben áll. 4. pont: puszta cserével „23:22-24” tartomány lenne, helyesen „23:22, 24”.
+V114	igazolt	Jer 19:8	-	Ugyanott Je 19:8; וְלִשְׁרֵקָה a 19:8-ban áll.
+V116	nem_eldontheto	Prov 22:28; 23:10	-	Tartalmilag jónak látszik: a másik kiadás ugyanott „Pr 22:28; 23:10”, a mai 22:10 a kettő összetapadása, és a javaslat mindkettőt visszaadja; de a két vers szövege nincs a lapon, a 2. pont nem ellenőrizhető.
+V118	igazolt	Ezek 3:3	-	Ugyanott cf. Ez 3:3; תַאֲכֵל a 3:3-ban áll, a 2:3-ban nincs.
+V120	igazolt	Prov 6:6	-	Ugyanott Pr 6:6; נְמָלָה a 6:6-ban áll. A 30:25 könyve nem változik.
+V122	nem_igazolt	2Sam 10:17	könyv és fejezet (2 S 10:9-ből)	A másik kiadás ugyanott 10:9, 10, 17; a 10:16-ban nincs לִקְרַאת.
+V124	igazolt	Isa 53:3	-	Ugyanott cf. Is 53:3 𝔗; וְלֹא חֲשַׁבְנֻהוּ az 53:3-ban áll, az 53:8-ban nincs לֹא.
+V126	nem_igazolt	Judg 18:25	-	A másik kiadás ugyanott Ju 18:25; 18:35 vers nincs.
+V128	nem_eldontheto	-	-	A cella vége nem látszik; a másik kiadás sora „Gn 27:26, 27; 29:11; 50:1”, a cella 29-e lehet a 27 hibája, de a 29:11 leszakadt fejezetszáma is.
+V130	igazolt	Hosea 10:1	-	Ugyanott Ho 10:1(×2) + 5 times; פְּרִי a 10:1-ben áll.
+V132	igazolt	Gen 18:31	könyv és fejezet (Gn 18:29-ből)	Ugyanott Gn 18:29, 30, 31, 32 (J); יִמָּצְאוּן a 18:31-ben áll, a 18:21-ben nincs.
+V134	igazolt	Dan 7:19	könyv és fejezet („v 7, 19”)	Ugyanott „v 7, 19”; אָכְלָה a 7:19-ben áll, a 7:9-ben nem.
+V136	nem_igazolt	Gen 31:38 (már ott áll; a 31:15 törlendő)	-	A másik kiadás ezen a ponton egyetlen 31:38-at ír (E), ×2 nélkül; a cellában a 38 már ott van a 31:15 után, a csere „31:38, 38” kettőzést adna.
+V138	nem_eldontheto	1Kin 11:1, 8	-	Tartalmilag jónak látszik: a másik kiadás ugyanott „1 K 11:1, 8”, a mai 11:18 a kettő összetapadása, és a javaslat mindkettőt visszaadja; de a két vers szövege nincs a lapon, a 2. pont nem ellenőrizhető.
+V140	nem_igazolt	-	-	A részlet a szócikk egészen más pontjáról való (מֵאֲשֶׁר „than those whom”); a cella a בְּדִיל / בְּשֶׁל „on account of” tárgyalása. A jó szám nem látszik, a mai szám hibás volta sem bizonyított.
+V142	igazolt	Num 28:19	könyv (Nu 28:11-ből)	Ugyanott passover 28:19, 20; וְאַיִל a 28:19-ben áll, a 29:19-ben nem. A cella következő 29:20 tagja ugyanígy 28:20 volna, külön javítandó.
+V144	igazolt	Job 19:26	-	Ugyanott Jb 19:26; וְאַחַר עוֹרִי נִקְּפוּ זֹאת a 19:26 szövege.
+V146	igazolt	2Kin 4:29	-	Ugyanott 2 K 4:29(×2) 31; מִשְׁעַנְתִּי a 4:29-ben kétszer áll, a 4:28-ban nem. A csere utáni „4:29; 4:29” a ×2-nek felel meg.
+V148	nem_igazolt	Dan 4:7, 10; 7:1, 15	-	A cella „7:10, 1; 10:15” alakja a „4:2, 7, 10; 7:1, 15” sor összetapadása; puszta cserével az „1” hamisan 4:1 lenne, és a 4:7 kimaradna. A teljes sort kell helyreállítani.
+V150	igazolt	Ezek 23:29	könyv (Ez 16:7-ből)	Ugyanott 23:29; עֵירֹם וְעֶרְיָה a 23:29-ben áll.
+V152	igazolt	Isa 47:12	könyv és fejezet (Is 47:9-ből)	Ugyanott Is 47:9, 12; בַחֲבָרַיִךְ a 47:12-ben áll, a 47:11-ben nem.
+V154	igazolt	Job 4:21	-	Ugyanott On Jb 4:21 v. II. יֶתֶר; יִתְרָם a 4:21-ben áll.
+V156	igazolt	Gen 48:13	-	Ugyanott Gn 48:13(×2), 14 (E); שְׂמֹאל a 48:13-ban kétszer áll, a 48:18-ban nem. A csere utáni „48:13, 13” a ×2-nek felel meg.
+V158	igazolt	Ezek 3:8	-	Ugyanott n.m. Ez 3:8; מִצְחֲךָ az Ez 3:8-ban áll, a 2Móz 3:8-ban nincs. Az utána álló hivatkozás könyvnévvel kezdődik.

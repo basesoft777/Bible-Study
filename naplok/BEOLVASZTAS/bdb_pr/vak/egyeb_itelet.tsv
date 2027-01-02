@@ -1,0 +1,75 @@
+vak_azon	A	B	jobb	bizonyitek
+egyeb-001	jo	hibas	A	magyar szövegben a seól a helyes alak (Ez 32:21 שְׁאוֹל; Sefaria BDB10183 „in She’ôl”); a ®° kódolási hiba
+egyeb-002	jo	hibas	A	Sefaria BDB08931 „the Ḳorʾān; Aramaic”: magyarul Korán; B kódolási hiba
+egyeb-003	hibas	jo	B	Sefaria BDB10031 „pit of She’ôl”: magyarul Seól; A kódolási hiba
+egyeb-004	jo	hibas	A	Zsolt 49:15 מִזְּבֻל לוֹ — két szó; B-ben a rafe az elveszett kötőjel nyoma, a szavak összetapadtak
+egyeb-005	hibas	jo	B	2Móz 32:27 עִבְרוּ וָשׁוּבוּ; Sefaria BDB09999 ugyanígy; A fordított sorrend
+egyeb-006	hibas	jo	B	Bír 8:16 וְאֶת קוֹצֵי — két szó; A összetapadt, rafe-nyommal
+egyeb-007	jo	hibas	A	Sefaria BDB04760: Pr 13:13 יֵחָבֶל־לוֹ — két szó; B összetapadt
+egyeb-008	hibas	jo	B	4Móz 27:18; Sefaria BDB09201: יְהוֹשֻׁעַ אִישׁ אֲשֶׁר־רוּחַ; A fordított sorrend
+egyeb-009	hibas	jo	B	1Móz 18:13 לָמָּה זֶּה; Sefaria BDB02558 לָֽמָּה־זֶּה; A összetapadt
+egyeb-010	hibas	jo	B	Sefaria BDB08931: „be read aloud (cf. Qal 4)”; A-ból hiányzik a nyitó zárójel
+egyeb-011	jo	hibas	A	1Móz 31:34 בְּכַר הַגָּמָל; B összetapadt
+egyeb-012	hibas	hibas	B	4Móz 11:5: B külön írja a szavakat, de a felsorolás sorrendje a vershez képest fordított, és a הבּ׳ rövidítésjele a szókapcsolat elejére került; A ráadásul összetapadt
+egyeb-013	hibas	jo	B	Sefaria BDB00981: בְּכָל־זֹאת — két szó; A összetapadt
+egyeb-014	hibas	jo	B	a könyvnév egyszer kell: Dán 2:21; A megkettőzi
+egyeb-015	hibas	hibas	A	Sefaria BDB04407: הכין לבב אֶל־י׳ — A sorrendje jó, de a י׳ hiányzik; B sorrendje fordított, és a י ott is hiányzik
+egyeb-016	jo	hibas	A	Hós 3:2 וְחֹמֶר שְׂעֹרִים וְלֵתֶךְ שְׂעֹרִים; B sorrendje fordított és összetapadt
+egyeb-017	jo	hibas	A	Sefaria BDB02148 „(out of Shee’ôl”: magyarul Seólból; B kódolási hiba
+egyeb-018	jo	hibas	A	Dán 1:3 רַב + סריסים, két szó; B összetapadt
+egyeb-019	hibas	jo	B	Én 3:6 מִי זֹאת; Sefaria BDB02558 מִי־זֹאת; A összetapadt
+egyeb-020	jo	hibas	A	Sefaria BDB04760: 1Kir 9:11 לְכָל־חֶפְצוֹ — két szó; B összetapadt
+egyeb-021	jo	hibas	A	Sefaria BDB00868 „used even of Sheʾôl Jb 10:21”: magyarul Seól; B kódolási hiba
+egyeb-022	hibas	jo	B	Ez 32:21 שְׁאוֹל; Sefaria BDB10183 „in She’ôl”: magyarul seól; A kódolási hiba
+egyeb-023	jo	hibas	A	Zsolt 103:1 כָל קְרָבַי — két szó; B összetapadt
+egyeb-024	jo	hibas	A	Sefaria BDB00131: „comp. Ar. أَدَمَة skin” — betű szerint egyezik; B-ből hiányzik a szó
+egyeb-025	jo	hibas	A	a magyar szövegben Seól a helyes alak; B kódolási hiba
+egyeb-026	jo	hibas	A	Sefaria BDB00131: „√דם cf. Ar. دَمَّ smear” — betű szerint egyezik; B-ből hiányzik a szó
+egyeb-027	hibas	jo	B	1Móz 24:6 הִשָּׁמֶר לְךָ; Sefaria BDB04760 הִשָּׁמֶר־לְךָ; A összetapadt
+egyeb-028	hibas	jo	B	a hely Jóel 4:13 (Sefaria BDB01522 „בָּשַׁל Jo 4:13”); A idegen „1Sam”-et told be
+egyeb-029	jo	hibas	A	Ézs 10:15 אֶת מְרִימָיו — két szó; B összetapadt
+egyeb-030	hibas	jo	B	Sefaria BDB05150: „38 Ne 10:34” — a könyvnév egyszer áll; A megkettőzi
+egyeb-031	jo	hibas	A	Sefaria BDB01247 „for She’ôl to consume away”: magyarul Seól; B kódolási hiba
+egyeb-032	hibas	jo	B	Ézs 5:14 שְׁאוֹל: magyarul Seól; A kódolási hiba
+egyeb-033	jo	hibas	A	Préd 9:4; Sefaria BDB04487: הוּא טוֹב מִן־הָאַרְיֵה הַמֵּת; B sorrendje fordított
+egyeb-034	jo	hibas	A	1Móz 7:19; Sefaria BDB10803: תַּחַת כָּל־הַשָּׁמַיִם; B sorrendje hibás
+egyeb-035	jo	hibas	A	2Krón 31:14 וְקוֹרֵא בֶן יִמְנָה הַלֵּוִי; a 31:4-ben nincs ilyen név
+egyeb-036	hibas	jo	B	Sefaria BDB04302: תּוֹתָח Jb 41:21 — a könyvnév egyszer kell; A megkettőzi
+egyeb-037	hibas	jo	B	1Sám 23:20; Sefaria BDB04760: לְכָל־אַוַּת נַפְשְׁךָ; A sorrendje fordított és összetapadt
+egyeb-038	hibas	jo	B	2Krón 32:28 לְכָל בְּהֵמָה — két szó; A összetapadt
+egyeb-039	hibas	jo	B	Józs 11:8 בִּקְעַת מִצְפֶּה; A összetapadt, és מצמה áll מצפה helyett
+egyeb-040	jo	hibas	A	3Móz 5:18 עַל שִׁגְגָתוֹ — két szó; B összetapadt
+egyeb-041	hibas	hibas	A	Sefaria BDB08197: „Inf. abs. of bread of מִנְחָה: פָּתוֹת אֹתָהּ פִּתִּים” — A visszaadja az „of bread”-et, de a kettőspont a מנחה elé került; B-ből a viszonyrag is hiányzik
+egyeb-042	hibas	jo	B	1Móz 25:20 פַּדַּן אֲרָם; A összetapadt, és מ áll פ helyett
+egyeb-043	hibas	jo	B	a hely Jóel 4:2 (חִלֵּקוּ); A idegen „1Chr”-t told be
+egyeb-044	hibas	hibas	B	Ézs 34:1 תֵּבֵל וְכָל צֶאֱצָאֶיהָ: B sorrendje és szóköze jó, de a תֵּבל-ből hiányzik a második cere; A fordított és összetapadt
+egyeb-045	hibas	jo	B	a hely 3Móz 1:16 (נֹצָתָהּ); A idegen „Jer”-t told be
+egyeb-046	jo	hibas	A	Sefaria BDB05441: „וַיַּמְלֵךְ 2 K 23:34 + 4 times”; 2Kir 33. fejezet nincs, a B-beli megjegyzést a nyomtatott szöveg nem támasztja alá
+egyeb-047	hibas	jo	B	1Móz 44:17 חָלִילָה לִּי מֵעֲשׂוֹת; A sorrendje fordított és összetapadt
+egyeb-048	jo	hibas	A	Sefaria BDB04108 „if I spread out Sheʾôl”: magyarul Seól; B kódolási hiba
+egyeb-049	jo	hibas	A	a hely Dán 3:28, a „Dan” a környezetben már áll; B megkettőzi
+egyeb-050	jo	hibas	A	1Móz 37:3 מִכָּל בָּנָיו — két szó; B összetapadt
+egyeb-051	jo	hibas	A	4Móz 5:2; Sefaria BDB04760: כָּל־טָמֵא לָנֶפֶשׁ; B sorrendje fordított és összetapadt
+egyeb-052	hibas	hibas	A	Sefaria BDB02413: וַיֵּלֶךְ הָלוֹךְ וְקָרֵב — A sorrendje jó, de ח áll ה helyett (חָלוֺךְ); B sorrendje is fordított
+egyeb-053	hibas	hibas	B	Sefaria BDB01292: בן הַבּ׳ — B külön írja a szavakat, de a rövidítésjel a szókapcsolat elejére került; A ráadásul összetapadt
+egyeb-054	hibas	jo	B	Jób 26:6 שְׁאוֹל: magyarul Seól; A kódolási hiba
+egyeb-055	jo	hibas	A	a magyar szövegben Seól a helyes alak; B kódolási hiba
+egyeb-056	hibas	jo	B	Bír 6:20 וְאֶת הַמָּרַק שְׁפוֹךְ; A sorrendje fordított és összetapadt
+egyeb-057	hibas	jo	B	Józs 19:13 גִּתָּה חֵפֶר; A sorrendje fordított
+egyeb-058	jo	hibas	A	2Móz 20:24; Sefaria BDB08726: בְּכָל־הַמָּקוֹם אֲשֶׁר; B sorrendje fordított és összetapadt
+egyeb-059	hibas	jo	B	Bír 7:24 וְאֶת הַיַּרְדֵּן — két szó; A összetapadt
+egyeb-060	hibas	jo	B	Péld 8:27; Sefaria BDB02881: בְּחֻקֿוֹ חוּג על־פני תהום; A sorrendje fordított
+egyeb-061	jo	hibas	A	a magyar szövegben Seól a helyes alak; B kódolási hiba
+egyeb-062	hibas	hibas	A	Sefaria BDB09864: „del. עַל־עֲפַר־אֶרֶץ” — A második fele jó, de az עַל־ elrontva (לְַעֲֿפַר); B a másik kötőjelet is elveszti
+egyeb-063	jo	hibas	A	2Móz 12:16; Sefaria BDB04760: לְכָל־נֶפֶשׁ — két szó; B összetapadt
+egyeb-064	jo	hibas	A	a hely Ámósz 8:8 (כָאֹר, a Nílus; Sefaria BDB07293 „Am 8:8”); B idegen „Deut”-ot told be
+egyeb-065	hibas	jo	B	a hely Ézs 16:4 (הַמֵּץ); A idegen „1Chr”-t told be
+egyeb-066	jo	hibas	A	1Móz 44:17 חָלִילָה לִּי מֵעֲשׂוֹת; B sorrendje fordított és összetapadt
+egyeb-067	jo	hibas	A	Jób 13:1 וַתָּבֶן לָהּ — két szó; B összetapadt
+egyeb-068	jo	hibas	A	2Krón 15:6 בְּכָל צָרָה — két szó; B összetapadt
+egyeb-069	hibas	jo	B	Eszt 9:4 וְשָׁמְעוֹ הוֹלֵךְ בְּכָל הַמְּדִינוֹת; A sorrendje fordított és összetapadt
+egyeb-070	jo	hibas	A	Sefaria BDB08931 „recite (the ‘Ḳorʾān’)”: magyarul Korán; B kódolási hiba
+egyeb-071	jo	hibas	A	a מִכֶּם רֵק helye 5Móz 32:47; az 1Kir-ben nincs 32. fejezet
+egyeb-072	hibas	hibas	B	1Móz 24:6 הִשָּׁמֶר לְךָ: B külön írja a szavakat, de a שׁ dagese hiányzik; A összetapadt is
+egyeb-073	hibas	jo	B	a könyvnév egyszer kell: Jób 19:19 (Sefaria BDB10921); A megkettőzi
+egyeb-074	jo	hibas	A	Sefaria BDB09919: „בִּ׳ by me ψ 102:9” — a könyvnév egyszer áll; B megkettőzi

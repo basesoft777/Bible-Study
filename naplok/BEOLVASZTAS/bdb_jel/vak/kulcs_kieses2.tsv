@@ -1,0 +1,120 @@
+# proveniencia: scope=a „[…]” végleges listájának vak mintája, mag 202612241; olvasónak nem adható | forras=csere/kieses_jel.tsv | ts=2026-12-24
+azon	lap	iras	fajta	hiba	tabla	kulcs	elofordulas	regi	uj
+M001	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H8297|sorszam=2	2/2	 , 	 […], 
+M002	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H7185|sorszam=2	1/1	 […] () 	 […] ([…]) 
+M003	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H3588|sorszam=5	1/1	 , , 	 […], […], 
+M004	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H5473|sorszam=2	1/1	 ; — 	 […]; — 
+M005	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H7835|sorszam=2	1/1	 , 	 […], […] 
+M006	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H5774|sorszam=2	1/1	, , 	, […], […] 
+M007	1	szir	kontroll	arrebb	adat/forditasok.tsv	szotar=BDB|strong=H0776|entry_id=H776|jelentes_szam=teljes|mezo=forditas_hu	1/1	, ) — ׳	, […]) — ׳
+M008	2	arab	kontroll	arrebb	adat/forditasok.tsv	szotar=BDB|strong=H0400|entry_id=H400|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M009	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0098|entry_id=H98|jelentes_szam=sz2|mezo=forditas_hu	1/1	., , 	., […], 
+M010	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H0595|sorszam=3	1/1	 , 	 […], 
+M011	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H2687|sorszam=2	1/1	, ) — 	, […]) — 
+M012	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H5341|entry_id=H5341|jelentes_szam=teljes|mezo=forditas_hu	1/1	 (, 	 ([…], 
+M013	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H7835|entry_id=H7835|jelentes_szam=sz2|mezo=forditas_hu	1/1	 , 	 […], […] 
+M014	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H6705|entry_id=H6705|jelentes_szam=sz2|mezo=forditas_hu	1/1	; , , 	; […], […], 
+M015	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H0834|sorszam=21	1/1	, , 	, […], 
+M016	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3034|entry_id=H3034|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], […] 
+M017	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H4119|entry_id=H4119|jelentes_szam=sz3|mezo=forditas_hu	1/1	, ); — 	, […]); — 
+M018	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3971|entry_id=H3971|jelentes_szam=sz6|mezo=forditas_hu	1/1	, ); — 	, […]); — 
+M019	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H3644|sorszam=3	1/1	. ) 	. […]) 
+M020	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H1918|sorszam=2	1/1	 , 	 […], 
+M021	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H1097|sorszam=2	1/1	 (, 	 ([…], […] 
+M022	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H0686|sorszam=2	1/1	, , 	, […], 
+M023	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H4479|sorszam=4	1/1	 , 	 […], 
+M024	2	arab	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H7088|sorszam=2	2/2	, , 	, […], 
+M025	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H2076|sorszam=2	1/1	, , 	, […], 
+M026	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1121|entry_id=H1121|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], 
+M027	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H6285|entry_id=H6285|jelentes_szam=teljes|mezo=forditas_hu	1/1	, ); — 	, […]); — 
+M028	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H3950|sorszam=2	1/1	; ; 	; […]; 
+M029	1	szir	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H4834|sorszam=2	1/1	 , 	 […], 
+M030	2	szir	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H7477|sorszam=2	1/1	, , 	, […], 
+M031	1	szir	kontroll	arrebb	adat/forditasok.tsv	szotar=BDB|strong=H1254|entry_id=H1254|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M032	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H8085|sorszam=2	1/1	, , 	, […], 
+M033	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H2344|sorszam=2	1/1	, ) — ׳	, […]) — ׳
+M034	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0860|entry_id=H860|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M035	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1618|entry_id=H1618|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M036	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H8247|entry_id=H8247|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , , 	, […], […], 
+M037	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H6581|sorszam=2	1/1	 […] () 	 […] ([…]) 
+M038	2	arab	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H7788|sorszam=2	1/1	 […] () 	 […] ([…]) 
+M039	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2719|entry_id=H2719|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], 
+M040	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1494|entry_id=H1494|jelentes_szam=sz2|mezo=forditas_hu	1/1	 , 	 , […] 
+M041	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3588|entry_id=H3588|jelentes_szam=sz5|mezo=forditas_hu	1/1	 , , 	 […], […], 
+M042	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H3266|sorszam=2	1/1	. ; 	. […]; 
+M043	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H4279|entry_id=H4279|jelentes_szam=sz3|mezo=forditas_hu	1/1	 ; 	 […]; 
+M044	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H5125|sorszam=2	1/1	, , 	, […], 
+M045	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H4834|entry_id=H4834|jelentes_szam=sz2|mezo=forditas_hu	1/1	 , 	 […], 
+M046	2	szir	kontroll	arrebb	adat/forditasok.tsv	szotar=BDB|strong=H2344|entry_id=H2344|jelentes_szam=sz2|mezo=forditas_hu	1/1	, ) — ׳	, […]) — ׳
+M047	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3243|entry_id=H3243|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M048	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0686|entry_id=H686|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M049	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H3971|sorszam=6	1/1	, ); — 	, […]); — 
+M050	2	arab	kontroll	arrebb	adat/forditasok.tsv	szotar=BDB|strong=H7069|entry_id=H7069|jelentes_szam=teljes|mezo=forditas_hu	1/1	 […] (,) 	 […] ([…], […]) 
+M051	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H5125|entry_id=H5125|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M052	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H5584|sorszam=2	1/1	 ), 	 […]), 
+M053	1	arab	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H2719|sorszam=2	1/1	, , 	, […], 
+M054	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H0784|sorszam=2	1/1	, , 	, […], 
+M055	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H5774|sorszam=2	2/2	 , 	 […], […] 
+M056	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H8085|entry_id=H8085|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], 
+M057	1	etiop	valodi	-	adat/bdb_szakaszok.tsv	strong=H6633|sorszam=2	1/1	 […] ( > ) 	 […] ( > […]) 
+M058	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H4229|sorszam=12	1/1	 = , 	 […] = […], 
+M059	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H0400|sorszam=2	1/1	, , 	, […], 
+M060	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0992|entry_id=H992|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M061	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H5774|entry_id=H5774|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], […] 
+M062	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H1254|sorszam=2	1/1	, , 	, […], 
+M063	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3950|entry_id=H3950|jelentes_szam=sz2|mezo=forditas_hu	1/1	; ; 	; […]; 
+M064	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H7126|sorszam=3	1/1	, , 	, […], 
+M065	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H0518|sorszam=2	1/1	 ( + ) [	 ( […] + […]) [
+M066	2	etiop	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H6633|entry_id=H6633|jelentes_szam=sz2|mezo=forditas_hu	1/1	 […] ( > ) 	 […] ( > […]) 
+M067	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H2008|sorszam=2	1/1	 , , 	 […], […], […] 
+M068	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H8401|entry_id=H8401|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M069	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H2254|sorszam=2	1/1	, , 	, […], 
+M070	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H5973|sorszam=2	1/1	, , 	, […], 
+M071	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2008|entry_id=H2008|jelentes_szam=sz2|mezo=forditas_hu	1/1	 , , 	 […], […], […] 
+M072	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1918|entry_id=H1918|jelentes_szam=sz2|mezo=forditas_hu	1/1	 , 	 […], 
+M073	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H4127|sorszam=2	1/1	 […] () 	 […] ([…]) 
+M074	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H6620|entry_id=H6620|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M075	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H1121|sorszam=2	1/1	, , 	, […], 
+M076	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H6622|sorszam=2	1/1	, , 	, […], 
+M077	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H6798|entry_id=H6798|jelentes_szam=sz2|mezo=forditas_hu	1/1	,, 	, […], 
+M078	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2603|entry_id=H2603|jelentes_szam=teljes|mezo=forditas_hu	1/1	 ; 	 […]; 
+M079	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H1618|sorszam=2	1/1	, , 	, […], 
+M080	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3462|entry_id=H3462|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], […] 
+M081	1	szir	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H2245|sorszam=2	1/1	, , 	, […], 
+M082	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1811|entry_id=H1811|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , 	, […], 
+M083	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1755|entry_id=H1755|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], 
+M084	2	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1706|entry_id=H1706|jelentes_szam=sz2|mezo=forditas_hu	1/1	, , , 	, […], […], 
+M085	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H7136|sorszam=2	1/1	 , 	 , […] 
+M086	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H0996|sorszam=4	1/1	, , […]; ), 	, […], […]; […]), 
+M087	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2206|entry_id=H2206|jelentes_szam=sz2|mezo=forditas_hu	1/1	, ) — 	, […]) — 
+M088	2	szir	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H1755|sorszam=3	1/1	, , 	, […], 
+M089	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2616|entry_id=H2616|jelentes_szam=sz5|mezo=forditas_hu	1/1	, , 	, […], 
+M090	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H7743|sorszam=2	2/2	 […] () 	 […] ([…]) 
+M091	1	szir	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H1300|sorszam=2	1/1	, ) — 	, […]) — 
+M092	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H3344|sorszam=2	1/1	, , 	, […], 
+M093	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H4043|entry_id=H4043|jelentes_szam=teljes|mezo=forditas_hu	1/1	, ) — 	, […]) — 
+M094	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H2070|sorszam=2	1/1	, , ); — 	, […], […]); — 
+M095	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz22|mezo=forditas_hu	1/1	, , 	, […], 
+M096	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H6589|sorszam=2	1/1	, , 	, […], 
+M097	1	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1000|entry_id=H1000|jelentes_szam=sz2|mezo=forditas_hu	1/1	, ) — 	, […]) — 
+M098	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2142|entry_id=H2142|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], 
+M099	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H6017|sorszam=2	1/1	 = ; √ 	 = […]; √ 
+M100	2	arab	kontroll	arrebb	adat/forditasok.tsv	szotar=BDB|strong=H3897|entry_id=H3897|jelentes_szam=sz2|mezo=forditas_hu	1/1	 ; 	 […]; 
+M101	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H3123|sorszam=2	1/1	., ) — 	., […]) — 
+M102	2	arab	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H8130|sorszam=2	1/1	, , 	, […], 
+M103	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H0992|sorszam=2	1/1	, , 	, […], 
+M104	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H1314|sorszam=2	1/1	, , 	, […], 
+M105	1	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H7043|sorszam=3	1/2	, : 	, […]: 
+M106	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H6584|sorszam=2	1/1	, , 	, […], 
+M107	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H1518|entry_id=H1518|jelentes_szam=sz2|mezo=forditas_hu	1/1	 ; 	 […]; 
+M108	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H2637|sorszam=2	1/1	, , 	, […], 
+M109	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0834|entry_id=H834|jelentes_szam=sz21|mezo=forditas_hu	2/2	, , 	, […], 
+M110	2	arab	kontroll	arrebb	adat/bdb_szakaszok.tsv	strong=H1409|sorszam=2	1/1	, ) — 	, […]) — 
+M111	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2687|entry_id=H2687|jelentes_szam=sz2|mezo=forditas_hu	1/1	, ) — 	, […]) — 
+M112	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H3654|entry_id=H3654|jelentes_szam=sz4|mezo=forditas_hu	1/1	, , 	, […], 
+M113	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H3653|sorszam=2	1/1	, ) — 	, […]) — 
+M114	2	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H0859|sorszam=5	1/1	, , , 	, […], […], 
+M115	1	szir	valodi	-	adat/bdb_szakaszok.tsv	strong=H0657|sorszam=9	1/1	, , 	, […], 
+M116	2	arab	valodi	-	adat/bdb_szakaszok.tsv	strong=H5804|sorszam=2	1/1	 , 	 […], 
+M117	1	szir	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H2914|entry_id=H2914|jelentes_szam=sz2|mezo=forditas_hu	1/1	, ) — 	, […]) — 
+M118	2	arab	valodi	-	adat/forditasok.tsv	szotar=BDB|strong=H0784|entry_id=H784|jelentes_szam=teljes|mezo=forditas_hu	1/1	, , 	, […], 

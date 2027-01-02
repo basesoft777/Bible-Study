@@ -2200,7 +2200,8 @@ class Frissesseg:
                 self._sorok[ut] = (None, None, [s for s in sorok if s.strip()], None)
         return self._sorok[ut]
 
-    def hash(self, rel, kulcs):
+    def darabok(self, rel, kulcs):
+        """A hash-elt sorlista: `.tsv`-nél a fejléc és a rendezett talált sorok, másnál a nem üres sorok."""
         fej, oszlopok, sorok, mezok = self._forras(rel)
         if kulcs != '*':
             if oszlopok is None:
@@ -2218,8 +2219,10 @@ class Frissesseg:
         if not sorok:
             raise FrissHiba('a forrássor eltűnt (0 talált sor): újra egyeztetendő')
         # .tsv: az átrendezés nem változás; más fájlnál a sorrend is tartalom
-        darabok = [fej] + sorted(sorok) if oszlopok is not None else sorok
-        return hashlib.sha256('\n'.join(darabok).encode('utf-8')).hexdigest()
+        return [fej] + sorted(sorok) if oszlopok is not None else sorok
+
+    def hash(self, rel, kulcs):
+        return hashlib.sha256('\n'.join(self.darabok(rel, kulcs)).encode('utf-8')).hexdigest()
 
     def szamol(self, mezok, latott):
         """Egy sor (id, állítás, forrásfájl, kulcs[, hash]) alaki és forrás-próbái; visszatér: a számolt hash."""

@@ -1,0 +1,346 @@
+# GENERÁLT: naplok/BEOLVASZTAS/thayer/vak_versszam2.py — kézzel nem szerkesztendő
+sorszam	sorkulcs	csoport	thayer_szam	mai	gepi_teendo	gepi_uj	gepi_alap	jeloltek
+1	G1314:2	zsoltar_szoegyezes	Zsolt 90:11	Zsolt 90:11	atvaltas	Zsolt 91:11	szo_az_lxx_versben	A=Zsolt 91:11;B=Zsolt 91:10;C=Zsolt 90:10;D=Zsolt 90:12;E=Zsolt 90:11;F=Zsolt 91:12
+2	G1314:5	zsoltar_szoegyezes	Zsolt 40:3	Zsolt 40:3	atvaltas	Zsolt 41:3	szo_az_lxx_versben	A=Zsolt 41:4;B=Zsolt 40:4;C=Zsolt 41:3;D=Zsolt 40:5;E=Zsolt 40:3;F=Zsolt 40:2;G=Zsolt 41:2
+3	G1578:5	zsoltar_szoegyezes	Zsolt 13:3	Zsolt 13:3	atvaltas	Zsolt 14:3	szo_az_lxx_versben	A=Zsolt 14:3;B=Zsolt 13:5;C=Zsolt 14:4;D=Zsolt 13:3;E=Zsolt 13:2;F=Zsolt 13:4;G=Zsolt 14:2
+4	G1578:7	zsoltar_szoegyezes	Zsolt 33:15	Zsolt 33:15	atvaltas	Zsolt 34:15	szo_az_lxx_versben	A=Zsolt 34:15;B=Zsolt 34:16;C=Zsolt 33:14;D=Zsolt 34:14;E=Zsolt 33:15;F=Zsolt 33:16
+5	G3962:35	zsoltar_szoegyezes	Zsolt 21:5	Zsolt 21:5	atvaltas	Zsolt 22:5	szo_az_lxx_versben	A=Zsolt 21:7;B=Zsolt 21:4;C=Zsolt 21:5;D=Zsolt 22:6;E=Zsolt 21:6;F=Zsolt 22:4;G=Zsolt 22:5
+6	G2816:7	zsoltar_szoegyezes	Zsolt 36:9	Zsolt 36:9	atvaltas	Zsolt 37:9	szo_az_lxx_versben	A=Zsolt 37:8;B=Zsolt 36:9;C=Zsolt 36:8;D=Zsolt 37:9;E=Zsolt 36:11;F=Zsolt 36:10;G=Zsolt 37:10
+7	G2816:8	zsoltar_szoegyezes	Zsolt 36:11	Zsolt 36:11	atvaltas	Zsolt 37:11	szo_az_lxx_versben	A=Zsolt 36:13;B=Zsolt 36:12;C=Zsolt 37:11;D=Zsolt 36:10;E=Zsolt 37:12;F=Zsolt 36:11;G=Zsolt 37:10
+8	G2816:17	zsoltar_szoegyezes	Zsolt 36:11	Zsolt 36:11	atvaltas	Zsolt 37:11	szo_az_lxx_versben	A=Zsolt 36:13;B=Zsolt 36:11;C=Zsolt 36:12;D=Zsolt 37:12;E=Zsolt 36:10;F=Zsolt 37:11;G=Zsolt 37:10
+9	G4012:62	zsoltar_szoegyezes	Zsolt 39:7	Zsolt 39:7	atvaltas	Zsolt 40:7	szo_az_lxx_versben	A=Zsolt 39:9;B=Zsolt 39:8;C=Zsolt 39:7;D=Zsolt 40:7;E=Zsolt 39:6;F=Zsolt 40:6;G=Zsolt 40:8
+10	G4638:2	zsoltar_szoegyezes	Zsolt 14:1	Zsolt 14:1	atvaltas	Zsolt 15:1	szo_az_lxx_versben	A=Zsolt 14:1;B=Zsolt 15:2;C=Zsolt 15:1;D=Zsolt 14:2
+11	G4638:3	zsoltar_szoegyezes	Zsolt 25:8	Zsolt 25:8	atvaltas	Zsolt 26:8	szo_az_lxx_versben	A=Zsolt 25:9;B=Zsolt 26:9;C=Zsolt 26:8;D=Zsolt 25:8;E=Zsolt 26:7;F=Zsolt 25:7
+12	G4638:4	zsoltar_szoegyezes	Zsolt 42:3	Zsolt 42:3	atvaltas	Zsolt 43:3	szo_az_lxx_versben	A=Zsolt 43:3;B=Zsolt 42:3;C=Zsolt 43:2;D=Zsolt 42:4;E=Zsolt 42:5;F=Zsolt 43:4;G=Zsolt 42:2
+13	G4638:5	zsoltar_szoegyezes	Zsolt 45:5	Zsolt 45:5	atvaltas	Zsolt 46:5	szo_az_lxx_versben	A=Zsolt 45:5;B=Zsolt 45:4;C=Zsolt 46:4;D=Zsolt 45:7;E=Zsolt 45:6;F=Zsolt 46:5;G=Zsolt 46:6
+14	G5526:15	zsoltar_szoegyezes	Zsolt 103:13	Zsolt 103:13	atvaltas	Zsolt 104:13	szo_az_lxx_versben	A=Zsolt 104:13;B=Zsolt 104:12;C=Zsolt 103:14;D=Zsolt 103:12;E=Zsolt 104:14;F=Zsolt 103:13
+15	G5526:19	zsoltar_szoegyezes	Zsolt 106:9	Zsolt 106:9	atvaltas	Zsolt 107:9	szo_az_lxx_versben	A=Zsolt 107:10;B=Zsolt 107:9;C=Zsolt 106:10;D=Zsolt 106:8;E=Zsolt 106:9;F=Zsolt 107:8
+16	G1401:55	zsoltar_szoegyezes	Zsolt 88:4	Zsolt 88:4	atvaltas	Zsolt 89:4	szo_az_lxx_versben	A=Zsolt 89:4;B=Zsolt 89:5;C=Zsolt 88:4;D=Zsolt 88:5;E=Zsolt 88:3;F=Zsolt 88:6;G=Zsolt 89:3
+17	G2572:8	zsoltar_szoegyezes	Zsolt 84:3	Zsolt 84:3	atvaltas	Zsolt 85:3	szo_az_lxx_versben	A=Zsolt 85:3;B=Zsolt 85:4;C=Zsolt 85:2;D=Zsolt 84:5;E=Zsolt 84:4;F=Zsolt 84:3;G=Zsolt 84:2
+18	G4645:5	zsoltar_szoegyezes	Zsolt 94:8	Zsolt 94:8	atvaltas	Zsolt 95:8	szo_az_lxx_versben	A=Zsolt 94:8;B=Zsolt 95:9;C=Zsolt 94:9;D=Zsolt 95:8;E=Zsolt 94:7;F=Zsolt 95:7
+19	G1914:6	zsoltar_szoegyezes	Zsolt 68:17	Zsolt 68:17	atvaltas	Zsolt 69:17	szo_az_lxx_versben	A=Zsolt 69:17;B=Zsolt 69:18;C=Zsolt 68:16;D=Zsolt 69:16;E=Zsolt 68:19;F=Zsolt 68:17;G=Zsolt 68:18
+20	G4750:40	zsoltar_szoegyezes	Zsolt 32:6	Zsolt 32:6	atvaltas	Zsolt 33:6	szo_az_lxx_versben	A=Zsolt 32:7;B=Zsolt 32:5;C=Zsolt 33:5;D=Zsolt 33:7;E=Zsolt 32:6;F=Zsolt 33:6
+21	G4750:53	zsoltar_szoegyezes	Zsolt 106:42	Zsolt 106:42	atvaltas	Zsolt 107:42	szo_az_lxx_versben	A=Zsolt 106:42;B=Zsolt 107:43;C=Zsolt 106:43;D=Zsolt 107:42;E=Zsolt 107:41;F=Zsolt 106:41
+22	G4433:3	zsoltar_szoegyezes	Zsolt 78:8	Zsolt 78:8	atvaltas	Zsolt 79:8	szo_az_lxx_versben	A=Zsolt 79:7;B=Zsolt 78:7;C=Zsolt 79:9;D=Zsolt 78:8;E=Zsolt 79:8;F=Zsolt 78:9
+23	G4433:5	zsoltar_szoegyezes	Zsolt 33:11	Zsolt 33:11	atvaltas	Zsolt 34:11	szo_az_lxx_versben	A=Zsolt 33:10;B=Zsolt 34:11;C=Zsolt 33:12;D=Zsolt 34:10;E=Zsolt 33:11;F=Zsolt 34:12
+24	G0330:1	zsoltar_szoegyezes	Zsolt 27:7	Zsolt 27:7	atvaltas	Zsolt 28:7	szo_az_lxx_versben	A=Zsolt 28:7;B=Zsolt 27:8;C=Zsolt 27:7;D=Zsolt 27:6;E=Zsolt 28:6;F=Zsolt 28:8
+25	G3618:48	zsoltar_szoegyezes	Zsolt 27:5	Zsolt 27:5	atvaltas	Zsolt 28:5	szo_az_lxx_versben	A=Zsolt 27:4;B=Zsolt 28:4;C=Zsolt 28:5;D=Zsolt 27:5;E=Zsolt 27:6;F=Zsolt 28:6
+26	G1651:16	zsoltar_szoegyezes	Zsolt 37:2	Zsolt 37:2	atvaltas	Zsolt 38:2	szo_az_lxx_versben	A=Zsolt 38:1;B=Zsolt 38:3;C=Zsolt 37:3;D=Zsolt 37:1;E=Zsolt 37:2;F=Zsolt 38:2
+27	G0165:9	zsoltar_szoegyezes	Zsolt 44:7	Zsolt 44:7	atvaltas	Zsolt 45:7	szo_az_lxx_versben	A=Zsolt 45:7;B=Zsolt 44:6;C=Zsolt 44:8;D=Zsolt 45:6;E=Zsolt 44:9;F=Zsolt 44:7;G=Zsolt 45:8
+28	G0165:57	zsoltar_szoegyezes	Zsolt 144:13	Zsolt 144:13	atvaltas	Zsolt 145:13	szo_az_lxx_versben	A=Zsolt 144:12;B=Zsolt 144:13;C=Zsolt 145:14;D=Zsolt 144:14;E=Zsolt 145:12;F=Zsolt 145:13
+29	G5158:9	zsoltar_szoegyezes	Zsolt 41:2	Zsolt 41:2	atvaltas	Zsolt 42:2	szo_az_lxx_versben	A=Zsolt 41:1;B=Zsolt 42:1;C=Zsolt 42:2;D=Zsolt 41:4;E=Zsolt 41:2;F=Zsolt 41:3;G=Zsolt 42:3
+30	G1096:260	zsoltar_szoegyezes	Zsolt 68:23	Zsolt 68:23	atvaltas	Zsolt 69:23	szo_az_lxx_versben	A=Zsolt 69:23;B=Zsolt 68:25;C=Zsolt 68:22;D=Zsolt 68:24;E=Zsolt 69:22;F=Zsolt 68:23;G=Zsolt 69:24
+31	G1096:261	zsoltar_szoegyezes	Zsolt 68:23	Zsolt 68:23	atvaltas	Zsolt 69:23	szo_az_lxx_versben	A=Zsolt 69:22;B=Zsolt 68:24;C=Zsolt 68:22;D=Zsolt 69:23;E=Zsolt 68:23;F=Zsolt 68:25;G=Zsolt 69:24
+32	G3172:4	zsoltar_szoegyezes	Zsolt 144:3	Zsolt 144:3	atvaltas	Zsolt 145:3	szo_az_lxx_versben	A=Zsolt 144:3;B=Zsolt 145:3;C=Zsolt 144:4;D=Zsolt 145:2;E=Zsolt 145:4;F=Zsolt 144:2
+33	G3172:5	zsoltar_szoegyezes	Zsolt 144:6	Zsolt 144:6	atvaltas	Zsolt 145:6	szo_az_lxx_versben	A=Zsolt 145:5;B=Zsolt 145:6;C=Zsolt 145:7;D=Zsolt 144:6;E=Zsolt 144:7;F=Zsolt 144:5
+34	G2298:3	zsoltar_szoegyezes	Zsolt 92:4	Zsolt 92:4	atvaltas	Zsolt 93:4	szo_az_lxx_versben	A=Zsolt 93:3;B=Zsolt 92:6;C=Zsolt 92:5;D=Zsolt 93:5;E=Zsolt 92:3;F=Zsolt 92:4;G=Zsolt 93:4
+35	G0042:1	zsoltar_szoegyezes	Zsolt 95:6	Zsolt 95:6	atvaltas	Zsolt 96:6	szo_az_lxx_versben	A=Zsolt 95:6;B=Zsolt 95:7;C=Zsolt 96:5;D=Zsolt 96:6;E=Zsolt 96:7;F=Zsolt 95:5
+36	G0042:2	zsoltar_szoegyezes	Zsolt 144:5	Zsolt 144:5	atvaltas	Zsolt 145:5	szo_az_lxx_versben	A=Zsolt 144:4;B=Zsolt 145:5;C=Zsolt 145:6;D=Zsolt 144:6;E=Zsolt 144:5;F=Zsolt 145:4
+37	G5547:3	zsoltar_szoegyezes	Zsolt 104:15	Zsolt 104:15	atvaltas	Zsolt 105:15	szo_az_lxx_versben	A=Zsolt 105:14;B=Zsolt 105:16;C=Zsolt 104:16;D=Zsolt 104:15;E=Zsolt 105:15;F=Zsolt 104:14
+38	G5622:3	zsoltar_szoegyezes	Zsolt 29:10	Zsolt 29:10	atvaltas	Zsolt 30:10	szo_az_lxx_versben	A=Zsolt 30:11;B=Zsolt 29:11;C=Zsolt 29:9;D=Zsolt 30:9;E=Zsolt 30:10;F=Zsolt 29:10
+39	G2836:19	zsoltar_szoegyezes	Zsolt 21:11	Zsolt 21:11	atvaltas	Zsolt 22:11	szo_az_lxx_versben	A=Zsolt 22:10;B=Zsolt 22:11;C=Zsolt 21:10;D=Zsolt 21:12;E=Zsolt 21:13;F=Zsolt 21:11;G=Zsolt 22:12
+40	G1383:3	zsoltar_szoegyezes	Zsolt 11:7	Zsolt 11:7	atvaltas	Zsolt 12:7	szo_az_lxx_versben	A=Zsolt 12:7;B=Zsolt 12:8;C=Zsolt 12:6;D=Zsolt 11:7;E=Zsolt 11:6
+41	G3570:11	zsoltar_szoegyezes	Zsolt 16:11	Zsolt 16:11	atvaltas	Zsolt 17:11	szo_az_lxx_versben	A=Zsolt 16:10;B=Zsolt 17:10;C=Zsolt 16:11;D=Zsolt 17:11;E=Zsolt 17:12
+42	G1188:36	zsoltar_szoegyezes	Zsolt 44:10	Zsolt 44:10	atvaltas	Zsolt 45:10	szo_az_lxx_versben	A=Zsolt 44:9;B=Zsolt 45:9;C=Zsolt 44:10;D=Zsolt 45:11;E=Zsolt 44:12;F=Zsolt 44:11;G=Zsolt 45:10
+43	G1188:37	zsoltar_szoegyezes	Zsolt 109:1	Zsolt 109:1	atvaltas	Zsolt 110:1	szo_az_lxx_versben	A=Zsolt 110:2;B=Zsolt 109:1;C=Zsolt 109:2;D=Zsolt 110:1
+44	G2193:98	zsoltar_szoegyezes	Zsolt 12:2	Zsolt 12:2	atvaltas	Zsolt 13:2	szo_az_lxx_versben	A=Zsolt 13:1;B=Zsolt 12:3;C=Zsolt 12:1;D=Zsolt 13:3;E=Zsolt 13:2;F=Zsolt 12:4;G=Zsolt 12:2
+45	G2614:2	zsoltar_szoegyezes	Zsolt 22:6	Zsolt 22:6	atvaltas	Zsolt 23:6	szo_az_lxx_versben	A=Zsolt 22:8;B=Zsolt 22:7;C=Zsolt 22:6;D=Zsolt 23:5;E=Zsolt 23:6;F=Zsolt 22:5
+46	G1454:1	zsoltar_szoegyezes	Zsolt 138:2	Zsolt 138:2	atvaltas	Zsolt 139:2	szo_az_lxx_versben	A=Zsolt 139:2;B=Zsolt 138:1;C=Zsolt 138:2;D=Zsolt 139:1;E=Zsolt 138:3;F=Zsolt 139:3
+47	G3947:5	zsoltar_szoegyezes	Zsolt 105:29	Zsolt 105:29	atvaltas	Zsolt 106:29	szo_az_lxx_versben	A=Zsolt 105:29;B=Zsolt 106:29;C=Zsolt 106:30;D=Zsolt 105:30;E=Zsolt 106:28;F=Zsolt 105:28
+48	G5543:7	zsoltar_szoegyezes	Zsolt 33:9	Zsolt 33:9	atvaltas	Zsolt 34:9	szo_az_lxx_versben	A=Zsolt 33:8;B=Zsolt 34:10;C=Zsolt 33:10;D=Zsolt 34:8;E=Zsolt 34:9;F=Zsolt 33:9
+49	G2559:8	zsoltar_szoegyezes	Zsolt 105:32	Zsolt 105:32	atvaltas	Zsolt 106:32	szo_az_lxx_versben	A=Zsolt 106:32;B=Zsolt 106:33;C=Zsolt 105:32;D=Zsolt 105:33;E=Zsolt 105:31;F=Zsolt 106:31
+50	G2476:148	zsoltar_szoegyezes	Zsolt 35:13	Zsolt 35:13	atvaltas	Zsolt 36:13	szo_az_lxx_versben	A=Zsolt 35:12;B=Zsolt 35:13;C=Zsolt 36:12;D=Zsolt 36:13;E=Zsolt 35:14
+51	G3927:5	zsoltar_szoegyezes	Zsolt 38:13	Zsolt 38:13	atvaltas	Zsolt 39:13	szo_az_lxx_versben	A=Zsolt 38:12;B=Zsolt 39:12;C=Zsolt 39:14;D=Zsolt 38:15;E=Zsolt 38:13;F=Zsolt 39:13;G=Zsolt 38:14
+52	G2853:4	zsoltar_szoegyezes	Zsolt 62:9	Zsolt 62:9	atvaltas	Zsolt 63:9	szo_az_lxx_versben	A=Zsolt 62:10;B=Zsolt 63:10;C=Zsolt 62:11;D=Zsolt 62:8;E=Zsolt 63:8;F=Zsolt 63:9;G=Zsolt 62:9
+53	G1269:2	zsoltar_szoegyezes	Zsolt 34:19	Zsolt 34:19	atvaltas	Zsolt 35:19	szo_az_lxx_versben	A=Zsolt 34:19;B=Zsolt 34:20;C=Zsolt 35:20;D=Zsolt 35:18;E=Zsolt 34:18;F=Zsolt 35:19;G=Zsolt 34:21
+54	G1140:9	zsoltar_szoegyezes	Zsolt 90:6	Zsolt 90:6	atvaltas	Zsolt 91:6	szo_az_lxx_versben	A=Zsolt 90:6;B=Zsolt 90:5;C=Zsolt 90:7;D=Zsolt 91:6;E=Zsolt 91:7;F=Zsolt 91:5
+55	G1140:40	zsoltar_szoegyezes	Zsolt 95:5	Zsolt 95:5	atvaltas	Zsolt 96:5	szo_az_lxx_versben	A=Zsolt 95:4;B=Zsolt 96:4;C=Zsolt 96:6;D=Zsolt 96:5;E=Zsolt 95:5;F=Zsolt 95:6
+56	G1140:42	zsoltar_szoegyezes	Zsolt 105:37	Zsolt 105:37	atvaltas	Zsolt 106:37	szo_az_lxx_versben	A=Zsolt 105:36;B=Zsolt 106:36;C=Zsolt 106:37;D=Zsolt 105:37;E=Zsolt 106:38;F=Zsolt 105:38
+57	G0889:2	zsoltar_szoegyezes	Zsolt 13:3	Zsolt 13:3	atvaltas	Zsolt 14:3	szo_az_lxx_versben	A=Zsolt 13:4;B=Zsolt 14:2;C=Zsolt 13:3;D=Zsolt 14:3;E=Zsolt 13:2;F=Zsolt 14:4;G=Zsolt 13:5
+58	G2309:123	zsoltar_szoegyezes	Zsolt 111:1	Zsolt 111:1	atvaltas	Zsolt 112:1	szo_az_lxx_versben	A=Zsolt 111:2;B=Zsolt 112:2;C=Zsolt 112:1;D=Zsolt 111:1
+59	G2309:124	zsoltar_szoegyezes	Zsolt 146:10	Zsolt 146:10	atvaltas	Zsolt 147:10	szo_az_lxx_versben	A=Zsolt 146:10;B=Zsolt 146:9;C=Zsolt 147:9;D=Zsolt 147:11;E=Zsolt 147:10
+60	G2309:131	zsoltar_szoegyezes	Zsolt 21:9	Zsolt 21:9	atvaltas	Zsolt 22:9	szo_az_lxx_versben	A=Zsolt 22:10;B=Zsolt 21:10;C=Zsolt 21:11;D=Zsolt 22:8;E=Zsolt 21:8;F=Zsolt 22:9;G=Zsolt 21:9
+61	G2309:132	zsoltar_szoegyezes	Zsolt 40:12	Zsolt 40:12	atvaltas	Zsolt 41:12	szo_az_lxx_versben	A=Zsolt 41:11;B=Zsolt 40:14;C=Zsolt 41:13;D=Zsolt 40:13;E=Zsolt 40:12;F=Zsolt 41:12;G=Zsolt 40:11
+62	G2309:140	zsoltar_szoegyezes	Zsolt 39:7	Zsolt 39:7	atvaltas	Zsolt 40:7	szo_az_lxx_versben	A=Zsolt 40:8;B=Zsolt 40:6;C=Zsolt 39:8;D=Zsolt 40:7;E=Zsolt 39:7;F=Zsolt 39:6;G=Zsolt 39:9
+63	G2309:189	zsoltar_szoegyezes	Zsolt 39:7	Zsolt 39:7	atvaltas	Zsolt 40:7	szo_az_lxx_versben	A=Zsolt 39:6;B=Zsolt 40:8;C=Zsolt 40:6;D=Zsolt 39:7;E=Zsolt 39:8;F=Zsolt 39:9;G=Zsolt 40:7
+64	G1223:47	zsoltar_szoegyezes	Zsolt 68:24	Zsolt 68:24	atvaltas	Zsolt 69:24	szo_az_lxx_versben	A=Zsolt 68:26;B=Zsolt 69:24;C=Zsolt 68:23;D=Zsolt 69:25;E=Zsolt 69:23;F=Zsolt 68:24;G=Zsolt 68:25
+65	G2700:4	zsoltar_szoegyezes	Zsolt 10:2	Zsolt 10:2	atvaltas	Zsolt 11:2	szo_az_lxx_versben	A=Zsolt 11:3;B=Zsolt 10:2;C=Zsolt 10:3;D=Zsolt 11:1;E=Zsolt 11:2;F=Zsolt 10:1
+66	G4150:8	zsoltar_szoegyezes	Zsolt 50:4	Zsolt 50:4	atvaltas	Zsolt 51:4	szo_az_lxx_versben	A=Zsolt 51:4;B=Zsolt 50:5;C=Zsolt 51:5;D=Zsolt 51:3;E=Zsolt 50:3;F=Zsolt 50:4
+67	G4150:9	zsoltar_szoegyezes	Zsolt 50:9	Zsolt 50:9	atvaltas	Zsolt 51:9	szo_az_lxx_versben	A=Zsolt 50:8;B=Zsolt 51:10;C=Zsolt 50:10;D=Zsolt 51:8;E=Zsolt 50:9;F=Zsolt 51:9
+68	G2919:29	zsoltar_szoegyezes	Zsolt 50:6	Zsolt 50:6	atvaltas	Zsolt 51:6	szo_az_lxx_versben	A=Zsolt 51:6;B=Zsolt 51:5;C=Zsolt 50:6;D=Zsolt 51:7;E=Zsolt 50:5;F=Zsolt 50:7
+69	G5303:8	zsoltar_szoegyezes	Zsolt 33:10	Zsolt 33:10	atvaltas	Zsolt 34:10	szo_az_lxx_versben	A=Zsolt 33:11;B=Zsolt 34:11;C=Zsolt 33:9;D=Zsolt 34:10;E=Zsolt 34:9;F=Zsolt 33:10
+70	G4172:21	zsoltar_szoegyezes	Zsolt 47:2	Zsolt 47:2	atvaltas	Zsolt 48:2	szo_az_lxx_versben	A=Zsolt 48:2;B=Zsolt 47:3;C=Zsolt 47:4;D=Zsolt 48:3;E=Zsolt 47:2;F=Zsolt 48:1;G=Zsolt 47:1
+71	G2205:7	zsoltar_szoegyezes	Zsolt 68:10	Zsolt 68:10	atvaltas	Zsolt 69:10	szo_az_lxx_versben	A=Zsolt 69:11;B=Zsolt 68:9;C=Zsolt 69:10;D=Zsolt 68:12;E=Zsolt 68:11;F=Zsolt 69:9;G=Zsolt 68:10
+72	G5132:11	zsoltar_szoegyezes	Zsolt 68:23	Zsolt 68:23	atvaltas	Zsolt 69:23	szo_az_lxx_versben	A=Zsolt 69:24;B=Zsolt 68:25;C=Zsolt 68:23;D=Zsolt 68:24;E=Zsolt 69:23;F=Zsolt 68:22;G=Zsolt 69:22
+73	G2107:8	zsoltar_szoegyezes	Zsolt 50:20	Zsolt 50:20	atvaltas	Zsolt 51:20	szo_az_lxx_versben	A=Zsolt 51:21;B=Zsolt 51:20;C=Zsolt 50:20;D=Zsolt 50:21;E=Zsolt 50:19;F=Zsolt 51:19
+74	G1886:2	zsoltar_szoegyezes	Zsolt 68:26	Zsolt 68:26	atvaltas	Zsolt 69:26	szo_az_lxx_versben	A=Zsolt 69:26;B=Zsolt 68:27;C=Zsolt 68:28;D=Zsolt 68:26;E=Zsolt 68:25;F=Zsolt 69:25;G=Zsolt 69:27
+75	G4241:2	zsoltar_szoegyezes	Zsolt 32:1	Zsolt 32:1	atvaltas	Zsolt 33:1	szo_az_lxx_versben	A=Zsolt 33:2;B=Zsolt 32:2;C=Zsolt 33:1;D=Zsolt 32:1
+76	G2378:33	zsoltar_szoegyezes	Zsolt 106:22	Zsolt 106:22	atvaltas	Zsolt 107:22	szo_az_lxx_versben	A=Zsolt 106:21;B=Zsolt 107:22;C=Zsolt 107:21;D=Zsolt 106:23;E=Zsolt 107:23;F=Zsolt 106:22
+77	G3893:2	zsoltar_szoegyezes	Zsolt 105:7	Zsolt 105:7	atvaltas	Zsolt 106:7	szo_az_lxx_versben	A=Zsolt 106:7;B=Zsolt 105:7;C=Zsolt 106:6;D=Zsolt 106:8;E=Zsolt 105:8;F=Zsolt 105:6
+78	G2329:4	zsoltar_szoegyezes	Zsolt 18:7	Zsolt 18:7	atvaltas	Zsolt 19:7	szo_az_lxx_versben	A=Zsolt 19:8;B=Zsolt 19:7;C=Zsolt 18:7;D=Zsolt 18:9;E=Zsolt 19:6;F=Zsolt 18:6;G=Zsolt 18:8
+79	G3086:4	zsoltar_szoegyezes	Zsolt 18:15	Zsolt 18:15	atvaltas	Zsolt 19:15	szo_az_lxx_versben	A=Zsolt 18:14;B=Zsolt 19:15;C=Zsolt 18:15;D=Zsolt 18:16;E=Zsolt 19:14;F=Zsolt 18:17
+80	G3772:36	zsoltar_szoegyezes	Zsolt 103:2	Zsolt 103:2	atvaltas	Zsolt 104:2	szo_az_lxx_versben	A=Zsolt 104:1;B=Zsolt 103:2;C=Zsolt 103:3;D=Zsolt 104:2;E=Zsolt 103:1;F=Zsolt 104:3
+81	G3772:110	zsoltar_szoegyezes	Zsolt 10:4	Zsolt 10:4	atvaltas	Zsolt 11:4	szo_az_lxx_versben	A=Zsolt 10:5;B=Zsolt 11:3;C=Zsolt 11:4;D=Zsolt 11:5;E=Zsolt 10:4;F=Zsolt 10:3
+82	G3772:186	zsoltar_szoegyezes	Zsolt 95:11	Zsolt 95:11	atvaltas	Zsolt 96:11	szo_az_lxx_versben	A=Zsolt 95:10;B=Zsolt 96:10;C=Zsolt 96:11;D=Zsolt 95:11;E=Zsolt 96:12
+83	G2044:4	zsoltar_szoegyezes	Zsolt 18:3	Zsolt 18:3	atvaltas	Zsolt 19:3	szo_az_lxx_versben	A=Zsolt 19:3;B=Zsolt 18:2;C=Zsolt 19:4;D=Zsolt 18:5;E=Zsolt 18:4;F=Zsolt 19:2;G=Zsolt 18:3
+84	G5207:2	zsoltar_szoegyezes	Zsolt 28:1	Zsolt 28:1	atvaltas	Zsolt 29:1	szo_az_lxx_versben	A=Zsolt 29:1;B=Zsolt 28:1;C=Zsolt 28:2;D=Zsolt 29:2
+85	G5207:94	zsoltar_szoegyezes	Zsolt 10:4	Zsolt 10:4	atvaltas	Zsolt 11:4	szo_az_lxx_versben	A=Zsolt 10:4;B=Zsolt 11:5;C=Zsolt 10:5;D=Zsolt 11:3;E=Zsolt 11:4;F=Zsolt 10:3
+86	G1849:82	zsoltar_szoegyezes	Zsolt 113:2	Zsolt 113:2	atvaltas	Zsolt 114:2	szo_az_lxx_versben	A=Zsolt 114:1;B=Zsolt 114:2;C=Zsolt 113:1;D=Zsolt 114:3;E=Zsolt 113:3;F=Zsolt 113:2
+87	G3894:3	zsoltar_szoegyezes	Zsolt 94:8	Zsolt 94:8	atvaltas	Zsolt 95:8	szo_az_lxx_versben	A=Zsolt 94:8;B=Zsolt 94:9;C=Zsolt 95:9;D=Zsolt 95:7;E=Zsolt 94:7;F=Zsolt 95:8
+88	G3417:6	zsoltar_szoegyezes	Zsolt 110:4	Zsolt 110:4	atvaltas	Zsolt 111:4	szo_az_lxx_versben	A=Zsolt 110:5;B=Zsolt 111:5;C=Zsolt 111:4;D=Zsolt 110:4;E=Zsolt 110:3;F=Zsolt 111:3
+89	G0020:5	zsoltar_szoegyezes	Zsolt 44:8	Zsolt 44:8	atvaltas	Zsolt 45:8	szo_az_lxx_versben	A=Zsolt 44:7;B=Zsolt 45:7;C=Zsolt 45:9;D=Zsolt 44:9;E=Zsolt 44:8;F=Zsolt 45:8;G=Zsolt 44:10
+90	G2617:9	zsoltar_szoegyezes	Zsolt 21:6	Zsolt 21:6	atvaltas	Zsolt 22:6	szo_az_lxx_versben	A=Zsolt 21:6;B=Zsolt 21:7;C=Zsolt 21:8;D=Zsolt 22:5;E=Zsolt 22:7;F=Zsolt 22:6;G=Zsolt 21:5
+91	G2617:10	zsoltar_szoegyezes	Zsolt 24:2	Zsolt 24:2	atvaltas	Zsolt 25:2	szo_az_lxx_versben	A=Zsolt 25:2;B=Zsolt 24:2;C=Zsolt 24:1;D=Zsolt 25:3;E=Zsolt 25:1;F=Zsolt 24:3
+92	G2316:149	zsoltar_szoegyezes	Zsolt 81:6	Zsolt 81:6	atvaltas	Zsolt 82:6	szo_az_lxx_versben	A=Zsolt 81:6;B=Zsolt 81:5;C=Zsolt 81:7;D=Zsolt 82:6;E=Zsolt 81:8;F=Zsolt 82:7;G=Zsolt 82:5
+93	G5308:7	zsoltar_szoegyezes	Zsolt 92:4	Zsolt 92:4	atvaltas	Zsolt 93:4	szo_az_lxx_versben	A=Zsolt 92:4;B=Zsolt 92:5;C=Zsolt 93:5;D=Zsolt 93:4;E=Zsolt 93:3;F=Zsolt 92:3;G=Zsolt 92:6
+94	G5308:8	zsoltar_szoegyezes	Zsolt 112:5	Zsolt 112:5	atvaltas	Zsolt 113:5	szo_az_lxx_versben	A=Zsolt 113:5;B=Zsolt 112:6;C=Zsolt 112:5;D=Zsolt 113:4;E=Zsolt 112:4;F=Zsolt 113:6
+95	G1094:2	zsoltar_szoegyezes	Zsolt 91:15	Zsolt 91:15	atvaltas	Zsolt 92:15	szo_az_lxx_versben	A=Zsolt 92:14;B=Zsolt 92:16;C=Zsolt 91:16;D=Zsolt 92:15;E=Zsolt 91:15;F=Zsolt 91:14
+96	G4472:8	zsoltar_szoegyezes	Zsolt 50:9	Zsolt 50:9	atvaltas	Zsolt 51:9	szo_az_lxx_versben	A=Zsolt 51:9;B=Zsolt 50:9;C=Zsolt 50:10;D=Zsolt 50:8;E=Zsolt 51:10;F=Zsolt 51:8
+97	G0404:2	zsoltar_szoegyezes	Zsolt 38:14	Zsolt 38:14	atvaltas	Zsolt 39:14	szo_az_lxx_versben	A=Zsolt 39:13;B=Zsolt 39:14;C=Zsolt 38:13;D=Zsolt 38:14;E=Zsolt 38:15;F=Zsolt 38:16
+98	G0932:129	zsoltar_szoegyezes	Zsolt 102:19	Zsolt 102:19	atvaltas	Zsolt 103:19	szo_az_lxx_versben	A=Zsolt 102:19;B=Zsolt 102:20;C=Zsolt 102:21;D=Zsolt 103:19;E=Zsolt 102:18;F=Zsolt 103:18;G=Zsolt 103:20
+99	G2222:15	zsoltar_szoegyezes	Zsolt 127:5	Zsolt 127:5	atvaltas	Zsolt 128:5	szo_az_lxx_versben	A=Zsolt 128:6;B=Zsolt 127:4;C=Zsolt 127:5;D=Zsolt 128:4;E=Zsolt 128:5
+100	G2222:32	zsoltar_szoegyezes	Zsolt 33:13	Zsolt 33:13	atvaltas	Zsolt 34:13	szo_az_lxx_versben	A=Zsolt 34:12;B=Zsolt 34:14;C=Zsolt 33:12;D=Zsolt 33:13;E=Zsolt 33:14;F=Zsolt 34:13
+101	G1325:256	zsoltar_szoegyezes	Zsolt 27:4	Zsolt 27:4	atvaltas	Zsolt 28:4	szo_az_lxx_versben	A=Zsolt 28:3;B=Zsolt 27:5;C=Zsolt 28:4;D=Zsolt 27:4;E=Zsolt 28:5;F=Zsolt 27:3
+102	G4350:5	zsoltar_szoegyezes	Zsolt 90:12	Zsolt 90:12	atvaltas	Zsolt 91:12	szo_az_lxx_versben	A=Zsolt 90:13;B=Zsolt 90:12;C=Zsolt 91:11;D=Zsolt 91:13;E=Zsolt 90:11;F=Zsolt 91:12
+103	G0740:32	zsoltar_szoegyezes	Zsolt 40:10	Zsolt 40:10	atvaltas	Zsolt 41:10	szo_az_lxx_versben	A=Zsolt 41:9;B=Zsolt 40:11;C=Zsolt 40:10;D=Zsolt 40:12;E=Zsolt 40:9;F=Zsolt 41:10;G=Zsolt 41:11
+104	G4308:4	zsoltar_szoegyezes	Zsolt 15:8		atvaltas	Zsolt 16:8	szo_az_lxx_versben	A=Zsolt 16:9;B=Zsolt 16:8;C=Zsolt 16:7
+105	G3349:5	zsoltar_szoegyezes	Zsolt 130:1	Zsolt 130:1	atvaltas	Zsolt 131:1	szo_az_lxx_versben	A=Zsolt 131:1;B=Zsolt 130:1;C=Zsolt 131:2;D=Zsolt 130:2
+106	G0214:1	zsoltar_szoegyezes	Zsolt 46:2	Zsolt 46:2	atvaltas	Zsolt 47:2	szo_az_lxx_versben	A=Zsolt 47:1;B=Zsolt 47:2;C=Zsolt 46:3;D=Zsolt 46:2;E=Zsolt 47:3;F=Zsolt 46:4;G=Zsolt 46:1
+107	G2288:80	zsoltar_szoegyezes	Zsolt 17:5	Zsolt 17:5	atvaltas	Zsolt 18:5	szo_az_lxx_versben	A=Zsolt 18:4;B=Zsolt 17:6;C=Zsolt 18:6;D=Zsolt 17:4;E=Zsolt 18:5;F=Zsolt 17:5
+108	G2288:81	zsoltar_szoegyezes	Zsolt 114:3	Zsolt 114:3	atvaltas	Zsolt 116:3	szo_az_lxx_versben	A=Zsolt 114:4;B=Zsolt 116:3;C=Zsolt 114:3;D=Zsolt 114:2;E=Zsolt 116:4;F=Zsolt 116:2
+109	G5462:2	zsoltar_szoegyezes	Zsolt 26:1	Zsolt 26:1	atvaltas	Zsolt 27:1	szo_az_lxx_versben	A=Zsolt 27:1;B=Zsolt 27:2;C=Zsolt 26:1;D=Zsolt 26:2
+110	G5462:3	zsoltar_szoegyezes	Zsolt 43:4	Zsolt 43:4	atvaltas	Zsolt 44:4	szo_az_lxx_versben	A=Zsolt 44:3;B=Zsolt 44:5;C=Zsolt 43:3;D=Zsolt 43:5;E=Zsolt 43:4;F=Zsolt 44:4
+111	G5462:4	zsoltar_szoegyezes	Zsolt 77:14	Zsolt 77:14	atvaltas	Zsolt 78:14	szo_az_lxx_versben	A=Zsolt 78:13;B=Zsolt 78:14;C=Zsolt 77:16;D=Zsolt 77:15;E=Zsolt 77:14;F=Zsolt 77:13;G=Zsolt 78:15
+112	G5462:6	zsoltar_szoegyezes	Zsolt 89:8	Zsolt 89:8	atvaltas	Zsolt 90:8	szo_az_lxx_versben	A=Zsolt 90:8;B=Zsolt 89:8;C=Zsolt 90:9;D=Zsolt 89:9;E=Zsolt 89:10;F=Zsolt 90:7;G=Zsolt 89:7
+113	G0453:8	zsoltar_szoegyezes	Zsolt 48:13	Zsolt 48:13	atvaltas	Zsolt 49:13	szo_az_lxx_versben	A=Zsolt 48:13;B=Zsolt 49:14;C=Zsolt 48:12;D=Zsolt 48:15;E=Zsolt 49:13;F=Zsolt 48:14;G=Zsolt 49:12
+114	G2588:5	zsoltar_szoegyezes	Zsolt 103:15	Zsolt 103:15	atvaltas	Zsolt 104:15	szo_az_lxx_versben	A=Zsolt 103:15;B=Zsolt 103:16;C=Zsolt 103:14;D=Zsolt 104:16;E=Zsolt 104:14;F=Zsolt 104:15
+115	G2106:35	zsoltar_szoegyezes	Zsolt 50:18	Zsolt 50:18	atvaltas	Zsolt 51:18	szo_az_lxx_versben	A=Zsolt 50:17;B=Zsolt 50:19;C=Zsolt 51:19;D=Zsolt 51:17;E=Zsolt 51:18;F=Zsolt 50:18
+116	G2106:36	zsoltar_szoegyezes	Zsolt 50:21	Zsolt 50:21	atvaltas	Zsolt 51:21	szo_az_lxx_versben	A=Zsolt 51:20;B=Zsolt 50:22;C=Zsolt 51:21;D=Zsolt 50:21;E=Zsolt 50:20
+117	G2106:39	zsoltar_szoegyezes	Zsolt 84:2	Zsolt 84:2	atvaltas	Zsolt 85:2	szo_az_lxx_versben	A=Zsolt 84:4;B=Zsolt 85:2;C=Zsolt 84:2;D=Zsolt 85:3;E=Zsolt 84:1;F=Zsolt 84:3;G=Zsolt 85:1
+118	G5613:293	zsoltar_szoegyezes	Zsolt 72:1	Zsolt 72:1	atvaltas	Zsolt 73:1	szo_az_lxx_versben	A=Zsolt 72:2;B=Zsolt 72:1;C=Zsolt 73:1;D=Zsolt 73:2
+119	G5613:368	zsoltar_szoegyezes	Zsolt 94:11	Zsolt 94:11	atvaltas	Zsolt 95:11	szo_az_lxx_versben	A=Zsolt 94:11;B=Zsolt 95:10;C=Zsolt 94:10;D=Zsolt 94:12;E=Zsolt 95:11
+120	G3816:26	zsoltar_szoegyezes	Zsolt 68:18	Zsolt 68:18	atvaltas	Zsolt 69:18	szo_az_lxx_versben	A=Zsolt 69:17;B=Zsolt 69:18;C=Zsolt 69:19;D=Zsolt 68:19;E=Zsolt 68:18;F=Zsolt 68:17;G=Zsolt 68:20
+121	G3816:27	zsoltar_szoegyezes	Zsolt 112:1	Zsolt 112:1	atvaltas	Zsolt 113:1	szo_az_lxx_versben	A=Zsolt 112:2;B=Zsolt 113:2;C=Zsolt 113:1;D=Zsolt 112:1
+122	G3816:34	zsoltar_szoegyezes	Zsolt 17:1	Zsolt 17:1	atvaltas	Zsolt 18:1	szo_az_lxx_versben	A=Zsolt 18:1;B=Zsolt 17:1;C=Zsolt 18:2;D=Zsolt 17:2
+123	G1037:2	zsoltar_szoegyezes	Zsolt 106:24	Zsolt 106:24	atvaltas	Zsolt 107:24	szo_az_lxx_versben	A=Zsolt 106:24;B=Zsolt 107:23;C=Zsolt 106:23;D=Zsolt 106:25;E=Zsolt 107:25;F=Zsolt 107:24
+124	G2980:22	zsoltar_szoegyezes	Zsolt 115:1	Zsolt 115:1	atvaltas	Zsolt 116:10	szo_az_lxx_versben	A=Zsolt 116:9;B=Zsolt 115:1;C=Zsolt 115:2;D=Zsolt 116:11;E=Zsolt 116:10
+125	G2980:72	zsoltar_szoegyezes	Zsolt 33:14	Zsolt 33:14	atvaltas	Zsolt 34:14	szo_az_lxx_versben	A=Zsolt 33:15;B=Zsolt 34:14;C=Zsolt 33:14;D=Zsolt 34:13;E=Zsolt 34:15;F=Zsolt 33:13
+126	G5356:1	zsoltar_szoegyezes	Zsolt 102:4	Zsolt 102:4	atvaltas	Zsolt 103:4	szo_az_lxx_versben	A=Zsolt 102:5;B=Zsolt 103:3;C=Zsolt 103:4;D=Zsolt 103:5;E=Zsolt 102:6;F=Zsolt 102:3;G=Zsolt 102:4
+127	G0437:3	zsoltar_szoegyezes	Zsolt 78:13	Zsolt 78:13	atvaltas	Zsolt 79:13	szo_az_lxx_versben	A=Zsolt 79:13;B=Zsolt 79:12;C=Zsolt 78:14;D=Zsolt 78:13;E=Zsolt 78:12
+128	G2190:26	zsoltar_szoegyezes	Zsolt 109:1	Zsolt 109:1	atvaltas	Zsolt 110:1	szo_az_lxx_versben	A=Zsolt 110:2;B=Zsolt 110:1;C=Zsolt 109:1;D=Zsolt 109:2
+129	G1400:55	zsoltar_szoegyezes	Zsolt 88:4	Zsolt 88:4	atvaltas	Zsolt 89:4	szo_az_lxx_versben	A=Zsolt 88:6;B=Zsolt 89:3;C=Zsolt 88:4;D=Zsolt 88:3;E=Zsolt 89:4;F=Zsolt 88:5;G=Zsolt 89:5
+130	G2014:1	zsoltar_szoegyezes	Zsolt 66:2	Zsolt 66:2	atvaltas	Zsolt 67:2	szo_az_lxx_versben	A=Zsolt 67:3;B=Zsolt 67:1;C=Zsolt 66:3;D=Zsolt 66:2;E=Zsolt 67:2;F=Zsolt 66:1
+131	G3113:17	zsoltar_szoegyezes	Zsolt 137:6	Zsolt 137:6	atvaltas	Zsolt 138:6	szo_az_lxx_versben	A=Zsolt 137:5;B=Zsolt 137:6;C=Zsolt 137:7;D=Zsolt 138:7;E=Zsolt 138:6;F=Zsolt 138:5
+132	G1028:3	zsoltar_szoegyezes	Zsolt 104:32	Zsolt 104:32	atvaltas	Zsolt 105:32	szo_az_lxx_versben	A=Zsolt 104:32;B=Zsolt 105:31;C=Zsolt 104:33;D=Zsolt 105:32;E=Zsolt 104:31;F=Zsolt 105:33
+133	G4733:3	zsoltar_szoegyezes	Zsolt 17:3	Zsolt 17:3	atvaltas	Zsolt 18:3	szo_az_lxx_versben	A=Zsolt 17:3;B=Zsolt 17:4;C=Zsolt 18:4;D=Zsolt 18:3;E=Zsolt 18:2;F=Zsolt 17:2
+134	G4561:13	zsoltar_szoegyezes	Zsolt 26:2	Zsolt 26:2	atvaltas	Zsolt 27:2	szo_az_lxx_versben	A=Zsolt 27:2;B=Zsolt 26:2;C=Zsolt 26:1;D=Zsolt 27:1;E=Zsolt 26:3;F=Zsolt 27:3
+135	G4561:92	zsoltar_szoegyezes	Zsolt 55:5	Zsolt 55:5	atvaltas	Zsolt 56:5	szo_az_lxx_versben	A=Zsolt 55:5;B=Zsolt 55:4;C=Zsolt 56:4;D=Zsolt 55:6;E=Zsolt 56:5;F=Zsolt 55:7;G=Zsolt 56:6
+136	G4355:12	zsoltar_szoegyezes	Zsolt 26:10	Zsolt 26:10	atvaltas	Zsolt 27:10	szo_az_lxx_versben	A=Zsolt 27:10;B=Zsolt 26:10;C=Zsolt 26:11;D=Zsolt 27:9;E=Zsolt 27:11;F=Zsolt 26:9
+137	G4355:13	zsoltar_szoegyezes	Zsolt 64:5	Zsolt 64:5	atvaltas	Zsolt 65:5	szo_az_lxx_versben	A=Zsolt 65:4;B=Zsolt 65:6;C=Zsolt 64:5;D=Zsolt 64:4;E=Zsolt 64:6;F=Zsolt 64:7;G=Zsolt 65:5
+138	G5287:1	zsoltar_szoegyezes	Zsolt 68:3	Zsolt 68:3	atvaltas	Zsolt 69:3	szo_az_lxx_versben	A=Zsolt 68:4;B=Zsolt 69:2;C=Zsolt 68:3;D=Zsolt 69:4;E=Zsolt 68:2;F=Zsolt 69:3;G=Zsolt 68:5
+139	G5287:10	zsoltar_szoegyezes	Zsolt 38:8	Zsolt 38:8	atvaltas	Zsolt 39:8	szo_az_lxx_versben	A=Zsolt 38:10;B=Zsolt 38:8;C=Zsolt 39:9;D=Zsolt 39:7;E=Zsolt 38:9;F=Zsolt 39:8;G=Zsolt 38:7
+140	G4622:3	zsoltar_szoegyezes	Zsolt 136:1	Zsolt 136:1	atvaltas	Zsolt 137:1	szo_az_lxx_versben	A=Zsolt 136:1;B=Zsolt 137:2;C=Zsolt 136:2;D=Zsolt 137:1
+141	G3594:6	zsoltar_szoegyezes	Zsolt 24:5	Zsolt 24:5	atvaltas	Zsolt 25:5	szo_az_lxx_versben	A=Zsolt 24:6;B=Zsolt 25:6;C=Zsolt 24:5;D=Zsolt 25:5;E=Zsolt 24:4;F=Zsolt 25:4
+142	G3594:8	zsoltar_szoegyezes	Zsolt 85:11	Zsolt 85:11	atvaltas	Zsolt 86:11	szo_az_lxx_versben	A=Zsolt 86:10;B=Zsolt 85:10;C=Zsolt 86:11;D=Zsolt 85:12;E=Zsolt 85:13;F=Zsolt 85:11;G=Zsolt 86:12
+143	G1510:338	zsoltar_szoegyezes	Zsolt 35:2	Zsolt 35:2	atvaltas	Zsolt 36:2	szo_az_lxx_versben	A=Zsolt 36:1;B=Zsolt 35:3;C=Zsolt 35:2;D=Zsolt 36:3;E=Zsolt 36:2;F=Zsolt 35:1
+144	G2111:4	zsoltar_szoegyezes	Zsolt 31:6	Zsolt 31:6	atvaltas	Zsolt 32:6	szo_az_lxx_versben	A=Zsolt 32:7;B=Zsolt 31:6;C=Zsolt 31:7;D=Zsolt 31:5;E=Zsolt 31:8;F=Zsolt 32:6;G=Zsolt 32:5
+145	G2777:4	zsoltar_szoegyezes	Zsolt 39:8	Zsolt 39:8	atvaltas	Zsolt 40:8	szo_az_lxx_versben	A=Zsolt 40:7;B=Zsolt 39:9;C=Zsolt 40:8;D=Zsolt 39:10;E=Zsolt 40:9;F=Zsolt 39:8;G=Zsolt 39:7
+146	G2537:40	zsoltar_szoegyezes	Zsolt 143:9	Zsolt 143:9	atvaltas	Zsolt 144:9	szo_az_lxx_versben	A=Zsolt 144:10;B=Zsolt 143:10;C=Zsolt 143:9;D=Zsolt 144:8;E=Zsolt 143:8;F=Zsolt 144:9
+147	G2537:42	zsoltar_szoegyezes	Zsolt 32:3	Zsolt 32:3	atvaltas	Zsolt 33:3	szo_az_lxx_versben	A=Zsolt 33:4;B=Zsolt 33:3;C=Zsolt 32:3;D=Zsolt 32:2;E=Zsolt 33:2;F=Zsolt 32:4
+148	G3863:7	zsoltar_szoegyezes	Zsolt 36:1	Zsolt 36:1	atvaltas	Zsolt 37:1	szo_az_lxx_versben	A=Zsolt 37:1;B=Zsolt 36:3;C=Zsolt 37:2;D=Zsolt 36:2;E=Zsolt 36:1
+149	G3863:8	zsoltar_szoegyezes	Zsolt 36:7	Zsolt 36:7	atvaltas	Zsolt 37:7	szo_az_lxx_versben	A=Zsolt 37:8;B=Zsolt 37:7;C=Zsolt 36:7;D=Zsolt 36:9;E=Zsolt 36:6;F=Zsolt 36:8;G=Zsolt 37:6
+150	G2596:114	zsoltar_szoegyezes	Zsolt 94:8	Zsolt 94:8	atvaltas	Zsolt 95:8	szo_az_lxx_versben	A=Zsolt 94:7;B=Zsolt 95:7;C=Zsolt 94:8;D=Zsolt 95:9;E=Zsolt 95:8;F=Zsolt 94:9
+151	G1804:2	zsoltar_szoegyezes	Zsolt 78:13	Zsolt 78:13	atvaltas	Zsolt 79:13	szo_az_lxx_versben	A=Zsolt 79:12;B=Zsolt 79:13;C=Zsolt 78:13;D=Zsolt 78:14;E=Zsolt 78:12
+152	G3788:41	zsoltar_szoegyezes	Zsolt 10:4	Zsolt 10:4	atvaltas	Zsolt 11:4	szo_az_lxx_versben	A=Zsolt 10:5;B=Zsolt 10:4;C=Zsolt 11:4;D=Zsolt 10:3;E=Zsolt 11:5;F=Zsolt 11:3
+153	G1598:8	zsoltar_szoegyezes	Zsolt 77:18	Zsolt 77:18	atvaltas	Zsolt 78:18	szo_az_lxx_versben	A=Zsolt 78:19;B=Zsolt 77:19;C=Zsolt 77:18;D=Zsolt 78:18;E=Zsolt 77:17;F=Zsolt 78:17;G=Zsolt 77:20
+154	G3464:12	zsoltar_szoegyezes	Zsolt 132:2	Zsolt 132:2	atvaltas	Zsolt 133:2	szo_az_lxx_versben	A=Zsolt 133:2;B=Zsolt 132:2;C=Zsolt 132:3;D=Zsolt 133:1;E=Zsolt 132:1;F=Zsolt 133:3
+155	G3011:9	zsoltar_szoegyezes	Zsolt 103:4	Zsolt 103:4	atvaltas	Zsolt 104:4	szo_az_lxx_versben	A=Zsolt 104:3;B=Zsolt 103:3;C=Zsolt 103:4;D=Zsolt 104:4;E=Zsolt 103:5;F=Zsolt 104:5
+156	G3598:77	zsoltar_szoegyezes	Zsolt 94:10	Zsolt 94:10	atvaltas	Zsolt 95:10	szo_az_lxx_versben	A=Zsolt 95:9;B=Zsolt 94:10;C=Zsolt 95:10;D=Zsolt 94:9;E=Zsolt 94:11;F=Zsolt 95:11
+157	G1567:4	zsoltar_szoegyezes	Zsolt 13:2	Zsolt 13:2	atvaltas	Zsolt 14:2	szo_az_lxx_versben	A=Zsolt 13:4;B=Zsolt 13:3;C=Zsolt 14:2;D=Zsolt 14:3;E=Zsolt 13:1;F=Zsolt 13:2;G=Zsolt 14:1
+158	G1567:5	zsoltar_szoegyezes	Zsolt 33:5	Zsolt 33:5	atvaltas	Zsolt 34:5	szo_az_lxx_versben	A=Zsolt 33:5;B=Zsolt 34:6;C=Zsolt 34:4;D=Zsolt 33:6;E=Zsolt 33:4;F=Zsolt 34:5
+159	G1567:7	zsoltar_szoegyezes	Zsolt 68:33	Zsolt 68:33	atvaltas	Zsolt 69:33	szo_az_lxx_versben	A=Zsolt 68:33;B=Zsolt 68:34;C=Zsolt 69:32;D=Zsolt 68:35;E=Zsolt 68:32;F=Zsolt 69:34;G=Zsolt 69:33
+160	G1144:13	zsoltar_szoegyezes	Zsolt 125:5	Zsolt 125:5	atvaltas	Zsolt 126:5	szo_az_lxx_versben	A=Zsolt 125:4;B=Zsolt 126:5;C=Zsolt 125:5;D=Zsolt 126:4;E=Zsolt 126:6
+161	G5281:27	zsoltar_szoegyezes	Zsolt 38:8	Zsolt 38:8	atvaltas	Zsolt 39:8	szo_az_lxx_versben	A=Zsolt 38:8;B=Zsolt 39:7;C=Zsolt 38:10;D=Zsolt 39:8;E=Zsolt 38:7;F=Zsolt 38:9;G=Zsolt 39:9
+162	G3985:44	zsoltar_szoegyezes	Zsolt 77:56		atvaltas	Zsolt 78:56	szo_az_lxx_versben	A=Zsolt 78:55;B=Zsolt 78:56;C=Zsolt 78:57
+163	G0441:3	zsoltar_szoegyezes	Zsolt 52:6	Zsolt 52:6	atvaltas	Zsolt 53:6	szo_az_lxx_versben	A=Zsolt 52:9;B=Zsolt 53:6;C=Zsolt 52:8;D=Zsolt 52:7;E=Zsolt 52:5;F=Zsolt 53:5;G=Zsolt 53:7;H=Zsolt 52:6
+164	G1031:3	zsoltar_szoegyezes	Zsolt 34:16	Zsolt 34:16	atvaltas	Zsolt 35:16	szo_az_lxx_versben	A=Zsolt 35:17;B=Zsolt 34:16;C=Zsolt 34:15;D=Zsolt 34:17;E=Zsolt 35:16;F=Zsolt 35:15;G=Zsolt 34:18
+165	G1031:4	zsoltar_szoegyezes	Zsolt 36:12	Zsolt 36:12	atvaltas	Zsolt 37:12	szo_az_lxx_versben	A=Zsolt 37:12;B=Zsolt 37:13;C=Zsolt 36:12;D=Zsolt 36:13;E=Zsolt 37:11;F=Zsolt 36:11
+166	G4383:58	zsoltar_szoegyezes	Zsolt 33:17	Zsolt 33:17	atvaltas	Zsolt 34:17	szo_az_lxx_versben	A=Zsolt 33:17;B=Zsolt 33:16;C=Zsolt 34:18;D=Zsolt 34:17;E=Zsolt 33:18;F=Zsolt 34:16
+167	G4383:83	zsoltar_szoegyezes	Zsolt 103:30		atvaltas	Zsolt 104:30	szo_az_lxx_versben	A=Zsolt 104:30;B=Zsolt 104:31;C=Zsolt 104:29
+168	G1813:10	zsoltar_szoegyezes	Zsolt 108:13	Zsolt 108:13	atvaltas	Zsolt 109:13	szo_az_lxx_versben	A=Zsolt 109:13;B=Zsolt 108:13;C=Zsolt 108:12;D=Zsolt 108:14;E=Zsolt 109:12;F=Zsolt 109:14
+169	G1813:12	zsoltar_szoegyezes	Zsolt 50:11	Zsolt 50:11	atvaltas	Zsolt 51:11	szo_az_lxx_versben	A=Zsolt 51:12;B=Zsolt 51:10;C=Zsolt 50:12;D=Zsolt 50:11;E=Zsolt 51:11;F=Zsolt 50:10
+170	G4360:3	zsoltar_szoegyezes	Zsolt 94:10	Zsolt 94:10	atvaltas	Zsolt 95:10	szo_az_lxx_versben	A=Zsolt 95:11;B=Zsolt 95:10;C=Zsolt 94:11;D=Zsolt 94:10;E=Zsolt 94:9;F=Zsolt 95:9
+171	G2521:14	zsoltar_szoegyezes	Zsolt 109:1	Zsolt 109:1	atvaltas	Zsolt 110:1	szo_az_lxx_versben	A=Zsolt 110:1;B=Zsolt 109:1;C=Zsolt 110:2;D=Zsolt 109:2
+172	G5003:2	zsoltar_szoegyezes	Zsolt 16:9	Zsolt 16:9	atvaltas	Zsolt 17:9	szo_az_lxx_versben	A=Zsolt 17:9;B=Zsolt 17:10;C=Zsolt 16:9;D=Zsolt 16:8;E=Zsolt 16:10;F=Zsolt 17:8
+173	G3309:19	zsoltar_szoegyezes	Zsolt 37:19	Zsolt 37:19	atvaltas	Zsolt 38:19	szo_az_lxx_versben	A=Zsolt 38:19;B=Zsolt 37:20;C=Zsolt 38:18;D=Zsolt 37:18;E=Zsolt 38:20;F=Zsolt 37:19
+174	G5087:61	zsoltar_szoegyezes	Zsolt 12:3	Zsolt 12:3	atvaltas	Zsolt 13:3	szo_az_lxx_versben	A=Zsolt 13:3;B=Zsolt 13:2;C=Zsolt 13:4;D=Zsolt 12:2;E=Zsolt 12:5;F=Zsolt 12:4;G=Zsolt 12:3
+175	G5087:93	zsoltar_szoegyezes	Zsolt 109:1	Zsolt 109:1	atvaltas	Zsolt 110:1	szo_az_lxx_versben	A=Zsolt 110:1;B=Zsolt 109:1;C=Zsolt 110:2;D=Zsolt 109:2
+176	G4781:2	zsoltar_szoegyezes	Zsolt 68:24	Zsolt 68:24	atvaltas	Zsolt 69:24	szo_az_lxx_versben	A=Zsolt 69:25;B=Zsolt 68:26;C=Zsolt 68:23;D=Zsolt 69:23;E=Zsolt 68:24;F=Zsolt 68:25;G=Zsolt 69:24
+177	G2307:18	zsoltar_szoegyezes	Zsolt 102:7	Zsolt 102:7	atvaltas	Zsolt 103:7	szo_az_lxx_versben	A=Zsolt 103:7;B=Zsolt 103:6;C=Zsolt 102:9;D=Zsolt 102:8;E=Zsolt 102:6;F=Zsolt 103:8;G=Zsolt 102:7
+178	G4679:2	zsoltar_szoegyezes	Zsolt 18:8	Zsolt 18:8	atvaltas	Zsolt 19:8	szo_az_lxx_versben	A=Zsolt 18:9;B=Zsolt 19:8;C=Zsolt 18:8;D=Zsolt 18:7;E=Zsolt 19:7;F=Zsolt 18:10;G=Zsolt 19:9
+179	G2434:6	zsoltar_szoegyezes	Zsolt 129:4	Zsolt 129:4	atvaltas	Zsolt 130:4	szo_az_lxx_versben	A=Zsolt 130:3;B=Zsolt 129:5;C=Zsolt 129:4;D=Zsolt 130:5;E=Zsolt 129:3;F=Zsolt 130:4
+180	G5394:2	zsoltar_szoegyezes	Zsolt 96:3	Zsolt 96:3	atvaltas	Zsolt 97:3	szo_az_lxx_versben	A=Zsolt 97:2;B=Zsolt 97:4;C=Zsolt 96:2;D=Zsolt 96:4;E=Zsolt 97:3;F=Zsolt 96:3
+181	G3049:17	zsoltar_szoegyezes	Zsolt 105:31	Zsolt 105:31	atvaltas	Zsolt 106:31	szo_az_lxx_versben	A=Zsolt 105:31;B=Zsolt 105:32;C=Zsolt 106:30;D=Zsolt 106:31;E=Zsolt 106:32;F=Zsolt 105:30
+182	G1613:2	zsoltar_szoegyezes	Zsolt 17:5	Zsolt 17:5	atvaltas	Zsolt 18:5	szo_az_lxx_versben	A=Zsolt 17:5;B=Zsolt 18:6;C=Zsolt 17:4;D=Zsolt 18:5;E=Zsolt 17:6;F=Zsolt 18:4
+183	G4640:5	zsoltar_szoegyezes	Zsolt 113:4	Zsolt 113:4	atvaltas	Zsolt 114:4	szo_az_lxx_versben	A=Zsolt 114:4;B=Zsolt 114:5;C=Zsolt 113:3;D=Zsolt 114:3;E=Zsolt 113:4;F=Zsolt 113:5
+184	G4640:6	zsoltar_szoegyezes	Zsolt 113:6	Zsolt 113:6	atvaltas	Zsolt 114:6	szo_az_lxx_versben	A=Zsolt 114:6;B=Zsolt 113:5;C=Zsolt 114:5;D=Zsolt 113:7;E=Zsolt 113:6;F=Zsolt 114:7
+185	G2097:10	zsoltar_szoegyezes	Zsolt 39:10	Zsolt 39:10	atvaltas	Zsolt 40:10	szo_az_lxx_versben	A=Zsolt 39:11;B=Zsolt 39:9;C=Zsolt 39:12;D=Zsolt 40:10;E=Zsolt 40:11;F=Zsolt 39:10;G=Zsolt 40:9
+186	G4735:3	zsoltar_szoegyezes	Zsolt 20:4	Zsolt 20:4	atvaltas	Zsolt 21:4	szo_az_lxx_versben	A=Zsolt 20:4;B=Zsolt 20:6;C=Zsolt 21:3;D=Zsolt 20:5;E=Zsolt 20:3;F=Zsolt 21:4;G=Zsolt 21:5
+187	G2303:6	zsoltar_szoegyezes	Zsolt 10:6	Zsolt 10:6	atvaltas	Zsolt 11:6	szo_az_lxx_versben	A=Zsolt 11:7;B=Zsolt 10:6;C=Zsolt 10:5;D=Zsolt 10:7;E=Zsolt 11:6;F=Zsolt 11:5
+188	G0458:13	zsoltar_szoegyezes	Zsolt 31:1	Zsolt 31:1	atvaltas	Zsolt 32:1	szo_az_lxx_versben	A=Zsolt 31:2;B=Zsolt 32:1;C=Zsolt 32:2;D=Zsolt 31:1;E=Zsolt 31:3
+189	G3528:17	zsoltar_szoegyezes	Zsolt 50:6	Zsolt 50:6	atvaltas	Zsolt 51:6	szo_az_lxx_versben	A=Zsolt 51:7;B=Zsolt 50:6;C=Zsolt 50:5;D=Zsolt 50:7;E=Zsolt 51:6;F=Zsolt 51:5
+190	G2675:6	zsoltar_szoegyezes	Zsolt 73:16	Zsolt 73:16	atvaltas	Zsolt 74:16	szo_az_lxx_versben	A=Zsolt 73:15;B=Zsolt 73:17;C=Zsolt 74:16;D=Zsolt 74:15;E=Zsolt 74:17;F=Zsolt 73:16
+191	G3085:4	zsoltar_szoegyezes	Zsolt 48:9	Zsolt 48:9	atvaltas	Zsolt 49:9	szo_az_lxx_versben	A=Zsolt 48:9;B=Zsolt 49:10;C=Zsolt 49:8;D=Zsolt 49:9;E=Zsolt 48:11;F=Zsolt 48:10;G=Zsolt 48:8
+192	G4009:4	zsoltar_szoegyezes	Zsolt 71:8	Zsolt 71:8	atvaltas	Zsolt 72:8	szo_az_lxx_versben	A=Zsolt 71:7;B=Zsolt 71:8;C=Zsolt 71:9;D=Zsolt 72:7;E=Zsolt 72:8;F=Zsolt 72:9
+193	G0027:19	zsoltar_szoegyezes	Zsolt 59:7	Zsolt 59:7	atvaltas	Zsolt 60:7	szo_az_lxx_versben	A=Zsolt 59:9;B=Zsolt 60:6;C=Zsolt 59:6;D=Zsolt 60:8;E=Zsolt 59:8;F=Zsolt 59:7;G=Zsolt 60:7
+194	G0027:20	zsoltar_szoegyezes	Zsolt 107:7	Zsolt 107:7	atvaltas	Zsolt 108:7	szo_az_lxx_versben	A=Zsolt 108:6;B=Zsolt 107:7;C=Zsolt 107:6;D=Zsolt 108:7;E=Zsolt 107:8;F=Zsolt 108:8
+195	G0027:21	zsoltar_szoegyezes	Zsolt 126:2	Zsolt 126:2	atvaltas	Zsolt 127:2	szo_az_lxx_versben	A=Zsolt 127:1;B=Zsolt 126:3;C=Zsolt 126:2;D=Zsolt 127:3;E=Zsolt 126:1;F=Zsolt 127:2
+196	G2936:14	zsoltar_szoegyezes	Zsolt 50:12	Zsolt 50:12	atvaltas	Zsolt 51:12	szo_az_lxx_versben	A=Zsolt 50:12;B=Zsolt 50:11;C=Zsolt 51:11;D=Zsolt 51:13;E=Zsolt 50:13;F=Zsolt 51:12
+197	G5215:4	zsoltar_szoegyezes	Zsolt 39:4	Zsolt 39:4	atvaltas	Zsolt 40:4	szo_az_lxx_versben	A=Zsolt 39:5;B=Zsolt 40:3;C=Zsolt 39:6;D=Zsolt 40:4;E=Zsolt 39:3;F=Zsolt 40:5;G=Zsolt 39:4
+198	G5215:5	zsoltar_szoegyezes	Zsolt 64:2	Zsolt 64:2	atvaltas	Zsolt 65:2	szo_az_lxx_versben	A=Zsolt 64:4;B=Zsolt 65:2;C=Zsolt 64:3;D=Zsolt 64:2;E=Zsolt 65:1;F=Zsolt 65:3;G=Zsolt 64:1
+199	G4937:7	zsoltar_szoegyezes	Zsolt 33:21	Zsolt 33:21	atvaltas	Zsolt 34:21	szo_az_lxx_versben	A=Zsolt 34:21;B=Zsolt 34:22;C=Zsolt 33:20;D=Zsolt 33:21;E=Zsolt 33:22;F=Zsolt 34:20
+200	G4937:13	zsoltar_szoegyezes	Zsolt 33:19	Zsolt 33:19	atvaltas	Zsolt 34:19	szo_az_lxx_versben	A=Zsolt 33:18;B=Zsolt 34:19;C=Zsolt 34:20;D=Zsolt 34:18;E=Zsolt 33:19;F=Zsolt 33:20
+201	G4937:14	zsoltar_szoegyezes	Zsolt 146:3	Zsolt 146:3	atvaltas	Zsolt 147:3	szo_az_lxx_versben	A=Zsolt 147:2;B=Zsolt 146:3;C=Zsolt 146:4;D=Zsolt 146:2;E=Zsolt 147:4;F=Zsolt 147:3
+202	G3986:26	zsoltar_szoegyezes	Zsolt 94:8	Zsolt 94:8	atvaltas	Zsolt 95:8	szo_az_lxx_versben	A=Zsolt 94:9;B=Zsolt 95:8;C=Zsolt 95:9;D=Zsolt 94:8;E=Zsolt 94:7;F=Zsolt 95:7
+203	G4963:2	zsoltar_szoegyezes	Zsolt 63:3	Zsolt 63:3	atvaltas	Zsolt 64:3	szo_az_lxx_versben	A=Zsolt 64:3;B=Zsolt 63:2;C=Zsolt 64:4;D=Zsolt 63:4;E=Zsolt 64:2;F=Zsolt 63:5;G=Zsolt 63:3
+204	G4315:2	zsoltar_szoegyezes	Zsolt 92:1	Zsolt 92:1	atvaltas	Zsolt 93:1	szo_az_lxx_versben	A=Zsolt 93:1;B=Zsolt 93:2;C=Zsolt 92:3;D=Zsolt 92:2;E=Zsolt 92:1
+205	G3940:2	zsoltar_szoegyezes	Zsolt 119:5	Zsolt 119:5	atvaltas	Zsolt 120:5	szo_az_lxx_versben	A=Zsolt 119:4;B=Zsolt 120:5;C=Zsolt 120:6;D=Zsolt 119:5;E=Zsolt 119:6;F=Zsolt 120:4
+206	G1871:3	zsoltar_szoegyezes	Zsolt 108:10	Zsolt 108:10	atvaltas	Zsolt 109:10	szo_az_lxx_versben	A=Zsolt 108:9;B=Zsolt 108:11;C=Zsolt 109:11;D=Zsolt 109:10;E=Zsolt 109:9;F=Zsolt 108:10;G=Zsolt 108:12
+207	G1381:17	zsoltar_szoegyezes	Zsolt 94:9	Zsolt 94:9	atvaltas	Zsolt 95:9	szo_az_lxx_versben	A=Zsolt 95:10;B=Zsolt 95:8;C=Zsolt 95:9;D=Zsolt 94:8;E=Zsolt 94:10;F=Zsolt 94:9
+208	G1388:13	zsoltar_szoegyezes	Zsolt 33:14	Zsolt 33:14	atvaltas	Zsolt 34:14	szo_az_lxx_versben	A=Zsolt 33:14;B=Zsolt 33:13;C=Zsolt 34:15;D=Zsolt 34:14;E=Zsolt 34:13;F=Zsolt 33:15
+209	G2117:10	zsoltar_szoegyezes	Zsolt 31:11	Zsolt 31:11	atvaltas	Zsolt 32:11	szo_az_lxx_versben	A=Zsolt 32:11;B=Zsolt 31:13;C=Zsolt 31:12;D=Zsolt 31:11;E=Zsolt 32:10;F=Zsolt 31:10
+210	G3001:7	zsoltar_szoegyezes	Zsolt 36:2	Zsolt 36:2	atvaltas	Zsolt 37:2	szo_az_lxx_versben	A=Zsolt 37:3;B=Zsolt 36:2;C=Zsolt 36:1;D=Zsolt 37:2;E=Zsolt 36:4;F=Zsolt 37:1;G=Zsolt 36:3
+211	G0526:4	zsoltar_szoegyezes	Zsolt 57:4	Zsolt 57:4	atvaltas	Zsolt 58:4	szo_az_lxx_versben	A=Zsolt 57:5;B=Zsolt 58:5;C=Zsolt 58:3;D=Zsolt 58:4;E=Zsolt 57:3;F=Zsolt 57:6;G=Zsolt 57:4
+212	G4650:6	zsoltar_szoegyezes	Zsolt 111:9	Zsolt 111:9	atvaltas	Zsolt 112:9	szo_az_lxx_versben	A=Zsolt 112:9;B=Zsolt 111:10;C=Zsolt 112:10;D=Zsolt 111:8;E=Zsolt 111:9;F=Zsolt 112:8
+213	G4650:8	zsoltar_szoegyezes	Zsolt 17:15	Zsolt 17:15	atvaltas	Zsolt 18:15	szo_az_lxx_versben	A=Zsolt 17:14;B=Zsolt 17:15;C=Zsolt 18:16;D=Zsolt 18:14;E=Zsolt 18:15
+214	G1869:5	zsoltar_szoegyezes	Zsolt 133:2	Zsolt 133:2	atvaltas	Zsolt 134:2	szo_az_lxx_versben	A=Zsolt 133:1;B=Zsolt 133:3;C=Zsolt 133:2;D=Zsolt 134:1;E=Zsolt 134:2;F=Zsolt 134:3
+215	G1869:27	zsoltar_szoegyezes	Zsolt 46:10	Zsolt 46:10	atvaltas	Zsolt 47:10	szo_az_lxx_versben	A=Zsolt 46:10;B=Zsolt 46:11;C=Zsolt 47:9;D=Zsolt 46:9;E=Zsolt 46:12;F=Zsolt 47:10
+216	G0142:17	zsoltar_szoegyezes	Zsolt 90:12	Zsolt 90:12	atvaltas	Zsolt 91:12	szo_az_lxx_versben	A=Zsolt 90:13;B=Zsolt 90:12;C=Zsolt 90:11;D=Zsolt 91:12;E=Zsolt 91:11;F=Zsolt 91:13
+217	G1122:5	zsoltar_szoegyezes	Zsolt 44:2	Zsolt 44:2	atvaltas	Zsolt 45:2	szo_az_lxx_versben	A=Zsolt 44:1;B=Zsolt 45:1;C=Zsolt 44:4;D=Zsolt 45:3;E=Zsolt 44:3;F=Zsolt 45:2;G=Zsolt 44:2
+218	G4625:18	zsoltar_szoegyezes	Zsolt 68:23	Zsolt 68:23	atvaltas	Zsolt 69:23	szo_az_lxx_versben	A=Zsolt 68:23;B=Zsolt 69:23;C=Zsolt 68:25;D=Zsolt 68:24;E=Zsolt 69:24;F=Zsolt 69:22;G=Zsolt 68:22
+219	G1787:2	zsoltar_szoegyezes	Zsolt 38:4	Zsolt 38:4	atvaltas	Zsolt 39:4	szo_az_lxx_versben	A=Zsolt 38:6;B=Zsolt 39:5;C=Zsolt 38:5;D=Zsolt 38:4;E=Zsolt 39:3;F=Zsolt 39:4;G=Zsolt 38:3
+220	G3667:1	zsoltar_szoegyezes	Zsolt 105:20	Zsolt 105:20	atvaltas	Zsolt 106:20	szo_az_lxx_versben	A=Zsolt 105:20;B=Zsolt 105:19;C=Zsolt 106:20;D=Zsolt 106:19;E=Zsolt 105:21;F=Zsolt 106:21
+221	G5521:2	zsoltar_szoegyezes	Zsolt 68:22	Zsolt 68:22	atvaltas	Zsolt 69:22	szo_az_lxx_versben	A=Zsolt 69:21;B=Zsolt 69:23;C=Zsolt 68:22;D=Zsolt 68:21;E=Zsolt 68:23;F=Zsolt 69:22;G=Zsolt 68:24
+222	G2038:41	zsoltar_szoegyezes	Zsolt 14:2	Zsolt 14:2	atvaltas	Zsolt 15:2	szo_az_lxx_versben	A=Zsolt 14:3;B=Zsolt 15:3;C=Zsolt 14:1;D=Zsolt 15:1;E=Zsolt 14:2;F=Zsolt 15:2
+223	G5548:4	zsoltar_szoegyezes	Zsolt 44:8	Zsolt 44:8	atvaltas	Zsolt 45:8	szo_az_lxx_versben	A=Zsolt 44:10;B=Zsolt 45:7;C=Zsolt 45:9;D=Zsolt 44:9;E=Zsolt 44:8;F=Zsolt 44:7;G=Zsolt 45:8
+224	G2659:3	zsoltar_szoegyezes	Zsolt 59:5	Zsolt 59:5	atvaltas	Zsolt 60:5	szo_az_lxx_versben	A=Zsolt 59:4;B=Zsolt 59:5;C=Zsolt 59:7;D=Zsolt 60:4;E=Zsolt 60:5;F=Zsolt 60:6;G=Zsolt 59:6
+225	G1984:14	zsoltar_szoegyezes	Zsolt 108:8	Zsolt 108:8	atvaltas	Zsolt 109:8	szo_az_lxx_versben	A=Zsolt 108:7;B=Zsolt 109:9;C=Zsolt 108:8;D=Zsolt 108:10;E=Zsolt 108:9;F=Zsolt 109:8;G=Zsolt 109:7
+226	G0455:48	zsoltar_szoegyezes	Zsolt 77:2	Zsolt 77:2	atvaltas	Zsolt 78:2	szo_az_lxx_versben	A=Zsolt 77:1;B=Zsolt 78:2;C=Zsolt 77:2;D=Zsolt 78:3;E=Zsolt 77:3;F=Zsolt 77:4;G=Zsolt 78:1
+227	G1705:5	zsoltar_szoegyezes	Zsolt 106:9	Zsolt 106:9	atvaltas	Zsolt 107:9	szo_az_lxx_versben	A=Zsolt 106:10;B=Zsolt 106:9;C=Zsolt 106:8;D=Zsolt 107:8;E=Zsolt 107:10;F=Zsolt 107:9
+228	G4138:5	zsoltar_szoegyezes	Zsolt 23:1	Zsolt 23:1	atvaltas	Zsolt 24:1	szo_az_lxx_versben	A=Zsolt 24:1;B=Zsolt 23:1;C=Zsolt 23:2;D=Zsolt 24:2
+229	G4138:8	zsoltar_szoegyezes	Zsolt 95:11	Zsolt 95:11	atvaltas	Zsolt 96:11	szo_az_lxx_versben	A=Zsolt 95:10;B=Zsolt 96:11;C=Zsolt 96:10;D=Zsolt 96:12;E=Zsolt 95:11
+230	G3456:3	zsoltar_szoegyezes	Zsolt 79:7	Zsolt 79:7	atvaltas	Zsolt 80:7	szo_az_lxx_versben	A=Zsolt 79:7;B=Zsolt 79:8;C=Zsolt 80:6;D=Zsolt 80:8;E=Zsolt 79:6;F=Zsolt 80:7
+231	G5457:22	zsoltar_szoegyezes	Zsolt 88:16	Zsolt 88:16	atvaltas	Zsolt 89:16	szo_az_lxx_versben	A=Zsolt 88:17;B=Zsolt 88:15;C=Zsolt 89:16;D=Zsolt 88:18;E=Zsolt 89:15;F=Zsolt 89:17;G=Zsolt 88:16
+232	G5457:28	zsoltar_szoegyezes	Zsolt 103:2	Zsolt 103:2	atvaltas	Zsolt 104:2	szo_az_lxx_versben	A=Zsolt 103:3;B=Zsolt 103:1;C=Zsolt 104:3;D=Zsolt 103:2;E=Zsolt 104:1;F=Zsolt 104:2
+233	G5302:6	zsoltar_szoegyezes	Zsolt 38:5	Zsolt 38:5	atvaltas	Zsolt 39:5	szo_az_lxx_versben	A=Zsolt 38:7;B=Zsolt 39:6;C=Zsolt 39:4;D=Zsolt 38:4;E=Zsolt 38:5;F=Zsolt 38:6;G=Zsolt 39:5
+234	G1157:3	zsoltar_szoegyezes	Zsolt 108:11	Zsolt 108:11	atvaltas	Zsolt 109:11	szo_az_lxx_versben	A=Zsolt 108:11;B=Zsolt 108:12;C=Zsolt 109:12;D=Zsolt 108:10;E=Zsolt 109:11;F=Zsolt 109:10;G=Zsolt 108:13
+235	G2118:2	zsoltar_szoegyezes	Zsolt 44:7	Zsolt 44:7	atvaltas	Zsolt 45:7	szo_az_lxx_versben	A=Zsolt 45:6;B=Zsolt 45:7;C=Zsolt 44:9;D=Zsolt 44:7;E=Zsolt 44:6;F=Zsolt 44:8;G=Zsolt 45:8
+236	G2409:15	zsoltar_szoegyezes	Zsolt 109:4	Zsolt 109:4	atvaltas	Zsolt 110:4	szo_az_lxx_versben	A=Zsolt 110:4;B=Zsolt 109:4;C=Zsolt 109:3;D=Zsolt 110:3;E=Zsolt 110:5;F=Zsolt 109:5
+237	G1431:22	zsoltar_szoegyezes	Zsolt 34:19	Zsolt 34:19	atvaltas	Zsolt 35:19	szo_az_lxx_versben	A=Zsolt 34:19;B=Zsolt 35:19;C=Zsolt 34:18;D=Zsolt 35:20;E=Zsolt 35:18;F=Zsolt 34:21;G=Zsolt 34:20
+238	G1431:25	zsoltar_szoegyezes	Zsolt 34:7	Zsolt 34:7	atvaltas	Zsolt 35:7	szo_az_lxx_versben	A=Zsolt 35:7;B=Zsolt 34:9;C=Zsolt 34:7;D=Zsolt 35:8;E=Zsolt 35:6;F=Zsolt 34:6;G=Zsolt 34:8
+239	G2719:20	zsoltar_szoegyezes	Zsolt 68:10	Zsolt 68:10	atvaltas	Zsolt 69:10	szo_az_lxx_versben	A=Zsolt 68:10;B=Zsolt 68:9;C=Zsolt 69:10;D=Zsolt 69:11;E=Zsolt 69:9;F=Zsolt 68:11;G=Zsolt 68:12
+240	G1459:8	zsoltar_szoegyezes	Zsolt 21:2	Zsolt 21:2	atvaltas	Zsolt 22:2	szo_az_lxx_versben	A=Zsolt 21:2;B=Zsolt 21:1;C=Zsolt 21:3;D=Zsolt 22:1;E=Zsolt 22:2;F=Zsolt 22:3;G=Zsolt 21:4
+241	G1781:18	zsoltar_szoegyezes	Zsolt 90:11	Zsolt 90:11	atvaltas	Zsolt 91:11	szo_az_lxx_versben	A=Zsolt 91:10;B=Zsolt 90:11;C=Zsolt 90:10;D=Zsolt 91:12;E=Zsolt 91:11;F=Zsolt 90:12
+242	G1372:18	zsoltar_szoegyezes	Zsolt 62:2	Zsolt 62:2	atvaltas	Zsolt 63:2	szo_az_lxx_versben	A=Zsolt 63:2;B=Zsolt 62:3;C=Zsolt 63:3;D=Zsolt 62:2;E=Zsolt 62:4;F=Zsolt 62:1;G=Zsolt 63:1
+243	G0613:8	zsoltar_szoegyezes	Zsolt 118:19	Zsolt 118:19	atvaltas	Zsolt 119:19	szo_az_lxx_versben	A=Zsolt 118:20;B=Zsolt 118:19;C=Zsolt 119:18;D=Zsolt 119:20;E=Zsolt 119:19;F=Zsolt 118:18
+244	G3556:3	zsoltar_szoegyezes	Zsolt 83:4	Zsolt 83:4	atvaltas	Zsolt 84:4	szo_az_lxx_versben	A=Zsolt 83:4;B=Zsolt 84:5;C=Zsolt 84:3;D=Zsolt 84:4;E=Zsolt 83:5;F=Zsolt 83:3;G=Zsolt 83:6
+245	G5595:5	zsoltar_szoegyezes	Zsolt 79:6	Zsolt 79:6	atvaltas	Zsolt 80:6	szo_az_lxx_versben	A=Zsolt 80:6;B=Zsolt 79:5;C=Zsolt 80:7;D=Zsolt 79:7;E=Zsolt 80:5;F=Zsolt 79:6
+246	G3053:5	zsoltar_szoegyezes	Zsolt 32:10	Zsolt 32:10	atvaltas	Zsolt 33:10	szo_az_lxx_versben	A=Zsolt 32:10;B=Zsolt 33:11;C=Zsolt 33:9;D=Zsolt 33:10;E=Zsolt 32:11;F=Zsolt 32:9
+247	G2663:8	zsoltar_szoegyezes	Zsolt 94:11	Zsolt 94:11	atvaltas	Zsolt 95:11	szo_az_lxx_versben	A=Zsolt 94:12;B=Zsolt 94:10;C=Zsolt 94:11;D=Zsolt 95:11;E=Zsolt 95:10
+248	G2008:20	zsoltar_szoegyezes	Zsolt 105:9	Zsolt 105:9	atvaltas	Zsolt 106:9	szo_az_lxx_versben	A=Zsolt 106:9;B=Zsolt 105:9;C=Zsolt 105:10;D=Zsolt 105:8;E=Zsolt 106:10;F=Zsolt 106:8
+249	G2008:21	zsoltar_szoegyezes	Zsolt 118:21	Zsolt 118:21	atvaltas	Zsolt 119:21	szo_az_lxx_versben	A=Zsolt 119:22;B=Zsolt 118:20;C=Zsolt 119:21;D=Zsolt 118:22;E=Zsolt 118:21;F=Zsolt 119:20
+250	G4151:6	zsoltar_szoegyezes	Zsolt 103:4	Zsolt 103:4	atvaltas	Zsolt 104:4	szo_az_lxx_versben	A=Zsolt 104:4;B=Zsolt 103:4;C=Zsolt 104:5;D=Zsolt 103:5;E=Zsolt 104:3;F=Zsolt 103:3
+251	G4151:8	zsoltar_szoegyezes	Zsolt 32:6	Zsolt 32:6	atvaltas	Zsolt 33:6	szo_az_lxx_versben	A=Zsolt 33:6;B=Zsolt 33:5;C=Zsolt 32:5;D=Zsolt 32:7;E=Zsolt 33:7;F=Zsolt 32:6
+252	G4151:135	zsoltar_szoegyezes	Zsolt 50:13	Zsolt 50:13	atvaltas	Zsolt 51:13	szo_az_lxx_versben	A=Zsolt 50:13;B=Zsolt 51:14;C=Zsolt 50:14;D=Zsolt 51:13;E=Zsolt 51:12;F=Zsolt 50:12
+253	G4151:472	zsoltar_szoegyezes	Zsolt 105:33	Zsolt 105:33	atvaltas	Zsolt 106:33	szo_az_lxx_versben	A=Zsolt 106:34;B=Zsolt 105:33;C=Zsolt 105:34;D=Zsolt 106:33;E=Zsolt 106:32;F=Zsolt 105:32
+254	G3198:7	zsoltar_szoegyezes	Zsolt 109:4	Zsolt 109:4	atvaltas	Zsolt 110:4	szo_az_lxx_versben	A=Zsolt 110:3;B=Zsolt 109:3;C=Zsolt 109:4;D=Zsolt 110:5;E=Zsolt 109:5;F=Zsolt 110:4
+255	G3803:3	zsoltar_szoegyezes	Zsolt 90:3	Zsolt 90:3	atvaltas	Zsolt 91:3	szo_az_lxx_versben	A=Zsolt 90:2;B=Zsolt 91:2;C=Zsolt 90:3;D=Zsolt 91:4;E=Zsolt 90:4;F=Zsolt 91:3
+256	G3803:6	zsoltar_szoegyezes	Zsolt 68:23	Zsolt 68:23	atvaltas	Zsolt 69:23	szo_az_lxx_versben	A=Zsolt 69:24;B=Zsolt 68:24;C=Zsolt 68:23;D=Zsolt 68:25;E=Zsolt 68:22;F=Zsolt 69:22;G=Zsolt 69:23
+257	G4990:11	zsoltar_szoegyezes	Zsolt 23:5	Zsolt 23:5	atvaltas	Zsolt 24:5	szo_az_lxx_versben	A=Zsolt 24:4;B=Zsolt 24:5;C=Zsolt 23:5;D=Zsolt 23:6;E=Zsolt 23:4;F=Zsolt 24:6
+258	G4990:12	zsoltar_szoegyezes	Zsolt 26:1	Zsolt 26:1	atvaltas	Zsolt 27:1	szo_az_lxx_versben	A=Zsolt 27:2;B=Zsolt 26:1;C=Zsolt 26:2;D=Zsolt 27:1
+259	G2902:36	zsoltar_szoegyezes	Zsolt 136:9	Zsolt 136:9	atvaltas	Zsolt 137:9	szo_az_lxx_versben	A=Zsolt 136:10;B=Zsolt 136:9;C=Zsolt 137:8;D=Zsolt 137:9;E=Zsolt 136:8
+260	G1344:1	zsoltar_szoegyezes	Zsolt 72:13	Zsolt 72:13	atvaltas	Zsolt 73:13	szo_az_lxx_versben	A=Zsolt 72:14;B=Zsolt 73:13;C=Zsolt 73:14;D=Zsolt 73:12;E=Zsolt 72:12;F=Zsolt 72:13
+261	G1344:10	zsoltar_szoegyezes	Zsolt 50:6	Zsolt 50:6	atvaltas	Zsolt 51:6	szo_az_lxx_versben	A=Zsolt 50:6;B=Zsolt 50:5;C=Zsolt 51:7;D=Zsolt 51:6;E=Zsolt 50:7;F=Zsolt 51:5
+262	G3908:22	zsoltar_szoegyezes	Zsolt 30:6	Zsolt 30:6	atvaltas	Zsolt 31:6	szo_az_lxx_versben	A=Zsolt 30:5;B=Zsolt 30:6;C=Zsolt 31:7;D=Zsolt 31:6;E=Zsolt 30:8;F=Zsolt 30:7;G=Zsolt 31:5
+263	G0236:4	zsoltar_szoegyezes	Zsolt 105:20	Zsolt 105:20	atvaltas	Zsolt 106:20	szo_az_lxx_versben	A=Zsolt 106:21;B=Zsolt 105:21;C=Zsolt 106:20;D=Zsolt 105:19;E=Zsolt 106:19;F=Zsolt 105:20
+264	G2433:3	zsoltar_szoegyezes	Zsolt 78:9	Zsolt 78:9	atvaltas	Zsolt 79:9	szo_az_lxx_versben	A=Zsolt 78:10;B=Zsolt 78:8;C=Zsolt 79:8;D=Zsolt 79:10;E=Zsolt 79:9;F=Zsolt 78:9
+265	G0863:46	zsoltar_szoegyezes	Zsolt 31:1	Zsolt 31:1	atvaltas	Zsolt 32:1	szo_az_lxx_versben	A=Zsolt 32:2;B=Zsolt 32:1;C=Zsolt 31:2;D=Zsolt 31:3;E=Zsolt 31:1
+266	G1387:4	zsoltar_szoegyezes	Zsolt 104:25	Zsolt 104:25	atvaltas	Zsolt 105:25	szo_az_lxx_versben	A=Zsolt 104:26;B=Zsolt 105:24;C=Zsolt 104:24;D=Zsolt 104:25;E=Zsolt 105:26;F=Zsolt 105:25
+267	G1089:13	zsoltar_szoegyezes	Zsolt 33:9	Zsolt 33:9	atvaltas	Zsolt 34:9	szo_az_lxx_versben	A=Zsolt 34:9;B=Zsolt 34:8;C=Zsolt 34:10;D=Zsolt 33:8;E=Zsolt 33:9;F=Zsolt 33:10
+268	G5011:10	zsoltar_szoegyezes	Zsolt 33:19	Zsolt 33:19	atvaltas	Zsolt 34:19	szo_az_lxx_versben	A=Zsolt 34:19;B=Zsolt 34:18;C=Zsolt 33:20;D=Zsolt 33:19;E=Zsolt 33:18;F=Zsolt 34:20
+269	G0601:12	zsoltar_szoegyezes	Zsolt 97:2	Zsolt 97:2	atvaltas	Zsolt 98:2	szo_az_lxx_versben	A=Zsolt 98:3;B=Zsolt 97:2;C=Zsolt 97:3;D=Zsolt 97:1;E=Zsolt 98:1;F=Zsolt 98:2
+270	G2281:18	zsoltar_szoegyezes	Zsolt 145:6	Zsolt 145:6	atvaltas	Zsolt 146:6	szo_az_lxx_versben	A=Zsolt 145:7;B=Zsolt 145:5;C=Zsolt 146:7;D=Zsolt 146:6;E=Zsolt 146:5;F=Zsolt 145:6
+271	G4788:5	zsoltar_szoegyezes	Zsolt 30:9	Zsolt 30:9	atvaltas	Zsolt 31:9	szo_az_lxx_versben	A=Zsolt 31:10;B=Zsolt 30:10;C=Zsolt 30:8;D=Zsolt 31:8;E=Zsolt 30:9;F=Zsolt 30:11;G=Zsolt 31:9
+272	G3352:2	zsoltar_szoegyezes	Zsolt 121:3	Zsolt 121:3	atvaltas	Zsolt 122:3	szo_az_lxx_versben	A=Zsolt 122:4;B=Zsolt 122:3;C=Zsolt 121:3;D=Zsolt 121:4;E=Zsolt 122:2;F=Zsolt 121:2
+273	G3844:176	zsoltar_szoegyezes	Zsolt 44:8	Zsolt 44:8	atvaltas	Zsolt 45:8	szo_az_lxx_versben	A=Zsolt 44:7;B=Zsolt 44:10;C=Zsolt 45:9;D=Zsolt 45:8;E=Zsolt 44:9;F=Zsolt 44:8;G=Zsolt 45:7
+274	G1228:32	zsoltar_szoegyezes	Zsolt 108:6	Zsolt 108:6	atvaltas	Zsolt 109:6	szo_az_lxx_versben	A=Zsolt 108:5;B=Zsolt 108:7;C=Zsolt 109:7;D=Zsolt 108:6;E=Zsolt 108:8;F=Zsolt 109:5;G=Zsolt 109:6
+275	G1592:4	zsoltar_szoegyezes	Zsolt 34:16	Zsolt 34:16	atvaltas	Zsolt 35:16	szo_az_lxx_versben	A=Zsolt 35:15;B=Zsolt 34:17;C=Zsolt 35:17;D=Zsolt 35:16;E=Zsolt 34:15;F=Zsolt 34:18;G=Zsolt 34:16
+276	G0340:2	zsoltar_szoegyezes	Zsolt 102:5	Zsolt 102:5	atvaltas	Zsolt 103:5	szo_az_lxx_versben	A=Zsolt 102:4;B=Zsolt 103:6;C=Zsolt 103:4;D=Zsolt 103:5;E=Zsolt 102:5;F=Zsolt 102:6;G=Zsolt 102:7
+277	G2974:14	zsoltar_szoegyezes	Zsolt 37:14	Zsolt 37:14	atvaltas	Zsolt 38:14	szo_az_lxx_versben	A=Zsolt 38:14;B=Zsolt 37:15;C=Zsolt 38:15;D=Zsolt 37:13;E=Zsolt 38:13;F=Zsolt 37:14
+278	G1971:7	zsoltar_szoegyezes	Zsolt 41:2	Zsolt 41:2	atvaltas	Zsolt 42:2	szo_az_lxx_versben	A=Zsolt 41:4;B=Zsolt 41:2;C=Zsolt 42:2;D=Zsolt 41:3;E=Zsolt 42:3;F=Zsolt 42:1;G=Zsolt 41:1
+279	G4881:1	zsoltar_szoegyezes	Zsolt 25:9	Zsolt 25:9	atvaltas	Zsolt 26:9	szo_az_lxx_versben	A=Zsolt 26:8;B=Zsolt 26:10;C=Zsolt 25:9;D=Zsolt 26:9;E=Zsolt 25:10;F=Zsolt 25:8
+280	G0266:55	zsoltar_szoegyezes	Zsolt 39:7	Zsolt 39:7	atvaltas	Zsolt 40:7	szo_az_lxx_versben	A=Zsolt 39:7;B=Zsolt 39:8;C=Zsolt 40:6;D=Zsolt 39:9;E=Zsolt 39:6;F=Zsolt 40:8;G=Zsolt 40:7
+281	G3403:13	zsoltar_szoegyezes	Zsolt 24:6	Zsolt 24:6	atvaltas	Zsolt 25:6	szo_az_lxx_versben	A=Zsolt 24:6;B=Zsolt 24:5;C=Zsolt 24:7;D=Zsolt 25:7;E=Zsolt 25:5;F=Zsolt 25:6
+282	G3403:20	zsoltar_szoegyezes	Zsolt 24:7	Zsolt 24:7	atvaltas	Zsolt 25:7	szo_az_lxx_versben	A=Zsolt 24:8;B=Zsolt 24:6;C=Zsolt 25:7;D=Zsolt 24:7;E=Zsolt 25:8;F=Zsolt 25:6
+283	G2896:7	zsoltar_szoegyezes	Zsolt 21:6	Zsolt 21:6	atvaltas	Zsolt 22:6	szo_az_lxx_versben	A=Zsolt 21:5;B=Zsolt 22:6;C=Zsolt 21:8;D=Zsolt 22:7;E=Zsolt 21:6;F=Zsolt 21:7;G=Zsolt 22:5
+284	G2896:63	zsoltar_szoegyezes	Zsolt 33:7	Zsolt 33:7	atvaltas	Zsolt 34:7	szo_az_lxx_versben	A=Zsolt 33:7;B=Zsolt 34:7;C=Zsolt 33:6;D=Zsolt 34:6;E=Zsolt 34:8;F=Zsolt 33:8
+285	G2896:66	zsoltar_szoegyezes	Zsolt 106:13	Zsolt 106:13	atvaltas	Zsolt 107:13	szo_az_lxx_versben	A=Zsolt 107:13;B=Zsolt 106:14;C=Zsolt 106:13;D=Zsolt 106:12;E=Zsolt 107:14;F=Zsolt 107:12
+286	G3516:5	zsoltar_szoegyezes	Zsolt 18:8	Zsolt 18:8	atvaltas	Zsolt 19:8	szo_az_lxx_versben	A=Zsolt 18:10;B=Zsolt 18:8;C=Zsolt 18:7;D=Zsolt 19:8;E=Zsolt 18:9;F=Zsolt 19:9;G=Zsolt 19:7
+287	G2590:37	zsoltar_szoegyezes	Zsolt 126:3	Zsolt 126:3	atvaltas	Zsolt 127:3	szo_az_lxx_versben	A=Zsolt 126:4;B=Zsolt 127:3;C=Zsolt 126:3;D=Zsolt 127:2;E=Zsolt 126:2;F=Zsolt 127:4
+288	G1100:48	zsoltar_szoegyezes	Zsolt 125:2	Zsolt 125:2	atvaltas	Zsolt 126:2	szo_az_lxx_versben	A=Zsolt 126:1;B=Zsolt 125:3;C=Zsolt 126:2;D=Zsolt 125:1;E=Zsolt 126:3;F=Zsolt 125:2
+289	G1100:51	zsoltar_szoegyezes	Zsolt 38:4	Zsolt 38:4	atvaltas	Zsolt 39:4	szo_az_lxx_versben	A=Zsolt 39:3;B=Zsolt 38:4;C=Zsolt 39:5;D=Zsolt 38:5;E=Zsolt 39:4;F=Zsolt 38:6;G=Zsolt 38:3
+290	G3679:6	zsoltar_szoegyezes	Zsolt 68:10	Zsolt 68:10	atvaltas	Zsolt 69:10	szo_az_lxx_versben	A=Zsolt 68:11;B=Zsolt 68:12;C=Zsolt 69:9;D=Zsolt 69:10;E=Zsolt 68:10;F=Zsolt 68:9;G=Zsolt 69:11
+291	G1097:103	zsoltar_szoegyezes	Zsolt 94:10	Zsolt 94:10	atvaltas	Zsolt 95:10	szo_az_lxx_versben	A=Zsolt 94:9;B=Zsolt 95:10;C=Zsolt 94:11;D=Zsolt 94:10;E=Zsolt 95:9;F=Zsolt 95:11
+292	G1982:7	zsoltar_szoegyezes	Zsolt 90:4	Zsolt 90:4	atvaltas	Zsolt 91:4	szo_az_lxx_versben	A=Zsolt 91:3;B=Zsolt 90:5;C=Zsolt 90:4;D=Zsolt 90:3;E=Zsolt 91:4;F=Zsolt 91:5
+293	G1982:8	zsoltar_szoegyezes	Zsolt 139:8	Zsolt 139:8	atvaltas	Zsolt 140:8	szo_az_lxx_versben	A=Zsolt 140:8;B=Zsolt 139:8;C=Zsolt 140:9;D=Zsolt 139:7;E=Zsolt 139:9;F=Zsolt 140:7
+294	G2518:18	zsoltar_szoegyezes	Zsolt 87:6	Zsolt 87:6	atvaltas	Zsolt 88:6	szo_az_lxx_versben	A=Zsolt 87:7;B=Zsolt 88:6;C=Zsolt 87:6;D=Zsolt 88:5;E=Zsolt 87:5;F=Zsolt 88:7
+295	G1110:13	zsoltar_szoegyezes	Zsolt 30:12	Zsolt 30:12	atvaltas	Zsolt 31:12	szo_az_lxx_versben	A=Zsolt 30:13;B=Zsolt 30:11;C=Zsolt 30:12;D=Zsolt 31:13;E=Zsolt 31:12;F=Zsolt 31:11
+296	G5442:9	zsoltar_szoegyezes	Zsolt 140:9	Zsolt 140:9	atvaltas	Zsolt 141:9	szo_az_lxx_versben	A=Zsolt 140:11;B=Zsolt 140:10;C=Zsolt 141:8;D=Zsolt 141:10;E=Zsolt 140:9;F=Zsolt 140:8;G=Zsolt 141:9
+297	G5251:2	zsoltar_szoegyezes	Zsolt 96:9	Zsolt 96:9	atvaltas	Zsolt 97:9	szo_az_lxx_versben	A=Zsolt 97:10;B=Zsolt 96:10;C=Zsolt 97:8;D=Zsolt 96:9;E=Zsolt 96:8;F=Zsolt 97:9
+298	G3004:2	zsoltar_szoegyezes	Zsolt 81:6	Zsolt 81:6	atvaltas	Zsolt 82:6	szo_az_lxx_versben	A=Zsolt 81:7;B=Zsolt 81:6;C=Zsolt 82:7;D=Zsolt 82:6;E=Zsolt 81:5;F=Zsolt 81:8;G=Zsolt 82:5
+299	G3004:5	zsoltar_szoegyezes	Zsolt 94:10	Zsolt 94:10	atvaltas	Zsolt 95:10	szo_az_lxx_versben	A=Zsolt 95:10;B=Zsolt 94:11;C=Zsolt 95:9;D=Zsolt 94:10;E=Zsolt 95:11;F=Zsolt 94:9
+300	G3004:189	zsoltar_szoegyezes	Zsolt 13:1	Zsolt 13:1	atvaltas	Zsolt 14:1	szo_az_lxx_versben	A=Zsolt 13:3;B=Zsolt 13:1;C=Zsolt 14:1;D=Zsolt 13:2;E=Zsolt 14:2
+301	G3353:6	zsoltar_szoegyezes	Zsolt 44:8	Zsolt 44:8	atvaltas	Zsolt 45:8	szo_az_lxx_versben	A=Zsolt 44:8;B=Zsolt 45:7;C=Zsolt 44:7;D=Zsolt 45:8;E=Zsolt 44:9;F=Zsolt 44:10;G=Zsolt 45:9
+302	G3573:2	zsoltar_szoegyezes	Zsolt 75:7	Zsolt 75:7	atvaltas	Zsolt 76:7	szo_az_lxx_versben	A=Zsolt 75:9;B=Zsolt 76:6;C=Zsolt 76:8;D=Zsolt 76:7;E=Zsolt 75:6;F=Zsolt 75:7;G=Zsolt 75:8
+303	G4448:9	zsoltar_szoegyezes	Zsolt 11:7	Zsolt 11:7	atvaltas	Zsolt 12:7	szo_az_lxx_versben	A=Zsolt 12:7;B=Zsolt 12:6;C=Zsolt 11:6;D=Zsolt 11:7;E=Zsolt 12:8
+304	G5297:5	zsoltar_szoegyezes	Zsolt 68:8	Zsolt 68:8	atvaltas	Zsolt 69:8	szo_az_lxx_versben	A=Zsolt 68:10;B=Zsolt 69:7;C=Zsolt 68:9;D=Zsolt 69:9;E=Zsolt 68:8;F=Zsolt 69:8;G=Zsolt 68:7
+305	G2795:6	zsoltar_szoegyezes	Zsolt 21:8	Zsolt 21:8	atvaltas	Zsolt 22:8	szo_az_lxx_versben	A=Zsolt 21:8;B=Zsolt 21:9;C=Zsolt 22:9;D=Zsolt 21:7;E=Zsolt 22:7;F=Zsolt 22:8;G=Zsolt 21:10
+306	G1905:33	zsoltar_szoegyezes	Zsolt 136:3	Zsolt 136:3	atvaltas	Zsolt 137:3	szo_az_lxx_versben	A=Zsolt 136:2;B=Zsolt 137:2;C=Zsolt 136:4;D=Zsolt 137:3;E=Zsolt 137:4;F=Zsolt 136:3
+307	G1909:1	zsoltar_szoegyezes	Zsolt 145:3	Zsolt 145:3	atvaltas	Zsolt 146:3	szo_az_lxx_versben	A=Zsolt 146:3;B=Zsolt 145:4;C=Zsolt 145:2;D=Zsolt 146:2;E=Zsolt 146:4;F=Zsolt 145:3
+308	G1909:437	zsoltar_szoegyezes	Zsolt 68:10	Zsolt 68:10	atvaltas	Zsolt 69:10	szo_az_lxx_versben	A=Zsolt 69:11;B=Zsolt 68:9;C=Zsolt 68:10;D=Zsolt 69:9;E=Zsolt 68:12;F=Zsolt 69:10;G=Zsolt 68:11
+309	G1909:462	zsoltar_szoegyezes	Zsolt 82:6	Zsolt 82:6	atvaltas	Zsolt 83:6	szo_az_lxx_versben	A=Zsolt 83:6;B=Zsolt 83:7;C=Zsolt 83:5;D=Zsolt 82:5;E=Zsolt 82:6;F=Zsolt 82:7
+310	G1909:464	zsoltar_szoegyezes	Zsolt 68:27	Zsolt 68:27	atvaltas	Zsolt 69:27	szo_az_lxx_versben	A=Zsolt 68:27;B=Zsolt 68:26;C=Zsolt 69:26;D=Zsolt 69:27;E=Zsolt 69:28;F=Zsolt 68:29;G=Zsolt 68:28
+311	G3906:2	zsoltar_szoegyezes	Zsolt 36:12	Zsolt 36:12	atvaltas	Zsolt 37:12	szo_az_lxx_versben	A=Zsolt 37:11;B=Zsolt 36:13;C=Zsolt 36:12;D=Zsolt 37:12;E=Zsolt 36:11;F=Zsolt 37:13
+312	G3973:3	zsoltar_szoegyezes	Zsolt 33:14	Zsolt 33:14	atvaltas	Zsolt 34:14	szo_az_lxx_versben	A=Zsolt 34:14;B=Zsolt 33:13;C=Zsolt 33:14;D=Zsolt 34:13;E=Zsolt 33:15;F=Zsolt 34:15
+313	G1487:132	zsoltar_szoegyezes	Zsolt 94:11	Zsolt 94:11	atvaltas	Zsolt 95:11	szo_az_lxx_versben	A=Zsolt 94:11;B=Zsolt 95:10;C=Zsolt 94:12;D=Zsolt 95:11;E=Zsolt 94:10
+314	G4920:37	zsoltar_szoegyezes	Zsolt 13:2	Zsolt 13:2	atvaltas	Zsolt 14:2	szo_az_lxx_versben	A=Zsolt 14:1;B=Zsolt 13:3;C=Zsolt 13:2;D=Zsolt 14:2;E=Zsolt 13:1;F=Zsolt 14:3;G=Zsolt 13:4
+315	G0721:7	zsoltar_szoegyezes	Zsolt 113:4	Zsolt 113:4	atvaltas	Zsolt 114:4	szo_az_lxx_versben	A=Zsolt 114:5;B=Zsolt 113:5;C=Zsolt 114:3;D=Zsolt 113:3;E=Zsolt 114:4;F=Zsolt 113:4
+316	G0721:8	zsoltar_szoegyezes	Zsolt 113:6	Zsolt 113:6	atvaltas	Zsolt 114:6	szo_az_lxx_versben	A=Zsolt 114:6;B=Zsolt 113:7;C=Zsolt 114:7;D=Zsolt 114:5;E=Zsolt 113:5;F=Zsolt 113:6
+317	G1399:55	zsoltar_szoegyezes	Zsolt 88:4	Zsolt 88:4	atvaltas	Zsolt 89:4	szo_az_lxx_versben	A=Zsolt 88:4;B=Zsolt 88:5;C=Zsolt 88:6;D=Zsolt 89:4;E=Zsolt 88:3;F=Zsolt 89:3;G=Zsolt 89:5
+318	G5353:3	zsoltar_szoegyezes	Zsolt 18:5	Zsolt 18:5	atvaltas	Zsolt 19:5	szo_az_lxx_versben	A=Zsolt 19:6;B=Zsolt 18:4;C=Zsolt 18:5;D=Zsolt 18:6;E=Zsolt 18:7;F=Zsolt 19:4;G=Zsolt 19:5
+319	G4892:2	zsoltar_szoegyezes	Zsolt 25:4	Zsolt 25:4	atvaltas	Zsolt 26:4	szo_az_lxx_versben	A=Zsolt 25:5;B=Zsolt 26:3;C=Zsolt 26:5;D=Zsolt 26:4;E=Zsolt 25:4;F=Zsolt 25:3
+320	G3051:5	zsoltar_szoegyezes	Zsolt 18:15	Zsolt 18:15	atvaltas	Zsolt 19:15	szo_az_lxx_versben	A=Zsolt 19:14;B=Zsolt 18:16;C=Zsolt 18:14;D=Zsolt 18:17;E=Zsolt 18:15;F=Zsolt 19:15
+321	G0018:15	zsoltar_szoegyezes	Zsolt 33:13	Zsolt 33:13	atvaltas	Zsolt 34:13	szo_az_lxx_versben	A=Zsolt 33:12;B=Zsolt 33:14;C=Zsolt 33:13;D=Zsolt 34:12;E=Zsolt 34:13;F=Zsolt 34:14
+322	G1290:5	zsoltar_szoegyezes	Zsolt 146:2	Zsolt 146:2	atvaltas	Zsolt 147:2	szo_az_lxx_versben	A=Zsolt 147:3;B=Zsolt 147:1;C=Zsolt 147:2;D=Zsolt 146:2;E=Zsolt 146:1;F=Zsolt 146:3
+323	G5544:2	zsoltar_szoegyezes	Zsolt 13:3	Zsolt 13:3	atvaltas	Zsolt 14:3	szo_az_lxx_versben	A=Zsolt 13:5;B=Zsolt 13:3;C=Zsolt 13:4;D=Zsolt 14:2;E=Zsolt 13:2;F=Zsolt 14:4;G=Zsolt 14:3
+324	G4036:6	zsoltar_szoegyezes	Zsolt 41:6	Zsolt 41:6	atvaltas	Zsolt 42:6	szo_az_lxx_versben	A=Zsolt 42:7;B=Zsolt 42:6;C=Zsolt 41:7;D=Zsolt 41:8;E=Zsolt 41:6;F=Zsolt 42:5;G=Zsolt 41:5
+325	G4036:7	zsoltar_szoegyezes	Zsolt 41:12	Zsolt 41:12	atvaltas	Zsolt 42:12	szo_az_lxx_versben	A=Zsolt 41:14;B=Zsolt 41:13;C=Zsolt 41:11;D=Zsolt 42:11;E=Zsolt 41:12;F=Zsolt 42:12
+326	G3847:9	zsoltar_szoegyezes	Zsolt 100:3	Zsolt 100:3	atvaltas	Zsolt 101:3	szo_az_lxx_versben	A=Zsolt 100:4;B=Zsolt 101:2;C=Zsolt 101:3;D=Zsolt 100:3;E=Zsolt 101:4;F=Zsolt 100:2
+327	G5604:7	zsoltar_szoegyezes	Zsolt 17:5	Zsolt 17:5	atvaltas	Zsolt 18:5	szo_az_lxx_versben	A=Zsolt 18:6;B=Zsolt 17:4;C=Zsolt 17:5;D=Zsolt 18:5;E=Zsolt 17:6;F=Zsolt 18:4
+328	G5604:8	zsoltar_szoegyezes	Zsolt 114:3	Zsolt 114:3	atvaltas	Zsolt 116:3	szo_az_lxx_versben	A=Zsolt 114:4;B=Zsolt 114:3;C=Zsolt 114:2;D=Zsolt 116:4;E=Zsolt 116:3;F=Zsolt 116:2
+329	G1943:2	zsoltar_szoegyezes	Zsolt 31:1	Zsolt 31:1	atvaltas	Zsolt 32:1	szo_az_lxx_versben	A=Zsolt 31:2;B=Zsolt 32:1;C=Zsolt 31:3;D=Zsolt 32:2;E=Zsolt 31:1
+330	G0216:4	zsoltar_szoegyezes	Zsolt 37:14	Zsolt 37:14	atvaltas	Zsolt 38:14	szo_az_lxx_versben	A=Zsolt 37:14;B=Zsolt 38:14;C=Zsolt 38:15;D=Zsolt 37:13;E=Zsolt 38:13;F=Zsolt 37:15
+331	G1791:3	zsoltar_szoegyezes	Zsolt 68:8	Zsolt 68:8	atvaltas	Zsolt 69:8	szo_az_lxx_versben	A=Zsolt 69:9;B=Zsolt 69:8;C=Zsolt 68:8;D=Zsolt 68:7;E=Zsolt 68:10;F=Zsolt 69:7;G=Zsolt 68:9
+332	G1791:4	zsoltar_szoegyezes	Zsolt 68:20	Zsolt 68:20	atvaltas	Zsolt 69:20	szo_az_lxx_versben	A=Zsolt 68:21;B=Zsolt 68:20;C=Zsolt 68:22;D=Zsolt 69:19;E=Zsolt 68:19;F=Zsolt 69:21;G=Zsolt 69:20
+333	G2894:8	zsoltar_szoegyezes	Zsolt 80:7	Zsolt 80:7	atvaltas	Zsolt 81:7	szo_az_lxx_versben	A=Zsolt 80:6;B=Zsolt 80:8;C=Zsolt 81:6;D=Zsolt 80:9;E=Zsolt 81:7;F=Zsolt 81:8;G=Zsolt 80:7
+334	G3379:7	zsoltar_szoegyezes	Zsolt 90:12	Zsolt 90:12	atvaltas	Zsolt 91:12	szo_az_lxx_versben	A=Zsolt 90:12;B=Zsolt 90:11;C=Zsolt 91:13;D=Zsolt 90:13;E=Zsolt 91:12;F=Zsolt 91:11
+335	G2768:9	zsoltar_szoegyezes	Zsolt 88:18	Zsolt 88:18	atvaltas	Zsolt 89:18	szo_az_lxx_versben	A=Zsolt 88:18;B=Zsolt 89:18;C=Zsolt 88:17;D=Zsolt 89:19;E=Zsolt 89:17;F=Zsolt 88:19
+336	G2768:11	zsoltar_szoegyezes	Zsolt 17:3	Zsolt 17:3	atvaltas	Zsolt 18:3	szo_az_lxx_versben	A=Zsolt 18:3;B=Zsolt 17:3;C=Zsolt 18:4;D=Zsolt 17:4;E=Zsolt 17:2;F=Zsolt 18:2
+337	G4221:18	zsoltar_szoegyezes	Zsolt 15:5	Zsolt 15:5	atvaltas	Zsolt 16:5	szo_az_lxx_versben	A=Zsolt 15:4;B=Zsolt 16:6;C=Zsolt 16:4;D=Zsolt 15:5;E=Zsolt 16:5
+338	G4221:19	zsoltar_szoegyezes	Zsolt 22:5	Zsolt 22:5	atvaltas	Zsolt 23:5	szo_az_lxx_versben	A=Zsolt 22:4;B=Zsolt 23:4;C=Zsolt 22:6;D=Zsolt 23:5;E=Zsolt 22:5;F=Zsolt 23:6;G=Zsolt 22:7
+339	G4221:21	zsoltar_szoegyezes	Zsolt 10:6	Zsolt 10:6	atvaltas	Zsolt 11:6	szo_az_lxx_versben	A=Zsolt 10:7;B=Zsolt 11:7;C=Zsolt 11:5;D=Zsolt 11:6;E=Zsolt 10:6;F=Zsolt 10:5
+340	G4221:22	zsoltar_szoegyezes	Zsolt 74:9	Zsolt 74:9	atvaltas	Zsolt 75:9	szo_az_lxx_versben	A=Zsolt 74:10;B=Zsolt 75:10;C=Zsolt 74:8;D=Zsolt 75:8;E=Zsolt 74:9;F=Zsolt 75:9
+341	G5592:5	zsoltar_szoegyezes	Zsolt 147:6	Zsolt 147:6	atvaltas	Zsolt 147:17	szo_az_lxx_versben	A=Zsolt 147:7;B=Zsolt 147:16;C=Zsolt 147:5;D=Zsolt 147:17;E=Zsolt 147:18;F=Zsolt 147:6
+342	G4839:2	zsoltar_szoegyezes	Zsolt 71:5	Zsolt 71:5	atvaltas	Zsolt 72:5	szo_az_lxx_versben	A=Zsolt 71:6;B=Zsolt 71:5;C=Zsolt 71:4;D=Zsolt 72:6;E=Zsolt 72:5;F=Zsolt 72:4
+343	G4376:7	zsoltar_szoegyezes	Zsolt 39:7	Zsolt 39:7	atvaltas	Zsolt 40:7	szo_az_lxx_versben	A=Zsolt 40:6;B=Zsolt 39:8;C=Zsolt 39:9;D=Zsolt 40:7;E=Zsolt 40:8;F=Zsolt 39:6;G=Zsolt 39:7
+344	G1474:2	zsoltar_szoegyezes	Zsolt 136:9	Zsolt 136:9	atvaltas	Zsolt 137:9	szo_az_lxx_versben	A=Zsolt 136:8;B=Zsolt 137:8;C=Zsolt 137:9;D=Zsolt 136:10;E=Zsolt 136:9

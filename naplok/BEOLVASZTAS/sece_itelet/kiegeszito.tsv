@@ -1,0 +1,6 @@
+fajl	kulcs	indok	iro
+adat/sece_betucsere_itelet.tsv	G3568|עָטָה	a kétszer álló elem megmaradt példányának indoka (KI23.11)	claude-opus-5-6
+adat/sece_betucsere_itelet.tsv	G4088|מָרָא	a nyitva maradt sor indoka a KI23.11 szerint	claude-opus-5-6
+adat/sece_homonim_itelet.tsv	G0246|H0758	új homonim-ítélet (KI23.11)	claude-opus-5-6
+adat/sece_homonim_itelet.tsv	G2549|H7451	új homonim-ítélet (KI23.11)	claude-opus-5-6
+adat/licencek.tsv	SECE_G	a javított SECE_G_teljes.tsv új sha256 értéke (KI23.11)	claude-opus-5-6

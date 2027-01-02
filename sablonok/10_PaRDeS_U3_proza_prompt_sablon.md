@@ -77,7 +77,8 @@ Minden versre hivatkozó mondatnál, megíráskor:
 **Önellenőrzés a commit előtt** (mind fusson le, a kimenet a menetnaplóba):
 
 ```
-python eszkozok/general.py --cel lexikon --id [ID] --ir
+python eszkozok/generalt_nezetek.py --ir --id [ID]   # a lapot nem commitolod
+# még lap nélküli motívumnál: python eszkozok/general.py --cel lexikon --id [ID] --kimenet <repón kívüli mappa>
 python eszkozok/proza_1a.py [ID] --reszletes
 python eszkozok/olvasoi_kapu.py [ID] --reszletes
 python eszkozok/ellenoriz.py

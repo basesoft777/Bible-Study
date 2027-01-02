@@ -1,0 +1,13 @@
+diff --git a/eszkozok/olvaso_szerver/bdb_vers_jelentes.py b/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
+--- a/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
++++ b/eszkozok/olvaso_szerver/bdb_vers_jelentes.py
+@@ -231,7 +231,8 @@
+ _HIVATKOZAS = re.compile(r'\d+:\d+|(?:Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|[12]Sam|[12]Kin|[12]Chr|Ezra|Neh|Est|Job|Psa|Prov|Eccl|Song|Isa|Jer|Lam|Ezek|Dan|Hosea|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal)\s+\d')
+ 
+ 
+-_EGYES_JEL = re.compile(r'(?<=[\s,;א-ת])(1)\.?\s+(?=[a-z֐-׿])')
++# a szó előre összetett שׁ/שׂ-sel is kezdődhet (F241-KI23.7: a „׳שׁ” → „שׁ׳” csere után a H8206 1. jelentése a fejbe esett volna)
++_EGYES_JEL = re.compile(r'(?<=[\s,;א-ת])(1)\.?\s+(?=[a-z֐-׿\ufb1d-\ufb4f])')
+ 
+ 
+ def osszegzo_sorok(sorok):

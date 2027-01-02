@@ -1,0 +1,13 @@
+diff --git a/motivumok/ALVIL-001.md b/motivumok/ALVIL-001.md
+index 96800d315..f5edfde07 100644
+--- a/motivumok/ALVIL-001.md
++++ b/motivumok/ALVIL-001.md
+@@ -48,7 +48,7 @@ A motívum határát a szó húzza meg: ide az a vers tartozik, amelyben a hébe
+ 
+ **Jelentősége:** a görög szó eredetileg az alvilág istenének neve volt, majd magát az alvilágot jelentette. A Thayer az újszövetségi helyeket ez utóbbi jelentés alá sorolja, és megjegyzi, hogy a Septuaginta ezzel a szóval fordítja a seólt. A mérés szerint a seól 64 versének görög megfelelőjében 57 helyen áll ᾍδης, 5 helyen más szó, 2 versnek nincs görög megfelelője. Nyolc versben fordítva van: a Septuaginta ᾍδης szót hoz, a héber szövegben viszont nem a seól áll (például Jób 33:22; Zsolt 115:17). Ezek a helyek a fordítók értelmezését mutatják, a motívumba nem tartoznak, mert a Károli alapszövegében a szó nem áll ott.
+ 
+-*Proveniencia: scope=TAHOT-teljes H7585 × LXX_OS kanonikus könyvek (38 fájl) | forras=TAHOT_kivonat.tsv+LXX_OS/*.tsv (naplok/F123_ALVIL2_lxx_hid.py) | ts=2026-11-02T19:46Z*
++*Proveniencia: scope=TAHOT-teljes H7585 × LXX_OS kanonikus könyvek (38 fájl) | forras=TAHOT_kivonat.tsv+LXX_OS/genesis.tsv+LXX_OS/exodus.tsv+LXX_OS/leviticus.tsv+LXX_OS/numbers.tsv+LXX_OS/deuteronomy.tsv+LXX_OS/joshua-vaticanus-b.tsv+LXX_OS/judges.tsv+LXX_OS/ruth.tsv+LXX_OS/1-samuel.tsv+LXX_OS/2-samuel.tsv+LXX_OS/1-kings.tsv+LXX_OS/2-kings.tsv+LXX_OS/1-chronicles.tsv+LXX_OS/2-chronicles.tsv+LXX_OS/2-esdras.tsv+LXX_OS/esther-greek.tsv+LXX_OS/job-lxx.tsv+LXX_OS/psalms-lxx.tsv+LXX_OS/proverbs.tsv+LXX_OS/ecclesiastes.tsv+LXX_OS/song-of-solomon.tsv+LXX_OS/isaiah.tsv+LXX_OS/jeremiah-lxx.tsv+LXX_OS/lamentations.tsv+LXX_OS/ezekiel.tsv+LXX_OS/daniel-theodotion.tsv+LXX_OS/hosea.tsv+LXX_OS/joel.tsv+LXX_OS/amos.tsv+LXX_OS/obadiah.tsv+LXX_OS/jonah.tsv+LXX_OS/micah.tsv+LXX_OS/nahum.tsv+LXX_OS/habakkuk.tsv+LXX_OS/zephaniah.tsv+LXX_OS/haggai.tsv+LXX_OS/zechariah.tsv+LXX_OS/malachi.tsv (naplok/F123_ALVIL2_lxx_hid.py) | ts=2026-11-02T19:46Z*
+ 
+ #### A Károli-fordítás szavai
+ 

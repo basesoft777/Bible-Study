@@ -6,6 +6,7 @@ Futtatás: python eszkozok/teszt_futtat.py --fajl teszt_bdb_vers_jelentes (vagy 
 import os
 import sys
 import unittest
+from unittest import mock
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -400,7 +401,7 @@ class Tabla(unittest.TestCase):
         i = {k: n for n, k in enumerate(V.FEJ)}
         x = sor(self.sorok, strong='H8641', poz='1739')[0]
         self.assertEqual((x[i['mt_vers']], x[i['karoli_vers']], x[i['vers_feloldas']]), ('2Móz 36:6', '2Móz 36:5', 'atkulcsolt_f85'))
-        x = sor(self.sorok, strong='H0068', poz='3699')[0]
+        x = sor(self.sorok, strong='H0068', poz='3703')[0]
         self.assertEqual((x[i['karoli_vers']], x[i['vers_feloldas']], x[i['okkod']]), ('2Móz 35:33', 'azonos_tahot', 'karoli_tahot'))
         # ELLENOR_F99 1. pont: az Ézs 3 (Károli 3:1 = MT 2:22; MT 3:n → Károli 3:(n+1)); próba: H0113 „Isa 3:1” → Ézs 3:2
         x = [y for y in sor(self.sorok, strong='H0113') if y[i['mt_vers']] == 'Ézs 3:1'][0]
@@ -624,6 +625,23 @@ class CsoportAranyminta(unittest.TestCase):
         self.assertLessEqual(hamis_sz, self.SZERKEZETI_HAMIS_MAX)
 
 
+class KaroliSzamuHely(unittest.TestCase):
+    """F241-KI23.26: a név szerinti hely (`KAROLI_SZAMU_HELY`) a BDB számát tartja, akkor is, ha a Macula más verset ad."""
+
+    def test_h2555_a_karolival_egyezo_szam_marad(self):
+        self.assertEqual(V.KAROLI_SZAMU_HELY[('H2555', '1Krón 12:17')], 1)
+        i = {k: n for n, k in enumerate(V.FEJ)}
+        mezok = ('mt_vers', 'karoli_vers', 'vers_feloldas', 'okkod')
+
+        def kimenet():
+            sorok, _ = V.general('2026-12-26', ['H2555'])
+            return [tuple(x[i[k]] for k in mezok) for x in sorok if x[i['nyers']] == '1Chr 12:17']
+        self.assertEqual(kimenet(), [('1Krón 12:17', '1Krón 12:17', 'azonos_tahot', 'karoli_tahot')])
+        with mock.patch.dict(V.KAROLI_SZAMU_HELY):      # ellenpróba: a kivétel nélkül a verstábla átváltja
+            del V.KAROLI_SZAMU_HELY[('H2555', '1Krón 12:17')]
+            self.assertEqual([x[:2] for x in kimenet()], [('1Krón 12:17', '1Krón 12:16')])
+
+
 class CsoportOszlop(unittest.TestCase):
     """F103 (DT-F103a (A), orkesztrátori döntés, 2026-11-09): a 2.29 két új oszlopa; a régi oszlopok és az `utvonal` változatlan."""
     # a régi 15 oszlop (oszlopnév szerint, soronként tab-join, SHA-256) a F103 előtti main-en (94c4c2ac) és utána
@@ -640,7 +658,11 @@ class CsoportOszlop(unittest.TestCase):
     # F0.81 B6: a Sefaria-csere a TSV-szöveg karakterpozícióit tolja (a `poz` oszlop 38 151 sorban; más oszlop nem változott): új érték
     # F241-D20 (D20-KONYVFELOLDAS): a 14 kézi hivatkozás-javítás (H0215, H1369, H1389, H2530, H3032, H3603, H3808, H4103, H4480, H5193, H5352, H5591, H6605, H7043) a tábla verseit és az okkódot változtatja: új érték
     # F241 (DT-F241kf): a 6 kézi hivatkozás-javítás (H3063, H4480, H5186, H5930, H7725, H8319) a tábla verseit és az okkódot változtatja: új érték
-    REGI_OSZLOPOK_SHA256 = '2f0ff6ffd7b8813ae63c91e7d376f8ccb4e1d891754a95ee11b7556930fba4a6'
+    # F241-KI23.7: az átváltás új értéke. A régi érték a folt előtti alapon is elavult volt (a teszt ott is bukott); a
+    # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
+    # F241-KU28.7: 7409 Sefariával igazolt szótárjavítás; a tartalomban egyetlen sor változott (H4264, „Gen 33:816” → 1Móz 33:8,
+    # addig nem létező vers), a többi eltérés a proveniencia dátuma (naplok/SZOTAR_ALAP/beiras/JELENTES.md): új érték
+    REGI_OSZLOPOK_SHA256 = '9639491da111a291c836262109fa1fe02c3ffa37c01fcaf8a4a607ad6f1db966'
 
     @classmethod
     def setUpClass(cls):
@@ -648,8 +670,9 @@ class CsoportOszlop(unittest.TestCase):
         cls.i = {k: n for n, k in enumerate(V.FEJ)}
 
     def test_fejlec(self):
-        # F185: a `bizonyossag` a `proveniencia` után (P2)
-        self.assertEqual(V.FEJ[V.FEJ.index('szurt') + 1:], ['csoport', 'csoport_jel', 'proveniencia', 'bizonyossag'])
+        # F185: a `bizonyossag` a `proveniencia` után (P2); F241-KI23.9: a `szakasz_sorszam` az utolsó
+        self.assertEqual(V.FEJ[V.FEJ.index('szurt') + 1:],
+                         ['csoport', 'csoport_jel', 'proveniencia', 'bizonyossag', 'szakasz_sorszam'])
 
     def test_csoport_a_jelentesponton_belul(self):
         i = self.i
@@ -752,8 +775,12 @@ class TablaJavitasok(unittest.TestCase):
         # „i.e. Niph`al …”, „(c. Niph`al Imperfect)”, zárójeles mondat folytatása: nem törzsfej
         self.assertEqual(V.torzs_fejek('is תישׁבנה, i.e. Niph`al תִּוָּשַׁבְנָה (compare 36:10)'), [])
         self.assertEqual(V.torzs_fejek('Infinitive absolute כָּשׁוֺל Isa 40:30 (c. Niph`al Imperfect); Participle'), [])
-        self.assertTrue(V._zarojel_folytatas('x (compare Hithpa. y', 'Qal Imperfect above) 2Kin 24:15'))
-        self.assertFalse(V._zarojel_folytatas('Perfect Lam 1:12 my pain.', 'Hithpa. Perfect'))
+        for oszlop in ({}, {'folytatas': ''}):         # az oszlop beírása előtt a régi, utána a közös szabály: ugyanaz az ítélet
+            for elozo, szoveg, vart in (('x (compare Hithpa. y', 'Qal Imperfect above) 2Kin 24:15', True),
+                                        ('Perfect Lam 1:12 my pain.', 'Hithpa. Perfect', False)):
+                sor = dict(oszlop, szoveg=szoveg, jel='', jelolo='bekezdes')
+                self.assertEqual(V._folytatas(sor, elozo, elozo), vart, (oszlop, szoveg))
+        self.assertTrue(V._folytatas({'folytatas': 'utalas', 'szoveg': 'x', 'jel': '', 'jelolo': 'bekezdes'}, 'a.', 'a.'))
 
     def test_egyes_jelentes_a_fej_soraban(self):
         # (4) „שׁוּנִי 1. proper name … Num 26:15 … 2. adjective” — az 1. jelentést a 2.30 nem bontotta ki
@@ -774,10 +801,13 @@ class TablaJavitasok(unittest.TestCase):
         # a gépi kapu: a javítások alkalmazásainak száma a teljes 2.30-on rögzített; ha a 2.30 újragenerálása megváltoztatja
         # (új szerkezeti hibaosztály vagy a hibaosztály eltűnése), a teszt megáll, és a szabályokat át kell nézni
         c = {}
-        for rows in V.tabla_betolt().values():
+        tabla = V.tabla_betolt()
+        # a `folytatas` jel beírása után (F241-KI23.21) három utalásbeli törzsnév (H6302/3, H6638/5, H6962/3: „< read | Qal …”) nem fej
+        beirva = 'folytatas' in next(iter(tabla.values()))[0]
+        for rows in tabla.values():
             for k, v in V.TablaPont(rows).javitott.items():
                 c[k] = c.get(k, 0) + v
-        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 44, 'egyenlo': 4})
+        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 41 if beirva else 44, 'egyenlo': 4})
 
     def test_proba_sorok_a_sefaria_tanuval_egyeznek(self):
         # a N-F197a 40 soros mintájából az a 16 sor, ahol a bíráló a Sefaria pontját találta helyesnek, és az ismétlődő hibaosztályok
@@ -791,6 +821,25 @@ class TablaJavitasok(unittest.TestCase):
             r = vj[(k['strong'], k['sorszam'])]
             self.assertEqual(ST.itelet(tanu, r['strong'], r['sorszam'], r['mt_vers'], r['szakasz'], r['resz'], r['utvonal']), 'egyezik', azon)
 
+
+
+class HivatkozasParositas(unittest.TestCase):
+    """F241-KU28.7: a TSV-szövegből kiesett hivatkozás nem csúsztathatja el az azonos fejezet:versű szomszédok párosítását."""
+
+    def _javit(self, tsv, tabla):
+        return [(h['nyers'], h['konyv'], h['c'], h['v']) for h in V.tabla_hivatkozas_javit(
+            V.B.hivatkozasok(tsv), [dict(_t('fej', 'fej', tabla), sorszam='1', eredet='')])]
+
+    def test_kiesett_konyv(self):
+        tsv = 'word Hosea 1:1; Joel 1:1; Micah; Zeph 1:1; end'
+        vart = [(h['nyers'], h['konyv'], h['c'], h['v']) for h in V.B.hivatkozasok(tsv)]
+        self.assertEqual(len(vart), 3)
+        self.assertEqual(self._javit(tsv, 'word Hosea 1:1; Joel 1:1; Micah 1:1; Zeph 1:1; end'), vart)
+
+    def test_a_tabla_javitott_konyve_tovabbra_is_ervenyes(self):
+        ki = self._javit('word Gen 3:4; Isa 71:20; Exod 5:6; end', 'word Gen 3:4; Psa 71:20; Exod 5:6; end')
+        psa = V.B.hivatkozasok('Psa 71:20')[0]['konyv']
+        self.assertEqual(ki[1], ('Isa 71:20', psa) + ki[1][2:])
 
 
 class BeragadtKurzor(unittest.TestCase):

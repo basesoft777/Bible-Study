@@ -1,13 +1,13 @@
 # Módszer — a motívum-adatmag
 
-*Biblia-Lexikon — nyílt adatmag · adatállapot: 2026-12-13 · DOI: 10.5281/zenodo.24141612*
+*Biblia-Lexikon — nyílt adatmag · adatállapot: 2026-12-28 · DOI: 10.5281/zenodo.24141611*
 
 ## 1. Mi ez az adatkészlet
 
 Ez a csomag bibliai motívumok nyílt adatkészlete. Motívumnak olyan visszatérő bibliai témát nevezünk, amelynek
 jelenléte egy versben a héber vagy a görög szövegen ellenőrizhető: egy szón, egy állandó szókapcsolaton vagy szavak
 együttállásán. A csomag 9 motívumot tartalmaz, 251 előfordulással. Ugyanilyen részletesen szerepel a másik
-oldal is: 584 kizárás-sor rögzíti indoklással azokat a helyeket, amelyeket megvizsgáltunk, de a motívumhoz nem
+oldal is: 635 kizárás-sor rögzíti indoklással azokat a helyeket, amelyeket megvizsgáltunk, de a motívumhoz nem
 soroltunk.
 
 A nyílt adatmag a lexikon adatrétege: motívumok, előfordulások, kizárások. Maga a lexikon (értelmező szövege, a szótárak magyar fordítása és a kötet) önálló mű, minden jog fenntartva. Az adatmagban döntések és rövid indoklások állnak, értelmező próza nem.
@@ -52,15 +52,15 @@ használja. A nyílt adatmag maga nem tartalmaz kereszthivatkozás-adatot; a hib
 
 Keresési találatból nem lesz közvetlenül előfordulás: minden jelöltről döntés születik, indoklással. A felvett
 jelölt az `elofordulasok.tsv`-be kerül, a döntés indoklása a `beepitesi_dontesek.tsv`-be (254 sor). Az
-elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (66 ok) és indoklással.
+elutasított jelölt a `kizarasok.tsv`-be kerül, egy kizárási okkal (74 ok) és indoklással.
 
-A kizárás-sorok közül 456 egy-egy helyről szól. 128 sor összesítő: egy csoportot képvisel,
-amelynek minden versét ugyanabból az okból utasítottuk el. A csoportok 4 135 versét a
+A kizárás-sorok közül 459 egy-egy helyről szól. 176 sor összesítő: egy csoportot képvisel,
+amelynek minden versét ugyanabból az okból utasítottuk el. A csoportok 4 154 versét a
 `kizaras_csoportok.tsv` sorolja fel, és az összesítő sor indoklása a csoport minden versére érvényes.
 
 Ha egy keresés üres, az eredmény üres marad: a hiányt nem töltjük ki gyenge vagy asszociatív anyaggal. A még el
 nem döntött jelöltek (20) nincsenek a csomagban. Ahol egy sor szerkesztői döntésre hivatkozik, a döntés
-nyilvános azonosítója (`NYD-nnn`) a `dontesnaplo.tsv`-ben oldható fel (23 döntés).
+nyilvános azonosítója (`NYD-nnn`) a `dontesnaplo.tsv`-ben oldható fel (40 döntés).
 
 ## 5. Az előfordulás sora
 
@@ -84,9 +84,9 @@ jelenti, hogy a sor ellenőrzött, hanem azt, hogy nem egyetlen lekérdezés adt
 ## 6. Feldolgozási állapot
 
 Lezárt kiadás az a motívum, amelynek lexikonlapja a kész lap mai mércéje szerint jelent meg (ez a mérce 2026-11-11
-óta érvényes), és hiba nélkül átment az olvasói kapun. Ilyen motívum ebben a kiadásban 0 van: .
+óta érvényes), és hiba nélkül átment az olvasói kapun. Ilyen motívum ebben a kiadásban 2 van: HAMART-001 és ISTENTISZT-001.
 
-A többi motívum, szám szerint 9, korábbi feldolgozás, újraírás alatt. Ezek a munka korábbi szakaszában,
+A többi motívum, szám szerint 7, korábbi feldolgozás, újraírás alatt. Ezek a munka korábbi szakaszában,
 régebbi eljárással készültek, és a lexikonlapjukat a mai mérce szerint újraírjuk. Az adatuk a csomagban marad, a mai
 sémában áll, és a csomag gépi kapuján ugyanúgy átmegy, mint a lezárt motívumoké; a kiadási eljárás átnézései azonban
 rájuk még nem vonatkoznak, ezért az adatuk az újraírás során változhat.
@@ -121,8 +121,8 @@ Az oszlopnevek és az értékek magyarok; mellettük angol párhuzamos oszlopok 
 - **Zárt értékek:** minden zárt értékkészletű oszlop mellett `…_en` oszlop áll, a kódkönyv szerkesztett angol
   címkéjével.
 - **Szabad szöveg** (indoklás, funkció, a motívum meghatározása, a döntésnapló): `…_en` párhuzamos mező, **gépi
-  fordítás** (főként `claude-sonnet-5-5`; kis részben `claude-opus-5-5`). A sor `forditas_modja` oszlopa megnevezi a modellt, és kimondja a hiányt
-  (484 sorban hiányzik a fordítás teljesen vagy részben).
+  fordítás** (főként `claude-sonnet-5-5`; kis részben `claude-opus-5-5`, `claude-opus-5-6`). A sor `forditas_modja` oszlopa megnevezi a modellt, és kimondja a hiányt
+  (640 sorban hiányzik a fordítás teljesen vagy részben).
 
 ## 9. Licencszűrés
 
@@ -158,7 +158,7 @@ független szakmai lektorálás: a szerzőn kívül minden ellenőr program vagy
 
 ## 12. Korlátok
 
-- Lezárt kiadás csak 0 motívum. A többi, szám szerint 9, korábbi feldolgozás, újraírás alatt, és az
+- Lezárt kiadás csak 2 motívum. A többi, szám szerint 7, korábbi feldolgozás, újraírás alatt, és az
   adata az újraírás során változhat (6. pont).
 - A teljesség nem bizonyított. A keresések azt mérik, mennyit fog meg a lista a lexikai jegyek alapján; a
   tematikus kapcsolatot nem mérik.

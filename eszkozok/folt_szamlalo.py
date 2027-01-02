@@ -15,7 +15,7 @@ de a kiírásban külön sor jelzi (`kivétel (adat/hibaok_kivetel.tsv): <n>`; a
 `elavult kivétel: <n>`), mindkettő a záró szám előtt. A kivétel nem nulla: az ok `allapot`-a nem `kesz`, amíg van kivétel.
 
 Használat:
-    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N] [--nyers]
+    python eszkozok/folt_szamlalo.py --ok BDB-KONYVFELOLDAS [--gyoker DIR] [--peldak N]
     python eszkozok/folt_szamlalo.py --lista
 
 Mit nem mér: a minta az ok jellegzetes alakját keresi; a számláló nem bizonyítja, hogy a forma minden előfordulása
@@ -83,36 +83,9 @@ def bdb_hu(gy):
     return {(s[i_st], s[i_sz]): javit(jav, ('BDB', s[i_st], s[i_sz]), s[i_hu]) for s in sorok[1:] if len(s) > i_hu}
 
 
-# A Thayer-normalizáló (K39/K42/K46) a MÉRT fa kódjából jön (`<gyoker>/eszkozok/lapgen/bemenet/thayer_normalizalo.py`),
-# ugyanazzal a `normalizal` függvénnyel és ugyanott, mint a lapgenerátor `thayer_fa`-ja: a B78 UTÁN. `NYERS` (--nyers):
-# normalizálás nélkül mér. A `NORMALIZALO_ALLAPOT` a mérés jelzősora (a main írja ki a záró szám előtt).
-NYERS = False
-NORMALIZALO_ALLAPOT = None
-NORMALIZALO_UT = os.path.join('eszkozok', 'lapgen', 'bemenet', 'thayer_normalizalo.py')
-
-
-def _normalizalo(gy):
-    """A mért fa `normalizal` függvénye, vagy None (--nyers, ill. a modul hiányzik); az állapotsort beállítja."""
-    global NORMALIZALO_ALLAPOT
-    if NYERS:
-        NORMALIZALO_ALLAPOT = 'normalizáló: kikapcsolva (--nyers) — nyers mérés'
-        return None
-    ut = os.path.join(gy, NORMALIZALO_UT)
-    if not os.path.isfile(ut):
-        NORMALIZALO_ALLAPOT = 'normalizáló: nincs (%s hiányzik) — nyers mérés' % NORMALIZALO_UT.replace(os.sep, '/')
-        return None
-    spec = importlib.util.spec_from_file_location('thayer_normalizalo_gy', ut)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    NORMALIZALO_ALLAPOT = 'normalizáló: %s' % NORMALIZALO_UT.replace(os.sep, '/')
-    return m.normalizal
-
-
 def thayer_hu(gy):
-    """{(strong, 'sz<n>'): magyar szöveg a B78 cseréivel, majd a Thayer-normalizálóval} (a `forditasok.tsv` Thayer
-    `sz<n>` sorai; a normalizáló a B78 UTÁN, mint a lapgen `thayer_fa`; `--nyers`-sel, ill. hiányzó modulnál nyers)."""
-    jav = b78(gy)
-    norm = _normalizalo(gy)
+    """{(strong, 'sz<n>'): a `forditasok.tsv` Thayer `sz<n>` sorainak magyar szövege}. A Thayer javításai a forrásszövegbe
+    olvadtak (F241-KI23.4); a javítótáblában maradt Thayer-sort a lap sem alkalmazza."""
     sorok = tsv(os.path.join(gy, 'adat', 'forditasok.tsv'))
     fej = sorok[0]
     ki = {}
@@ -121,8 +94,8 @@ def thayer_hu(gy):
         if r.get('szotar') != 'Thayer' or not re.match(r'^sz\d+$', r.get('jelentes_szam', '')):
             continue
         st = r['strong'] if re.match(r'^G\d{4}$', r['strong']) else 'G%04d' % int(r['strong'][1:])
-        hu = javit(jav, ('Thayer', st, r['jelentes_szam']), r.get('forditas_hu') or '')
-        ki[(st, r['jelentes_szam'])] = str(norm(hu)) if norm and hu else hu
+        hu = r.get('forditas_hu') or ''
+        ki[(st, r['jelentes_szam'])] = hu
     return ki
 
 
@@ -219,7 +192,8 @@ def konyvfeloldas_szukit(fo, strong_szam, biz, alias):
 # Név szerint nyitott tétel (nem hiba és nem nulla; DT1166): a hely nem eldönthető, ezért nincs javítás, de a számláló sem
 # viseli. Kulcs: ahogy a számláló a találatot írja („<Strong> <forrás-alak>”). A kulcs elavul, ha a hivatkozás kikerül a
 # magyar szövegből: akkor a nyitott sorban sem szerepel.
-KONYVFELOLDAS_NYITOTT = {'H5462 Eccl 12:14': 'DT1166 (egyetlen H5462-token a Prédikátorban; a szócikk a 12:4-et máshol nem idézi)'}
+# A H5462 (Préd 12:14) két tanúval 12:4-re javítva, ezért a lista üres (DT-F241kibdcd, a DT1202 (2) pontja helyett).
+KONYVFELOLDAS_NYITOTT = {}
 
 
 def konyvfeloldas_jeloltek(gy):
@@ -334,7 +308,7 @@ def futam_alak(futam):
 
 def heber_nyers_sorrendu_futamok(hu, nyers):
     """A magyar szöveg ≥2 egységes héber futamai, amelyek betűre egyeznek a nyers angol szakasz egy futamával: a nyers
-    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a B78 és a normalizáló nem fordította meg). A palindrom
+    forrás vizuális (fordított) sorrendje a magyarban megmaradt (a javítás nem fordította meg). A palindrom
     futam (az egységek sorrendje megfordítva is ugyanaz: `יום יום`) kimarad, mert a sorrend belőle nem dönthető el.
     Kimenet: a futam alakja (`futam_alak`), előfordulásonként."""
     nyers_alakok = {futam_alak(f) for f in heber_futamok(nyers) if len(f) >= 2}
@@ -490,12 +464,41 @@ NEVALAK_RX = re.compile(r"(?<!Lex\. )(?<!Lexicon )\b(%s)\b(?!'?s? ?,? ?(?:Lexico
                         % '|'.join(NEVEK))
 
 
+# Név szerinti kivételek (DT-F241dmi; mérés: naplok/K54_meres/THAYER-NEVALAK-ANGOL__2026-12-28.tsv, 13 hely, mind álpozitív): (Strong, szakasz) ->
+# {a név a rákövetkező vagy megelőző szöveggel, ahogy a cellában áll: miért nem hiba}. Csak a pontos hely marad ki, a minta nem lazul.
+NEVALAK_KIVETEL = {
+    ('G2532', 'sz17'): {'Fritzsche, Quaest. Lucian': 'latin műcím'},
+    ('G2316', 'sz3'): {'Nagelsbach, Homer. Theol.': 'modern mű rövidített címe (Homerische Theologie)'},
+    ('G2443', 'sz10'): {'(Sophocles, mint fent)': 'E. A. Sophocles modern szótára (a visszautalás a sz9-re megy)'},
+    ('G2443', 'sz15'): {'l. Sophocles, mint fent, § 88': 'E. A. Sophocles modern szótára'},
+    ('G3756', 'sz2'): {'Sophocles, Hist. of Greek Alphab.': 'E. A. Sophocles, modern szerző'},
+    ('G2309', 'sz8'): {'Crosby, Lex. to Xenophon': 'modern szótár címe', 'in N. T. ex Diodorus Siculus': 'latin műcím'},
+    ('G2588', 'sz6'): {'Nägelsbach, Homer. Theol.': 'modern mű rövidített címe'},
+    ('G4521', 'sz6'): {'prof. Sophocles': 'E. A. Sophocles, modern szerző'},
+    ('G4893', 'sz4'): {'jud. Thucydides 8': 'latin műcím (Dionysius Halicarnassus)'},
+    ('G5288', 'sz4'): {'Index graecit. Demosthenes': 'latin műcím'},
+    ('G1967', 'sz2'): {'Bonitz, Index to Aristotle': 'modern mű címe'},
+    ('G0445', 'sz2'): {'comp. Demosthenes c. Cicero': 'latin műcím (Comparatio)'}}
+
+
+def _nevalak_kivetel(k, hu, a, b):
+    """Igaz, ha a `hu[a:b]` név a `NEVALAK_KIVETEL` egyik pontos szövegkörnyezetében áll."""
+    for alak in NEVALAK_KIVETEL.get(k, ()):
+        p = hu.find(alak)
+        while p >= 0:
+            if p <= a and b <= p + len(alak):
+                return True
+            p = hu.find(alak, p + 1)
+    return False
+
+
 def ok_thayer_nevalak_angol(gy):
     """Görög vagy zsidó szerző angol névalakja a Thayer magyar szövegében (a magyar alak helyett: Aeschylus →
     Aiszkhülosz). Nem számít a modern szótár: `Lex. <név>` cím és E. A. Sophocles szótára / „Sophocles professzor”
-    (`NEVALAK_RX`, a bizonyított álpozitív 144-es osztály)."""
+    (`NEVALAK_RX`, a bizonyított álpozitív 144-es osztály), sem a `NEVALAK_KIVETEL` név szerinti helye."""
     rx = NEVALAK_RX
-    return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+    return ['%s %s: %s' % (k[0], k[1], m.group(1)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)
+            if not _nevalak_kivetel(k, hu, m.start(1), m.end(1))]
 
 
 def ok_thayer_zarojel_szetes(gy):
@@ -511,6 +514,11 @@ def ok_thayer_zarojel_szetes(gy):
 SZORA_RX = re.compile(r'(Septuaginta|LXX)(?![^.;)]*(?:használ|adja|visszaad))[^.;]{0,80}? szóra[;,.]')
 
 
+# Név szerinti kivétel (kapitányi döntés, 2026-12-25): a vak ítélet a régi alakot tartotta jobbnak, és a mondat folytatása is
+# „szóra” („… és a עֲרָפֶל szóra”). A minta nem lazul.
+SZORA_KIVETEL = {('G1105', 'sz2'): 'vak ítélet: a „Septuaginta is a עָנָן szóra” jobb, mint a „fordítására használja”'}
+
+
 def ok_thayer_szora(gy):
     """Jelöltminta: Thayer Septuaginta-megfelelésben „for” → „szóra”, ige nélkül (a D19-ben javított G1941 sz2
     szerkezete). Nem számít a teljes mondat, amelyben ige áll (`SZORA_RX`, B-jegyzet 1.).
@@ -519,13 +527,103 @@ def ok_thayer_szora(gy):
     mondatszerkezet szerint kell ellenőrizni.
     """
     rx = SZORA_RX
-    return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+    return ['%s %s: %s' % (k[0], k[1], m.group(0)[-40:]) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)
+            if k not in SZORA_KIVETEL]
+
+
+# Név szerinti kivétel (DT-F241dmi; mérés: naplok/K54_meres/THAYER-IDEZOJEL-ANGOL__2026-12-28.tsv, 2 hely, mind álpozitív): az első jel az ajin
+# átírásjele, a második a görög betűnév vonása, nem idézőjelpár.
+IDEZOJEL_KIVETEL = {
+    ('G1007', 'sz2'): ("'ayin ע szigmává ς'",),
+    ('G1048', 'sz2'): ("'ayin ע képviselője a gamma γ'",)}
 
 
 def ok_thayer_idezojel_angol(gy):
-    """Az angol forrás egyszeres idézőjele a Thayer magyar szövegében („'a mélység'”), a magyar „…” helyett."""
+    """Az angol forrás egyszeres idézőjele a Thayer magyar szövegében („'a mélység'”), a magyar „…” helyett. Nem számít az
+    `IDEZOJEL_KIVETEL` két név szerinti helye."""
     rx = re.compile(r"(?<![\w’'])'[^'\n]{2,60}'(?![\w])")
-    return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)]
+    return ['%s %s: %s' % (k[0], k[1], m.group(0)) for k, hu in thayer_hu(gy).items() for m in rx.finditer(hu)
+            if m.group(0) not in IDEZOJEL_KIVETEL.get(k, ())]
+
+
+# A nyers `Thayer.lexicon` saját címkéi, amelyekben olvasói szöveg áll (DT-F241dmi, N-F241uui): címszónév, évszám, igehely. Ha a címke után
+# a látható szöveg is ott áll (`<span class="topic">`, `<span class="date">`), a címke csak a hivatkozás célja.
+MODULCIMKE_RX = re.compile(r'<(TOPIC|DATE RANGE|ERROR/BIBLE(?:/CHAPTER VERSE)?):([^<>]+)>(?!\s*<span class="(?:topic|date)">)')
+MODULCIMKE_NEV = {'T': 'címszó', 'D': 'évszám', 'E': 'igehely'}
+_LEX_SZAKASZ = {}
+
+
+def _suru(s):
+    return re.sub(r'\s', '', s)
+
+
+def thayer_lexikon_szakaszok(gy):
+    """[(strong, 'sz<n>', nyers HTML, a mai `jel` + `szoveg`)] a szakasztábla minden sorára, a `gy` fa nyers lexikonjából (a bontó ebből a
+    repóból való). A szakasztábla és a lexikon szakaszszámának eltérése ValueError."""
+    sys.path.insert(0, os.path.join(ITT, 'eszkozok', 'thayer_jelolt'))
+    import bont
+    if gy not in _LEX_SZAKASZ:
+        ki, mai = [], thayer_angol(gy)
+        for strong, (_t, d) in bont.lexikon_beolvas(os.path.join(gy, 'konkordancia', 'lexikonok_nyers', 'Thayer.lexicon')).items():
+            for i, x in enumerate(bont.szerkezet(d), 1):
+                ki.append((strong, 'sz%d' % i, x['raw'], mai.get((strong, 'sz%d' % i), '')))
+        if {(s, n) for s, n, _r, _m in ki} != set(mai):
+            raise ValueError('a thayer_szakaszok.tsv szakaszai nem a nyers lexikonéi')
+        _LEX_SZAKASZ[gy] = ki
+    return _LEX_SZAKASZ[gy]
+
+
+def thayer_hianyzo_reszek(raw, mai):
+    """A nyers szakasz olvasható szövegéből (`bont.sima`) a mai szövegben hiányzó részek, két próbával: (1) a címkét nem nyitó „<” mögötti
+    szöveg a megelőző vagy a rákövetkező 10 jellel együtt nem áll a maiban; (2) a két teljes szöveg összevetésében legalább 4 jeles, betűt vagy
+    számot tartalmazó törlés vagy csere nyers oldala, amely a mai szövegben máshol sem áll (az áthelyezés nem hiány; a hiány helyén álló „[…]”,
+    „()” vagy „?” nem takarja el, DT-F241dmt 1.)."""
+    import difflib
+    import bont
+    nyers, ma = _suru(bont.sima(raw)), _suru(mai)
+    if nyers == ma:
+        return []
+    ki = []
+    for m in bont.CSUPASZ.finditer(raw):
+        resz = raw[m.end():].split('<', 1)[0]
+        el, ut = _suru(bont.sima(raw[:m.start()] + '<'))[-10:], _suru(bont.sima(raw[m.end() + len(resz):]))[:10]
+        f = _suru(bont.sima(resz))
+        if f and el + f not in ma and f + ut not in ma:
+            ki.append(f)
+    for muv, a1, a2, _b1, _b2 in difflib.SequenceMatcher(None, nyers, ma, autojunk=False).get_opcodes():
+        f = nyers[a1:a2]
+        if muv not in ('delete', 'replace') or len(f) < 4 or not re.search(r'\w', f) or f in ma or any(f in x for x in ki):
+            continue
+        for x in [x for x in ki if x in f]:         # az (1) próba része ugyanannak a hiánynak
+            ki.remove(x)
+        ki.append(f)
+    return ki
+
+
+def ok_thayer_tsv_szovegvesztes(gy):
+    """A `Thayer_teljes.tsv` konverziójában kiesett szöveg (`adat/thayer_forras_javitas.tsv`, SEMA 2.38), amely a szakasztábla mai szövegében
+    sem áll ott: a teljes szakasztábla minden sora a nyers `Thayer.lexicon` szakaszával összevetve (`thayer_hianyzo_reszek`). A modul saját
+    címkéiben álló szöveg külön ok (THAYER-MODULCIMKE-SZOVEG)."""
+    return ['%s %s: %s' % (s, n, f[:40]) for s, n, raw, mai in thayer_lexikon_szakaszok(gy) for f in thayer_hianyzo_reszek(raw, mai)]
+
+
+def modulcimke_hianyok(raw, mai):
+    """[(fajta, szöveg)]: a szakasz modulcímkéiben álló, a mai szövegből hiányzó olvasói szöveg. Megvan, ha a megelőző vagy a rákövetkező 10
+    jellel együtt a mai szövegben áll."""
+    import bont
+    ma, ki = _suru(mai), []
+    for m in MODULCIMKE_RX.finditer(raw):
+        f = _suru(m.group(2))
+        el, ut = _suru(bont.sima(raw[:m.start()]))[-10:], _suru(bont.sima(raw[m.end():]))[:10]
+        if el + f not in ma and f + ut not in ma:
+            ki.append((MODULCIMKE_NEV[m.group(1)[0]], m.group(2).strip()))
+    return ki
+
+
+def ok_thayer_modulcimke_szoveg(gy):
+    """A nyers `Thayer.lexicon` saját címkéiben álló olvasói szöveg (címszónév: „B. D. under the word <TOPIC:Rain>”, évszám: „Ctesias
+    (<DATE RANGE:401 B.C.>)”, igehely: „<ERROR/BIBLE:Matt. 4:40>”), amelyet a konverzió címkének vett és eldobott: a mai szakaszból hiányzik."""
+    return ['%s %s: %s %s' % (s, n, fajta, f) for s, n, raw, mai in thayer_lexikon_szakaszok(gy) for fajta, f in modulcimke_hianyok(raw, mai)]
 
 
 def ok_bdb_rovidites_nyers(gy):
@@ -802,6 +900,90 @@ def ok_karoli_szotari_alak(gy, teljes=False):
     return ki
 
 
+# --- LSJ-PERSEUS-ATIRAS ----------------------------------------------------------------------------------------------
+
+_LSJ_GOROG = '[\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f]'
+LSJ_KOTOJELES_RX = re.compile(r'(?<!%s)(?<!-)%s+(?:-%s+)+' % ((_LSJ_GOROG,) * 3))
+LSJ_GOROG_RX = re.compile(r'%s+(?:-%s+)*' % ((_LSJ_GOROG,) * 2))
+# A Beta-kód mellékjele a hivatkozásszám betűje után („5.92.a/” az „5.92.ά” helyett).
+LSJ_BETA_SZAM_RX = re.compile(r'(?<![\w.])\d+(?:\.\d+)*\.[a-z][/\\=]')
+# Igekötők (ékezet nélkül): egyszerű igecímszó szócikkében az igekötős alak (ἀν-αιλῆθαι) nem címszó-rövidítés.
+LSJ_IGEKOTOK = frozenset('αμφ αμφι αν ανα αντ αντι απ απο αφ δι δια εισ εκ εξ εν εμ εγ επ επι εφ κατ κατα καθ μετ μετα μεθ '
+                         'παρ παρα περι προ προσ συν συμ συγ συλ υπερ υπ υπο υφ'.split())
+
+
+def _lsj_alap(s):
+    """Kötőjel, ékezet és hosszúságjel nélkül, kisbetűvel; az attikai ττ/ρρ és a γιγν- alak egységesítve."""
+    a = ''.join(c for c in unicodedata.normalize('NFD', s) if c.isalpha() and not unicodedata.combining(c))
+    a = a.lower().replace('ς', 'σ').replace('ϲ', 'σ')
+    return a.replace('ττ', 'σσ').replace('ρρ', 'ρσ').replace('γιγν', 'γιν')
+
+
+def lsj_cimszo(szoveg):
+    """A cella feje: a „a(z) X szócikke” utalásnál X, egyébként az első görög szó."""
+    u = re.search(r'a\(z\) (%s) szócikke' % LSJ_GOROG_RX.pattern, szoveg)
+    if u:
+        return u.group(1)
+    m = LSJ_GOROG_RX.search(szoveg)
+    return m.group(0) if m else ''
+
+
+def lsj_hibas_alak(alak, cimszo):
+    """Igaz, ha a kötőjeles alak előtagja nem a címszó megfelelő eleje. LSJ-konvenció: a kötőjel utáni rész a címszó
+    végét váltja. Hiba: (a) az előtag nem a címszó eleje; vagy (b) mássalhangzóval kezdődő végződés eleje (két betűje,
+    ill. első betűje) a címszóban máshol áll, mint az előtag végén; vagy (c) magánhangzóval kezdődő végződés eleje az
+    előtag betűit ismétli. Nem hiba: a több kötőjeles (szóelemző) alak, az
+    egybetűs előtag mássalhangzó előtt, az igekötős alak egyszerű címszó szócikkében, és az az összetett, amelynek
+    utótagja a címszóval kezdődik."""
+    if alak.count('-') != 1:
+        return False
+    elotag, _k, veg = alak.partition('-')
+    e, v, c = _lsj_alap(elotag), _lsj_alap(veg), _lsj_alap(cimszo)
+    if not e or not v or not c:
+        return False
+    massal = v[0] not in 'αεηιουω'
+    if len(e) == 1 and massal:
+        return False
+    if not c.startswith(e):
+        return not (e in LSJ_IGEKOTOK or (len(e) >= 2 and len(v) >= 2 and c.startswith(v[:2])))
+    n = len(e)
+    if c[n:n + 2] == v[:2]:
+        return False
+    if not massal:
+        # a végződés eleje az előtag végét ismétli („ἀπελευθερ-έρη”, „προνο-οίη”)
+        return (len(v) >= 3 and e.find(v[:2], 1) >= 0) or (e[-1] == v[0] and c[n:n + 1] != v[0] and len(v) >= 3)
+    if len(v) >= 2 and c.find(v[:2], 1) >= 0:
+        return True
+    return c[n:n + 1] != v[0] and c.find(v[0], 1) >= 0
+
+
+def lsj_atiras_talalatok(gy):
+    """[(strong, alak, címszó, szövegkörnyezet)] a teljes LSJ-adaton: a `LSJ_teljes.tsv` minden cellája és az
+    `lsj_forras_javitas.tsv` `szoveg` mezője; egy hely (Strong + alak) egyszer."""
+    cellak = []
+    for s in tsv(os.path.join(gy, 'konkordancia', 'LSJ_teljes.tsv'))[1:]:
+        cellak += [(s[0], x) for x in s[2:]]
+    sorok = tsv(os.path.join(gy, 'adat', 'lsj_forras_javitas.tsv'))
+    i_st, i_sz = sorok[0].index('strong'), sorok[0].index('szoveg')
+    cellak += [(s[i_st], s[i_sz]) for s in sorok[1:] if len(s) > i_sz]
+    ki = {}
+    for st, szoveg in cellak:
+        cimszo = lsj_cimszo(szoveg)
+        hibak = [m for m in LSJ_KOTOJELES_RX.finditer(szoveg)
+                 if m.group(0) != cimszo and lsj_hibas_alak(m.group(0), cimszo)]
+        hibak += LSJ_BETA_SZAM_RX.finditer(szoveg)
+        for m in hibak:
+            korny = szoveg[max(0, m.start() - 70):m.end() + 70]
+            ki.setdefault((st, nfc(m.group(0))), (st, m.group(0), cimszo, ' '.join(korny.split())))
+    return sorted(ki.values())
+
+
+def ok_lsj_perseus_atiras(gy):
+    """A Perseus-LSJ átírási hibája a teljes LSJ-adaton: a rövidített, kötőjeles alak előtagja nem a címszó
+    megfelelő eleje, vagy a hivatkozásszám Beta-kódban maradt. Egy hely: Strong + alak."""
+    return ['%s %s (címszó: %s)' % (st, alak, c) for st, alak, c, _k in lsj_atiras_talalatok(gy)]
+
+
 _HIV_BARE_RX = re.compile(r'(?<![\w:.\d])(\d{1,3}):(\d{1,3})(?![\d:])')
 _HIV_ELOZO_RX = re.compile(r'[;,(]\s*$')
 _HIV_NEVES_RX = re.compile(r'(?<![\w])((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][\wáéíóöőúüű]*)\.?\s+\d{1,3}:\d{1,3}')
@@ -872,6 +1054,29 @@ def ok_bdb_hivatkozas_strong_nincs(gy):
     return bdb_hivatkozas_strong_nincs(gy)
 
 
+def _bdb_folytatas(gy):
+    """(a szakasztábla sorai, a K1 listája) a közös szabály moduljával (`bdb_folytatas.py`, F241-KI23.21)."""
+    sys.path.insert(0, os.path.join(ITT, 'eszkozok'))
+    import bdb_folytatas as FOLY
+    s = tsv(os.path.join(gy, 'adat', 'bdb_szakaszok.tsv'))
+    return FOLY, [dict(zip(s[0], x)) for x in s[1:]], FOLY.lista_olvas(gy)
+
+
+def ok_bdb_hamis_szakasz(gy):
+    """Jelöletlen hamis szakaszhatár a BDB szakasztáblájában: a sor az előző sor zárójelének vagy hivatkozásának közepén kezdődik
+    (a nyers forrás ott bekezdést tör), és nincs `folytatas` jele. A tanú nélküli és a nem egyértelmű sor a nyitott listán áll."""
+    FOLY, sorok, lista = _bdb_folytatas(gy)
+    nyitott = {(x['strong'], x['sorszam']) for x in lista if x['allapot'] == FOLY.NYITOTT}
+    return ['%s %s' % (r['strong'], r['sorszam']) for cs in FOLY.strongonkent(sorok).values() for r, b, _e in FOLY.bizonyitekok(cs)
+            if b and not FOLY.folytatas_e(r) and (r['strong'], r['sorszam']) not in nyitott]
+
+
+def nyitott_bdb_hamis_szakasz(gy):
+    """A név szerint nyitott sorok: a tanú nélküli, a tanúval ellentmondó és a vegyes folytatás."""
+    FOLY, _sorok, lista = _bdb_folytatas(gy)
+    return ['%s %s: %s' % (x['strong'], x['sorszam'], x['ok']) for x in lista if x['allapot'] == FOLY.NYITOTT]
+
+
 OKOK = collections.OrderedDict([
     ('BDB-KONYVFELOLDAS', ok_bdb_konyvfeloldas),
     ('THAYER-FORRAS-OCR', ok_thayer_forras_ocr),
@@ -879,11 +1084,15 @@ OKOK = collections.OrderedDict([
     ('THAYER-ZAROJEL-SZETES', ok_thayer_zarojel_szetes),
     ('THAYER-SZORA', ok_thayer_szora),
     ('THAYER-IDEZOJEL-ANGOL', ok_thayer_idezojel_angol),
+    ('THAYER-TSV-SZOVEGVESZTES', ok_thayer_tsv_szovegvesztes),
+    ('THAYER-MODULCIMKE-SZOVEG', ok_thayer_modulcimke_szoveg),
     ('BDB-ROVIDITES-NYERS', ok_bdb_rovidites_nyers),
+    ('LSJ-PERSEUS-ATIRAS', ok_lsj_perseus_atiras),
     ('BDB-ZAROJEL', ok_bdb_zarojel),
     ('SECE-HEBER-BETUCSERE', ok_sece_heber_betucsere),
     ('KAROLI-SZOTARI-ALAK', ok_karoli_szotari_alak),
     ('BDB-HIVATKOZAS-STRONG-NINCS', ok_bdb_hivatkozas_strong_nincs),
+    ('BDB-HAMIS-SZAKASZ', ok_bdb_hamis_szakasz),
 ])
 
 
@@ -922,7 +1131,7 @@ def kivetel_szetvalaszt(talalat, kulcsok):
 
 # Okok, amelyeknek a hibán kívül név szerinti nyitott tételük is van (nem hiba, nem nulla; DT-F241tma).
 NYITOTT = {'SECE-HEBER-BETUCSERE': nyitott_sece_heber_betucsere, 'BDB-KONYVFELOLDAS': nyitott_bdb_konyvfeloldas,
-           'THAYER-FORRAS-OCR': nyitott_thayer_forras_ocr}
+           'THAYER-FORRAS-OCR': nyitott_thayer_forras_ocr, 'BDB-HAMIS-SZAKASZ': nyitott_bdb_hamis_szakasz}
 
 
 def main():
@@ -931,7 +1140,6 @@ def main():
     ap.add_argument('--gyoker', default=ITT)
     ap.add_argument('--peldak', type=int, default=0)
     ap.add_argument('--lista', action='store_true')
-    ap.add_argument('--nyers', action='store_true', help='a Thayer-szöveget normalizálás nélkül méri')
     ap.add_argument('--teljes', action='store_true', help='KAROLI-SZOTARI-ALAK: a ragvizsgálat is a teljes táblán fut')
     a = ap.parse_args()
     if a.teljes and a.ok != 'KAROLI-SZOTARI-ALAK':
@@ -940,8 +1148,6 @@ def main():
         for k, f in OKOK.items():
             print('%s\t%s' % (k, ' '.join(f.__doc__.split())))
         return 0
-    global NYERS
-    NYERS = a.nyers
     gy = os.path.abspath(a.gyoker)
     nyers = ok_karoli_szotari_alak(gy, teljes=True) if a.teljes else OKOK[a.ok](gy)
     talalat, kivett, elavult = kivetel_szetvalaszt(nyers, kivetelek(gy, a.ok))
@@ -950,8 +1156,6 @@ def main():
     elavult = sorted(set(elavult) | set(elavult_b))
     for t in talalat[:a.peldak]:
         print('  ' + t)
-    if NORMALIZALO_ALLAPOT:
-        print(NORMALIZALO_ALLAPOT)
     # A kivételes és az elavult sor a záró szám ELŐTT áll: a `folt_kapu.py --futtat` az utolsó egész számot olvassa.
     print('kivétel (adat/hibaok_kivetel.tsv): %d' % len(kivett))
     print('besorolatlan kivétel (a fő értékben marad): %d' % len(besorolatlan))

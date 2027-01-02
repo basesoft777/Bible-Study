@@ -156,9 +156,13 @@ class RovidJelentes:
         self._b, self._heber, self._forditasok, self._angol = b, heber, forditasok, angol
         self._heber_entryk = None
 
-    def jelentes(self, strong):
-        """A szó rövid jelentése (`Rovid`): a magyar szöveg, vagy az angol eredeti, vagy egyik sem."""
+    def jelentes(self, strong, versek=()):
+        """A szó rövid jelentése (`Rovid`): a magyar szöveg, vagy az angol eredeti, vagy egyik sem. A `versek` a motívum
+        versei, ahol a jelentés a szó kiírt címszava mellett áll: a jelentés ekkor a kiírt címszóé (`_cimszo_alsor`)."""
         if strong.heber:
+            alsor = self._cimszo_alsor(strong, versek) if versek else None
+            if alsor is not None:
+                return self.heber_entry_jelentes(strong, alsor)
             magyar, angol = self._heber.get(strong.kod, ('', ''))
             if magyar:
                 return Rovid(self._b.forrasszoveg('B15', 'glossza_hu', magyar, strong), None)
@@ -169,9 +173,29 @@ class RovidJelentes:
         angol = self._angol.get(strong.kod)
         return Rovid(None, self._b.forrasszoveg('B10', 'rovid_angol', angol, strong) if angol else None)
 
-    def magyar(self, strong):
+    def magyar(self, strong, versek=()):
         """A szó rövid magyar jelentése, vagy None (angol szöveg innen nem jön)."""
-        return self.jelentes(strong).magyar
+        return self.jelentes(strong, versek).magyar
+
+    def _cimszo_alsor(self, strong, versek):
+        """A kiírt címszó alsora (`szavak.Kiejtes.cimszo_alsor`), ha nem a tábla fő sora; különben None."""
+        alsorok = self._alsorok().get(strong.kod, ())
+        fo = next((a for a, jel in alsorok if jel == _FO), None)
+        if fo is None or len(alsorok) < 2:
+            return None
+        alsor = szavak.kiejtes(self._b).cimszo_alsor(strong, versek, [a for a, _jel in alsorok], fo)
+        return alsor if alsor != fo else None
+
+    def _alsorok(self):
+        """A B15 alsorai szavanként, a tábla rendjében: {Strong: [(entry_id, fő-e)]}."""
+        def betolt():
+            ki = {}
+            tabla = self._b._tabla('B15', oszlopok=('strong', 'entry_id', 'fo'))
+            s, e, f = (tabla.oszlop(o) for o in ('strong', 'entry_id', 'fo'))
+            for sor in tabla.sorok:
+                ki.setdefault(sor[s], []).append((sor[e], sor[f]))
+            return ki
+        return self._b.egyszer('B15_alsorok', betolt)
 
     def heber_entry_jelentes(self, strong, entry_id):
         """Egy forrással igazolt héber homonim-alsor glosszája a B15 entry_id-ja szerint."""

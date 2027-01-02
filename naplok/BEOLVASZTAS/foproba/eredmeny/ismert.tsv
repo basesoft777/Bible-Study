@@ -1,0 +1,29 @@
+# F241 főpróba, ismert lépés | scope=a lépés láncai | forras=foproba.py meres, mért fej: 7702ebbab91c5dd5e31136b8a78697e370aff413 | ts=2026-12-27
+meres	allapot	eredmeny	mp
+lenyomat	jó	kód 0; ismert: 28 tábla, eltérő 0	2
+negy.ismert_szotar	jó	kód 0; NÉGY SZÁM ismert_szotar: OK; angol 16/16; `-` 10: szövegcsere, a másik nyelv szövege más (10); magyar 16/16; `-` 10: szövegcsere, a másik nyelv szövege más (10); cikk (lap nélkül mérve) 4/4; `-` 22: a	82
+olvaso_bdb	jó	kód 0; vizsgált szócikk: 8090; jelzés: 0 (0 szócikk), ebből ismert: 0, új: 0; megjelenítési hiba: 0	207
+utomeres.bdb_igehely	jó	kód 0; RENDBEN	905
+utomeres.bdb_pr	jó	kód 0; RENDBEN	1203
+utomeres.ismert_szotar	jó	kód 0; RENDBEN	96
+utomeres.ki16_7	jó	kód 0; RENDBEN	98
+utomeres.ki23_7j	jó	kód 0; RENDBEN	281
+utomeres.ki23_7k	jó	kód 0; RENDBEN	114
+utomeres.nev_engedely	jó	kód 0; RENDBEN	110
+utomeres.thayer	jó	kód 0; RENDBEN	850
+utomeres_archivum_nelkul.bdb_igehely	jó	kód 0; RENDBEN	899
+utomeres_archivum_nelkul.bdb_pr	jó	kód 0; RENDBEN	1197
+utomeres_archivum_nelkul.ismert_szotar	jó	kód 0; RENDBEN	94
+utomeres_archivum_nelkul.ki16_7	jó	kód 0; RENDBEN	100
+utomeres_archivum_nelkul.ki23_7j	jó	kód 0; RENDBEN	212
+utomeres_archivum_nelkul.ki23_7k	jó	kód 0; RENDBEN	107
+utomeres_archivum_nelkul.nev_engedely	jó	kód 0; RENDBEN	109
+utomeres_archivum_nelkul.thayer	jó	kód 0; RENDBEN	844
+visszajatszas.bdb_igehely	jó	kód 0; EGYEZIK: 1 napló, 12906 sor, 7807 változott cella	562
+visszajatszas.bdb_pr	jó	kód 0; EGYEZIK: 1 napló, 72659 sor, 34014 változott cella	900
+visszajatszas.ismert_szotar	jó	kód 0; EGYEZIK: 1 napló, 27 sor, 10 változott cella	8
+visszajatszas.ki16_7	jó	kód 0; EGYEZIK: 1 napló, 47 sor, 22 változott cella	10
+visszajatszas.ki23_7j	jó	kód 0; EGYEZIK: 1 napló, 22697 sor, 13165 változott cella	107
+visszajatszas.ki23_7k	jó	kód 0; EGYEZIK: 1 napló, 424 sor, 415 változott cella	11
+visszajatszas.nev_engedely	jó	kód 0; EGYEZIK: 1 napló, 5 sor, 5 változott cella	9
+visszajatszas.thayer	jó	kód 0; EGYEZIK: 1 napló, 3727 sor, 2532 változott cella	561

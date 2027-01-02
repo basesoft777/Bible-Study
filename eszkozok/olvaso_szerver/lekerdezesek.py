@@ -10,6 +10,7 @@ Az adatok a #60 pilot (`eszkozok/olvaso_pilot/db_meres.py`: `db_vers`, `db_szo`,
 vannak átírva; a D2-egyezést a `teszt_olvaso_szerver.py` méri.
 """
 import contextlib
+import os
 import re
 import sqlite3
 import threading
@@ -47,6 +48,47 @@ def tisztit_tbesg(jel):
 
 def _helyorzok(n):
     return ','.join('?' * n)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# átcsúszott utaló (F241-D97: „Maradjon elrejtve”)
+# ---------------------------------------------------------------------------------------------------------------------
+# A lap és az olvasó EGY adatból rejt: az `adat/szotar_hu_javitas.tsv` (B78, SEMA 2.77) üres `javitott_alak`-ú BDB-sora egy teljes
+# szakaszt jelöl (a következő szócikk átcsúszott utalója). Az olvasó ezt a szakaszt angolul és magyarul sem adja; a tábla szövege nem
+# változik. Az „üres javítás = teljes szakasz” feltételt a `teszt_atcsuszott.py` ellenőrzi az adaton.
+ATCSUSZOTT_TSV = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'adat',
+                              'szotar_hu_javitas.tsv')
+_ATCSUSZOTT = []
+
+
+def _atcsuszott():
+    """{(strong, sorszám szövegként): a szakasz magyar szövege a javítótáblából}; folyamatonként egyszer olvasva."""
+    if not _ATCSUSZOTT:
+        with open(ATCSUSZOTT_TSV, encoding='utf-8') as f:
+            sorok = [x.rstrip('\r\n').split('\t') for x in f if not x.startswith('#')]
+        sorok = [dict(zip(sorok[0], x)) for x in sorok[1:]]
+        _ATCSUSZOTT.append({(r['strong'], r['kulcs']): r['hibas_alak'] for r in sorok
+                            if r['szotar'] == 'BDB' and not r['javitott_alak'].strip()})
+    return _ATCSUSZOTT[0]
+
+
+def atcsuszott_szakaszok():
+    """{(strong, sorszám szövegként)} az elrejtendő BDB-szakaszok."""
+    return frozenset(_atcsuszott())
+
+
+def atcsuszott_nelkul(strong, szoveg):
+    """A szakaszokból összefűzött magyar szöveg az elrejtett szakaszok nélkül (a TSV-ből készült D2-mérce összevetéséhez)."""
+    for (st, _n), farok in sorted(_atcsuszott().items(), key=lambda x: -int(x[0][1])):
+        if st == strong and szoveg:
+            szoveg = szoveg.replace(' ' + farok, '')
+    return szoveg
+
+
+def _lathato(sorok):
+    """A szakasztábla sorai (dict, `strong` és `sorszam` mezővel) az elrejtettek nélkül."""
+    rejtett = atcsuszott_szakaszok()
+    return [r for r in sorok if (r['strong'], str(r['sorszam'])) not in rejtett]
 
 
 def _in(con, sql_elo, sql_uto, lista, elo_param=(), uto_param=(), csomag=400):
@@ -101,6 +143,8 @@ def elotolt_strongok(con, strongok, bdb=True):
         for s, t in _in(con, 'SELECT strong, teljes_szocikk FROM bdb WHERE strong IN ', ' ORDER BY rowid', uj):
             if d['bdb_en'][s] is None:               # az egyedi lekérdezés (`fetchone`) az első sort adja
                 d['bdb_en'][s] = (t,)
+        for s, t in _szakasz_szovegek(con, uj).items():          # a gondozott szakasztábla elsőbbsége (l. `bdb_angol`)
+            d['bdb_en'][s] = (t,)
     uj = [s for s in st if s not in d['bdb_hu']] if bdb else []
     if uj:
         for s in uj:
@@ -715,12 +759,103 @@ def strong_van(con, s):
     return False
 
 
+_HEBER_CIMSZO_RE = re.compile(r'[\u0590-\u05ff\ufb1d-\ufb4f]+\]?')
+_ELSO_SZO_RE = re.compile(r'[^\s,;:]+')
+_GYAKORISAG_ERTEK = r'(?:c\. )?\d+'
+# a nyers szövegben a szám és a személyjel összetapadhat („Imperfect_43masculine” = 4 + „3masculine”)
+_NYERS_GYAKORISAG_RE = re.compile(r'(\S+?)_(%s?(?=3(?:masculine|feminine))|%s)' % (_GYAKORISAG_ERTEK, _GYAKORISAG_ERTEK))
+
+
+# a nyers forrásban a dagesses pe (és a pe sofit) helyén mem áll; a gondozott szöveg javítja, ezért a kulcsban egy betű
+_PE_MEM = str.maketrans('\u05e4\u05e3\u05dd', '\u05de\u05de\u05de')
+
+
+def _szokulcs(szo):
+    """A szó betűi és számjegyei (ékezet, pont és írásjel nélkül, pe = mem): a nyers és a gondozott szöveg szavai ezen egyeznek."""
+    return ''.join(c for c in szo if c.isalnum()).translate(_PE_MEM)
+
+
+def _nyers_helyek(nyers):
+    """{szám: [a szám előtti szó kulcsa, a nyers szócikk sorrendjében]}."""
+    ki = defaultdict(list)
+    for m in _NYERS_GYAKORISAG_RE.finditer(nyers or ''):
+        ki[m.group(2)].append(_szokulcs(m.group(1)))
+    return ki
+
+
+def _szo_vege(szoveg, kulcs, tol):
+    """A `tol` utáni első, `kulcs` kulcsú szó utolsó betűjének vége (az ékezetekkel és a záró „]”-lel), különben None."""
+    for m in re.finditer(r'\S+', szoveg):
+        szo = re.split(r'(?=3(?:masculine|feminine))', m.group(0), maxsplit=1)[0]
+        if m.start() >= tol and _szokulcs(szo) == kulcs:
+            return m.start() + len(szo.rstrip('.,;:?!'))
+    return None
+
+
+def _gyakorisaggal(jel, szoveg, gyakorisag, helyek=None):
+    """(jel, szoveg) a BDB gyakoriságszámával (`_N`, ahogy a `blokkok._GYAKORISAG_RE` várja). Helye: az a szó, amely után a
+    nyers szócikkben áll (`helyek`: `_nyers_helyek`; a felhasznált hely kikerül belőle). Ha ott nem köthető: a `jel` után,
+    jel nélkül a címszó (az első héber szó), héber szó nélkül az első szó után. A nem számjegy érték nem jelenik meg."""
+    ertekek = re.findall(_GYAKORISAG_ERTEK, gyakorisag or '')
+    if not ertekek:
+        return jel, szoveg
+    beszur, marad = defaultdict(str), ''
+    tol = 0
+    for n in ertekek:
+        kulcsok = (helyek or {}).get(n)
+        hol = None
+        if kulcsok and kulcsok[0]:
+            hol = _szo_vege(szoveg, kulcsok[0], tol)
+        if kulcsok:
+            kulcsok.pop(0)
+        if hol is None:
+            marad += '_' + n
+        else:
+            beszur[hol] += '_' + n
+            tol = hol
+    if marad:
+        if jel:
+            jel += marad
+        else:
+            m = _HEBER_CIMSZO_RE.search(szoveg) or _ELSO_SZO_RE.search(szoveg)
+            if m:
+                beszur[m.end()] += marad
+    for hol in sorted(beszur, reverse=True):
+        szoveg = szoveg[:hol] + beszur[hol] + szoveg[hol:]
+    return jel, szoveg
+
+
+def _szakasz_szovegek(con, strongok):
+    """{strong: angol szócikkszöveg} a gondozott `bdb_szakaszok` táblából (sorszám szerint `jel` + `szoveg`, egy szóközzel, a
+    gyakoriságszámmal); csak azoknak, akiknek van sora. A hiányzó tábla hiba: a nyers szöveg nem léphet a helyére (a nyers
+    `bdb` tábla itt csak a gyakoriságszám helyét adja)."""
+    ki = defaultdict(list)
+    try:
+        sorok = list(_in(con, 'SELECT * FROM bdb_szakaszok WHERE strong IN ', ' ORDER BY strong, CAST(sorszam AS INTEGER)',
+                         strongok))
+        oszl = [r[1] for r in con.execute('PRAGMA table_info(bdb_szakaszok)')]
+    except sqlite3.OperationalError as e:
+        raise RuntimeError('a gondozott `bdb_szakaszok` tábla nem olvasható (%s): az adatbázist újra kell építeni '
+                           '(eszkozok/sqlite_epit.py); a nyers BDB-szöveg nem adható helyette' % e) from e
+    sorok = _lathato([dict(zip(oszl, sor)) for sor in sorok])
+    helyek = {}
+    szamos = sorted({r['strong'] for r in sorok if r.get('gyakorisag')})
+    if szamos and con.execute("SELECT 1 FROM sqlite_master WHERE name='bdb'").fetchone():
+        helyek = {s: _nyers_helyek(t) for s, t in _in(con, 'SELECT strong, teljes_szocikk FROM bdb WHERE strong IN ', '', szamos)}
+    for r in sorok:
+        ki[r['strong']].extend(t for t in _gyakorisaggal(r['jel'], r['szoveg'], r.get('gyakorisag'), helyek.get(r['strong'])) if t)
+    return {s: ' '.join(t) for s, t in ki.items()}
+
+
 def bdb_angol(con, s):
+    """A BDB-szócikk angol szövege: ha a Strongnak van sora a gondozott `bdb_szakaszok` táblában, abból (a javítások ott vannak);
+    különben a nyers `bdb` tábla."""
     d = _el()
     if d is not None and s in d['bdb_en']:                       # F235: előtöltve (elotolt_strongok)
         r = d['bdb_en'][s]
     else:
-        r = con.execute('SELECT teljes_szocikk FROM bdb WHERE strong=?', (s,)).fetchone()
+        t = _szakasz_szovegek(con, [s]).get(s)
+        r = (t,) if t is not None else con.execute('SELECT teljes_szocikk FROM bdb WHERE strong=?', (s,)).fetchone()
     return r[0] if r else None
 
 
@@ -737,7 +872,7 @@ def bdb_szakasz_sorok(con, s):
     """F33 (F182): a BDB-szócikk szakasztáblájának sorai (`adat/bdb_szakaszok.tsv`, SEMA 2.30) — a tagolás egyetlen forrása
     (`bdb_tagolas`). None, ha a tábla hiányzik (régebbi adatbázis)."""
     try:
-        return _sorok_dict(con.execute('SELECT * FROM bdb_szakaszok WHERE strong=?', (s,)))
+        return _lathato(_sorok_dict(con.execute('SELECT * FROM bdb_szakaszok WHERE strong=?', (s,))))
     except sqlite3.OperationalError:
         return None
 
@@ -748,7 +883,7 @@ def bdb_szakasz_hu_sorok(con, s):
         sorok = _sorok_dict(con.execute('SELECT * FROM bdb_szakasz_hu WHERE strong=?', (s,)))
     except sqlite3.OperationalError:
         return None
-    return {r['sorszam']: r for r in sorok}
+    return {r['sorszam']: r for r in _lathato(sorok)}
 
 
 def bdb_vers_jelentes(con, s):
@@ -816,7 +951,8 @@ def _bdb_magyar_sorok(con, s):
     else:
         forras = con.execute("SELECT jelentes_szam, mezo, forditas_hu, allapot, modell, datum FROM forditasok WHERE szotar='BDB' AND strong=? "
                              "ORDER BY rowid", (s,))
-    sorok = [dict(zip(nevek, r)) for r in forras]
+    rejtett = {'sz%s' % n for st, n in atcsuszott_szakaszok() if st == s}
+    sorok = [r for r in (dict(zip(nevek, r)) for r in forras) if r['jelentes_szam'] not in rejtett]
     return _osszefuzo()(sorok)
 
 
@@ -955,10 +1091,11 @@ def tbesg(con, g):
 
 
 def thayer_javitas(szoveg, javitasok):
-    """A `thayer_forras_javitas` `javitva` soraival (`elotte`, `javitott_alak`) kiegészített szöveg (F215). A `Thayer_teljes.tsv` 15
+    """A `thayer_forras_javitas` `javitva` és `beolvasztva` soraival (`elotte`, `javitott_alak`) kiegészített szöveg (F215). A `Thayer_teljes.tsv` 15
     Strongban egy-egy összefüggő szövegrészt elveszít (F132, M1); a beszúrás helye az `elotte` (a sor szövegének a lyuk előtti 20
     karaktere), amely a teljes szócikkben pontosan egyszer áll: ha nem így van, hiba (néma elcsúszás helyett). Az alkalmazás
-    gépi azonossága a magyar ággal: `thayer_bemenet.javitott_szoveg` ugyanezt az `elotte` + `javitott_alak` párt használja."""
+    gépi azonossága a magyar ággal: a `javitva` sornál `thayer_bemenet.javitott_szoveg` ugyanezt az `elotte` + `javitott_alak` párt
+    használja, a `beolvasztva` sor szövege a szakasztáblában áll (F241-KI23.4)."""
     for elotte, alak in javitasok:
         if szoveg.count(elotte) != 1:
             raise ValueError('Thayer-javítás: az `elotte` (%r) %d helyen áll a szövegben, nem egyen' % (elotte, szoveg.count(elotte)))
@@ -974,7 +1111,7 @@ def thayer(con, g):
     if not r:
         return None
     try:
-        jav = con.execute("SELECT elotte, javitott_alak FROM thayer_forras_javitas WHERE strong=? AND allapot='javitva' "
+        jav = con.execute("SELECT elotte, javitott_alak FROM thayer_forras_javitas WHERE strong=? AND allapot IN ('javitva','beolvasztva') "
                           "ORDER BY CAST(sorszam AS INTEGER), CAST(sor_poz AS INTEGER) DESC", (g,)).fetchall()
     except sqlite3.OperationalError:
         return r[0]

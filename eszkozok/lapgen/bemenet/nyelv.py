@@ -29,7 +29,7 @@ class Nevtabla:
         self._nevek = dict(nevek)
         self._nyers = dict(nyers or {})
 
-    def nyers_nevek(self, tipus):
+    def nyers_nevek(self, tipus):  # ok: NINCS
         """Egy típus sorai nyersen ({kulcs: név}); csak a bemeneti réteg hívja, burkoláshoz."""
         return {k: nev for (t, k), nev in self._nyers.items() if t == tipus}
 

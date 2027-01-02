@@ -1,0 +1,45 @@
+# A foltok adatrésze: ezt a foltsor-ág szándékosan nem tartalmazza. `mikor`: a lépésen belüli hely; a `folt` mellett az illesztett változat (adatfolt/<lépés>_<név>) az elsőbb. Az `utofolt/` foltjai a foltsor-ágon nincsenek: a séma mondata (jelölés), a várt forrássorok (próza), a DT749 száma a címkefolt után, a H8104 várt olvasói jelzése. `lapgatak`: a lapgenerálást megállító helyek foltjai (a 01.-et a másoló szkript kimenete váltja, `teremt_masolat`); `heber_49`: csak elfogadva (beallitas.tsv). Az `ismert/folt` három foltja a nyolcadik lista kódja és tesztje, a saját ágáról.
+lepes	mikor	folt	fajlok
+elo	naplok	naplok/BEOLVASZTAS/bdb_igehely/folt/tilto_lekerult.patch	naplok/BEOLVASZTAS/bdb_pr/listak/tilto_lekerult.tsv
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/olvaso_ismert_h8104.patch	naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv eszkozok/teszt_olvaso_bdb.py
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/allapot_teremt_masolat.patch	naplok/BEOLVASZTAS/foproba/allapot.py
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/dontes_futolap.patch	dontesek/uj/f241-foproba-futolap.md
+b	utana	naplok/BEOLVASZTAS/thayer/folt/02_b78_thayer_sorok_ki.patch	adat/javitosor_ok.tsv adat/szotar_hu_javitas.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/03_beszurasok_beolvasztva.patch	adat/thayer_forras_javitas.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/04_sema_jegyzekek.patch	adat/datasetek.tsv adat/lapgen_bemenetek.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/05_versszam_tabla.patch	adat/thayer_versszam_atvaltas.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/07_vers_jelentes_tabla.patch	adat/thayer_vers_jelentes.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/08_cikk_versszam_kiiras.patch	adat/lapgen_bemenetek.tsv naplok/BEOLVASZTAS/thayer/cikk_nevsor.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/10_hianyjel_mondat.patch	adat/lapgen_sablonok.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/11_vers_jelentes_fejlec.patch	adat/thayer_vers_jelentes.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/13_hibaokok.patch	adat/hibaokok.tsv adat/javitosor_ok.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/17_merotablak_beirt_adaton.patch	naplok/ADATMERO_meres/osszesito.tsv naplok/ELSZAMOLAS_meres/osszesito.tsv naplok/ELSZAMOLAS_meres/sorok.tsv
+b	utana	naplok/BEOLVASZTAS/thayer/folt/18_fej_cimke.patch	adat/szotar_szakasz_cimke.tsv
+c	elotte	naplok/BEOLVASZTAS/bdb_igehely/folt/tilto_lekerult.patch	naplok/BEOLVASZTAS/bdb_pr/elutasitott_cserek.tsv eszkozok/beolvaszto/atemelt_naplok.tsv
+c	elotte	naplok/BEOLVASZTAS/bdb_igehely/folt/tesztek_varthato.patch	naplok/BEOLVASZTAS/bdb_pr/nyitott_rafe.tsv
+c	utana	naplok/BEOLVASZTAS/bdb_igehely/folt/szotar_hu_javitas.patch	adat/szotar_hu_javitas.tsv adat/javitosor_ok.tsv
+jel	lapgatak	naplok/BEOLVASZTAS/lapgatak/folt/04_jel_kiemeles_cime.patch	eszkozok/lapgen/bemenet/jelolt.py eszkozok/lapgen/bemenet/kartya.py eszkozok/lapgen/tesztek/teszt_f241_ki23_26_kiemeles.py eszkozok/lexikon_general.py
+jel	cimke	naplok/BEOLVASZTAS/bdb_jel/folt/cimke.patch	adat/bdb_jp_kezi.tsv adat/javitosor_ok.tsv adat/szotar_szakasz_cimke.tsv
+jel	cimke	naplok/BEOLVASZTAS/foproba/utofolt/bdb_jp_kezi_dt749.patch	adat/bdb_jp_kezi.tsv
+jel	jel_utan	naplok/BEOLVASZTAS/bdb_jel/folt/h0558_javitosor.patch	adat/szotar_hu_javitas.tsv
+jel	jel_utan	naplok/BEOLVASZTAS/foproba/folt/jel_kivetelek.patch	naplok/BEOLVASZTAS/bdb_pr/jel_kivetelek.tsv
+adatok	lapgatak	naplok/BEOLVASZTAS/lapgatak/folt/02_adatok_alvil_olvasoi_alak.patch	adat/olvasoi_indoklasok.tsv adat/olvasoi_nevtabla.tsv
+adatok	lapgatak	naplok/BEOLVASZTAS/lapgatak/folt/06_adatok_alvil_forrassor.patch	motivumok/ALVIL-001.md
+adatok	lapgatak	naplok/BEOLVASZTAS/lapgatak/folt/03_adatok_teszt.patch	eszkozok/lapgen/tesztek/teszt_f241_ki23_26_lapgatak.py
+jeloles	utana	naplok/BEOLVASZTAS/foproba/folt/h7235_javitosor.patch	adat/szotar_hu_javitas.tsv
+jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/jeloles_sema_folytatas.patch	adat/SEMA.md
+proza	utana	naplok/BEOLVASZTAS/foproba/utofolt/proza_teszt_resek.patch	eszkozok/lapgen/tesztek/teszt_resek.py
+ismert	elotte	naplok/BEOLVASZTAS/ismert/folt/00_beolvaszto_tbesg.patch	eszkozok/beolvaszto/README.md eszkozok/beolvaszto/beolvaszt.py eszkozok/beolvaszto/teszt_beolvaszto.py
+proza	ismert_lap	naplok/BEOLVASZTAS/ismert/folt/01_kod.patch	adat/SEMA.md eszkozok/lapgen/bemenet/kartya.py eszkozok/lapgen/bemenet/kartya_lap.py eszkozok/lapgen/bemenet/nave.py eszkozok/lapgen/bemenet/szavak.py eszkozok/lapgen/megjelenites/md/dontesi_ut.py eszkozok/lapgen/megjelenites/md/kartya.py eszkozok/lapgen/megjelenites/md/szocikkek.py eszkozok/lapgen/szamitas/dontesi_ut.py eszkozok/lapgen/szamitas/elofordulas.py eszkozok/lapgen/szamitas/szocikkek.py eszkozok/lapgen/szamitas/szotari_nave.py
+proza	ismert_lap	naplok/BEOLVASZTAS/ismert/folt/02_tesztek.patch	eszkozok/lapgen/tesztek/teszt_dontes.py eszkozok/lapgen/tesztek/teszt_dontesi_ut.py eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py eszkozok/lapgen/tesztek/teszt_f270_f.py eszkozok/lapgen/tesztek/teszt_f280_g1.py eszkozok/lapgen/tesztek/teszt_kartya.py eszkozok/lapgen/tesztek/teszt_regresszio.py eszkozok/lapgen/tesztek/teszt_szocikkek.py eszkozok/lapgen/tesztek/teszt_szotari_nave.py
+proza	heber_49	naplok/BEOLVASZTAS/lapgatak/folt/05_proza_49_heber_JAVASLAT.patch	eszkozok/lapgen/szamitas/elofordulas.py eszkozok/lapgen/szamitas/szocikkek.py eszkozok/lapgen/tesztek/teszt_f270_f.py
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/a_uritett_kimarad.patch	naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.py naplok/BEOLVASZTAS/tobbi/lsj_potszoveg.tsv naplok/BEOLVASZTAS/tobbi/lsj_potszoveg_csere.tsv naplok/BEOLVASZTAS/tobbi/lsj_zaras.tsv naplok/BEOLVASZTAS/tobbi/olvaso_osszevet.py naplok/BEOLVASZTAS/tobbi/proba_beiras.py naplok/BEOLVASZTAS/tobbi/teszt_proba_beiras.py
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/c_igehely_kivetel.patch	naplok/BEOLVASZTAS/bdb_igehely/csere/ki23_5.tsv naplok/BEOLVASZTAS/bdb_igehely/regi_proba_meres.tsv naplok/BEOLVASZTAS/bdb_igehely/valtozas.tsv
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/jel_ujrakeszitett.patch	naplok/BEOLVASZTAS/bdb_jel/csere/rovidites_jel.tsv naplok/BEOLVASZTAS/bdb_jel/jahve_kivetel.tsv naplok/BEOLVASZTAS/bdb_jel/jelek.py naplok/BEOLVASZTAS/bdb_jel/jel_csere.py
+jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/jeloles_sema_lsj.patch	adat/SEMA.md
+elo	naplok	naplok/BEOLVASZTAS/foproba/utofolt/olvaso_ismert.patch	naplok/BEOLVASZTAS/foproba/olvaso_ismert.tsv
+b	utana	naplok/BEOLVASZTAS/foproba/utofolt/ok_lsj_atiras.patch	adat/hibaokok.tsv adat/javitosor_ok.tsv
+jel	jel_utan	naplok/BEOLVASZTAS/foproba/utofolt/ok_h0558.patch	adat/javitosor_ok.tsv
+jeloles	utana	naplok/BEOLVASZTAS/foproba/utofolt/ok_h7235.patch	adat/javitosor_ok.tsv
+proza	ismert_lap	naplok/BEOLVASZTAS/foproba/utofolt/proza_egy_szocikk.patch	adat/lapgen_sablonok.tsv eszkozok/lapgen/megjelenites/md/szocikkek.py eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
+proza	ismert_lap	naplok/BEOLVASZTAS/foproba/utofolt/proza_teszt_kapcsolatok.patch	eszkozok/lapgen/tesztek/teszt_kapcsolatok.py

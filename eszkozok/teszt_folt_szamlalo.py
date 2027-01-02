@@ -4,17 +4,17 @@
 
 Mindegyik szűkítésre van (a) álpozitív eset, amely a szűkítés nélkül találatot adna, és (b) valódi eset, amely továbbra is
 találat. Szintetikus bemenet: a függvények belső mintáit és segédeit hívja, nem a teljes adaton fut.
-- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja (az `adat/szotar_hu_javitas.tsv`
-  sorából), álpozitív az ige-t tartalmazó teljes mondat.
+- SZORA (B-jegyzet 1.): `SZORA_RX`; valódi eset a D19-ben javított G1941 sz2 régi hibás alakja, álpozitív az ige-t tartalmazó teljes mondat.
 - OCR (B-jegyzet 2.): maqaf-szóhatár (`_heber_tokenek`), szomszédos pár (`heber_forditott_parok`), egyszeres előtag
   (`heber_ismeretlen`); valódi: G2288 sz3 `יוּמָת מות`, G1286 `הִפְחִיר`.
 - NEVALAK (A-jegyzet): `NEVALAK_RX`; valódi: Diodorus, klasszikus Sophocles-hely.
 - KONYVFELOLDAS (D-jegyzet 2.): `konyvfeloldas_kihagy`; valódi: nem létező hivatkozás.
-- NORMALIZÁLÓ-BEKÖTÉS: a `thayer_hu` a B78 után normalizál, `--nyers` nem; hiányzó modulnál jelzősor (csonk-normalizálóval).
+- THAYER-OLVASÁS: a `thayer_hu` a forrás szövegét adja (nincs futásidejű normalizálás).
 
 Futtatás: python eszkozok/teszt_folt_szamlalo.py
 """
 import os
+import subprocess
 import sys
 import unittest
 
@@ -30,19 +30,13 @@ import folt_szamlalo as FS  # noqa: E402
 GYOKER = os.path.dirname(ESZKOZOK)
 
 
-def _g1941_sz2_regi():
-    """A B78 javítótábla G1941 sz2 sorának `hibas_alak` mezője (a D19 előtti, csonka szöveg)."""
-    with open(os.path.join(GYOKER, 'adat', 'szotar_hu_javitas.tsv'), encoding='utf-8') as f:
-        for s in f:
-            m = s.rstrip('\n').split('\t')
-            if len(m) > 3 and m[0] == 'Thayer' and m[1] == 'G1941' and m[2] == 'sz2':
-                return m[3]
-    raise AssertionError('a G1941 sz2 javítósor hiányzik')
+# a D19 előtti, csonka G1941 sz2 szöveg (a javítás a Thayer-forrásba olvadt, F241-KI23.4)
+G1941_SZ2_REGI = 'a Septuaginta nagyon gyakran a קָרָא szóra;'
 
 
 class SzoraTeszt(unittest.TestCase):
     def test_regi_g1941_alak_tovabbra_is_talalat(self):
-        regi = _g1941_sz2_regi()
+        regi = G1941_SZ2_REGI
         self.assertIsNotNone(FS.SZORA_RX.search(regi), regi)
 
     def test_csonka_elliptikus_alak_talalat(self):
@@ -54,6 +48,153 @@ class SzoraTeszt(unittest.TestCase):
                   'a Septuaginta adja a X szóra.',
                   'a LXX visszaadja a X szóra;'):
             self.assertIsNone(FS.SZORA_RX.search(s), s)
+
+
+class NevSzerintiKivetelTeszt(unittest.TestCase):
+    """DT-F241dmi: a 13 névalak- és a 2 idézőjel-hely név szerint marad ki; a valódi hiba ugyanabban a szakaszban is jelez."""
+
+    def _fut(self, fv, hu):
+        mentett = FS.thayer_hu
+        FS.thayer_hu = lambda gy: hu
+        try:
+            return fv('.')
+        finally:
+            FS.thayer_hu = mentett
+
+    def test_nevalak(self):
+        k, z = ('G2532', 'sz17'), 'Fritzsche, Quaest. Lucian, o. 9kk.'
+        self.assertEqual(self._fut(FS.ok_thayer_nevalak_angol, {k: z}), [])
+        # valódi hiba: a klasszikus szerző angol neve ugyanott, ill. a kivétel szövege más szakaszban
+        self.assertEqual(self._fut(FS.ok_thayer_nevalak_angol, {k: z + '; Lucian, dial. 3; Aeschylus és Hérodotosz óta', ('G5356', 'sz2'): z}),
+                         ['G2532 sz17: Lucian', 'G2532 sz17: Aeschylus', 'G5356 sz2: Lucian'])
+
+    def test_idezojel(self):
+        k, z = ('G1007', 'sz2'), "az 'ayin ע szigmává ς' cseréjével"
+        self.assertEqual(self._fut(FS.ok_thayer_idezojel_angol, {k: z}), [])
+        self.assertEqual(self._fut(FS.ok_thayer_idezojel_angol, {k: z + "; innen 'a mélység' tengere", ('G0012', 'sz2'): z}),
+                         ["G1007 sz2: 'a mélység'", "G0012 sz2: 'ayin ע szigmává ς'"])
+
+    def test_a_mai_adaton_minden_kivetel_el(self):
+        hu = FS.thayer_hu(GYOKER)
+        self.assertEqual(sum(len(v) for v in FS.NEVALAK_KIVETEL.values()), 13)
+        for k, alakok in FS.NEVALAK_KIVETEL.items():
+            for alak in alakok:
+                self.assertEqual(hu[k].count(alak), 1, '%s: %s' % (k, alak))
+        for k, alakok in FS.IDEZOJEL_KIVETEL.items():
+            for alak in alakok:
+                self.assertEqual(hu[k].count(alak), 1, '%s: %s' % (k, alak))
+        self.assertEqual(FS.ok_thayer_nevalak_angol(GYOKER), [])
+        self.assertEqual(FS.ok_thayer_idezojel_angol(GYOKER), [])
+
+
+# a DT-F241dmi előtti és a KI23.4 előtti szakasztábla (a két mért alapállapot); a sekély másolatban a commit hiányozhat
+POTLAS_ELOTT, BEOLVASZTAS_ELOTT = 'f880649f8', '5c2011873~1'
+
+
+class SzovegvesztesTeszt(unittest.TestCase):
+    """A teljes szakaszt a nyers lexikonnal vetjük össze (DT-F241dmi)."""
+
+    def test_reszek(self):
+        import importlib
+        sys.path.insert(0, os.path.join(ESZKOZOK, 'thayer_jelolt'))
+        importlib.import_module('bont')
+        raw = '<p>a (<ref0>πρωι</ref0><), <b>early</b>: x <ref0>νοι</ref0>< (so in later Greek <ref0>νου</ref0> vége; címke: <TOPIC:Rain>)</p>'
+        jo = 'a (πρωι), early: x νοι (so in later Greek νου vége; címke: Rain)'
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo), [])
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('πρωι),', 'πρωι')), ['),'])
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace(' (so in later Greek', '')), ['(soinlaterGreek'])
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace(' νου vége', '')), ['νουvége'])
+        # a rövid (írásjel-) hiány nem takarja el ugyanannak a szakasznak a másik, hosszú hiányát
+        self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('πρωι),', 'πρωι').replace(' νου vége; címke', '')), ['),', 'νουvége;címke'])
+        # a kiesett szöveg helyén álló jel nem takarja el a hiányt (DT-F241dmt 1.); az 1 jeles betűjavítás nem hiány
+        for jel in ('[…]', '()', '?'):
+            self.assertEqual(FS.thayer_hianyzo_reszek(raw, jo.replace('νου vége; címke', jel)), ['νουvége;címke'], jel)
+        self.assertEqual(FS.thayer_hianyzo_reszek('<p>cf. Phi 2:7 and early</p>', 'cf. Phm 2:7 and early'), [])
+        self.assertEqual(FS.modulcimke_hianyok('x (<DATE RANGE:401 B.C.>) y <DATE RANGE:47-59><span class="date">A.D. 47-59</span>', 'x () y A.D. 47-59'),
+                         [('évszám', '401 B.C.')])
+        self.assertEqual(FS.modulcimke_hianyok('x (<DATE RANGE:401 B.C.>) y', 'x (401 B.C.) y'), [])
+
+    def _regi(self, rev):
+        import tempfile
+        r = subprocess.run(['git', '-C', GYOKER, 'show', '%s:adat/thayer_szakaszok.tsv' % rev], capture_output=True)
+        if r.returncode:
+            self.skipTest('a(z) %s commit nincs a másolatban' % rev)
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        os.makedirs(os.path.join(d.name, 'adat'))
+        with open(os.path.join(d.name, 'adat', 'thayer_szakaszok.tsv'), 'wb') as f:
+            f.write(r.stdout)
+        os.symlink(os.path.join(GYOKER, 'konkordancia'), os.path.join(d.name, 'konkordancia'), target_is_directory=True)
+        return {x.split(':')[0] for x in FS.ok_thayer_tsv_szovegvesztes(d.name)}
+
+    def test_a_beolvasztas_elott_mind_a_15_lyuk_jelez(self):
+        jav = FS.tsv(os.path.join(GYOKER, 'adat', 'thayer_forras_javitas.tsv'))
+        kell = {'%s sz%s' % (r[0], r[1]) for r in jav[1:]}
+        self.assertEqual(len(kell), 15)
+        self.assertEqual(kell - self._regi(BEOLVASZTAS_ELOTT), set())
+
+    def test_a_potlas_elott_mind_a_12_szakasz_jelez(self):
+        self.assertEqual(self._regi(POTLAS_ELOTT), {'G0575 sz13', 'G0846 sz23', 'G1100 sz4', 'G3536 sz2', 'G3563 sz4', 'G4151 sz6', 'G4404 sz2',
+                                                    'G4405 sz4', 'G4406 sz4', 'G4407 sz2', 'G5132 sz5', 'G5567 sz4'})
+
+    def test_ma_nulla(self):
+        self.assertEqual(FS.ok_thayer_tsv_szovegvesztes(GYOKER), [])
+
+
+class LsjPerseusAtirasTeszt(unittest.TestCase):
+    """(Strong, címszó, rossz alak, javított alak): fajtánként a rossz alak találat, a javított nem."""
+    ESETEK = [
+        ('G0657', 'ἀποτάσσω', 'ἀπό-ττω', 'ἀποτά-ττω'),
+        ('G1920', 'ἐπιγίγνομαι', 'ἐπιγενν-γίνομαι', 'ἐπι-γίνομαι'),
+        ('G2060', 'Ἑρμῆς', 'ἑρμην-ᾶν', 'Ἑρμ-ᾶν'),
+        ('G2695', 'κατασφάζω', 'κατασυν-σφάττω', 'κατα-σφάττω'),
+        ('G3829', 'πανδοχεῖον', 'παν-χεύς', 'πανδο-χεύς'),
+        ('G5493', 'χειμάρροος', 'χείμ-ρρους', 'χειμά-ρρους'),
+        ('G0211', 'ἀλάβαστος', 'ἄλᾰβ-στρος', 'ἀλάβα-στρος'),
+        ('G0633', 'ἀπο-νίπτω', 'ἀπονευρ-νίπτω', 'ἀπο-νίπτω'),
+        ('G5071', 'τετρᾰκόσι-οι', 'τετρᾰκοσι-κάτιοι', 'τετρᾰ-κάτιοι'),
+        ('G0558', 'ἀπελεύθερ-ος', 'ἀπελευθερ-έρη', 'ἀπελευθέρ-η'),
+        ('G2734', 'κατοπτρ-ίζω', 'τοῦ-ίζοντος', 'τοῦ -ίζοντος'),
+        ('G1735', 'ἐνδέχομαι', 'Id. 5.92.a/', 'Id. 5.92.ά'),
+        ('G0138', 'αἱρέω', None, 'ἀν-αιλῆθαι'),
+    ]
+
+    def _fut(self, cellak, javitas):
+        import tempfile
+        with tempfile.TemporaryDirectory() as gy:
+            os.makedirs(os.path.join(gy, 'konkordancia'))
+            os.makedirs(os.path.join(gy, 'adat'))
+            with open(os.path.join(gy, 'konkordancia', 'LSJ_teljes.tsv'), 'w', encoding='utf-8') as f:
+                f.write('Strong_padded\tStrong_eredeti\tTeljes_szocikk\n')
+                f.writelines('%s\t%s\t%s\n' % (st, st, x) for st, x in cellak)
+            with open(os.path.join(gy, 'adat', 'lsj_forras_javitas.tsv'), 'w', encoding='utf-8') as f:
+                f.write('# próba\nstrong\tszoveg\n')
+                f.writelines('%s\t%s\n' % x for x in javitas)
+            return FS.OKOK['LSJ-PERSEUS-ATIRAS'](gy)
+
+    def test_rossz_alak_talalat_javitott_nem(self):
+        for st, c, rossz, jo in self.ESETEK:
+            with self.subTest(st=st, alak=rossz or jo):
+                if rossz:
+                    self.assertEqual(len(self._fut([(st, '%s, Att. %s, x.' % (c, rossz))], [])), 1)
+                self.assertEqual(self._fut([(st, '%s, Att. %s, x.' % (c, jo))], []), [])
+
+    def test_egy_hely_egyszer_es_utalo_cimszo(self):
+        x = 'Az LSJ-ben önálló szócikke nincs; a(z) ἀλάβαστος szócikke: ἀλάβαστος or ἄλᾰβ-στρος.'
+        self.assertEqual(self._fut([('G0211', x)], [('G0211', 'ἀλάβαστος or ἄλᾰβ-στρος.')]),
+                         ['G0211 ἄλᾰβ-στρος (címszó: ἀλάβαστος)'])
+
+
+class SzoraKivetelTeszt(unittest.TestCase):
+    def test_csak_a_nevezett_hely_marad_ki(self):
+        alak = 'a Septuaginta is a עָנָן szóra;'
+        mentett = FS.thayer_hu
+        FS.thayer_hu = lambda gy: {('G1105', 'sz2'): alak, ('G1105', 'sz3'): alak, ('G0001', 'sz2'): alak}
+        try:
+            helyek = [x.split(':')[0] for x in FS.ok_thayer_szora('.')]
+        finally:
+            FS.thayer_hu = mentett
+        self.assertEqual(helyek, ['G1105 sz3', 'G0001 sz2'])
 
 
 class OcrTeszt(unittest.TestCase):
@@ -122,57 +263,23 @@ class NevalakTeszt(unittest.TestCase):
             self.assertIsNone(FS.NEVALAK_RX.search(s), s)
 
 
-class NormalizaloBekotesTeszt(unittest.TestCase):
-    """A Thayer-normalizáló bekötése: a `thayer_hu` a B78 UTÁN normalizál, a `--nyers` nem; hiányzó modulnál jelzősor."""
+class ThayerOlvasasTeszt(unittest.TestCase):
+    """A `thayer_hu` a forrás szövegét adja, a B78 meglévő soraival (a Thayer javításai a forrásba olvadtak)."""
 
-    def setUp(self):
-        import tempfile
-        self.tmp = tempfile.mkdtemp()
-        os.makedirs(os.path.join(self.tmp, 'adat'))
-        with open(os.path.join(self.tmp, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
-            f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
-            f.write('Thayer\tG0001\tsz1\tHIBAS alak\n')
-        with open(os.path.join(self.tmp, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
-            f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
-            f.write('Thayer\tG0001\tsz1\tHIBAS\tJAVITOTT\n')
-        self.lattott = []
-        self.regi = (FS.NYERS, FS._normalizalo)
-        FS.NYERS = False
-
-        def csonk(gy):
-            if FS.NYERS:
-                return None
-            def normalizal(t):
-                self.lattott.append(t)
-                return t.replace('JAVITOTT', 'NORMALIZALT')
-            return normalizal
-        FS._normalizalo = csonk
-
-    def tearDown(self):
+    def test_forrasszoveg_valtozatlan(self):
         import shutil
-        FS.NYERS, FS._normalizalo = self.regi
-        shutil.rmtree(self.tmp, ignore_errors=True)
-
-    def test_b78_utan_normalizal(self):
-        ki = FS.thayer_hu(self.tmp)
-        self.assertEqual(ki[('G0001', 'sz1')], 'NORMALIZALT alak')
-        self.assertEqual(self.lattott, ['JAVITOTT alak'])   # a normalizáló a B78 UTÁNI szöveget kapta
-
-    def test_nyers_nem_normalizal(self):
-        FS.NYERS = True
-        ki = FS.thayer_hu(self.tmp)
-        self.assertEqual(ki[('G0001', 'sz1')], 'JAVITOTT alak')
-        self.assertEqual(self.lattott, [])
-
-    def test_hianyzo_modul_jelzosor_es_nyers_meres(self):
-        import subprocess
-        FS._normalizalo = self.regi[1]
-        ki = subprocess.run([sys.executable, os.path.join(ESZKOZOK, 'folt_szamlalo.py'), '--ok', 'THAYER-NEVALAK-ANGOL',
-                             '--gyoker', self.tmp], capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
-        jel = 'normalizáló: nincs (eszkozok/lapgen/bemenet/thayer_normalizalo.py hiányzik) — nyers mérés'
-        self.assertIn(jel, ki)
-        self.assertEqual([s for s in ki if s.strip()][-1], '0')
-        self.assertTrue(ki.index(jel) < ki.index('THAYER-NEVALAK-ANGOL: 0'))
+        import tempfile
+        d = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(d, 'adat'))
+            with open(os.path.join(d, 'adat', 'forditasok.tsv'), 'w', encoding='utf-8') as f:
+                f.write('szotar\tstrong\tjelentes_szam\tforditas_hu\n')
+                f.write('Thayer\tG0001\tsz1\tAeschylus \'x\' alak\n')
+            with open(os.path.join(d, 'adat', 'szotar_hu_javitas.tsv'), 'w', encoding='utf-8') as f:
+                f.write('szotar\tstrong\tkulcs\thibas_alak\tjavitott_alak\n')
+            self.assertEqual(FS.thayer_hu(d)[('G0001', 'sz1')], "Aeschylus 'x' alak")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 class KonyvfeloldasTeszt(unittest.TestCase):
@@ -278,13 +385,162 @@ class KonyvfeloldasSzukitAdatTeszt(unittest.TestCase):
 class KonyvfeloldasNyitottTeszt(unittest.TestCase):
     """F241 (DT1165 (a) kiterjesztése, DT1166): a 7 javított tétel kiesik a számlálóból, a H5462 név szerint nyitott."""
 
+    # F241-KI23.5: a hibás hivatkozást a csere-lista (bdb_igehely/csere/ki23_5.tsv, a megjegyzésben a fájlsora) átírta,
+    # ezért a hely kiesik: 20 a név szerint nyitott helyekből, 89 a besorolatlan kivételsorokból
+    KI235_NYITOTT = {
+        'H0490 Job 27:18',                       # ki23_5.tsv 5414
+        'H0834 Ruth 2:29',                       # ki23_5.tsv 5087
+        'H0834 Ruth 9:1',                        # ki23_5.tsv 5086
+        'H1961 Hosea 2:33',                      # ki23_5.tsv 5659
+        'H1984 Prov 12:18',                      # ki23_5.tsv 5679
+        'H2091 1 Chronicles 28:29',              # ki23_5.tsv 5208
+        'H2094 Eccl 12:2',                       # ki23_5.tsv 5207
+        'H2549 Lev 5:6',                         # ki23_5.tsv 5782
+        'H2574 Ezekiel 47:48',                   # ki23_5.tsv 5211
+        'H3117 Haggai 1:18',                     # ki23_5.tsv 5925
+        'H4803 Ezra 9:20',                       # ki23_5.tsv 5088
+        'H5381 Lev 25:6',                        # ki23_5.tsv 6577
+        'H5456 Isaiah 44:46',                    # ki23_5.tsv 5212
+        'H5560 Exod 29:9',                       # ki23_5.tsv 6622
+        'H6213 Ezekiel 12:35',                   # ki23_5.tsv 6755
+        'H6213 Ezekiel 12:38',                   # ki23_5.tsv 6754
+        'H6622 Genesis 40:41',                   # ki23_5.tsv 5213
+        'H7617 1Sam 30:8',                       # ki23_5.tsv 7021
+        'H7725 Hosea 3:15',                      # ki23_5.tsv 7050
+        'H7794 Hosea 12:2',                      # ki23_5.tsv 7061
+    }
+    KI235_KIVETT = {
+        'H0251 Joel 7:10',                       # ki23_5.tsv 5346
+        'H0352 Ezekiel 45:27',                   # ki23_5.tsv 7315
+        'H0352 Ezekiel 45:28',                   # ki23_5.tsv 7315
+        'H0398 Lev 28:17',                       # ki23_5.tsv 5369
+        'H0539 Josh 25:16',                      # ki23_5.tsv 5419
+        'H1004 Ezra 4:30',                       # ki23_5.tsv 5500
+        'H1062 Genesis 23:34',                   # ki23_5.tsv 5507
+        'H1116 1 Kings 13:38',                   # ki23_5.tsv 5512
+        'H1245 Ezekiel 8:22',                    # ki23_5.tsv 5536
+        'H1543 2 Chronicles 4:41',               # ki23_5.tsv 5568
+        'H1818 Psalm 94:38',                     # ki23_5.tsv 5600
+        'H1961 1Ki 23:25',                       # ki23_5.tsv 5654
+        'H1984 Proverbs 31:38',                  # ki23_5.tsv 5676
+        'H1988 Joshua 8:36',                     # ki23_5.tsv 5684
+        'H1988 Joshua 8:38',                     # ki23_5.tsv 5683
+        'H2319 Isaiah 4:15',                     # ki23_5.tsv 5741
+        'H2346 Isaiah 20:10',                    # ki23_5.tsv 5750
+        'H2346 Isaiah 20:11',                    # ki23_5.tsv 5749
+        'H2428 1 Samuel 11:16',                  # ki23_5.tsv 5767
+        'H2506 1 Kings 21:37',                   # ki23_5.tsv 5773
+        'H2719 1 Samuel 7:51',                   # ki23_5.tsv 5806
+        'H3027 Psalm 32:12',                     # ki23_5.tsv 5893
+        'H3045 Ecclesiastes 11:19',              # ki23_5.tsv 5913
+        'H3051 Ezra 5:28',                       # ki23_5.tsv 5052
+        'H3117 Dan 40:4',                        # ki23_5.tsv 5926
+        'H3318 Jer 58:8',                        # ki23_5.tsv 5975
+        'H3372 1 Samuel 21:23',                  # ki23_5.tsv 5984
+        'H3651 Psalm 1:8',                       # ki23_5.tsv 6094
+        'H3808 2Sam 26:1',                       # ki23_5.tsv 6135
+        'H3820 1 Samuel 24:25',                  # ki23_5.tsv 6151
+        'H3836 Joel 1:35',                       # ki23_5.tsv 6194
+        'H3898 Judges 1:52',                     # ki23_5.tsv 6203
+        'H4100 Job 13:29',                       # ki23_5.tsv 6235
+        'H4100 Judg 33:15',                      # ki23_5.tsv 6233
+        'H4148 Ezekiel 8:23',                    # ki23_5.tsv 6259
+        'H4325 Numbers 19:31',                   # ki23_5.tsv 6325
+        'H4421 Judg 22:35',                      # ki23_5.tsv 6336
+        'H4481 Daniel 6:30',                     # ki23_5.tsv 6370
+        'H4570 Proverbs 5:26',                   # ki23_5.tsv 6375
+        'H4616 Deuteronomy 6:28',                # ki23_5.tsv 6387
+        'H4803 Ezra 9:16',                       # ki23_5.tsv 5089
+        'H5038 Josh 82:9',                       # ki23_5.tsv 6477
+        'H5046 Genesis 13:24',                   # ki23_5.tsv 6481
+        'H5066 Isaiah 46:20',                    # ki23_5.tsv 6496
+        'H5088 Leviticus 2:18',                  # ki23_5.tsv 6503
+        'H5104 Isaiah 18:27',                    # ki23_5.tsv 6509
+        'H5221 Deuteronomy 27:35',               # ki23_5.tsv 6542
+        'H5262 Numbers 28:37',                   # ki23_5.tsv 5085
+        'H5311 Isaiah 3:30',                     # ki23_5.tsv 6550
+        'H5341 Psalm 60:20',                     # ki23_5.tsv 6565
+        'H5369 2 Samuel 2:37',                   # ki23_5.tsv 6574
+        'H5650 Jonah 14:25',                     # ki23_5.tsv 6639
+        'H5656 2 Chronicles 31:23',              # ki23_5.tsv 5081
+        'H5656 2 Chronicles 31:35',              # ki23_5.tsv 5081
+        'H5704 Genesis 32:35',                   # ki23_5.tsv 5181
+        'H5750 Isaiah 4:18',                     # ki23_5.tsv 5201
+        'H5766 Psalm 125:16',                    # ki23_5.tsv 6651
+        'H5769 Leviticus 10:31',                 # ki23_5.tsv 6659
+        'H5769 Leviticus 10:34',                 # ki23_5.tsv 6658
+        'H6113 2 Samuel 24:27',                  # ki23_5.tsv 6744
+        'H6213 2 Kings 24:22',                   # ki23_5.tsv 6758
+        'H6213 2 Kings 24:23',                   # ki23_5.tsv 6757
+        'H6213 2 Kings 8:66',                    # ki23_5.tsv 6751
+        'H6258 Genesis 20:23',                   # ki23_5.tsv 6774
+        'H6437 Nah 47:3',                        # ki23_5.tsv 6795
+        'H6440 Job 25:7',                        # ki23_5.tsv 5121
+        'H6666 Isaiah 45:28',                    # ki23_5.tsv 6854
+        'H6666 Job 37:28',                       # ki23_5.tsv 6858
+        'H6923 Mic 17:3',                        # ki23_5.tsv 6884
+        'H6925 Ezra 5:23',                       # ki23_5.tsv 6886
+        'H6965 1 Samuel 24:42',                  # ki23_5.tsv 6902
+        'H7138 2 Samuel 19:48',                  # ki23_5.tsv 6938
+        'H7458 Genesis 47:56',                   # ki23_5.tsv 6995
+        'H7458 Genesis 47:57',                   # ki23_5.tsv 6994
+        'H7534 Exodus 11:34',                    # ki23_5.tsv 7007
+        'H7650 2 Chronicles 5:15',               # ki23_5.tsv 7031
+        'H7650 Amos 8:17',                       # ki23_5.tsv 7028
+        'H7666 Genesis 42:56',                   # ki23_5.tsv 7040
+        'H7725 Jeremiah 20:27',                  # ki23_5.tsv 7047
+        'H7760 1 Kings 19:28',                   # ki23_5.tsv 7058
+        'H7760 2 Kings 21:47',                   # ki23_5.tsv 7059
+        'H7925 1 Samuel 19:26',                  # ki23_5.tsv 7083
+        'H8110 Numbers 24:64',                   # ki23_5.tsv 7138
+        'H8111 2 Kings 7:24',                    # ki23_5.tsv 7140
+        'H8111 2 Kings 7:28',                    # ki23_5.tsv 7139
+        'H8478 Exodus 22:37',                    # ki23_5.tsv 7196
+        'H8478 Malachi 3:31',                    # ki23_5.tsv 7201
+        'H8628 Jeremiah 3:37',                   # ki23_5.tsv 7234
+        'H8668 Psalm 51:81',                     # ki23_5.tsv 7239
+    }
+
+    # F241-KI16.7 (ki16_7.tsv, a két lap ismert helyei): két nem létező hivatkozás javítva, a kivételük tárgytalan
+    KI167_KIVETT = {'H2403 Job 14:23',               # Job 13:23; Job 14:23; → Job 13:23 (twice in verse);
+                    'H7121 1 Kings 19:26'}           # 1 Kings 19:26 → 1 Kings 1:9, 26
+
+    # F241-KI23.26 (a ketlap lánc naplója, ketlap-00067, 00069, 00070): a név szerint nyitott hely javítva, a listában
+    # történeti sorként marad
+    KETLAP_NYITOTT = {'H3947 Genesis 16:21'}         # Genesis 16:21 → Genesis 14:21
+    KETLAP_KIVETT = {'H9003 Judges 8:57'}            # Judges 8:57 → Judges 9:57 (ketlap-00090, 00091)
+
     def test_nulla_hiba_egy_nyitott(self):
         # KI16-K: a 198 besorolatlan kivételsor nem nulláz, a 201 találat a fő értékben marad; más hiba nincs
+        # KI23.9: 200 régi (a H1004 kijavítva) és 74 név szerint nyitott hely a fő értékben: ott a kivett javítósor volt téves
         nyers = FS.ok_bdb_konyvfeloldas(GYOKER)
         self.assertEqual(FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS'), set())
         fo, kivett, _ = FS.kivetel_szetvalaszt(nyers, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
-        self.assertEqual((fo, len(kivett)), ([], 201))
-        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), ['H5462 Eccl 12:14'])
+
+        def lista(nev):
+            sorok = [s for s in FS.tsv(os.path.join(GYOKER, 'naplok', 'BEOLVASZTAS', 'bdb_pr', nev)) if not s[0].startswith('#')]
+            return [dict(zip(sorok[0], s)) for s in sorok[1:]]
+        nyitott = lista('nyitott_konyvfeloldas.tsv')
+        kulcsok = {r['kulcs'] for r in nyitott}
+        self.assertLessEqual(self.KI235_NYITOTT | self.KETLAP_NYITOTT, kulcsok)
+        self.assertEqual(self.KI235_NYITOTT & self.KETLAP_NYITOTT, set())
+        self.assertEqual((len(self.KI235_NYITOTT), len(self.KI235_KIVETT)), (20, 89))
+        self.assertEqual((self.KI235_NYITOTT | self.KETLAP_NYITOTT | self.KI235_KIVETT | self.KI167_KIVETT | self.KETLAP_KIVETT) & set(nyers), set())
+        self.assertEqual(self.KI235_KIVETT & self.KI167_KIVETT, set())
+        self.assertEqual((self.KI235_KIVETT | self.KI167_KIVETT) & self.KETLAP_KIVETT, set())
+        self.assertLessEqual(self.KI235_KIVETT | self.KI167_KIVETT | self.KETLAP_KIVETT, FS.kivetelek(GYOKER, 'BDB-KONYVFELOLDAS', igazolt=False))
+        self.assertEqual((sorted(fo), len(kivett), len(nyitott)),
+                         (sorted(r['kulcs'] for r in nyitott if r['kulcs'] not in self.KI235_NYITOTT | self.KETLAP_NYITOTT), 200 - 89 - 2 - 1, 74))
+        itelet = {(r['strong'], r['kulcs'], r['hibas_alak'], r['javitott_alak'], r['ok']) for r in lista('javitotabla_besorolas.tsv')
+                  if r['osztaly'] == 'nyitott'}
+        for r in nyitott:       # mindegyik mögött soronkénti ítélet áll
+            self.assertIn((r['strong'], r['szakasz'], r['hibas_alak'], r['javitott_alak'], r['ok']), itelet)
+        # F241-KI23.5 (ki23_5.tsv 6613, IG2 H5462: SEFARIA_BDB és MACULA_HEBER): a DT1166 óta nyitott „Préd 12:14” a
+        # magyar szövegben „Préd 12:4”, ezért a kulcs elavult, a nyitott sorban nem szerepel (`KONYVFELOLDAS_NYITOTT`)
+        self.assertEqual(FS.nyitott_bdb_konyvfeloldas(GYOKER), [])
+        self.assertNotIn('H5462 Eccl 12:14', nyers)
+        h5462 = [t for (st, _sz), t in FS.bdb_hu(GYOKER).items() if st == 'H5462']
+        self.assertEqual((sum('Préd 12:14' in t for t in h5462), any('Préd 12:4' in t for t in h5462)), (0, True))
         self.assertIn('BDB-KONYVFELOLDAS', FS.NYITOTT)
 
 
@@ -445,11 +701,12 @@ class OcrItteletTeszt(unittest.TestCase):
                   'G0918 sz2: ismeretlen טלמי'):
             self.assertNotIn(k, ki)
         self.assertEqual([t for t in ki if ': ismeretlen ' in t], [])
-        # T4: a normalizáló `heber_sorrend` lépése megfordítja a nyers sorrendű futamot (G2476 sz6), a B78 a pontokkal határosat
-        # (G1909 sz41); a `futam` részmérés ezért már egyiket sem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket
-        self.assertNotIn('G2476 sz6: futam נצב עמד קום', ki)
+        # T4: a forrásszövegben a héber futam sorrendje javított (G1909 sz41; a Thayer-csere, F241-KI23.4), ezért a `futam`
+        # részmérés nem látja, az ítélettábla pedig a T4 utáni Macula-egyezéseket. Négy hely név szerint nyitott, mert a vak
+        # ítélet az új sorrendet nem tartotta jobbnak (naplok/BEOLVASZTAS/thayer/nyitott_nev_szerint.tsv).
         self.assertNotIn('G1909 sz41: futam פ על ברית כרת', ki)
-        self.assertEqual(ki, [])
+        self.assertEqual(sorted(t.split(':')[0] for t in ki), ['G2476 sz6', 'G3056 sz17',
+                                                               'G5579 sz2'])
         self.assertEqual(FS.thayer_ocr_itelet(GYOKER)['G1909|sz44|משל על'], ('nem_hiba', 'normalizalt_sorrend'))
         self.assertEqual(FS.nyitott_thayer_forras_ocr(GYOKER), ['G3474 sz2: ismeretlen מורום'])
 

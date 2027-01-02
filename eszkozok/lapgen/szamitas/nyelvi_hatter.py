@@ -182,7 +182,7 @@ def _nyelv_sorok(sorok):
     return tuple(ki)
 
 
-def _rokon(f, motivum, gerinc):
+def _rokon(f, motivum, gerinc):  # ok: DT645
     vh = nyelvi_hatter_be.b38_visszhang(f.b, motivum)
     lanc = _lanc_szavak(f, motivum)
     if not vh.van_forditas or not lanc:

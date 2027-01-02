@@ -172,6 +172,8 @@ def _forrastabla(korny, elozo):
             for lk in _bemenet_licencei(korny.b, f.b_id):
                 fedett.setdefault(lk, set()).add(f.licenc)
         for k in irodalom_be.kulso_forrasok(korny.b, korny.motivum, olvasasok) + szarm_kulsok:
+            if k.kulcs.ertek == konfig.FORRAS_VULGATA and rend.szulo(azonosito) in konfig.VULGATA_NELKULI_SZAKASZOK:
+                continue
             hozzaad(k.csoport, k.rend, ForrasNev.IROD_KULSO, k.kulcs, k, azonosito)
             fedett.setdefault(konfig.IROD_KULSO_LICENC[k.kulcs.ertek], set()).add(k.licenc)
     def sajat(fs):

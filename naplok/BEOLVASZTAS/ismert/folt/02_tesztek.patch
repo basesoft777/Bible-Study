@@ -1,0 +1,299 @@
+diff --git a/eszkozok/lapgen/tesztek/teszt_dontes.py b/eszkozok/lapgen/tesztek/teszt_dontes.py
+index 4c65cfda1..6434afffc 100644
+--- a/eszkozok/lapgen/tesztek/teszt_dontes.py
++++ b/eszkozok/lapgen/tesztek/teszt_dontes.py
+@@ -57,7 +57,13 @@ class Szamok(unittest.TestCase):
+         # Zsolt 90:3, 104:2); a jóváhagyott javítás mért következménye (naplok/F273_jelentes.md,
+         # F241-K15), nem a mai kimenet másolata. 5 csoport-ok: a K3 (DT-F241zzk) a 98-as címkéről saját címkére tette a
+         # „lánc szava nélkül” összesítő sorokat (611 vers; a csoportösszeg változatlanul 1542).
+-        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 27))
++        # 29 egyenként-ok: a „föld gyásza” öt verse egy ok helyett háromba kerül, a 242 vers nem változik. A KI16.7 kettéosztotta
++        # (megnevezett bűn nélkül: Jer 14:2, Jóel 1:10; a lánc szava nélkül: Jer 12:11, Ámós 1:2), a nyolcadik beírás 8. pontja saját
++        # okot adott a Hós 10:5-nek (a szerkesztő, 2026-12-27).
++        self.assertEqual((len(v.csoport_okok), len(v.egyen_okok)), (5, 29))
++        gyasz = {'Jer 14:2', 'Jóel 1:10', 'Jer 12:11', 'Ámós 1:2', 'Hós 10:5'}
++        self.assertEqual(sorted([x.kod for x in o.versek] for o in v.egyen_okok if gyasz & {x.kod for x in o.versek}),
++                         [['Hós 10:5'], ['Jer 12:11', 'Ámós 1:2'], ['Jer 14:2', 'Jóel 1:10']])
+ 
+     def test_gk09_a_kapu_a_modellen_fut(self):
+         """GK-09: a számegyezés-kapu a lapmodell számait veti össze: az elrontott modell BUKÁS, kiírt szöveg
+diff --git a/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py b/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py
+index 509237399..01e4eb8a6 100644
+--- a/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py
++++ b/eszkozok/lapgen/tesztek/teszt_dontesi_ut.py
+@@ -210,6 +210,9 @@ class Lap(unittest.TestCase):
+             # a mai jóváhagyott d11.targy alak (zárójel nélkül, új mondat a mutatóval)
+             self.assertIn('[Mi tartozik ide, és mi nem](#%s)' % KRITERIUM_HORGONY.kod, mondat)
+             self.assertIn('A keresés %s terjedt ki' % varhato[azonosito], mondat)
++            # a tematikus keresőszavak csak ott, ahol a névtáblában soruk van (F241-KI23.26, 5. pont)
++            self.assertEqual('terjedt ki, továbbá három tematikus szóra: a gonoszság, a gyász és az eskü-átok szavára.' in mondat,
++                             azonosito == 'HAMART-001')
+             self.assertIn('A szavakat az 1.2., a kizárás okait az 1.3., a megmaradt helyeket az 1.4. pont', mondat)
+             modell = kozos.lap_keszit(azonosito)   # a számok a modellből: a lánc szavai és a csoportok
+             self.assertTrue(modell.nezetek)
+diff --git a/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
+new file mode 100644
+index 000000000..dbcaf8445
+--- /dev/null
++++ b/eszkozok/lapgen/tesztek/teszt_f241_ki23_26_ismert.py
+@@ -0,0 +1,94 @@
++"""F241-KI23.26, a nyolcadik beírás (`naplok/BEOLVASZTAS/ismert/`): a szerkesztő elfogadott mondatai és számai, a kész lap generálása
++nélkül, a számítás és a sablontábla szintjén.
++
++Futtatás: python eszkozok/lapgen/tesztek/futtat.py f241_ki23_26_ismert
++"""
++import sys
++import unittest
++
++import kozos
++from lapgen import bemenet, fo
++from lapgen.bemenet import gerinc as gerinc_be
++from lapgen.szamitas import dontesi_ut, lxx, szotari_nave
++from lapgen.szamitas import szocikkek as SZ
++from lapgen.szoveg import MotivumId, kiiras
++
++if hasattr(sys.stdout, 'reconfigure'):
++    sys.stdout.reconfigure(encoding='utf-8')
++if hasattr(sys.stderr, 'reconfigure'):
++    sys.stderr.reconfigure(encoding='utf-8')
++
++HAMART, ISTENTISZT = MotivumId('HAMART-001'), MotivumId('ISTENTISZT-001')
++
++
++def _sz(lathato):
++    return kiiras(lathato).szoveg
++
++
++class Ismert(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.b = bemenet.Bemenet(kozos.GYOKER)
++        cls.ny = bemenet.nyelv(cls.b)
++
++    def _korny(self, motivum):
++        return fo.Kornyezet(self.b, motivum, fo.Mod.MUNKA)
++
++    def _okok(self, motivum):
++        """{az ok címkéje: versszám} a Döntési út modelljéből (ugyanaz, amelyből a melléklet ír); a kapu futtatva."""
++        v = dontesi_ut.kapu(dontesi_ut.szamit(self._korny(motivum))).vizsgalat
++        return v, {_sz(o.ok): (o.versszam, [h.kod for h in o.versek]) for o in v.egyen_okok}
++
++    def test_7_8_a_ket_kizart_vers_csoportja(self):
++        """Hós 10:5: saját ok; Jel 12:16: a tematikus párhuzamok közt; az összegek egyeznek."""
++        v, okok = self._okok(HAMART)
++        self.assertEqual(okok['bálvány miatti gyász, nem a föld gyásza'], (1, ['Hós 10:5']))
++        self.assertIn('Jel 12:16', okok['csak tematikus párhuzam, lexikai kapcsolat nélkül'][1])
++        self.assertNotIn('Jel 12:16', okok['egy másik motívum tárgya'][1])
++        self.assertEqual(okok['az öröklött bűnösség kérdése, amelyet ez a vizsgálat nem dönt el'], (2, ['Ef 2:1', 'Ef 2:3']))
++        self.assertEqual(sum(n for n, _v in okok.values()), v.egyen)
++        self.assertEqual(v.csoport + v.egyen + v.bent + v.nyitva, v.osszes)
++
++    def test_13_a_nevadas_ket_verse_es_a_negy_elozmeny(self):
++        v, okok = self._okok(ISTENTISZT)
++        self.assertEqual(okok['névadás'], (2, ['1Móz 25:25', '1Móz 25:26']))
++        self.assertEqual(okok['a névadás előzménye'], (4, ['1Móz 25:%d' % n for n in (21, 22, 23, 24)]))
++        self.assertEqual(sum(n for n, _v in okok.values()), v.egyen)
++        self.assertEqual(v.csoport + v.egyen + v.bent + v.nyitva, v.osszes)
++
++    def test_3_a_husz_sor_gorog_szava_nem_vizsgalt_szo(self):
++        """A „nem az itt vizsgált újszövetségi szavak egyike” minden sorára igaz: a megfelelő egyik vizsgált szó és családja sem."""
++        f = SZ.forrasok(self.b, HAMART)
++        m = lxx.osszevetes(f)
++        sorok = [s for s in m.sorok if s.itelet is lxx.Itelet.NINCS_PAR]
++        self.assertEqual((len(sorok), m.szamlalo.nincs_par), (20, 20))
++        vizsgalt = {_sz(f.szo(st).alak) for st in SZ.motivum_szavai(f.sorok) if not st.heber}
++        self.assertEqual(len(vizsgalt), 5)
++        for s in sorok:
++            self.assertIsNotNone(s.gorog.lemma, s.vers.kod)
++            self.assertNotIn(_sz(s.gorog.lemma), vizsgalt, s.vers.kod)
++
++    def test_11_a_ketszer_allo_romlas_ige_mindket_jelentese(self):
++        k = next(k for r in SZ.szamit(self._korny(HAMART)).nyelvek for k in r.kartyak if k.strong.kod == 'H7843')
++        jelek = [c for c in k.helyein if '1Móz 6:12' in {v.kod for v in c.versek}]
++        self.assertEqual(len(jelek), 1)
++        self.assertEqual(len(jelek[0].nevek), 2)
++
++    def test_12_az_altetel_kimarad_a_tema_marad(self):
++        m = szotari_nave.szamit(SZ.forrasok(self.b, HAMART), HAMART)
++        t = next(t for t in m.temak if _sz(t.nev.angol) == 'ANTEDILUVIANS')
++        self.assertEqual([_sz(a.nev.angol) for a in t.altetelek], ['Destruction of', 'Wickedness of'])
++        self.assertEqual(len(t.motivumversek), 4)
++
++    def test_15_a_kapcsolodo_szocikkek_csak_cim_elott(self):
++        self.assertIn('— kapcsolódó szócikkek: {reszek', self.ny.s.sor('s4.p3.sor.cikkek').mondat)
++        self.assertNotIn('kapcsolódó szócikkek', self.ny.s.sor('s4.p3.sor').mondat)
++
++    def test_19_a_szakasz_ket_cimkeje(self):
++        g = gerinc_be.gerinc(self.b)
++        self.assertEqual(g.cimke('BDB', 'H0423', ('BDB472', '-/3/-')).ertek, 'átok (Istentől vagy emberektől)')
++        self.assertEqual(g.cimke('BDB', 'H6975', ('BDB7382', '-/1/-')).ertek, 'tövisbokor')
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/eszkozok/lapgen/tesztek/teszt_f270_f.py b/eszkozok/lapgen/tesztek/teszt_f270_f.py
+index a81b062e9..1f83a1dba 100644
+--- a/eszkozok/lapgen/tesztek/teszt_f270_f.py
++++ b/eszkozok/lapgen/tesztek/teszt_f270_f.py
+@@ -52,9 +52,11 @@ class A_Szabaly(unittest.TestCase):
+         f = _forrasok([_sor('1Móz 4:11', 'H0779'), _sor('1Móz 4:11', 'H0127'), _sor('1Móz 3:17', 'H0127')], lambda v, s: 1)
+         self.assertEqual(_kodok(f, 'H0779'), ['1Móz 4:11', '1Móz 3:17'])
+ 
+-    def test_gorog_szo_a_mai_szabaly(self):
+-        f = _forrasok([_sor('Mt 24:37-38', 'G3957'), _sor('Mt 5:1', 'G0001')], lambda v, s: 1)
+-        self.assertEqual(_kodok(f, 'G3957'), ['Mt 24:37', 'Mt 24:38'])
++    def test_gorog_szo_a_sajat_sora_minden_verse_es_a_masik_sor_ahol_all(self):
++        """F241-KI23.26: a görög szó a másik szó sorában is számít, ha a versben áll; a saját sora minden verse marad."""
++        f = _forrasok([_sor('Mt 24:37-38', 'G3957'), _sor('Mt 5:1', 'G0001'), _sor('Mt 5:2', 'G0001')],
++                      lambda v, s: 1 if v == 'Mt 5:2' else 0)
++        self.assertEqual(_kodok(f, 'G3957'), ['Mt 24:37', 'Mt 24:38', 'Mt 5:2'])
+ 
+ 
+ class B_ValodiAdat(unittest.TestCase):
+@@ -70,6 +72,16 @@ class B_ValodiAdat(unittest.TestCase):
+         self.assertNotIn('1Móz 4:10', kodok)
+         self.assertEqual(len(kodok), 6)
+ 
++    def test_a_katara_a_gal_3_13_ban_is_all(self):
++        """F241-KI23.26: a κατάρα a TAGNT szerint a Gal 3:13-ban is áll (az ἐπικατάρατος sora): két hely; a többi görög szó marad."""
++        f = SZ.forrasok(self.b, MotivumId('HAMART-001'))
++        self.assertEqual({st.kod: f.szo_helyei(st) for st in SZ.motivum_szavai(f.sorok) if not st.heber},
++                         {'G1311': 1, 'G1944': 1, 'G2671': 2, 'G5351': 1, 'G5356': 1})
++        self.assertIn('Gal 3:13', _kodok(f, 'G2671'))
++        v = SZ._versenkenti(f, SZ.Nyelv.GOROG, tuple(s for s in SZ.motivum_szavai(f.sorok) if not s.heber))
++        s = next(s for s in v.szavak if s.szo.strong.kod == 'G2671')
++        self.assertEqual((s.helyek, s.egy + s.tobb), (2, 2))     # mindkét helyhez van jelentés (UBS_DNTG): egy sem „nem rendel”
++
+     def test_teremt_szo_valtozatlan(self):
+         f = SZ.forrasok(self.b, MotivumId('TEREMT-001'))
+         self.assertEqual(len(f.szo_versei(Strong('H8415'))), 35)   # F241-K10 előtt is 35
+diff --git a/eszkozok/lapgen/tesztek/teszt_f280_g1.py b/eszkozok/lapgen/tesztek/teszt_f280_g1.py
+index 82e74bb56..e73432e45 100644
+--- a/eszkozok/lapgen/tesztek/teszt_f280_g1.py
++++ b/eszkozok/lapgen/tesztek/teszt_f280_g1.py
+@@ -275,8 +275,10 @@ class D23_Mondatok(unittest.TestCase):
+ 
+     def test_m1_nincs_par_ag_is(self):
+         t = self._m1(3, 4, van_par=False)
+-        # F241-KI16.7 ÚSZ-ONOMA (a szerkesztő, 2026-12-21): a mondat az itt vizsgált szavakra szűkül
+-        self.assertIn('a motívum 3 helyén, 4 ószövetségi versében áll; az itt vizsgált újszövetségi szavak között nincs párja', t)
++        # F241-KI23.26 (a szerkesztő, 2026-12-27; a 2026-12-21-i ÚSZ-ONOMA mondat helyett): a szótári kapcsolatot nem tagadja
++        self.assertIn('a motívum 3 helyén, 4 ószövetségi versében áll; a görög fordítás alapján az itt vizsgált újszövetségi '
++                      'szavak között nem mutatható ki párja. ', t)
++        self.assertNotIn('egyezés nem várható', t)
+ 
+     def _p13_teljes(self, hely, osszes, merheto=False):
+         m = types.SimpleNamespace(merheto=(), hely_szam=hely, osszes_hely=osszes, csaladok=(), tobbi=0,
+diff --git a/eszkozok/lapgen/tesztek/teszt_kartya.py b/eszkozok/lapgen/tesztek/teszt_kartya.py
+index 7667c3364..5cd78c333 100644
+--- a/eszkozok/lapgen/tesztek/teszt_kartya.py
++++ b/eszkozok/lapgen/tesztek/teszt_kartya.py
+@@ -146,6 +146,24 @@ class SzegmentaltIdezet(unittest.TestCase):
+         self.assertEqual((resz, csonk), ('bűn állapota, a bűn vétke 1Móz 18:20', K.CSONK_SZOKOZZEL))
+         self.assertIn(resz, '2. a bűn állapota, a bűn vétke 1Móz 18:20; 50:17')
+ 
++    def test_a_vazlatsor_szo_kozben_nem_vag(self):
++        """F241-KI23.26: a H7121 Niph'al alaksora a „נִקְרֵאתִי” közben vágott, és a csonka szó átírása „nikrét” lett."""
++        szoveg = "a" * 40 + ' ' + 'b' * 45 + ' נִקְרֵאתִי Eszt 4:11 és máshol'
++        resz, csonk = K.elso_tagmondat(szoveg, csonkit_jel=True)
++        self.assertEqual((resz, csonk), ("a" * 40 + ' ' + 'b' * 45, K.CSONK_TAPADT))
++        hatar = 'c' * 44 + ' ' + 'd' * 45                       # pont 90 jel, utána szóköz: a teljes szó marad
++        self.assertEqual(K.elso_tagmondat(hatar + ' vége', csonkit_jel=True), (hatar, K.CSONK_TAPADT))
++        self.assertEqual(K.elso_tagmondat('e' * 95, csonkit_jel=True), ('e' * 90, K.CSONK_TAPADT))    # szóköz nélkül a régi vágás
++        self.assertEqual(K.elso_tagmondat('f' * 60 + ', ' + 'g' * 40, csonkit_jel=True)[0], 'f' * 60)
++
++    def test_mas_igetorzs(self):
++        """1Móz 6:12 (F241-KI23.26): a Niph'al és a Hiph'il 2 más igetörzs; a fej, a tagolatlan és a más szócikk nem."""
++        h2 = ('BDB8615', "Hiph'il/2/-")
++        self.assertTrue(K.mas_igetorzs(('BDB8615', "Niph'al/-/-"), h2))
++        for sor_k in (('BDB8615', "Hiph'il/1/-"), ('BDB8615', "Hiph'il.A/1/-"), ('BDB8615', 'fej'), ('BDB8615', '-/1/-'),
++                      ('BDB1', "Niph'al/-/-")):
++            self.assertFalse(K.mas_igetorzs(sor_k, h2), sor_k)
++
+     def test_a_belso_szamlalo_az_irajellel_torlodik(self):
+         bek = K.Bekezdes([K.Keret(K.FEJ_KERET), _jelolt('H7451. ra \' I. רַע‎_226 melléknév')])
+         bek.kesz = True
+@@ -364,7 +382,7 @@ class Arnyekmondat(unittest.TestCase):
+             ar = '.arami' if arami else ''
+             k = KL._fejcim_keretek(7, arami, 'H0001', 1, 2, True)
+             self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim%s.eleje' % ar, szam=7))
+-            self.assertEqual(k[1].kesz, s('s4.p2.app.fejcim%s.vege' % ar, strong=st, i=1, n=2))
++            self.assertEqual(k[1].kesz, s('s4.p2.app.fejcim%s.vege' % ar, i=1, n=2, **({} if arami else {'strong': st})))
+             k = KL._fejcim_keretek(7, arami, 'H0001', 1, 2, False)
+             self.assertEqual(k[0].kesz, s('s4.p2.app.fejcim.ures' + ar, szam=7, strong=st, i=1, n=2))
+ 
+diff --git a/eszkozok/lapgen/tesztek/teszt_regresszio.py b/eszkozok/lapgen/tesztek/teszt_regresszio.py
+index 9d74dc4ae..39736cab8 100644
+--- a/eszkozok/lapgen/tesztek/teszt_regresszio.py
++++ b/eszkozok/lapgen/tesztek/teszt_regresszio.py
+@@ -598,12 +598,12 @@ class SzamlaloMondatok(unittest.TestCase):
+         """#90/#92/#93: a pár nélküli tag a keret végén (vesszővel), a két külön eset egy mondatban."""
+         import kozos
+         szoveg = ('*Összesen: 7 egyező, 6 azonos szócsaládba tartozó és 1 eltérő eset, továbbá 20 eset, ahol a görög '
+-                  'szó a motívum újszövetségi helyein nem fordul elő. A megfelelő 13 esetben nincs megállapítva, 1 '
++                  'szó nem tartozik az itt vizsgált újszövetségi szavak közé. A megfelelő 13 esetben nincs megállapítva, 1 '
+                   'esetben pedig a versszámozás eltérése miatt nincs párosítás.*')
+         self.assertEqual(R._lxx_osszesites(kozos.GYOKER, szoveg),
+                          {'egyező': 7, 'ugyanaz a szócsalád': 6, 'eltérő': 1, 'pár nélkül': 20, 'LXX-minusz': 0,
+                           'függőben': 13, 'számozás miatt': 1})
+-        csak = ('*Összesen: 2 eset, ahol a görög szó a motívum újszövetségi helyein nem fordul elő. A versszámozás '
++        csak = ('*Összesen: 2 eset, ahol a görög szó nem tartozik az itt vizsgált újszövetségi szavak közé. A versszámozás '
+                 'eltérése miatt 4 esetben nincs párosítás.*')
+         self.assertEqual(R._lxx_osszesites(kozos.GYOKER, csak),
+                          {'egyező': 0, 'ugyanaz a szócsalád': 0, 'eltérő': 0, 'pár nélkül': 2, 'LXX-minusz': 0,
+diff --git a/eszkozok/lapgen/tesztek/teszt_szocikkek.py b/eszkozok/lapgen/tesztek/teszt_szocikkek.py
+index 3459ee53a..1f5a912f4 100644
+--- a/eszkozok/lapgen/tesztek/teszt_szocikkek.py
++++ b/eszkozok/lapgen/tesztek/teszt_szocikkek.py
+@@ -40,12 +40,12 @@ def szoveg(lathato):
+ 
+ 
+ def szo_a_soron(b, sor, strong):
+-    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy héber szónál
+-    a sor valamelyik versében a TAHOT szerint áll."""
++    """Saját számlálás a K10-szabállyal (F241 D19): a sor számít, ha a `strongok`-jában a szó áll, vagy a sor valamelyik
++    versében a TAHOT, görög szónál a TAGNT szerint áll (F241-KI23.26; a görög ág tételesen: `test_a_gorog_ag_helyei`)."""
+     if strong in sor.strongok:
+         return True
+     kiejtes = szavak_be.kiejtes(b)
+-    return strong.heber and any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
++    return any(kiejtes.token_szam(v, strong) > 0 for v in bemenet.b07_karoli(b).versek(sor.igehely))
+ 
+ 
+ class Vaz(unittest.TestCase):
+@@ -80,6 +80,21 @@ class Vaz(unittest.TestCase):
+             for sor in m.attekintes:
+                 self.assertEqual(sor.helyek, sum(1 for s in sorok if szo_a_soron(b, s, sor.szo.strong)))
+ 
++    def test_a_gorog_ag_helyei(self):
++        """A görög szó más kulcsszó sorában, tételesen a TAGNT-ből: a két mintalapon egyetlen ilyen hely van, a κατάρα a
++        Gal 3:13-ban (kétszer), az ἐπικατάρατος sorában; ezért a κατάρα helyeinek száma 1 helyett 2 (F241-KI23.26, 16. sor)."""
++        ki = []
++        for azonosito in kozos.MINTALAPOK:
++            m, b = modell(azonosito)
++            kiejtes, karoli = szavak_be.kiejtes(b), bemenet.b07_karoli(b)
++            for szo in (x.szo.strong for x in m.attekintes if not x.szo.strong.heber):
++                for s in bemenet.b03_elofordulasok(b, MotivumId(azonosito)):
++                    if szo not in s.strongok:
++                        ki += [(azonosito, szo.kod, s.igehely.kod, [t.kod for t in s.strongok], v.kod, kiejtes.token_szam(v, szo))
++                               for v in karoli.versek(s.igehely) if kiejtes.token_szam(v, szo)]
++        self.assertEqual(ki, [('HAMART-001', 'G2671', 'Gal 3:13-14', ['G1944'], 'Gal 3:13', 2)])
++        self.assertEqual([x.helyek for x in modell('HAMART-001')[0].attekintes if x.szo.strong.kod == 'G2671'], [2])
++
+ 
+ class Glossza(unittest.TestCase):
+     def test_gk16_egy_glossza_ut(self):
+diff --git a/eszkozok/lapgen/tesztek/teszt_szotari_nave.py b/eszkozok/lapgen/tesztek/teszt_szotari_nave.py
+index 58b15da69..dc7a5cfaa 100644
+--- a/eszkozok/lapgen/tesztek/teszt_szotari_nave.py
++++ b/eszkozok/lapgen/tesztek/teszt_szotari_nave.py
+@@ -130,6 +130,9 @@ class ALapon(unittest.TestCase):
+         # az elvárt szöveg a jóváhagyott sablontáblából (`s4.p12.nev`, `s4.p12.tema`; D56), nem a generált lapról
+         nev = kozos.sablon_mondat('s4.p12.nev').format(angol='CURSE', magyar='átok')
+         self.assertEqual(nev, '<span title="angol eredeti: CURSE">átok</span>')
++        # az altétel döntése (F241-KI23.26, 12. pont): az „Arts of” sora kimarad, a téma versei és a többi altétel marad
++        self.assertFalse(any('Arts of' in s for s in sorok))
++        self.assertTrue(any('ANTEDILUVIANS' in s and '1Móz 6:17' in s for s in sorok))
+         tema = kozos.sablon_mondat('s4.p12.tema').split('{versek')[0]
+         self.assertIn(tema.format(nev=nev, mv=7, tv=51, szazalek='13,7'), sorok[6])
+         self.assertTrue(any('title="angol eredeti: Of Cain, to be “a fugitive and vagabond,”"' in s for s in sorok))

@@ -23,8 +23,11 @@ UTVONAL_KIVETEL = {
     'bemenet/jegyzek.py': {'adat/lapgen_bemenetek.tsv'},
     'regresszio.py': {'adat/kapu_modok.tsv', 'naplok/F218_referencia.tsv', 'naplok/F218_elteres_engedely.tsv',
                       # a 8.2/1 független számlálói (S9b): a regresszió a táblákat szándékosan a generátor
-                      # jegyzékén kívül, saját olvasással számolja (a mérce nem a generátor kódjával mér)
+                      # jegyzékén kívül, saját olvasással számolja (a mérce nem a generátor kódjával mér);
+                      # a döntés nélküli versek számlálója a mérésfájlt is olvassa: az olvasás független a generátortól,
+                      # a döntöttség szabálya viszont közös (`lapgen/dontetlen.py`; F241-KI23.26, DT-F241dmg, dmk)
                       'adat/elofordulasok.tsv', 'adat/jeloltek.tsv', 'naplok/F123_teljesseg_%s_blokkok.tsv',
+                      'naplok/F123_teljesseg_%s.tsv',
                       'konkordancia/Konyv_normalizalo_tabla.tsv', 'konkordancia/TAHOT_kivonat.tsv',
                       'konkordancia/TSK_kereszthivatkozasok.tsv', 'konkordancia/Karoli_versmegfeleltetes.tsv',
                       'konkordancia/Karoli_KH_javitott.tsv',
@@ -32,7 +35,10 @@ UTVONAL_KIVETEL = {
                       'konkordancia/LXX_OS', 'adat/lxx_dontesek.tsv',
                       # a számlálók mondatmintái (Z16): a lap szövegét a sablontábla mondataiból ismeri fel,
                       # a számot maga számolja
-                      'adat/lapgen_sablonok.tsv'},
+                      'adat/lapgen_sablonok.tsv',
+                      # a hash-őr ismert megszűnése (F241 KI23.9): a megszűnt bemenet, az utódja és a jegyzék, amely
+                      # igazolja, hogy a generátor a megszűnt fájlt már nem olvassa
+                      'adat/bdb_forras_javitas.tsv', 'adat/bdb_szakaszok.tsv', 'adat/lapgen_bemenetek.tsv'},
     # a mérce hash-őre (a regresszió része, a push előtti kapuban és a CI-ben): a generátor saját tábláinak előtagja
     'hash_or_kapu.py': {'adat/lapgen_', 'adat/kiadasok.tsv', 'adat/lap_javitasok.tsv'},
 }

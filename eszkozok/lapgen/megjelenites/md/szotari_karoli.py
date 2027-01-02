@@ -119,8 +119,9 @@ def _bevezeto(ny, szakasz, m, szo_iras, szo_nevelovel, pont):
     if m.kulcsok and len(m.kulcsok) == m.szavak_szama:   # minden szónak van kulcsszava: a „többi szó” mondata elmarad (DT-F280b, HF126)
         mondatok = [ny.s('s4.p14.modszer.mind', minimum=konfig.KAROLI_KULCS_MIN_SOR, nevek=nevek)]
     else:
-        mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama, n=len(m.kulcsok),
-                         nevek=nevek, szakasz=szakasz, pont=pont)]
+        pelda = (ny.s('s4.p14.rokon_pelda'),) if m.rokon_pelda else ()   # N149: elhagyható példa
+        mondatok = [ny.s('s4.p14.modszer', minimum=konfig.KAROLI_KULCS_MIN_SOR, osszes=m.szavak_szama,
+                         n=len(m.kulcsok), nevek=nevek, szakasz=szakasz, pont=pont, pelda=pelda)]
     # egy mennyiség, egy hely (az integrátor, 2026-12-01, 4.14 (A1)): a rejtett és a hamis párhuzam száma csak a
     # törzsben áll; a bevezető a hiányt mondja ki, és a hamis párhuzamnál a csak itt álló mögött-adatot adja
     if not m.rejtett:

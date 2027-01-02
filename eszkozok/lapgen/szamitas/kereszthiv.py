@@ -119,37 +119,31 @@ def _utalas(u):
     return KhUtalas(u.cel, u.gyujtemeny, u.szavazat)
 
 
-def _karoli_igazolja(b, forras, vers_kodok):
-    """A Károli-KH megerősített sorai (B43 + B72, a lap Károli-kereszthivatkozásainak bemenete) szerint a forráshelyről
-    (tartomány-célnál is) mutat utalás a sor verse(i) valamelyikére."""
-    utalasok, _elvetett = kh_be.b43_karoli_kh(b, forras)
-    return any(v in dontes_be.tartomany_versei(u.cel.kod) for u in utalasok for v in vers_kodok)
-
-
 def _vegyes_miert(a, b, vers_kodok):
     """A `TSK_KAROLI` és a `KAROLI` jelölés címkéje a ténylegesen igazoló gyűjteményt nevezi meg (F241-K29): mindkettő →
-    „TSK és Károli”, csak a TSK → a TSK-mondat (szavazattal), csak a Károli-KH → a Károli-mondat; egyik sem → a
-    forráshely nélküli alak (a forráshely nem igazolt, nem áll a cellában)."""
+    „TSK és Károli” (csak-Károli jelölésnél a Károli), csak a TSK → a TSK-mondat (szavazattal), csak a Károli-KH → a
+    Károli-mondat. Egyik sem: az ilyen sort a döntésnapló-réteg már kihagyta (`jelolt_kimarad`), ide nem juthat; a
+    kapu védőkorlát, hogy forráshely nélküli, hamis mondat ne készülhessen (F241-KI23.26)."""
     forras = a.forrasok[0]
-    kar = _karoli_igazolja(b, forras, vers_kodok)
-    tsk = kh_be.tsk_par_szavazatok(b, (forras,), vers_kodok)[0] if a.fajta is AjanlasFajta.TSK_KAROLI else ()
-    if a.fajta is AjanlasFajta.KAROLI:
-        return Miert(a.fajta, (forras,) if kar else (), a.cel, None, a.talalat, a.karoli_is)
-    if tsk and kar:
+    kar = kh_be.karoli_igazolja(b, forras, vers_kodok)
+    tsk = kh_be.tsk_par_szavazatok(b, (forras,), vers_kodok)[0]
+    if kar and (a.fajta is AjanlasFajta.KAROLI or tsk):
         return Miert(a.fajta, (forras,), a.cel, None, a.talalat, a.karoli_is)
     if tsk:
         return Miert(AjanlasFajta.TSK, (forras,), None, tsk, None, False, len(tsk) if len(tsk) > 1 else None)
     if kar:
         return Miert(AjanlasFajta.KAROLI, (forras,), None, None, None, False)
-    return Miert(a.fajta, (), a.cel, None, a.talalat, a.karoli_is)
+    raise KapuHiba('6.: a kereszthivatkozást egyik gyűjtemény sem igazolja: %s → %s (%s)'
+                   % (forras.kod, tuple(vers_kodok), a.fajta.value))
 
 
 def _forras_kapu(b, m, vers_kodok):
     """Gépi kapu (F241-K29): minden „… kereszthivatkozása innen: X” cella X-ét (minden forráshelyét) a címkében megnevezett
-    tábla igazolja, különben a generálás bukik."""
+    tábla igazolja, különben a generálás bukik. A TSK-cella „Károli is” jelölése legalább egy forráshelyen Károli-KH
+    igazolást kíván (F241-KI23.26)."""
     for f in m.forrasok:
         tsk = bool(kh_be.tsk_par_szavazatok(b, (f,), vers_kodok)[0])
-        kar = _karoli_igazolja(b, f, vers_kodok)
+        kar = kh_be.karoli_igazolja(b, f, vers_kodok)
         if m.fajta is AjanlasFajta.TSK_KAROLI:
             ok, tabla = tsk and kar, 'a TSK-táblában és a Károli-KH megerősített soraiban'
         elif m.fajta is AjanlasFajta.TSK:
@@ -160,18 +154,31 @@ def _forras_kapu(b, m, vers_kodok):
             continue
         adatallitas(ok, '6.', tabla, 'a cella forráshelye %s → %s, a címke: %s', f.kod, tuple(vers_kodok),
                     m.fajta.value)
+    if m.karoli_is:
+        adatallitas(any(kh_be.karoli_igazolja(b, f, vers_kodok) for f in m.forrasok), '6.',
+                    'a Károli-KH megerősített soraiban', 'a „Károli is” jelölés: %s → %s',
+                    tuple(f.kod for f in m.forrasok), tuple(vers_kodok))
 
 
 def ajanlas_miert(a, b=None, vers=None):
     """A cella modellje; a gépi kapu (`_forras_kapu`) minden forráshelyet a címkében megnevezett táblával vet össze.
-    `b`/`vers` nélkül a modell kapu nélküli."""
+    `b`/`vers` nélkül a modell kapu nélküli. Igazolatlan Károli-jelölésű, forráshely nélküli cella nem készül
+    (F241-KI23.26)."""
     if b is None or vers is None:
         return _ajanlas_miert(a, b, vers)
     vers_kodok = dontes_be.tartomany_versei(vers.kod)
-    if a.fajta in (AjanlasFajta.TSK_KAROLI, AjanlasFajta.KAROLI) and a.forrasok:
+    if a.fajta in (AjanlasFajta.TSK_KAROLI, AjanlasFajta.KAROLI):
+        if not a.forrasok:
+            raise KapuHiba('6.: Károli-jelölés forráshely nélkül (%s): nem igazolható' % vers.kod)
         m = _vegyes_miert(a, b, vers_kodok)
     else:
         m = _ajanlas_miert(a, b, vers)
+        if m.karoli_is:
+            kar = any(kh_be.karoli_igazolja(b, f, vers_kodok) for f in m.forrasok)
+            if kar and not any(kh_be.tsk_par_szavazatok(b, (f,), vers_kodok)[0] for f in m.forrasok):
+                m = Miert(AjanlasFajta.KAROLI, m.forrasok[:1], None, None, None, False)
+            elif not kar:
+                m = Miert(m.fajta, m.forrasok, m.cel, m.szavazatok, m.talalat, False, m.utalas_db)
     _forras_kapu(b, m, vers_kodok)
     return m
 

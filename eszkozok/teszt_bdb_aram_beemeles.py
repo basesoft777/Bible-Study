@@ -6,7 +6,9 @@ számait és az ütközés-mentességet, az utáni állapotban a 164 + 6 új sor
 (a régi tartalom prefixként egyezik: a `git show origin/main:<fájl>` változattal) ellenőrzi."""
 import sys
 import os
+import shutil
 import subprocess
+import tempfile
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -24,6 +26,45 @@ JELOLT = {'H0004', 'H3769', 'H5013'}
 def olvas_bajt(path):
     with open(path, 'rb') as f:
         return f.read()
+
+
+def teszt_m2_masolaton():
+    """Az --m2 a táblák ideiglenes másolatán: a mai állapotban nem áll meg, valódi eltérésnél megáll
+    és semmit nem ír. Az éles táblák bájtra változatlanok."""
+    eles = (B.TABLA, B.ALIAS)
+    elotte = [olvas_bajt(p) for p in eles]
+    with tempfile.TemporaryDirectory() as mappa:
+        tabla, alias = os.path.join(mappa, 'fo.tsv'), os.path.join(mappa, 'alias.tsv')
+        shutil.copyfile(eles[0], tabla)
+        shutil.copyfile(eles[1], alias)
+        B.TABLA, B.ALIAS = tabla, alias
+        try:
+            M.m2(TS)
+            assert olvas_bajt(tabla) == elotte[0]
+            utana = olvas_bajt(alias).decode('utf-8')
+            eredeti = elotte[1].decode('utf-8')
+            assert M.nem_f72_sorok(utana) == M.nem_f72_sorok(eredeti)
+            kulcsok = lambda s: [l.split('\t')[:6] for l in s.split('\n') if l]  # noqa: E731
+            assert kulcsok(utana) == kulcsok(eredeti)
+            # próbasértés: egy idegen (nem F72) sor címszava eltér az origin/main-től
+            sorok = eredeti.split('\n')
+            assert M.MARKER not in sorok[1]
+            mezok = sorok[1].split('\t')
+            mezok[4] += 'x'
+            sorok[1] = '\t'.join(mezok)
+            with open(alias, 'wb') as f:
+                f.write('\n'.join(sorok).encode('utf-8'))
+            rontott = olvas_bajt(alias)
+            try:
+                M.m2(TS)
+            except SystemExit as e:
+                assert 'origin/main' in str(e), e
+            else:
+                raise AssertionError('a valódi eltérésnél nem állt meg')
+            assert olvas_bajt(alias) == rontott and olvas_bajt(tabla) == elotte[0]
+        finally:
+            B.TABLA, B.ALIAS = eles
+    assert [olvas_bajt(p) for p in eles] == elotte, 'az éles tábla változott'
 
 
 def main():
@@ -73,7 +114,8 @@ def main():
     regi = subprocess.run(['git', 'show', 'origin/main:konkordancia/BDB_strong_alias_elvetett.tsv'], capture_output=True, cwd=B.GYOKER)
     if regi.returncode == 0:
         assert olvas_bajt(B.ELVETETT) == regi.stdout
-    print('beemelés utáni állapot rendben (164 alias, 6 pótlás, prefix-azonosság)')
+    teszt_m2_masolaton()
+    print('beemelés utáni állapot rendben (164 alias, 6 pótlás, prefix-azonosság, --m2 másolaton)')
 
 
 if __name__ == '__main__':

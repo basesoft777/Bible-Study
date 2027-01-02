@@ -1,0 +1,49 @@
+diff --git a/eszkozok/beolvaszto/README.md b/eszkozok/beolvaszto/README.md
+index fbe5eafb3..9f0760c28 100644
+--- a/eszkozok/beolvaszto/README.md
++++ b/eszkozok/beolvaszto/README.md
+@@ -33,7 +33,7 @@ Ami nem a tanúkapun ment át, hanem saját, visszavonható sornapló, a fejléc
+ 
+ Oszlopok: `tabla, kulcs, mezo, elofordulas, regi, uj, ok, tanuk, indok, proveniencia`; a végén elhagyható a `cella_hash` (elavulás-őr, lent) és a figyelmen kívül hagyott `okkod` oszlop, ebben a sorrendben, ezért az `--elutasitott` fájl javítás után közvetlenül beadható (ha a bemenetben volt `cella_hash`, a kimenetben is áll). A sor hash-e a `cella_hash` értéke, ennek híján a `proveniencia` `cella_sha1=<40 hexa>` tagja (a KI23.10 listái így hordozzák); ha a kettő eltér vagy az alak hibás, az hiba, a proveniencia pedig változatlanul megy a naplóba.
+ 
+-- `kulcs`: `oszlop=érték|oszlop=érték`, pontosan egy sorra illik. A `adat/forditasok.tsv` kulcsában kell a `szotar=BDB` vagy `szotar=Thayer`.
++- `kulcs`: `oszlop=érték|oszlop=érték`, pontosan egy sorra illik. A `adat/forditasok.tsv` kulcsában kell a `szotar=BDB`, `szotar=Thayer` vagy `szotar=TBESG` (a görög rövid jelentés; a család a STEPBible-é, ezért a TAHOT és a TAGNT nem tanú rá).
+ - `elofordulas`: `k/n`; a `regi` a cella akkori szövegében pontosan n-szer áll (átfedőn számolva), a k-adik cserélődik.
+ - Üres `regi`, `regi == uj`, tab és sortörés tilos; üres `uj` (törlés) szabad. A cserék sorban, egymásra épülnek.
+ - Ami már élő sor bármelyik lánc naplójában (azonos tábla, kulcs, mező, `regi`, `uj`), új beadásban megáll („már be van írva”), írás nélkül (az alaki sor kivétel, lent). Azonos szöveg több előfordulása egy fájlban adható be, később csak hosszabb környezettel. Visszavonás után a csere újra beadható. Az `--elutasitott` fájlból a javítás után csak egyszer kell beadni.
+diff --git a/eszkozok/beolvaszto/beolvaszt.py b/eszkozok/beolvaszto/beolvaszt.py
+index b54516445..bdfc19859 100644
+--- a/eszkozok/beolvaszto/beolvaszt.py
++++ b/eszkozok/beolvaszto/beolvaszt.py
+@@ -202,9 +202,10 @@ def tabla_csalad(tabla, kulcs):
+         raise Hiba('ismeretlen tábla: %s' % tabla)
+     if tabla == FORDITASOK:
+         d = kulcs_bont(kulcs) if isinstance(kulcs, str) else kulcs
+-        csalad = {'BDB': 'bdb', 'Thayer': 'thayer'}.get(d.get('szotar'))
++        # TBESG: a görög rövid jelentés cellái (F241-KI23.26); a STEPBible családja, ezért a TAHOT és a TAGNT nem független tanúja
++        csalad = {'BDB': 'bdb', 'Thayer': 'thayer', 'TBESG': 'stepbible'}.get(d.get('szotar'))
+         if not csalad:
+-            raise Hiba('a %s kulcsában `szotar=BDB` vagy `szotar=Thayer` kell: %r' % (tabla, kulcs))
++            raise Hiba('a %s kulcsában `szotar=BDB`, `szotar=Thayer` vagy `szotar=TBESG` kell: %r' % (tabla, kulcs))
+         return csalad
+     if tabla == 'adat/kulso/lxx_bridge.tsv':
+         return 'lxx'
+diff --git a/eszkozok/beolvaszto/teszt_beolvaszto.py b/eszkozok/beolvaszto/teszt_beolvaszto.py
+index 565b49036..845d2f2d7 100644
+--- a/eszkozok/beolvaszto/teszt_beolvaszto.py
++++ b/eszkozok/beolvaszto/teszt_beolvaszto.py
+@@ -1069,6 +1069,14 @@ def test_u5_alaki_es_tartalmi_egy_cellaban():
+             _hiba_varhato(lambda: B.visszajatssz(allapot, [sor]), 'alaki szabály eredménye')
+ 
+ 
++def test_n_forditasok_csaladja():
++    """F241-KI23.26: a TBESG cellája írható, a STEPBible családjával; más szótár továbbra is hiba."""
++    for szotar, vart in (('BDB', 'bdb'), ('Thayer', 'thayer'), ('TBESG', 'stepbible')):
++        assert B.tabla_csalad('adat/forditasok.tsv', 'szotar=%s|strong=G1093' % szotar) == vart, szotar
++    for kulcs in ('szotar=TBESH|strong=H1', 'strong=G1093'):
++        _hiba_varhato(lambda: B.tabla_csalad('adat/forditasok.tsv', kulcs), 'kulcsában')
++
++
+ def test_n_mappa_ut():
+     with ideiglenes_repo() as g:
+         # BDB-szócikk alakú tartalom: a szótárszűrő átengedné, csak az út ellenőrzése állíthatja meg

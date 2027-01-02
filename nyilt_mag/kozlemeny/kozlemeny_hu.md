@@ -1,14 +1,14 @@
 # Kizárva, okkal: bibliai motívumok nyílt adatkészlete
 
-*Közlemény-tervezet · Biblia-Lexikon — nyílt adatmag · DOI: 10.5281/zenodo.24141612*
+*Közlemény-tervezet · Biblia-Lexikon — nyílt adatmag · DOI: 10.5281/zenodo.24141611*
 
 Mikor tartozik egy vers egy bibliai motívumhoz, és mikor nem? A Biblia-Lexikon szabad licenccel közreadja motívumkutatásának
 adatrétegét. Ez az adat nemcsak azt rögzíti, hol fordul elő egy motívum, hanem azt is, mely helyeket vizsgáltuk meg,
 és miért hagytuk ki őket.
 
-**Mi van benne.** 9 motívum, köztük , összesen 251 előfordulással. Minden előfordulás a héber
+**Mi van benne.** 9 motívum, köztük „A bűn következményeinek gyűrűzése — átok, föld és romlás” és „Segítségül hívni az Úr nevét”, összesen 251 előfordulással. Minden előfordulás a héber
 vagy a görög szöveg egy szaván áll, és mellette ott van a Károli-fordítás megfelelő szava. A kizárások ugyanilyen
-részletesek: 456 egyenként eldöntött hely és 4 135 csoportban elutasított vers, 66 okkal és
+részletesek: 459 egyenként eldöntött hely és 4 154 csoportban elutasított vers, 74 okkal és
 indoklással.
 
 **Hogyan.** Minden motívum négy kérdéssel indul, és a legfontosabb közülük az, hogy mi az a legkisebb jegy, amely
@@ -24,8 +24,8 @@ döntésből. Ahol pedig a keresés üres volt, az adat is üres marad, mert az 
 Septuagintában, egyházatyai és rabbinikus tanúkkal együtt. A tanúk idézet nélkül állnak, és minden forrás mellett
 ott a licence.
 
-**Állapot.** Lezárt kiadás 0 motívum: a lexikonlapja a kész lap mai mércéje szerint jelent meg, és hiba nélkül
-átment az olvasói kapun. A többi, szám szerint 9, korábbi feldolgozás, újraírás alatt: a lexikonlapjukat a mai
+**Állapot.** Lezárt kiadás 2 motívum: a lexikonlapja a kész lap mai mércéje szerint jelent meg, és hiba nélkül
+átment az olvasói kapun. A többi, szám szerint 7, korábbi feldolgozás, újraírás alatt: a lexikonlapjukat a mai
 mérce szerint újraírjuk, az adatuk a csomagban marad, de az újraírás során változhat. Az állapot motívumonként az
 adatban áll, így a lezárt anyag külön is használható.
 
@@ -34,4 +34,4 @@ is látni akarják. A magyar fordítástörténet kutatóinak, akik a Károli sz
 vizsgálnák. Fejlesztőknek, akik indokolt felvételeket és kizárásokat használnának próbaanyagként.
 
 Az adatkészlet CC BY 4.0 licenccel szabadon használható (a szemantikai domének külön rétege CC BY-SA 4.0):
-https://doi.org/10.5281/zenodo.24141612
+https://doi.org/10.5281/zenodo.24141611

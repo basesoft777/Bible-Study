@@ -47,7 +47,7 @@ Ha az osztály nem egyértelmű (pl. a próza egy adatból vett számot ismétel
    - a lap többi része ellen: nem mond ellent más blokknak, ugyanazt a fogalmat ugyanazzal a szóval nevezi, a kiejtés-szabály (`sablonok/PaRDeS_gyorsreferencia.md`) és a kerek próza (1/a: teljes mondat + „Funkció:”) érvényes marad; belső szakszó nem kerül bele.
 3. **Előnézet, éles írás nélkül:** a cserét egy repón kívüli ideiglenes könyvtárba írt TSV-be teszed (`forras	regi	uj`), és
    `python eszkozok/lap_javit_proba.py --id <ID> --csere <tmp>/csere.tsv --kimenet <tmp>/proba` —
-   ez a lapot a cserével és nélküle is legenerálja, lapdiffet és olvasói kapu-számot ad. Ha a `régi` nem pontosan egyszer áll a forrásban, a szkript megáll: bővítsd az idézetet.
+   ez a lapot a cserével és nélküle is legenerálja (kiadott lapnál a cserés előnézet munka módban készül, mert a kiadáshoz új átnézés kell), lapdiffet és olvasói kapu-számot ad. Ha a `régi` nem pontosan egyszer áll a forrásban, a szkript megáll: bővítsd az idézetet.
 4. **Írás csak jóváhagyás után.** A felhasználó erre a helyre mondott jóváhagyása után a forrásfájlban a cserét az `eszkozok/szoveg_csere.py` végzi, nem kézi Edit (a sorrend-szabály: `sablonok/10_PaRDeS_U3_proza_prompt_sablon.md`, „Állítás a versről — írás közben”); generált fájlt (`lexikon/`, `# GENERÁLT:` fejlécű fájl) soha.
 
 ### 3.b Adatsor
@@ -58,11 +58,11 @@ Közvetlen írás nincs (CLAUDE.md 2. szabály). A javítás egy `adat/jeloltek.
 
 ### 3.c Forrásadat (BDB/Thayer-konverzió)
 
-A javítás a meglévő javítótáblán át megy, nem a fordítás vagy a lap szövegébe:
-- BDB: `adat/bdb_forras_javitas.tsv` (SEMA 2.31) — generált tábla; a kézi bemenete az `eszkozok/bdb_jelolt/forras_javit.py` `KEZI` / `KEZI_HIVATKOZAS` listája, a hibaosztályok a 2.31 szerint; a fejezetszám-hibáké a `bdb_igehely_javitas.tsv` (2.23);
+A javítás a forrásadat helyén történik, nem a fordítás vagy a lap szövegében:
+- BDB: a javítás helye az `adat/bdb_szakaszok.tsv` `szoveg` mezője (SEMA 2.30–2.31); nem igazolt hely: `adat/bdb_forras_jelolt.tsv`, a javított sora ugyanabban a commitban törlendő; a fejezetszám-hibáké a `bdb_igehely_javitas.tsv` (2.23);
 - Thayer: `adat/thayer_forras_javitas.tsv` (2.38), `eszkozok/thayer_jelolt/forras_javit.py`.
 
-**Érintett Strongok felmérése:** ugyanaz a hibaosztály más Strongnál is előfordul-e (a szkript `--meres` kimenete), és mely lapok mutatják az érintett Strongokat. Ha a hiba egyik meglévő hibaosztályba sem illik, nem foltozol: ez generátor-hiba (3.d).
+**Érintett Strongok felmérése:** ugyanaz a hibaosztály más Strongnál is előfordul-e (BDB: keresés az `adat/bdb_szakaszok.tsv`-ben és a `bdb_forras_jelolt.tsv`-ben; Thayer: az `adat/thayer_szakaszok.tsv`-ben), és mely lapok mutatják az érintett Strongokat. Ha a hiba egyik meglévő hibaosztályba sem illik, nem foltozol: ez generátor-hiba (3.d).
 
 ### 3.d Generátor
 

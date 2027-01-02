@@ -10668,7 +10668,7 @@ o190550170061	PSA 55:17!6	Zsolt 55:17	kk_mt	rendben	יוֹשִׁיעֵֽ	יָש�
 o190550170062	PSA 55:17!6	Zsolt 55:17	kk_mt	rendben	נִי	הוּא		5204a	javaslat:funkcio_kod	Sp1cs	suffix	will.save.me	μου	G3450	μου	
 o190550180011	PSA 55:18!1	Zsolt 55:18	kk_mt	rendben	עֶ֤רֶב	עֶרֶב	H6153	6153	igen	Ncmsa	noun	evening	ἑσπέρας	G2073	ἑσπέρας	
 o190550180021	PSA 55:18!2	Zsolt 55:18	kk_mt	rendben	וָ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
-o190550180022	PSA 55:18!2	Zsolt 55:18	kk_mt	rendben	בֹ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190550180022	PSA 55:18!2	Zsolt 55:18	kk_mt	rendben	בֹ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190550180031	PSA 55:18!3	Zsolt 55:18	kk_mt	rendben	וְ֭	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o190550180032	PSA 55:18!3	Zsolt 55:18	kk_mt	rendben	צָהֳרַיִם	צָהֳרַיִם	H6672	6672a	javaslat:betu_alap	Ncmpa	noun	noon(s)	μεσημβρίας		μεσημβρίας	
 o190550180041	PSA 55:18!4	Zsolt 55:18	kk_mt	rendben	אָשִׂ֣יחָה	שִׂיחַ	H7878	7878	igen	Vqh1cs	verb	I.will.complain	διηγήσομαι	G1334	διηγήσομαι	
@@ -11485,7 +11485,7 @@ o190590170041	PSA 59:17!4	Zsolt 59:17	kk_mt	rendben	וַ	וְ		2050b	javaslat:fu
 o190590170042	PSA 59:17!4	Zsolt 59:17	kk_mt	rendben	אֲרַנֵּ֥ן	רָנַן	H7442	7442	igen	Vpi1cs	verb	I.will.sing.for.joy	ἀγαλλιάσομαι	G0021	ἀγαλλιάσομαι	
 o190590170051	PSA 59:17!5	Zsolt 59:17	kk_mt	rendben	לַ	לְ		3807a	javaslat:funkcio_kod	Rd	preposition	to	τὸ	G3588	τὸ	
 o190590170051ה	PSA 59:17!5	Zsolt 59:17	kk_mt	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o190590170052	PSA 59:17!5	Zsolt 59:17	kk_mt	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190590170052	PSA 59:17!5	Zsolt 59:17	kk_mt	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190590170061	PSA 59:17!6	Zsolt 59:17	kk_mt	rendben	חַ֫סְדֶּ֥	חֶסֶד	H2617	2617	igen	Ncmsc	noun	loyalty				
 o190590170062	PSA 59:17!6	Zsolt 59:17	kk_mt	rendben	ךָ	הוּא		3509b	javaslat:funkcio_kod	Sp2ms	suffix	your.covenant	σου	G4675	σου	
 o190590170071	PSA 59:17!7	Zsolt 59:17	kk_mt	rendben	כִּֽי	כִּי	H3588	3588	igen	C	conjunction	(dm)	ὅτι	G3754	ὅτι	
@@ -17962,7 +17962,7 @@ o190880140031	PSA 88:14!3	Zsolt 88:14	kk_mt	rendben	יְהוָ֣ה	יהוה	H306
 o190880140051	PSA 88:14!5	Zsolt 88:14	kk_mt	rendben	וּ֝	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o190880140052	PSA 88:14!5	Zsolt 88:14	kk_mt	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o190880140052ה	PSA 88:14!5	Zsolt 88:14	kk_mt	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o190880140053	PSA 88:14!5	Zsolt 88:14	kk_mt	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190880140053	PSA 88:14!5	Zsolt 88:14	kk_mt	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190880140061	PSA 88:14!6	Zsolt 88:14	kk_mt	rendben	תְּֽפִלָּתִ֥	תְּפִלָּה	H8605	8605	igen	Ncfsc	noun	prayer				
 o190880140062	PSA 88:14!6	Zsolt 88:14	kk_mt	rendben	י	הוּא		2967a	javaslat:funkcio_kod	Sp1cs	suffix	my	μου	G3450	μου	
 o190880140071	PSA 88:14!7	Zsolt 88:14	kk_mt	rendben	תְקַדְּמֶֽ	קָדַם	H6923	6923	igen	Vpi3fs	verb	it	προφθάσει		προφθάσει	
@@ -18692,14 +18692,14 @@ o190900050021	PSA 90:5!2	Zsolt 90:5	terkep	rendben	שֵׁנָ֣ה	שֵׁנָה	H
 o190900050031	PSA 90:5!3	Zsolt 90:5	terkep	rendben	יִהְי֑וּ	הָיָה	H1961	1961	igen	Vqi3mp	verb	they.are	ἔσονται	G2071	ἔσονται	
 o190900050041	PSA 90:5!4	Zsolt 90:5	terkep	rendben	בַּ֝	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o190900050041ה	PSA 90:5!4	Zsolt 90:5	terkep	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o190900050042	PSA 90:5!4	Zsolt 90:5	terkep	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190900050042	PSA 90:5!4	Zsolt 90:5	terkep	rendben	בֹּ֗קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190900050051	PSA 90:5!5	Zsolt 90:5	terkep	rendben	כֶּ	כְּ		3509a	javaslat:funkcio_kod	Rd	preposition	like	ὡσεὶ	G5616	ὡσεὶ	
 o190900050051ה	PSA 90:5!5	Zsolt 90:5	terkep	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	(the)				
 o190900050052	PSA 90:5!5	Zsolt 90:5	terkep	rendben	חָצִ֥יר	חָצִיר	H2682	2682	igen	Ncmsa	noun	grass	χλόη		ξλόη	rahlfs_igazolt
 o190900050061	PSA 90:5!6	Zsolt 90:5	terkep	rendben	יַחֲלֹֽף	חָלַף	H2498	2498	igen	Vqi3ms	verb	[which].it.sprouts.up	παρέλθοι		παρέλθοι	
 o190900060011	PSA 90:6!1	Zsolt 90:6	terkep	rendben	בַּ֭	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o190900060011ה	PSA 90:6!1	Zsolt 90:6	terkep	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o190900060012	PSA 90:6!1	Zsolt 90:6	terkep	rendben	בֹּקֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190900060012	PSA 90:6!1	Zsolt 90:6	terkep	rendben	בֹּקֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190900060021	PSA 90:6!2	Zsolt 90:6	terkep	rendben	יָצִ֣יץ	צוּץ	H6692	6692	igen	Vhi3ms	verb	it.flourishes	ἀνθήσαι		ἀνθήσαι	
 o190900060031	PSA 90:6!3	Zsolt 90:6	terkep	rendben	וְ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o190900060032	PSA 90:6!3	Zsolt 90:6	terkep	rendben	חָלָ֑ף	חָלַף	H2498	2498	igen	Vqq3ms	verb	it.sprouts.up	παρέλθοι		παρέλθοι	
@@ -18804,7 +18804,7 @@ o190900140011	PSA 90:14!1	Zsolt 90:14	terkep	rendben	שַׂבְּעֵ֣	שָׂב
 o190900140012	PSA 90:14!1	Zsolt 90:14	terkep	rendben	נוּ	הוּא		5105a	javaslat:funkcio_kod	Sp1cp	suffix	us	ἐνεπλήσθημεν		ἐνεπλήσθημεν	
 o190900140021	PSA 90:14!2	Zsolt 90:14	terkep	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o190900140021ה	PSA 90:14!2	Zsolt 90:14	terkep	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o190900140022	PSA 90:14!2	Zsolt 90:14	terkep	rendben	בֹּ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190900140022	PSA 90:14!2	Zsolt 90:14	terkep	rendben	בֹּ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190900140031	PSA 90:14!3	Zsolt 90:14	terkep	rendben	חַסְדֶּ֑	חֶסֶד	H2617	2617	igen	Ncmsc	noun	loyalty	ἐλέους	G1656	ἐλέους	
 o190900140032	PSA 90:14!3	Zsolt 90:14	terkep	rendben	ךָ	הוּא		3509b	javaslat:funkcio_kod	Sp2ms	suffix	your.covenant	σου	G4675	σου	
 o190900140041	PSA 90:14!4	Zsolt 90:14	terkep	rendben	וּֽ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	so	καὶ	G2532	καὶ	
@@ -19063,7 +19063,7 @@ o190920030011	PSA 92:3!1	Zsolt 92:3	kk_mt	rendben	לְ	לְ		3807a	javaslat:funk
 o190920030012	PSA 92:3!1	Zsolt 92:3	kk_mt	rendben	הַגִּ֣יד	נָגַד	H5046	5046	igen	Vhc	verb	declare	ἀναγγέλλειν	G0312	ἀναγγέλλειν	
 o190920030021	PSA 92:3!2	Zsolt 92:3	kk_mt	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o190920030021ה	PSA 92:3!2	Zsolt 92:3	kk_mt	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o190920030022	PSA 92:3!2	Zsolt 92:3	kk_mt	rendben	בֹּ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o190920030022	PSA 92:3!2	Zsolt 92:3	kk_mt	rendben	בֹּ֣קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o190920030031	PSA 92:3!3	Zsolt 92:3	kk_mt	rendben	חַסְֽדֶּ֑	חֶסֶד	H2617	2617	igen	Ncmsc	noun	loyalty				
 o190920030032	PSA 92:3!3	Zsolt 92:3	kk_mt	rendben	ךָ	הוּא		3509b	javaslat:funkcio_kod	Sp2ms	suffix	your.covenant	σου	G4675	σου	
 o190920030041	PSA 92:3!4	Zsolt 92:3	kk_mt	rendben	וֶ֝	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
@@ -29105,7 +29105,7 @@ o191430080011	PSA 143:8!1	Zsolt 143:8	terkep	rendben	הַשְׁמִ֘יעֵ֤	ש
 o191430080012	PSA 143:8!1	Zsolt 143:8	terkep	rendben	נִי	הוּא		5204a	javaslat:funkcio_kod	Sp1cs	suffix	me.hear	μοι	G3427	μοι	
 o191430080021	PSA 143:8!2	Zsolt 143:8	terkep	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o191430080021ה	PSA 143:8!2	Zsolt 143:8	terkep	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o191430080022	PSA 143:8!2	Zsolt 143:8	terkep	rendben	בֹּ֨קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o191430080022	PSA 143:8!2	Zsolt 143:8	terkep	rendben	בֹּ֨קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o191430080031	PSA 143:8!3	Zsolt 143:8	terkep	rendben	חַסְדֶּ	חֶסֶד	H2617	2617	igen	Ncmsc	noun	loyalty				
 o191430080032	PSA 143:8!3	Zsolt 143:8	terkep	rendben	ךָ֮	הוּא		3509b	javaslat:funkcio_kod	Sp2ms	suffix	your.covenant	σου	G4675	σου	
 o191430080041	PSA 143:8!4	Zsolt 143:8	terkep	rendben	כִּֽי	כִּי	H3588	3588	igen	C	conjunction	(dm)	ὅτι	G3754	ὅτι	

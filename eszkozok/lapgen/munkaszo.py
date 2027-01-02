@@ -72,7 +72,7 @@ def mondat_reszek(darab, hatar=_MONDATHATAR_RX):
     return ki
 
 
-def munkaszo_talalatok(sorok):
+def munkaszo_talalatok(sorok):  # ok: #1029
     """[(sorszám, talált alak, környezet)]: a belső munkaszavak a sablonszövegben."""
     ki = []
     for sorszam, sor in enumerate(sorok, start=1):
@@ -104,7 +104,7 @@ def szamkezdet_talalatok(sorok):
     return ki
 
 
-def tabla_ismetlesek(sorok, szo=None, cella=None):
+def tabla_ismetlesek(sorok, szo=None, cella=None):  # ok: DT1059
     """[(a tábla első sora, oszlop, mondat, sorszámok)]: az oszlop legalább `cella` cellájában álló, legalább `szo`
     szavas azonos mondat. A tábla: egymást követő, `|`-vel kezdődő sorok; a fejléc és az elválasztó sor nem cella."""
     szo = konfig.TABLA_ISMETLES_SZO if szo is None else szo
@@ -250,7 +250,7 @@ def _csere(sor, kezdet, veg, uj, fajta):
                    tuple(sorted(nyom, key=lambda t: (t[0], -t[1]))))
 
 
-def _resz(sor, kezdet, veg):
+def _resz(sor, kezdet, veg):  # ok: #1035
     """A sor (kezdet, vég) szakasza saját sorként, a fajta-térképével."""
     tart = tuple((max(x, kezdet) - kezdet, min(y, veg) - kezdet, f) for x, y, f in sor.tartomanyok
                  if x < veg and y > kezdet)
@@ -276,7 +276,17 @@ def _jegyzet_sor(szam, mondat):
         (x + len(jel), y + len(jel), f) for x, y, f in sorted(tart)), nyom)
 
 
-def _tabla_javit(sorok, szo, cella):
+def _jel_elott_pont(sor, poz):
+    """A betűjel (`poz`) előtt álló mondatközi elválasztó (`;`, `,`, `:`) helyén pont: a jegyzetbe áthelyezett mondat
+    önálló, nagybetűs mondat (F241-KI23.26: „utal vissza; (b)”). Idézet jele nem változik; a hossz sem."""
+    p = len(sor.szoveg[:poz].rstrip()) - 1
+    if p < 0 or sor.szoveg[p] not in ';,:' or not any(k <= p < v and f in (Fajta.SABLON, Fajta.PROZA, JELOLES)
+                                                       for k, v, f in sor.tartomanyok):
+        return sor
+    return KeszSor(sor.szoveg[:p] + '.' + sor.szoveg[p + 1:], sor.tartomanyok, sor.nyom)
+
+
+def _tabla_javit(sorok, szo, cella):  # ok: DT1059
     """Egy tábla sorai (fejléc, elválasztó, cellasorok) → (az új sorok, a jegyzetsorok)."""
     adatsorok = [i for i in range(2, len(sorok))]
     mondatok, helyek = {}, {}
@@ -306,6 +316,7 @@ def _tabla_javit(sorok, szo, cella):
                 uj[i] = _csere(uj[i], k, v, jel, JELOLES)
                 if sorok[i].szoveg[k:v].rstrip()[-1:] in (';', ',', '.'):
                     uj[i] = _utana_nagybetu(uj[i], k + len(jel))
+                uj[i] = _jel_elott_pont(uj[i], k)
     return uj, jegyzetek
 
 
@@ -323,7 +334,7 @@ def _utana_nagybetu(sor, poz):
     return KeszSor(sor.szoveg[:j] + c.upper() + sor.szoveg[j + 1:], sor.tartomanyok, sor.nyom)
 
 
-def tabla_jegyzetek(sorok, szo=None, cella=None):
+def tabla_jegyzetek(sorok, szo=None, cella=None):  # ok: DT1059
     """A kész lap sorai, amelyekben a tábla oszlopának legalább `cella` cellájában álló, legalább `szo` szavas azonos
     mondat (a kapu mérése szerint, `tabla_ismetlesek`) egyszer, a tábla alatt áll: a cellában a helyén betűjel
     („(a)”), a tábla alatt (üres sor után) a jel és a mondat, jegyzetenként külön bekezdésben. A mondat szövege és

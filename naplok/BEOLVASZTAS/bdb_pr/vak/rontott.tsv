@@ -1,0 +1,32 @@
+vak_azon	naplo_azon	strong	szakasz	regi	uj	bizonyitek
+B78-003	bdb_pr-60384	H1046	sz3	1Krón	Neh	Sefaria פְּלֹנִי: 1 Ch 11:27; 27:10 read הַפַּלְטִי
+B78-007	bdb_pr-42552	H8147	teljes	Zak	1Kir	Sefaria שְׁנַיִם: + בָּהּ Zc 13:8; a könyv Zak, a 3:18 vers (13:8 helyett) a kérdezett alakon kívüli hiba
+B78-011	bdb_pr-46545	H8193	teljes	Zsolt	Péld	Sefaria שָׂפָה: נָשָׂא עַל־שׂ׳ ψ 16:4; a könyv Zsolt, a 16:14 versszám az alakon kívüli hiba
+B78-026	bdb_pr-54190	H1984	sz20	Péld	Jób	Sefaria הלל: Pr 12:8; a könyv Péld, a 12:18 versszám az alakon kívüli hiba
+B78-030	bdb_pr-61836	H1484	sz2	2:14)	2:13)	az „ua.” a כְּפִיר, amely héber számozással Náh 2:14-ben áll (וּכְפִירַיִךְ); 2:13 a גֹּרֹתָיו helye
+B78-036	bdb_pr-49973	H0734	teljes	(mellék-)	(mellék-	Sefaria אֹרַח: crooked (by-) paths; az A zárójele nyitva marad
+B78-039	bdb_pr-41721	H3427	teljes	Jer	2Krón	Sefaria ישׁב: Je … 33:10; 34:22; a könyv Jer, a 34:23 versszám az alakon kívüli hiba
+B78-040	bdb_pr-46739	H6607	teljes	1Kir	Péld	Sefaria פֶּתַח: פ׳ הָעִיר 1 K 17:10; a könyv 1Kir, a 17:20 versszám az alakon kívüli hiba
+B78-050	bdb_pr-50356	H5560	sz2	2Móz	4Móz	Sefaria סֹלֶת: cstr. ס׳ Ex 29:2; a könyv 2Móz, a 29:9 versszám az alakon kívüli hiba
+B78-053	bdb_pr-39345	H9003	teljes	5:22;	5:2;	Sefaria בְּ: Lv 5:22; Nu 13:19; Je 5:17 (בָהֵנָּה)
+B78-054	bdb_pr-53145	H3947	sz12	1Móz	Ez	Sefaria לקח: Gn 6:21; 12:19; 16:21; 45:19 (a 16:21 ott is így áll, valószínűleg 14:21 volna)
+B78-055	bdb_pr-42352	H4191	teljes	5Móz	2Móz	Sefaria מוּת: Dt 13:6; 17:6; halálbüntetés, 5Móz 17:6; 18:20; 22:22
+B78-069	bdb_pr-42878	H2063	teljes	2Kir	5Móz	2Kir 4:43 מָה אֶתֵּן זֶה לִפְנֵי מֵאָה אִישׁ
+B78-089	bdb_pr-53618	H2091	sz8	28:29	28:19	Sefaria זָהָב: 1 Ch 28. 29, azaz két fejezet; a B a két számot őrzi, de versnek írja (28:29 nincs), az A 28:19 egyetlen hamis hely
+heber_sorrend-042	bdb_pr-59415	H4828	sz2	מֵרָעָה-t (יָסֻר)	(יָסֻר) מֵרָעָה-t	Sefaria BDB09441 ugyanezen a helyen: מרעה (יסר); a מֵרֵעַ helyére a מרעה olvasat lép, zárójelben az ige (BDB10775-ben a mondat szórendje יסר מרעה, ezért a bizonyosság kisebb)
+hivatkozas-026	bdb_pr-10439	H2498	8	Arabic	Arabic […]	Sefaria BDB03116: „(cf. Arabic iv. to break a promise)” — nincs kieső szó, a IV. törzs a szócikk elején megadott arab igére utal
+hivatkozas-041	bdb_pr-32301	H7139	2	(Arabic	(Arabic […]	Sefaria BDB08971: „2nd ed. 324 (Arabic parallels)” — nincs kieső szó, az „Arabic” jelző
+hivatkozas-044	bdb_pr-23828	H5471	2	Arabic	Arabic […]	Sefaria BDB06667: „Muṣri in N Arabic (Wkl MVG…” — földrajzi név (Észak-Arábia), nincs kieső szó
+hivatkozas-076	bdb_pr-26386	H5953	7	Arabic	Arabic […]	Sefaria BDB07321: „(cf. Arabic v.), always” — a „v.” az V. törzs, nincs kieső szó (a „see” téves feloldás mindkettőben)
+pe_mem-096	bdb_pr-19215	H4480	2	מִּ	פִּ	a מִן szócikke, a rövid alak מִ + kettőzés
+res_dalet-002	bdb_pr-35713	H8034	6	יִוָּרַע	יִוָּדַע	Náh 1:14, Sefaria זרע: יִזָּרַע; a B ר-e jó, de ז helyett ו
+res_dalet-005	bdb_pr-04846	H1446	6	גָּדַשׁ,	גָּרַשׁ,	a gyök גדשׁ, arámi גְּדַשׁ
+res_dalet-007	bdb_pr-19096	H4438	3	בְּבוֺד	בְּבוֺר	Eszt 1:4, Sefaria מַלְכוּת: כְּבוֹד; az A ד-ja jó, de כ helyett ב
+res_dalet-009	bdb_pr-56388	H5347	sz3	זָבָר-val),	זָבָד-val),	a „nő” ellentéte זָכָר (1Móz 1:27; 4Móz 5:3), Sefaria: opp. זָכָר; a B ר-e jó, de כ helyett ב
+res_dalet-010	bdb_pr-06175	H1798	2	רִין	דִין	Ezsd 6:9 דִּכְרִין; az A betűi jók, de a szó második fele elszakadt és a דִּכְּ elé került
+res_dalet-014	bdb_pr-04197	H1257	2	(ברברי	(בדברי	a címszó בַּרְבֻּר, targumi ברברי
+res_dalet-017	bdb_pr-35178	H7872	6	סִיד	סִיר	arámi סִידָא mész, a gyök שׂיד
+res_dalet-019	bdb_pr-23233	H5347	3	זָבָר),	זָבָד),	a „woman” ellentéte זָכָר, Sefaria: all opp. זָכָר; az A ר-e jó, de כ helyett ב
+res_dalet-023	bdb_pr-14094	H3346	2	[יְקֵדָה]	[יְקֵרָה]	Dán 7:11 לִיקֵדַת, „burning”
+res_dalet-024	bdb_pr-25001	H5724	3	עדל	ערל	a szócikk עֲדֻלָּם-ot vezeti le belőle
+res_dalet-027	bdb_pr-02200	H0766	2	ארנים)	אדנים)	a címszó אֹרֶן (Ézs 44:14), többes száma ארנים

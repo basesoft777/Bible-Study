@@ -33,13 +33,13 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 HAMART, ISTENTISZT = 'HAMART-001', 'ISTENTISZT-001'
-INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68', 'B76', 'B80', 'B81', 'B83', 'B84')
+INFRASTRUKTURA = ('B01', 'B12', 'B13', 'B47', 'B51', 'B59', 'B63', 'B65', 'B66', 'B68', 'B76', 'B80', 'B81', 'B83', 'B84', 'B85')
 NEM_VIZSGALT = ('B73', 'B75')   # fájl nélküli, nem vizsgált forrás: a listán nem áll (SEMA 2.66)
 KOLOFON_SAJAT = ('B48', 'B49', 'B50')   # a Kolofon saját metaadata (kiadás, lektor, közel-keleti határ; S8d)
 # Javítótábla (D36): nem önálló forrás, hanem egy listázott forrás javítása; a neve nem kerül az Irodalomba (az O113
 # hibafajtája: belső munkatábla neve forrásként). Kötelező mutató: a javított forrás B-azonosítója, amely a listán áll.
-# A B78 a szótári magyar szöveget javítja (B18 BDB és B14 Thayer); a mutató a B14, mert azt minden lap olvassa.
-JAVITOTABLA = {'B76': 'B04', 'B77': 'B26', 'B78': 'B14', 'B82': 'B28'}   # B82: a SECE (B28) szólistájának javítótáblája (F241-D20)
+# A B78 a szótári magyar szöveget javítja; a Thayer sorai a forrásba olvadtak (F241-KI23.4), a mutató a B18 (BDB).
+JAVITOTABLA = {'B76': 'B04', 'B77': 'B26', 'B78': 'B18', 'B82': 'B28'}   # B82: a SECE (B28) szólistájának javítótáblája (F241-D20)
 
 
 def javitotabla_hibak(jegyzek, javito, unio=None, kapott=None):

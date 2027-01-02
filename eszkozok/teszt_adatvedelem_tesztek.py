@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Az `adatvedelem_tesztek.py` tesztje: hiányzó kötelező fájl buktat; a függő tétel hiánya nem buktat, de név szerint
-kiíródik; a megjelenő fájl fut és buktat."""
+kiíródik; a megjelenő fájl fut és buktat; a párhuzamos utómérések kimenete
+a naplók sorrendjében, a saját fejlécük alatt jelenik meg."""
 import io
 import os
 import sys
@@ -76,7 +77,7 @@ class AdatvedelemTeszt(unittest.TestCase):
     def test_utomeres_naplonkent_fut_es_buktat(self):
         with tempfile.TemporaryDirectory() as g:
             kotelezok(g)
-            ir(g, A.BEOLVASZTO, "import sys\nraise SystemExit(1 if sys.argv[1:] == ['utomeres', "
+            ir(g, A.BEOLVASZTO, "import sys\nraise SystemExit(1 if sys.argv[1:3] == ['utomeres', "
                                 "'naplok/BEOLVASZTAS/rossz/naplo.tsv'] else 0)\n")
             kod, ki = self.fut(g)
             self.assertEqual(kod, 0, ki)
@@ -87,6 +88,47 @@ class AdatvedelemTeszt(unittest.TestCase):
             kod, ki = self.fut(g)
             self.assertEqual(kod, 1, ki)
             self.assertIn('BUKOTT: utómérés: naplok/BEOLVASZTAS/rossz/naplo.tsv', ki)
+
+    def utomero_csonk(self, g, naplok):
+        """Kötelező csonkok; az utómérés a napló mappaneve szerint vár, ír az stdout-ra és a stderr-re, és bukik."""
+        kotelezok(g)
+        ir(g, A.BEOLVASZTO, "import sys, time\n"
+                            "nev = sys.argv[2].split('/')[-2]\n"
+                            "time.sleep(1 if nev.startswith('a') else 0)\n"
+                            "print('ki', nev)\n"
+                            "print('hiba', nev, file=sys.stderr)\n"
+                            "raise SystemExit(1 if 'rossz' in nev else 0)\n")
+        for n in naplok:
+            ir(g, 'naplok/BEOLVASZTAS/%s/naplo.tsv' % n, 'x\n')
+
+    def test_utomeres_kimenete_a_naplok_sorrendjeben_a_stderrel(self):
+        with tempfile.TemporaryDirectory() as g:
+            self.utomero_csonk(g, ('a_lassu', 'b', 'c'))
+            with mock.patch.object(A.os, 'cpu_count', return_value=4):
+                kod, ki = self.fut(g)
+            self.assertEqual(kod, 0, ki)
+            vart = ''.join('== utómérés: naplok/BEOLVASZTAS/%s/naplo.tsv\nki %s\nhiba %s\n' % (n, n, n)
+                           for n in ('a_lassu', 'b', 'c'))
+            self.assertIn(vart, ki.replace('\r\n', '\n'))
+
+    def test_ket_bukas_mindket_nevvel_es_a_tobbi_is_lefut(self):
+        with tempfile.TemporaryDirectory() as g:
+            self.utomero_csonk(g, ('a_rossz', 'b', 'c_rossz', 'd'))
+            kod, ki = self.fut(g)
+            self.assertEqual(kod, 1, ki)
+            self.assertEqual([x for x in ki.splitlines() if x.startswith('BUKOTT: ')],
+                             ['BUKOTT: utómérés: naplok/BEOLVASZTAS/%s/naplo.tsv' % n for n in ('a_rossz', 'c_rossz')])
+            for n in ('a_rossz', 'b', 'c_rossz', 'd'):
+                self.assertIn('ki %s' % n, ki)
+
+    def test_archivum_nelkul_csak_a_githubon(self):
+        with tempfile.TemporaryDirectory() as g:
+            kotelezok(g)
+            ir(g, 'naplok/BEOLVASZTAS/jo/naplo.tsv', 'x\n')
+            for ertek, vart in (('true', True), ('', False)):
+                with mock.patch.dict(os.environ, GITHUB_ACTIONS=ertek):
+                    parancs = A.lepesek(g)[0][-1][1]
+                self.assertEqual(parancs[1:], ['utomeres', 'naplok/BEOLVASZTAS/jo/naplo.tsv'] + ['--archivum-nelkul'] * vart)
 
 
 if __name__ == '__main__':

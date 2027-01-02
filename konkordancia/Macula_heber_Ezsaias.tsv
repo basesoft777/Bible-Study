@@ -1701,7 +1701,7 @@ o230050110011	ISA 5:11!1	Ézs 5:11	identitas	rendben	ה֛וֹי	הוֹי	H1945	1
 o230050110021	ISA 5:11!2	Ézs 5:11	identitas	rendben	מַשְׁכִּימֵ֥י	שָׁכַם	H7925	7925	igen	Vhrmpc	verb	[those.who].rise.early	ἐγειρόμενοι		ἐγειρόμενοι	
 o230050110031	ISA 5:11!3	Ézs 5:11	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o230050110031ה	ISA 5:11!3	Ézs 5:11	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o230050110032	ISA 5:11!3	Ézs 5:11	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230050110032	ISA 5:11!3	Ézs 5:11	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230050110041	ISA 5:11!4	Ézs 5:11	identitas	rendben	שֵׁכָ֣ר	שֵׁכָר	H7941	7941	igen	Ncmsa	noun	strong.drink				
 o230050110051	ISA 5:11!5	Ézs 5:11	identitas	rendben	יִרְדֹּ֑פוּ	רָדַף	H7291	7291	igen	Vqi3mp	verb	they.pursue	διώκοντες	G1377	διώκοντες	
 o230050110061	ISA 5:11!6	Ézs 5:11	identitas	rendben	מְאַחֲרֵ֣י	אָחַר	H0309	0309	igen	Vprmpc	verb	[those.who].delay	μένοντες		μένοντες	
@@ -6483,7 +6483,7 @@ o230170140032	ISA 17:14!3	Ézs 17:14	identitas	rendben	הִנֵּ֣ה	הִנֵּ
 o230170140041	ISA 17:14!4	Ézs 17:14	identitas	rendben	בַלָּהָ֔ה	בַּלָּהָה	H1091	1091	igen	Ncfsa	noun	sudden.terror	πένθος	G3997	πένθος	
 o230170140051	ISA 17:14!5	Ézs 17:14	identitas	rendben	בְּ	בְּ		0871a	javaslat:funkcio_kod	R	preposition	before	πρὶν	G4250	πρὶν	
 o230170140052	ISA 17:14!5	Ézs 17:14	identitas	rendben	טֶ֥רֶם	טֶרֶם	H2962	2962	igen	D	adverb		ἢ	G2228	ἢ	
-o230170140061	ISA 17:14!6	Ézs 17:14	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230170140061	ISA 17:14!6	Ézs 17:14	identitas	rendben	בֹּ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230170140071	ISA 17:14!7	Ézs 17:14	identitas	rendben	אֵינֶ֑	אַיִן	H0369	0369	igen	Tn	particle	it.[is]	οὐκ	G3756	οὐκ	
 o230170140072	ISA 17:14!7	Ézs 17:14	identitas	rendben	נּוּ	הוּא		5105b	javaslat:funkcio_kod	Sp3ms	suffix	not				
 o230170140081	ISA 17:14!8	Ézs 17:14	identitas	rendben	זֶ֚ה	זֶה	H2088	2088	igen	Pdxms	pronoun	this	αὕτη	G3778	αὕτη	
@@ -7493,7 +7493,7 @@ o230210110112	ISA 21:11!11	Ézs 21:11	identitas	rendben	לֵּֽיל	לַיִל	
 o230210120011	ISA 21:12!1	Ézs 21:12	identitas	rendben	אָמַ֣ר	אָמַר	H0559	0559	igen	Vqp3ms	verb	he.says				
 o230210120021	ISA 21:12!2	Ézs 21:12	identitas	rendben	שֹׁמֵ֔ר	שָׁמַר	H8104	8104	igen	Vqrmsa	verb	[the].watchman	φυλάσσω	G5442	φυλάσσω	
 o230210120031	ISA 21:12!3	Ézs 21:12	identitas	rendben	אָתָ֥ה	אָתָה	H0857	0857	igen	Vqp3ms	verb	it.will.come	τὸ	G3588	τὸ	
-o230210120041	ISA 21:12!4	Ézs 21:12	identitas	rendben	בֹ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230210120041	ISA 21:12!4	Ézs 21:12	identitas	rendben	בֹ֖קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230210120051	ISA 21:12!5	Ézs 21:12	identitas	rendben	וְ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and	καὶ	G2532	καὶ	
 o230210120052	ISA 21:12!5	Ézs 21:12	identitas	rendben	גַם	גַּם	H1571	1571	igen	Ta	particle	also				
 o230210120061	ISA 21:12!6	Ézs 21:12	identitas	rendben	לָ֑יְלָה	לַיְלָה	H3915	3915	igen	Ncmsa	noun	night	νύκτα	G3571	νύκτα	
@@ -9956,10 +9956,10 @@ o230280190042	ISA 28:19!4	Ézs 28:19	identitas	rendben	כֶ֔ם	הוּא		3641b	
 o230280190051	ISA 28:19!5	Ézs 28:19	identitas	rendben	כִּֽי	כִּי	H3588	3588	igen	C	conjunction	(dm)				
 o230280190061	ISA 28:19!6	Ézs 28:19	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o230280190061ה	ISA 28:19!6	Ézs 28:19	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o230280190062	ISA 28:19!6	Ézs 28:19	identitas	rendben	בֹּ֧קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230280190062	ISA 28:19!6	Ézs 28:19	identitas	rendben	בֹּ֧קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230280190071	ISA 28:19!7	Ézs 28:19	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o230280190071ה	ISA 28:19!7	Ézs 28:19	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o230280190072	ISA 28:19!7	Ézs 28:19	identitas	rendben	בֹּ֛קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230280190072	ISA 28:19!7	Ézs 28:19	identitas	rendben	בֹּ֛קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230280190081	ISA 28:19!8	Ézs 28:19	identitas	rendben	יַעֲבֹ֖ר	עָבַר	H5674	5674	igen	Vqi3ms	verb	it.will.pass.by	παρελεύσεται	G3928	παρελεύσεται	
 o230280190091	ISA 28:19!9	Ézs 28:19	identitas	rendben	בַּ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in				
 o230280190091ה	ISA 28:19!9	Ézs 28:19	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
@@ -14162,7 +14162,7 @@ o230370360111	ISA 37:36!11	Ézs 37:36	identitas	rendben	וַ	וְ		2050b	javasla
 o230370360112	ISA 37:36!11	Ézs 37:36	identitas	rendben	יַּשְׁכִּ֣ימוּ	שָׁכַם	H7925	7925	igen	Vhw3mp	verb	they.rose.early	ἐξαναστάντες		ἐχαναστάντες	rahlfs_igazolt
 o230370360121	ISA 37:36!12	Ézs 37:36	identitas	rendben	בַ	בְּ		0871a	javaslat:funkcio_kod	Rd	preposition	in	τὸ	G3588	τὸ	
 o230370360121ה	ISA 37:36!12	Ézs 37:36	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	the				
-o230370360122	ISA 37:36!12	Ézs 37:36	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230370360122	ISA 37:36!12	Ézs 37:36	identitas	rendben	בֹּ֔קֶר	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230370360131	ISA 37:36!13	Ézs 37:36	identitas	rendben	וְ	וְ		2050b	javaslat:funkcio_kod	C	conjunction	and				
 o230370360132	ISA 37:36!13	Ézs 37:36	identitas	rendben	הִנֵּ֥ה	הִנֵּה	H2009	2009	igen	Tm	particle	there!	εὗρον	G2147	εὗρον	
 o230370360141	ISA 37:36!14	Ézs 37:36	identitas	rendben	כֻלָּ֖	כֹּל	H3605	3605	igen	Ncmsc	noun	of.them	πάντα	G3956	πάντα	
@@ -14468,7 +14468,7 @@ o230380120151	ISA 38:12!15	Ézs 38:12	identitas	rendben	תַּשְׁלִימֵֽ
 o230380120152	ISA 38:12!15	Ézs 38:12	identitas	rendben	נִי	הוּא		5204a	javaslat:funkcio_kod	Sp1cs	suffix	make.an.end.of.me	παρεδόθην	G3860	παρεδόθην	
 o230380130011	ISA 38:13!1	Ézs 38:13	identitas	rendben	שִׁוִּ֤יתִי	שָׁוָה	H7737	7737	igen	Vpp1cs	verb	I.have.lain.down				
 o230380130021	ISA 38:13!2	Ézs 38:13	identitas	rendben	עַד	עַד	H5704	5704	igen	R	preposition	until	ἕως	G2193	ἕως	
-o230380130031	ISA 38:13!3	Ézs 38:13	identitas	rendben	בֹּ֨קֶר֙	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G5459	πρωὶ	
+o230380130031	ISA 38:13!3	Ézs 38:13	identitas	rendben	בֹּ֨קֶר֙	בֹּקֶר	H1242	1242	igen	Ncmsa	noun	morning	πρωὶ	G4404	πρωὶ	
 o230380130041	ISA 38:13!4	Ézs 38:13	identitas	rendben	כָּֽ	כְּ		3509a	javaslat:funkcio_kod	Rd	preposition	like	ὡς	G5613	ὡς	
 o230380130041ה	ISA 38:13!4	Ézs 38:13	identitas	rendben		הַ		1886a	javaslat:funkcio_kod	Td	particle	(the)				
 o230380130042	ISA 38:13!4	Ézs 38:13	identitas	rendben	אֲרִ֔י	אֲרִי	H0738	0738	igen	Ncmsa	noun	lion	λέοντι	G3023	λέοντι	

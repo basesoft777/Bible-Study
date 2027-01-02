@@ -228,6 +228,98 @@ class T1Elavult(Alap):
         self.assertEqual(buk, [])
 
 
+SAB = 'adat/lapgen_sablonok.tsv'
+NAPLO = 'adat/szamkiosztas_naplo.tsv'
+SAB_FEJ = '\t'.join(('kulcs', 'mondat', 'parameterek', 'szakasz', 'eredet', 'dontes')) + '\n'
+NAPLO_FEJ = '\t'.join(('helyorzo', 'vegleges', 'datum', 'forras')) + '\n'
+
+
+def sab_tsv(dontes='DT-F241dnr, N-F241uvb', mondat='Mondat egy.', masik='x'):
+    return '# sablonok\n' + SAB_FEJ + '\t'.join(('a.b', mondat, '-', '1', 'uj', 'a szerkesztő szava (%s)' % dontes)) + '\n' \
+        + '\t'.join(('c.d', masik, '-', '1', 'regi', '-')) + '\n'
+
+
+def naplo_tsv(*parok):
+    return NAPLO_FEJ + ''.join('%s\t%s\t2026-12-29\tproba\n' % p for p in parok)
+
+
+class T1Szamkiosztas(Alap):
+    """F1-felmentés: a számkiosztó Action helyőrző-cseréje a lapra nem kerülő oszlopban nem kér újramérést."""
+    PAROK = (('DT-F241dnr', 'DT1427'), ('N-F241uvb', 'N383'))
+
+    def setUp(self):
+        super().setUp()
+        r = self.r
+        r.ir('eszkozok/lapgen/gen.py', r.olvas('eszkozok/lapgen/gen.py') + "SAB = '%s'\nMASIK = 'adat/masik.tsv'\n" % SAB)
+        r.ir(SAB, sab_tsv())
+        r.ir('adat/masik.tsv', 'id\tdontes\n1\tDT-F241dnr\n')
+        r.ir(NAPLO, naplo_tsv(('DT-F30a', 'DT30')))
+        r.commit('sablonok')
+        r.mer()
+
+    def kiosztas(self, parok=None, ag_parok=None, **valtozas):
+        """A main (origin/main) naplója és az ág változása; `ag_parok`: csak az ág naplójában álló párok."""
+        r = self.r
+        fej = r.git('rev-parse', 'HEAD').strip()
+        r.git('checkout', '-q', '-B', 'fo', fej)
+        r.ir(NAPLO, naplo_tsv(('DT-F30a', 'DT30'), *(self.PAROK if parok is None else parok)))
+        r.commit('szamkiosztas a main-en')
+        r.git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        r.git('checkout', '-q', 'pr')
+        if ag_parok is not None:
+            r.ir(NAPLO, naplo_tsv(('DT-F30a', 'DT30'), *ag_parok))
+        for ut, sz in valtozas.items():
+            r.ir({'sab': SAB, 'masik': 'adat/masik.tsv'}[ut], sz)
+        r.commit('csere')
+
+    def elavult(self):
+        return [u for f, _fa, _s, u in self.r.kapu()[0] if f == 'F1']
+
+    def test_zold_tiszta_szamkiosztas(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383'))
+        with unittest.mock.patch('sys.stdout', new_callable=io.StringIO) as ki:
+            self.assertEqual([], self.elavult())
+        self.assertIn(SAB, ki.getvalue())
+
+    def test_bukik_egy_betu_elteres(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383', masik='y'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_sorveg_elteres(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383') + '\n')
+        self.assertTrue(self.elavult())
+
+    def test_bukik_csere_lapra_kerulo_mezoben(self):
+        self.r.ir(SAB, sab_tsv(mondat='Lásd DT-F241dnr.'))
+        self.r.commit('helyőrző a mondatban')
+        self.r.mer()
+        self.kiosztas(sab=sab_tsv('DT1427, N383', mondat='Lásd DT1427.'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_naploban_nem_szereplo_par(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N999'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_par_csak_az_ag_naplojaban(self):
+        self.kiosztas(parok=(), ag_parok=self.PAROK, sab=sab_tsv('DT1427, N383'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_nincs_origin_main(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383'))
+        self.r.git('update-ref', '-d', 'refs/remotes/origin/main')
+        self.assertTrue(self.elavult())
+
+    def test_bukik_elotag_azonosito(self):
+        self.kiosztas(parok=(('DT-F241dn', 'DT14'), ('N-F241uvb', 'N383')), sab=sab_tsv('DT14r, N383'))
+        self.assertTrue(self.elavult())
+
+    def test_bukik_masik_lapbemenet_csereje(self):
+        self.kiosztas(sab=sab_tsv('DT1427, N383'), masik='id\tdontes\n1\tDT1427\n')
+        u = self.elavult()
+        self.assertTrue(u)
+        self.assertIn('adat/masik.tsv', u[0])
+
+
 class T2Kezi(Alap):
     def test_bukik_kezzel_irt_szam(self):
         self.r.mer(ALAP_HIBAK)
@@ -469,9 +561,15 @@ class T4KeszOk(Alap):
         self.assertEqual(allapot[('KI-ATLAG', 'HAMART-001')], 'KÉSZ')
 
     def test_zold_kesz_ok_csak_nem_kiadando_lapon(self):
-        self.r.mer(ALAP_HIBAK)   # F-TART csak a TEREMT-001-en: a 4. feltétel a két kiadandó lapra szól
+        self.r.mer(ALAP_HIBAK)   # F-TART csak a TEREMT-001-en: a 4. feltétel a két kiadandó lapra szól (D112)
         buk, _ = self.r.kapu(zart=['F-TART'])
         self.assertEqual(buk, [])
+
+    def test_zold_kesz_ok_a_merce_lapjain_kivul(self):
+        self.r.ir(LH.MOTIVUMOK, motivumok_tsv(NEGY + UJ_OT[:1]))
+        self.r.commit('ötödik motívum')
+        self.r.mer(dict(ALAP_HIBAK, **{'KIRALY-001': ('LXX-TOKEN',)}))
+        self.assertEqual(self.r.kapu(zart=['LXX-TOKEN'])[0], [])
 
 
 def kivetel_sor(ok, lap, db, dontes='DT-F241kikapu', idezet='-', indok='a hely nem hiba ezen a lapon',
@@ -643,7 +741,7 @@ class T8ZoldUt(Alap):
         self.r.ir('adat/be.tsv', 'id\tertek\n1\tjavitva\n')
         self.r.ir(LH.HIBAOKOK, hibaok_teljes())
         self.r.commit('javítás')
-        hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': ('F-TART',), 'ANTROP-001': ('K-INDOK',)}
+        hibak = {'HAMART-001': ('KI-ATLAG',), 'ISTENTISZT-001': (), 'TEREMT-001': ('F-TART',), 'ANTROP-001': ('K-INDOK',)}   # D112
         self.r.mer(hibak)
         self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n'
                   + kivetel_sor('KI-ATLAG', 'HAMART-001', 1, dontes='DT-F241kikapu', idezet='„ez a hely a lapon marad”') + '\n')
@@ -690,6 +788,51 @@ class T8ZoldUt(Alap):
         p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lap_hibaszam.py'),
                             '--kapu', '--alap', 'nincs-ilyen'], cwd=self.r.dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         self.assertEqual(p.returncode, 2)
+
+
+class T12NullaMerce(Alap):
+    """F241-KI26.1, D112: a nulla-mérce a két kiadandó lap; a TEREMT-001 és az ANTROP-001 mért, de nem mércelap."""
+
+    def test_lapkorok(self):
+        self.assertEqual(LH.LAPOK_KIADANDO, ('HAMART-001', 'ISTENTISZT-001'))
+        self.assertEqual(LH.LAPOK_MERCE, LH.LAPOK_KIADANDO)
+
+    def test_ki18_csak_a_ket_kiadando_lap_kesz_okan_bukik(self):
+        self.r.ir(LH.HIBAOKOK, hibaok_teljes())
+        self.r.commit('teljes hatókör')
+        self.r.mer({l: ('L11-SORREND',) for l in NEGY})
+        buk, _ = self.r.kapu(ki18=True)
+        self.assertEqual(sorted((x[0], l) for x in buk for l in NEGY if l in x[3]), [('F4', 'HAMART-001'), ('F4', 'ISTENTISZT-001')])
+
+    def test_ki18_zold_nulla_merce(self):
+        self.r.ir(LH.HIBAOKOK, hibaok_teljes())
+        self.r.commit('teljes hatókör')
+        self.r.mer({})
+        self.assertEqual(self.r.kapu(ki18=True)[0], [])
+
+    def test_ki18_bukik_a_nem_mert_merce_lapon(self):
+        self.r.ir(LH.HIBAOKOK, hibaok_teljes())
+        self.r.commit('teljes hatókör')
+        with self.assertRaises(ValueError):                                  # a két kiadandó lapot már a mérés sem hagyja ki
+            self.r.mer({}, kimaradt={'ISTENTISZT-001': 'most nem generálható'})
+        self.r.mer({}, kimaradt={'ANTROP-001': 'most nem generálható'})
+        self.assertEqual(self.r.kapu(ki18=True)[0], [])                      # nem mércelap: a hiánya nem F4
+        regi = LH.LAPOK_MERCE
+        self.addCleanup(setattr, LH, 'LAPOK_MERCE', regi)
+        LH.LAPOK_MERCE = regi + ('ANTROP-001',)                              # a feltétel maga él: mérce lapja mérés nélkül F4
+        self.assertEqual([(x[0], 'ANTROP-001' in x[3]) for x in self.r.kapu(ki18=True)[0]], [('F4', True)])
+
+    def test_kivetel_a_teremt_lapra_nem_allhat(self):
+        self.r.mer(ALAP_HIBAK)
+        self.r.ir(LH.KIVETELEK, '\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('F-TART', 'TEREMT-001', 2) + '\n')
+        self.r.commit('kivétel a TEREMT-re')
+        self.assertEqual(feltetelek(self.r.kapu(zart=['F-TART'], elonezet=self.r.lapok)[0]), ['F7'])
+
+    def test_f7_uzenete_mercelapot_mond_nem_kiadandot(self):
+        _kiv, hibak = LH.kivetel_ertelmez('\t'.join(LH.KIVETEL_OSZLOPOK) + '\n' + kivetel_sor('F-TART', 'MENNY-001', 1) + '\n')
+        uzenet = ' '.join(h[2] for h in hibak if h[0] == 'F7')
+        self.assertIn('a nulla-mérce lapjaira (HAMART-001, ISTENTISZT-001)', uzenet)
+        self.assertNotIn('kiadandó', uzenet)
 
 
 class T9NemNoEsKivetel(Alap):
