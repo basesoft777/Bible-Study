@@ -654,7 +654,12 @@ def ures_hatar(en, hu, h, res):
         if re.match(r'\W*' + angol.pattern, sajat) and len(angol.findall(elott + sajat)) == 1:
             m = list(magyar.finditer(res_hu))
             if len(m) == 1 and sum(w.lower() not in ('a', 'az') for w in re.findall(r'[^\W\d_]+', res_hu[:m[0].start()])) <= len(szavak):
-                return ah + _jel_elott(koz, a + m[0].start()), 'szófajnév'
+                s = m[0].start()
+                # a sor saját pontszáma („… l. Be Ry. 3 kötőszó”) a sorral megy, ha az előző sor angolja nem azzal zárul
+                sz = re.search(r'(?<=[.;:!?)\]] )(\d{1,2})\.? $', res_hu[:s])
+                if sz and not re.search(r'(?<!\d)%s\W*$' % sz.group(1), elott):
+                    s = sz.start()
+                return ah + _jel_elott(koz, a + s), 'szófajnév'
     irasjel, zaro = list(_IRASJEL.finditer(res_hu)), elott.rstrip()[-1:]
     if zaro and zaro in ';:)]' and _IRASJEL.findall(elott) + _IRASJEL.findall(sajat) == [m.group() for m in irasjel]:
         p = a + irasjel[len(_IRASJEL.findall(elott)) - 1].end()
@@ -682,11 +687,16 @@ def ures_itelet(ut=None):
 
 
 _LATIN_BETU_SZAM = re.compile('[0-9A-Za-zÀ-ÖØ-öø-ɏḀ-ỿ]')
+_SZAMLALO_JEL = re.compile(r'_\d+')
 
 
 def szo_elejere(hu, p):
-    """Ha a határ latin betűre vagy számra esik, a szó vagy jel (`_193`, `X-ban`) elejére lép vissza: a sorok összefűzése
-    szóközt illesztene a közepébe. Írásjelre eső határ, héber betű és mellékjel nem mozdul."""
+    """A határ nem eshet szó vagy jel közepére: a sorok összefűzése szóközt illesztene oda. `_<szám>` jelre eső határ
+    ELŐRE lép (a jel az előző sor végén marad, a sor a jel utáni első nem szóköz jellel kezdődik); latin betűre vagy számra
+    eső határ a szó (`X-ban`) elejére lép vissza. Írásjelre eső határ, héber betű és mellékjel nem mozdul."""
+    for m in _SZAMLALO_JEL.finditer(hu):
+        if m.start() <= p < m.end():
+            return len(hu) - len(hu[m.end():].lstrip())
     if p < len(hu) and _LATIN_BETU_SZAM.match(hu[p]):
         while p and (hu[p - 1] in '_-' or _LATIN_BETU_SZAM.match(hu[p - 1])):
             p -= 1

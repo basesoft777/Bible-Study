@@ -414,6 +414,12 @@ class UresHatar(unittest.TestCase):
     def test_ket_ures_sor_egymas_utan(self):
         self.assertEqual(self._fut(['אב', 'אב (see', '1); word (see', '2) דג'], 'אב (l. 1); szó (l. 2) דג')[0], ['אב (l.', '1); szó (l.', '2) דג'])
 
+    def test_szofajnev_elotti_pontszam_a_sorral_megy(self):
+        self.assertEqual(self._fut(['אב', 'אב see Be Ry.', 'conjunction דג'], 'אב l. Be Ry. 3 kötőszó דג')[:2],
+                         (['אב l. Be Ry.', '3 kötőszó דג'], {2: 'szófajnév'}))
+        # az előző sor angolja maga zárul a számmal: ott marad
+        self.assertEqual(self._fut(['אב', 'אב see Ry. 3.', 'conjunction דג'], 'אב l. Ry. 3 kötőszó דג')[0][0], 'אב l. Ry. 3')
+
     def test_soronkenti_itelet(self):
         en, hu, k = ['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג', ('H0001', '3')
         self.assertEqual(self._fut(en, hu, {k: 'kettő'})[:2], (['apa אב egy', 'kettő דג'], {2: 'soronkénti ítélet'}))
@@ -422,7 +428,8 @@ class UresHatar(unittest.TestCase):
 
     def test_hatar_nem_esik_szo_vagy_jel_kozepere(self):
         for hu, elotte, utana in (('határozószóként', 'határozó', 'határozószóként'),       # szó közepe
-                                  ('יָכֹל,_193 ige', '193', '_193 ige'),
+                                  ('יָכֹל,_193 ige', '193', 'ige'),                             # számláló: előre lép
+                                  ('יָכֹל,_193 ige', '_193', 'ige'),
                                   ('a Qal-ban áll', 'ban', 'Qal-ban áll'),
                                   ('lásd. .Hithpo`lel', '.Hithpo', '.Hithpo`lel'),          # írásjel: nem mozdul
                                   ('apa אבדג szó', 'דג', 'דג szó')):                       # héber betű: nem mozdul

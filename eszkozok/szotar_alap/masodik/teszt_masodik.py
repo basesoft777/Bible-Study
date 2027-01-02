@@ -29,6 +29,13 @@ def test_athelyezes():
     assert at((4, 7, 'xyz')) is None
 
 
+def test_magaban_szoveg_a_jegyzekben():
+    """a `vegig.tanuk_ir` a jegyzék sorait betűre veti össze: eltérő szövegnél az újrafuttatás megállna"""
+    gyoker = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    sorok = [r for r in AL.t(os.path.join(gyoker, *VG.B.MERT_UT.split('/'))) if r['nev'].startswith('OPUS_ITELET_')]
+    assert sorok and {r['magaban_eleg'] for r in sorok} == {VG.MAGABAN}
+
+
 def test_pontos_hely():
     c = 'x ׳ח הַמִּשְׁפָּטָ y'
     s, e = AL.pontos_hely(c, '׳ח הַמִּשְׁפָּט', 3)              # elcsúszott hely; a szélső mellékjel is a betűhöz tartozik
