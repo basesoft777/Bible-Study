@@ -378,6 +378,66 @@ class TanusHatar(unittest.TestCase):
         self.assertEqual(hi.hatar_hibak(ures, hu('', 'אב 1:1; אבי 2:2; — apa', '', '2 ős 4:4'), {('H1', '3')}), [])
 
 
+class UresHatar(unittest.TestCase):
+    """F241-KU28.9: az üres magyar cella kezdete a két nyelv közös jeleiből; a kétes határ nyitva marad."""
+
+    def _fut(self, en, hu, itelet=None):
+        """a cellák szövege és az okok; az 1. sor a cím, a 2. a magyar szöveg elejét kapja, a többi üres"""
+        sorok = [dict(strong='H0001', sorszam=str(i + 1), jel='', szoveg=x) for i, x in enumerate(en)]
+        er = [['jelolo_nelkul', '', None], ['jelolo_nelkul', '', 0]] + [['jelolo_nelkul', '', None] for _x in en[2:]]
+        kitoltve, nyitott = hi.ures_hatarok('H0001', sorok, er, hu, itelet or {})
+        p = sorted(e[2] for e in er if e[2] is not None) + [len(hu)]
+        cellak = [hu[a:b].strip() for a, b in zip(p, p[1:])]
+        self.assertEqual(''.join(''.join(cellak).split()), ''.join(hu.split()))
+        self.assertEqual(sorted(list(kitoltve) + [i for i, _ok in nyitott]), list(range(2, len(en))))
+        return cellak, kitoltve, dict(nyitott)
+
+    def test_jelek(self):
+        for en, hu, cellak, ok in (
+                (['אב', 'father אב', 'דג see דב'], 'apa אב (דג l. דב)', ['apa אב', '(דג l. דב)'], 'tanú, a sor jellel nyit'),
+                (['אב', 'father אב (compare', '3); again דג'], 'apa אב (vö. 3); ismét דג', ['apa אב (vö.', '3); ismét דג'], 'jelsor, a sor jellel nyit'),
+                (['אב', 'father אב,', 'again דג'], 'apa אב, ismét דג', ['apa אב,', 'ismét דג'], 'tanú, az előző sor jellel zár'),
+                (['אב', 'on דב,.', 'Note דג'], 'a דב,-ról. Megjegyzés דג', ['a דב,-ról.', 'Megjegyzés דג'], 'tanú, az előző sor jellel zár'),
+                (['אב', 'or דב', 'noun דג'], 'vagy דב_57 főnév דג', ['vagy דב_57', 'főnév דג'], 'tanú, az előző sor jellel zár'),
+                (['אב', 'אב passive of', 'Qal, with דג'], 'אב; a Qal szenvedője, ezzel: דג', ['אב; a', 'Qal szenvedője, ezzel: דג'], 'jelsor, a sor jellel nyit'),
+                (['אב', 'אב and', 'Dual דג'], 'אב és kettős szám דג', ['אב és', 'kettős szám דג'], 'szófajnév'),
+                (['אב', 'אב of ignorance.', 'New word דג'], 'אב a tudatlanságról. Új szó דג', ['אב a tudatlanságról.', 'Új szó דג'], 'az egyetlen mondatvég')):
+            self.assertEqual(self._fut(en, hu)[:2], (cellak, {2: ok}), hu)
+
+    def test_ketes_hatar_nyitott(self):
+        for en, hu in ((['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג'),
+                       (['אב', 'אב according to Ges^3', 'word דג'], 'אב Ges^3 szerint szó דג'),
+                       (['אב', 'father אב (3', 'x 3) דג'], 'apa אב (3 valami 3) 3 דג')):
+            cellak, kitoltve, nyitott = self._fut(en, hu)
+            self.assertEqual((cellak, kitoltve, list(nyitott)), ([hu], {}, [2]))
+
+    def test_ket_ures_sor_egymas_utan(self):
+        self.assertEqual(self._fut(['אב', 'אב (see', '1); word (see', '2) דג'], 'אב (l. 1); szó (l. 2) דג')[0], ['אב (l.', '1); szó (l.', '2) דג'])
+
+    def test_szofajnev_elotti_pontszam_a_sorral_megy(self):
+        self.assertEqual(self._fut(['אב', 'אב see Be Ry.', 'conjunction דג'], 'אב l. Be Ry. 3 kötőszó דג')[:2],
+                         (['אב l. Be Ry.', '3 kötőszó דג'], {2: 'szófajnév'}))
+        # az előző sor angolja maga zárul a számmal: ott marad
+        self.assertEqual(self._fut(['אב', 'אב see Ry. 3.', 'conjunction דג'], 'אב l. Ry. 3 kötőszó דג')[0][0], 'אב l. Ry. 3')
+
+    def test_soronkenti_itelet(self):
+        en, hu, k = ['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג', ('H0001', '3')
+        self.assertEqual(self._fut(en, hu, {k: 'kettő'})[:2], (['apa אב egy', 'kettő דג'], {2: 'soronkénti ítélet'}))
+        self.assertIn(2, self._fut(en, hu, {k: 'három'})[2])                     # elavult idézet: nyitva marad
+        self.assertIn(2, self._fut(['אב', 'father אב one', 'two דג'], 'apa אב egy kettő kettő דג', {k: 'kettő'})[2])
+
+    def test_hatar_nem_esik_szo_vagy_jel_kozepere(self):
+        for hu, elotte, utana in (('határozószóként', 'határozó', 'határozószóként'),       # szó közepe
+                                  ('יָכֹל,_193 ige', '193', 'ige'),                             # számláló: előre lép
+                                  ('יָכֹל,_193 ige', '_193', 'ige'),
+                                  ('a Qal-ban áll', 'ban', 'Qal-ban áll'),
+                                  ('lásd. .Hithpo`lel', '.Hithpo', '.Hithpo`lel'),          # írásjel: nem mozdul
+                                  ('apa אבדג szó', 'דג', 'דג szó')):                       # héber betű: nem mozdul
+            self.assertEqual(hu[hi.szo_elejere(hu, hu.index(elotte)):], utana, hu)
+        k = ('H0001', '3')
+        self.assertEqual(self._fut(['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג', {k: 'ettő'})[0], ['apa אב egy', 'kettő דג'])
+
+
 class FolytatasMondat(unittest.TestCase):
     """F241: a „szövege az előző sorban” csak akkor áll, ha a logikai szakaszban van magyar szöveg."""
 

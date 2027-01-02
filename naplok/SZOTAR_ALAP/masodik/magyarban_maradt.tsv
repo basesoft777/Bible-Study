@@ -1,0 +1,34 @@
+# Az angolban javított, a magyar szakaszban betűre megmaradt hibás alak (N-F241uyb) | scope=sef_opus_bdb napló 2713 héber betűs, legalább négyjeles angol cseréje (KU28.9) | forras=naplok/BEOLVASZTAS/sef_opus_bdb/naplo.tsv, adat/bdb_szakasz_hu.tsv, adat/bdb_szakaszok.tsv | ts=2027-01-02
+strong	sorszam	fajta	regi	uj
+H0535	4	szorend	הובישׁ אבל, שׁדד,;	שׁדד, אבל, הובישׁ;
+H0727	10	kotojel	הָאֱלֹהִים4:13	הָאֱלֹהִים 4:13
+H1004	5	egyeb	-3בֵּית הַנָּשִׁים	(3) בֵּית הַנָּשִׁים
+H1288	17	kotojel	שׁלום):בך	שׁלום): בך
+H1697	21	kotojel	שׁמעיה12:15,	שׁמעיה 12:15,
+H1870	15	kotojel	הָרִאשֹׁנִים17:3	הָרִאשֹׁנִים 17:3
+H1984	17	egyeb	בְּהַלֵּל דָּוִיד בְּיָדָם ). 7:6	); בְּהַלֵּל דָּוִיד בְּיָדָם 7:6
+H2063	10	szorend	זֹאת לָמָההָֽ֗֗֗יְתָה	לָמָה ֗֗֗ הָֽיְתָה זֹאת
+H3104	3	kotojel	שׁוֺפְרוֺת(ה)י(ו)בלים	שׁוֺפְרוֺת (ה)י(ו)בלים
+H3426	4	szorend	לֵית לַיִת,,	לַיִת, לֵית,
+H3824	12	kotojel	לדרשׁ19:3;	לדרשׁ 19:3;
+H3871	3	kodtoredek	b>לוּחַ	לוּחַ
+H4182	2	szorend	Gath מוֺרֶ֫שֶׁת	מוֺרֶ֫שֶׁת גַּת
+H4191	2	szorend	מִית מוּת,,	מוּת, מִית,
+H4480	3	egyeb	השׁקיט >	השׁקיט
+H5126	2	kotojel	(יְהוֺשֻׁעַ)בִּן־נוּן	(יְהוֺשֻׁעַ) בִּן־נוּן
+H5387	2	egyeb	' I. נָשִׂיא	I. נָשִׂיא
+H5704	29	kotojel	להשׁחית26:16;	להשׁחית 26:16;
+H5753	9	szorend	II. עָוֺן עוה,;	עָוֺן, II. עוה;
+H5782	8	igehely	בְּהָעִיר) 73:20	בְּהָעִיר) Psa 73:20
+H6213	2	szorend	מעשיהו אלעשה, עשיו,;	עשיו, אלעשה, מעשיהו;
+H6440	43	rovidites_jel	׳אֶתפֿ שְׁלֹמֹה	אֶת־פ׳ שְׁלֹמֹה
+H6440	59	egyeb	מלפניך. משׁפטי	מלפניך משׁפטי
+H6726	2	rovidites_jel	׳הַרצֿ	הַר־צ׳
+H7058	2	szorend	קָלִי שְׂעֹרִים, חִטִּם,;	חִטִּם, שְׂעֹרִים, קָלִי;
+H7272	4	kotojel	שֹׁרֶשׁ;אֶצְבְּעוֺת	שֹׁרֶשׁ; אֶצְבְּעוֺת
+H7311	23	kotojel	׳אֶליֿ	אֶל־י׳
+H7931	3	egyeb	שִׁכְנוּ.	שִׁכְנוּ
+H8002	2	rovidites_jel	עולות ׳ז, שׁ׳,	עולות, ז׳, שׁ׳,
+H8002	2	rovidites_jel	עלה ׳ז,	עלה, ז׳,
+H8210	9	rovidites_jel	׳ח שְׁפוּכָה	ח׳ שְׁפוּכָה
+H9005	14	kotojel	לשׁמרון18:2;	לשׁמרון 18:2;

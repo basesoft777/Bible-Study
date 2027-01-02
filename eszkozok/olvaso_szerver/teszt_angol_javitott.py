@@ -116,6 +116,10 @@ class TestNaplozottHivatkozasok(unittest.TestCase):
 
     ADAT = os.path.join(os.path.dirname(os.path.dirname(D)), 'adat', 'bdb_szakaszok.tsv')
     NAPLO = os.path.join(os.path.dirname(os.path.dirname(D)), 'naplok', 'BDB_BEOLVASZTAS_2026-12-22.tsv')
+    # F241-KU28.9: a szótár 2. adagja a két nyitott helyen a szórendet javította (sef_opus_bdb-18614, -21096): a helyek nem
+    # nyitottak többé, a cellában a „Leviticus” alak áll a napló „Lev” alakja helyett: {(Strong, napló-alak): a mai alak}
+    KU289_MAI = {('H6133', 'Lev 25:47'): 'Leviticus 25:47', ('H7903', 'Lev 18:23,'): 'Leviticus 18:23,'}
+
     @staticmethod
     def _sorok(ut):
         with open(ut, encoding='utf-8', newline='') as f:
@@ -149,7 +153,10 @@ class TestNaplozottHivatkozasok(unittest.TestCase):
             return re.sub('_\\d+|[\u0591-\u05c7\u05f3 ]', '', unicodedata.normalize('NFD', t))
         valtozatok = [angol(v) for v in (None, 0, 1)]
         self.assertEqual([(s['strong'], s['javitott_alak']) for s in jav
-                          if not any(vaz(s['javitott_alak']) in v[s['strong']] for v in valtozatok)], [])
+                          if not any(vaz(s['javitott_alak']) in v[s['strong']] for v in valtozatok)], list(self.KU289_MAI))
+        # a név szerint ismert helyeken a hivatkozás ma is áll, teljes könyvnévvel
+        for (strong, _javitott), mai in self.KU289_MAI.items():
+            self.assertIn(vaz(mai), valtozatok[0][strong], strong)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,163 @@
+tid	itelet	jobb	indok
+Tb0a85397e0bd	A	-	A két név és a vessző rendben áll; a B-ben a szórend felborult, és vessző maradt a zárójel előtt.
+T3fb13fb0f959	A	-	A kötőjel a rövidített alak elején áll, ahogy a Sefariában; a B-ben a végére került.
+T0616456c2248	B	-	A rövidített végződés előtt áll a maqqéf; az A-ban utána, vagyis rossz oldalon.
+T026aabeef321	A	-	A rövidítésjel a hé után áll; a B-ben a szó elejére csúszott.
+T2ff995c88593	B	-	A vessző a két névalak között áll; az A-ban a zárójel elé csúszott, a két alak közt nincs vessző.
+Tcfdf03e11cb1	B	-	A szó: line; az A-ban hibás nagy E áll.
+Ta30f9e069728	A	-	A B-ben az istennév rövidítése összetapadt a 2Chr hivatkozással.
+T0cf12943b24c	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+Tf834f7743d24	B	-	Az A-ban a héber szó összetapadt a 2Chr hivatkozással.
+Tc5857c2f916d	B	-	Az átírás Maṣṣoth, pont alatti s-sel; az A-ban betűkészlethiba (ƒ) áll.
+Ta604fbb548d2	A	-	A vers alakja (Ez 32:16) két núnos; a B-ből kiesett a második nún.
+Tb75580dc8f75	A	-	A név görög alakja khível kezdődik (Χελκαθ); a B kszíje betűcsere.
+T2095aafe5469	A	-	A B-ben az Imperfect, a szám és a feminine összetapadt.
+Tc03ab1fa1171	A	-	Az asszír szó ṣalmu; a B-ben betűkészlethiba (ƒ) áll.
+T2b3cb29f0130	B	-	Az m. itt alpontjel (az l. pont után), nem a masculine rövidítése; az A tévesen oldotta fel.
+Tc28bf7e3a161	B	-	Az A-ban az Ahaz összetapadt a 2Chr hivatkozással.
+Te2c00cee02b9	A	-	Előbb a késői héber alak, utána a Targum jele a Jon felső indexszel; a B-ben a jel és a vessző elcsúszott.
+Tdaf9c9475885	B	-	A 119:117 a helyes hivatkozás; az A-ban jelölőkód maradt.
+T4e7dd146779c	B	-	A zárójelpár és a rövidítésjel a helyén van; az A-ban szétesett.
+T3493156279f6	B	-	A kifejezés rendje יְמֵי חֶלְדִּי, a Sefaria is így írja; az A-ban a két szó felcserélődött.
+Tfea5caf600b4	B	-	A szórend a vers (Péld 3:34) és a Sefaria szerinti; az A-ban megfordult.
+Ta1ec51bc4ca5	egyik_sem	B	Az A-ban ráfe áll a kötőjel helyén, és a vessző elcsúszott; a B jelei jók, de a két alak rendje a Sefariáéhoz képest fordított.
+T114ddee8cbb4	A	-	A ZMG 1888-as kötete a 42. (xlii); a xiii betűtévesztés.
+T6022400535ee	A	-	A B-ben az Imperfect összetapadt a személy számával.
+T9b7a6ce07a74	A	-	A helynév Ḳurêyât; a B-ben betűkészlethiba (†) áll a Ḳ helyén.
+Taa55260989c8	A	-	A kifejezés שִׂים ע׳ עַל; a B-ben kód maradt, a szó csonka, és a rend fordított.
+T38645fd49a82	B	-	A rövidítésjel a het után áll; az A-ban a szó elejére csúszott.
+T8ea85ca1763c	A	-	A vers alakja (Ezsd 6:10) מהקרבין; a B-ből kiesett a rés.
+T60b0084db550	B	-	A szócikk a héber címszóval kezdődik; az A elején az átírás levált vége ('ad) áll.
+Tc53e45e215a7	A	-	Az átírásban ŏ áll; a B-ben betűkészlethiba (©) van.
+T9ef9a96cd95b	B	-	A rövidítésjel a dálet után áll; az A-ban a szó elejére csúszott.
+T018c01605621	A	-	A hivatkozás 2Kin 15:29; a B-ben összetapadt, és vessző áll a kettőspont helyén.
+T4b4985e9071f	B	-	Az A-ban az unto összetapadt a 2Chr hivatkozással.
+T98cce231b9de	B	-	A vers (1Móz 6:2) szórendje מכל אשׁר בחרו; az A-ban felcserélődött.
+Tad1dadd9b837	A	-	A rövidítésjel a sin után áll; a B-ben a betű elé csúszott.
+Tc3fed93b5404	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+T22752166166c	A	-	A görög név khível kezdődik: (Χ)αβωρ; a B kszíje betűcsere.
+T6a871f28aca2	B	-	A rövidítésjel a het után áll; az A-ban a szó elejére csúszott.
+T6872b201e2af	B	-	A távolság 6 3/4 mérföld, a Sefaria is ezt adja; az A-ban a tört dátummá torzult.
+T086316663aee	B	-	A vers (1Kir 7:40) alakja כיֹּרות, holemmel; az A hirikje hibás.
+T294b7444e875	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+T9cd1beea3cbe	B	-	A hegy neve ʿAṭṭarûs; az A-ban betűkészlethibák (±, ‰) állnak.
+Teb31490760f8	B	-	A vers szava (3Móz 11:35) תנור, súreqqel; az A-ban zajin áll a váv helyén.
+T79b8d431fe8a	A	-	A rövidítésjel a mém után áll; a B-ben elé csúszott.
+T18f8a9764553	A	-	A vers alakja דְּגַן, svával; a B-ben a dálet alatt két magánhangzójel áll.
+Ta8c726ced9ab	B	-	A 172 beolvadt lábjegyzetszám, a szótári szöveg Perfect.
+T5bfbba90390b	B	-	A Sefaria is false-t ír; a nagybetűs FALSE gépi átalakítás nyoma.
+Tb212c42623dd	B	-	A rövidítésjel a csonkolt אחימ után áll; az A-ban a következő szóhoz csúszott.
+T2419946513d7	B	-	A mondat értelme: a Masora feleslegesnek jelzi az alefet (noting); az A nothing alakja elírás.
+Ta08a130765eb	A	-	A מִפְּנֵי י׳ rendje és rövidítésjele ép; a B-ben a jód előre, a jel a zárójelhez csúszott.
+T13bc505fe0ec	B	-	Mindkét rövidítésjel a betűje után áll; az A-ban a második a szó elé csúszott.
+Tff68732d0bfb	A	-	A rövidítésjel a bét után áll; a B-ben elé csúszott.
+Tf639c1b62e52	B	-	A görög helynév Ὤν, a héber אָוֶן megfelelője; az A étája betűtévesztés.
+T256f4a7ade02	A	-	A vers (1Móz 18:14) szórendje; a B-ben a מי׳ előre került, a jele elé csúszott.
+T03123490bc89	B	-	A címszó יֵ֫צֶר, szegollal, ahogy a versben; az A kámeca hibás.
+Tb7056e06bd02	A	-	Az utalás a לִשְׁכָּה szócikkre szól; a B végén kaf áll hé helyett.
+Tc2e0b7c55d3e	B	-	A rövidítésjel a zajin után áll; az A-ban elé csúszott.
+T9b6d8f6f0442	B	-	A medence szava כיור, rés végű (2Kir 16:17); az A dáletje betűtévesztés.
+T8886b9574ddd	B	-	A héber hét görög átírása khível kezdődik (Χεσλης); az A kszíje betűcsere.
+T17af3cef2687	B	-	A hímnemű alak áll elöl, a vessző a két alak között; az A-ban a rend megfordult, a vessző elcsúszott.
+T9075b0dbaf8e	B	-	A Talmud-lapszám 98b; az A-ban fölös kettőspont áll benne.
+Te07079aad787	A	-	A vessző a két alak között áll; a B-ben a zárójel elé csúszott.
+T8e6e55ed17ad	B	-	A vers alakja (Préd 12) ובטלו, vávval; az A-ban kettős jód áll a végén.
+Td080d89ca241	B	-	A helynév Ḥaṣâṣâ, a Sefaria is így írja; az A-ban betűkészlethibák állnak.
+T3b6240184fdd	B	-	A rövidítésjel a csonkolt szó végén áll; az A-ban az elejére csúszott.
+Te4cc29def010	B	-	Az m. itt alpontjel, a Sefaria is így írja; az A tévesen masculine-ra oldotta fel.
+Tf7bcbf96bbcd	B	-	A vers (Bír 18:7) szórendje מַכְלִים ד׳; az A-ban a rend és a jel felborult.
+Tc48c85577138	B	-	A vers (Préd 12) kifejezése יֹתֵר שֶׁ; az A-ban csonka a szó, és fordított a rend.
+Td767e174ac5e	A	-	A vessző a két alak között áll; a B-ben az egyenlőségjel elé csúszott, a rend megfordult.
+Tfede79f83c82	A	-	A Targum jele a két alak előtt áll, a Sefaria szerint is; a B-ben a rend és a vessző felborult.
+T706a9ae8c125	A	-	A vers (Zak 12:8) szórendje; a B-ben a szavak összekeveredtek és összetapadtak.
+T02ea6a4e3ad5	A	-	Az asszír szó ḳaḳḳaru; a B-ben betűkészlethiba (‡) áll.
+Tc210ee727e46	B	-	A kifejezés rendje נִשְׁכַּח מִפֶּה, ige és elöljáró (5Móz 31:21); az A-ban megfordult.
+T3f31c53cc138	B	-	A szócikk a szögletes zárójeles címszóval kezdődik; az A elején az átírás levált vége ('ar) áll.
+T421e2143a6c0	B	-	Az arám szó בְּדִיל, a szakasz többször is így írja; az A rése betűtévesztés.
+T43d2ab14579b	B	-	Az ordít ige שׁאג; az A-ban nún áll a gimel helyén.
+T7e72a9b72dbe	A	-	A rövidítésjel a szó végén áll; a B-ben az elejére csúszott.
+Ta93259c57880	B	-	A rendes, majd a szüneti alak áll vesszővel elválasztva, a Sefaria szerint is; az A-ban a rend és a vessző felborult.
+T3d4eed6b23d8	B	-	A vers (Ez 14:22) szórendje על הרעה; az A-ban megfordult.
+T3bdc30b2a1fb	B	-	A vers alakja (2Sám 20:21) מֻשְׁלָךְ, záró kaffal; az A hétje betűtévesztés.
+Ta74cd8d75aff	A	-	A δι᾽ végén hiányjel áll az ióta után; a B-ben a jel tévesen az iótára került.
+Ta987cda4aae9	B	-	A vessző a két igealak között áll; az A-ban a zárójel elé csúszott, a rend megfordult.
+T9cf39d66d8af	B	-	A st. c. itt status constructus (a főnévlánc birtokos állapota); az A tévesen stative with-re oldotta fel.
+Ta02b85382df0	B	-	A két görög szó elején erős hehezet jár (ὑφ’ ἡλίῳ); az A-ban gyenge hehezet áll.
+T32a57e8e0c40	B	-	A maqqéf és a rövidítésjel a helyén van; az A-ban ráfe maradt, a jel a szó elejére csúszott.
+T49923213747e	A	-	Mindkét rövidítésjel a sin után áll; a B-ben a második elé csúszott.
+Tfc7ce0c201e3	B	-	A vers (Dán 4:32) szava és szórendje; az A-ban az ige kaffal áll, és a rend szétesett.
+T937c2ecbc41b	B	-	Az A-ban a héber szó összetapadt a 2Chr hivatkozással.
+T64bb40b6bdc3	B	-	A vers alakja (Dán 2:23) alefre végződik, a maqqéf a rövidített alak előtt áll; az A-ban hé van, a kötőjel rossz oldalon.
+T875a6a8ca580	B	-	Az A-ban a címszóhoz időpontnak látszó gépi maradvány (6:00 AM) tapadt.
+T52bd16b57b81	A	-	A vers alakja (2Kir 3:25) réssel áll; a B dáletje betűtévesztés.
+Teb95e8a33e73	A	-	A hivatkozás 2Sam 10:12; a B-ben jelölőkód-maradvány (>) áll utána.
+T04dcc01dc916	A	-	A vers szava (Ézs 53:5) מפשׁענו, pével; a B-ben a pé helyén mém áll.
+T1a6a1590aac7	A	-	Mindkét rövidítésjel a sin után áll; a B-ben a második elé csúszott.
+T9f9e516437b1	B	-	A rövidítésjel az alef után áll; az A-ban a szó elejére csúszott.
+Tc86be64e18cd	B	-	Az asszír szó nagâšu; az A-ban karakterkód-maradvány áll.
+Ta8c43c5cb0b0	A	-	A vers (Jer 8:18) szórendje עֲלֵי יָגוֺן; a B-ben megfordult.
+Tad1502c3a94c	A	-	A vers (Én 3:9) szórendje és helyes המלך; a B-ben a rend fordított, a szó hibás hettel áll.
+Teb639c8edeba	A	-	A B-ben a vessző után fölös pont áll.
+T15c6396bba1b	B	-	A három név vesszővel tagolva, a Sefaria rendjében áll; az A-ban a rend és az írásjelek felborultak.
+Tee2ff16fba7f	A	-	A vers szava (Péld 8:2) béttel áll; a B kafja betűtévesztés.
+Tf029369bcdf4	A	-	A vers szava חשׁך, vesszővel elválasztva; a B-ben hettel áll a vége, a rend fordított, a vessző hiányzik.
+T4b29c5c9c9d6	B	-	A szó után maqqéf áll, a Sefaria szerint is; az A-ban ráfe maradt a helyén.
+T732bb6548eb8	A	-	Az asszír név Raṣappa; a B-ben betűkészlethiba (ƒ) áll.
+T4583307793f9	A	-	A név a versben (1Móz 38:1) hettel kezdődik; a B héje betűtévesztés.
+T2941095124a1	B	-	Az A-ban a héber szó összetapadt a 2Chr hivatkozással.
+T6f8bb19c396d	B	-	A helynév rendje בֵּית מְעוֺן; az A-ban a két szó felcserélődött.
+T51609b1caee1	B	-	Az asszír szó ḳaṣâṣu; az A-ban betűkészlethibák állnak.
+T237284af2fa9	B	-	A 4t. előfordulásszám, nem versszám; az A-ban kötőjellel a vershez tapadt.
+Tec85238a6441	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+T1213dad58f9a	B	-	A vessző a két alak között áll; az A-ban a végére csúszott, a rend megfordult, és fölös dágés áll a lámedben.
+T6fdcb1d08b9c	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+T6ba995eaf599	A	-	Az asszír szó ḳalâlu; a B-ben betűkészlethiba (‡) áll.
+T211acaf74f3b	A	-	A מצד, מצדה szavak a צוד gyökhöz tartoznak; a B rése betűtévesztés.
+T05fbae281d19	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+Tfe28c32703c5	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+T4d181bd2e4e4	B	-	A fejezet 1Kin 7, a 42. vers kétszer; az A-ban feloldatlan V: maradt, és ismétlés áll.
+T670bc700447a	A	-	A maqqéf és a rövidítésjel a helyén van; a B-ben ráfe maradt, a jel az elejére csúszott.
+Ta16a0265244b	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+Tc9e476b829a7	A	-	A vers (1Krón 17:4) szórendje, a jel a gimel után; a B-ben a rend fordított, a jel elcsúszott.
+T8e0f74d9c622	B	-	Az A-ban a héber szó összetapadt a 2Chr hivatkozással.
+T142fc395c3a0	B	-	A szórend a versé (1Sám 20:41: מאצל + főnév) és a Sefariáé; az A-ban megfordult.
+T7486f4ac5f35	A	-	A vers (Zsolt 12:3) szórendje בְּלֵב וָלֵב; a B-ben megfordult.
+T277047e18be4	A	-	A vers alakja (Ezsd 7:14) בידך, záró kaffal; a B hetje betűtévesztés.
+T9ac5da3c5b82	A	-	A rövidítésjel a het után áll; a B-ben elé csúszott.
+Tb853acdcd1cb	A	-	A kifejezés הָלַךְ בֶּאֱמֶת, a Sefaria is így írja; a B-ben a rend fordított, és het áll a kaf helyén.
+Tc331a5bbdb23	B	-	A lámed alatt egy sva áll; az A-ban kettő.
+Te1d74f6a0e15	A	-	A három helynév a szakasz korábbi rendjében, vesszőkkel tagolva áll; a B-ben a rend és a vesszők felborultak.
+T9e523365812b	B	-	A kifejezés כּ׳ לֵב (Ézs 65:14); az A-ban a rend fordított, a szavak összetapadtak.
+Ta0639c7dc9dc	A	-	A rövidítésjel a mém után áll; a B-ben elé csúszott.
+T3b1ee053c377	B	-	A vers (Bír 20:23) elöljárója עִם; az A pathahja (עַם) hibás.
+Tee0bb40551fb	A	-	A maqqéf a rövidített névvég előtt áll; a B-ben a kötőjel a végére került.
+T8bfcab4f113f	B	-	A vers alakja (Ez 22:22) záró kaffal, svával áll; az A-ban kámec van a kaf alatt.
+T48fd73b815df	A	-	A B-ben a két héber szó összetapadt.
+Tf9899f74355a	A	-	Mindkét rövidítésjel a betűje után áll; a B-ben mindkettő elé csúszott.
+T1d0ccff8c15e	B	-	Az A-ban a defeat összetapadt a 2Chr hivatkozással.
+T05e8c1880b09	B	-	A szakasz a II. sorszámmal kezdődik; az A elején az átírásból levált aposztróf áll.
+Td9c971cf8531	B	-	Az asszír szó ḫaṣbu; az A-ban betűkészlethibák (—, ƒ) állnak.
+T9cef04263d70	B	-	Az angol szó mutilate; az A-ban fölös l áll.
+T7641dcf1c167	A	-	A B elején jelölőkód-maradvány (b>) áll.
+Tad313d5680b4	B	-	A vers szava (Ez 27:20) חפשׁ, hettel; az A távja betűtévesztés.
+Tc0fffaeafe51	B	-	Az A-ban a stand összetapadt a személy számával.
+T458a1f7d8986	B	-	A maqqéf és a rövidítésjel a helyén van; az A-ban ráfe maradt, a jel az elejére csúszott.
+T0bae56a55b0d	A	-	A B elején az átírásból levált aposztróf áll.
+T5f93a231fa5f	B	-	Az átírás maṣṣēbā, a Sefaria is így írja; az A-ban betűkészlethibák állnak.
+T604892028aee	B	-	A bibliai héber megfelelő בָּזַר, zajinnal; az A vávja betűtévesztés.
+Tf5ae20a24f96	A	-	A rövidítés v. infr., pontokkal, a Sefaria is így írja; a B-ben az írásjelek hibásak.
+T4df93ba85220	B	-	A vers szava (Zsolt 89:33) שׁבט, béttel; az A kafja betűtévesztés.
+T2c2d3edf9d77	A	-	A B-ben a héber szó összetapadt a 2Chr hivatkozással.
+T6bf14c153ee1	A	-	A hegy neve ʿAṭṭarus; a B-ben betűkészlethibák állnak.
+T6ece66a23e03	A	-	A rövidítésjel a sin után áll; a B-ben elé csúszott.
+T532fd907cd53	B	-	A var. things itt „különféle dolgok” (various); az A tévesen variant reading-re oldotta fel.
+Tcc885f8030e8	A	-	A versfelsorolás 4:7-8, 11, 13; a B-ben fölös :4: maradt a versszám előtt.
+T7a26d32504cd	B	-	A vers szava (Ézs 53:2) שֹׁרֶשׁ, jobb oldali ponttal; az A szinje hibás.
+T1f4a4f67954b	B	-	A szakasz a héber címszóval kezdődik; az A elején az átírás levált vége (Parets) áll.
+T7965d754bae6	A	-	A vers (5Móz 32:32) kifejezése; a B-ben kaf áll a bét helyén, a rés hiányzik, a maqqéf ráfévá torzult.
+Tb37b2cf33d11	A	-	A v. itt a Mommsen-mű 5. kötete, nem utalószó; a B tévesen see-re oldotta fel.
+T66f154b1a22e	B	-	A három szó vesszővel tagolva, a zárójel előtt vessző nélkül áll; az A-ban a rend és a vesszők felborultak.
+T249126b214b3	A	-	Az asszír szó ḳiššû; a B-ben betűkészlethiba (‡) áll.
+T71cb0579cfc6	B	-	A vers alakja (Ez 27:6) záró kaffal; az A hetje betűtévesztés.
+T016f45ead1f1	A	-	A B-ben a héber szó összetapadt a hivatkozással.
+T6ff23861fe97	A	-	A maqqéf és a rövidítésjel a helyén van; a B-ben ráfe maradt, a jel az elejére csúszott.

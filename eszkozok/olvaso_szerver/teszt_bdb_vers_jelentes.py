@@ -284,7 +284,12 @@ class Tabla(unittest.TestCase):
         i = {k: n for n, k in enumerate(V.FEJ)}
         x = sor(self.sorok, strong='H6666', nyers='143:1')[0]
         self.assertEqual((x[i['konyv_feloldas']], x[i['mt_vers']], x[i['okkod']], x[i['szurt']]),
-                         ('orokolt', 'Zsolt 143:1', 'orokles_tahot', '0'))
+                         ('orokolt', 'Zsolt 143:1', '', '0'))
+        # F241-KU28.9 (sef_opus_bdb-19174): a „people 5:9” helyre a 2. adag beírta a kiesett „Psa” könyvnevet, így a 143:1 közvetlenül a
+        # Zsoltárokból öröklődik; a TAHOT-kapus öröklés valós adaton a H1732 „132:17” helyén áll tovább
+        x = sor(V.general('2026-10-15', ['H1732'])[0], strong='H1732', nyers='132:17')[0]
+        self.assertEqual((x[i['konyv_feloldas']], x[i['mt_vers']], x[i['okkod']], x[i['szurt']]),
+                         ('orokolt', 'Zsolt 132:17', 'orokles_tahot', '0'))
         # a TAHOT-igazolás nélküli hely bizonytalan marad (H0343 „Obadiah 13 … || צָרה יוֺם 46:12”: a BDB itt a párhuzamos
         # kifejezés versére utal, a Strong-szám az Abd 1:12-ben nem áll)
         for x in sor(V.general('2026-10-15', ['H0343'])[0], strong='H0343', nyers='46:12'):
@@ -662,7 +667,10 @@ class CsoportOszlop(unittest.TestCase):
     # `test_karoli_f85_es_tahot` hibája ettől független és megmarad.
     # F241-KU28.7: 7409 Sefariával igazolt szótárjavítás; a tartalomban egyetlen sor változott (H4264, „Gen 33:816” → 1Móz 33:8,
     # addig nem létező vers), a többi eltérés a proveniencia dátuma (naplok/SZOTAR_ALAP/beiras/JELENTES.md): új érték
-    REGI_OSZLOPOK_SHA256 = '9639491da111a291c836262109fa1fe02c3ffa37c01fcaf8a4a607ad6f1db966'
+    # F241-KU28.9: a szótár 2. javítóadagja (7260 angol csere) és a párosítás javítása; 100 sor változott, sor nem került be és
+    # nem esett ki: 54 versváltozás (42 a BDB-szöveg javításából, 12 a párosításéból: naplok/SZOTAR_ALAP/masodik/parositas_valtozas.tsv),
+    # 46 egyéb (28 örökölt-könyv jelzés, ebből 1 feloldásmóddal; 12 útvonal; 6 csak szakasz-sorszám), mind szövegjavításból: új érték
+    REGI_OSZLOPOK_SHA256 = '8ae471e9a617a37ec8adb2f75777be6ccd7867a2c3b9d161bfcd303e7e6a9bbd'
 
     @classmethod
     def setUpClass(cls):
@@ -802,12 +810,14 @@ class TablaJavitasok(unittest.TestCase):
         # (új szerkezeti hibaosztály vagy a hibaosztály eltűnése), a teszt megáll, és a szabályokat át kell nézni
         c = {}
         tabla = V.tabla_betolt()
+        # F241-KU28.9 (a szótár 2. adagja): egyes 130 → 131 (H5011: „location1.” → „location 1.”, az 1. jelentés látszik), törzsfej
+        # 41 → 42 (H6601: „Paul” → „Pu`al”, a Pual törzsfej látszik)
         # a `folytatas` jel beírása után (F241-KI23.21) három utalásbeli törzsnév (H6302/3, H6638/5, H6962/3: „< read | Qal …”) nem fej
         beirva = 'folytatas' in next(iter(tabla.values()))[0]
         for rows in tabla.values():
             for k, v in V.TablaPont(rows).javitott.items():
                 c[k] = c.get(k, 0) + v
-        self.assertEqual(c, {'egyes': 130, 'osszegzo': 76, 'torzsfej': 41 if beirva else 44, 'egyenlo': 4})
+        self.assertEqual(c, {'egyes': 131, 'osszegzo': 76, 'torzsfej': 42 if beirva else 44, 'egyenlo': 4})
 
     def test_proba_sorok_a_sefaria_tanuval_egyeznek(self):
         # a N-F197a 40 soros mintájából az a 16 sor, ahol a bíráló a Sefaria pontját találta helyesnek, és az ismétlődő hibaosztályok
@@ -825,6 +835,14 @@ class TablaJavitasok(unittest.TestCase):
 
 class HivatkozasParositas(unittest.TestCase):
     """F241-KU28.7: a TSV-szövegből kiesett hivatkozás nem csúsztathatja el az azonos fejezet:versű szomszédok párosítását."""
+
+    def test_eggyel_tobb_hivatkozas_a_tablaban(self):
+        # F241-KU28.9, H2370: a forrás „2:41.2: 41; … 2:46”, a javított tábla „2:41. 2:41; … 2:26”: a 2:46 párja a 2:26
+        ki = self._javit('Dan 2:43 +, 2:41; 1singular 2:46 +; 2:8', 'Dan 2:43 +, 2:41. 2:41; 1singular 2:26 +; 2:8')
+        self.assertEqual([(c, v) for _n, _k, c, v in ki], [(2, 43), (2, 41), (2, 26), (2, 8)])
+        # H8548: a „Psalm 40:109” mellett a táblában a 119:109 és a 119:117 áll: a verset tartja meg, a fejezetet javítja
+        ki = self._javit('Psa 109:19; 119:44; Psalm 40:109; Psa 16:5', 'Psa 109:19; 119:44; Psalm 119:109; 119:117; Psa 16:5')
+        self.assertEqual([(c, v) for _n, _k, c, v in ki], [(109, 19), (119, 44), (119, 109), (16, 5)])
 
     def _javit(self, tsv, tabla):
         return [(h['nyers'], h['konyv'], h['c'], h['v']) for h in V.tabla_hivatkozas_javit(

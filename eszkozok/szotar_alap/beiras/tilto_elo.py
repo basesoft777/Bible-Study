@@ -56,13 +56,14 @@ def main(W, csere, kizar):
         elotte = {(x['_sor'], h) for x, helyek, _a in B.tilto_talalatok(W, tilto, t, profil) for h in helyek}
         for x, helyek, _a in B.tilto_talalatok(W, tilto, B.Tablak(W, kapott), profil):
             if any((x['_sor'], h) not in elotte for h in helyek):
-                for r in cserek:
-                    if (r['tabla'], r['mezo']) == (x['tabla'], x['mezo']) and \
-                            B.kulcs_bont(r['kulcs']) == B.kulcs_bont(x['kulcs']):
-                        ide = [r for r in (r,) if x['regi'] in r['regi'] or x['uj'] in r['uj'] or r['regi'] in x['regi']
-                               or set(B._PAR_JEL_RX.findall(r['uj'])) & set(B._PAR_JEL_RX.findall(x['uj']))]
-                        if ide:
-                            talalt.add((r['indok'].split()[1].rstrip(':'), r['tabla'], r['kulcs']))
+                cella = [r for r in cserek if (r['tabla'], r['mezo']) == (x['tabla'], x['mezo']) and
+                         B.kulcs_bont(r['kulcs']) == B.kulcs_bont(x['kulcs'])]
+                szavak = set(B._heber_szavak(x['regi']))
+                ide = [r for r in cella if x['regi'] in r['regi'] or x['uj'] in r['uj'] or r['regi'] in x['regi']
+                       or set(B._PAR_JEL_RX.findall(r['uj'])) & set(B._PAR_JEL_RX.findall(x['uj']))] or \
+                      [r for r in cella if szavak & set(B._heber_szavak(r['regi']))]        # a tiltott alak egy tágabb cserében
+                assert ide, ('nincs meg az ütköző sor', x['kulcs'], x['regi'])
+                talalt |= {(r['indok'].split()[1].rstrip(':'), r['tabla'], r['kulcs']) for r in ide}
                 print('ütközés', x['kulcs'], repr(x['regi']), '->', repr(x['uj']))
     with open(kizar, 'a', encoding='utf-8', newline='') as g:
         for i, tabla, _k in sorted(talalt):

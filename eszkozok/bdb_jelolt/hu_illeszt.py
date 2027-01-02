@@ -538,13 +538,206 @@ def tanus_hatarok(sorok, eredmeny, hu):
     return javitott, nyitott
 
 
+# F241-KU28.9 (DT-F241dpw): az üres magyar cella szövege az előző sorban áll. A sor kezdetét a két nyelv közös jelei adják:
+# előbb a szócikk egymáshoz illesztett igehelyei és héber szavai (`tanujelek`), a köztük maradó résben a fordításban is
+# változatlan jelek (szám, alpontbetű, igetörzs, szigla, görög szó, „[…]”), végül a szófaj neve, az írásjelek sora vagy az
+# egyetlen mondatvég. Ami így nem egyértelmű, nyitva marad, vagy az `URES_ITELET_UT` soronkénti ítélete dönti el.
+# Mérés a szakaszonként fordított Strongok ismert határain: naplok/SZOTAR_ALAP/masodik/FOLYTATAS.md.
+URES_ITELET_UT = 'eszkozok/bdb_jelolt/ures_hatar_itelet.tsv'          # strong, sorszam, kezdet_idezet; hiányzó fájl: nincs ítélet
+_LATIN = 'A-Za-zÀ-ž'
+KOZOS_JEL = re.compile(r'\d+(?:[a-i](?![%s]))?|[%s]+(?:[-&][%s]+)*\^[^\s,;:)]*|ᵐ\d+|[\u0370-\u03ff\u1f00-\u1fff]+|\[…\]|'
+                       r'(?<![%s\u0300-\u036f])(?:[bcdghj](?=[\s.):,+])|[ae](?=[.)]))' % ((_LATIN,) * 4))
+SZOFAJ = [(re.compile(a), re.compile(b)) for a, b in (
+    (r'Note\b', r'Megjegyzés'), (r'Dual\b', r'[Kk]ettős szám'), (r'proper name\b', r'tulajdonnév'), (r'preposition\b', r'elöljáró'),
+    (r'(?:verb|vb\.)(?![a-z])', r'ig(?:e|ét|éből|ével)(?![a-zà-ž])'), (r'adverb\b', r'határozó'),
+    (r'noun\b', r'(?:(?:hímnemű|nőnemű|közös nemű)(?: (?:egyes|többes) számú)? )?főnév'), (r'adjective\b', r'melléknév'),
+    (r'conjunction\b', r'kötőszó'), (r'pronoun\b', r'(?:\w+ )?névmás'), (r'interjection\b', r'indulatszó'))]
+_BETU = re.compile(r'[^\W_]')
+_NYITOJEL = '([{„“'
+_NEVELO = re.compile(r'\W*(?:[Aa]z?)?\W*')
+# magyarul a jel UTÁN álló névutó, toldalék: ha a jel mögött ilyen áll, a jel még nem az előző sor vége
+_NEVUTO = re.compile(r'\W*(?:szerint|is|után|előtt|alatt|fölött|felett|mellett|helyett|között|közt|miatt|nélkül|ellen|felé|körül|óta|iránt|végett|'
+                     r'szó\w*|jegyz\w*|követi\w*|\w+(?:ában|ében|ából|éből|ára|ére))(?!\w)')
+_IRASJEL = re.compile(r'[;:()\[\]]|— ')
+
+
+def angol_szoveg(sorok):
+    """(a sorok összefűzött angol szövege címkék nélkül, a sorok kezdete benne)"""
+    szoveg, kezdet = '', []
+    for x in sorok:
+        kezdet.append(len(szoveg))
+        szoveg += re.sub(r'<[^>]+>', '', ('%s %s' % (x['jel'], x['szoveg'])).strip()) + ' '
+    return szoveg, kezdet
+
+
+def kozos_jelek(szoveg):
+    """[(jel, kezdet, vég)]: a fordításban változatlan jelek; az igetörzs a kanonikus nevén, a magyar rag nélkül"""
+    ki = []
+    for m in TORZS_HU.finditer(szoveg):
+        nev = re.sub(_APO, "'", m.group(1))
+        ki.append((_MAGYAROS.get(nev, nev), m.start(), m.end(1)))
+    foglalt = [x[1:] for x in ki]
+    ki += [(m.group(), m.start(), m.end()) for m in KOZOS_JEL.finditer(szoveg) if not any(a < m.end() and m.start() < b for a, b in foglalt)]
+    return sorted(ki, key=lambda x: x[1])
+
+
+def _jel_elott(s, p):
+    while p > 0 and s[p - 1] in _NYITOJEL:
+        p -= 1
+    return p
+
+
+def _jel_utan(s, p, gondolatjel):
+    """a jel után az előző sorhoz tartozó rész vége: a gyakoriságszám („_57”), a kötőjeles rag és a záró írásjel"""
+    m = re.match(r'(?:_\d+)?(?:[,.]?-[a-záéíóöőúüű]+)?', s[p:])
+    p += m.end() if m else 0
+    while p < len(s) and not _BETU.match(s[p]) and s[p] not in _NYITOJEL and (gondolatjel or s[p] not in '—–'):
+        p += 1
+    return p
+
+
+def ures_res(par, h, hossz_en, hossz_hu):
+    """(az utolsó tanú vége, a következő kezdete) angolul és magyarul a `h` angol sorhatár körül; None, ha tanúba esik"""
+    ae, ah, be, bh = 0, 0, hossz_en, hossz_hu
+    for a, b, c, d in par:
+        if b <= h:
+            ae, ah = b, d
+        elif a >= h:
+            be, bh = a, c
+            break
+        else:
+            return None
+    return ae, ah, be, bh
+
+
+def ures_hatar(en, hu, h, res):
+    """(a `h` angol sorhatár helye a magyar szövegben vagy None, ok)"""
+    if res is None:
+        return None, 'a sorhatár egy tanú belsejébe esik'
+    ae, ah, be, bh = res
+    elott, sajat, koz = en[ae:h], en[h:be], hu[ah:bh]
+    f, j, k = kozos_jelek(elott), kozos_jelek(sajat), kozos_jelek(koz)
+    a, b, fv, je, mod = 0, len(koz), 0, len(sajat), 'tanú'
+    nevek = [x[0] for x in f + j]
+    if nevek and nevek == [x[0] for x in k]:
+        mod = 'jelsor'
+        if f:
+            a, fv = k[len(f) - 1][2], f[-1][2]
+        if j:
+            b, je = k[len(f)][1], j[0][1]
+    else:
+        db_hu, db_en = collections.Counter(x[0] for x in k), collections.Counter(nevek)
+        egyedi = {x[0]: x for x in k if db_hu[x[0]] == db_en[x[0]] == 1}
+        for x in f:
+            if x[0] in egyedi:
+                a, fv, mod = egyedi[x[0]][2], x[2], 'egyedi jel'
+        for x in reversed(j):
+            if x[0] in egyedi:
+                b, je, mod = egyedi[x[0]][1], x[1], 'egyedi jel'
+        if a > b:
+            return None, 'a közös jelek sorrendje eltér'
+    elott, sajat, res_hu = elott[fv:], sajat[:je], koz[a:b]
+    if not _BETU.search(sajat):
+        if be == len(en) and je == len(en) - h:
+            return None, 'a sor után nincs közös jel'
+        if _BETU.search(elott) or _NEVELO.fullmatch(res_hu):
+            return ah + _jel_elott(koz, b), mod + ', a sor jellel nyit'
+        return None, 'a jelek közt a magyarban szöveg áll, az angolban nem'
+    if not _BETU.search(elott) and (fv or ae):
+        if _NEVUTO.match(res_hu):
+            return None, 'az előző sor jele után névutó áll'
+        if _BETU.search(res_hu):
+            return ah + _jel_utan(koz, a, '—' in elott), mod + ', az előző sor jellel zár'
+        return None, 'a sor eleje nincs a magyarban'
+    szavak = [w for w in re.findall(r'[^\W\d_]+', elott)]
+    for angol, magyar in SZOFAJ:
+        if re.match(r'\W*' + angol.pattern, sajat) and len(angol.findall(elott + sajat)) == 1:
+            m = list(magyar.finditer(res_hu))
+            if len(m) == 1 and sum(w.lower() not in ('a', 'az') for w in re.findall(r'[^\W\d_]+', res_hu[:m[0].start()])) <= len(szavak):
+                s = m[0].start()
+                # a sor saját pontszáma („… l. Be Ry. 3 kötőszó”) a sorral megy, ha az előző sor angolja nem azzal zárul
+                sz = re.search(r'(?<=[.;:!?)\]] )(\d{1,2})\.? $', res_hu[:s])
+                if sz and not re.search(r'(?<!\d)%s\W*$' % sz.group(1), elott):
+                    s = sz.start()
+                return ah + _jel_elott(koz, a + s), 'szófajnév'
+    irasjel, zaro = list(_IRASJEL.finditer(res_hu)), elott.rstrip()[-1:]
+    if zaro and zaro in ';:)]' and _IRASJEL.findall(elott) + _IRASJEL.findall(sajat) == [m.group() for m in irasjel]:
+        p = a + irasjel[len(_IRASJEL.findall(elott)) - 1].end()
+        return ah + p + len(koz[p:b]) - len(koz[p:b].lstrip()), 'az írásjelek sora'
+    if zaro == '.' and re.match(r'\W*[A-Z—\dIVX(]', sajat):
+        veg = r'\.\s+(?=[^\W\d_a-zà-žőű]|—|\()'
+        m = list(re.finditer(veg, res_hu))
+        if len(m) == 1 == len(re.findall(veg, elott + sajat)):
+            return ah + a + m[0].end(), 'az egyetlen mondatvég'
+    return None, 'a rés mindkét oldalán lefordított szöveg áll'
+
+
+def tanu_parok(en, hu):
+    """[(angol kezdet, vég, magyar kezdet, vég)]: a két szöveg egymáshoz illesztett tanúi"""
+    a, b, ki = tanujelek(en), tanujelek(hu), []
+    for p, q, n in difflib.SequenceMatcher(None, [x[0] for x in a], [x[0] for x in b], False).get_matching_blocks():
+        ki += [a[p + d][1:] + b[q + d][1:] for d in range(n)]
+    return ki
+
+
+def ures_itelet(ut=None):
+    """{(strong, sorszam): a sor magyar szövegének eleje} a soronkénti ítéletekből; hiányzó fájlnál üres"""
+    ut = ut or os.path.join(GYOKER, *URES_ITELET_UT.split('/'))
+    return {(r['strong'], r['sorszam']): r['kezdet_idezet'] for r in tabla_sorok(ut)} if os.path.isfile(ut) else {}
+
+
+_LATIN_BETU_SZAM = re.compile('[0-9A-Za-zÀ-ÖØ-öø-ɏḀ-ỿ]')
+_SZAMLALO_JEL = re.compile(r'_\d+')
+
+
+def szo_elejere(hu, p):
+    """A határ nem eshet szó vagy jel közepére: a sorok összefűzése szóközt illesztene oda. `_<szám>` jelre eső határ
+    ELŐRE lép (a jel az előző sor végén marad, a sor a jel utáni első nem szóköz jellel kezdődik); latin betűre vagy számra
+    eső határ a szó (`X-ban`) elejére lép vissza. Írásjelre eső határ, héber betű és mellékjel nem mozdul."""
+    for m in _SZAMLALO_JEL.finditer(hu):
+        if m.start() <= p < m.end():
+            return len(hu) - len(hu[m.end():].lstrip())
+    if p < len(hu) and _LATIN_BETU_SZAM.match(hu[p]):
+        while p and (hu[p - 1] in '_-' or _LATIN_BETU_SZAM.match(hu[p - 1])):
+            p -= 1
+    return p
+
+
+def ures_hatarok(strong, sorok, eredmeny, hu, itelet):
+    """Az üres sorok kezdete helyben; vissza: ({sorindex: ok}, [(sorindex, ok)] nyitva). Más sor kezdete nem változik."""
+    ures = [i for i in range(2, len(sorok)) if eredmeny[i][2] is None and sorok[i]['szoveg'].strip()]
+    if not ures:
+        return {}, []
+    en, kezdet = angol_szoveg(sorok)
+    par, kitoltve, nyitott = tanu_parok(en, hu), {}, []
+    for i in ures:
+        res = ures_res(par, kezdet[i], len(en), len(hu))
+        p, ok = ures_hatar(en, hu, kezdet[i], res)
+        idezet = itelet.get((strong, sorok[i]['sorszam']))
+        if p is None and res and idezet:
+            hely = [m.start() for m in re.finditer(re.escape(idezet), hu) if res[1] <= m.start() <= res[3]]
+            p, ok = (hely[0], 'soronkénti ítélet') if len(hely) == 1 else (None, 'az ítélet idézete %d helyen áll' % len(hely))
+        if p is not None:
+            p = szo_elejere(hu, p)
+        elozo = max([e[2] for e in eredmeny[:i] if e[2] is not None], default=0)
+        koveto = min([e[2] for e in eredmeny[i + 1:] if e[2] is not None], default=len(hu))
+        if p is not None and not elozo < p < koveto:
+            p, ok = None, 'a határ nem a két szomszédos kitöltött sor közé esik'
+        if p is None:
+            nyitott.append((i, ok))
+        else:
+            eredmeny[i][2] = p
+            kitoltve[i] = ok
+    return kitoltve, nyitott
+
+
+URES_NYITOTT = []          # a `general` tölti: (strong, sorszam, ok)
 HATAR_NYITOTT = []         # a `general` tölti: (strong, sorszam, ok)
 
 
-# A határkapu név szerinti kivételei (F241-KI23.21): 7 sor, ahol az angol sor hivatkozás-csonk (az import tagolása, nem a
-# magyar határ hibás), és a H3651 24, ahol a fordítás a szócikkfejet egy mondatba vonta az előző szócikk utalásával.
-HATAR_KIVETEL = {('H0854', '18'), ('H1323', '15'), ('H2351', '6'), ('H3651', '24'), ('H3754', '4'), ('H3899', '4'),
-                 ('H7307', '39'), ('H7650', '6')}
+# A határkapu név szerinti kivételei (F241-KI23.21); ma nincs. A H3651 24 és a hivatkozás-csonk hét sora az üres cellák
+# rendezése óta (F241-KU28.9, soronkénti ítélet) saját szöveget kap.
+HATAR_KIVETEL = frozenset()
 
 
 def hatar_hibak(sorok_szak, sorok_hu, kivetel=frozenset(HATAR_KIVETEL)):
@@ -669,7 +862,8 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
     ford = forditasok(ford_ut, tabla)
     ki, stat, sor_stat = [], collections.Counter(), collections.Counter()
     nincs = []
-    del HATAR_NYITOTT[:]
+    del HATAR_NYITOTT[:], URES_NYITOTT[:]
+    itelet = ures_itelet()
     for st in sorted(ford):
         if csak is not None and st not in csak:
             continue
@@ -692,8 +886,12 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
             jeloles = '; szakaszos fordítás, 1:1 nem igazolt: %s' % ford[st]['nem_igazolt']
         eredmeny, szigoru, horgonyos = strong_illeszt(sorok, hu)
         # a `folytatas` jelű sor nem nyit szakaszt: a határ a logikai szakasz szerint kell (F241-KI23.21)
-        javitott, nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu) if hatar_javitas else ({}, [])
-        HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
+        javitott, hatar_nyitva = tanus_hatarok(FOLY.utvonal_oroklo(sorok), eredmeny, hu) if hatar_javitas else ({}, [])
+        if sorok[1:] and sorok[1]['utvonal'] == 'fej' and eredmeny[1][2] is None:
+            eredmeny[1][2] = 0                         # a fej a magyar szöveg elejét kapja (lent is); az üres sorok ennél később
+        kitoltve, nyitva = ures_hatarok(st, sorok, eredmeny, hu, itelet) if hatar_javitas else ({}, [])
+        HATAR_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in hatar_nyitva if i not in kitoltve)
+        URES_NYITOTT.extend((st, sorok[i]['sorszam'], ok) for i, ok in nyitva)
         stat[('szigoru', szigoru)] += 1
         stat[('horgonyos', horgonyos)] += 1
         poziciok = sorted(set([0] + [e[2] for e in eredmeny if e[2] is not None]))
@@ -718,6 +916,7 @@ def general(ts, csak=None, egy_az_egyhez=True, tabla=None, ford_ut=None, hatar_j
                        'scope=%s | forras=bdb_jelolt/hu_illeszt.py (fejléc%s%s) | ts=%s'
                        % (st, jeloles, ('; szócikkfej a címszónál' if kat == 'jelolo_nelkul' and horgony else '')
                           + ('; határ az igehelyek és a héber szavak szerint' if i in javitott else '')
+                          + ('; a sor kezdete: %s' % kitoltve[i] if i in kitoltve else '')
                           + (folytatas_mondat(x, elozok) if FOLY.folytatas_e(x) and not szoveg_hu else ''), ts)])
             elozok.append((x, szoveg_hu))
     return szocikkhatar_kezi(ki, ts), stat, sor_stat, nincs, len(ford)

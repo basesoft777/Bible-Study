@@ -1,0 +1,326 @@
+# proveniencia: scope=alap.tsv, hat fajta × 80 sor és 40 csali, mag=20261235 | forras=claude-opus-5-6 Message Batches (szotar_alap/masodik/meres.py) | ts=2026-12-30
+tid	lap	fajta	uj_betu	lelet	strong	sorszam	mai	uj	bizonyitek	indok
+T7a4319c7b4d8	1	szorend	B	L17082	H8336	3	מ ׳וְשֵׁשׁ	וְשֵׁשׁ מ׳	sefaria; 2Móz 39:2	A וְשֵׁשׁ מָשְׁזָר rövidítése helyes sorrendbe kerül.
+T7dbd69fbc5fb	1	kodtoredek	B	L01060	H0609	2	24t. 1Kings 15..16.22;	+ 24 t. 1Kin 15; 16; 22;	sefaria	A pluszjel és a fejezetszámok tagolása így helyes.
+T837753cd7c67	1	rovidites_jel	B	L12158	H6100	2	׳י	ע׳	1Kir 22:49	A címszó első szavának rövidítése ajinnal ע׳, nem jóddal.
+T9a4bd3259e95	1	kotojel	B	L11270	H5714	8	יֶעְדּוֺ9:29,	יֶעְדּוֺ 9:29,	2Krón 9:29; sefaria	Csak a név és a versszám közti szóköz hiányzott.
+Tc9001621d0e8	1	betucsere	A	L07526	H3890	2	מִן־לְוָתָח	מִן־לְוָתָךְ	Ezsd 4:12	A versben לְוָתָךְ áll, a szóvégi hét téves betű.
+T5d9a5044ad97	1	betucsere	B	L06795	H3620	3	Ξαλουβ).	Χαλουβ).	előző szakasz	A név káfját khí adja vissza, mint a Χαλεβ alakban.
+T54e1b60310a1	1	betucsere	A	L04171	H2251	6	(קֵצַךְ)	(קֶצַח)	Ézs 28:27	A versben a kipálcázott növény neve קֶצַח.
+Tf33e304ae44b	1	kotojel	B	L13239	H6716	4	locationsee	location see	szakasz	Két angol szó tapadt össze, a szóköz helyes.
+T8e744e1e8d54	1	kodtoredek	B	L13296	H6739	2	ƒullû,	ṣullû,	nyelvtan	Az asszír ṣullû a צלא rokona, a ƒ sérült ṣ.
+T9cf77d9cdcc0	1	kotojel	A	L04011	H2181	9	וַתַּזְנֶה21:13;	וַתַּזְנֶה 21:13;	2Krón 21:13; sefaria	Csak az összetapadt szám válik el, a héber alak pontos.
+T2fae3579a7b4	1	kotojel	B	L01299	H0727	10	הָאֱלֹהִים4:13	הָאֱלֹהִים 4:13	1Sám 4:13; sefaria	Csak az összetapadt héber szót és versszámot választja szét.
+T6d4bce754d02	1	szorend	B	L00585	H0374	5	שׁלֵמָה וָצ׳ אֵיפָה	אֵיפָה שְׁלֵמָה וָצ׳	5Móz 25:15; sefaria	A szótár ugyanezt az אֵיפָה szót idézi, csak a sorrend fordult meg.
+T4e3214013f63	1	rovidites_jel	B	L13671	H6946	3	׳מ קָדֵשׁ	מ׳ קָדֵשׁ	Zsolt 29:8; sefaria	A מִדְבַּר rövidítése מ׳, és a szótár itt קָדֵשׁ szót idézi.
+T3a14f6b1f5d0	1	szorend	A	L13931	H7058	2	קָלִי שְׂעֹרִים, חִטִּם,;	חִטִּם, שְׂעֹרִים, קָלִי;	sefaria; 2Sám 17:28	A javaslat a felsorolás helyes sorrendjét és írásjeleit állítja vissza.
+T3bdb441c4638	1	betucsere	B	L05135	H2738	2	קִמְּשׂגִים);	קִמְּשׂנִים);	Péld 24:31	A gimel téves, a versben és a Sefariában nun áll.
+T51964989b7be	1	betucsere	B	L17111	H8361	2	שְׁגִין	שְׁנִין	Dán 5:31; sefaria	A versben שְׁנִין áll, a gimel téves olvasat.
+T222abd121c05	1	kodtoredek	B	L17448	H8532	2	<Bible/CHAPTER VERSE:7:24;	7:24;	sefaria	A kódmaradvány eltűnik, a 7:24 hivatkozás helyesen megmarad.
+T3b5abfab661e	1	kotojel	B	L16024	H7919	8	לי׳2Chr	לי׳ 2Chr	2Krón 30:22; sefaria	Csak a hiányzó szóközt pótolja a rövidítés és könyvnév között.
+Td95bf33286d3	1	betucsere	B	L17599	H8639	2	נָָֽפְלָח	נָֽפְלָה	1Móz 15:12; sefaria	Az ige hé betűre végződik, a kettőzött qámec is hibás.
+T2253e8fd3b98	1	kotojel	A	L03838	H2069	6	Jehoshaphat2Chr	Jehoshaphat 2Chr	2Krón 19:11; sefaria	Csak az összetapadt nevet és könyvrövidítést választja szét.
+T92699c9bdd53	1	rovidites_jel	B	L00073	H0061	5	׳אוֺ	אוֺ׳	szakasz	A rövidítésjel a rövidített héber név végére tartozik.
+T7ef8c48dab74	1	kodtoredek	B	L15371	H7628	8	{abbrev}הַבּ,	הַבּ׳,	szakasz	Az {abbrev} címke a הַבַּת szó rövidítésjelének maradványa.
+T3de6d2ec5801	1	betucsere	A	L17618	H8648	3	תָּ֑רַת	תָּ֑רַח	1Móz 11:24	A név hét betűre végződik, a szünetjeles alak helyes.
+T11d56d31d05e	1	kodtoredek	B	L12589	H6341	2	(pahµ	(paḥ	sefaria	A פַּח helyes átírása paḥ, a µ jel kódolási hiba.
+T349958ba9a1e	1	egyeb	A	L00619	H0386	3	Oct.-;Nov.	Oct.-Nov.	sefaria	A hónapnevek közé tévedt pontosvessző törlése helyes.
+T8f9cff31d354	1	kodtoredek	A	L11518	H5844	2	e‰û, be dark, e‰ûtu,	eṭû, be dark, eṭûtu,	sefaria	Az asszír eṭû és eṭûtu átírást a Sefaria betűre igazolja.
+T795156819747	1	betucsere	B	L12263	H6160	13	Εὐπώπη,	Εὐρώπη,	szakasz: Europe	Európa görög neve Εὐρώπη, a π betűcsere hibája.
+T1bef3bb3271f	1	kodtoredek	B	L07471	H3871	2	lûµ, lôµ,	lûḥ, lôḥ,	sefaria	A µ a ḥ hibás átvétele, a kiejtés lûḥ, lôḥ.
+T0cbe2e4cef6e	1	szorend	B	L05827	H3120	3	תּוּבַל לוּד, פּוּל, תַּרְשִׁישׁ,	תַּרְשִׁישׁ, פּוּל, לוּד, תּוּבַל,	Ézs 66:19	A népnevek a vers sorrendjébe kerülnek, a betűk és pontok helyesek.
+T866435b50040	1	rovidites_jel	A	L14030	H7114	4	׳וַתִּק נַפְשׁוֺ	וַתִּק׳ נַפְשׁוֺ	Bír 16:16; sefaria	A rövidítésjel a ותק׳ végére tartozik, nem elé.
+T6c35ca663522	1	rovidites_jel	A	L16897	H8252	7	׳הַצּ	הַצּ׳	Ézs 32:17	A הַצְּדָקָה rövidítése ez, a jel a szó végére való.
+Ta129d6fdd9cd	1	kotojel	A	L08228	H4334	3	שְׁפֵלָה2Chr	שְׁפֵלָה 2Chr	2Krón 26:10	A héber szó ép marad, a könyvnév helyesen elválik.
+Tbb4d9748902b	1	szorend	B	L09372+1	H4915	3	עַדיָֿםמָשְׁלוֺמִיָּם	מָשְׁלוֺ מִיָּם עַד־יָם	Zak 9:10	Az összetapadt, felcserélt szavak a vers rendjében állnak helyre.
+T142bcf82653b	1	kodtoredek	A	L15001	H7462	2	'ah I.	I.	szomszéd szakasz	Az 'ah a címszó átiratának ide szakadt maradéka.
+T9c7921d87874	1	betucsere	B	L05160	H2761	2	חָרַח);	חָרַךְ);	sefaria; Dán 3:27	A gyök harmadik betűje káf, nem hét; a zárójel ép.
+Tbcb33b72e7cf	1	kotojel	A	L04201	H2266	9	עִמּוֺ2Chr	עִמּוֺ 2Chr	2Krón 20:36; sefaria	Csak a héber szó és könyvnév összetapadását szünteti meg.
+Tac5f5fd02e8a	1	kotojel	B	L02069	H1129	6	לְשִׁמְךָ2Chr	לְשִׁמְךָ 2Chr	2Krón 20:8; sefaria	A héber szó helyes, csak a könyvnév előtti szóköz hiányzott.
+T73a2ab9cb8cb	1	rovidites_jel	A	L15493	H7680	3	׳שְׁלָֽמְכוֺןיִשְׂ	שְׁלָֽמְכוֺן יִשְׂ׳	Dán 3:31; sefaria	A két szó szétválik, a rövidítésjel a helyére kerül.
+T82483d027886	1	betucsere	B	L08072	H4238	2	מַהֲזִיאוֺת	מַחֲזִיאוֺת	1Krón 25:30	A versben és a címszóban is ח áll, nem ה.
+T1cc5580fb52e	1	szorend	A	L07580	H3910	2	נְכאֹת וָלֹט וּצְרִי	נְכֹאת וּצְרִי וָלֹט	1Móz 37:25	A szótár e három szót idézi, a vers sorrendje a helyes.
+T569ab3eeac31	1	szorend	B	L08141	H4283	2	הַשֵּׁנִי מִמָּחֳרַת [ᵐ5 בַּיּוֺם] הַחֹדֶשׁ	מִמָּחֳרַת הַחֹדֶשׁ [ᵐ5 בַּיּוֺם] הַשֵּׁנִי	1Sám 20:27	A javaslat a vers szórendjét állítja helyre, a zárójeles betoldással együtt.
+Td1c07fb71ce3	1	egyeb	B	L02758	H1661	2	yabne	Yabne	2Krón 26:6; sefaria	A városnév tulajdonnév, ezért nagybetűvel írandó.
+T4cd35f35b22e	1	rovidites_jel	A	L06507	H3519	13	׳כ שְׁמֶ֑ךָ	כ׳ שְׁמֶ֑ךָ	sefaria	A rövidítésjel a káf után áll, a zsoltárvers is igazolja.
+T2e650c71930b	1	szorend	B	L17122+1	H8371	3	בָּאָרֶץ תִּהֲלַח וּלְשׁוֺנָם)	וּלְשׁוֺנָם תִּהֲלַךְ בָּאָרֶץ)	Zsolt 73:9; sefaria	A szórend és a תִּהֲלַךְ záró káfja is helyreáll.
+T032686c86b4c	1	kotojel	B	L06270	H3384	9	יֹרִים2Chr	יֹרִים 2Chr	2Krón 35:23	A héber alak helyes, csak a hiányzó szóköz kerül be.
+Tea0f1b870a33	1	rovidites_jel	A	L16931	H8266	3	(׳לִ).	(לִי).	1Móz 21:23; sefaria	A szótár a vers לִי szavát idézi, a mai alak sérült.
+Td4f9cfd80ff8	1	kodtoredek	A	L14160	H7139	6	Qal>)	Qal)	sefaria	A fölös > jel hibás, a zárójel az előző szakaszban nyílik.
+T9de57a4d7a78	1	egyeb	A	L17101	H8354	3	לִשְׁתּתֹ	לִשְׁתֹּת	1Móz 24:19; sefaria	A versben és a Sefariában is pontosan לִשְׁתֹּת áll.
+T7c87eea7d7a0	1	szorend	B	L01441	H0834	9	אשׁר על.	על אשׁר.	Zsolt 119:49; sefaria	A helyes szórend על אשׁר, a mai szöveg fordított.
+Td29a27617d43	1	kotojel	A	L07890	H4125	2	מוֺאָבִית2Chr	מוֺאָבִית 2Chr	2Krón 24:26; sefaria	Csak az összetapadt héber szót és könyvnevet választja szét.
+Tdadde3223e67	1	rovidites_jel	A	L12322	H6203	3	׳וגו	וגו׳	nyelvtan; 1Móz 49:8	A וגו׳ rövidítés jele a szó végére tartozik.
+Te4de77c53a7e	1	kotojel	A	L12303	H6186	7	עִם2Chr	עִם 2Chr	sefaria	A עִם elöljáró és a könyvnév közé szóköz kell.
+Td7f6a7817e89	1	rovidites_jel	B	L15353	H7626	11	׳מ),	מ׳),	sefaria	A מַטֶּה rövidítése מ׳, nem a versben álló szó idézete.
+T4dd5d560d2e5	1	kodtoredek	B	L13405	H6814	4	‚ân,	Ṣân,	sefaria	A hely mai neve Ṣân, a kezdőbetű sérült.
+Teac9e0758c8e	1	kotojel	A	L11031	H5647	17	וַיַּעֲבֵד2Chr	וַיַּעֲבֵד 2Chr	2Krón 34:33	Az igealak helyes, csak a könyvnév tapadt hozzá.
+T7a00bc05251e	1	egyeb	A	L00342	H0235	6	I	1	Ezsd 5:8; nyelvtan	Az אֲזַלְנָא többes első személy, ezért 1 kell.
+Tc841ac80bc43	1	kotojel	B	L03285	H1961	3	והית2Kin	והית 2Kin	sefaria; 2Kir 9:37	A pontozatlan ketív alak és a könyvnév helyesen válik szét.
+T2d6c62e503d7	1	szorend	B	L09752	H5085	4	דְּנָה בְּגִין	בְּגִין דְּנָה	szakasz	Az „on account of this” jelentés a בְּגִין דְּנָה sorrendet kívánja.
+T946378e90236	1	szorend	B	L17859	H9005	4	לֵכִי לָךְ,	לָךְ, לֵכִי	szakasz; Én 2:13	A szótár a nőnemű לָךְ mellett a ketív לכי alakot adja, sorrendjük felcserélődött.
+T81be36fcd79b	1	rovidites_jel	A	L16833	H8210	9	׳ח שְׁפוּכָה	ח׳ שְׁפוּכָה	Ez 20:33; sefaria	A rövidítésjel a ח után áll, a pontozás egyezik.
+T3a776e63b6a1	1	rovidites_jel	A	L08980	H4682	5	׳מוּצ	מוּצ׳	szakasz; nyelvtan	A rövidítésjel a szócsonk végére tartozik, a javaslat odateszi.
+T3dcf2351fa69	1	egyeb	B	L01212	H0679	2	אִַצּילָה׃	אַצִּילָה׃	Ez 41:8	Az elcsúszott hírek a cádé alá kerül, a dágés megmarad.
+Ta74a3f7e5b77	1	rovidites_jel	B	L13524	H6885	2	׳בֶּן־הַצּ	בֶּן־הַצּ׳	Neh 3:31	A rövidítésjel a szó végére tartozik, a vers alakja egyezik.
+T59cdd530e844	1	rovidites_jel	A	L00168	H0137	2	קּצֶ֫דֶק׳א,	א׳־צֶ֫דֶק,	szakasz	A címszó rövidítése és a cedek olvasat így ép alakú.
+Td35f9dd8b2e4	1	betucsere	B	L16006	H7911	2	שְׁכַךְ	שְׁכַח	sefaria	Az arámi „találni” ige alakja שְׁכַח, a végső kaf téves.
+T4fe751b9994f	1	kotojel	A	L02060	H1121	24	וּלְמַ֫עְלָה2Chr	וּלְמַ֫עְלָה 2Chr	2Krón 31:16; sefaria	Csak az összetapadt könyvnév válik el, a héber alak helyes.
+T5cf877b649e3	1	egyeb	A	L13657	H6939	3	see,	v,	szakasz	A római v fejezetszámot tévesen oldották fel see szóra.
+T1684a33f4318	1	egyeb	A	L09969	H5162	9	אֶתְנֶח֑ם	אֶתְנֶחָ֑ם	Zsolt 119:52	Az elveszett kámec visszakerül, az alak a verssel egyezik.
+T8bbbd777921c	1	egyeb	A	L08865	H4628	3	עוְּרְבָּא,	עוּרְבָּא,	nyelvtan	A vávon álló svá lehetetlen, az arám alak surukkal helyes.
+T6b386b222b1f	1	egyeb	B	L04487	H2396	4	use.	usually	sefaria; szakasz	A Krónikák szokásos névalakjáról van szó, ezért usually kell.
+T14dd83dc22ba	1	egyeb	B	L01930	H1058	5	congnate	cognate	szakasz	A congnate nyilvánvaló elírás, a nyelvtani szakszó cognate.
+T9756b1539294	1	kotojel	A	L06235	H3374	5	יהוה2Chr	יהוה 2Chr	2Krón 19:9	Az istennév és a könyvnév összetapadt, a szóköz kell.
+Tea692148209a	1	rovidites_jel	A	L15992	H7902	4	שׁ׳ ׳ז	שׁ׳ ז׳	3Móz 15:17; sefaria	A שִׁכְבַת זָרַע rövidítése így helyes sorrendű és jelölésű.
+T536586ecd26e	1	egyeb	B	L08388	H4446	2	xii.	xli.	szakasz	A ZMG 1887-es évfolyama a 41. kötet, tehát xli.
+T0a943027ec37	1	egyeb	A	L10525	H5414	35	phrase:	phrases:	sefaria	A many után többes szám kell, a phr. feloldása phrases.
+T3a94e8ea2bb8	1	betucsere	A	L16929	H8264	3	שָׁקוּל,	שַׁכּוּל,	sefaria	A medvére javasolt olvasat שַׁכּוּל, vagyis kölykeitől megfosztott.
+T03205eb8c89a	1	szorend	A	L06013	H3254	9	ישׂראל עלאֿשׁמת׳ה	ה׳ על־אשׁמת ישׂראל	Ezsd 10:10	A vers és a Sefaria is igazolja a javasolt sorrendet.
+Td8d1bca3deed	1	szorend	A	L13294	H6738	6	צִלְלֵי צְלָלִים, צִלְלוֺ,	צְלָלִים, צִלְלֵי, צִלְלוֺ,	nyelvtan	A többes abszolút, konstruktus és ragozott alak rendje helyreáll.
+T23bdf0d5c8ff	1	betucsere	A	L13994	H7096	4	מְקַצֶּח	מְקַצֶּה	Péld 26:6	A versben hé végű מְקַצֶּה áll, a hét téves.
+T166e90b04e8f	1	kotojel	A	L01451	H0834	21	-דִּיל,	דִּיל־,	sefaria	Az arám דִּיל után áll a kötőjel, nem előtte.
+Tc2c70076f45f	1	kotojel	A	L03335	H1961	28	בֶּןתִּֿשְׁעִים	בֶּן־תִּשְׁעִים	1Móz 17:1; sefaria	A maqqéf és a pontozás helyreáll, a versszöveggel egyezik.
+Tde4c81f281d8	1	rovidites_jel	A	L04786	H2530	7	׳נ לְהַשְׂכִּיל	נ׳ לְהַשְׂכִּיל	1Móz 3:6	A נֶחְמָד rövidítésjele helyére kerül, a לְהַשְׂכִּיל pontos.
+T885495e5641e	1	kodtoredek	B	L08280	H4390	2	or mala מָלֵא	מָלֵא	sefaria	Az „or mala” idegen átírási maradék a címszó előtt.
+T2595a892c9ad	1	kotojel	A	L13686	H6951	7	(ה)ק׳20:14;	(ה)ק׳ 20:14;	2Krón 20:14; sefaria	A rövidített héber szó és a szám szétválasztása helyes.
+T2a0663ac5966	1	kotojel	A	L04428	H2374	2	חוֺזִים2Chr	חוֺזִים 2Chr	sefaria	Csak a hiányzó szóközt pótolja, a héber alak helyes.
+T2b418fcbccfc	1	rovidites_jel	B	L10683	H5475	4	׳מ משׂחקים	ס׳ משׂחקים	Jer 15:17	A סוד rövidítése ס׳, a משׂחקים szó változatlanul megmarad.
+T63f319d26e79	1	szorend	A	L09856	H5125	2	[נִין נוּן,]	[נוּן, נִין]	szakasz; Zsolt 72:17	A vessző helye is mutatja, hogy נוּן áll elöl.
+Ta9ae55a02b3c	1	betucsere	B	L16573	H8104	20	נִשְׁמַד	נִשְׁמַר	2Sám 20:10; sefaria	A versben rés végű נִשְׁמַר áll, a dálet betűtévesztés.
+T7c1b4e1523cd	1	egyeb	A	L04111	H2233	2	=;	+;	sefaria; szakasz	A további előfordulásokat a szótár pluszjellel jelöli, nem egyenlőségjellel.
+T389836a4d4be	1	betucsere	A	L14856	H7394	3	Πηχαβ:	Ρηχαβ:	cimszo; nyelvtan	A רֵכָב görög alakja róval kezdődik, nem pível.
+T884e5750e6a1	1	szorend	B	L17838+1	H9004	12	כפרעה כמיך	כמוך כפרעה	1Móz 44:18	A vers szórendje és a כמוך alak a javaslatot igazolja.
+Tc03c4ab3b8c4	1	egyeb	B	L04938	H2617	8	ᵐ51Pet	ᵐ5 1Pet	sefaria	A Septuaginta jele és az 1Pet összetapadt, a szóköz helyes.
+T731cac7a78da	1	egyeb	B	L01513	H0834	66	an	on	szakasz	Az angol szerkezet „on account of me”, az an elírás.
+T0f9506d9465e	1	rovidites_jel	B	L16386	H8064	5	especially׳(הַ)שּׁ	especially (הַ)שּׁ׳	szakasz	A szóköz és a rövidítésjel helyreáll, a pontozás változatlan.
+Tcbe906a75bcc	1	egyeb	A	L05732	H3083	3	327t.	3 27t.	sefaria; 1Sám 13:2	A 3. vers és a 27 előfordulás száma tapadt össze.
+T7fbe5eb72f7b	1	rovidites_jel	B	L16943	H8267	6	׳נ ׳בשׁ	נ׳ בשׁ׳	Jer 5:31; sefaria	A rövidítésjelek a betűk után állnak, a szórend helyes.
+T7237e3e399be	1	szorend	B	L12968	H6571	2	וגו וְרָצוּ וּבָעָרָשָׁיו בְּמֶרְכַבְחוֺ לוֺ ׳וְשָׂם	וְשָׂם לוֺ בְּמֶרְכַּבְתּוֺ וּבְפָרָשָׁיו וְרָצוּ וגו׳	1Sám 8:11; sefaria	A szótár ezt a verset idézi, a javaslat betűi és szórendje helyesek.
+T39383d2e1619	1	kodtoredek	B	L14032	H7114	7	‡aƒâru	ḳaṣâru	sefaria	Az asszír ḳaṣâru átírás jelei a mai szövegben sérültek.
+Tf9998013e74b	1	betucsere	B	L07017	H3695	2	Ξασλωνιειμ	Χασλωνιειμ	sefaria; szakasz	A név görög khível kezdődik, nem kszível.
+T6283c495da71	1	kodtoredek	A	L08960	H4676	2	maƒƒ¢b¹,	maṣṣēbā,	sefaria	A מַצֵּבָה átírása maṣṣēbā, a mai jelek kódolási hibák.
+T2be6adeeb54b	1	egyeb	B	L04047	H2204	3	distinguished	distinguish	sefaria; nyelvtan	A hard to után főnévi igenév kell, nem múlt idő.
+T5444abab0238	1	kodtoredek	B	L16729	H8174	2	'aph שַׁ֫עַף	שַׁ֫עַף	sefaria	Az 'aph a címsor átírásának maradéka, nem szótári szöveg.
+T38ac20f7b8e2	1	rovidites_jel	A	L15208	H7565	3	׳ר אֵשׁ	ר׳ אֵשׁ	Én 8:6; sefaria	A רשף rövidítésében a geres a res után áll.
+T43bd379380ae	1	rovidites_jel	B	L04592	H2428	11	׳שַׂר־הח	שַׂר־הח׳	sefaria; 2Sám 24:2	A szótár itt rövidítve idézi a שַׂר הַחַיִל kifejezést, a geres végére való.
+T95a406968cb3	1	egyeb	A	L04393	H2362	2	47:18; 47:18;	47:18;	sefaria; Ez 47:18	A versszám tévesen kettőződött, egyszer kell állnia.
+T5b74ac7b4660	1	betucsere	A	L16174	H7971	3	שְׁלֹתַ	שְׁלֹחַ	4Móz 22:15; sefaria	A szerkesztett főnévi igenév שְׁלֹחַ, a táv téves betű.
+T801586bb9dac	1	szorend	B	L03829	H2063	35	הַלֵּזוּ הַלָּזֶה, הַלָּז,.	הַלָּז, הַלָּזֶה, הַלֵּזוּ.	szakasz; nyelvtan	A felsorolás sorrendje és a vesszők helye helyreáll.
+T776c0f3ed2cd	1	egyeb	A	L15745	H7781	2	adjecive,	adjective,	szakasz	Az adjecive nyilvánvaló elírás, a javított szó hibátlan.
+T80ac6d84d0b6	1	kodtoredek	B	L15372	H7628	8	Che^HParticiple	Che^Hpt	szakasz	A Hpt Haupt kiadását jelöli, a pt tévesen lett Participle.
+T3bdcf199e8d2	1	kodtoredek	B	L13432	H6829	2	‚apuna	Ṣapuna	sefaria	A sérült kezdőjel helyén Ṣ áll, a Sefaria is ezt hozza.
+T2ebca1802f40	1	betucsere	B	L13718	H6960	9	קזה	קוה	sefaria; szakasz	Az utalás az I. קוה gyökre szól, a zajin téves.
+T8306052003ae	1	betucsere	B	L17570	H8612	2	בֶּן־תִנֹּם,	בֶּן־הִנֹּם,	2Kir 23:10; Jer 7:32	A völgy neve בֶּן־הִנֹּם, a táv betűtévesztés.
+T4c405c4a5511	1	egyeb	B	L10463	H5404	2	פְּני	פְּנֵי	Ez 1:10; sefaria	A status constructus alakból hiányzó céré helyreáll.
+T640d3ed9b336	1	kotojel	B	L05446	H2945	2	בְּנֵיהֶם2Chr	בְּנֵיהֶם 2Chr	2Krón 20:13; sefaria	A héber szó és a könyvnév közé szükséges szóköz kerül.
+T9bfe2814c693	1	rovidites_jel	B	L08387	H4445	3	׳ע + כְּמוֺשׁ),	ע׳ + כְּמוֺשׁ),	sefaria; 1Kir 11:33	Az עַשְׁתֹּרֶת rövidítése ע׳, a geres rossz oldalra került.
+T803adeebb82a	1	betucsere	A	L04568	H2418	2	תָיָה);	חָיָה);	sefaria	A bibliai héber megfelelő חָיָה, a táv téves betű.
+T109008576eb6	1	rovidites_jel	B	L06220	H3368	7	וגו ׳בְּנֵי	בְּנֵי וגו׳	Sir 4:2; sefaria	A vers בְּנֵי szava után áll helyesen a וגו׳ rövidítés.
+T140ed36ce98e	1	betucsere	B	L11896	H5971	20	עַם־קָרוֺשׁ	עַם־קָדוֺשׁ	5Móz 7:6; sefaria	A versben קָדוֹשׁ áll, a res betű dálet helyett hibás.
+T2ff9420870d1	1	szorend	B	L15995	H7903	3	שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה	בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳	3Móz 18:23	A szótár ezt a verset idézi, a javaslat szórendje helyes.
+T7f9d61dcda31	1	szorend	B	L06778	H3615	10	נפל כשׁל,),	כשׁל, נפל),	sefaria; Ézs 31:3	A két ige sorrendje és a vessző helye így helyes.
+T9f36ce669c36	1	kodtoredek	B	L09894	H5140	6	lyZIhi	הִזִּיל	Ézs 48:21	A vers és a Sefaria pontosan ezt a Hifil-alakot hozza.
+T40afd5f0950e	1	betucsere	B	L00674	H0406	2	אִיבָּרָא,	אִיכָּרָא,	nyelvtan; címszó	Az אִכָּר arámi megfelelőjében כ áll, a ב betűtévesztés.
+Ta3b7f5c7ba89	1	betucsere	B	L12009	H6029	3	אֶעֶנְרֶנּוּ	אֶעֶנְדֶנּוּ	Jób 31:36	A versben dálet áll, a javaslat pontozása is egyezik.
+Tcb0277ddaa6d	1	rovidites_jel	A	L14104	H7130	5	׳אֶלקֿ	אֶל־ק׳	1Móz 41:21	A vers אל קרבנה alakját rövidíti, a maqqéf helyes.
+Tddca236e5608	1	kotojel	B	L02355	H1323	14	בַּתאֲֿשֻׁרִים	בַּת־אֲשֻׁרִים	Ez 27:6; sefaria	A maqqéf és az álef hátefje a helyére kerül.
+T81c5f1270a2c	1	kodtoredek	B	L11503	H5838	21	יָה+?	־יָה	Neh 3:23; szomszéd szakasz	A +? a kötőjel sérült átvétele, a névvég ־יָה.
+T2560bce888bc	1	egyeb	B	L01633	H0894	2	440 30°	44° 30′	szakasz	A fokjel nullává torzult, Babilon hosszúsága valóban körülbelül 44° 30′.
+Tc17783de3804	1	kotojel	A	L00366	H0241	6	אֶלֿ	אֶל־	sefaria; szakasz	A ráfe jel rosszul átvett maqqéf, a javaslat helyreállítja.
+Tdb8d973f1d18	1	egyeb	B	L14966	H7448	6	GHBW right	GHBWright	sefaria; szakasz	A Wright név kettészakadt, a szótár a monogramot egybeírja.
+T7d68fd6c179c	1	egyeb	B	L06432	H3467	7	הוֺשִׁעַ	הוֺשִׁיעַ	1Sám 9:16; Zsolt 20:7; sefaria	Mindkét vers teljes írású, a hiányos alak külön következik.
+T044a85489b09	1	kodtoredek	A	L03446	H1980	17	% Jer	Jer	Jer 48:2; sefaria	A százalékjel idegen átvételi szemét a könyvnév előtt.
+T17e3021a8db4	1	kodtoredek	B	L06041	H3272	2	'at, [יְעַט]	[יְעַט]	sefaria; előző szakasz	Az 'at a fejléc átírásának odatapadt töredéke, a címszó marad.
+T7bfffd3b8caa	1	rovidites_jel	A	L13266	H6726	2	׳יְרוּשׁ),	יְרוּשׁ׳),	sefaria	A Jeruzsálem-rövidítés jele helyesen a szó végén áll.
+T2842e0f16db7	1	szorend	B	L17936	H9005	23	לְ הזכיר	הזכיר לְ	Zsolt 87:4	Az ige megelőzi a vonzatát, a fordított sorrend helyreáll.
+Tdddae3219495	1	rovidites_jel	B	L16759	H8179	12	׳בִּנְי)	בִּנְי׳)	sefaria	A rövidítésjel a szó végére kerül, a zárójel párja megmarad.
+Tc5b8bc588826	1	kotojel	B	L14177	H7152	4	modernRabba,	modern Rabba,	szakasz	Két összetapadt angol szó válik szét, más nem változik.
+T4e456349390c	1	betucsere	A	L11700	H5920	23	כַּיִת	בַּיִת	Ézs 22:15; szakasz	Az utalás a בַּיִת szócikkre mutat, a kaf betűtévesztés.
+Tfbf2e8933711	1	szorend	A	L08449	H4480	3	מִצַּר סֵתֶר,	סֵתֶר מִצַּר,	Zsolt 32:7	A vers szórendje סתר, majd מצר; a mai fordított.
+T169fd6b31485	1	kotojel	B	L03098	H1875	4	דְּרָשֿׁ	דְּרָשׁ־	1Kir 22:5	A rosszul átvett rafé helyére a maqqéf való.
+T48fd85de74e2	1	betucsere	B	L02961	H1791	2	דָּח;	דָּךְ;	sefaria	A nőnemű alak דָּךְ, ahogy a szakasz példái is mutatják.
+T89b8a70a44fc	1	szorend	B	L12178	H6108	3	ר ׳בַּעְיָם	בַּעְיָם ר׳	Ézs 11:15	A szótár a vers בַּעְיָם רוּחוֹ szavait idézi, rövidítve, helyes sorrendben.
+T54aebaae5666	1	kodtoredek	B	L04970	H2645	5	חִפָּה2Che 2Chr 3:8;	חִפָּה 2Chr 3:5;	sefaria	A Piél perfektum helyei 3:5 és 3:9, a 3:8 téves.
+T4c4715856ad7	1	kodtoredek	A	L13252	H6726	2	‚îyyôn,	Ṣîyyôn,	sefaria	A sérült kezdőjel a צ átirata, vagyis Ṣ.
+T24b8ef2e3163	1	egyeb	A	L08132	H4277	4	ma—âru,	maḫâru,	nyelvtan	Az asszír ige helyes átírása maḫâru, a ḫ veszett el.
+T01ccf4166a3e	1	szorend	A	L06298	H3405	2	יְרֵחוֺ יְרִיחֹה, יְרִיחוֺ,	יְרִיחוֺ, יְרִיחֹה, יְרֵחוֺ	szakasz; 4Móz 22:1	A vesszők helye fordított sorrendre vall, a javasolt alakok helyesek.
+T587e0df67d68	1	kotojel	B	L10695	H5480	3	וַיְסֻכוּם2Chr	וַיְסֻכוּם 2Chr	2Krón 28:15; sefaria	A héber alak pontos, csak a szóköz hiányzott.
+T78748d5976a6	1	rovidites_jel	A	L00404	H0259	8	א ׳֗֗֗	֗֗֗ א׳	sefaria	A helyes minta א׳ … א׳, ezt adja a javaslat.
+Tb7894038001e	1	szorend	A	L15567	H7714	3	סתֿ סדתֿ,,	סדתֿ, סתֿ,	szakasz; nyelvtan	A torlódott vesszők fordított sorrendre vallanak, a teljes alak az első.
+Tdef64e9d3cd5	1	betucsere	B	L06768	H3612	2	Ξαλεβ;	Χαλεβ;	4Móz 32:12; nyelvtan	Káleb görög neve khível kezdődik, nem kszível.
+T1562d46c3dc7	1	kodtoredek	A	L06351	H3426	8	* F f כל	כל	1Móz 39:8	A csillag és a latin betűk átvételi szemét, a כל helyes.
+T2de778985f27	1	kotojel	A	L03086	H1870	12	וּדְבָרָיו2Chr	וּדְבָרָיו 2Chr	2Krón 13:22	A héber alak egyezik a verssel, csak szóköz hiányzott.
+Tbd2f7dd11a2f	1	szorend	A	L17822	H9004	8	כרעתו כמעשׂהו,,	כמעשׂהו, כרעתו,	szakasz	A kettős vessző megfordult szórendre vall, a javaslat ezt rendezi.
+Tfe481059ff3d	1	egyeb	A	L01181	H0663	2	We^compare	We^Comp.	sefaria	Wellhausen Comp. művének rövidítését tévesen compare szóra oldották fel.
+Tc8826cf8a0fa	1	egyeb	A	L15805	H7812	5	הִשְׁשַׁתַּחֲוֺת	הִשְׁתַּחֲוֺת	1Móz 37:10; sefaria	A fölösleges, megkettőzött sín kikerül az infinitivusból.
+T1def62a88595	1	kodtoredek	A	L13883	H7031	2	vAmos	Amos	Ámós 2:14; szakasz	A könyvnévhez tapadt v a versjelzés fölösleges maradványa.
+T5e8e56ab7282	1	kodtoredek	A	L09406	H4938	2	'enah מַשְׁעֵנָה	מַשְׁעֵנָה	szomszéd szakasz; nyelvtan	Az 'enah a címszó átiratának ide szakadt maradéka.
+T7b6e9a8c4ed8	1	kodtoredek	A	L14144	H7138	7	‡urâ du,	ḳurâdu,	sefaria	Az asszír „harcos” szó helyes átírása ḳurâdu.
+T8f2b050c4cb8	1	egyeb	B	L17875	H9005	9	הקריבּ	הקריב	3Móz 17:4; nyelvtan	A pontozatlan ige végéről a téves dágés eltűnik.
+Ta853544d645c	1	betucsere	A	L06441	H3470	3	Ηξαιας,	Ησαιας,	szakasz; szomszéd szakasz	Ézsaiás görög neve Ησαιας, a kszi átvételi hiba.
+T81f97e830c7e	1	kodtoredek	B	L13785	H6970	2	Šô±a and †ô±a;	Šôʿa and Ḳôʿa;	Ez 23:23	A sérült jelek a שׁוֹעַ és קוֹעַ nevek átírását adják.
+Tf16b6f1f073c	1	szorend	B	L11075+1	H5666	10	את־העיר ׳ב הֲּקֹר,	ב׳ חֲקֹר את־העיר,	2Sám 10:3	Az את־העיר megmarad, csak a szórend és a חֲקֹר javul.
+T0d1f1c7dd317	1	szorend	A	L08956+1	H4672	49	מַצֶּ֫בֶת מַצֵּבָה מַצָּבָה, נֻצָּב, מַצָּב,	מַצָּב, מֻצָּב, מַצָּבָה, מַצֵּבָה, מַצֶּ֫בֶת,	szakasz; nyelvtan	A נצב mem-képzős származékai így állnak helyes szótári sorrendben.
+Tb0a85397e0bd	2	szorend	A	L04252	H2287	2	חגת חגי,);	חגי, חגת);	sefaria	A két föníciai név sorrendje és írásjelei így helyesek.
+T3fb13fb0f959	2	kotojel	A	L13526	H6886	2	פַ֫תָה-	־פַ֫תָה	sefaria	A szóvégi töredék elé kell a kötőjel, nem mögé.
+T0616456c2248	2	kotojel	B	L11471	H5824	2	קָת-	־קָת	Dán 6:17	A עִזְקָת rövidített végződése elé kell a kötőjel.
+T026aabeef321	2	rovidites_jel	A	L04669	H2474	2	׳אֶל־הח	אֶל־הח׳	sefaria; 2Kir 9:32	A szótár rövidítve idéz, a rövidítésjel a szó végére való.
+T2ff995c88593	2	szorend	B	L05843	H3149	2	[יזואל יְזִיאֵל,]	[יְזִיאֵל, יזואל]	szakasz; 1Krón 12:3	A címszó áll elöl, utána a ketív alak következik.
+Tcfdf03e11cb1	2	egyeb	B	L17239	H8432	2	linE:	line:	sefaria	A linE nyilvánvaló betűhiba, a line: alak helyes.
+Ta30f9e069728	2	kotojel	A	L10966	H5612	10	י׳2Chr	י׳ 2Chr	2Krón 17:9	Az istennév rövidítése és a könyvnév közé szóköz kell.
+T0cf12943b24c	2	kotojel	A	L04356	H2346	2	חוֺמוֺת2Chr	חוֺמוֺת 2Chr	2Krón 8:5	Csak a héber szó és a könyvnév válik szét.
+Tf834f7743d24	2	kotojel	B	L04470	H2388	48	לְהִתְחַזֵּק2Chr	לְהִתְחַזֵּק 2Chr	2Krón 13:8	Az igealak helyes, csak a hiányzó szóköz kerül be.
+Tc5857c2f916d	2	kodtoredek	B	L17279	H8451	10	Maƒƒoth	Maṣṣoth	sefaria	A kovásztalan kenyér ünnepének neve Maṣṣoth, a ƒ sérült ṣ.
+Ta604fbb548d2	2	egyeb	A	L13784	H6969	2	וְקוֺנְוּהָ	וְקוֺנְנוּהָ	Ez 32:16	A mai alakból hiányzik a második nún.
+Tb75580dc8f75	2	betucsere	A	L04770	H2520	2	Ξελκαθ,	Χελκαθ,	Józs 19:25	A héber hét görög átírása khí, a kszí téves betűcsere.
+T2095aafe5469	2	kotojel	A	L05197	H2790	7	Imperfect3feminine	Imperfect 3 feminine	sefaria	Az összetapadt nyelvtani megjelölést a javaslat helyesen választja szét.
+Tc03ab1fa1171	2	kodtoredek	A	L13299	H6742	3	ƒalmu,	ṣalmu,	szakasz; nyelvtan	A ƒ a ṣ hibás átvétele, a צלם megfelelője ṣalmu.
+T2b3cb29f0130	2	egyeb	B	L05822	H3117	49	masculine	m.	sefaria	Az „m.” itt alpont betűjele, tévesen oldották fel hímnemre.
+Tc28bf7e3a161	2	kotojel	B	L08893	H4640	12	Ahaz2Chr	Ahaz 2Chr	szakasz	A név és a könyvnév összetapadt, a szóköz hiányzik.
+Te2c00cee02b9	2	szorend	A	L14613	H7287	2	ᵑ7 רָדָה,^Jon	רָדָה, ᵑ7^Jon	sefaria	A targumjel a Jon felső indexszel együtt a héber szó után áll.
+Tdaf9c9475885	2	kodtoredek	B	L17459	H8548	4	v<Bible/VERSE ONLY:119:117	119:117	sefaria	Gépi jelölőmaradvány tűnik el, a 119:117 hivatkozás helyes.
+T4e7dd146779c	2	rovidites_jel	B	L07431	H3851	3	׳(ל הַמִּזְבֵּחַׅ)	(ל׳ הַמִּזְבֵּחַ)	Bír 13:20	Ugyanazt a kifejezést idézi, a zárójel és a rövidítésjel helyreáll.
+T3493156279f6	2	szorend	B	L04289	H2308	6	חֶלְדִּי יְמֵי	יְמֵי חֶלְדִּי	sefaria	A birtokos szerkezet szavai fordított sorrendben álltak.
+Tfea5caf600b4	2	szorend	B	L07518	H3887	3	with הוּא־יָלִיץ לַלֵּצִים לְ, scorners	with לְ, לַלֵּצִים הוּא־יָלִיץ scorners	Péld 3:34; sefaria	A megfordult héber szórend a vers szerint áll helyre.
+Ta1ec51bc4ca5	2	kotojel	B	L05691	H3068	4	יְהוֺֿ יָֿהוּ,	יְהוֺ־, ־יָהוּ	sefaria; nyelvtan	Névelőtag és névutótag, a kötőjelek a helyes oldalon állnak.
+T114ddee8cbb4	2	egyeb	A	L16372	H8064	2	xiii	xlii	szakasz	A ZMG 1888-as évfolyama a 42. kötet, tehát xlii.
+T6022400535ee	2	kotojel	A	L04723	H2502	3	Imperfect2masculine	Imperfect 2masculine	sefaria	Csak az összetapadt rövidítés és szám válik szét, helyesen.
+T9b7a6ce07a74	2	kodtoredek	A	L14182	H7156	3	†urêyât,	Ḳurêyât,	sefaria	A sérült kezdőbetű helyére a Ḳ illik, az átirat helyes.
+Taa55260989c8	2	kodtoredek	A	L11570	H5869	15	עַל {abbrev}ע שִׂי֥֥	שִׂים ע׳ עַל	sefaria; Jer 39:12	A szótár a שִׂים ע׳ עַל kifejezést idézi, a mai sorrend fordított.
+T38645fd49a82	2	rovidites_jel	B	L05188	H2782	7	׳נח שֹׁמֵמוֺת	נח׳ שֹׁמֵמוֺת	Dán 9:26; sefaria	A נחרצת rövidítésében a geres a szó végére tartozik.
+T8ea85ca1763c	2	betucsere	A	L14100	H7126	32	מְהַקְבִין	מְהַקְרְבִין	Ezsd 6:10	A kimaradt רְ visszakerül, az alak betűre egyezik a verssel.
+T60b0084db550	2	kodtoredek	B	L15000	H7461	2	'ad רַ֫עַד	רַ֫עַד	szomszéd szakasz	Az 'ad a fejléc átírásának idekerült töredéke, a címszó ép.
+Tc53e45e215a7	2	kodtoredek	A	L03108	H1875	21	wed©ršu,	wᵉdŏršu,	szakasz; Zsolt 109:10	A felszólító olvasat átírása wᵉdŏršu, a © sérült ŏ.
+T9ef9a96cd95b	2	rovidites_jel	B	L03068	H1865	4	׳שְׁנַת־הַדּ	שְׁנַת־הַדּ׳	Ez 46:17; sefaria	Ugyanazt a kifejezést idézi, a rövidítésjel a végére kerül.
+T018c01605621	2	egyeb	A	L17174	H8407	3	COT^2K15, 29;	COT^2Kin 15:29;	sefaria	A COT hivatkozása a 2Kir 15:29 helyre szól.
+T4b4985e9071f	2	kotojel	B	L02801	H1696	23	unto2Chr	unto 2Chr	sefaria; 2Krón 32:19	Csak a hiányzó szóköz kerül a könyvnév elé.
+T98cce231b9de	2	szorend	B	L08522	H4480	21	מכל בחרו אשׁר	מכל אשׁר בחרו	1Móz 6:2	A vers szórendje szerint az אשׁר megelőzi a בחרו szót.
+Tad1dadd9b837	2	rovidites_jel	A	L15604	H7725	8	׳שׁ לָשֶׁבֶת	שׁ׳ לָשֶׁבֶת	4Móz 35:32; sefaria	A שׁוּב rövidítésében a vessző a betű után áll.
+Tc3fed93b5404	2	kotojel	A	L01339	H0753	2	אָרְכָּם2Chr	אָרְכָּם 2Chr	2Krón 3:11; sefaria	A héber szó és a könyvnév összetapadt, a szóköz helyes.
+T22752166166c	2	betucsere	A	L04165	H2249	2	(Ξ)αβωρ,	(Χ)αβωρ,	2Kir 17:6; nyelvtan	A חָבוֹר görög átírása khivel kezdődik, nem kszível.
+T6a871f28aca2	2	rovidites_jel	B	L04670	H2474	2	׳מִן־הח	מִן־הח׳	sefaria	Ugyanazt a szót idézi, csak a rövidítésjel kerül a végére.
+T6872b201e2af	2	kodtoredek	B	L14185	H7156	3	4-Marmiles	3/4 miles	sefaria	A dátummá torzult tört helyesen 3/4, vagyis 6 3/4 mérföld.
+T086316663aee	2	egyeb	B	L10790	H5518	5	כִּיִּרוֺת	כִּיֹּרוֺת	1Kir 7:40; sefaria	A vers és a Sefaria is holemes כִּיֹּרוֹת alakot ad.
+T294b7444e875	2	kotojel	A	L09850	H5117	21	נוּחַ2Chr	נוּחַ 2Chr	2Krón 6:41	A héber alak változatlan, csak a hiányzó szóköz kerül be.
+T9cd1beea3cbe	2	kodtoredek	B	L02017	H1120	2	±A‰‰arûs	ʿAṭṭarûs	sefaria	A sérült jelsor helyes átírása a hegy neve, ʿAṭṭarûs.
+Teb31490760f8	2	betucsere	B	L06709	H3600	2	תַּנּזּר),	תַּנּוּר),	3Móz 11:35	A versben תַּנּוּר áll, a zárójel párja is megmarad.
+T79b8d431fe8a	2	rovidites_jel	A	L12611	H6355	2	׳מ	מ׳	Neh 10:14; szakasz	A szótár itt a מוֺאָב rövidítését írja, vesszővel a betű után.
+T18f8a9764553	2	egyeb	A	L16389	H8064	6	דְָּגַן	דְּגַן	Zsolt 78:24	A versben דְּגַן áll, a fölösleges kámec hibás.
+Ta8c726ced9ab	2	kodtoredek	B	L06006	H3254	7	172Perfect	Perfect	sefaria	A 172 odatapadt jegyzetszám, a Perfect megjelölés helyes.
+T5bfbba90390b	2	kodtoredek	B	L04748	H2505	26	FALSE;	false;	sefaria	A nagybetűs FALSE gépi torzulás, a szótári szó false.
+Tb212c42623dd	2	rovidites_jel	B	L00458	H0288	3	אחימ ׳בן־אביתר	אחימ׳ בן־אביתר	sefaria; 2Sám 8:17	A rövidítésjel az אחימ végéhez tartozik, a szóköz utána jön.
+T2419946513d7	2	egyeb	B	L06269	H3384	4	Masora nothing	Masora, noting	szakasz	A mondat értelme ezt kívánja: a Masora fölöslegesnek jelzi az alefet.
+Ta08a130765eb	2	rovidites_jel	A	L03674	H2013	2	י מִפְּנֵי ׳(מִפָּנָיו)	מִפְּנֵי י׳ (מִפָּנָיו)	Sof 1:7; Hab 2:20; sefaria	A szórend, a rövidített istennév és a zárójelpár is helyes.
+T13bc505fe0ec	2	rovidites_jel	B	L15560	H7710	3	שׁ׳ ׳הַקּ	שׁ׳ הַקּ׳	1Móz 41:27	A הַקָּדִים rövidítésének jele a szó végére kerül.
+Tff68732d0bfb	2	rovidites_jel	A	L11070	H5666	9	׳ב	ב׳	2Móz 13:8; szakasz	A בעבור rövidítése ב׳, a jel a betű után áll.
+Tf639c1b62e52	2	betucsere	B	L02192	H1237	4	Ὤη).	Ὤν).	Ámós 1:5	A Septuaginta itt Ὤν nevet ír, az éta betűtévesztés.
+T256f4a7ade02	2	szorend	A	L08560	H4480	36	׳מי הֲיִפָּלֵא דָּבָר	הֲיִפָּלֵא מי׳ דָּבָר	1Móz 18:14	A javaslat a vers szórendjét és a rövidítésjelet is helyreállítja.
+T03123490bc89	2	egyeb	B	L06186	H3336	2	יֵ֫צָר	יֵ֫צֶר	Ézs 26:3; címszó	A címszó második magánhangzója szegol, nem kamec.
+Tb7056e06bd02	2	betucsere	A	L13812	H6994	12	לִשְׁכָּךְ	לִשְׁכָּה	szakasz	Az utalás a לִשְׁכָּה szócikkre mutat, a végső káf hibás.
+Tc2e0b7c55d3e	2	rovidites_jel	B	L09291	H4865	3	׳ז לְבוּשָׁהּ	ז׳ לְבוּשָׁהּ	Zsolt 45:14; sefaria	A זָהָב rövidítése ז׳, a vessző a betű után áll.
+T9b6d8f6f0442	2	betucsere	B	L08251	H4350	3	כִּיּוֺד	כִּיּוֺר	2Kir 16:17	A mosdómedence héber neve כיור, a dálet téves rés.
+T8886b9574ddd	2	betucsere	B	L04738	H2503	3	Ξεσλης,	Χεσλης,	szakasz; 1Krón 27:10	A héber hétnek görög khí felel meg, a kszi téves olvasat.
+T17af3cef2687	2	szorend	B	L03779	H2063	8	הָדָא הָדֵין,	הָדֵין, הָדָא	szakasz; nyelvtan	A hímnemű alak áll elöl, a vessző is helyére kerül.
+T9075b0dbaf8e	2	egyeb	B	L15941	H7886	2	98:b;	98b;	szakasz	A Talmud-fólió helyes jelölése Sanh 98b, a kettőspont hibás.
+Te07079aad787	2	szorend	A	L02598	H1540	28	[גְּלָה גְּלָא,]	[גְּלָא, גְּלָה]	szakasz	A rossz helyű vessző a két címszóalak felcserélődését mutatja.
+T8e6e55ed17ad	2	betucsere	B	L01771	H0988	3	וּבָֽטְליּ	וּבָֽטְלוּ	Préd 12:5	A többes számú igealak vége sureq, nem jód.
+Td080d89ca241	2	kodtoredek	B	L13278	H6732	2	„aƒâƒâ and plateau „aƒâƒâ,	Ḥaṣâṣâ and plateau Ḥaṣâṣâ,	sefaria	A sérült átírás helyes alakja mindkét helyen Ḥaṣâṣâ.
+T3b6240184fdd	2	rovidites_jel	B	L04346	H2342	7	׳מַה־תח	מַה־תח׳	Ézs 45:10; sefaria	A תחילין rövidítésjele a szócsonk végére kerül, a maqqéf megmarad.
+Te4cc29def010	2	egyeb	B	L03718	H2022	16	masculine	m.	sefaria; szomszéd szakasz	Az m. itt alpontjelölés, utána az n. pont következik.
+Tf7bcbf96bbcd	2	rovidites_jel	B	L06842	H3637	9	ד ׳מַכְלִים	מַכְלִים ד׳	Bír 18:7; sefaria	A דָּבָר rövidítése a מַכְלִים után következik, geressel a végén.
+Tc48c85577138	2	szorend	B	L01499	H0834	60	שֶׁ תֵר	יֹתֵר שֶׁ	Préd 12:9 (a megadott versek közt 12:11)	A versben יֹתֵר שֶׁ áll, a mai alak csonka és fordított.
+Td767e174ac5e	2	szorend	A	L08815	H4615	3	עָמִיר עוֺמֶר, =	עוֺמֶר, עָמִיר =	szakasz	A felcserélt két szó és a vessző helyére kerül.
+Tfede79f83c82	2	szorend	A	L17105	H8355	2	(אִשְׁתִּי שְׁתָא, ᵑ7,	(ᵑ7 שְׁתָא, אִשְׁתִּי,	sefaria	A targumjel és a két alak sorrendje így helyes.
+T706a9ae8c125	2	szorend	A	L02101	H1157	7	ירושׁלם ׳יָגֵןי יושׁב בְּעַד	יָגֵן י׳ בְּעַד יושׁב ירושׁלם	Zak 12:8	Ugyanazt a versrészt idézi, a javaslat szórendje a helyes.
+T02ea6a4e3ad5	2	kodtoredek	A	L14228	H7172	2	‡a‡‡aru,	ḳaḳḳaru,	sefaria	A sérült asszír átírás helyes alakja ḳaḳḳaru.
+Tc210ee727e46	2	szorend	B	L08467	H4480	8	מִפֶּה נִשְׁכַּח	נִשְׁכַּח מִפֶּה	5Móz 31:21	A versben is az ige áll elöl, utána a מִפִּי.
+T3f31c53cc138	2	kodtoredek	B	L16732	H8175	2	'ar [שָׂעַר]	[שָׂעַר]	előző szakasz	Az 'ar a latin átírás levált maradéka, a zárójeles címszó ép.
+T421e2143a6c0	2	betucsere	B	L01510	H0834	66	בְּרִיל,	בְּדִיל,	szakasz	A szakasz többször בְּדִיל alakot ír, a rés betűtévesztés.
+T43d2ab14579b	2	betucsere	B	L09791	H5098	5	שׁאנ,	שׁאג,	Ézs 5:29; sefaria	Az ordítás igéje שׁאג, a nun téves betű.
+T7e72a9b72dbe	2	rovidites_jel	A	L12673	H6419	7	׳הִתְפ	הִתְפ׳	sefaria; 2Sám 7:27	A rövidítésjel a szó végére tartozik, a pontozás változatlan.
+Ta93259c57880	2	szorend	B	L17094	H8349	2	שָׁשָׁ֑ק שָׁשַׁק,)	שָׁשַׁק, שָׁשָׁ֑ק)	sefaria	A két alak sorrendje, a vessző és a zárójel helyreáll.
+T3d4eed6b23d8	2	szorend	B	L09964	H5162	5	הרעה על,	על הרעה,	Ez 14:22	A vers szórendje עַל הָרָעָה, a mai szöveg fordított.
+T3bdc30b2a1fb	2	betucsere	B	L16236	H7993	16	מֻשְׁלָח	מֻשְׁלָךְ	2Sám 20:21; sefaria	A versben záró káf áll, a mai hét hibás.
+Ta74cd8d75aff	2	egyeb	A	L08770	H4592	11	δἰ	δι᾽	sefaria; nyelvtan	Az elidált διά helyes alakja aposztrófos, nem hehezetes ióta.
+Ta987cda4aae9	2	szorend	B	L03897	H2102	2	[זוּד זִיד,]	[זִיד, זוּד]	szakasz; sefaria	A szó végére került vessző fordított sorrendre vall, זִיד az első.
+T9cf39d66d8af	2	egyeb	B	L17971	H9005	31	stative with	status constructus	szakasz	A st. c. rövidítést hibásan oldották fel, status constructus az értelme.
+Ta02b85382df0	2	betucsere	B	L16614	H8121	14	ὐφ’ ἠλίῳ,	ὑφ’ ἡλίῳ,	Préd 1:3; nyelvtan	A görög kifejezés helyes hehezetekkel ὑφ’ ἡλίῳ, vagyis nap alatt.
+T32a57e8e0c40	2	rovidites_jel	B	L13696	H6955	2	׳בֶּןקֿ	בֶּן־ק׳	sefaria; 4Móz 16:1	A maqqéf és a szóvégi rövidítésjel helyesen áll vissza.
+T49923213747e	2	rovidites_jel	A	L16685	H8147	7	שׁ׳ ׳שׁ	שׁ׳ שׁ׳	sefaria; szakasz	Kétszer rövidített שְׁנַיִם áll itt, mindkettő után geressel.
+Tfc7ce0c201e3	2	szorend	B	L02940+1	H1768	21	עָכֵד מִצְבְּיֵהּ וּכְּ	וּכְמִצְבְּיֵהּ עָבֵד	Dán 4:32	A vers szórendje és עָבֵד alakja pontosan a javaslatot igazolja.
+T937c2ecbc41b	2	kotojel	B	L04026	H2196	3	וַיִּזְעַף2Chr	וַיִּזְעַף 2Chr	2Krón 26:19; sefaria	A héber szó és a könyvnév összetapadt, a szóköz helyes.
+T64bb40b6bdc3	2	kotojel	B	L05654	H3045	35	תֶּ֑נָה-	־תֶּ֑נָא	Dán 2:23	A vers alakja álefre végződik, a kötőjel a rövidített végződés elé való.
+T875a6a8ca580	2	kodtoredek	B	L12289	H6181	2	עֶרְיָה6:00 AM	עֶרְיָה	Mik 1:11; szakasz	Az időpont gépi szemét, a címszó magában helyes.
+T52bd16b57b81	2	betucsere	A	L13879	H7024	4	חֲדָ֑שֶׂת	חֲרָ֑שֶׂת	2Kir 3:25	A vers és a Sefaria is rést ír, nem dáletet.
+Teb95e8a33e73	2	kodtoredek	A	L05365	H2896	15	10:12>	10:12	2Sám 10:12; szakasz	A fölösleges csúcsos zárójel törlése után az igehely helyes.
+T04dcc01dc916	2	betucsere	A	L08502	H4480	16	מִמְּשָׁעֵינוּ	מִפְּשָׁעֵינוּ	Ézs 53:5	A versben פשע áll; a teljes írásmód szótári idézetben elfogadható.
+T1a6a1590aac7	2	rovidites_jel	A	L16660	H8141	2	שׁ׳ ׳שׁ	שׁ׳ שׁ׳	5Móz 14:22; sefaria	A versbeli שָׁנָה שָׁנָה rövidítése helyesen שׁ׳ שׁ׳.
+T9f9e516437b1	2	rovidites_jel	B	L07921	H4144	2	׳הא	הא׳	Ézs 40:21	A הארץ rövidítése הא׳, a jel a végére való.
+Tc86be64e18cd	2	kodtoredek	B	L09686	H5065	2	naga&198;šu,	nagâšu,	sefaria	A hibás karakterkód helyére az â betű való.
+Ta8c43c5cb0b0	2	szorend	A	L11687	H5920	17	יָגוֺן עֲלֵי	עֲלֵי יָגוֺן	Jer 8:18; sefaria	A szótár ugyanezt a kifejezést idézi, csak a szórend fordult meg.
+Tad1502c3a94c	2	szorend	A	L01188+1	H0668	3	שְׁלֹמֹה הֶמֶּלֶח לוֺ עָשָׂה.	עָשָׂה לוֺ הַמֶּלֶךְ שְׁלֹמֹה.	Én 3:9; sefaria	A szórend, a záró kaf és a névelő pontozása is helyreáll.
+Teb639c8edeba	2	egyeb	A	L15496	H7683	4	err,.	err,	szakasz	A vessző utáni pont fölösleges, az err ige helyes.
+T15c6396bba1b	2	szorend	B	L12344	H6213	2	מעשיהו אלעשה, עשיו,;	עשיו, אלעשה, מעשיהו;	sefaria	A névsor fordítva állt, a javaslat helyreállítja a sorrendet.
+Tee2ff16fba7f	2	betucsere	A	L10473	H5410	3	נְתִיכוֺת	נְתִיבוֺת	Péld 8:2	A többes alak bétet kíván, a káf hibás.
+Tf029369bcdf4	2	betucsere	A	L01152	H0652	3	(|| צַלְמָוֶת חשֶׁח);	(|| חשֶׁךְ, צַלְמָוֶת);	Jób 28:3; sefaria	A végső kaf és a sorrend helyreáll, a holem a sin-pontba olvad.
+T4b29c5c9c9d6	2	kotojel	B	L10035	H5186	17	אֶלֿ),	אֶל־),	2Sám 3:27; sefaria	A hibás ráfe helyére a szükséges maqqéf kerül.
+T732bb6548eb8	2	egyeb	A	L15132	H7530	2	Raƒappa,	Raṣappa,	2Kir 19:12; nyelvtan	A héber cádénak az asszír átírásban ṣ felel meg.
+T4583307793f9	2	betucsere	A	L04612	H2437	2	הִירָה	חִירָה	1Móz 38:1	A név héttel kezdődik, a mai hé téves.
+T2941095124a1	2	kotojel	B	L04326	H2335	2	חוֺזָ֑י2Chr	חוֺזָ֑י 2Chr	2Krón 33:19; sefaria	A héber szó és a könyvnév közül hiányzott a szóköz.
+T6f8bb19c396d	2	szorend	B	L01905	H1036	4	מְעוֺן בֵּית	בֵּית מְעוֺן	szakasz	A helynév helyes sorrendje בֵּית מְעוֺן, ezt az utalás is mutatja.
+T51609b1caee1	2	kodtoredek	B	L14023	H7112	2	‡aƒâƒu,	ḳaṣâṣu,	sefaria	Az asszír átírás minden jele egyezik, a vessző is megmarad.
+T237284af2fa9	2	egyeb	B	L00012	H0006	3	22:3-4t.;	22:3 4t.;	sefaria; szakasz	A 4t. előfordulásszám, nem versszám, a kötőjel hibás.
+Tec85238a6441	2	kotojel	A	L15198	H7563	3	לְרָשָׁע2Chr	לְרָשָׁע 2Chr	2Krón 6:23; sefaria	A héber szó és a könyvnév közül hiányzott a szóköz.
+T1213dad58f9a	2	egyeb	B	L07347	H3814	3	לָאט לָּט,	לָט, לָאט	szakasz	A szótár itt címszót ad, nem a versek בַּלָּט alakját.
+T6fdcb1d08b9c	2	kotojel	A	L04002	H2177	2	וּזְנִים2Chr	וּזְנִים 2Chr	2Krón 16:14; sefaria	Csak a héber szó és könyvnév összetapadását oldja fel.
+T6ba995eaf599	2	kodtoredek	A	L13892	H7043	2	‡alâlu	ḳalâlu	sefaria	Az asszír szó ḳ-val kezdődik, a kettős kereszt átvételi hiba.
+T211acaf74f3b	2	betucsere	A	L08966	H4677	3	צור.	צוד.	nyelvtan	A מְצָד, מְצֹדָה és מְצֻדָה a צוד gyökhöz tartozik.
+T05fbae281d19	2	kotojel	A	L06554	H3548	7	לבמות2Chr	לבמות 2Chr	2Krón 11:15; sefaria	Csak a hiányzó szóköz kerül a könyvnév elé.
+Tfe28c32703c5	2	kotojel	A	L03851	H2076	13	מְזַבְּחִים2Chr	מְזַבְּחִים 2Chr	2Krón 5:6	Csak a hiányzó szóköz kerül a héber szó és könyvnév közé.
+T4d181bd2e4e4	2	kodtoredek	B	L15381	H7639	4	V:41; V:42; V:42;	7:41; 7:42 (twice in verse);	sefaria; szakasz	Az 1Kir 7:41 és a kétszeres 7:42 hivatkozás helyreáll.
+T670bc700447a	2	rovidites_jel	A	L11366	H5766	4	׳בֶּןעֿ	בֶּן־ע׳	Zsolt 89:23	A vers בן עולה alakja rövidítve, maqqéffel helyreáll.
+Ta16a0265244b	2	kotojel	A	L12640	H6381	12	לְהֵעָזֵר2Chr	לְהֵעָזֵר 2Chr	2Krón 26:15; sefaria	Csak az összetapadt héber szó és könyvnév válik szét.
+Tc9e476b829a7	2	szorend	A	L18127	H9008	5	וג תִּבְנֶה אַתָּה ׳לֹא),	לֹא אַתָּה תִּבְנֶה וג׳),	1Krón 17:4	A megfordult szórend és a rövidítésjel a vers szerint helyreáll.
+T8e0f74d9c622	2	kotojel	B	L09653	H5057	2	נְגִידֵי2Chr	נְגִידֵי 2Chr	2Krón 35:8; sefaria	A héber szó és a könyvnév összetapadása helyesen megszűnik.
+T142fc395c3a0	2	szorend	B	L01216	H0681	4	הָאַרְגָּב מֵאֵצֶל	מֵאֵצֶל הָאַרְגָּב	sefaria	A két héber szó sorrendje fordított volt, a javaslat helyreállítja.
+T7486f4ac5f35	2	szorend	A	L17716	H9000	16	וָלֵב בְּלֵב	בְּלֵב וָלֵב	Zsolt 12:3	A vers szórendje בְּלֵב וָלֵב, a mai szöveg fordított.
+T277047e18be4	2	betucsere	A	L05595	H3027	38	בִּידָח	בִּידָךְ	Ezsd 7:14	A „thy possession” jelentéshez a káf-végű birtokos rag kell.
+T9ac5da3c5b82	2	rovidites_jel	A	L09000	H4687	6	׳ח + משׁפטים	ח׳ + משׁפטים	sefaria	A חֻקִּים rövidítésében a jel a betű után áll.
+Tb853acdcd1cb	2	betucsere	A	L00988+1	H0571	5	בֶּאֱמֶת הָלַח	הָלַךְ בֶּאֱמֶת	1Kir 3:6; sefaria	A vers és a Sefaria egyaránt הלך באמת sorrendű.
+Tc331a5bbdb23	2	egyeb	B	L07394	H3830	3	[לְְבוּשׁ]	[לְבוּשׁ]	nyelvtan	A lámed alatti kettőzött svá hibás, a javaslat egyet hagy.
+Te1d74f6a0e15	2	szorend	A	L17900	H9005	14	בבל שׁמרון, ירושׁלם,	ירושׁלם, שׁמרון, בבל	szakasz	A felsorolás a szakaszban Jeruzsálem, Samária, Babilon sorrendű.
+T9e523365812b	2	rovidites_jel	B	L06490	H3511	2	לֵֿב׳כּ	כּ׳ לֵב	Ézs 65:14	A versben כְּאֵב לֵב áll, a rövidítés és sorrend helyes.
+Ta0639c7dc9dc	2	rovidites_jel	A	L08166	H4302	3	׳מ שָׁלֹם	מ׳ שָׁלֹם	szakasz	A מַטָּע rövidítésjele a betű után áll, a שָׁלֹם változatlan.
+T3b1ee053c377	2	egyeb	B	L08338	H4421	2	נגשׁ לַמּ׳ עַם	נגשׁ לַמּ׳ עִם	Bír 20:23; sefaria	Itt a עִם elöljárót idézi a szótár, nem a „nép” szót.
+Tee0bb40551fb	2	kotojel	A	L11494	H5838	10	יָהוּ-	־יָהוּ	1Kir 4:2; nyelvtan	A névvégződés elé kell a maqqéf, nem utána.
+T8bfcab4f113f	2	egyeb	B	L03753	H2046	2	כְּהִתּוּךָ	כְּהִתּוּךְ	Ez 22:22	A versben a szóvégi kaf alatt sevá áll, nem kámec.
+T48fd73b815df	2	kotojel	A	L01644	H0907	3	מְתִיםיַחֲרִישׁוּ	מְתִים יַחֲרִישׁוּ	Jób 11:3; sefaria	Két külön héber szó tapadt össze, a pontozás változatlan.
+Tf9899f74355a	2	rovidites_jel	A	L15441	H7651	7	׳שׁ ׳וְשׁ	שׁ׳ וְשׁ׳	Zak 4:2; sefaria	A שִׁבְעָה וְשִׁבְעָה rövidítése így helyes sorrendben áll.
+T1d0ccff8c15e	2	egyeb	B	L10116	H5221	18	defeat2Chr	defeat 2Chr	sefaria	Csak a defeat és a könyvnév összetapadása szűnik meg.
+T05e8c1880b09	2	egyeb	B	L09270	H4853	2	' II.	II.	szomszéd szakasz	Az aposztróf a fejléc massa' átírásának idetapadt maradványa.
+Td9c971cf8531	2	kodtoredek	B	L04958	H2635	2	—aƒbu,	ḫaṣbu,	sefaria	A sérült asszír szó helyes átírása ḫaṣbu, vesszővel együtt.
+T9cef04263d70	2	egyeb	B	L15858	H7843	2	multilate;	mutilate;	szakasz	A multilate elírás, a helyes angol szó mutilate.
+T7641dcf1c167	2	kodtoredek	A	L08621	H4487	9	b>י׳);	י׳);	sefaria	A b> kódmaradvány, a י׳ rövidítés és a zárójel helyes.
+Tad313d5680b4	2	betucsere	B	L05002	H2667	2	בִּגְדֵי־תֹ֫פֶשׁ	בִּגְדֵי־חֹ֫פֶשׁ	Ez 27:20	A címszó és a vers is hétet ír, nem távot.
+Tc0fffaeafe51	2	kotojel	B	L06596	H3559	34	stand3masculine	stand 3masculine	szakasz	Csak az összetapadt stand és 3masculine válik szét.
+T458a1f7d8986	2	rovidites_jel	B	L16397	H8064	7	׳מִןשֿׁ	מִן־שׁ׳	2Sám 22:14	A maqqéf és a rövidítésjel is a helyére kerül.
+T0bae56a55b0d	2	egyeb	A	L07397	H3833	2	' [לְבִי]	[לְבִי]	szakasz	Csak a kóbor aposztróf tűnik el, a zárójeles címszó változatlan marad.
+T5f93a231fa5f	2	kodtoredek	B	L08964	H4676	5	maƒƒ¢b¹	maṣṣēbā	sefaria	A sérült átirat a מַצֵּבָה szóé, helyesen maṣṣēbā.
+T604892028aee	2	betucsere	B	L01664	H0921	2	[בָּוַר]);	[בָּזַר]);	nyelvtan	A bibliai héber szórni jelentésű megfelelő בָּזַר, a ו betűtévesztés.
+Tf5ae20a24f96	2	egyeb	A	L14636	H7293	2	v, infr;	v. infr.;	sefaria	A v. infr. szokásos rövidítés, a vessző téves pont.
+T4df93ba85220	2	betucsere	B	L09678	H5061	4	שֵׁכֶט);	שֵׁבֶט);	Zsolt 89:33; sefaria	A párhuzamos szó שֵׁבֶט, a kaf téves bét.
+T2c2d3edf9d77	2	kotojel	A	L04331	H2336	7	בַּחֹחִים2Chr	בַּחֹחִים 2Chr	2Krón 33:11; sefaria	Csak a hiányzó szóközt pótolja a könyvnév előtt.
+T6bf14c153ee1	2	kodtoredek	A	L14184	H7156	3	±A‰‰arus	ʿAṭṭarus	sefaria; szakasz	Az átírás a héber עֲטָרוֺת névnek és a Sefariának megfelel.
+T6ece66a23e03	2	rovidites_jel	A	L05994	H3247	3	׳שׁ	שׁ׳	2Kir 11:6; sefaria	A שַׁעַר rövidítésében a vessző a betű után áll.
+T532fd907cd53	2	egyeb	B	L07738	H3988	6	variant reading	various	sefaria; szakasz	A var. itt various things, nem szövegváltozatot jelöl.
+Tcc885f8030e8	2	kodtoredek	A	L12958	H6566	5	:4:11,	11,	sefaria; szakasz	A felsorolás 4:7-8, 11, 13, a kettőspontos alak sérült.
+T7a26d32504cd	2	betucsere	B	L05836	H3126	2	שׂרֶשׁ)	שֹׁרֶשׁ)	Ézs 53:2	A szó sínnel és hólemmel שֹׁרֶשׁ, a zárójel megmarad.
+T1f4a4f67954b	2	kodtoredek	B	L14926	H7428	2	Parets רִמֹּן	רִמֹּן	4Móz 33:19; előző szakasz	A Parets a fejléc átírásának maradéka, nem szótári szöveg.
+T7965d754bae6	2	betucsere	A	L14407	H7219	3	עִנְּכֵירֿוֺשׁ	עִנְּבֵי־רוֺשׁ	5Móz 32:32; sefaria	A vers עִנְּבֵי רוֹשׁ alakot ad, a maqqéf is helyes.
+Tb37b2cf33d11	2	egyeb	A	L17176	H8412	2	see	v.	sefaria	A v. itt Mommsen ötödik kötetét jelöli, nem utalást.
+T66f154b1a22e	2	szorend	B	L07234	H3784	2	כַּשְׂדִּים אַשָּׁפִים, חַרְטֻמִּים,).	חַרְטֻמִּים, אַשָּׁפִים, כַּשְׂדִּים).	Dán 2:2	A javaslat a vers sorrendjét és a zárójelet is helyreállítja.
+T249126b214b3	2	kodtoredek	A	L14271	H7193	4	‡iššû;	ḳiššû;	szakasz; nyelvtan	A ‡ jel ḳ helyett áll, a rokon קִשּׁוּת is igazolja.
+T71cb0579cfc6	2	betucsere	B	L14231	H7175	2	קַרְשֵׁח	קַרְשֵׁךְ	Ez 27:6; sefaria	A suffixum záró kaf, nem hét, a pontozás egyezik.
+T016f45ead1f1	2	kotojel	A	L12190	H6113	5	כֹּחַ14:10	כֹּחַ 14:10	sefaria	A héber szó és a versszám összetapadt, a szóköz helyes.
+T6ff23861fe97	2	rovidites_jel	A	L04791	H2530	9	׳אִישׁחֿ	אִישׁ־ח׳	Dán 10:11	Az אִישׁ חֲמֻדוֹת rövidített idézete maqqéffel és geressel helyes.

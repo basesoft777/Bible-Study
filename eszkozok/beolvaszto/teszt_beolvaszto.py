@@ -2833,6 +2833,96 @@ def test_y3f_magyar_par_kapu():
 
 
 
+def test_y3h_latin_magyar_par():
+    """A `mert_par` latin betűs szónál: csak betűre azonos csere, azonos darabszámmal és hellyel; bukó próbák."""
+    B_ = B.par_betu
+    assert B_('see (qameƒ), x', 5, 'qameƒ', 'qameṣ') == ('qameƒ', 'qameṣ', 0, 1)
+    assert B_('lásd qameƒ-ban', 9, 'ƒ', 'ṣ') == ('qameƒ', 'qameṣ', 0, 1)          # a kötőjeles rag nem része
+    assert B_('a qameƒ, qameƒu, qameƒ', 17, 'qameƒ', 'qameṣ') == ('qameƒ', 'qameṣ', 1, 2)     # csak önálló szó számít
+    assert B_('x Ba- al, y', 4, '- ', '') == ('Ba- al', 'Baal', 0, 1)               # szétszakadt szó
+    assert B_('x בָּרָא y', 2, 'בָּרָא', 'בָּרָה') is None and B_('a, b', 1, ',', ';') is None
+    alap = dict(MAGABAN, nev='M1', csalad='m1')
+    par = dict(alap, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+    en_k, regi, uj = 'strong=H0001|sorszam=%s', 'qameƒ', 'qameṣ'
+    bdb_k = lambda js='sz1': 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=%s|mezo=forditas_hu' % js
+
+    def fut(en_t, hu_t, sorok, js='sz1', en2='second'):
+        with ideiglenes_repo() as g:
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', en_t), _sor('H0001', '2', '', en2)])
+            _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
+                        _sor('BDB', 'H0001', 'H1', js, 'forditas_hu', '-', hu_t)])
+            _mert_repo(g, alap, par)
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(x, 'alak') for x in (en_k % 1, en_k % 2, bdb_k(js))])
+            cserek = []
+            for i, (nyelv, sz, elof, r, u) in enumerate(sorok, 2):
+                k, tabla, mezo, tanu = (en_k % sz, BSZ_, 'szoveg', 'M1') if nyelv == 'en' else (bdb_k(js), F_, 'forditas_hu', 'M1_HU')
+                indok = 'teszt' if nyelv == 'en' else 'teszt | par=%s#%s#%s' % (en_k % sz, sorok[0][2], B.par_hash(*sorok[0][3:]))
+                cserek.append(dict(cs(r, u, elof, '%s@99.1::%s::igazol::alak' % (tanu, k), tabla, k, mezo), indok=indok, _sor=i))
+            _regi_listara(g, cserek)
+            a = B.Allapot(B.Tablak(g))
+            return a, [ok for _r, ok in B.cserek_alkalmazasa(a, cserek, 'proba', 1, B.Jegyzek.betolt(g))[1]]
+    jo = [('en', 1, '1/1', regi, uj), ('hu', 1, '1/1', regi, uj)]
+    a, el = fut('see qameƒ here', 'lásd qameƒ-ban itt', jo)
+    assert not el and not a.par_bajok(), el
+    a, el = fut('x', 'a qameƒ; b qameƒ', [('en', 2, '1/1', regi, uj), ('hu', 2, '2/2', regi, uj)], 'teljes', 'see qameƒ')
+    assert len(el) == 1 and 'a betűs szó cseréje eltér' in el[0], el                # a magyarban többször áll
+    a, el = fut('one qameƒ', 'a qameƒ; b qameƒ', [('en', 2, '1/1', regi, uj), ('hu', 2, '2/2', regi, uj)], 'teljes', 'see qameƒ')
+    assert not el and not a.par_bajok(), el                                         # `teljes`: a 2. szakaszé a 2.
+    for en_t, hu_t, sorok in (
+            ('see qameƒ here', 'lásd qameƒ', [jo[0], ('hu', 1, '1/1', regi, 'qameš')]),           # más új alak
+            ('see qameƒ here', 'lásd qamaƒ', [jo[0], ('hu', 1, '1/1', 'qamaƒ', 'qamaṣ')]),        # más régi alak
+            ('see qameƒ here', 'a qameƒ, b qameƒ', [jo[0], ('hu', 1, '1/2', regi, uj)]),          # eltérő darabszám
+            ('a qameƒ b qameƒ', 'a qameƒ b qameƒ', [('en', 1, '1/2', regi, uj), ('hu', 1, '2/2', regi, uj)])):    # más hely
+        el = fut(en_t, hu_t, sorok)[1]
+        assert len(el) == 1 and el[0].startswith('mert_par: a betűs szó cseréje eltér'), el
+    el = fut('see qameƒ 1:2', 'lásd qameƒ 1:2', [('en', 1, '1/1', 'qameƒ 1:2', 'qameṣ 1:3'), ('hu', 1, '1/1', regi, uj)])[1]
+    assert len(el) == 1 and 'nem ugyanazt a betűs szót' in el[0], el                # az angol pár számot is változtat
+    el = fut('see qameƒ here', 'lásd qameƒ, itt', [jo[0], ('hu', 1, '1/1', ',', ';')])[1]
+    assert len(el) == 1 and 'a betűs szó cseréje eltér' in el[0], el                # más írásjelcsere, mint az angolé
+
+
+def test_y3i_irasjel_magyar_par():
+    """A `mert_par` puszta írásjelnél és szóköznél: csak betűre azonosan álló rész, azonos darabszámmal és hellyel (a szerkesztő,
+    2026-12-30: „igen”); a lefordított szó melletti írásjel, a betű-, szám- és maqqéfváltozás nem írásjelcsere."""
+    P = B.par_irasjel
+    assert P('x גְּשִׁי; y', 2, 'גְּשִׁי;', 'גְּשִׁי') == ('גְּשִׁי;', 'גְּשִׁי', 0, 1)
+    assert P('a 29:4; b c 29:4; b', 12, '29:4; b', '29:4 b;') == ('29:4; b', '29:4 b;', 1, 2)
+    assert P('x 9:10 a, y', 6, ' ', '') == ('9:10 a,', '9:10a,', 0, 1)              # szóköz: a két szomszéd szó együtt
+    assert P('x (דג || y', 2, '(דג ||', '(|| דג') == ('(דג ||', '(|| דג', 0, 1)
+    assert P('אבגד', 2, '', ' ') == ('אבגד', 'אב גד', 0, 1)
+    for regi, uj in (('דג', 'דב'), ('דג־דג', 'דג דג'), ('3:4', '3:5'), ('ab', 'ac'), ('a,', 'a,')):
+        assert P('x %s y' % regi, 2, regi, uj) is None, (regi, uj)
+    assert P('x , y', 2, ',', ';') is None                                          # betű és szám nélküli rész
+    alap = dict(MAGABAN, nev='M1', csalad='m1')
+    par = dict(alap, nev='M1_HU', tabla=F_, mezo='forditas_hu')
+    en_k, hu_k = 'strong=H0001|sorszam=%s', 'szotar=BDB|strong=H0001|entry_id=H1|jelentes_szam=%s|mezo=forditas_hu'
+
+    def fut(en_t, hu_t, regi, uj, h_regi, h_uj, sz=1, js='sz1', elof='1/1', h_elof='1/1', en2='second'):
+        with ideiglenes_repo() as g:
+            _ir(g, BSZ_, [_sor('strong', 'sorszam', 'jel', 'szoveg'), _sor('H0001', '1', '', en_t), _sor('H0001', '2', '', en2)])
+            _ir(g, F_, [_sor('szotar', 'strong', 'entry_id', 'jelentes_szam', 'mezo', 'forras_hash', 'forditas_hu'),
+                        _sor('BDB', 'H0001', 'H1', js, 'forditas_hu', '-', hu_t)])
+            _mert_repo(g, alap, par)
+            _ir(g, 'naplok/M/eredmeny.tsv', [_sor('kulcs', 'alak')] + [_sor(x, 'alak') for x in (en_k % 1, en_k % 2, hu_k % js)])
+            t = '%s@99.1::%s::igazol::alak'
+            cserek = [dict(cs(regi, uj, elof, t % ('M1', en_k % sz), BSZ_, en_k % sz, 'szoveg'), indok='teszt', _sor=2),
+                      dict(cs(h_regi, h_uj, h_elof, t % ('M1_HU', hu_k % js), F_, hu_k % js, 'forditas_hu'), _sor=3,
+                           indok='teszt | par=%s#%s#%s' % (en_k % sz, elof, B.par_hash(regi, uj)))]
+            _regi_listara(g, cserek)
+            a = B.Allapot(B.Tablak(g))
+            el = [ok for _r, ok in B.cserek_alkalmazasa(a, cserek, 'proba', 1, B.Jegyzek.betolt(g))[1]]
+            assert el or not a.par_bajok()
+            return el
+    assert not fut('see 29:4; b here', 'lásd 29:4; b itt', '29:4; b', '29:4 b;', '29:4; b', '29:4 b;')
+    assert not fut('p 9:1,,', 'a 9:1,, b 9:1,,', '9:1,,', '9:1,', '9:1,,', '9:1,', 2, 'teljes', h_elof='2/2', en2='c 9:1,, d')
+    for x in (('see 9:1,, here', 'a 9:1,, b 9:1,,', '9:1,,', '9:1,', '9:1,,', '9:1,', 1, 'sz1', '1/1', '1/2'),        # eltérő darabszám
+              ('see 9:1,, here', 'a 9:1,, b', '9:1,,', '9:1,', '9:1,,', '9:1;'),                                     # más új alak
+              ('the throat> x', 'a torok> x', 'throat>', 'throat', 'torok>', 'torok'),                                # lefordított szó
+              ('see 9:1,, here', 'a 9:1,, b', '9:1,,', '9:2,', '9:1,,', '9:1,')):                                    # az angol számot is ír át
+        el = fut(*x)
+        assert len(el) == 1 and el[0].startswith('mert_par'), (x, el)
+
+
 def test_y3d_egyenkent_atnezett():
     """Az 50 alatti vak mintát csak a zárt, lenyomatolt lista `igazolt` sora váltja ki, csak a felsorolt tanúknál."""
     nev = 'BDB_VERS_IGEHELY'
@@ -2954,9 +3044,10 @@ def test_y3g_zart_igehely_par():
 
 def test_y4_valodi_mert_jegyzek():
     """A valódi sorok: mérés nélkül elutasít, magában elég csak a BDB szakasztábláján, (D71) a `PERSEUS_XML` az LSJ-n, és (D62; a
-    gazda 2. döntése, 2026-12-24) a szakasztábla felsorolt `_HU` párjai a magyar cellán (öt sor; DT-F241dpq: hat OPUS sor); Thayer-sor nincs."""
+    gazda 2. döntése, 2026-12-24) a szakasztábla felsorolt `_HU` párjai a magyar cellán (öt sor; DT-F241dpq, DT-F241dps: hat-hat OPUS sor); Thayer-sor nincs."""
     magyar = ('BDB_VERS_SZOREND_HU', 'BDB_VERS_IGEHELY_HU', 'BDB_VERS_BETU_HU', 'SEFARIA_BDB_SZOREND_HU', 'SEFARIA_BDB_BETU_HU') + tuple(
-        'SEFARIA_BDB_OPUS_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KIESES'))  # DT-F241dpq
+        'SEFARIA_BDB_OPUS_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KIESES')) + tuple(  # DT-F241dpq
+        'OPUS_ITELET_%s_HU' % f for f in ('EGYEB', 'SZOREND', 'BETUCSERE', 'ROVIDITES_JEL', 'KOTOJEL', 'KODTOREDEK'))  # DT-F241dps
 
     def engedett(nev, tabla, mezo):
         return (tabla, mezo) == (BSZ_, 'szoveg') or (nev, tabla, mezo) == (B.LSJ_TANU, B.LSJ_TABLA, B.LSJ_MEZO) or \
@@ -4102,6 +4193,59 @@ def test_za7_ket_alaki_szabaly():
         kod, ki = beolvaszt(g, [cs('Sheʾôl', 'Seól', tanuk='ALAKI::seol_atiras', **alap)], '--ir')
         var(kod, ki, 1)
         assert 'alaki_nem_szabaly' in ki, ki
+
+
+def test_za9_angol_maradek():
+    """`angol_maradek`: csak a zárt tábla helye, bájtra; címben és bibliaidézetben álló angol szó marad; csak a magyar BDB."""
+    ok, hu = A.szabaly_szerint, M.FORDITASOK
+    for t, regi, uj in (('Qal absolute 1Móz 3:4', 'absolute', 'abszolút használatban'), ('Dr^critical note', 'critical note', 'kritikai jegyzet'),
+                        ('a status constructusban stative, x', ' stative', ''), ('5Móz 32:15 (status absolutus)', 'status absolutus', 'abszolút használatban'),
+                        ('többes szám absolute mindig névelővel', 'absolute', 'status absolutus')):
+        assert ok('angol_maradek', t, t.index(regi), regi, uj, hu), t
+        assert not ok('angol_maradek', t, t.index(regi), regi, uj + 'x', hu), t
+    for t in ('Phi^St. construct 63', 'Green, Critical Note on Ján 1:43', 'főnév, status absolutus', 'Gerber^Verb. denominative 12', 'absolutely'):
+        assert A.szerkesztesek('angol_maradek', t, hu) == [], t
+    for tabla, mezo, k, vart in ((hu, 'forditas_hu', 'szotar=BDB|strong=H1', True), (hu, 'forditas_hu', 'szotar=Thayer|strong=G1', False),
+                                 (M.SZAKASZOK, 'szoveg', 'strong=H1', False)):
+        assert A.hatokorben('angol_maradek', dict(tabla=tabla, mezo=mezo, kulcs=k)) == vart, (tabla, k)
+
+
+def test_zaa_zart_hely():
+    """`zart_hely` (DT-F241dpz): csak a hét jóváhagyott hely környezetében lép; ugyanaz a szó máshol marad."""
+    for t, vart in (('approximately 3 4-Janmiles north of east from Lydda', 'approximately 3 1/4 miles north of east from Lydda'),
+                    ('körülbelül 3 4-Janmérföldre Lyddától', 'körülbelül 3 1/4 mérföldre Lyddától'),
+                    ('modern Ammâ132-Janmiles northeast from Heshbon', 'modern ʿAmmân, 13 1/2 miles northeast from Heshbon'),
+                    ('a mai Ammâ132-Janmiles északkeletre Hesbontól', 'a mai ʿAmmân, 13 1/2 mérföldre északkeletre Hesbontól'),
+                    ('2Kin 6:25 4-Jankab; on', '2Kin 6:25 1/4 kab; on'), ('Bo^Hieroz. Participle 2, 81 ff.', 'Bo^Hieroz. Pt. 2, 81 ff.'),
+                    ('RA^1867, plural 7, Dr^Sm', 'RA^1867, Pl. 7, Dr^Sm'),
+                    ('Jastr^Rel. Babylonian passive különösen 202 k.', 'Jastr^Rel. Bab. passim különösen 202 k.'),
+                    ('Descriptive Atlas of Cesn. Collective^l, többes szám lxvi.', 'Descriptive Atlas of Cesn. Coll.^l, Pl. lxvi.')):
+        (s, e, uj), = A.szerkesztesek('zart_hely', t, M.SZAKASZOK)
+        assert t[:s] + uj + t[e:] == vart, t
+        assert A.szabaly_szerint('zart_hely', t, s, t[s:e], uj, M.FORDITASOK) and not A.szabaly_szerint('zart_hely', t, s, t[s:e], uj + 'x', M.FORDITASOK), t
+    for t in ('Qal Participle 2, 81', 'plural 7, Dr^Sm', 'Babylonian passive', 'Jer 3 4-Janmiles', 'Collective^l, plural', 'RA^1868, plural 7, Dr^Sm'):
+        assert A.szerkesztesek('zart_hely', t, M.SZAKASZOK) == [], t
+    assert not A.hatokorben('zart_hely', dict(tabla=M.FORDITASOK, mezo='forditas_hu', kulcs='szotar=Thayer|strong=G1'))
+
+
+def test_zab_zart_hely_hu():
+    """`zart_hely_hu` (DT-F241dqa): csak a jóváhagyott helyek környezetében lép, és csak a magyar BDB-ben."""
+    for t, vart in (('(vö. arab l. ), mindig ', '(vö. arab V.), mindig '),
+                    ('alakra vö. arab ragozás, l. infinitivus Sta^§ 267)', 'alakra vö. arab V. ragozás infinitivus Sta^§ 267)'),
+                    ('κατοικοῦντα ἔ Αἰγύπτῳ', 'κατοικοῦντα ἐν Αἰγύπτῳ'),
+                    ('ix. 14, 1 Ζωαν; ᵑ9 Sua', 'ix. 14, 1 Σωαν; ᵑ9 Sua'),
+                    ('(head-tires AV:m RV), olv. מַרְאשֵׁיכֶם, 13:8 (head-tiresAV:m RV), olv. מֵרָאשֵׁיכֶם a fejetekről', '(head-tires AV:m RV), olv. מֵרָאשֵׁיכֶם a fejetekről'),
+                    ('-lel, שָׁת,, 1Móz 41:33', '-lel, שָׁת, 1Móz 41:33'),
+                    ('שַׂר-lel, פָּקִיד,, stb., 1Móz 41:34', 'שַׂר-lel, פָּקִיד, stb., 1Móz 41:34')):
+        (s, e, uj), = A.szerkesztesek('zart_hely_hu', t, M.FORDITASOK)
+        assert t[:s] + uj + t[e:] == vart, t
+        assert A.szabaly_szerint('zart_hely_hu', t, s, t[s:e], uj, M.FORDITASOK) and not A.szabaly_szerint('zart_hely_hu', t, s, t[s:e], uj + 'x', M.FORDITASOK), t
+    for t in ('arab l. ), mindig ', '(vö. arab l. ), olykor ', 'arab ragozás, l. infinitivus Sta^§ 267)', 'Αἰγύπτῳ ἔ Αἰγύπτῳ', 'Jos^Ant. ix. 15, 1 Ζωαν; ᵑ9 Sua', '(head-tires AV:m RV), olv. מַרְאשֵׁיכֶם a fejetekről', 'מלך,, 1Móz 41:33', 'שָׁת,, 1Móz 41:33', 'פָּקִיד,, stb., 1Móz 41:35'):
+        assert A.szerkesztesek('zart_hely_hu', t, M.FORDITASOK) == [], t
+    hu = dict(tabla=M.FORDITASOK, mezo='forditas_hu', kulcs='szotar=BDB|strong=H5953')
+    assert A.hatokorben('zart_hely_hu', hu)
+    for valt in (dict(kulcs='szotar=Thayer|strong=G1'), dict(tabla=M.SZAKASZOK, mezo='szoveg', kulcs='strong=H5953|sorszam=7')):
+        assert not A.hatokorben('zart_hely_hu', dict(hu, **valt)), valt
 
 
 def test_za8_maqqef_rafe_rogzitett_minta():

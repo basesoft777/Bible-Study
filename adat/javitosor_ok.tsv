@@ -2,7 +2,6 @@
 tabla	kulcs	ok_id
 adat/szotar_hu_javitas.tsv	BDB|H0183|4|5Móz 5:18	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H0567|4|4Móz 21:1	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H0926|6|2Móz 5:1	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1272|5|2Sám 21:11	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1285|6|Bír 8:33	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H1309|3|1Kir 7:9	BDB-KONYVFELOLDAS
@@ -31,7 +30,7 @@ adat/szotar_hu_javitas.tsv	BDB|H8121|13|2Móz 6:5	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8275|2|1Krón 5:2	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H8559|5|2Krón 3:9	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H9005|43|Hab 41:47	BDB-KONYVFELOLDAS
-adat/szotar_hu_javitas.tsv	BDB|H8034|7|Jastr^s.see	BDB-ROVIDITES-NYERS
+adat/szotar_hu_javitas.tsv	BDB|H8034|9|Jastr^s.see	BDB-ROVIDITES-NYERS
 eszkozok/szoto/hibrid.py:KIVETEL	elveszessek	KAROLI-SZOTARI-ALAK
 eszkozok/szoto/hibrid.py:KIVETEL	ragadománynyal	KAROLI-SZOTARI-ALAK
 adat/sece_homonim_alsor.tsv	G1311|H2254	SECE-HOMONIM-G1311-H2254
@@ -42,8 +41,8 @@ adat/sece_homonim_alsor.tsv	G5590|H2416	SECE-HOMONIM-ALSOR
 adat/szotar_hu_javitas.tsv	BDB|H4197|2|(Frä^l.c., vö.	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H7723|3|vö. נשׂא 1b	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H4955|2|mint az (fűszerek) égetései; vö. √	BDB-ZAROJEL
-adat/szotar_hu_javitas.tsv	BDB|H7235|21|(מְאֹדׅ	BDB-ZAROJEL
-adat/szotar_hu_javitas.tsv	BDB|H0558|2|ַצְיָ֫הוּ, tulajdonnév, hímnemű (י׳ volt	BDB-ZAROJEL
+adat/szotar_hu_javitas.tsv	BDB|H7235|22|(מְאֹדׅ	BDB-ZAROJEL
+adat/szotar_hu_javitas.tsv	BDB|H0558|2|tulajdonnév, hímnemű (י׳ volt	BDB-ZAROJEL
 adat/szotar_hu_javitas.tsv	BDB|H3063|11|Jóel 4:30	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7760|7|40:4; Jób 40:40,	BDB-KONYVFELOLDAS
 adat/szotar_hu_javitas.tsv	BDB|H7502|5|1. a heverő déli oldala	pontcim
@@ -136,8 +135,7 @@ eszkozok/szoto/hibrid.py:KIVETEL	levének	KAROLI-SZOTARI-ALAK
 eszkozok/szoto/hibrid.py:KIVETEL	megrontotta	KAROLI-SZOTARI-ALAK
 eszkozok/szoto/hibrid.py:KIVETEL	megrontottad	KAROLI-SZOTARI-ALAK
 adat/szotar_hu_javitas.tsv	BDB|H6340|7|I, II. פַּח l. פחח.	pontcim
-adat/szotar_hu_javitas.tsv	BDB|H8415|5|מִשְׁבָּרִים,; de itt	BDB-IRASJEL-MARADEK
-adat/szotar_hu_javitas.tsv	BDB|H8415|10|[תַּחְפֻּכָה] l. הפך. תָּו l. תוה. alább,	pontcim
+adat/szotar_hu_javitas.tsv	BDB|H8415|10|[תַּהְפֻּכָה] l. הפך. תָּו l. תוה. alább,	pontcim
 adat/szotar_hu_javitas.tsv	BDB|H8415|9|2. 5. örvény (si vera lectio): תְּהוֺמוֺת הָאָרֶץ = Seol, Zsolt 71:20, de Ol We תַּחְתִיּוֺת.	szotari_jel
 adat/thayer_forras_javitas.tsv	G0260|4|356	THAYER-TSV-SZOVEGVESZTES
 adat/thayer_forras_javitas.tsv	G0575|13|5068	THAYER-TSV-SZOVEGVESZTES
@@ -161,3 +159,8 @@ adat/sece_javitas.tsv	H0779|πτωχός	SECE-GOROG-ELEM-TANU-NELKUL
 adat/sece_javitas.tsv	H0779|ταπεινός	SECE-GOROG-ELEM-TANU-NELKUL
 adat/sece_javitas.tsv	H7451|ἀρκέω	SECE-GOROG-ELEM-TANU-NELKUL
 adat/sece_javitas.tsv	H7451|ἐχθρός	SECE-GOROG-ELEM-TANU-NELKUL
+adat/szotar_hu_javitas.tsv	BDB|H0631|13|, ;	BDB-IRASJEL-MARADEK
+adat/szotar_hu_javitas.tsv	BDB|H6235|3|,;	BDB-IRASJEL-MARADEK
+adat/szotar_hu_javitas.tsv	BDB|H9004|4|,;	BDB-IRASJEL-MARADEK
+adat/szotar_hu_javitas.tsv	BDB|H9004|4|,; suffi	BDB-IRASJEL-MARADEK
+adat/szotar_hu_javitas.tsv	BDB|H7235|26|(אׅ	BDB-ZAROJEL

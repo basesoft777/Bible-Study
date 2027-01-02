@@ -1,0 +1,128 @@
+# proveniencia: scope=próba, 420 jelzés + 40 csali az alap.tsv-ből, mag=20261233 | forras=claude-opus-5-6 és claude-sonnet-5-6 Message Batches (eszkozok/szotar_alap/itelet/itelet.py) | ts=2026-12-30
+tid	miert	fajta	ok	lelet	uj_betu	o	s	o_indok	s_indok
+T001	egyezo_minta	egyeb	szigoruan_kizart	L11685	B	uj	uj	A zsoltárvers és a Sefaria is עֲלֵי alakot ad, az A-ból hiányzik a céré.	A Zsolt 92:4 szerint a helyes alak עֲלֵי, az A-ból hiányzik a céré.
+T007	eltero	kieses	csak_jel_vagy_koz	L05702	B	nem_tudom	uj	Az A-ból hiányzik a plusz jel, a B zárójelét viszont a Sefaria nem támogatja.	A BDB szokásos „+ (13 t. Chronicles)” alakja ez, az A-ból elveszett a „+” és a zárójel.
+T008	egyezo_minta	egyeb	nincs_szocikk	L17881	B	uj	uj	A hifil alak helyesen הֵיטִיב, az A pontozása sérült.	A Hif. perfektum helyes alakja הֵיטִיב.
+T014	eltero	kieses	nincs_tanu_helyben	L06616	A	nem_tudom	uj	Nem dönthető el, hogy a rövidítés puszta lejjebb-utalás volt-e, vagy a כזב gyökre mutatott.	A „see below” után szükséges a gyök (כזב), amely a B-ből hiányzik.
+T015	egyezo_minta	egyeb	nincs_tanu_helyben	L00309	B	uj	uj	A névelő pontozása הַמִּשְׁפָּט, ahogy a 2Móz 28:30-ban.	A 2Móz 28:30 szerint a névelő patachos: הַמִּשְׁפָּט.
+T026	egyezo_minta	betucsere	nincs_tanu_helyben	L09739	B	uj	uj	Az Ézs 8:22 és a Sefaria is אֲפֵלָה alakot ad.	Az Ézs 8:22 szerint אֲפֵלָה a helyes.
+T027	egyezo_minta	szorend	nincs_tanu_helyben	L07769	A	uj	uj	Az I, II. számozás a מָגוֺר szóra vonatkozik, ezért annak kell elöl állnia.	Az I, II. számozásnak a מָגוֺר, מְגוֺרָה, מְגוּרָה sorrend felel meg, a B megfordította.
+T028	egyezo_minta	kieses	szigoruan_kizart	L15498	A	uj	uj	A vers és a Sefaria is שִׁגְגָתָם alakot ad, a B-ből hiányzik egy gimel.	A 4Móz 15 szerinti alak שִׁגְגָתָם, a B-ből hiányzik egy gímel.
+T032	egyezo_minta	szorend	beiro_elutasitotta	L03713	A	uj	uj	A Bír 6:2 és a Sefaria is ezt a szórendet adja, a B felcserélt és sérült.	A Bír 6:2 szórendje הַמִּנְהָרוֺת אֲשֶׁר בֶּהָרִים.
+T033	egyezo_minta	betucsere	nincs_tanu_helyben	L07132	A	uj	uj	A szó שַׁחַת (verem), a B-ben hét helyett hé és fölös dágés áll.	A Zsolt 94:13 szerint שַׁחַת hét betűvel a helyes.
+T034	egyezo_minta	egyeb	nincs_tanu_helyben	L02542	B	uj	uj	A helyes angol szó cognate, a congnate elírás.	A helyes nyelvtani szakszó „cognate”.
+T040	egyezo_minta	egyeb	nincs_tanu_helyben	L13385	A	uj	uj	A helyes szó a cognate, a congnate elírás.	A helyes angol szó „cognate”, a „congnate” elírás.
+T047	egyezo_minta	szorend	nincs_szocikk	L18109	B	uj	uj	A יֵשׁ, אֵין (late) sorrend és írásjelezés ép, az A-ban a szavak felcserélődtek és a vessző elcsúszott.	A „יֵשׁ, אֵין (late),” sorrend illik az „it is (not) possible” értelemhez, az A szórendje összekeveredett.
+T051	eltero	rovidites_jel	nincs_tanu_helyben	L05425	A	uj	egyik_sem	Az Ézs 2:10-ben מִפְּנֵי áll, a B elején álló geres nem ehhez a szóhoz tartozik.	Az A-ból hiányzik a יהוה rövidítésének geresje, a B pedig rossz helyre, a מִפְּנֵי elé teszi.
+T054	egyezo_minta	kieses	nincs_tanu_helyben	L15711	B	uj	uj	Az 1Kir 2:19 trónról, a Jer 11:13 oltárokról szól, az A-ból a throne kiesett.	Az 1Kir 2:19 trónról, a Jer 11:13 oltárokról szól, ezt csak a B adja vissza.
+T056	eltero	kieses	nincs_tanu_helyben	L16627	B	nem_tudom	uj	A JSir 3:16 tartalmilag illik ide, de a Sefaria szövegében sincs hivatkozás, így a nyomtatott szöveg nem dönthető el biztosan.	Az Izrael összetört fogaira vonatkozó utaláshoz tartozik a Siralm 3:16 igehely, amely az A-ból hiányzik.
+T068	egyezo_minta	kotojel	csak_jel_vagy_koz	L11536	A	uj	uj	A helyes írás szóközökkel „Imperfect 3 masculine singular”, a B-ben a szám összetapadt a szavakkal.	Az A szóközökkel helyesen tagolja a nyelvtani jelölést, a B-ben a szavak a számmal összetapadtak.
+T071	egyezo_minta	betucsere	szigoruan_kizart	L13218	A	uj	uj	Az Ezsd 8:23 igéje בקשׁ, így בִּקֵּשׁ a helyes, a פ betűtévesztés.	A בִּקֵּשׁ a helyes gyök (Ezsd 8:23), a B-beli פ téves.
+T072	egyezo_minta	kotojel	csak_jel_vagy_koz	L12122	B	uj	uj	Az A-ban a rövidítésfeloldás és a szám összetapadt, a B szóközei helyesek.	A szóközökkel tagolt „Imperfect 3 masculine” a helyes, az A összetapadt.
+T074	eltero	egyeb	beiro_elutasitotta	L11722	B	uj	egyik_sem	A B megfelel a Jób 39:9 alakjának, az A-ban elcsúszott a magánhangzójel és fölös írásjel áll.	Az A pontozása romlott és a ׃ rossz helyen áll, a B-ből pedig hiányzik a versvégi ׃, amely a jelek szerint a szöveghez tartozik.
+T079	egyezo_minta	betucsere	nincs_tanu_helyben	L09216	A	uj	uj	A Jóel 2:5 szövege כְּקוֹל, tehát כ a helyes.	Jóel 2:5 szövege כְּקוֹל, kezdő káffal.
+T089	egyezo_minta	rovidites_jel	nincs_szocikk	L16388	B	uj	uj	A rövidítésjelnek a betűk után kell állnia: א׳ בַּשּׁ׳ (ארבות בשמים).	A rövidítésjel a betűk után áll: א׳ בַּשּׁ׳ (2Kir 7:2).
+T092	egyezo_minta	betucsere	nincs_tanu_helyben	L07663	A	uj	uj	A 4Móz 11:8 szövege כְּטַעַם, záró mémmel.	4Móz 11:8 szerint כְּטַעַם, végső mémmel.
+T093	egyezo_minta	kotojel	nincs_szocikk	L17906	A	uj	uj	A B-ben az „a thing” összetapadt.	Az „a thing” két külön szó.
+T098	egyezo_minta	rovidites_jel	nincs_szocikk	L07687	A	uj	uj	A rövidítésjel mindkét betű után áll helyesen: ל׳ שׂ׳.	A két rövidítés helyesen ל׳ שׂ׳.
+T099	egyezo_minta	egyeb	szigoruan_kizart	L09520	A	uj	uj	A címszó נָאַף, a B-ből hiányzik a kámec.	A címszó kámeccel írandó: נָאַף.
+T104	egyezo_minta	kodtoredek	nincs_tanu_helyben	L13183	B	uj	uj	Az asszír szó ṣêru, az A-ban a ƒ és a ° kódolási hiba.	Az asszír „ṣêru” és „zuʾru” átírás a helyes, az A karakterei romlottak.
+T105	egyezo_minta	kotojel	beiro_elutasitotta	L07040	A	uj	uj	Az עַל után maqqéf áll, a B-ben helyette ráfe jel van.	Az עַל után maqqéf áll, a B-ben hibás jel van.
+T106	egyezo_minta	kodtoredek	csak_jel_vagy_koz	L12304	A	uj	uj	A B-ben fölös > jel áll, a Sefaria szerint Je 50:9; a helyes.	A Jer 50:9 után a „>” jelnek itt nincs értelme.
+T107	egyezo_minta	kieses	nincs_szocikk	L06619	A	uj	uj	A szócikk a כזב gyökhöz utal, a B-ből az utalás célszava hiányzik.	Az A megőrzi a „see below כזב” teljes utalást, a B-ből hiányzik a héber gyök.
+T112	egyezo_minta	betucsere	nincs_tanu_helyben	L02164	A	uj	uj	A Zsolt 74:15 alakja וָנָחַל, a hangsúly a נָ szótagon van; a B elején hibás י áll.	Az A egyezik a Zsolt 74:15 „מַעְיָן וָנָחַל” alakjával, a B hibás.
+T113	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L10437	B	uj	uj	A נשמת rövidítése helyesen נ׳, a jel a betű után áll.	A rövidítés helyesen נ׳, a geresh a betű után áll.
+T116	egyezo_minta	kotojel	nincs_tanu_helyben	L00244	A	uj	uj	A B-ben a héber szó összetapadt a „below” szóval.	A héber szó és a „below” között szóköz kell.
+T120	egyezo_minta	kotojel	csak_jel_vagy_koz	L00161	B	uj	uj	Az A-ban a héber rövidítés összetapadt a könyvnévvel.	A rövidítés és a könyvnév között szóköz kell.
+T125	egyezo_minta	kieses	csak_jel_vagy_koz	L15500	B	uj	uj	A nyitott zárójelet a B zárja be, a Sefaria is így hozza.	A B lezárja a nyitott zárójelet.
+T130	egyezo_minta	szorend	nincs_tanu_helyben	L02486	A	uj	uj	A címszó גְּדוֺר, ezt követi vesszővel a גְּדֹר változat; a B-ben a sorrend és a vessző elcsúszott.	Az A-ban a két névalak és a vessző rendje helyes.
+T131	eltero	betucsere	nincs_tanu_helyben	L09027	B	egyik_sem	uj	A helyes szöveg יִשְׂגֶּה מְאֹד; az A-ban ר áll ד helyett, és mindkettő szórendje fordított.	A Jób 8:7 szerint מְאֹד a helyes, dálettel.
+T133	egyezo_minta	kodtoredek	szigoruan_kizart	L03523	B	uj	uj	Az A végén fölös „<e” kódmaradvány áll.	Az A végén fölös „<e” törmelék áll.
+T134	egyezo_minta	kodtoredek	csak_jel_vagy_koz	L02935	B	uj	uj	Az A-ban fölös $ jel van.	Az A-ban fölös „$” jel van.
+T138	egyezo_minta	kotojel	szigoruan_kizart	L10688	B	uj	uj	A helyes alak את־ישׁרים maqqéffel, az A-ban ez elveszett és sérült.	A B helyesen őrzi a maqqéfet és a szóhatárt.
+T145	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L12011	B	uj	uj	Az אמר rövidítése helyesen א׳, a jel a betű után áll.	Az „אָמַר לְ” rövidítése א׳ לְ, a geresh az álef után áll.
+T147	egyezo_minta	kodtoredek	szigoruan_kizart	L13316	B	uj	uj	Az akkád alak ṣalâlu, az A első betűje hibás.	Az asszír átírás ṣalâlu, az A-beli ƒ sérülés.
+T153	eltero	rovidites_jel	nincs_tanu_helyben	L03218	A	egyik_sem	uj	A B-ben a rövidítésjel van rossz helyen, az A-ban pedig a vessző a י׳ után áll, pedig az új példa előtt kellene állnia.	A rövidítés helyesen י׳, vesszővel, a B-ben a geresh rossz oldalra került.
+T158	eltero	kieses	szigoruan_kizart	L07877	B	nem_tudom	uj	Az A-ból hiányzik az arab szó, a B-ben viszont nincs meg a Sefariában látható tanvín (مَهْرٌ), és ez az adatokból nem dönthető el.	Az A-ból kiesett az arab szó, a B a „marry for a مَهْر” teljes szöveget adja.
+T160	egyezo_minta	kodtoredek	nincs_tanu_helyben	L09037	A	uj	uj	A helyes átírás Miṣrî, a B ƒ jele a ṣ kódolási hibája.	A „Miṣrî” a helyes átírás, a B-ben a ṣ helyén ƒ áll.
+T169	egyezo_minta	kotojel	nincs_tanu_helyben	L11269	A	uj	uj	A הַנָּבִיא helyes és szóköz követi, a B-ben כ áll ב helyett, és a szám is hozzátapadt.	A הַנָּבִיא béttel írandó, és utána szóköz kell, a B mindkettőben hibás.
+T174	egyezo_minta	kieses	nincs_tanu_helyben	L06152	B	uj	uj	A Zsolt 94:16 alakja יִתְיַצֵּב, az A-ból kimaradt a második jod.	A Zsolt 94:16 alakja יִתְיַצֵּב, az A-ból kiesett a jód.
+T179	egyezo_minta	egyeb	nincs_szocikk	L08389	B	uj	uj	A ZMG 1888-as kötete a xlii., a xiii. téves olvasat, és az A-ban a szóköz is hiányzik.	Az 1888-as évhez a ZDMG XLII. kötete tartozik, a XIII. téves.
+T183	eltero	kodtoredek	nincs_tanu_helyben	L11164	A	egyik_sem	uj	A Sefaria ʿAǧlân alakot ad, és a B torz ³ jele is különleges betűre utal, így az A sima j-je sem pontos.	Az „ʿAjlân” a helyes átírás, a B karaktersérült.
+T186	egyezo_minta	szorend	nincs_tanu_helyben	L06781	B	uj	uj	A Dán 12:7 szórendje וּכְכַלּוֺת נַפֵּץ יַד־עַם־קֹדֶשׁ, ezt a B adja; az A szavai fordított sorrendben állnak.	A Dán 12:7 szórendje és pontozása szerint a וּכְכַלּוֺת נַפֵּץ יַד־עַם־קֹדֶשׁ a helyes, az A fordított sorrendű.
+T197	egyezo_minta	kieses	nincs_tanu_helyben	L11506	B	uj	uj	A személy leírásához kell a „companion of”; az A-ban Azarja tévesen Zerubbábellel azonosulna.	A személy azonosításához a „companion of Zerubbabel” teljes szöveg kell, az A csonka.
+T198	egyezo_minta	kodtoredek	nincs_tanu_helyben	L16741	A	uj	uj	A homonima sorszáma „I.”, a B elején álló 'ar átírási töredék.	A B-ben az átírásból ottmaradt „'ar” töredék fölösleges, a helyes szöveg az „I.” jelölés.
+T200	egyezo_minta	kotojel	csak_jel_vagy_koz	L17287	B	uj	uj	A מ׳ rövidítés és a 2Chr közé szóköz kell, az A-ban összetapadtak.	A B-ben megvan a szóköz a rövidítés és a könyvnév között.
+T202	egyezo_minta	szorend	nincs_tanu_helyben	L08535	A	uj	uj	Az A szórendje megegyezik az 5Móz 29 versével (מחטב עציך עד שאב מימיך), a B összekevert.	Az A a 5Móz 29:10 (Károli 29:11) héber szórendjét követi, a B felcserélt.
+T203	egyezo_minta	egyeb	nincs_tanu_helyben	L15720	A	uj	uj	A piél imperfectum helyes alakja יְשַׁלֵּם, a jod alatt svával; a B patahja hibás.	A Piel imperfectum helyes alakja יְשַׁלֵּם, svával a jód alatt.
+T212	egyezo_minta	kodtoredek	csak_jel_vagy_koz	L14585	B	uj	uj	A Synonym előtt gondolatjel áll, az A „&;” jele sérült entitás maradványa.	A B-ben a szokásos gondolatjel áll, az A „&;” jele sérülés.
+T214	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L10308	B	uj	uj	A rövidítés jele a szó végén áll (וַיּ׳), az A-ban az elejére csúszott.	A rövidítés helyes logikai alakja וַיּ׳, a geresz a szó végén áll.
+T218	eltero	kieses	nincs_szocikk	L02626	B	nem_tudom	uj	A 2Kir 2:8 alakja valós, de az adatokból nem dönthető el, hogy ehhez a szakaszhoz vagy már a következőhöz tartozik.	A B tartalmazza a 2Kir 2:8 וַיִּגְלֹם igealakot is, amely nélkül a szócikk a gondolatjel után csonka.
+T219	egyezo_minta	kieses	nincs_szocikk	L17802	A	uj	uj	A „like” után egy arab szó állt, ezt a szakaszban szokásos […] jelöli; a B-ből nyomtalanul kiesett.	A „like” után az arab szó helyét jelölő […] áll, a B-ből ez hiányzik.
+T220	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L13267	A	uj	uj	A helyes alak הַר־צ׳, maqqéffel és a szó végén álló rövidítésjellel; a B sérült.	A helyes alak הַר־צ׳, maqqéffel és a szó végén álló rövidítésjellel.
+T221	egyezo_minta	betucsere	nincs_tanu_helyben	L09198	B	uj	uj	A II. רֵעַ a רעה gyök alatt áll, a רעח ה/ח betűcsere.	A gyök רעה (hé betűvel), a חet-es alak olvasási hiba.
+T222	egyezo_minta	kodtoredek	csak_jel_vagy_koz	L13001	A	uj	uj	A הִלְבִּישׁ után a zárójel rendben zárul, a B-ben fölös > jel van.	A B-ben fölös „>” jel van a héber szó után.
+T226	egyezo_minta	szorend	szigoruan_kizart	L10012	A	uj	uj	A sorrend a Péld 29:9 és a Sefaria szerint רָגַז, שָׂחַק, a vesszők is helyesek.	A Péld 29:9 szórendje és a központozás szerint רָגַז, שָׂחַק a helyes.
+T231	egyezo_minta	egyeb	nincs_szocikk	L09876	A	uj	uj	A szögletes zárójel csak az A-ban zárul be.	Az A-ban a szögletes zárójel párja megvan.
+T232	egyezo_minta	kotojel	csak_jel_vagy_koz	L11595	B	uj	uj	A הָעֲיָנוֺת után szóköz kell a könyvnév előtt.	A héber szó és a „2Chr” között szóköz kell.
+T233	egyezo_minta	szorend	nincs_tanu_helyben	L17116	A	uj	uj	Az A-ban a gyök áll elöl, utána a Hifil alak; a B megfordított sorrendű, rossz helyen álló vesszővel.	Az A sorrendje és központozása helyes: előbb a gyök, utána a Hifil alak.
+T237	egyezo_minta	kodtoredek	szigoruan_kizart	L05025	A	uj	uj	Az akkád alak ḫaṣâṣu, a B kódolási hibás.	Az asszír átírás helyesen ḫaṣâṣu, a B sérült.
+T240	egyezo_minta	kodtoredek	szigoruan_kizart	L10844	B	uj	uj	A helynevek helyes átírása Ṣalḫad, Ṣarḫad, az A kódolási hibás.	A modern helynév Ṣalḫad, Ṣarḫad, az A sérült átírás.
+T241	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L13265	B	uj	uj	A rövidítésjel a szó végén áll helyesen: יְרוּשׁ׳.	A rövidítés helyes alakja יְרוּשׁ׳, a rövidítésjellel a szó végén.
+T242	egyezo_minta	kodtoredek	szigoruan_kizart	L02293	A	uj	uj	Az akkád alak barâḳu, a B kódolási hibás.	Az asszír alak barâḳu, a B sérült.
+T243	egyezo_minta	szorend	nincs_szocikk	L17947	B	uj	uj	A „who (what) are these to thee” fordításnak a מִי (מָה) אֵלֶּה לְךָ sorrend felel meg, zárójelei is épek.	A B adja a kifejezés helyes szórendjét és ép zárójelpárját: מִי (מָה) אֵלֶּה לְךָ.
+T245	egyezo_minta	rovidites_jel	szigoruan_kizart	L12814	B	uj	uj	A címszó פַּעַם, ezért a rövidítés פ׳, nem מ.	A szócikk a פַּעַם szóé, ezért a rövidítés פ׳, nem מ׳.
+T251	eltero	kodtoredek	csak_jel_vagy_koz	L04036	A	nem_tudom	uj	A B-ben fölös ** van, de a Sefaria itt más folytatást ad (assemble, join), így az A teljessége sem igazolható.	A B-ben fölös „**” jelölés maradt.
+T263	egyezo_minta	kotojel	szigoruan_kizart	L00676	A	uj	uj	1Móz 22:12 és a Sefaria szerint אַל־תִּשְׁלַח, a B-ben a maqqéf elromlott.	Az A őrzi helyesen a maqqéfet és a pontozást, a B-ben ezek sérültek.
+T265	egyezo_minta	szorend	nincs_tanu_helyben	L08555	A	uj	uj	Jer 17:9 szórendje szerint עָקֹב áll elöl, utána מִכֹּל.	A Jer 17:9 szórendje szerint az עָקֹב előzi meg a מִכֹּל szót.
+T266	egyezo_minta	kotojel	csak_jel_vagy_koz	L00007	A	uj	uj	A végződés előtt álló kötőjel a helyes (־תַי), a B-ben a kötőjel a szó végére került.	A végződést jelölő maqqéf a héber betűk elé tartozik, a B-ben ASCII kötőjel áll rossz helyen.
+T268	egyezo_minta	szorend	nincs_szocikk	L02415	A	uj	uj	A címszó גַּבַּי áll elöl, utána a Neh 11:8 szerinti גַּבַּי סַלָּי, a B sorrendje fordított.	A Neh 11:8 גַּבַּי סַלָּי kapcsolata az A-ban helyes sorrendű, a B felcserélt.
+T270	egyezo_minta	kieses	nincs_tanu_helyben	L13793	B	uj	uj	A קרשׁ gyökhöz a késői héber קָרַשׁ tartozik, az A-ból elveszett a kóf.	A gyök קָרַשׁ, az A-ból elveszett a kezdő qóf.
+T271	eltero	kodtoredek	szigoruan_kizart	L02224	A	egyik_sem	uj	A Sefaria szerint burūmu, és a ¥ jel is ū-t kódol; az A-ban û, a B-ben hibás jel áll.	Az asszír szó burûmu, a „¥” karakterhiba.
+T275	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L12954	B	uj	uj	Az Úr nevének rövidítése י׳, az A-ban a geres a betű elé került.	Az Úr nevének rövidítése י׳, az A-ban a geresz rossz helyen áll.
+T281	egyezo_minta	rovidites_jel	nincs_szocikk	L06925	A	uj	uj	Ez 27:23 szerint חָרָן וְכ׳ וָעֶדֶן, a B szórendje és geresei hibásak.	Az Ez 27:23 sorrendje חָרָן וְכַנֵּה וָעֶדֶן, a geresz a וְכ után áll.
+T282	egyezo_minta	betucsere	nincs_tanu_helyben	L07673	B	uj	uj	Péld 15:4 szövege מַרְפֵּא לָשׁוֹן, az A szórendje és a végső hé is hibás.	A Péld 15:4 szövege מַרְפֵּא לָשׁוֹן, álefes írással és ebben a sorrendben.
+T284	egyezo_minta	egyeb	nincs_szocikk	L09069	A	uj	uj	A B-ből hiányzik a címszó záró szögletes zárójele.	A szögletes zárójel párja csak az A-ban van meg.
+T291	egyezo_minta	kieses	csak_jel_vagy_koz	L00634	B	uj	uj	A „Persian” után idegen írású szó állt, amelynek hiányát a szakasz szokásos […] jele mutatja, az A ezt nyomtalanul elhagyja.	A „Persian” után perzsa írású szó állt, amelyet a B a szakasz szokásos kihagyásjelével jelöl, az A-ból nyom nélkül hiányzik.
+T296	egyezo_minta	betucsere	nincs_tanu_helyben	L13835	A	uj	uj	A 2Sám 7:19 és az 1Krón 17:17 alakja וַתִּקְטַן, a B-ben mém áll a tét helyén.	A וַתִּקְטַן egyezik a 2Sám 7:19 és az 1Krón 17:17 szövegével.
+T299	egyezo_minta	kodtoredek	szigoruan_kizart	L00514	B	uj	uj	A ‰ a ṭ sérülése, a Sefaria is eṭidu alakot ad.	Az „eṭidu” a helyes asszír átírás, az A-ban a ṭ sérült.
+T306	egyezo_minta	kotojel	csak_jel_vagy_koz	L08879	B	uj	uj	Az A-ban a héber szó és a könyvnév összetapadt, a B-ben megvan a szóköz.	A héber szó és a könyvnév közé szóköz kell.
+T311	eltero	szorend	nincs_szocikk	L07013	B	uj	nem_tudom	A לכסלה helyére javasolt olvasat לִבָּם לֹה, ahol a szóvégi לה a maszoréta szöveg végének felel meg.	A javasolt olvasat héber szórendje a rendelkezésre álló adatból nem állapítható meg biztosan.
+T312	egyezo_minta	szorend	nincs_szocikk	L15746	A	uj	uj	A 3Móz 25:9 szórendje ige, sófár, תְּרוּעָה, ezt az A adja.	A Lev 25:9 szórendje szerint הֶעֱבִיר שׁ׳ תְּרוּעָה a helyes.
+T316	eltero	kotojel	csak_jel_vagy_koz	L05057	B	nem_tudom	uj	Az A tapadása hibás, de a B szórendje eltér a Sefaria מצוה, תורה sorrendjétől, és ez az adatokból nem dönthető el.	A B szórendje a 2Krón 19:10-et követi (תורה, מצוה), és az igehely előtt megvan a szóköz.
+T318	egyezo_minta	szorend	nincs_tanu_helyben	L08454	B	uj	uj	A Péld 20:3 szövege שֶׁבֶת מֵרִיב, az A szórendje és káf betűje hibás.	A Péld 20:3 szövege שֶׁבֶת מֵרִיב, az A felcserélt és sérült.
+T320	egyezo_minta	egyeb	csak_jel_vagy_koz	L10499	B	uj	uj	A B zárójelpárja és לְ alakja helyes, egyezik a Sefariával; az A-ból hiányzik a záró zárójel.	A B-ben a zárójel párja ép és nincs fölös pontjel a lámed alatt.
+T324	egyezo_minta	kieses	beiro_elutasitotta	L04028	B	uj	uj	A címszó rövidítése ז׳, ezért בְּז׳ a helyes (2Krón 16:10: בְזַעַף), az A-ból kiesett a zajin.	A verses בְזַעַף alaknak a „בְּז׳” rövidítés felel meg, az A-ból hiányzik a ז.
+T325	egyezo_minta	betucsere	nincs_tanu_helyben	L09495	A	uj	uj	A Jób 7:21 וְתַעֲבִיר alakja a הֶעֱבִיר olvasatot igazolja, a B-ben bét helyett káf áll.	A הֶעֱבִיר (עבר hifil) a helyes, a B-ben ב helyett כ áll.
+T330	egyezo_minta	szorend	nincs_szocikk	L15822	B	uj	uj	A vers szerkezete szerint a tárgy (אֶת־הָעֲנָבִים) áll elöl, és utána az אֶל, az A sorrendje fordított.	A helyes szórend „את־הענבים אל”, a zárójel is a helyén van.
+T331	egyezo_minta	kieses	csak_jel_vagy_koz	L15376	B	uj	uj	A nyitó zárójel szükséges a záró párjaként, és a Sefaria is így hozza.	A B-ben megvan a nyitó zárójel, az A-ban fölös záró zárójel maradna.
+T336	egyezo_minta	kotojel	csak_jel_vagy_koz	L04208	B	uj	uj	A héber alak és a könyvnév között szóköz kell, az A-ban összetapadtak.	A B-ben megvan a szóköz a héber szó és a „2Chr” között.
+T339	egyezo_minta	betucsere	nincs_szocikk	L14887	A	uj	uj	Az Ézs 40:4 alakja הֶעָקֹב, a B végén hibás káf áll.	Az Ézs 40:4 szerint הֶעָקֹב a helyes, a B-ben כ áll.
+T347	egyezo_minta	egyeb	nincs_szocikk	L15557	B	uj	uj	A forrásokra utaló zárójelet az „of fields” előtt be kell zárni, az A-ból ez hiányzik.	A B zárójele lezárja a „(Di …” részt, így a szakasz zárójelei párban vannak.
+T355	egyezo_minta	egyeb	nincs_tanu_helyben	L07717	A	uj	uj	A הַמֵּאָה alak helyes (Neh 3:1), a B végén fölös bét áll; a מִגְדַּל fordított helye a szakasz külön hibája.	A הַמֵּאָה a helyes, a B végén fölös ב áll.
+T364	egyezo_minta	kieses	csak_jel_vagy_koz	L01685	A	uj	uj	Az arámi alak után egy át nem vett szír szó áll, ezt az A a szakaszokban szokásos […] jellel jelzi, a B-ben csak üres vesszőpár maradt.	A […] a kimaradt idegen írású szó szokásos jelölése, a B-ben csak üres vesszőpár marad.
+T366	egyezo_minta	rovidites_jel	szigoruan_kizart	L16312	B	uj	uj	Az istennév rövidítése helyesen י׳, a jel a jód után áll, a Sefaria is így hozza.	Az Isten nevének helyes rövidítése י׳, az A-ban a jel a betű rossz oldalán van.
+T370	egyezo_minta	betucsere	nincs_szocikk	L07159	B	uj	uj	A görög név khível kezdődik (Χαρμεις), a Ξ az átvétel ismétlődő betűhibája.	A görög átírás khível kezdődik (Χαρμεις), a Ξ gépi félreolvasás.
+T380	eltero	kodtoredek	nincs_szocikk	L03643	A	nem_tudom	uj	A B sérült, de az adatokból nem dönthető el, hogy a ¹ helyén â vagy ā állt-e.	A hosszú magánhangzó â, a ¹ jel gépi sérülés.
+T384	egyezo_minta	rovidites_jel	nincs_szocikk	L01896	B	uj	uj	A וּבֵית חָנָן rövidítése וּב׳ ח׳, a jel a hét után áll.	A rövidítés ח׳, a geresh a betű után áll.
+T387	egyezo_minta	betucsere	nincs_tanu_helyben	L10715	B	uj	uj	A görög névelő helyesen τῆς, a ρῆς betűhiba.	A görög névelő helyesen τῆς.
+T398	egyezo_minta	betucsere	nincs_szocikk	L15112	B	uj	uj	A רצד gyök arám megfelelője רְצַד, az A-ban a dálet résre romlott.	A gyök רצד, ezért dálet a helyes, nem rés.
+T400	egyezo_minta	egyeb	nincs_tanu_helyben	L08718	B	uj	uj	Az „of” után a Babylon főnév kell, a „Babylonian” jelzett szó nélkül értelmetlen.	A „defensive works of Babylon” a nyelvtanilag és tartalmilag helyes szöveg.
+T401	egyezo_minta	kieses	csak_jel_vagy_koz	L15178	A	uj	uj	A zárójel bezárul és a pontosvessző megvan, a Sefariával egyezően.	Az A megőrzi a „(literally” zárójelének párját és a pontosvesszőt.
+T404	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L08312	A	uj	uj	A helyes szöveg מְרוֺם ק׳ (Ézs 37:24: מְרוֹם קִצּוֹ), a B sorrendje és rövidítésjele sérült.	Az Ézs 37:24 szerinti מְרוֺם ק׳ szórend és rövidítés az A-ban helyes.
+T406	egyezo_minta	szorend	nincs_szocikk	L17759	A	uj	uj	A חָרָה אַף kifejezés szórendje és a vesszők csak az A-ban épek.	A B összekevert szórendű és fölös vesszős, az A rendezett felsorolást ad.
+T407	eltero	szorend	szigoruan_kizart	L13177	A	egyik_sem	uj	A Sefaria szerint „הון, עשׁר Pr 8:18” a szöveg: az A végén fölös vessző áll, a B sorrendje fordított.	A két szó között vessző kell, ahogy az A-ban és a Sefariában áll.
+T410	egyezo_minta	kieses	nincs_tanu_helyben	L11391	A	uj	uj	Az A-ban megvan a Participle és a nyitó zárójel, a B-ben a zárójel páratlan.	Az A tartalmazza a nyitó zárójelet és a „Participle” szót.
+T414	egyezo_minta	rovidites_jel	szigoruan_kizart	L08723	A	uj	uj	A rövidítésjel a szó végén áll: מוֺ׳, ahogy a Sefariában is.	A rövidítés helyes alakja מוֺ׳.
+T416	egyezo_minta	rovidites_jel	nincs_tanu_helyben	L14955	B	uj	uj	A לַיהוָה rövidítése לי׳, a jel a jód után áll.	A ליהוה rövidítése לי׳, a jel a betűk után áll.
+T419	egyezo_minta	kodtoredek	csak_jel_vagy_koz	L13735	B	uj	uj	Az A-ban fölös „>” jel van.	Az A-ban fölös „>” jel van.
+T426	eltero	egyeb	nincs_szocikk	L10857	A	nem_tudom	uj	Csak egy latin átírás látszik, a forrás átírási rendszere az adatokból nem állapítható meg.	A סְלֵק átírása seliq.
+T427	eltero	szorend	nincs_tanu_helyben	L00513	A	nem_tudom	uj	A két szó sorrendje és a záró írásjel összevető szöveg nélkül nem dönthető el biztosan.	Az A rendezett, vesszővel tagolt felsorolás, a B szórendje és központozása összekeveredett.
+T431	egyezo_minta	kotojel	beiro_elutasitotta	L07352	B	uj	uj	A לִבֵּנוּ egy szó, az A-ban fölös szóköz töri meg.	A לִבֵּנוּ szóban nincs belső szóköz.
+T432	eltero	egyeb	nincs_tanu_helyben	L06962	B	egyik_sem	uj	Az A pontozása sérült, a B-ben a címszó כִּנֶּ֫רֶת a második helyre került.	Az A pontozása összekuszált, a B szabályos alakokat ad.
+T436	eltero	kodtoredek	nincs_szocikk	L08689	B	nem_tudom	uj	Az A karaktere sérült, de ékezetes betűt sejtet, így a B ékezet nélküli alakja nem igazolható.	A helyes szakszó Raphe.
+T439	egyezo_minta	egyeb	csak_jel_vagy_koz	L05256	B	uj	uj	A mondat folyamatos: „for memorial before י׳.”, az A-ban a „memorial” utáni pont fölösleges.	A „for memorial before י׳” folyamatos kifejezés, az A-ban a „before” utáni pont fölösleges.
+T445	egyezo_minta	betucsere	nincs_tanu_helyben	L16813	B	uj	uj	Az Ezsd 7:25 alakja שָׁפְטִין, tettel; az A-ban hibásan mém áll.	Az Ezsd 7:25 alakja שָׁפְטִין tét betűvel, az A-ban mém áll.
+T446	eltero	kodtoredek	nincs_tanu_helyben	L07342	B	nem_tudom	uj	Az A kódolási hibás, de a ± jel máshol ajint jelöl, ezért a B alef-jele (ʾ) a megadott adatokból nem igazolható.	A laʾabu a helyes átírás, az A-ban kódolási szemét van.
+T453	egyezo_minta	kodtoredek	nincs_szocikk	L12922	B	uj	uj	A helynév Farʿatâ, ajinnal; az A-ban a ± kódolási hiba.	A Farʿatâ a helyes átírás, az A kódolási hibás.
+T457	egyezo_minta	kieses	csak_jel_vagy_koz	L01358	B	uj	uj	A Sefaria szerint két arab szó áll itt, ezek hiányát a B a […] jellel jelzi, az A nyomtalanul elhagyja.	A B jelöli a kimaradt arab szavak helyét, az A-ban ezek nyomtalanul hiányoznak.
