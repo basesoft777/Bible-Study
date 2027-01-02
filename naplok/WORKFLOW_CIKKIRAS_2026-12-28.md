@@ -70,7 +70,8 @@ A magyar javítókör után indul, amikor a magyar szöveg már nem változik. A
 ```
 kiadás előtt:   csak a tervdokumentum
 kiadás után:    a vitalap a három kiegészítéssel → szűk lista → a három ülés a szabályhelyen
-első éles használat: az ANTROP-001 és a TEREMT-001 döntési lapja
-angol:          felmérés → alaptáblák és kapuk → a generátor nyelvi kapcsolója → az angol próbacikk
+első éles használat: az ANTROP-001, magyarul és angolul (DT-F241cif); utána a TEREMT-001
+                később a többi cikk is kap angol változatot
+angol:          felmérés → alaptáblák és kapuk → a generátor nyelvi kapcsolója → az első angol cikk (ANTROP-001)
 ```
 A lépések, a függések és a becslések: a terv 5. pontja és a `naplok/TERV_CIKKIRAS_EGYSEGES_taskok.tsv`.

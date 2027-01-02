@@ -28,6 +28,8 @@ nem_fugg: [123, 205, 239, 241, 243, 273, 274, 291, 292]
 
 Az ANTROP-001 (szellem és lélek) új cikke. A próza nulláról, egy kézből készül; a gyűjtés, a 33 jelölt és a motívum határa marad (F241-D75, amely a D35 „Igen, nulláról” szavát a prózára szűkíti). A cikk a meglévő cikkírási menet szerint megy (F241-D72). Az `F123_MIGRACIO2_BRIEF.md` ANTROP-001-részét ez a brief váltja ki.
 
+**Angolul is elkészül (2027-01-02, DT-F241cif):** a cikkhez a magyar próza után angol próza is készül ugyanabból az adatból, a KJV-vel (`naplok/TERV_CIKKIRAS_EGYSEGES_2026-12-28.md` 3. pont); a magyar cikk nem vár az angol generátorra.
+
 ## 2. Hatókör
 
 **Benne:** az előkészítés (gépi keresés, Károli-háló, a hiányzó bemenetek), a hatástörténet adatai és az érvek, az új próza, a friss lap, a szerkesztő megállásai.

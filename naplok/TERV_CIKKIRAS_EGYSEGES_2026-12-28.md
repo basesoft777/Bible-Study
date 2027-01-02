@@ -1,4 +1,4 @@
-*Állapot: a szerkesztő jóváhagyta (2026-12-28, a tervnézet jóváhagyásával; szó szerinti mondat nem hangzott el). Semmi nem indul belőle a külön szaváig, pénzt nem költ. 2027-01-02-án a szerkesztő szavára elindult a magyar menet lezárása („inditsd egy új gazdát az új cikkirás folyamatának lezáró lépéseira”); az 5. pont lépései a tervtáblában: V1 = KU10.1 része, V2 = KU30.1, M1 = KU31.1, A0–A6 és az angol próbacikk = KU32.1–KU32.9.*
+*Állapot: a szerkesztő jóváhagyta (2026-12-28, a tervnézet jóváhagyásával; szó szerinti mondat nem hangzott el). Semmi nem indul belőle a külön szaváig, pénzt nem költ. 2027-01-02-án a szerkesztő szavára elindult a magyar menet lezárása („inditsd egy új gazdát az új cikkirás folyamatának lezáró lépéseira”); az 5. pont lépései a tervtáblában: V1 = KU10.1 része, V2 = KU30.1, M1 = KU31.1, A0–A6 és az első angol cikk = KU32.1–KU32.9. A cikkírási folyamat az ANTROP-001-en készül el és megy végig, egy vonalon (a szerkesztő, 2027-01-02: „vagy jobb lenne ha az új cikkirás folyamata már ezen menne végig?”, a sorrendre: „Igen, így menjen”).*
 
 # Egységes cikkírási terv: a próza előtti megállás, a vitató három javítása és az angol cikk KJV-réteggel
 
@@ -115,7 +115,7 @@ A próza utáni lépések (gépi rész, állítás-ellenőr, lektor, olvasói á
 | E6 | angol lap a generátorból, friss olvasó a kész lapon | kapuzöld; a magyar lap bájtra változatlan |
 | E7 | a te ülésed: a csak angolul álló állítások magyar kivonattal, a mért számok, egy mintaoldal; a közzététel szava | a szó szerinti jóváhagyásod rögzítve |
 
-**Az angol próbacikk** nem fordítás: az első cikk, amelyen az angol utat kipróbáljuk, és megmérjük az árát. Erről még nem döntöttél. **Ajánlásom az ISTENTISZT-001:** kisebb lap (kb. 28 ezer szó a HAMART-001 62 ezer szavával szemben), a bemenetei teljesek, és a kiadás után a szövege rögzített.
+**Az első kétnyelvű cikk az ANTROP-001** (DT-F241cif; a szerkesztő, 2027-01-02: „Azzal, hogy az ANTROP újrairás már angolul is elkészülne”, „Igen, rögzítsd”). Ezen próbáljuk ki az angol utat, és mérjük meg az árát; az angol próza itt sem fordítás. Ez csak a sorrendben első: a többi lexikoncikk is kap angol változatot, az ISTENTISZT-001 is („de majd ennek is lesz angol verziója”), időpont nélkül. A két kiadott cikknél (HAMART-001, ISTENTISZT-001) a döntésváz a 3. szabály szerint, a jóváhagyott magyar próza állításlistájából készül. A tervező korábbi ajánlása (ISTENTISZT-001 mint próbacikk) ezzel elavult.
 
 ## 4. Ütközik-e a küszöbös lapok kiadásával
 **A kiadás útja ma:** KI23 → KI24 → KI16.6–KI16.9, KI25 → KI26 → KI18 → KI19 → KI20 (a te nézésed) → KI21 (a HAMART-001 3. és az ISTENTISZT-001 2. kiadása). Utána indul a 239 (TEREMT-001), a 297 (ANTROP-001) és a KU20 (ALVIL-001, TEREMT-002).
@@ -154,7 +154,7 @@ Becslés nyers session-órában, mérés nélkül; tervezéshez ×1,7.
 | A4 | angol oldaltáblák, angol terminológia, elavulás-kapu | sonnet/high | A0 | hiányzó sor a próbacikken 0 | 4–6 |
 | A5 | a generátor nyelvi kapcsolója, angol sablon- és névtábla, a két szótári pont KJV-bemenete | opus/high | KU27.1, A1–A4 | a magyar lapok bájtra változatlanok; az angol próbalap generálható | 12–20, az A0 pontosítja |
 | A6 | angol kapuk és szerepek: idézetmérce, olvasói kapu, vázegyezés, angol prózaprompt | opus/high | A3, V2 | a próbasértések buknak | 4–6 |
-| E1–E7 | az angol próbacikk | a lépések szerint | A1–A6 | a 3. pont táblája szerint | 6–10 |
+| E1–E7 | az első angol cikk: ANTROP-001 | a lépések szerint | A1–A6 | a 3. pont táblája szerint | 6–10 |
 
 **Sorrend:**
 ```
@@ -164,7 +164,8 @@ mellette:             A0 → A1, A2, A4   (csak új fájl és a licenctábla meg
 az író sor után:      A3 → A6
 a KU27.1 után:        A5 → az angol próbalap (E6)
 cikkek:               ANTROP-001 és TEREMT-001 a vitalappal, ahogy a tervük mondja;
-                      az angol próbacikk E1–E5 lépése az A5 előtt is elkészül
+                      az ANTROP-001 angolul is: az E1–E5 lépés a magyar próza után, az A5 előtt is elkészül;
+                      a magyar lap nem vár az angol generátorra
 ```
 A te időd: a döntési lap ülése cikkenként kb. 10–20 perc (becslés a TEREMT-001 6 és 11 percéből).
 
@@ -189,10 +190,10 @@ A te időd: a döntési lap ülése cikkenként kb. 10–20 perc (becslés a TER
 
 ## 9. Ami még a te szavad
 1. A határ-ellenőr indítás előtti engedélyezésének megszüntetése (1. pont).
-2. Az angol próbacikk: ISTENTISZT-001 (ajánlás).
+2. *(Eldőlt, 2027-01-02, DT-F241cif: az első kétnyelvű cikk az ANTROP-001; a többi cikk is kap angol változatot.)*
 3. Indulhat-e az A0 felmérés már a kiadás előtt (csak olvas, de a heti keretből fogyaszt); alapértelmezés: nem.
 4. A CrossWire-levél a fizetős kiadás előtt (a te lépésed, nem sürgős).
-5. Kapjon-e a két kiadott cikk (HAMART-001, ISTENTISZT-001) utólag érvnaplót és egy bírálatot a vitás pontjaira. Élő bírálat egyiken sem futott, csak a 11-15-i próba visszajátszása (ISTENTISZT 5/6, HAMART 1Móz 8:21 5/5). Ajánlás: igen, az angol próbacikk E2 lépésében, az ISTENTISZT-001-gyel kezdve; a határ és a régi döntések nem nyílnak újra. Becslés: cikkenként 2–3 session-óra.
+5. Kapjon-e a két kiadott cikk (HAMART-001, ISTENTISZT-001) utólag érvnaplót és egy bírálatot a vitás pontjaira. Élő bírálat egyiken sem futott, csak a 11-15-i próba visszajátszása (ISTENTISZT 5/6, HAMART 1Móz 8:21 5/5). Ajánlás: igen, a két cikk saját angol változatának E2 lépésében (időpont nincs), az ISTENTISZT-001-gyel kezdve; a határ és a régi döntések nem nyílnak újra. Becslés: cikkenként 2–3 session-óra.
 
 ## 10. A jóváhagyás után
 1. A terv ezzel a dokumentum-PR-ral kerül a repóba. Mellette áll a tasksorok (`naplok/TERV_CIKKIRAS_EGYSEGES_taskok.tsv`) és az indítási sorok (`naplok/TERV_CIKKIRAS_EGYSEGES_inditas.tsv`) javaslatfájlja; a döntések a `dontesek/uj/f241-cikkiras-egyseges-terv.md`, a nyitott tételek a `nyitott/uj/f241-cikkiras-egyseges-terv.md` fájlban, helyőrzővel.
