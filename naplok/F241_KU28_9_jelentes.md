@@ -21,7 +21,7 @@ Soronként, a lap mai szövegéhez képest. A dátumbélyegen kívül más nem v
 | lap | hely | volt | lesz | mit lát az olvasó |
 |---|---|---|---|---|
 | HAMART-001 | 1728. sor, a rossz (רַע) szócikkének fejcíme | „A BDB-szótár 8032. szócikke (H7451: 1. szócikk a 3 közül)” | „A BDB-szótár 8032. szócikke · I. רַע (H7451: 1. szócikk a 3 közül)” | a fejcím megnevezi, melyik szóról szól |
-| ISTENTISZT-001 | 838. sor, a név (שֵׁם) szócikke, négy hely | לְשׁ׳, kétszer בְּשׁ׳, שׁ׳ (a sin betű egybeírt kódjele) | ugyanaz, a betű és a pont külön kódjellel | semmit: a betű ugyanúgy néz ki, csak a keresés és a másolás egységesebb |
+| ISTENTISZT-001 | 838. sor, a név (שֵׁם) szócikke, négy hely | לְשׁ׳, kétszer בְּשׁ׳, שׁ׳ (a sin betű egybeírt kódjele) | ugyanaz, a betű és a pont külön kódjellel | semmit: a betű ugyanúgy néz ki. A kód nem lesz egységes: a sorban a rövidített שׁ׳ ma 14 egybeírt és 1 bontott, utána 10 és 5 |
 
 Az ISTENTISZT-001 teljesség-mérése 392 verset ír a szótárak idézőhelyeire, „a 2026. december 28-i mérésé”-nek nevezve. Ez igaz marad. Ma újramérve 393 volna: a H7121 egyik hivatkozása eddig a nem létező 1Kir 19:26-ra mutatott, most az 1Kir 1:26-ra (Nátánt nem hívták meg). A lap prózájához nem nyúltunk; a következő teljesség-mérés hozza.
 
@@ -114,3 +114,54 @@ Az 1. és a 2. tétel érinti az olvasót; a többi helyreigazítás vagy egysze
 
 - Javítva: 4. (a számláló az előző sor végén marad; szóközben eltérő szócikk 10 helyett 1), 5. (a számok), 6. (a két szöveg azonos, teszttel), 7. (H0310 pontszáma), 8. (H8034 provenienciája).
 - Nyitott tétel, nem javítva: 1. és 3. (N-F241uyc), 2. (N-F241uyb). Az 1. a main-en is hibás volt; a 2. új javítási kör volna, ezt a brief kizárja, a szerkesztő dönt róla. A jelentés „Nyitva” szakasza mindkettőt kimondja.
+
+## Független ellenőrzés — 2. ellenőrzés
+
+ELTÉRÉS: 1 tétel
+
+**Brief:** F241-KU28.9, újraellenőrzés (2. ellenőrzés) · **tartomány:** d9473da8e..c17c75271 (4 commit, 10 fájl) · **szint:** teljes (`feladatok.py szint 241`) · **modell:** kért `opus`, tényleges claude-opus-5-6, egyezik.
+
+A 4–8. tétel javult, rontást nem találtam. Az egy eltérés alacsony súlyú: a szerkesztőnek feltett kérdés egyik indoka nem igaz.
+
+## Eltérés
+
+| # | hely | mi a baj | bizonyíték | súly |
+|---|---|---|---|---|
+| 1 | `adat/lap_javitasok.tsv` ISTENTISZT-001, 2027.01.02 (proveniencia); `naplok/F241_KU28_9_jelentes.md`, a két kiadott lap táblája | Az áll, hogy az istentisztelet cikkében „négy helyen egységes lesz egy héber betű belső kódja”, a jelentésben pedig, hogy „a keresés és a másolás egységesebb”. Ez nem igaz: a változás vegyesebbé teszi a lapot. Ugyanebben a szócikkben (838. sor) ma 14 rövidített „שׁ׳” egybeírt kódú (U+FB2A) és 1 bontott; a négy csere után 10 egybeírt és 5 bontott áll egymás mellett. Az olvasó a betűn nem lát különbséget, de a szerkesztő erre az indokra mondta, hogy „rendben”. | `sed -n 838p lexikon/ISTENTISZT-001_TUDOMANYOS.md`, kódpont szerinti számolás: FB2A+׳ 14, 05E9 05C1+׳ 1. H8034 az `adat/bdb_szakasz_hu.tsv`-ben: main 31 / 1, ág 26 / 6. A teljes magyar tábla az ágon: 17 204 egybeírt, 762 bontott. | alacsony |
+
+## Ellenőrzőlista
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 4. tétel (szóköz a számláló előtt) | OK | `adat/bdb_szakasz_hu.tsv` H3201, H3389, H3678, H3915, H4124, H5493, H6963, H7138, H7782, 2–3. sor | `git diff -U0`: mind a kilencnél a `_<szám>` az előző sor végére került, a két sor közti 1 jelnyi rés az eredeti szóköz (pl. H3201: 0+30, majd 31). `_<szám>`-mal kezdődő sor nem maradt (`Grep`). |
+| 4. tétel, „egy szóköz kivételével (H7311)” | NEM ELLENŐRIZHETŐ | jelentés, „Talált hibák” 1. | Az 1. ellenőrzés tíz szócikkéből kilenc javult, a H7311 nem változott; ez egyezik az állítással. A teljes táblás összefűzést nem számoltam újra. |
+| 5. tétel (számok) | OK | jelentés 11. és 47. sor | `hibaok_szamlalo.py --ok pontcim`: 710. A H4803 és a H6601 öt cseréje bekerült a felsorolásba. |
+| 6. tétel (MAGABAN) | OK | `vegig.py:30`, `mert_tanuk.tsv:26–37` | Mind a 12 OPUS_ITELET_ sor szövege azonos egymással és a kóddal. Az új teszt (`test_magaban_szoveg_a_jegyzekben`) ezt védi. |
+| 7. tétel (H0310) | OK | `adat/bdb_szakasz_hu.tsv` H0310 7/8 | A 7. sor „… l. Be Ry.”-vel zárul, a 8. „3 kötőszó …”-val nyit. Az új pontszámszabály más sort nem mozdított: a 20 változott sor a fenti kilenc szócikké és a H0310-é. |
+| 8. tétel (H8034) | OK | `adat/szotar_hu_javitas.tsv` H8034\|9 | A proveniencia 7-ről 9-re igazodott, más nem változott. |
+| a tábla és a kód egyezése | OK | `adat/bdb_szakasz_hu.tsv` | `hu_illeszt.py --ellenoriz --ts 2026-12-30`: „azonos”. |
+| `beolvaszt.py utomeres` | OK | `naplok/BEOLVASZTAS/sef_opus_bdb/naplo.tsv` | 20 440 csere, 13 visszavont; tanúkapun bukott 0, ellentmondás 0; RENDBEN, rc 0. |
+| tesztek | OK | | `teszt_hu_illeszt.py`: 49 teszt, OK. `teszt_masodik.py`: a kiírás végén minden sor OK. A CI `tesztek_1` és `tesztek_2` zöld. |
+| 1–3. tétel nyitottként | OK | `nyitott/uj/f241-ku28-9-masodik.md` | N-F241uyc: mind az öt sor a leírt állapotú (H4803 19, 21; H5337 63; H5069 4, 5). N-F241uyb: az ok és a példák a táblával egyeznek. |
+| a 32 hely | OK | `naplok/SZOTAR_ALAP/masodik/magyarban_maradt.tsv` | 32 sor. Mindnél a régi alak ott áll a megadott magyar sorban, a szócikk angoljában már nem, az új alak pedig az angolban megvan. |
+| „Nyitva” szakasz | OK | jelentés 54–60. sor | Kimondja az 1501 pár nélküli cserét, a 32 helyet, a 188 igehelyet, a verstábla öt sorát és a tíz üres sort. |
+| `lap_javitasok.tsv`, séma | OK | utolsó két sor | 10 mező, zárt `tipus` és `gond`, `jovahagyta` = felhasználó, a kulcs egyedi (SEMA 2.49). Az előző kör E28-hibája (a két kiadott lap) a CI-ben megszűnt. |
+| `lap_javitasok.tsv`, volt/lesz | OK, az 1. eltéréssel | | HAMART: a volt szöveg a lap 1728. sorában áll; az „I. רַע” a H7451 fejében az angolban és a magyarban is megvan. ISTENTISZT: a négy hely (לְשׁ׳, kétszer בְּשׁ׳, שׁ׳) a lapon egybeírt, az új táblában bontott. A kész lapot lapgen nélkül nem láttam. |
+| a „rendben” idézet | NEM ELLENŐRIZHETŐ | | Csak a kapitány üzenetéből ismert; a két sorban és a jelentésben azonos. |
+| CI a fejre (53330350194, c17c75271) | piros, egy ok | `adat/lap_hibaszam.tsv` | Az egyetlen HIBA az E56: a lapszintű hibaszám elavult, újramérés kell. Ez a jelzett, most futó lépés, ezért nem eltérés. Az E41, az E1 és a titokkeresés zöld. |
+| E49 | OK | | `folt_kapu.py`: RENDBEN. |
+| táblák sorszáma | OK | | `git diff --numstat`: `lap_javitasok` +2; `bdb_szakasz_hu`, `szotar_hu_javitas`, `mert_tanuk` 0. Törölt vagy kiszűrt sor nincs. |
+| nulla-diff hatóköre | OK | | `lexikon/`, `motivumok/`, `adat/bdb_szakaszok.tsv`, `adat/forditasok.tsv`, `adat/bdb_vers_jelentes.tsv` ebben a tartományban nem változott. |
+| modell mezők | OK | | A két új sor `javasolta` mezője claude-opus-5-6, a commitok Opus 5.6-ot és Sonnet 5.6-ot neveznek meg. |
+| code-review | NEM ELLENŐRIZHETŐ | | A skillt nem futtattam (rövid futásidőt kért a hívó); a 13 új kódsort kézzel néztem át, hibát nem találtam. |
+| A1–A6 | A2 OK, a többi nem érintett | | Motívum vagy tanulmány nincs a tartományban. |
+
+## Megjegyzés, nem eltérés
+
+- A két új naplósor miatt mindkét lap kolofonjában a „Szerkesztői átnézés és javítás” dátumtartománya is változik (2026.12.30 helyett 2027.01.02-ig; HAMART 3227. sor, ISTENTISZT 1545. sor). A jelentés ezt csak „dátumbélyeg”-ként említi.
+- A `proza_allitas.py --kapu` helyben 150 másodperc alatt nem futott le; az E41 eredménye a CI-ből való.
+- A 32 hely, a 4. tétel és a betűkódok számolása `grep`-pel és `sed`-del készült, az ellenőr szokásos parancskörén kívül; a munkafában semmi nem íródott.
+
+### Válasz a 2. ellenőrzéshez (2. javítókör)
+
+- 1. tétel: igaz, a jelentés táblája javítva. A szerkesztőhöz küldött kérdés tévesen mondta egységesnek a betűkódot; a helyesbítés a kapitányon át a szerkesztő elé került. A napló sora a feltett kérdést szó szerint őrzi.
