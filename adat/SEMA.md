@@ -337,7 +337,7 @@ Kulcs: `forras_igehely` + `cel_igehely` + `id`.
 Kulcs: `id` + `igehely` + `jelolt_tipus` + `cel_id` (DT277 (i), #127; előtte `id` + `igehely`); a `kapcsolat` jelöltnél `cel_id` helyett `cel_igehely` (F212, C6: egy forrás-helyről több cél), a négy tanulmány-jelöltnél `targy` (DT803: egy versen belül több jelentéspont, vita vagy tanú).
 **Ez a tábla a rendszer legfontosabb szerkezeti javítása.**
 
-A tábla két jelöltfajtát hordoz, és ez az egyetlen kapu mindkettőhöz (2. szabály):
+A tábla négy jelöltfajtát hordoz, és ez az egyetlen kapu mindegyikhez (2. szabály). A `kapcsolat` jelöltet a `jelolt_tipus` sora írja le, a tanulmány-jelöltet a lenti tábla; a két legrégibb:
 **előfordulás-jelölt** (`jelolt_tipus=elofordulas`: a motívum lehetséges előfordulása) és
 **motívumközi jelölt** (`jelolt_tipus=motivumkozi`: az `id` motívum `igehely`-e és a `cel_id`
 motívum `cel_igehely`-e közötti lehetséges kapcsolat; a döntés után a `motivum_kapcsolatok.tsv`
@@ -355,7 +355,7 @@ mag táblái nem viszik (`general.TANULMANY_JELOLT_TIPUSOK`).
 | `jelolt_tipus` | `targy` (kulcs) | `indoklas` | `dontes_ref` | `beépítve` után |
 |---|---|---|---|---|
 | `jelentespont` | a Strong-szám (`H7043`) | a saját olvasat, eltérésnél az okkal | a szótár pontja, proveniencia-sora, `elter` | a `jelentespont_olvasat.tsv` sora (2.109) |
-| `vita` | a vitatott pont rövid címe | a képviselő(k) és a vita egy mondatban | – | a motívumforrás Vitatott pontja; szakirodalmi forrással a 2.58 |
+| `vita` | a vitatott pont rövid címe | a képviselő(k) és a vita egy mondatban | a képviselő proveniencia-sora, ha van (`kepviselo_forras: …`) | a motívumforrás Vitatott pontja; szakirodalmi forrással a 2.58 |
 | `visszhang` | `hagyomany:tanu` (`gorog` \| `latin` \| `szir` \| `rabbinikus`) | egy saját szavas mondat | a mű és a forrás | a `visszhang_tanuk.tsv` sora, a 2.57 ellenőrzésével |
 | `versszam` | üres | a versbeosztás eltérése | proveniencia-sor; az ÓSZ-ben a megfeleltető tábla értéke | a versszám-adat javítása; az ÓSZ-ben csak a tábla vitatásakor keletkezik |
 
