@@ -53,7 +53,7 @@ TAGADAS = re.compile(r'(?:\b(?:ne|se|sem|nincs|nem|ne csak|egy)\s+(?:új\s+|csak
                      r'(?:felmérés|leltár|kutatás)\w*\s+(?:nem|nincs|nélkül|tilos|kész)\b|'
                      r'felmérés,? [^.\n]{0,40}alágensben', re.I)   # az utolsó: a „Menet” munkamód-mondata
 IDEZET = re.compile(r'„[^„”]{0,400}”')
-MD_UT = re.compile(r'(?:[A-Za-z]:[\\/]|[\w.~-])[^\s`\'"”„;,()<>|]*\.md')
+MD_UT = re.compile(r'(?:[A-Za-z]:[\\/]|[\w.~/-])[^\s`\'"”„;,()<>|]*\.md')
 BRIEF_MAX = 60000   # karakter
 
 SOR = re.compile(r'Előzmény\s*:[\s*_`]*keresve\s*:\s*(.+?)\s*;\s*kész\s*:\s*(.+?)\s*;\s*hiányzik\s*:\s*(\S.*)', re.I)

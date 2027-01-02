@@ -128,6 +128,10 @@ class Kapu(Alap):
         self.assertIsNone(self.hiv(KEREM, eszkoz=ff.INDITAS, leiras='Kapitány (olvasó) · indult'))
         self.assertIsNone(self.hiv(KEREM, eszkoz=ff.INDITAS, proposal_id='task_1'))
 
+    def test_posix_brief_ut(self):
+        self.assertEqual(ff.MD_UT.search('Brief: `/tmp/x/BRIEF.md`').group(0), '/tmp/x/BRIEF.md')
+        self.assertEqual(ff.MD_UT.search('Brief: `C:/x/BRIEF.md`').group(0), 'C:/x/BRIEF.md')
+
     def test_hiba_atenged_figyelmeztetessel(self):
         nyers = json.dumps({'tool_name': 'Agent', 'tool_input': {'description': 'x', 'prompt': KEREM}}).encode('utf-8')
         with mock.patch.object(ff, 'sor_hiba', side_effect=RuntimeError('próba')):
