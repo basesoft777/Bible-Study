@@ -41,6 +41,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import szerep_kizart as SZKZ  # noqa: E402  (a tartomány-kulcs bontása: SZKZ.versek)
+from general import TANULMANY_JELOLT_TIPUSOK  # noqa: E402  (DT803)
 
 GYOKER =os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAROLI = os.path.join(GYOKER, 'konkordancia', 'Karoli_1908.tsv')
@@ -324,9 +325,10 @@ def jelolt_dontesek(motivum_id):
     fej, sorok = _sorok(JELOLTEK)
     i, h, d = fej.index('id'), fej.index('igehely'), fej.index('dontes')
     t = fej.index('jelolt_tipus') if 'jelolt_tipus' in fej else None
-    # F212 (C6): a kapcsolat-jelölt (igehely-pár) döntése nem a hely döntése
+    # F212 (C6): a kapcsolat-jelölt (igehely-pár) döntése nem a hely döntése; DT803: a tanulmány-jelölté sem
+    mas = ('kapcsolat',) + TANULMANY_JELOLT_TIPUSOK
     return {r[h]: r[d] for r in sorok if len(r) > d and r[i] == motivum_id
-            and not (t is not None and len(r) > t and r[t] == 'kapcsolat')}
+            and not (t is not None and len(r) > t and r[t] in mas)}
 
 
 def _hianyzo(szoveg, kulcsok, tabla=None):

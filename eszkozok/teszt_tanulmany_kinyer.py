@@ -27,9 +27,8 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-FEJLEC_MA = ['id', 'igehely', 'forras_kereses', 'dontes', 'indoklas', 'karoli_szo', 'azonositas_modja',
-             'megbizhatosag', 'datum', 'jelolt_tipus', 'cel_id', 'cel_igehely', 'cel_alpont', 'dontes_ref']
-FEJLEC_M5 = FEJLEC_MA + ['targy']
+FEJLEC = G.tsv_beolvas(os.path.join(GYOKER, 'adat', 'jeloltek.tsv'))[0]   # a valódi tábla fejléce (DT803)
+FEJLEC_REGI = [m for m in FEJLEC if m != 'targy']                          # régi munkalap: a sor várakozik
 MOTIVUMOK = {'HAMART-001', 'ISTENTISZT-001'}
 DATUM = '2026.11.15'
 VERSMEGF = TK.versmegfeleltetes()
@@ -60,7 +59,7 @@ def tanulmany(*blokkok, cim='# 1Mózes 8:20–22 — Próba', negyedik=''):
     return '\n'.join(reszek) + '\n'
 
 
-def futtat(szoveg, fejlec=FEJLEC_MA, jeloltek=(), kh=None):
+def futtat(szoveg, fejlec=FEJLEC, jeloltek=(), kh=None):
     return TK.kinyer(szoveg, 'genezis/proba.md', fejlec, list(jeloltek), MOTIVUMOK, DATUM, versmegf=VERSMEGF, kh=kh)
 
 
@@ -84,8 +83,8 @@ class Elemzes(unittest.TestCase):
         e = futtat(tanulmany(s[i:j]))
         self.assertEqual(e['hibak'], [])
         self.assertEqual(e['figyelmeztetesek'], [])
-        self.assertEqual(len(e['uj_sorok']), 1)
-        self.assertEqual([s['jelolt_tipus'] for s in e['varakozo']], ['jelentespont', 'visszhang'])
+        self.assertEqual(e['varakozo'], [])
+        self.assertEqual([s['jelolt_tipus'] for s in e['uj_sorok']], ['elofordulas', 'jelentespont', 'visszhang'])
 
     def test_hianyzo_pont(self):
         e = futtat(tanulmany(blokk(pontok=PONTOK[:-1])))
@@ -129,27 +128,21 @@ class Kinyeres(unittest.TestCase):
     def test_elofordulas_sor(self):
         e = futtat(tanulmany(blokk()))
         self.assertEqual(e['hibak'], [])
-        (s,) = e['uj_sorok']
-        self.assertEqual(s['jelolt_tipus'], 'elofordulas')
+        (s,) = [s for s in e['uj_sorok'] if s['jelolt_tipus'] == 'elofordulas']
         self.assertEqual(s['dontes'], 'nyitva')
         self.assertEqual(s['forras_kereses'], 'scope=manual | forras=genezis/proba.md#1Móz 8:21 | ts=%s' % DATUM)
         self.assertEqual(s['dontes_ref'], 'gerinc: H0127; negativ_proba: nem')
         self.assertTrue(s['indoklas'].startswith('Az özönvíz utáni ígéret'))
         self.assertTrue(s['indoklas'].endswith('A versben a föld szava áll, és az átok kérdéséről szól.'))
 
-    def test_uj_fajtak_varakoznak_a_sema_elott(self):
-        """A `targy` oszlop és az új jelolt_tipus az M5 sémájával jön; addig a sor várakozik, nem íródik."""
-        e = futtat(tanulmany(blokk()))
+    def test_uj_fajtak_varakoznak_targy_nelkuli_tablan(self):
+        """`targy` oszlop nélküli (régi) táblába az új jelölt-fajta nem íródik: várakozik."""
+        e = futtat(tanulmany(blokk()), fejlec=FEJLEC_REGI)
         self.assertEqual({s['jelolt_tipus'] for s in e['varakozo']}, {'jelentespont', 'visszhang'})
         self.assertEqual({s['jelolt_tipus'] for s in e['uj_sorok']}, {'elofordulas'})
 
     def test_uj_fajtak_a_semaval(self):
-        regi = G.JELOLT_TIPUSOK
-        G.JELOLT_TIPUSOK = regi + ('jelentespont', 'vita', 'visszhang', 'versszam')
-        try:
-            e = futtat(tanulmany(blokk()), fejlec=FEJLEC_M5)
-        finally:
-            G.JELOLT_TIPUSOK = regi
+        e = futtat(tanulmany(blokk()))
         self.assertEqual(e['varakozo'], [])
         tipusok = {s['jelolt_tipus']: s for s in e['uj_sorok']}
         self.assertEqual(set(tipusok), {'elofordulas', 'jelentespont', 'visszhang'})
@@ -164,7 +157,7 @@ class Kinyeres(unittest.TestCase):
         jp2 = JP.replace('H7043', 'H0127')
         e = futtat(tanulmany(blokk(pontok=PONTOK[:3] + [jp2] + PONTOK[3:])))
         self.assertEqual(e['hibak'], [])
-        self.assertEqual(sorted(s['targy'] for s in e['varakozo'] if s['jelolt_tipus'] == 'jelentespont'),
+        self.assertEqual(sorted(s['targy'] for s in e['uj_sorok'] if s['jelolt_tipus'] == 'jelentespont'),
                          ['H0127', 'H7043'])
         e = futtat(tanulmany(blokk(pontok=PONTOK[:3] + [JP] + PONTOK[3:])))
         self.assertTrue(any('ugyanazzal a tárggyal' in h for h in e['hibak']), e['hibak'])
@@ -193,13 +186,13 @@ class Kinyeres(unittest.TestCase):
         self.assertTrue(any('már áll blokk' in h for h in e['hibak']), e['hibak'])
 
     def test_utkozes_meglevo_kulccsal(self):
-        meglevo = {k: '' for k in FEJLEC_MA}
+        meglevo = {k: '' for k in FEJLEC}
         meglevo.update({'id': 'HAMART-001', 'igehely': '1Móz 8:21', 'dontes': 'beépítve',
                         'jelolt_tipus': 'elofordulas'})
         e = futtat(tanulmany(blokk()), jeloltek=[meglevo])
         self.assertEqual(e['hibak'], [])
         self.assertEqual([u['tipus'] for u in e['utkozesek']], ['elofordulas'])
-        self.assertEqual(e['uj_sorok'], [])
+        self.assertEqual([s['jelolt_tipus'] for s in e['uj_sorok']], ['jelentespont', 'visszhang'])
 
     def test_szovegkapu_bukas(self):
         rossz = '- **funkció:** A vers a gerinc egyik eleme, a adamá szóval.'
@@ -234,7 +227,7 @@ class Versszamozas(unittest.TestCase):
         e = futtat(tanulmany(blokk('Jóel 2:28', pontok=PONTOK[:5] + [vsz]), cim='# Jóel 2:28 — Próba'))
         self.assertEqual([r['allapot'] for r in e['ellenorzo']], ['ELTÉR'])
         self.assertEqual(len(e['elteresek']), 1)
-        self.assertIn('versszam', [s['jelolt_tipus'] for s in e['varakozo']])
+        self.assertIn('versszam', [s['jelolt_tipus'] for s in e['uj_sorok']])
 
     def test_osz_proveniencia_nelkul(self):
         vsz = '- **versszámozás:** azonos — Károli 8:21 = KJV 8:21'
@@ -245,7 +238,7 @@ class Versszamozas(unittest.TestCase):
         vsz = '- **versszámozás:** a Károli 3:23 a görög kiadásokban is 3:23, a fejezethatár azonos.'
         e = futtat(tanulmany(blokk('Róm 3:23', pontok=PONTOK[:5] + [vsz]), cim='# Róma 3:23 — Próba'))
         self.assertEqual(e['ellenorzo'], [])
-        (s,) = [s for s in e['varakozo'] if s['jelolt_tipus'] == 'versszam']
+        (s,) = [s for s in e['uj_sorok'] if s['jelolt_tipus'] == 'versszam']
         self.assertEqual(s['dontes_ref'], 'versszámozás: scope=manual')
 
 
@@ -284,9 +277,9 @@ class Futas(unittest.TestCase):
         self.motivumok = os.path.join(self.tmp, 'motivumok.tsv')
         self.forras = os.path.join(self.tmp, 'proba_bovitett.md')
         meglevo = ['HODIT-001', '5Móz 1:4', 'TSK', 'nyitva', 'Egy meglévő sor.', '', '', '', '2026.09.13',
-                   'elofordulas', '', '', '', '']
+                   'elofordulas', '', '', '', '', '']
         with io.open(self.jeloltek, 'w', encoding='utf-8', newline='') as f:
-            f.write('# fejléc-megjegyzés\r\n' + '\t'.join(FEJLEC_MA) + '\r\n' + '\t'.join(meglevo) + '\r\n')
+            f.write('# fejléc-megjegyzés\r\n' + '\t'.join(FEJLEC) + '\r\n' + '\t'.join(meglevo) + '\r\n')
         with io.open(self.motivumok, 'w', encoding='utf-8', newline='\n') as f:
             f.write('id\tcim\nHAMART-001\tBűn\n')
 
@@ -317,13 +310,15 @@ class Futas(unittest.TestCase):
         self.assertTrue(utana.startswith(elotte), 'a meglévő sorok bájtra változatlanok')
         uj = utana[len(elotte):].decode('utf-8').split('\r\n')
         self.assertEqual(uj[-1], '')
-        (sor,) = [dict(zip(FEJLEC_MA, s.split('\t'))) for s in uj[:-1]]
-        self.assertEqual((sor['jelolt_tipus'], sor['dontes']), ('elofordulas', 'nyitva'))
+        sorok = [dict(zip(FEJLEC, s.split('\t'))) for s in uj[:-1]]
+        self.assertEqual([s['jelolt_tipus'] for s in sorok], ['elofordulas', 'jelentespont', 'visszhang'])
+        self.assertEqual({s['dontes'] for s in sorok}, {'nyitva'})
+        sor = sorok[0]
         self.assertEqual(sor['forras_kereses'], 'scope=manual | forras=proba_bovitett.md#1Móz 8:21 | ts=2026.11.15')
         self.assertEqual(sorted(os.listdir(self.tmp)), ['jelentes.md', 'jeloltek.tsv', 'motivumok.tsv',
                                                          'proba_bovitett.md'])
         with io.open(jelentes, encoding='utf-8') as f:
-            self.assertIn('Várakozó jelölt-sorok', f.read())
+            self.assertIn('**Állapot:** az írható jelölt-sorok', f.read())
         r = self.cli(tanulmany(blokk()), '--ir')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.bajtok(), utana, 'újrafuttatás: ütközés, nincs új sor')
@@ -335,6 +330,49 @@ class Futas(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn('NEM íródik', r.stderr)
         self.assertEqual(self.bajtok(), elotte)
+
+
+class NegyTipus(unittest.TestCase):
+    """Mind a négy új fajta egy futásban (ÚSZ-versszámozás, több Strong): írás, a 2/b. szabály, újrafuttatás."""
+
+    setUp, cli, bajtok = Futas.setUp, Futas.cli, Futas.bajtok
+
+    def szoveg(self):
+        jp = ('- **jelentéspont:** G0264 · szótár: Thayer · olvasat: itt a vétkezés a dicsőség elvesztését '
+              'jelenti. · eltér: nem')
+        jp2 = jp.replace('G0264', 'G1391').replace('a vétkezés a dicsőség elvesztését', 'a dicsőség Isten jelenlétét')
+        vita = ('- **vita:** Mindenki vétkezett · Augustinus · A mondat minden emberre érvényes, '
+                'és nem tesz kivételt.')
+        vsz = '- **versszámozás:** a Károli 3:23 a görög kiadásokban is 3:23, a fejezethatár azonos.'
+        return tanulmany(blokk('Róm 3:23', gerinc='G0264', pontok=[FUNK, NEG, jp, jp2, vita, VH, vsz]),
+                         cim='# Róma 3:23 — Próba')
+
+    def test_mind_a_negy_ir_es_szabaly(self):
+        import shutil
+        import ellenoriz as E
+        elotte = self.bajtok()
+        r = self.cli(self.szoveg(), '--ir')
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertNotIn('0 új jelölt-sor', r.stderr)
+        utana = self.bajtok()
+        self.assertTrue(utana.startswith(elotte), 'a meglévő sorok bájtra változatlanok')
+        sorok = [dict(zip(FEJLEC, s.split('\t'))) for s in utana[len(elotte):].decode('utf-8').split('\r\n')[:-1]]
+        self.assertEqual([(s['jelolt_tipus'], s['targy']) for s in sorok], [
+            ('elofordulas', ''), ('jelentespont', 'G0264'), ('jelentespont', 'G1391'),
+            ('vita', 'Mindenki vétkezett'), ('visszhang', 'latin:Szent Ambrus'), ('versszam', '')])
+        for nev in ('motivum_kapcsolatok.tsv', 'jelentespont_olvasat.tsv'):
+            shutil.copy(os.path.join(GYOKER, 'adat', nev), os.path.join(self.tmp, nev))
+        # a próbatábla meglévő sora HODIT-001; a valódi motivum_kapcsolatok sorai mögött itt nincs jelölt
+        with io.open(os.path.join(self.tmp, 'motivum_kapcsolatok.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('\t'.join(E.MOTIVUM_KAPCSOLAT_FEJLEC) + '\n')
+        fejlec, jeloltek = G.tsv_beolvas(self.jeloltek)
+        sor = E.szabaly2b_motivumkozi({'HAMART-001', 'HODIT-001'}, jeloltek, fejlec, self.tmp)
+        self.assertEqual(sor.verdict, 'RENDBEN', sor.peldak)
+        r = self.cli(self.szoveg(), '--ir')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.bajtok(), utana, 'újrafuttatás: 0 új sor')
+        self.assertEqual(r.stdout.count('már a táblában'), 6)
+        self.assertIn('kinyerés: 1 blokk, 0 új jelölt-sor, 0 várakozó, 6 ütközés', r.stderr)
 
 
 class Repo(unittest.TestCase):

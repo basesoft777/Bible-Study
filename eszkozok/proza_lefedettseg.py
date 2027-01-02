@@ -13,6 +13,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from general import tanulmany_jelolt_e  # noqa: E402  (DT803)
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
@@ -119,7 +122,9 @@ def mer(id_, gyoker=GYOKER):
     el = [r for r in tsv('elofordulasok.tsv', gyoker) if r['id'] == id_]
     kap = [r for r in tsv('kapcsolatok.tsv', gyoker) if r['id'] == id_]
     mk = [r for r in tsv('motivum_kapcsolatok.tsv', gyoker) if id_ in (r['id_a'], r['id_b'])]
-    nyit = [r for r in tsv('jeloltek.tsv', gyoker) if r['id'] == id_ and r['dontes'] == 'nyitva']
+    # DT803: a tanulmány-jelölt (jelentéspont, vita, visszhang, versszámozás) nem nyitott hely a lapon
+    nyit = [r for r in tsv('jeloltek.tsv', gyoker)
+            if r['id'] == id_ and r['dontes'] == 'nyitva' and not tanulmany_jelolt_e(r)]
 
     # elemenként: a megnevezésüket tartalmazó bekezdések
     def lefed(kell):

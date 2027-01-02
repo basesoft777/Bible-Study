@@ -95,6 +95,12 @@ def teszt_hozzafuz():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def teszt_fejlec():
+    """DT803: a kézi fejléclista a valódi tábláéval egyezik (a `targy` oszloppal), a toldalék vele egy hosszú."""
+    assert N.JELOLTEK_TABLA_FEJLEC == N.tabla(os.path.join(N.ADAT, 'jeloltek.tsv'))[0]
+    assert len(N.JELOLTEK_FEJLEC) + len(N.ELOFORDULAS_TOLDALEK) == len(N.JELOLTEK_TABLA_FEJLEC)
+
+
 def teszt_lelet():
     kor, prov, horgony = N.lexikai_kor('ANTROP-001')
     assert 'Fil 1:27' in kor and prov
@@ -131,7 +137,7 @@ def teszt_lelet():
 
 
 def main():
-    for f in (teszt_kibont, teszt_lista_munkalappal, teszt_hozzafuz, teszt_lelet):
+    for f in (teszt_kibont, teszt_lista_munkalappal, teszt_fejlec, teszt_hozzafuz, teszt_lelet):
         f()
         print('OK', f.__name__)
     print('Minden teszt rendben.')

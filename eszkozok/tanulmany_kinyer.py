@@ -28,10 +28,11 @@ Pontonként (DT803 (a)):
     blokk a táblától eltér, az ELTÉR-sor és `versszam` jelölt (a tábla vitatása). Az ÚSZ-ben nincs megfeleltető tábla:
     a kitöltött pont `versszam` jelölt. Az LXX-oldalt (`pardes.db` `lxx_versszam`) az eszköz nem veti össze.
 
-Az új jelölt-fajták (`jelentespont`, `vita`, `visszhang`, `versszam`) és a `targy` oszlop a DT803 sémája; a sémát a
-F205 M5 hozza (`general.JELOLT_TIPUSOK`, `ellenoriz.py` 2/b., `adat/SEMA.md` 2.4). Amíg a tábla fejlécében nincs
-`targy`, vagy a típus nincs a `general.JELOLT_TIPUSOK`-ban, az ilyen sor **várakozik**: a jelentésben áll, a táblába
-nem íródik, és a séma után az újrafuttatás veszi fel. Az `elofordulas` sor a mai sémán is íródik.
+Az új jelölt-fajták (`jelentespont`, `vita`, `visszhang`, `versszam`) és a `targy` oszlop a DT803 sémája
+(`general.TANULMANY_JELOLT_TIPUSOK`, `ellenoriz.py` 2/b., `adat/SEMA.md` 2.4); az `adat/jeloltek.tsv`-be a többi
+jelölttel együtt íródnak. Ha egy tábla fejlécében nincs `targy` (régi munkalap), az ilyen sor **várakozik**: a
+jelentésben áll, a táblába nem íródik, és az oszlop után az újrafuttatás veszi fel. Az `elofordulas` sor ilyenkor is
+íródik.
 
 Megállás (hiba, `--ir` mellett sem ír): párosítatlan vagy egymásba ágyazott jelölő, hibás fejléc, hiányzó, ismeretlen,
 rossz sorrendű vagy nem ismételhetőként ismételt pont, `üres` ok nélkül, hibás mezőszám, ismeretlen motívum-ID,
@@ -63,6 +64,7 @@ sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
 import general as G  # noqa: E402
 import olvasoi_kapu as OK  # noqa: E402
 import tanulmany_regiszter as TR  # noqa: E402
+from visszhang.tanu_kinyer import HAGYOMANYOK  # noqa: E402  (a zárt hagyomány-lista egy helyen)
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -77,7 +79,6 @@ KH_JAVITOTT_TSV = os.path.join(KONKORDANCIA, 'Karoli_KH_javitott.tsv')
 PONTOK = ('funkció', 'negatív próba', 'jelentéspont', 'vita', 'visszhang', 'versszámozás')
 ISMETELHETO = ('jelentéspont', 'vita', 'visszhang')
 UJ_TIPUS = {'jelentéspont': 'jelentespont', 'vita': 'vita', 'visszhang': 'visszhang', 'versszámozás': 'versszam'}
-HAGYOMANYOK = ('gorog', 'latin', 'szir', 'rabbinikus')
 SEP = ' · '
 
 BLOKK_KEZDET = re.compile(r'^<!-- IGEHELY-BLOKK: (.*) -->$')
@@ -431,7 +432,7 @@ def forras_nev(ut):
 def kinyer(szoveg, forras, jeloltek_fejlec, jeloltek, motivum_idk, datum, versmegf=None, kh=None):
     """A blokkok feldolgozása; nem ír semmit.
 
-    Visszaad: dict — uj_sorok (írható), varakozo (a séma még nem fogadja), utkozesek, ellenorzo (versszámozás),
+    Visszaad: dict — uj_sorok (írható), varakozo (a tábla még nem fogadja), utkozesek, ellenorzo (versszámozás),
     eltérések, kihagyott (új / — motívum), kh (jelzések, összesítés), hibak, figyelmeztetesek, blokkok."""
     e = {'uj_sorok': [], 'varakozo': [], 'utkozesek': [], 'ellenorzo': [], 'elteresek': [], 'kihagyott': [],
          'kh': ([], {'idezett': 0, 'megerositett': 0, 'nem_kh': 0}), 'hibak': [], 'figyelmeztetesek': [],
@@ -602,7 +603,7 @@ def jelentes(forras, e, irt):
          '| | db |', '|---|---|',
          '| blokk | %d |' % e['blokkok'],
          '| új jelölt-sor (írható) | %d |' % len(e['uj_sorok']),
-         '| várakozó jelölt-sor (a séma még nem fogadja; M5) | %d |' % len(e['varakozo']),
+         '| várakozó jelölt-sor (a tábla fejlécében nincs `targy`) | %d |' % len(e['varakozo']),
          '| ütközés (a kulcs már létezik, nem írva) | %d |' % len(e['utkozesek']),
          '| kihagyott blokk (új vagy — motívum) | %d |' % len(e['kihagyott']),
          '| versszámozás: összevetés / ELTÉR | %d / %d |' % (len(e['ellenorzo']), len(e['elteresek'])),
@@ -629,7 +630,7 @@ def jelentes(forras, e, irt):
                 _cella(r['indoklas']), _cella(r['dontes_ref'])))
         s.append('')
     sortabla('Új jelölt-sorok', e['uj_sorok'])
-    sortabla('Várakozó jelölt-sorok (a `targy` oszlop és az új jelölt-fajták a F205 M5 sémájával)', e['varakozo'])
+    sortabla('Várakozó jelölt-sorok (a tábla fejlécében nincs `targy` oszlop; DT803)', e['varakozo'])
     s.extend(['## Ütközések és kihagyott blokkok', ''])
     tetelek = ['- %d. sor: `%s` %s%s már a táblában%s: nem írva.' % (
         u['sor'], u['igehely'], u['tipus'], (' (%s)' % u['targy']) if u['targy'] else '',

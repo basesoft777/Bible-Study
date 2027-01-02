@@ -55,12 +55,12 @@ MOTIVUMOK = ['ALVIL-001', 'ANTROP-001', 'HAMART-001', 'HODIT-001',
              'ISTENTISZT-001', 'KIRALY-001', 'MENNY-001', 'TEREMT-001']
 
 # A munkalap (naplok/JELOLTEK_RETRO_*_sorok.tsv) 9 oszlopos alakja; a
-# jeloltek.tsv a DT-F127b óta négy további oszlopot hordoz (SEMA 2.4): a
-# munkalap sorai hozzáfűzéskor `elofordulas` típust kapnak, üres cel_* mezőkkel.
+# jeloltek.tsv a DT-F127b óta négy további oszlopot hordoz, DT803 óta a `targy`-at is (SEMA 2.4): a
+# munkalap sorai hozzáfűzéskor `elofordulas` típust kapnak, üres cel_* és targy mezőkkel.
 JELOLTEK_FEJLEC = ['id', 'igehely', 'forras_kereses', 'dontes', 'indoklas',
                    'karoli_szo', 'azonositas_modja', 'megbizhatosag', 'datum']
-JELOLTEK_TABLA_FEJLEC = JELOLTEK_FEJLEC + ['jelolt_tipus', 'cel_id', 'cel_igehely', 'cel_alpont', 'dontes_ref']
-ELOFORDULAS_TOLDALEK = ['elofordulas', '', '', '', '']
+JELOLTEK_TABLA_FEJLEC = JELOLTEK_FEJLEC + ['jelolt_tipus', 'cel_id', 'cel_igehely', 'cel_alpont', 'dontes_ref', 'targy']
+ELOFORDULAS_TOLDALEK = ['elofordulas', '', '', '', '', '']
 DONTES_ERTEKEK = {'beépítve', 'elutasítva', 'nyitva'}
 
 # --- kezi kiegeszitesek (DT-F63a (2) szerint a kodba irva, megjegyzessel es naplo-hivatkozassal) ---

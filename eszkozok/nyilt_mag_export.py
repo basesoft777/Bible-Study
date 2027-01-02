@@ -33,6 +33,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nyilt_mag_szovegek as SZ  # noqa: E402  (F208: a nyilvános szövegek prózája)
+import general as G  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -1575,7 +1576,7 @@ def export_csak_szovegek(kimenet):
     _, mot = tsv_szoveg(fajlok['motivumok.tsv'])
     lezart = {m['motivum_azonosito']: m['feldolgozasi_allapot'] for m in mot if m['feldolgozasi_allapot'] == ALLAPOT_LEZART}
     _, jel = tsv('adat/jeloltek.tsv')
-    nyitva_db = sum(1 for j in jel if j.get('jelolt_tipus') != 'kapcsolat' and j['dontes'] == 'nyitva')
+    nyitva_db = sum(1 for j in jel if not nem_hely_jelolt_e(j) and j['dontes'] == 'nyitva')
     _, fl = tsv_szoveg(fajlok['forrasok_es_licencek.tsv'])
     kizartak = sorted(d['dataset'] for d in fl if d['szerepe_a_csomagban'] == 'kizárva')
     datum = szovegek_epit(fajlok, stat, lezart, nyitva_db, kizartak)
@@ -1583,6 +1584,11 @@ def export_csak_szovegek(kimenet):
     osszeg_epit(fajlok, datum)
     ujak = {rel: fajlok[rel] for rel in SZOVEG_RELEK + OSSZEG_RELEK}
     return ujak, fajlok
+
+
+def nem_hely_jelolt_e(sor):
+    """F212 (C6), DT803: a kapcsolat- és a tanulmány-jelölt nem a motívum vizsgált helye."""
+    return G.kapcsolat_jelolt_e(sor) or G.tanulmany_jelolt_e(sor)
 
 
 def export(kimenet):
@@ -1597,8 +1603,9 @@ def export(kimenet):
     _, elo = tsv('adat/elofordulasok.tsv')
     _, jel = tsv('adat/jeloltek.tsv')
     # F212 (C6): a kapcsolat-jelölt (motívumon belüli igehely-pár) nem kizárt hely és nem beépítési döntés: a nyílt mag
-    # táblái (kizarasok, beepitesi_dontesek) nem viszik; a beépített pár a kapcsolatok.tsv-ből kerül a magba
-    jel = [j for j in jel if j.get('jelolt_tipus') != 'kapcsolat']
+    # táblái (kizarasok, beepitesi_dontesek) nem viszik; a beépített pár a kapcsolatok.tsv-ből kerül a magba.
+    # DT803: a tanulmány-jelölt (jelentéspont, vita, visszhang, versszámozás) sem hely-jelölt
+    jel = [j for j in jel if not nem_hely_jelolt_e(j)]
     _, kap = tsv('adat/kapcsolatok.tsv')
     _, mkap = tsv('adat/motivum_kapcsolatok.tsv')
     dforras = dontesek_beolvas()

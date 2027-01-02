@@ -129,6 +129,7 @@ import lekerdez as L  # noqa: E402  (parse_range, in_range)
 import olvasoi_kapu as OK  # noqa: E402  (normal_szoveg, karoli_egyezik, IDEZET_RX)
 import heber_kiejtes as HK  # noqa: E402  (kiejt: az átírás feloldása)
 import strong_util as SU  # noqa: E402  (F62: az egyetlen Strong-normalizáló)
+from general import tanulmany_jelolt_e  # noqa: E402  (DT803)
 
 KONK = os.path.join(ROOT, 'konkordancia')
 ADAT = os.path.join(ROOT, 'adat')
@@ -1970,7 +1971,9 @@ def ellenoriz_egysegek(mid, idk, forras, egysegek, elof_sorok, lap='', jelolt_ut
     ell = Ellenor(mid, adat, szk, elof_sorok, igeh, kapcsolatok)
     ell.egysegek = egysegek
     jelolt_ut = jelolt_ut or T_JELOLT
-    ell.jeloltek = [d for d in tsv_dict(jelolt_ut) if d.get('id') in idk] if os.path.exists(jelolt_ut) else []
+    # DT803: a tanulmány-jelölt döntése nem a hely döntése (szótári besorolás: „elutasított/nyitott jelölt”)
+    ell.jeloltek = [d for d in tsv_dict(jelolt_ut) if d.get('id') in idk and not tanulmany_jelolt_e(d)] \
+        if os.path.exists(jelolt_ut) else []
     ell.cimek = cimsorok(forras, lap)
     for e in egysegek:
         ell.egyseg(e)

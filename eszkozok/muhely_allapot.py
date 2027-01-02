@@ -37,6 +37,8 @@ GYOKER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
 sys.path.insert(0, os.path.join(GYOKER, 'naplok'))
 
+import general as G  # noqa: E402  (DT803: a tanulmány-jelölt felismerése)
+
 SCRIPT = 'eszkozok/muhely_allapot.py'
 ZOLD, PIROS, NINCS, HIBA = 'zold', 'piros', 'nincs_mero', 'hiba'
 
@@ -311,15 +313,16 @@ def kriterium_3(motivum):
 
 
 def blokkolo_jelolt(j):
-    """DT-F156b (a): csak a motívum saját előfordulás-jelöltje blokkol; a motívumközi nyitva marad, tájékoztatás."""
-    return j['dontes'] == 'nyitva' and j.get('jelolt_tipus', '') != 'motivumkozi'
+    """DT-F156b (a): csak a motívum saját előfordulás-jelöltje blokkol; a motívumközi nyitva marad, tájékoztatás
+    (DT803: a tanulmány-jelölt sem blokkol)."""
+    return j['dontes'] == 'nyitva' and j.get('jelolt_tipus', '') in ('', 'elofordulas')
 
 
 def kriterium_4(motivum, jeloltek):
     mero = 'jeloltek.tsv'
     sajat = [j for j in jeloltek if j['id'] == motivum and j['dontes'] == 'nyitva']
     nyitva = [j for j in sajat if blokkolo_jelolt(j)]
-    kozi = [j for j in sajat if not blokkolo_jelolt(j)]
+    kozi = [j for j in sajat if j.get('jelolt_tipus') == 'motivumkozi']
     # csak a hely: az indoklás adattábla-tartalom, nem kerül a Feedbe
     reszlet = [j['igehely'] for j in nyitva] + ['tájékoztató (motívumközi, nem blokkol): ' + j['igehely'] for j in kozi]
     e = uj(PIROS if nyitva else ZOLD, '%d nyitott jelölt, %d motívumközi (tájékoztató)' % (len(nyitva), len(kozi)),
@@ -751,8 +754,9 @@ def main():
         motivumok = [m for m in motivumok if m['id'] in a.motivum]
     ids = [m['id'] for m in motivumok]
     # F212 (C6): a kapcsolat-jelölt (motívumon belüli igehely-pár) nem hely-jelölt: a jelöltszámok és a nyilvános
-    # „kizárva” mondat nem számolja
-    jeloltek = [j for j in tsv('adat/jeloltek.tsv') if j.get('jelolt_tipus') != 'kapcsolat']
+    # „kizárva” mondat nem számolja; DT803: a tanulmány-jelölt sem az
+    jeloltek = [j for j in tsv('adat/jeloltek.tsv')
+                if j.get('jelolt_tipus') != 'kapcsolat' and not G.tanulmany_jelolt_e(j)]
     elofordulasok = tsv('adat/elofordulasok.tsv')
     kapcsolatok = tsv('adat/motivum_kapcsolatok.tsv')
     usz = usz_konyvek()

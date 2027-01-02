@@ -279,11 +279,18 @@ UJSZOVETSEGI_TOKENEK = ujszovetsegi_tokenek_betolt()
 # F212 (C6, N151, DT759): a `kapcsolat` a motívumon belüli igehely-pár jelöltje (`igehely` → `cel_igehely`, `cel_id`
 # üres); a döntés után a `kapcsolatok.tsv` sora lesz belőle. Nem előfordulás és nem kizárt hely: az előfordulás-
 # jelöltet olvasó eszköz nem látja, a nyílt mag kizárásai nem viszik.
-JELOLT_TIPUSOK = ('elofordulas', 'motivumkozi', 'kapcsolat')
+# DT803 (F205): az igeszakasz-tanulmány igehelyenkénti blokkjaiból kinyert jelölt-fajták; a kulcsban a `targy` is
+# részt vesz (Strong, vita címe, `hagyomany:tanu`, versszámozásnál üres). Nem előfordulás és nem kizárt hely.
+TANULMANY_JELOLT_TIPUSOK = ('jelentespont', 'vita', 'visszhang', 'versszam')
+JELOLT_TIPUSOK = ('elofordulas', 'motivumkozi', 'kapcsolat') + TANULMANY_JELOLT_TIPUSOK
 
 
 def kapcsolat_jelolt_e(sor):
     return sor.get('jelolt_tipus') == 'kapcsolat'
+
+
+def tanulmany_jelolt_e(sor):
+    return sor.get('jelolt_tipus') in TANULMANY_JELOLT_TIPUSOK
 
 
 def jelolt_elofordulas_e(sor):
