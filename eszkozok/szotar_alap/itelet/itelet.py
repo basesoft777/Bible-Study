@@ -527,7 +527,7 @@ def ertekel(A):
           'Sefaria-BDB helyi archívum | ts=2026-12-30*', '']
     for x in V_:
         a, b = ab(x)
-        md += ['## %s (%s, %s)' % (x['tid'], x['fajta'], x['cimszo']), '', '**Szakasz:** ' + x['szakasz'].replace('\n', ' '),
+        md += ['## %s (%s, %s)' % (x['tid'], x['fajta'], x['cimszo']), '', '> **Szakasz:** ' + x['szakasz'].replace('\n', ' '),
                '', '- A: `%s`' % a, '- B: `%s`' % b]
         if x['versek']:
             md += ['', '**Versek (TAHOT):**', ''] + ['- ' + v for v in x['versek'].split('\n')]

@@ -27,7 +27,7 @@ import igehelyek as IG  # noqa: E402
 import kerdes as K  # noqa: E402
 B, lista = AL.B, AL.lista
 MERES = 'naplok/SZOTAR_ALAP/masodik/MERES.md'
-MAGABAN = 'D62 (mért tanú; DT-F241dpr: elég a modell ítélete, ha a próba eléri a típus korlátját) | 2026-12-30 | „Igen, elég”'
+MAGABAN = 'D62 (mért tanú; az F241-KU28.8 döntése: elég a modell ítélete, ha a próba eléri a típus korlátját) | 2026-12-30 | „Igen, elég”'
 MAX_ELUT = 10                                   # százalék: efölött a `--ir` nem ír
 
 

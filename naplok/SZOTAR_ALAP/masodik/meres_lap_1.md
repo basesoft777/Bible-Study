@@ -13,9 +13,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7a4319c7b4d8 (H8336 שֵׁשׁ)
 
-**Az előző szakasz vége:** …II. שֵׁשׁ noun masculine id.; — עַמּוּדֵי שׁ׳ Song 5:15 (in figurative), Est 1:6a, material of pavement 1:6b (see בַּ֫הַט). — I. שֵׁשׁ see שׁדשׁ.
+> **Az előző szakasz vége:** …II. שֵׁשׁ noun masculine id.; — עַמּוּדֵי שׁ׳ Song 5:15 (in figurative), Est 1:6a, material of pavement 1:6b (see בַּ֫הַט). — I. שֵׁשׁ see שׁדשׁ.
 
-**Szakasz:** III. שֵׁשׁ noun masculine^Exod 26:1 byssus (loan-word probably from Egyptian šen-suten Reinischap.DHM^VOJ viii (1894), 7 Coptic šens, compare Coptic šent, weave; see M'Lean^Ency.Bib. LINEN; on spinning, weaving, and wearing of linen in Egypt Erman^Aegypten 594 ff.; Eng. Trans. 448 f.); — always absolute שׁ׳ (שׁשׁי Ezek 16:13 is error): — byssus, fine Egyptian linen ( בּוּץ, q. v., is later synonym), i.e. the linen thread (spun by women Exod 35:25), and the material woven from it: used for garments Gen 41:42 (E), Ezek 16:10, 13 (שׁשׁי, read שׁשׁ), Prov 31:22; for sail (in figurative of Tyre as ship) Ezek 27:7 (brought from Egypt); elsewhere P, of priestly vestments Exod 28:5, 39 (twice in verse); 39:3, 27, 28 (twice in verse); also שׁ׳ מָשְׁזָר twisted linen 28:6, 8, 15; 39:2, 5, 8, 28, 29 + 39:24 (read ᵐ5 ⅏ ⟦HELY⟧ Bae); שׁ׳ of hangings, etc., in tabernacle 25:4; 35:6, 23, 25, 35; 38:23, and so שׁ׳ מָשְׁזָר 26:1, 31, 36; 27:9, 16, 18; 36:8, 35, 37; 38:9, 16, 18.
+> **Szakasz:** III. שֵׁשׁ noun masculine^Exod 26:1 byssus (loan-word probably from Egyptian šen-suten Reinischap.DHM^VOJ viii (1894), 7 Coptic šens, compare Coptic šent, weave; see M'Lean^Ency.Bib. LINEN; on spinning, weaving, and wearing of linen in Egypt Erman^Aegypten 594 ff.; Eng. Trans. 448 f.); — always absolute שׁ׳ (שׁשׁי Ezek 16:13 is error): — byssus, fine Egyptian linen ( בּוּץ, q. v., is later synonym), i.e. the linen thread (spun by women Exod 35:25), and the material woven from it: used for garments Gen 41:42 (E), Ezek 16:10, 13 (שׁשׁי, read שׁשׁ), Prov 31:22; for sail (in figurative of Tyre as ship) Ezek 27:7 (brought from Egypt); elsewhere P, of priestly vestments Exod 28:5, 39 (twice in verse); 39:3, 27, 28 (twice in verse); also שׁ׳ מָשְׁזָר twisted linen 28:6, 8, 15; 39:2, 5, 8, 28, 29 + 39:24 (read ᵐ5 ⅏ ⟦HELY⟧ Bae); שׁ׳ of hangings, etc., in tabernacle 25:4; 35:6, 23, 25, 35; 38:23, and so שׁ׳ מָשְׁזָר 26:1, 31, 36; 27:9, 16, 18; 36:8, 35, 37; 38:9, 16, 18.
 
 - A: `מ ׳וְשֵׁשׁ`
 - B: `וְשֵׁשׁ מ׳`
@@ -33,11 +33,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7dbd69fbc5fb (H0609 אָסָא)
 
-**Az előző szakasz vége:** …H609. Asa
+> **Az előző szakasz vége:** …H609. Asa
 
-**Szakasz:** אָסָא proper name, masculine (perhaps healer) king of Judah, son of Abijam and father of Jehoshaphat 1Kin 15:8-9, 11 ⟦HELY⟧ 1Chr 3:10; 9:16; 2Chron 13:23 28t. 14-21; Jer 41:9. **Perhaps apocopatic theophoric name, compare רְפָאֵל.
+> **Szakasz:** אָסָא proper name, masculine (perhaps healer) king of Judah, son of Abijam and father of Jehoshaphat 1Kin 15:8-9, 11 ⟦HELY⟧ 1Chr 3:10; 9:16; 2Chron 13:23 28t. 14-21; Jer 41:9. **Perhaps apocopatic theophoric name, compare רְפָאֵל.
 
-**A következő szakasz eleje:** II. אסה (compare Arabic […] be sorrowful, distressed).…
+> **A következő szakasz eleje:** II. אסה (compare Arabic […] be sorrowful, distressed).…
 
 - A: `24t. 1Kings 15..16.22;`
 - B: `+ 24 t. 1Kin 15; 16; 22;`
@@ -54,9 +54,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T837753cd7c67 (H6100 עֶצְיוֹן גֶּ֫בֶר)
 
-**Az előző szakasz vége:** …H6100. Etsyon
+> **Az előző szakasz vége:** …H6100. Etsyon
 
-**Szakasz:** Geber עֶצְיוֺן גֶּ֫בֶר proper name, of a location usually Γασιων [Γες] Γαβερ, near Elath at head of Gulf of Akaba 1Kin 9:26 2Chr 8:17, ⟦HELY⟧ גָּ֑בֶר 1Kin 22:49 2Chr 20:36; עֶצְיֹן גָּ֑בֶר Deut 2:8; Num 33:35-36, (P).
+> **Szakasz:** Geber עֶצְיוֺן גֶּ֫בֶר proper name, of a location usually Γασιων [Γες] Γαβερ, near Elath at head of Gulf of Akaba 1Kin 9:26 2Chr 8:17, ⟦HELY⟧ גָּ֑בֶר 1Kin 22:49 2Chr 20:36; עֶצְיֹן גָּ֑בֶר Deut 2:8; Num 33:35-36, (P).
 
 - A: `׳י`
 - B: `ע׳`
@@ -74,11 +74,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9a4bd3259e95 (H5714 עִדּוֹ)
 
-**Az előző szakasz vége:** …a priestly name עִדּוֺא van d. H. Ginsb (Baer עִדּוֺ) Neh 12:4; א ᵐ5 etc. Αδαιας; also עדיא 12:16 Kt (עֲדָיָא?), Qr עִדּוֺא; א ᵐ5 τῷ Αδδαι, ᵐ5^L τῳ Αδαια.
+> **Az előző szakasz vége:** …a priestly name עִדּוֺא van d. H. Ginsb (Baer עִדּוֺ) Neh 12:4; א ᵐ5 etc. Αδαιας; also עדיא 12:16 Kt (עֲדָיָא?), Qr עִדּוֺא; א ᵐ5 τῷ Αδδαι, ᵐ5^L τῳ Αδαια.
 
-**Szakasz:** a seer עִדּוֺ הַחֹזֶה2Chr 12:15 = עִדּוֺ הַנָּכִיא13:22, ᵐ5 Αδ(δ)ω; = ⟦HELY⟧ Ιωηλ(δ).
+> **Szakasz:** a seer עִדּוֺ הַחֹזֶה2Chr 12:15 = עִדּוֺ הַנָּכִיא13:22, ᵐ5 Αδ(δ)ω; = ⟦HELY⟧ Ιωηλ(δ).
 
-**A következő szakasz eleje:** עֹדֵד see עוד.…
+> **A következő szakasz eleje:** עֹדֵד see עוד.…
 
 - A: `יֶעְדּוֺ9:29,`
 - B: `יֶעְדּוֺ 9:29,`
@@ -93,9 +93,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc9001621d0e8 (H3890 לְוָת)
 
-**Az előző szakasz vége:** …H3890. levath
+> **Az előző szakasz vége:** …H3890. levath
 
-**Szakasz:** לְוָת preposition to, at, beside (derivation uncertain; see K^128n.; perhaps akin to לְוִי לָוָה,, join; לְוָת ᵑ7, Syriac […] to), with מִן, Ezra 4:12 the Jews which came up ⟦HELY⟧ from thee (de chez toi; compare , מִלְּוַת, e.g. Exod 8:8; 9:33 ᵑ7 ᵑ6 = Hebrew מֵעִם).
+> **Szakasz:** לְוָת preposition to, at, beside (derivation uncertain; see K^128n.; perhaps akin to לְוִי לָוָה,, join; לְוָת ᵑ7, Syriac […] to), with מִן, Ezra 4:12 the Jews which came up ⟦HELY⟧ from thee (de chez toi; compare , מִלְּוַת, e.g. Exod 8:8; 9:33 ᵑ7 ᵑ6 = Hebrew מֵעִם).
 
 - A: `מִן־לְוָתָךְ`
 - B: `מִן־לְוָתָח`
@@ -110,9 +110,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T5d9a5044ad97 (H3620 כְּלוּב)
 
-**Az előző szakasz vége:** …כְּלוּב proper name, masculine 1. a name in Judah 1Chr 4:11, ᵐ5 Χαλεβ (according to We^Gentib. 20, Hist. 218 = כָּלֵב בֶּן־חֶזְרוֺן; read also for כַּרְמִי 4:1).
+> **Az előző szakasz vége:** …כְּלוּב proper name, masculine 1. a name in Judah 1Chr 4:11, ᵐ5 Χαλεβ (according to We^Gentib. 20, Hist. 218 = כָּלֵב בֶּן־חֶזְרוֺן; read also for כַּרְמִי 4:1).
 
-**Szakasz:** father of one of David's officers, according to 1Chr 27:26 (ᵐ5 Ξοβουδ, A Ξαλουβ, ᵐ5^L ⟦HELY⟧
+> **Szakasz:** father of one of David's officers, according to 1Chr 27:26 (ᵐ5 Ξοβουδ, A Ξαλουβ, ᵐ5^L ⟦HELY⟧
 
 - A: `Ξαλουβ).`
 - B: `Χαλουβ).`
@@ -125,11 +125,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T54e1b60310a1 (H2251 חָבַט)
 
-**Az előző szakasz vége:** …inct from threshing on open floor, with cattle; figurative of י׳s judgment, and subsequent gathering of Israel Isa 27:12 (no object expressed), so Che Di Du; Ges Hi Kn Brd place below 1; VB undecided.
+> **Az előző szakasz vége:** …inct from threshing on open floor, with cattle; figurative of י׳s judgment, and subsequent gathering of Israel Isa 27:12 (no object expressed), so Che Di Du; Ges Hi Kn Brd place below 1; VB undecided.
 
-**Szakasz:** Imperfect יֵחָ֫בֶט Isa 28:27 fennel ⟦HELY⟧ beaten out בַּמַּטֶּה.
+> **Szakasz:** Imperfect יֵחָ֫בֶט Isa 28:27 fennel ⟦HELY⟧ beaten out בַּמַּטֶּה.
 
-**A következő szakasz eleje:** חֳבָיָה חֲבִיָּה, חֲבָיָה, see below חבה.…
+> **A következő szakasz eleje:** חֳבָיָה חֲבִיָּה, חֲבָיָה, see below חבה.…
 
 - A: `(קֶצַח)`
 - B: `(קֵצַךְ)`
@@ -142,11 +142,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tf33e304ae44b (H6716 צִי)
 
-**Az előző szakasz vége:** …צִים צִיּים, see I, II. צִ׳. צִין
+> **Az előző szakasz vége:** …צִים צִיּים, see I, II. צִ׳. צִין
 
-**Szakasz:** proper name, of a ⟦HELY⟧ צִן
+> **Szakasz:** proper name, of a ⟦HELY⟧ צִן
 
-**A következő szakasz eleje:** צִינֹק see צנק. צִיעֹר see צער.…
+> **A következő szakasz eleje:** צִינֹק see צנק. צִיעֹר see צער.…
 
 - A: `locationsee`
 - B: `location see`
@@ -159,9 +159,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T8e744e1e8d54 (H6739 צְלָא)
 
-**Az előző szakasz vége:** …H6739. tsela
+> **Az előző szakasz vége:** …H6739. tsela
 
-**Szakasz:** [צְלָא] verb Pa`el pray (originally bow in prayer) (ᵑ7 id., bow, Pa`el pray, so Syriac […] and Pa.; Assyrian ⟦HELY⟧ entreat (apparently not of prayer to gods Zim^KAT 3. 610 f.); Arabic […] middle of the back, II. pray, Ethiopic […] bow, pray; Sabean צלות shrine Hom^Chr 125; AA 185); — Participle מְצַלֵּא Dan 6:11 (absolute); plural מְצַלַּ֫יִן (K^§ 47a)) Ezra 6:10 (with ל in behalf of).
+> **Szakasz:** [צְלָא] verb Pa`el pray (originally bow in prayer) (ᵑ7 id., bow, Pa`el pray, so Syriac […] and Pa.; Assyrian ⟦HELY⟧ entreat (apparently not of prayer to gods Zim^KAT 3. 610 f.); Arabic […] middle of the back, II. pray, Ethiopic […] bow, pray; Sabean צלות shrine Hom^Chr 125; AA 185); — Participle מְצַלֵּא Dan 6:11 (absolute); plural מְצַלַּ֫יִן (K^§ 47a)) Ezra 6:10 (with ל in behalf of).
 
 - A: `ƒullû,`
 - B: `ṣullû,`
@@ -175,11 +175,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9cf77d9cdcc0 (H2181 זָנָה)
 
-**Az előző szakasz vége:** …Perfect3masculine singular זוּנָּה לֹא אַהֲרַיִךְ fornication was not done (in going) after thee Ezek 16:34 (but strike out Co).
+> **Az előző szakasz vége:** …Perfect3masculine singular זוּנָּה לֹא אַהֲרַיִךְ fornication was not done (in going) after thee Ezek 16:34 (but strike out Co).
 
-**Szakasz:** Perfect2masculine singular הִזְנֵיתָ Hosea 5:3; 3plural הִזְנוּ 4:10, 18; Exod 34:16; Imperfect וַיֶּ֫זֶן2Chr 21:11; ⟦HELY⟧ Infinitive absolute הַזְנֵה Hosea 4:18; construct הַזְנוֺת2Chr 21:13; suffix לְהַזְנוֺתָהּ Lev 19:29.
+> **Szakasz:** Perfect2masculine singular הִזְנֵיתָ Hosea 5:3; 3plural הִזְנוּ 4:10, 18; Exod 34:16; Imperfect וַיֶּ֫זֶן2Chr 21:11; ⟦HELY⟧ Infinitive absolute הַזְנֵה Hosea 4:18; construct הַזְנוֺת2Chr 21:13; suffix לְהַזְנוֺתָהּ Lev 19:29.
 
-**A következő szakasz eleje:** 1 cause to commit fornication:…
+> **A következő szakasz eleje:** 1 cause to commit fornication:…
 
 - A: `וַתַּזְנֶה 21:13;`
 - B: `וַתַּזְנֶה21:13;`
@@ -197,11 +197,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2fae3579a7b4 (H0727 אֲרוֹן)
 
-**Az előző szakasz vége:** …א׳ יהוה Josh 4:11 32t. Joshua (J E D) Samuel Kings Chronicles.
+> **Az előző szakasz vége:** …א׳ יהוה Josh 4:11 32t. Joshua (J E D) Samuel Kings Chronicles.
 
-**Szakasz:** א׳ אֱלֹהִים 1Sam 3:3; 4:11; א׳ ⟦HELY⟧ 32t. Samuel, Chronicles (but 14:18 (twice in verse) read ᵐ5 הָאֵפוֺד We Dr), compare א׳ אֱלֹהֵינוּ 1Chr 13:3.
+> **Szakasz:** א׳ אֱלֹהִים 1Sam 3:3; 4:11; א׳ ⟦HELY⟧ 32t. Samuel, Chronicles (but 14:18 (twice in verse) read ᵐ5 הָאֵפוֺד We Dr), compare א׳ אֱלֹהֵינוּ 1Chr 13:3.
 
-**A következő szakasz eleje:** e. א׳ אלהי יִשְׂרָאֵל 1Sam 5:7 6t. Samuel, term used only by Philistines; א׳ יהוה אלהי יִשְׂרָאֵל 1Chr 15:12, 14; א׳ יהוה אֱלֹהֵיכֶם Josh 4:5 (JE); א׳ אֲדֹנָי יהוה 1Kin 2:26; א׳ כָּל־הָאָרֶץ אֲדוֺן יחוה…
+> **A következő szakasz eleje:** e. א׳ אלהי יִשְׂרָאֵל 1Sam 5:7 6t. Samuel, term used only by Philistines; א׳ יהוה אלהי יִשְׂרָאֵל 1Chr 15:12, 14; א׳ יהוה אֱלֹהֵיכֶם Josh 4:5 (JE); א׳ אֲדֹנָי יהוה 1Kin 2:26; א׳ כָּל־הָאָרֶץ אֲדוֺן יחוה…
 
 - A: `הָאֱלֹהִים4:13`
 - B: `הָאֱלֹהִים 4:13`
@@ -218,11 +218,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T6d4bce754d02 (H0374 אֵיפָה)
 
-**Az előző szakasz vége:** …13 (twice in verse); 45:24 (3 t. in verse); 46:5 (twice in verse); 46:7 (3 t. in verse); 46:11 (3 t. in verse); 46:14; compare Judg 6:19, but also of food 1Sam 17:17 compare Ruth 2:17 & Isa 5:10 above
+> **Az előző szakasz vége:** …13 (twice in verse); 45:24 (3 t. in verse); 46:5 (twice in verse); 46:7 (3 t. in verse); 46:11 (3 t. in verse); 46:14; compare Judg 6:19, but also of food 1Sam 17:17 compare Ruth 2:17 & Isa 5:10 above
 
-**Szakasz:** receptacle or measure, holding an ephah, in prophetic vision Zech 5:6-7, 8, 9, 10; just measure אֵיפַת־צֶדֶק Lev 19:36 (|| צ ׳הִֶין ׳אַבְנֵיצֿ, ׳מאֹזְנֵיצֿ,) compare Ezek 45:10-11, ⟦HELY⟧ Deut 25:15 (|| אֶבֶן שׁ׳ וָצ׳); of unjust measure אֵיפָה וְאֵיפָה 25:14; Prov 20:10; הַקְטִין א׳ Amos 8:5; אֵיפַת רָזוֺן Micah 6:10. (On the actual size of ephah, compare בַּת).
+> **Szakasz:** receptacle or measure, holding an ephah, in prophetic vision Zech 5:6-7, 8, 9, 10; just measure אֵיפַת־צֶדֶק Lev 19:36 (|| צ ׳הִֶין ׳אַבְנֵיצֿ, ׳מאֹזְנֵיצֿ,) compare Ezek 45:10-11, ⟦HELY⟧ Deut 25:15 (|| אֶבֶן שׁ׳ וָצ׳); of unjust measure אֵיפָה וְאֵיפָה 25:14; Prov 20:10; הַקְטִין א׳ Amos 8:5; אֵיפַת רָזוֺן Micah 6:10. (On the actual size of ephah, compare בַּת).
 
-**A következő szakasz eleje:** אֵיפֹה see below אַי. P.33…
+> **A következő szakasz eleje:** אֵיפֹה see below אַי. P.33…
 
 - A: `שׁלֵמָה וָצ׳ אֵיפָה`
 - B: `אֵיפָה שְׁלֵמָה וָצ׳`
@@ -240,11 +240,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4e3214013f63 (H6946 קָדֵשׁ)
 
-**Az előző szakasz vége:** …II. קָדֵשׁ proper name, of a location (sacred; but perhaps originally קֶדֶשׁ and pointing artificial to distinguish from ק׳ in N); —
+> **Az előző szakasz vége:** …II. קָדֵשׁ proper name, of a location (sacred; but perhaps originally קֶדֶשׁ and pointing artificial to distinguish from ק׳ in N); —
 
-**Szakasz:** Καδης: in south of Judah Gen 16:14 (J), 20:1 (E), in מִדְבַּר פָּארָן Num 13:26 (P), specifically מ׳ צִן 20:1; 33:36, compare ⟦HELY⟧ Psa 29:8; on western border of Edom Num 20:16 (E), 33:37 (P), compare 20:14 (E), 20:22 (P), Judg 11:16-17, (hence Rob^BR ii. 175, 194 sought it at `Ain Weibeh, in west of Arabah); long adobe of Israel during Exodus. Deut 1:46; מֵי מְרִיבַת ק׳ Num 27:14 (compare 20:1-13), Deut 32:51 (P), Ezek 47:19 (read מְרִיבַת), 48:28, compare Deut 33:2 (see קֹדֶשׁ near the end); compare עֵין מִשְׁפָּט Gen 14:7; = ק׳ בַּרְנֵעַ (meaning of ב׳ unknown; ᵐ5 Kings (τοῦ) βαρνη); — Num 32:8 (J), Deut 1:2, 19; 2:14; 9:23; Josh 10:41 (D), Num 34:4; Josh 15:3 (P); — modern ±Ain †adîs (kudais, ), approximately 50 miles south of Beersheba, J.Rowlands (1842) see GWilliams^Holy City, 464 f., and especially HCTrumbull (1881)^Kadesh Barnea, 238-321.
+> **Szakasz:** Καδης: in south of Judah Gen 16:14 (J), 20:1 (E), in מִדְבַּר פָּארָן Num 13:26 (P), specifically מ׳ צִן 20:1; 33:36, compare ⟦HELY⟧ Psa 29:8; on western border of Edom Num 20:16 (E), 33:37 (P), compare 20:14 (E), 20:22 (P), Judg 11:16-17, (hence Rob^BR ii. 175, 194 sought it at `Ain Weibeh, in west of Arabah); long adobe of Israel during Exodus. Deut 1:46; מֵי מְרִיבַת ק׳ Num 27:14 (compare 20:1-13), Deut 32:51 (P), Ezek 47:19 (read מְרִיבַת), 48:28, compare Deut 33:2 (see קֹדֶשׁ near the end); compare עֵין מִשְׁפָּט Gen 14:7; = ק׳ בַּרְנֵעַ (meaning of ב׳ unknown; ᵐ5 Kings (τοῦ) βαρνη); — Num 32:8 (J), Deut 1:2, 19; 2:14; 9:23; Josh 10:41 (D), Num 34:4; Josh 15:3 (P); — modern ±Ain †adîs (kudais, ), approximately 50 miles south of Beersheba, J.Rowlands (1842) see GWilliams^Holy City, 464 f., and especially HCTrumbull (1881)^Kadesh Barnea, 238-321.
 
-**A következő szakasz eleje:** 2 Hittite capital on the Orontes, north of Damascus, towards Hamath (Egyptian †dš, †dšu, †dše WMM^As.u.Eur.213 ff.); — 2Sam 24:6 ᵐ5^L We Dr Kit Bu Löhr, reading אֶרֶץ הַחִתִּים קָדֵ֫שָׁה for ׳א חָדְשִׁי…
+> **A következő szakasz eleje:** 2 Hittite capital on the Orontes, north of Damascus, towards Hamath (Egyptian †dš, †dšu, †dše WMM^As.u.Eur.213 ff.); — 2Sam 24:6 ᵐ5^L We Dr Kit Bu Löhr, reading אֶרֶץ הַחִתִּים קָדֵ֫שָׁה for ׳א חָדְשִׁי…
 
 - A: `׳מ קָדֵשׁ`
 - B: `מ׳ קָדֵשׁ`
@@ -262,9 +262,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3a14f6b1f5d0 (H7058 קֶ֫מַח)
 
-**Az előző szakasz vége:** …H7058. qemach
+> **Az előző szakasz vége:** …H7058. qemach
 
-**Szakasz:** קֶ֫מַח noun [masculine] flour, meal; — absolute ק׳ 1Sam 1:24 +, קָ֑מַח Isa 47:2; construct קֶמַח Num 5:15; — Judg 6:19 (material for unleavened cakes), 1Sam 1:24; 28:24; 2Kin 4:41; defined by סֹלֶת (q. v.) Gen 18:6, distinguished from סֹלֶת1Kin 5:2; of barley (שְׂעֹרִים) Num 5:15 (P), but 2Sam 17:28 + ⟦HELY⟧ + other articles of food 1Chron2 Sam 12:41 (van d. H. 1Chr 12:40); kept in a) כַּד 1Kin 17:12, 14, 16; made by grinding Isa 47:2; ק׳ יַעֲשֶׂה צֶמַחבְּלִי Hosea 8:7.
+> **Szakasz:** קֶ֫מַח noun [masculine] flour, meal; — absolute ק׳ 1Sam 1:24 +, קָ֑מַח Isa 47:2; construct קֶמַח Num 5:15; — Judg 6:19 (material for unleavened cakes), 1Sam 1:24; 28:24; 2Kin 4:41; defined by סֹלֶת (q. v.) Gen 18:6, distinguished from סֹלֶת1Kin 5:2; of barley (שְׂעֹרִים) Num 5:15 (P), but 2Sam 17:28 + ⟦HELY⟧ + other articles of food 1Chron2 Sam 12:41 (van d. H. 1Chr 12:40); kept in a) כַּד 1Kin 17:12, 14, 16; made by grinding Isa 47:2; ק׳ יַעֲשֶׂה צֶמַחבְּלִי Hosea 8:7.
 
 - A: `חִטִּם, שְׂעֹרִים, קָלִי;`
 - B: `קָלִי שְׂעֹרִים, חִטִּם,;`
@@ -282,9 +282,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3bdb441c4638 (H2738 חָרוּל)
 
-**Az előző szakasz vége:** …H2738. charul
+> **Az előző szakasz vége:** …H2738. charul
 
-**Szakasz:** חָרוּל noun [masculine] a kind of weed, perhaps chickpea (cicercula), see Löw^p. 153 (Syriac ܚܽܘܪܠܴܐ fodder for horses; ᵑ7 Prov 24:31 gives חוּרְלָא) — absolute ח׳ Job 30:7; Zeph 2:9; plural חֲרֻלִים Prov 24:31; — as growing in devastated land, collective Zeph 2:9; in vineyard of slothful, plural כִּסּוּ פניו ח׳ Prov 24:31 (|| ⟦HELY⟧ as sole shelter of certain outcast peoples Job 30:7 (שִׂיחִים).
+> **Szakasz:** חָרוּל noun [masculine] a kind of weed, perhaps chickpea (cicercula), see Löw^p. 153 (Syriac ܚܽܘܪܠܴܐ fodder for horses; ᵑ7 Prov 24:31 gives חוּרְלָא) — absolute ח׳ Job 30:7; Zeph 2:9; plural חֲרֻלִים Prov 24:31; — as growing in devastated land, collective Zeph 2:9; in vineyard of slothful, plural כִּסּוּ פניו ח׳ Prov 24:31 (|| ⟦HELY⟧ as sole shelter of certain outcast peoples Job 30:7 (שִׂיחִים).
 
 - A: `קִמְּשׂגִים);`
 - B: `קִמְּשׂנִים);`
@@ -299,11 +299,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T51964989b7be (H8361 שִׁתִּין)
 
-**Az előző szakasz vége:** …H8361. shittin
+> **Az előző szakasz vége:** …H8361. shittin
 
-**Szakasz:** שִׁתִּין noun indeclinable sixty; — אַמִּין שׁ׳ Ezra 6:3 (twice in verse); Dan 3:1; שׁ׳ ⟦HELY⟧ וְתַרְתֵּין 6:1.
+> **Szakasz:** שִׁתִּין noun indeclinable sixty; — אַמִּין שׁ׳ Ezra 6:3 (twice in verse); Dan 3:1; שׁ׳ ⟦HELY⟧ וְתַרְתֵּין 6:1.
 
-**A következő szakasz eleje:** שִׁתִּין sixty, see שׁדת.…
+> **A következő szakasz eleje:** שִׁתִּין sixty, see שׁדת.…
 
 - A: `שְׁגִין`
 - B: `שְׁנִין`
@@ -318,9 +318,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T222abd121c05 (H8532 תְּלָת)
 
-**Az előző szakasz vége:** …H8532. telath
+> **Az előző szakasz vége:** …H8532. telath
 
-**Szakasz:** or telathah תְּלָת noun masculine, תְּלָתָה feminine, three (ᵑ7 Syriac; Biblical Hebrew שִׁלשָׁה שָׁלשָֽׁ,); — masculine תְּלָת before feminine plural noun Dan 7:5; feminine noun omitted 7:8; 7:20; feminine תְּלָתָה before masculine plural noun Dan ⟦HELY⟧ after, 3:24; 6:3; 6:11; 6:14, so אָ֯ Ezra 6:4; יוֺם תְּלָתָה 6:15 third day; suffix תְּלָתֵּהוֺן (K^§ 65, Anm,1) Dan 3:23 the three of them.
+> **Szakasz:** or telathah תְּלָת noun masculine, תְּלָתָה feminine, three (ᵑ7 Syriac; Biblical Hebrew שִׁלשָׁה שָׁלשָֽׁ,); — masculine תְּלָת before feminine plural noun Dan 7:5; feminine noun omitted 7:8; 7:20; feminine תְּלָתָה before masculine plural noun Dan ⟦HELY⟧ after, 3:24; 6:3; 6:11; 6:14, so אָ֯ Ezra 6:4; יוֺם תְּלָתָה 6:15 third day; suffix תְּלָתֵּהוֺן (K^§ 65, Anm,1) Dan 3:23 the three of them.
 
 - A: `<Bible/CHAPTER VERSE:7:24;`
 - B: `7:24;`
@@ -338,11 +338,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3b5abfab661e (H7919 שָׂכַל)
 
-**Az előző szakasz vége:** …| יָדַע); הַשְׂכֵּ(י)ל as substantive = insight, understanding: as י׳s gift to ruler and teacher, || דֵּעָה Jer 3:15; || דַּ֫עַת Job 34:35; || מַדָּע Dan 1:17; מוּסַר הַשׂ׳ Prov 1:3; דֶּרֶךְ הַשׂ׳ 21:16.
+> **Az előző szakasz vége:** …| יָדַע); הַשְׂכֵּ(י)ל as substantive = insight, understanding: as י׳s gift to ruler and teacher, || דֵּעָה Jer 3:15; || דַּ֫עַת Job 34:35; || מַדָּע Dan 1:17; מוּסַר הַשׂ׳ Prov 1:3; דֶּרֶךְ הַשׂ׳ 21:16.
 
-**Szakasz:** cause to consider, give insight, teach: י׳ subject, accusative of thing, 1Chr 28:19, accusative of person Psa 32:8; Neh 9:20; Gabriel subject, 2accusative Dan 9:22; לֵב חָכָם subject, accusative of thing Prov 16:23; with לְ, 21:11; הַמַּשְׂכִּילִים שֵׂכֶל טוֺב ⟦HELY⟧ 30:22 (but Be Ke Benz etc. who shewed good skill, that is, in music, 30:21b); (הַ)מַשְׂכִּילִים Dan 11:33, 35; 12:3, 10 the teachers (so Ew Hi Bev; Thes Ke Behrm and others the wise).
+> **Szakasz:** cause to consider, give insight, teach: י׳ subject, accusative of thing, 1Chr 28:19, accusative of person Psa 32:8; Neh 9:20; Gabriel subject, 2accusative Dan 9:22; לֵב חָכָם subject, accusative of thing Prov 16:23; with לְ, 21:11; הַמַּשְׂכִּילִים שֵׂכֶל טוֺב ⟦HELY⟧ 30:22 (but Be Ke Benz etc. who shewed good skill, that is, in music, 30:21b); (הַ)מַשְׂכִּילִים Dan 11:33, 35; 12:3, 10 the teachers (so Ew Hi Bev; Thes Ke Behrm and others the wise).
 
-**A következő szakasz eleje:** 5 act circumspectly, prudently: absolute Amos 5:13; Psa 2:10; 36:4; מַשְׂכִּיל as substantive 14:2 = 53:3, Prov 10:5, 19; 14:35; 15:24; 17:2; Job 22:2; אִשָּׁה מַשְׂכָּ֑לֶת Prov 19:14. — Jer 50:9 has גִ…
+> **A következő szakasz eleje:** 5 act circumspectly, prudently: absolute Amos 5:13; Psa 2:10; 36:4; מַשְׂכִּיל as substantive 14:2 = 53:3, Prov 10:5, 19; 14:35; 15:24; 17:2; Job 22:2; אִשָּׁה מַשְׂכָּ֑לֶת Prov 19:14. — Jer 50:9 has גִ…
 
 - A: `לי׳2Chr`
 - B: `לי׳ 2Chr`
@@ -360,9 +360,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td95bf33286d3 (H8639 תַּרְדֵּמָה)
 
-**Az előző szakasz vége:** …H8639. tardemah
+> **Az előző szakasz vége:** …H8639. tardemah
 
-**Szakasz:** תַּרְדֵּמָה noun feminine deep sleep; — absolute ת׳ Gen 2:21 +; construct תַּרְדֵּמַת 1Sam 26:12; — deep sleep, usually with נָפַל + עַל person, and usually by supernatural agency: וַיַפֵּל י׳ א׳ ת׳ עַל Gen 2:21 (J; ᵐ5 ἔκστασις), ת׳ עַל ⟦HELY⟧ 15:12 (J; ᵐ5 id.), Job 4:13 = 33:15 (ᵐ5 [δεινὸς], φόβος), so תַּרְדֵּמַת י׳ 1Sam 26:12 (ᵐ5 θάμβος, result of slothfulness (על and person omitted) Prov 19:15; figurative for insensibility of spirit, נָסַךְ עֲלֵיכֶם י׳ רוּחַ ת׳ Isa 29:10.
+> **Szakasz:** תַּרְדֵּמָה noun feminine deep sleep; — absolute ת׳ Gen 2:21 +; construct תַּרְדֵּמַת 1Sam 26:12; — deep sleep, usually with נָפַל + עַל person, and usually by supernatural agency: וַיַפֵּל י׳ א׳ ת׳ עַל Gen 2:21 (J; ᵐ5 ἔκστασις), ת׳ עַל ⟦HELY⟧ 15:12 (J; ᵐ5 id.), Job 4:13 = 33:15 (ᵐ5 [δεινὸς], φόβος), so תַּרְדֵּמַת י׳ 1Sam 26:12 (ᵐ5 θάμβος, result of slothfulness (על and person omitted) Prov 19:15; figurative for insensibility of spirit, נָסַךְ עֲלֵיכֶם י׳ רוּחַ ת׳ Isa 29:10.
 
 - A: `נָָֽפְלָח`
 - B: `נָֽפְלָה`
@@ -379,11 +379,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2253e8fd3b98 (H2069 זְבַדְיָהוּ)
 
-**Az előző szakasz vége:** …2Chr 17:8.
+> **Az előző szakasz vége:** …2Chr 17:8.
 
-**Szakasz:** an officer of ⟦HELY⟧ 19:11. זְבַדְיָה
+> **Szakasz:** an officer of ⟦HELY⟧ 19:11. זְבַדְיָה
 
-**A következő szakasz eleje:** 3 Benjamites,…
+> **A következő szakasz eleje:** 3 Benjamites,…
 
 - A: `Jehoshaphat 2Chr`
 - B: `Jehoshaphat2Chr`
@@ -396,9 +396,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T92699c9bdd53 (H0061 אֲבָל)
 
-**Az előző szakasz vége:** …wbeit, but Dan 10:7, 21; Ezra 10:13; 2Chr 1:4; 19:3; 33:17 (compare Arabic بَلْ of a truth, sometimes, from the context, nay rather Qor 2:82; 2:94; 2:110; 2:129; 2:149; 2:165; 2:261; 3:143; 4:52 etc.)
+> **Az előző szakasz vége:** …wbeit, but Dan 10:7, 21; Ezra 10:13; 2Chr 1:4; 19:3; 33:17 (compare Arabic بَلْ of a truth, sometimes, from the context, nay rather Qor 2:82; 2:94; 2:110; 2:129; 2:149; 2:165; 2:261; 3:143; 4:52 etc.)
 
-**Szakasz:** III. אבל (compare Arabic […] able to manage camels, from , collective, Sabean אבל camel DHM^ZMG 1883, 329). On this etymology, form ⟦HELY⟧ needs explanation; GFM (privately) queries whether, if Genuine, name may not be theophoric (x + £l), possibly error for אַדְבְּאֵל; or Aramaic Aph`el from יבל (which in any case may have influenced pronunciation).
+> **Szakasz:** III. אבל (compare Arabic […] able to manage camels, from , collective, Sabean אבל camel DHM^ZMG 1883, 329). On this etymology, form ⟦HELY⟧ needs explanation; GFM (privately) queries whether, if Genuine, name may not be theophoric (x + £l), possibly error for אַדְבְּאֵל; or Aramaic Aph`el from יבל (which in any case may have influenced pronunciation).
 
 - A: `׳אוֺ`
 - B: `אוֺ׳`
@@ -416,9 +416,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7ef8c48dab74 (H7628 שְׁבִי)
 
-**Az előző szakasz vége:** …noun masculine whence] שְׁבִיָּה
+> **Az előző szakasz vége:** …noun masculine whence] שְׁבִיָּה
 
-**Szakasz:** noun feminine captive (compare Rahlfs^עני u. ענר in Psalm 63); — שׁ׳ בַּת־צִיּוֺן Isa 52:2b (Bev^JPhII. xcii (1888) p.127 ingeniously, ׳וגו הַבַּת, שְׁבִי compare || שְׁבִי, v^a and, on ⟦HELY⟧ Lam 2:13; read also שׁ׳ יְרוּשָׁלָ֑םִ v^a (for שְׁבִי) Oort Bu Du Che^HParticiple Marti.
+> **Szakasz:** noun feminine captive (compare Rahlfs^עני u. ענר in Psalm 63); — שׁ׳ בַּת־צִיּוֺן Isa 52:2b (Bev^JPhII. xcii (1888) p.127 ingeniously, ׳וגו הַבַּת, שְׁבִי compare || שְׁבִי, v^a and, on ⟦HELY⟧ Lam 2:13; read also שׁ׳ יְרוּשָׁלָ֑םִ v^a (for שְׁבִי) Oort Bu Du Che^HParticiple Marti.
 
 - A: `{abbrev}הַבּ,`
 - B: `הַבּ׳,`
@@ -432,11 +432,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3de6d2ec5801 (H8648 תְּרֵין)
 
-**Az előző szakasz vége:** …תֶּ֫רַח proper name
+> **Az előző szakasz vége:** …תֶּ֫רַח proper name
 
-**Szakasz:** masculine father of Abraham: (a kind of ibex (compare Assyrian turdâ—u, Arabic […] Nö^ZMG xxxlii (1879), 331, Syriac […] capra cauca-sica), but against this Nö^ZMG xl (1886), 167; proper name, of divinity Jen^ZA vi. 70); — ת׳ Gen 11:25-26, 27 (twice in verse); 11:28, 31, 32 (twice in verse); Josh 24:2; ⟦HELY⟧ Gen 11:24; 1Chr 1:26; Θαρρα, ᵐ5^L Θαρα. — See Selbie^Hast. DB TERAH.
+> **Szakasz:** masculine father of Abraham: (a kind of ibex (compare Assyrian turdâ—u, Arabic […] Nö^ZMG xxxlii (1879), 331, Syriac […] capra cauca-sica), but against this Nö^ZMG xl (1886), 167; proper name, of divinity Jen^ZA vi. 70); — ת׳ Gen 11:25-26, 27 (twice in verse); 11:28, 31, 32 (twice in verse); Josh 24:2; ⟦HELY⟧ Gen 11:24; 1Chr 1:26; Θαρρα, ᵐ5^L Θαρα. — See Selbie^Hast. DB TERAH.
 
-**A következő szakasz eleje:** 2. location station on Exodus Journey Num 33:27-28, Ταραθ.…
+> **A következő szakasz eleje:** 2. location station on Exodus Journey Num 33:27-28, Ταραθ.…
 
 - A: `תָּ֑רַח`
 - B: `תָּ֑רַת`
@@ -453,11 +453,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T11d56d31d05e (H6341 פַּח)
 
-**Az előző szakasz vége:** …H6341. pach
+> **Az előző szakasz vége:** …H6341. pach
 
-**Szakasz:** I. פַּח noun masculine^Psa 124:7 bird-trap (compare Wilkinson^Egyptians (1878) ii, 103, 109 f. Dr^Amos 3:5 Hoffm^ZAW iii (1883), 101); **compare also Baldensperger^PEF 1905, 38 ⟦HELY⟧ used now of a trap with a net). — פ׳ absolute Hosea 5:1 +, פָּ֑ךְ Jer 48:44 +; construct פַּךְ Hosea 9:8 +; plural פַּחִים Jer 18:22 +; —
+> **Szakasz:** I. פַּח noun masculine^Psa 124:7 bird-trap (compare Wilkinson^Egyptians (1878) ii, 103, 109 f. Dr^Amos 3:5 Hoffm^ZAW iii (1883), 101); **compare also Baldensperger^PEF 1905, 38 ⟦HELY⟧ used now of a trap with a net). — פ׳ absolute Hosea 5:1 +, פָּ֑ךְ Jer 48:44 +; construct פַּךְ Hosea 9:8 +; plural פַּחִים Jer 18:22 +; —
 
-**A következő szakasz eleje:** 1 literal יַעֲלֶה פ׳ Amos 3:5b (as metaphor; v:a strike out פ׳), Prov 7:23; Eccl 9:12 (with אָחוּז; both in simile).…
+> **A következő szakasz eleje:** 1 literal יַעֲלֶה פ׳ Amos 3:5b (as metaphor; v:a strike out פ׳), Prov 7:23; Eccl 9:12 (with אָחוּז; both in simile).…
 
 - A: `(pahµ`
 - B: `(paḥ`
@@ -473,11 +473,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T349958ba9a1e (H0386 אֵיתָן)
 
-**Az előző szakasz vége:** …אֵיתָן Gen 49:24 8t.; אֵתָן Job 33:19; suffix אֵיתָנוֺ Exod 14:27; plural אֵיתָנִים Job 12:19; אֵתָנִים 1Kin 8:2; Micah 6:2; (in form, an 'elative,' Ew^§ 162 b = Arabic comparative and superlative); —
+> **Az előző szakasz vége:** …אֵיתָן Gen 49:24 8t.; אֵתָן Job 33:19; suffix אֵיתָנוֺ Exod 14:27; plural אֵיתָנִים Job 12:19; אֵתָנִים 1Kin 8:2; Micah 6:2; (in form, an 'elative,' Ew^§ 162 b = Arabic comparative and superlative); —
 
-**Szakasz:** ever-flowing (opposed to אַכְזָב), נַחַל אֵיתָן Amos 5:24 an ever-flowing wady, Deut 21:4 (see Dr); as substantive in נַהֲרוֺת אֵיתָּן Psa 74:15 rivers of steady flow; as substantive also Exod 14:27 (J), the sea returned לְאֵיתָנוֺ to its steady flow, יֶרַח הָאֵיתָנִים 1Kin 8:2 month of steady flowings = 7th mo., ⟦HELY⟧ (post-Biblical Tisri).
+> **Szakasz:** ever-flowing (opposed to אַכְזָב), נַחַל אֵיתָן Amos 5:24 an ever-flowing wady, Deut 21:4 (see Dr); as substantive in נַהֲרוֺת אֵיתָּן Psa 74:15 rivers of steady flow; as substantive also Exod 14:27 (J), the sea returned לְאֵיתָנוֺ to its steady flow, יֶרַח הָאֵיתָנִים 1Kin 8:2 month of steady flowings = 7th mo., ⟦HELY⟧ (post-Biblical Tisri).
 
-**A következő szakasz eleje:** 2 figurative permanent, enduring גּוֺי אֵיתָן הוּא Jer 5:15, i.e. a nation whose numbers never dwindle or fail, imperishable, וְרִיב עֲצָמָיו א׳ Job 33:19 Kt the strife of his bones is constant, Gen 4…
+> **A következő szakasz eleje:** 2 figurative permanent, enduring גּוֺי אֵיתָן הוּא Jer 5:15, i.e. a nation whose numbers never dwindle or fail, imperishable, וְרִיב עֲצָמָיו א׳ Job 33:19 Kt the strife of his bones is constant, Gen 4…
 
 - A: `Oct.-Nov.`
 - B: `Oct.-;Nov.`
@@ -491,11 +491,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T8f9cff31d354 (H5844 עָטָה)
 
-**Az előző szakasz vége:** …H5844. atah
+> **Az előző szakasz vége:** …H5844. atah
 
-**Szakasz:** I. עָטָה verb wrap oneself, enwrap envelop oneself (Arabic غَطَا cover, conceal; Aramaic extinguish, destroy; Assyrian ⟦HELY⟧ darkness); —
+> **Szakasz:** I. עָטָה verb wrap oneself, enwrap envelop oneself (Arabic غَطَا cover, conceal; Aramaic extinguish, destroy; Assyrian ⟦HELY⟧ darkness); —
 
-**A következő szakasz eleje:** Qal Perfect3masculine singular וְע׳ (consecutive) Jer 43:12; 3plural וְעָטוּ (consecutive) Micah 3:7; Imperfect3masculine singular יַעְטֶה Lev 13:45 2t., וַיַּ֫עַט Isa 59:17; 2masculine singular תַּעְ…
+> **A következő szakasz eleje:** Qal Perfect3masculine singular וְע׳ (consecutive) Jer 43:12; 3plural וְעָטוּ (consecutive) Micah 3:7; Imperfect3masculine singular יַעְטֶה Lev 13:45 2t., וַיַּ֫עַט Isa 59:17; 2masculine singular תַּעְ…
 
 - A: `eṭû, be dark, eṭûtu,`
 - B: `e‰û, be dark, e‰ûtu,`
@@ -508,9 +508,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T795156819747 (H6160 עֲרָבָה)
 
-**Az előző szakasz vége:** …עַרְבָתִי see בֵּית הָעֲרָבָה
+> **Az előző szakasz vége:** …עַרְבָתִי see בֵּית הָעֲרָבָה
 
-**Szakasz:** V. ערב (√ of following; compare Assyrian erêbu, enter, go in; erêb šamši, sunset; Arabic […] set (distinct from depart, = Sabean עֿרב withdraw, according to DHM^Epigr. Denkm. 27), place of sunset, west; Sabean מערבי מערבם, [not עֿ !] west, western, CIS^iv. p. 199 DHM^l.c.; Ethiopic […] set (of heavenly bodies), so Syriac […]; evening (Lag^BN 64 f.); Zinjirli מערב west; Late Hebrew עֶרֶב = Biblical Hebrew. Hence also ⟦HELY⟧ Europe, Lewy^Fremdw. 139).
+> **Szakasz:** V. ערב (√ of following; compare Assyrian erêbu, enter, go in; erêb šamši, sunset; Arabic […] set (distinct from depart, = Sabean עֿרב withdraw, according to DHM^Epigr. Denkm. 27), place of sunset, west; Sabean מערבי מערבם, [not עֿ !] west, western, CIS^iv. p. 199 DHM^l.c.; Ethiopic […] set (of heavenly bodies), so Syriac […]; evening (Lag^BN 64 f.); Zinjirli מערב west; Late Hebrew עֶרֶב = Biblical Hebrew. Hence also ⟦HELY⟧ Europe, Lewy^Fremdw. 139).
 
 - A: `Εὐπώπη,`
 - B: `Εὐρώπη,`
@@ -523,11 +523,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T1bef3bb3271f (H3871 לוּחַ)
 
-**Az előző szakasz vége:** …H3871. luach
+> **Az előző szakasz vége:** …H3871. luach
 
-**Szakasz:** לוּחַ noun masculine tablet, board or plank, plate (Late Hebrew id., Aramaic לוּחָא, […]; Arabic […]; (modern pronunciation ⟦HELY⟧ compare e.g. Spiro^Arab.-Eng. Vocab. Buhl), Ethiopic ለውሕ, but Assyrian li±û (as if from לחה) in Dl^HWB 366; see, however, lêjum (lêyum) Jäger^BAS i, 486); — ל׳ absolute Isa 30:8; construct Prov 3:3-4t.; dual לֻחֹתָ֑יִם Ezek 27:5; plural לוחֹת (לֻחוֺת, לֻחֹת) absolute Exod 32:16-17t.; construct Deut 4:13 16t.; —
+> **Szakasz:** לוּחַ noun masculine tablet, board or plank, plate (Late Hebrew id., Aramaic לוּחָא, […]; Arabic […]; (modern pronunciation ⟦HELY⟧ compare e.g. Spiro^Arab.-Eng. Vocab. Buhl), Ethiopic ለውሕ, but Assyrian li±û (as if from לחה) in Dl^HWB 366; see, however, lêjum (lêyum) Jäger^BAS i, 486); — ל׳ absolute Isa 30:8; construct Prov 3:3-4t.; dual לֻחֹתָ֑יִם Ezek 27:5; plural לוחֹת (לֻחוֺת, לֻחֹת) absolute Exod 32:16-17t.; construct Deut 4:13 16t.; —
 
-**A következő szakasz eleje:** 1 chiefly of stone tablets on which ten words were written Exod 24:12; 31:18b; 32:16 (twice in verse); 32:19 (all E), 34:1 (3 t. in verse); 34:4 (twice in verse); 34:28 (all J), Deut 4:13; 5:19; 9:9-1…
+> **A következő szakasz eleje:** 1 chiefly of stone tablets on which ten words were written Exod 24:12; 31:18b; 32:16 (twice in verse); 32:19 (all E), 34:1 (3 t. in verse); 34:4 (twice in verse); 34:28 (all J), Deut 4:13; 5:19; 9:9-1…
 
 - A: `lûµ, lôµ,`
 - B: `lûḥ, lôḥ,`
@@ -544,9 +544,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T0cbe2e4cef6e (H3120 יָוָן)
 
-**Az előző szakasz vége:** …ארנבן proper name, of a location whence wine, so Co Ezek 27:19 for וְיָוָן וְדָן ᵑ0; compare Assyrian wine of Aranabanim.
+> **Az előző szakasz vége:** …ארנבן proper name, of a location whence wine, so Co Ezek 27:19 for וְיָוָן וְדָן ᵑ0; compare Assyrian wine of Aranabanim.
 
-**Szakasz:** יָוָן proper name, of a people Ionia ns), Greece (Greek Ἰάονες (i.e. originally Ἰάονες), see also ᵐ5 below; Old Persian Yauna Spieg^APK 237; Assyrian Iamanu (Iavanu) Dl^Pa 248 ff. COT^Gloss; Egyptian Y:e-v:a-n-(n)a, see WMM^369f. compare also 24 ff.; see especially on this word Sta^De Populo Javan 1880) — Ionians, as traders Ezek 27:13, ᵐ5 Ἑλλάς (named with מֶשֶׁךְ תּוּבַל,; in 27:12 תַּרְשִׁישׁ in 27:14 תּוֺגַרְמָה); compare יְוָנִי (adjective, of a people) below; as distant, Isa 66:19, ᵐ5 Ἑλλάς (with ⟦HELY⟧ and הָאִיִּים הָֽרְחֹקִים; list to be emended from ᵐ5 Sta^ib. 5 ff.); called 'son' of Japhet Gen 10:2 (P) = 1Chr 1:5, and 'father' of כִּתִּים תַּרְשִׁישׁ, אֱלִישָׁא, and רֹדָנִים (so read for דֹדָנִים) Gen 10:4 (P) = 1Chr 1:7 (in these ᵐ5 Ιωυναν, see Lag^BN 84 Anm. **); addressed (personified) בָּנַיִךְ יָוָן Zech 9:13 (opposed to בניך צִיּוֺן) ᵐ5 Ἕλληνες, and so in following; מֶלֶךְ יָוָן Dan 8:21 (see מַלְכֵי מָדַי וּפָרָ֑ס 8:20) = king of Greece i.e. kingdom over which Alexander ruled, whose dominion was afterward divided (see 8:22ff.); שַׂר־יָוָן 10:20 of the guardian-angel of Greece (see שַׂר פָּרָס v^a); מַלְכוּת יָוָן 11:2 (v:b פָּרַֹס). — Ezek 27:19 וְיָוָן is textual error, see וְדָן above.
+> **Szakasz:** יָוָן proper name, of a people Ionia ns), Greece (Greek Ἰάονες (i.e. originally Ἰάονες), see also ᵐ5 below; Old Persian Yauna Spieg^APK 237; Assyrian Iamanu (Iavanu) Dl^Pa 248 ff. COT^Gloss; Egyptian Y:e-v:a-n-(n)a, see WMM^369f. compare also 24 ff.; see especially on this word Sta^De Populo Javan 1880) — Ionians, as traders Ezek 27:13, ᵐ5 Ἑλλάς (named with מֶשֶׁךְ תּוּבַל,; in 27:12 תַּרְשִׁישׁ in 27:14 תּוֺגַרְמָה); compare יְוָנִי (adjective, of a people) below; as distant, Isa 66:19, ᵐ5 Ἑλλάς (with ⟦HELY⟧ and הָאִיִּים הָֽרְחֹקִים; list to be emended from ᵐ5 Sta^ib. 5 ff.); called 'son' of Japhet Gen 10:2 (P) = 1Chr 1:5, and 'father' of כִּתִּים תַּרְשִׁישׁ, אֱלִישָׁא, and רֹדָנִים (so read for דֹדָנִים) Gen 10:4 (P) = 1Chr 1:7 (in these ᵐ5 Ιωυναν, see Lag^BN 84 Anm. **); addressed (personified) בָּנַיִךְ יָוָן Zech 9:13 (opposed to בניך צִיּוֺן) ᵐ5 Ἕλληνες, and so in following; מֶלֶךְ יָוָן Dan 8:21 (see מַלְכֵי מָדַי וּפָרָ֑ס 8:20) = king of Greece i.e. kingdom over which Alexander ruled, whose dominion was afterward divided (see 8:22ff.); שַׂר־יָוָן 10:20 of the guardian-angel of Greece (see שַׂר פָּרָס v^a); מַלְכוּת יָוָן 11:2 (v:b פָּרַֹס). — Ezek 27:19 וְיָוָן is textual error, see וְדָן above.
 
 - A: `תּוּבַל לוּד, פּוּל, תַּרְשִׁישׁ,`
 - B: `תַּרְשִׁישׁ, פּוּל, לוּד, תּוּבַל,`
@@ -563,11 +563,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T866435b50040 (H7114 קָצַר)
 
-**Az előző szakasz vége:** …verb be short (Late Hebrew קָצֵר short, קִצֵּר shorten; Arabic قَصَرَ shorten, be short, with come short of; Jewish-Aramaic קְצַר be short); —
+> **Az előző szakasz vége:** …verb be short (Late Hebrew קָצֵר short, קִצֵּר shorten; Arabic قَصَرَ shorten, be short, with come short of; Jewish-Aramaic קְצַר be short); —
 
-**Szakasz:** Perfect3masculine singular קָצַר Isa 28:20; Micah 2:7 (SS קְצַר from adjective קָצֵר); 3 feminine singular קָֽצְרָה Isa 50:2; 59:1; Imperfect3feminine singular תִּקְצַר Job 21:4 +, 3 feminine plural תִּקְצֹרְנָה Prov 10:27; Infinitive absolute קָצוֺר Isa 50:2; Passive participle feminine plural קְצֻרוֺת Ezek 42:5; — be short, of bed Isa 28:20 (figurative), of לְשָׁכוֺת Ezek 42:5; especially (figurative) of יַד י׳, i.e. be ineffective, powerless Num 11:23 (JE), with מִן compare Isa 50:2 (+ infinitive absolute), 59:1; with רוּחַ בֶפֶשׁ,, = be impatient (opposed to [אָרַח] Hiph`il 1 (c)): וִתִּק׳ נֶפֶשׁ הָעָם Num 21:4b (JE), of utter discouragement, compare (of רוּחַ) Job 21:4; ⟦HELY⟧ Judg 16:16 i.e. he was worn out (by importunity), so of prophets (representing י׳) Zech 11:8 (ב person) reach limit of patience with, endurance of; of י׳ Judg 10:16 (ב of thing); ק׳ רוּחַ י׳ Micah 2:7 (see above); ק׳ of time Prov 10:27 (years of wicked).
+> **Szakasz:** Perfect3masculine singular קָצַר Isa 28:20; Micah 2:7 (SS קְצַר from adjective קָצֵר); 3 feminine singular קָֽצְרָה Isa 50:2; 59:1; Imperfect3feminine singular תִּקְצַר Job 21:4 +, 3 feminine plural תִּקְצֹרְנָה Prov 10:27; Infinitive absolute קָצוֺר Isa 50:2; Passive participle feminine plural קְצֻרוֺת Ezek 42:5; — be short, of bed Isa 28:20 (figurative), of לְשָׁכוֺת Ezek 42:5; especially (figurative) of יַד י׳, i.e. be ineffective, powerless Num 11:23 (JE), with מִן compare Isa 50:2 (+ infinitive absolute), 59:1; with רוּחַ בֶפֶשׁ,, = be impatient (opposed to [אָרַח] Hiph`il 1 (c)): וִתִּק׳ נֶפֶשׁ הָעָם Num 21:4b (JE), of utter discouragement, compare (of רוּחַ) Job 21:4; ⟦HELY⟧ Judg 16:16 i.e. he was worn out (by importunity), so of prophets (representing י׳) Zech 11:8 (ב person) reach limit of patience with, endurance of; of י׳ Judg 10:16 (ב of thing); ק׳ רוּחַ י׳ Micah 2:7 (see above); ק׳ of time Prov 10:27 (years of wicked).
 
-**A következő szakasz eleje:** Pi`el shorten Perfect3masculine singular קִצַּר יָמַי Psa 102:24.…
+> **A következő szakasz eleje:** Pi`el shorten Perfect3masculine singular קִצַּר יָמַי Psa 102:24.…
 
 - A: `וַתִּק׳ נַפְשׁוֺ`
 - B: `׳וַתִּק נַפְשׁוֺ`
@@ -583,11 +583,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T6c35ca663522 (H8252 שָׁקַט)
 
-**Az előző szakasz vége:** …r יַשְׁקִיט Prov 15:18, יַשְׁקִט Job 34:29; Imperative masculine singular הַשְׁקֵט Isa 7:4; Infinitive absolute הַשְׁקֵט 32:17 +; construct הַשְׁקִיט Psa 94:13, קִט- Job 37:17, קֵט- Isa 57:20; Jer 49:23; —
+> **Az előző szakasz vége:** …r יַשְׁקִיט Prov 15:18, יַשְׁקִט Job 34:29; Imperative masculine singular הַשְׁקֵט Isa 7:4; Infinitive absolute הַשְׁקֵט 32:17 +; construct הַשְׁקִיט Psa 94:13, קִט- Job 37:17, קֵט- Isa 57:20; Jer 49:23; —
 
-**Szakasz:** shew quietness (inner causative), of men Isa 7:4 (+אַל־תִּירָא), of sea 57:20 = Jer 49:23, earth Job 37:17 ( +מִדָּרוֺם); hence Infinitive absolute = substantive, quietness, display of quietness Isa 30:15, עֲבֹדַת הַצְּדָקָה הַשְׁקֵט וָבֶ֫טַח 32:17 the product of righteousness is quietness and security (Du Che^Hpt Marti strike out ⟦HELY⟧ as dittograph from v^a, read הַמִּשְׁפָּט for הַשְׁקֵט, and strike out וָ: the product of justice is security); (presumptuous) security, שַׁלְוַת הַשְׁקֵט Ezek 16:49 (of Sodom).
+> **Szakasz:** shew quietness (inner causative), of men Isa 7:4 (+אַל־תִּירָא), of sea 57:20 = Jer 49:23, earth Job 37:17 ( +מִדָּרוֺם); hence Infinitive absolute = substantive, quietness, display of quietness Isa 30:15, עֲבֹדַת הַצְּדָקָה הַשְׁקֵט וָבֶ֫טַח 32:17 the product of righteousness is quietness and security (Du Che^Hpt Marti strike out ⟦HELY⟧ as dittograph from v^a, read הַמִּשְׁפָּט for הַשְׁקֵט, and strike out וָ: the product of justice is security); (presumptuous) security, שַׁלְוַת הַשְׁקֵט Ezek 16:49 (of Sodom).
 
-**A következő szakasz eleje:** 2 cause quietness: subject י׳ Job 34:29, לְהַשְׁקִיט לוֺ מִימֵי רָ֑ע Psa 94:13; pacify, allay, object רִיב Prov 15:18.…
+> **A következő szakasz eleje:** 2 cause quietness: subject י׳ Job 34:29, לְהַשְׁקִיט לוֺ מִימֵי רָ֑ע Psa 94:13; pacify, allay, object רִיב Prov 15:18.…
 
 - A: `הַצּ׳`
 - B: `׳הַצּ`
@@ -600,11 +600,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Ta129d6fdd9cd (H4334 מִישׁוֹר)
 
-**Az előző szakasz vége:** …מִישׁוֺר noun masculine^Jer 48:8 level place, uprightness; — מ׳ Psa 27:11 9t.; מִישֹׁר Zech 4:7 (see Baer) + 12 t.; —
+> **Az előző szakasz vége:** …מִישׁוֺר noun masculine^Jer 48:8 level place, uprightness; — מ׳ Psa 27:11 9t.; מִישֹׁר Zech 4:7 (see Baer) + 12 t.; —
 
-**Szakasz:** level country, table-land, plain: antith. הר(יםׅ 1Kin 20:23, 25; Zech 4:7; עָקֹב Isa 40:4 מַעֲקַשִּׁים 42:16 + ⟦HELY⟧ 26:10; || עֵמֶק Jer 21:13; הַמִּישׁוֺר specifically of the elevated plateau or table-land between the Arnon and Heshbon Deut 3:10; 4:43; Josh 13:9, 16, 17, 21; 20:8; Jer 48:8, 21.
+> **Szakasz:** level country, table-land, plain: antith. הר(יםׅ 1Kin 20:23, 25; Zech 4:7; עָקֹב Isa 40:4 מַעֲקַשִּׁים 42:16 + ⟦HELY⟧ 26:10; || עֵמֶק Jer 21:13; הַמִּישׁוֺר specifically of the elevated plateau or table-land between the Arnon and Heshbon Deut 3:10; 4:43; Josh 13:9, 16, 17, 21; 20:8; Jer 48:8, 21.
 
-**A következő szakasz eleje:** 2 level place (free from obstacles), figurative for place of safety, comfort, and prosperity Psa 26:12; ארח מ׳ 27:11 אֶרֶץ מ׳ 143:10.…
+> **A következő szakasz eleje:** 2 level place (free from obstacles), figurative for place of safety, comfort, and prosperity Psa 26:12; ארח מ׳ 27:11 אֶרֶץ מ׳ 143:10.…
 
 - A: `שְׁפֵלָה 2Chr`
 - B: `שְׁפֵלָה2Chr`
@@ -622,9 +622,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tbb4d9748902b (H4915 מֹ֫שֶׁל)
 
-**Az előző szakasz vége:** …I. [מָ֫שֶׁל noun [masculine] likeness, one like; only suffix מָשְׁלוֺ Job 41:25 his likeness, i.e. one like him.
+> **Az előző szakasz vége:** …I. [מָ֫שֶׁל noun [masculine] likeness, one like; only suffix מָשְׁלוֺ Job 41:25 his likeness, i.e. one like him.
 
-**Szakasz:** II. [מ֫שֶׁל] noun [masculine] dominion; — suffix ⟦HELY⟧ Zech 9:10 (of Messianic king); כְּמָשְׁלוֺ אֲשֶׁר מָשָׁ֑ל Dan 11:4 (of Alexander).
+> **Szakasz:** II. [מ֫שֶׁל] noun [masculine] dominion; — suffix ⟦HELY⟧ Zech 9:10 (of Messianic king); כְּמָשְׁלוֺ אֲשֶׁר מָשָׁ֑ל Dan 11:4 (of Alexander).
 
 - A: `עַדיָֿםמָשְׁלוֺמִיָּם`
 - B: `מָשְׁלוֺ מִיָּם עַד־יָם`
@@ -638,11 +638,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T142bcf82653b (H7462 רָעָה)
 
-**Az előző szakasz vége:** …H7462. ra
+> **Az előző szakasz vége:** …H7462. ra
 
-**Szakasz:** ⟦HELY⟧ רָעָה verb pasture, tend, graze (Assyrian rê°û, verb pasture, noun ruler, Tel Amarna ru—i (as Canaanism) Wkl^No. 181, 11; Arabic رَدَى, Ethiopic […] Aramaic רְעָא, , all = Biblical Hebrew); —
+> **Szakasz:** ⟦HELY⟧ רָעָה verb pasture, tend, graze (Assyrian rê°û, verb pasture, noun ruler, Tel Amarna ru—i (as Canaanism) Wkl^No. 181, 11; Arabic رَدَى, Ethiopic […] Aramaic רְעָא, , all = Biblical Hebrew); —
 
-**A következő szakasz eleje:** Qal Perfect3masculine singular consecutive וְרָעָה Micah 5:3 +, 1 singular suffix consecutive וּרְעִיתִים Ezek 34:13, 3plural suffix consecutive וְרָעוּם Jer 23:4, etc.; Imperfect3masculine singular י…
+> **A következő szakasz eleje:** Qal Perfect3masculine singular consecutive וְרָעָה Micah 5:3 +, 1 singular suffix consecutive וּרְעִיתִים Ezek 34:13, 3plural suffix consecutive וְרָעוּם Jer 23:4, etc.; Imperfect3masculine singular י…
 
 - A: `I.`
 - B: `'ah I.`
@@ -655,11 +655,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9c7921d87874 (H2761 חֲרַךְ)
 
-**Az előző szakasz vége:** …H2761. charak
+> **Az előző szakasz vége:** …H2761. charak
 
-**Szakasz:** [חֲרַךְ] verb singe (ᵑ7 Syriac; Late Hebrew ⟦HELY⟧ —
+> **Szakasz:** [חֲרַךְ] verb singe (ᵑ7 Syriac; Late Hebrew ⟦HELY⟧ —
 
-**A következő szakasz eleje:** Hithpa`el Perfect3masculine singular הִתְחָרַךְ Dan 3:27 (of hair).…
+> **A következő szakasz eleje:** Hithpa`el Perfect3masculine singular הִתְחָרַךְ Dan 3:27 (of hair).…
 
 - A: `חָרַח);`
 - B: `חָרַךְ);`
@@ -672,11 +672,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tbcb33b72e7cf (H2266 חָבַר)
 
-**Az előző szakasz vége:** …Perfect3masculine singular חִבַּר Exod 36:10; 2masculine singular וְחִבַּרְתָּ֫ 26:6 2t.; Imperfect וַיְחַבֵּר 36:10 2t.; suffix וַיְחַבְּרֵהוּ2Chr 20:36; Infinitive construct לְחַבֵּר Exod 36:18; —
+> **Az előző szakasz vége:** …Perfect3masculine singular חִבַּר Exod 36:10; 2masculine singular וְחִבַּרְתָּ֫ 26:6 2t.; Imperfect וַיְחַבֵּר 36:10 2t.; suffix וַיְחַבְּרֵהוּ2Chr 20:36; Infinitive construct לְחַבֵּר Exod 36:18; —
 
-**Szakasz:** make an ally of unite one with, only ויחברהו ⟦HELY⟧ 20:36 and he united him with himself, followed by Infinitive purpose.
+> **Szakasz:** make an ally of unite one with, only ויחברהו ⟦HELY⟧ 20:36 and he united him with himself, followed by Infinitive purpose.
 
-**A következő szakasz eleje:** 2 unite, join (transitive), only Exodus (P), of tabernacle, object the curtains, followed by accusative + אֶלֿ of thing Exod 26:6; 36:10 (twice in verse); 36:13;. followed by accusative only 26:9; 36:…
+> **A következő szakasz eleje:** 2 unite, join (transitive), only Exodus (P), of tabernacle, object the curtains, followed by accusative + אֶלֿ of thing Exod 26:6; 36:10 (twice in verse); 36:13;. followed by accusative only 26:9; 36:…
 
 - A: `עִמּוֺ 2Chr`
 - B: `עִמּוֺ2Chr`
@@ -689,11 +689,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tac5f5fd02e8a (H1129 בָּנָה)
 
-**Az előző szakasz vége:** …es); Exod 1:11; Num 32:24; Josh 24:13 (all E) Judg 1:26; 18:28 22t. Kings Chronicles + Jer 32:31; Psa 122:3 (passive participle) compare Hab 2:12; of village (חָצֵר) Neh 12:29; see also below rebuild,
+> **Az előző szakasz vége:** …es); Exod 1:11; Num 32:24; Josh 24:13 (all E) Judg 1:26; 18:28 22t. Kings Chronicles + Jer 32:31; Psa 122:3 (passive participle) compare Hab 2:12; of village (חָצֵר) Neh 12:29; see also below rebuild,
 
-**Szakasz:** i. below; (β) house Gen 33:17 (J), elsewhere in Hexateuch only Deut 6:10; 8:12; Deuteronomy 20:25; 22:8; 28:30; also 2Sam 5:11; 1Kin 22:39; 1Chr 14:1; 2Chr 2:2; Prov 24:27; Amos 5:11; Zeph 1:13; Isa 65:21; Jer 35:7, 9 compare Zech 5:11; as sign of security Ezek 28:26; compare 11:3; of luxury Eccl 2:4 compare Jer 22:14; of permanent residence 1Kin 2:36; Jer 29:5, 28; especially of temple 1Kin 3:1; 1 Kings 5:32; 6:2 + often Samuel Kings Chronicles; figurative of wisdom's house Prov 9:1; especially build temple ליהוה etc. 2Sam 7:5, 7; 1Kin 6:1 (= began to build) + 13 t. Chronicles + Isa 66:1; לְשֵׁם י׳ etc. 2Sam 7:13; 1Kin 5:17 8t. Kings; 13 t. Chronicles; לְךָ ⟦HELY⟧ 20:8; לִהְיוֺת שְׁמִי שָׁם 1Kin 8:16; 2Chr 6:5; לָשׂוּם שְׁמִי שָׁם 1Kin 9:3; object chambers, or stories 6:5, 10, court 6:36; Hosea 8:14 perhaps of idol-temples; compare 1Kin 16:32; Psa 78:69 of Yahweh's building his sanctuary, 147:2 Jerusalem, 127:1 a house; also Amos 9:6 his chambers in the heavens; of Solomon's palace 1Kin 7:1-2, 9:1, 10 +; (γ) of a fortress 2Chr 17:12; 27:4 compare of Tyre Zech 9:3 (מָצוֺר); (δ) of wall 1Kin 3:1; Isa 60:10; Ezek 13:10; 2Chr 33:14 (compare 27:3) Neh 4:4; 6:1 +; (ε) gate 2Kin 15:35 2Chr 27:3; (ζ) tower Isa 5:2; 2Chr 26:9-10, 27:4 compare figurative Song 8:9 & passive participle 4:4 (in simile); (η) siege-works against (עַל־) a city Deut 20:20 (מָצוֺר), Eccl 9:14 (מְצוֺדִים), 2Kin 25:1 = Jer 52:4; Ezek 4:2 (all דָּיֵק), & so (without עַל־) 17:17; 21:27; compare בנה עָלַי, absolute Lam 3:5 (in figurative); (θ) altar Gen 22:9; 35:7; Exod 17:15; 20:25; 24:4; Num 23:1, 14, 29 (all E), Gen 26:25; Exod 32:5 (both J), Josh 22:11 6t. Joshua 22 (all P) Judg 6:28 (passive participle) 21:4 6t. Kings Chronicles; often followed by ליהוה etc. Gen 8:20; 12:7-8, 13:18 (all J), Deut 27:5-6, Josh 8:30 (E) Judg 6:24, 26 8t. Samuel Kings Chronicles; (ι) high places (בָּמָה) 1Kin 11:7; 14:23; 2Kin 17:9; 21:3; 23:13; 2Chr 33:3, 19; Jer 7:31; 19:5; 32:35; compare גַּב Ezek 16:24, 31 (both || רָמָה) & רָמָה 16:25; (κ) צִיּוּן 39:15; also (λ) גִּדְרֹת צאֹן Num 32:16 (E); (μ) מיּ֯סַךְ הַשַּׁבָּת 2Kin 16:18.
+> **Szakasz:** i. below; (β) house Gen 33:17 (J), elsewhere in Hexateuch only Deut 6:10; 8:12; Deuteronomy 20:25; 22:8; 28:30; also 2Sam 5:11; 1Kin 22:39; 1Chr 14:1; 2Chr 2:2; Prov 24:27; Amos 5:11; Zeph 1:13; Isa 65:21; Jer 35:7, 9 compare Zech 5:11; as sign of security Ezek 28:26; compare 11:3; of luxury Eccl 2:4 compare Jer 22:14; of permanent residence 1Kin 2:36; Jer 29:5, 28; especially of temple 1Kin 3:1; 1 Kings 5:32; 6:2 + often Samuel Kings Chronicles; figurative of wisdom's house Prov 9:1; especially build temple ליהוה etc. 2Sam 7:5, 7; 1Kin 6:1 (= began to build) + 13 t. Chronicles + Isa 66:1; לְשֵׁם י׳ etc. 2Sam 7:13; 1Kin 5:17 8t. Kings; 13 t. Chronicles; לְךָ ⟦HELY⟧ 20:8; לִהְיוֺת שְׁמִי שָׁם 1Kin 8:16; 2Chr 6:5; לָשׂוּם שְׁמִי שָׁם 1Kin 9:3; object chambers, or stories 6:5, 10, court 6:36; Hosea 8:14 perhaps of idol-temples; compare 1Kin 16:32; Psa 78:69 of Yahweh's building his sanctuary, 147:2 Jerusalem, 127:1 a house; also Amos 9:6 his chambers in the heavens; of Solomon's palace 1Kin 7:1-2, 9:1, 10 +; (γ) of a fortress 2Chr 17:12; 27:4 compare of Tyre Zech 9:3 (מָצוֺר); (δ) of wall 1Kin 3:1; Isa 60:10; Ezek 13:10; 2Chr 33:14 (compare 27:3) Neh 4:4; 6:1 +; (ε) gate 2Kin 15:35 2Chr 27:3; (ζ) tower Isa 5:2; 2Chr 26:9-10, 27:4 compare figurative Song 8:9 & passive participle 4:4 (in simile); (η) siege-works against (עַל־) a city Deut 20:20 (מָצוֺר), Eccl 9:14 (מְצוֺדִים), 2Kin 25:1 = Jer 52:4; Ezek 4:2 (all דָּיֵק), & so (without עַל־) 17:17; 21:27; compare בנה עָלַי, absolute Lam 3:5 (in figurative); (θ) altar Gen 22:9; 35:7; Exod 17:15; 20:25; 24:4; Num 23:1, 14, 29 (all E), Gen 26:25; Exod 32:5 (both J), Josh 22:11 6t. Joshua 22 (all P) Judg 6:28 (passive participle) 21:4 6t. Kings Chronicles; often followed by ליהוה etc. Gen 8:20; 12:7-8, 13:18 (all J), Deut 27:5-6, Josh 8:30 (E) Judg 6:24, 26 8t. Samuel Kings Chronicles; (ι) high places (בָּמָה) 1Kin 11:7; 14:23; 2Kin 17:9; 21:3; 23:13; 2Chr 33:3, 19; Jer 7:31; 19:5; 32:35; compare גַּב Ezek 16:24, 31 (both || רָמָה) & רָמָה 16:25; (κ) צִיּוּן 39:15; also (λ) גִּדְרֹת צאֹן Num 32:16 (E); (μ) מיּ֯סַךְ הַשַּׁבָּת 2Kin 16:18.
 
-**A következő szakasz eleje:** b. with accusative of material Exod 20:25 (E) 1Kin 6:36; 18:32; 15:22 2Chr 16:6; Ezek 27:5; with בְּ of material 1Kin 6:15-16, 15:17; 2Chr 16:6; compare…
+> **A következő szakasz eleje:** b. with accusative of material Exod 20:25 (E) 1Kin 6:36; 18:32; 15:22 2Chr 16:6; Ezek 27:5; with בְּ of material 1Kin 6:15-16, 15:17; 2Chr 16:6; compare…
 
 - A: `לְשִׁמְךָ2Chr`
 - B: `לְשִׁמְךָ 2Chr`
@@ -711,9 +711,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T73a2ab9cb8cb (H7680 שְׂגָא)
 
-**Az előző szakasz vége:** …[שְׂגָא] verb grow great (׳ס ᵑ7, Syriac […]; see Biblical Hebrew שׂגא (Aramaism in Job); —
+> **Az előző szakasz vége:** …[שְׂגָא] verb grow great (׳ס ᵑ7, Syriac […]; see Biblical Hebrew שׂגא (Aramaism in Job); —
 
-**Szakasz:** Imperfect3masculine singular, יִשְׂגֵּא, of injury Ezra 4:22; ⟦HELY⟧ Daniel 3:31; Dan 6:26.
+> **Szakasz:** Imperfect3masculine singular, יִשְׂגֵּא, of injury Ezra 4:22; ⟦HELY⟧ Daniel 3:31; Dan 6:26.
 
 - A: `שְׁלָֽמְכוֺן יִשְׂ׳`
 - B: `׳שְׁלָֽמְכוֺןיִשְׂ`
@@ -728,11 +728,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T82483d027886 (H4238 מַחֲזִיאֹת)
 
-**Az előző szakasz vége:** …H4238. Machazioth
+> **Az előző szakasz vége:** …H4238. Machazioth
 
-**Szakasz:** מַחֲזִיאֹת proper name, masculine (visions) 1Chr 25:4 (but on this compare RS^OTJC 422; ed. 2. 143), = ⟦HELY⟧ 25:30 a Hemanite chief of a course of singers.
+> **Szakasz:** מַחֲזִיאֹת proper name, masculine (visions) 1Chr 25:4 (but on this compare RS^OTJC 422; ed. 2. 143), = ⟦HELY⟧ 25:30 a Hemanite chief of a course of singers.
 
-**A következő szakasz eleje:** II. חזה (√ of following; Arabic […] III., be opposite, front, Lane^537b; see Lg^BN 50 Dr^§ 178, compare Sabean חדֿית preposition opposite DHM in MV).…
+> **A következő szakasz eleje:** II. חזה (√ of following; Arabic […] III., be opposite, front, Lane^537b; see Lg^BN 50 Dr^§ 178, compare Sabean חדֿית preposition opposite DHM in MV).…
 
 - A: `מַהֲזִיאוֺת`
 - B: `מַחֲזִיאוֺת`
@@ -746,11 +746,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T1cc5580fb52e (H3910 לֹט)
 
-**Az előző szakasz vége:** …H3910. lot
+> **Az előző szakasz vége:** …H3910. lot
 
-**Szakasz:** לֹט noun [masculine] myrrh, or 'ladanum' (Greek), an aromatic gum exuded by leaves of cistus-rose, cistus villosus, Tristr^FFP, 235, and especially Nat. Hist. Bib., 458 ff.; Ri^HWB 897, compare Löw^No. 79 Di^Gen 37:25 Now^Archaeology i. 64 (Sabean לדן, SabDenkm^84; Assyrian ladunu (from Damascus) compare Schr^COT 37:25, MBAk. 1881, pp. 413 ff.; Arabic […], whence Greek λήδανον, λάδανον Hdt^iii. 112); — ⟦HELY⟧ 37:25, merchandise of Ishmaelite caravan, compare 43:11, present to Joseph (both J; ᵐ5 στακτή).
+> **Szakasz:** לֹט noun [masculine] myrrh, or 'ladanum' (Greek), an aromatic gum exuded by leaves of cistus-rose, cistus villosus, Tristr^FFP, 235, and especially Nat. Hist. Bib., 458 ff.; Ri^HWB 897, compare Löw^No. 79 Di^Gen 37:25 Now^Archaeology i. 64 (Sabean לדן, SabDenkm^84; Assyrian ladunu (from Damascus) compare Schr^COT 37:25, MBAk. 1881, pp. 413 ff.; Arabic […], whence Greek λήδανον, λάδανον Hdt^iii. 112); — ⟦HELY⟧ 37:25, merchandise of Ishmaelite caravan, compare 43:11, present to Joseph (both J; ᵐ5 στακτή).
 
-**A következő szakasz eleje:** לטא (√ of following; meaning unknown).…
+> **A következő szakasz eleje:** לטא (√ of following; meaning unknown).…
 
 - A: `נְכֹאת וּצְרִי וָלֹט`
 - B: `נְכאֹת וָלֹט וּצְרִי`
@@ -764,9 +764,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T569ab3eeac31 (H4283 מׇחֳרָת)
 
-**Az előző szakasz vége:** …H4283. mochorath
+> **Az előző szakasz vége:** …H4283. mochorath
 
-**Szakasz:** or mochoratham מָחֳרָת noun feminine the morrow (the day following a past day) — absolute מ׳ Gen 19:34 +, construct מָחֳרַת Lev 23:11 +; — the morrow, Num 11:32 וְכֹל יוֺם הַמָּחֳרָת; מִמָּחֳרָת = on the morrow, so וַיְהִי מִמָּחֳרָת, Gen 19:34; Exod 18:13; 32:30; Numbers 17:23; Judg 9:42; 21:4; 1Sam 11:11; 18:10; 31:8 (= 1Chr 10:8) 2Kin 8:15; Jer 20:3; (וַיַּשְׁכִּימוּ) וַיַּשְׁכֵּם מִמָּחֳרָת, Exod 32:6; Judg 6:38; 1Sam 5:3-4, Exod 9:6 ממ הזה ׳הדבר י׳ ויעשׂ את, Num 17:6; Josh 5:12; 2Sam 11:12b: מִמָּחֳרַת הַשַּׁבָּת on the morrow of (= after) the sabbath, Lev 23:11, 15, 16, ממ׳ הַפֶּסַח Num 33:3; Josh 5:11, ⟦HELY⟧ (ᵑ0 falsely מִמָּחֳרָת) 1Sam 20:27; of the morrow after a day specified in a law, Lev 19:6 בְּיוֺם זִבְחֲכֶם יֵאָכֵּל וּמִמָּחֳרָת, 7:16. Twice (late) with לְ, Jonah 4:7 לַמָּחֳרָת on the morrow, 1Chr 29:21 לְמָחֳרַת הַיּוֺם הַהוּא. — 1Sam 30:17 strangely וַיַּכֵּם דָּוִד מֵהַנֶּשֶׁף וְעַד־הָעֶרֶב לְמָחֳרָתָם from the dawn to the evening of their following day (We Bu לְהַחֲרִימָם).
+> **Szakasz:** or mochoratham מָחֳרָת noun feminine the morrow (the day following a past day) — absolute מ׳ Gen 19:34 +, construct מָחֳרַת Lev 23:11 +; — the morrow, Num 11:32 וְכֹל יוֺם הַמָּחֳרָת; מִמָּחֳרָת = on the morrow, so וַיְהִי מִמָּחֳרָת, Gen 19:34; Exod 18:13; 32:30; Numbers 17:23; Judg 9:42; 21:4; 1Sam 11:11; 18:10; 31:8 (= 1Chr 10:8) 2Kin 8:15; Jer 20:3; (וַיַּשְׁכִּימוּ) וַיַּשְׁכֵּם מִמָּחֳרָת, Exod 32:6; Judg 6:38; 1Sam 5:3-4, Exod 9:6 ממ הזה ׳הדבר י׳ ויעשׂ את, Num 17:6; Josh 5:12; 2Sam 11:12b: מִמָּחֳרַת הַשַּׁבָּת on the morrow of (= after) the sabbath, Lev 23:11, 15, 16, ממ׳ הַפֶּסַח Num 33:3; Josh 5:11, ⟦HELY⟧ (ᵑ0 falsely מִמָּחֳרָת) 1Sam 20:27; of the morrow after a day specified in a law, Lev 19:6 בְּיוֺם זִבְחֲכֶם יֵאָכֵּל וּמִמָּחֳרָת, 7:16. Twice (late) with לְ, Jonah 4:7 לַמָּחֳרָת on the morrow, 1Chr 29:21 לְמָחֳרַת הַיּוֺם הַהוּא. — 1Sam 30:17 strangely וַיַּכֵּם דָּוִד מֵהַנֶּשֶׁף וְעַד־הָעֶרֶב לְמָחֳרָתָם from the dawn to the evening of their following day (We Bu לְהַחֲרִימָם).
 
 - A: `הַשֵּׁנִי מִמָּחֳרַת [ᵐ5 בַּיּוֺם] הַחֹדֶשׁ`
 - B: `מִמָּחֳרַת הַחֹדֶשׁ [ᵐ5 בַּיּוֺם] הַשֵּׁנִי`
@@ -784,9 +784,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td1c07fb71ce3 (H1661 גַּת)
 
-**Az előző szakasz vége:** …H1661. Gath
+> **Az előző szakasz vége:** …H1661. Gath
 
-**Szakasz:** II. גַּת proper name, of a location (wine-press) — Philistine city ᵐ5 Γεθ, ᵑ9 Geth, Jos^Ant. vi. 12, 2 etc., Γιττα (ed. Niese), exact site unknown (see GASm^Geog. 194 ff.), named with Gaza and Ashdod Josh 11:22 as home of remaining `Anakim; named with Ashdod, Gaza, Ashkelon and `Ekron 1Sam 6:17; with Ashkelon 1:20; with Ashkelon, ⟦HELY⟧ and Ashdod 2Chr 26:6; מֵעֶקְרוֺן וְעַד־גַּת 1Sam 7:14, compare 17:52b and also 17:52a (read גַּת for ᵐ5 גַּיְא We Dr); called גַּת פְּלִשְׁתִּים Amos 6:2; built up by Rehoboam, according to 2Chr 11:8; taken by Hazael 2Kin 12:18; also 1Sam 5:8; 17:4, 23 (of Goliath), compare 2Sam 21:20, 22 = 1Chr 20:6, 8; 1Sam 21:11; 21:13; 27:2-3, 4, 11; 2Sam 15:18; 1Kin 2:39 (twice in verse); 2:40-41, Psa 56:1; Micah 1:10, 14; 1Chr 7:21; 8:13, also 18:1 (but || מֶתֶג אַמָּה 2Sam 8:1; on change of this into reading in Chronicles see We); with ה locative, גַּ֫תָּה 1Kin 2:40.
+> **Szakasz:** II. גַּת proper name, of a location (wine-press) — Philistine city ᵐ5 Γεθ, ᵑ9 Geth, Jos^Ant. vi. 12, 2 etc., Γιττα (ed. Niese), exact site unknown (see GASm^Geog. 194 ff.), named with Gaza and Ashdod Josh 11:22 as home of remaining `Anakim; named with Ashdod, Gaza, Ashkelon and `Ekron 1Sam 6:17; with Ashkelon 1:20; with Ashkelon, ⟦HELY⟧ and Ashdod 2Chr 26:6; מֵעֶקְרוֺן וְעַד־גַּת 1Sam 7:14, compare 17:52b and also 17:52a (read גַּת for ᵐ5 גַּיְא We Dr); called גַּת פְּלִשְׁתִּים Amos 6:2; built up by Rehoboam, according to 2Chr 11:8; taken by Hazael 2Kin 12:18; also 1Sam 5:8; 17:4, 23 (of Goliath), compare 2Sam 21:20, 22 = 1Chr 20:6, 8; 1Sam 21:11; 21:13; 27:2-3, 4, 11; 2Sam 15:18; 1Kin 2:39 (twice in verse); 2:40-41, Psa 56:1; Micah 1:10, 14; 1Chr 7:21; 8:13, also 18:1 (but || מֶתֶג אַמָּה 2Sam 8:1; on change of this into reading in Chronicles see We); with ה locative, גַּ֫תָּה 1Kin 2:40.
 
 - A: `yabne`
 - B: `Yabne`
@@ -803,11 +803,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4cd35f35b22e (H3519 כָּבוֹד)
 
-**Az előző szakasz vége:** …of men, due to a father Mal 1:6; honour done to David by Nathan's prophecy 1Chr 17:18; עשׂה כ׳ לְ2Chr 32:33 do honour to; נתן כ׳ לְ Prov 26:8; || ישׁע Psa 62:8.
+> **Az előző szakasz vége:** …of men, due to a father Mal 1:6; honour done to David by Nathan's prophecy 1Chr 17:18; עשׂה כ׳ לְ2Chr 32:33 do honour to; נתן כ׳ לְ Prov 26:8; || ישׁע Psa 62:8.
 
-**Szakasz:** of God, כְּבוֺדִי the honour due to me (Yahweh) Isa 42:8; 43:7; 48:11 ⟦HELY⟧ Psa 79:9; נתן כ׳ לְ 1Sam 6:5; Jer 13:16; Mal 2:2; Psa 115:1; שׂים כ׳ לְ Josh 7:19 (J), Isa 42:12; שׂים כ׳ תהלתוֺ Psa 66:2; יהב כ׳ ועז לְ 29:1; 96:7 = 1Chr 16:28; יהב כ׳ שְׁמוֺ לְ Psa 29:2; 96:8 = 1Chr 16:29; זמּר כ׳ שְׁמוֺ Psa 66:2; ספּר כבודו בגוים 96:3 = 1Chr 16:24; כ׳ מלכותך אמר Psa 145:11; נתן כבודי בגוים Ezek 39:21; אֹמֵר כָּבוֺד Psa 29:9 say Glory; יִעְלְזוּ בְּכ׳ exult with (ascriptions of) glory 149:5.
+> **Szakasz:** of God, כְּבוֺדִי the honour due to me (Yahweh) Isa 42:8; 43:7; 48:11 ⟦HELY⟧ Psa 79:9; נתן כ׳ לְ 1Sam 6:5; Jer 13:16; Mal 2:2; Psa 115:1; שׂים כ׳ לְ Josh 7:19 (J), Isa 42:12; שׂים כ׳ תהלתוֺ Psa 66:2; יהב כ׳ ועז לְ 29:1; 96:7 = 1Chr 16:28; יהב כ׳ שְׁמוֺ לְ Psa 29:2; 96:8 = 1Chr 16:29; זמּר כ׳ שְׁמוֺ Psa 66:2; ספּר כבודו בגוים 96:3 = 1Chr 16:24; כ׳ מלכותך אמר Psa 145:11; נתן כבודי בגוים Ezek 39:21; אֹמֵר כָּבוֺד Psa 29:9 say Glory; יִעְלְזוּ בְּכ׳ exult with (ascriptions of) glory 149:5.
 
-**A következő szakasz eleje:** 7 glory as the object of honour, reverence and glorifying, כְּבוֺדִי Psa 3:4 my glory (the one whom I glorify); כְּבוֺדָם 106:20 their glory; כְּבוֺדוֺ Jer 2:11.…
+> **A következő szakasz eleje:** 7 glory as the object of honour, reverence and glorifying, כְּבוֺדִי Psa 3:4 my glory (the one whom I glorify); כְּבוֺדָם 106:20 their glory; כְּבוֺדוֺ Jer 2:11.…
 
 - A: `כ׳ שְׁמֶ֑ךָ`
 - B: `׳כ שְׁמֶ֑ךָ`
@@ -825,9 +825,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2e650c71930b (H8371 שָׁתַת)
 
-**Az előző szakasz vége:** …[שָׁתַת] verb set, appoint (poetry) (|| form of שׁית Ges^§ 67ee); —
+> **Az előző szakasz vége:** …[שָׁתַת] verb set, appoint (poetry) (|| form of שׁית Ges^§ 67ee); —
 
-**Szakasz:** Perfect3plural כַּצֹּאן לִשְׁאוֺל שַׁתּוּ Psa 49:15 they have been appointed (literally they have appointed them, indefinite subject) like a flock for Sheʾôl, but Gr reads שָׁ֫חוּ (שׁוח), Bae^3יֵחַתּוּ (נחת); שַׁתּוּ בַשָּׁמַים פִּיהֶם 73:9 (|| ⟦HELY⟧
+> **Szakasz:** Perfect3plural כַּצֹּאן לִשְׁאוֺל שַׁתּוּ Psa 49:15 they have been appointed (literally they have appointed them, indefinite subject) like a flock for Sheʾôl, but Gr reads שָׁ֫חוּ (שׁוח), Bae^3יֵחַתּוּ (נחת); שַׁתּוּ בַשָּׁמַים פִּיהֶם 73:9 (|| ⟦HELY⟧
 
 - A: `בָּאָרֶץ תִּהֲלַח וּלְשׁוֺנָם)`
 - B: `וּלְשׁוֺנָם תִּהֲלַךְ בָּאָרֶץ)`
@@ -840,11 +840,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T032686c86b4c (H3384 יָרָה)
 
-**Az előző szakasz vége:** …√ √ ירה: I. = throw, compare modern Arabic warra; II. Hiph`il = moisten, compare רוה; III. Hiph`il = teach, compare ראה, Arabic […]; but evidence for this division hardly sufficient) —
+> **Az előző szakasz vége:** …√ √ ירה: I. = throw, compare modern Arabic warra; II. Hiph`il = moisten, compare רוה; III. Hiph`il = teach, compare ראה, Arabic […]; but evidence for this division hardly sufficient) —
 
-**Szakasz:** Perfect יר׳ Exod 15:4 3t.; 1 singular יָרִיתִי Gen 31:51; Josh 18:6; Imperfect1plural suffix וַנִּירָם Num 21:30 (SS after וְנִינָם ᵐ5, see Ges^§ 76 (2) e); Imperative יְרֵה 2Kin 13:17; Infinitive absolute יָרֹה Exod 19:13 construct לִיר(וֺ)ת Psa 11:2; 64:5; Participle יֹרֶה Prov 26:18; plural יוֺרִים 1Chr 10:3; ⟦HELY⟧ 35:23; —
+> **Szakasz:** Perfect יר׳ Exod 15:4 3t.; 1 singular יָרִיתִי Gen 31:51; Josh 18:6; Imperfect1plural suffix וַנִּירָם Num 21:30 (SS after וְנִינָם ᵐ5, see Ges^§ 76 (2) e); Imperative יְרֵה 2Kin 13:17; Infinitive absolute יָרֹה Exod 19:13 construct לִיר(וֺ)ת Psa 11:2; 64:5; Participle יֹרֶה Prov 26:18; plural יוֺרִים 1Chr 10:3; ⟦HELY⟧ 35:23; —
 
-**A következő szakasz eleje:** 1 throw, cast, with accusative: cast lots Josh 18:6 (E); army into (בְּ) the sea Exod 15:4 (song).…
+> **A következő szakasz eleje:** 1 throw, cast, with accusative: cast lots Josh 18:6 (E); army into (בְּ) the sea Exod 15:4 (song).…
 
 - A: `יֹרִים2Chr`
 - B: `יֹרִים 2Chr`
@@ -862,11 +862,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tea0f1b870a33 (H8266 שָׁקַר)
 
-**Az előző szakasz vége:** …[שָׁקַר] verb denominative do or deal falsely; —
+> **Az előző szakasz vége:** …[שָׁקַר] verb denominative do or deal falsely; —
 
-**Szakasz:** Imperfect2masculine singular; תִּשְׁקֹר Gen 21:23 thou wilt not do falsely to me ⟦HELY⟧
+> **Szakasz:** Imperfect2masculine singular; תִּשְׁקֹר Gen 21:23 thou wilt not do falsely to me ⟦HELY⟧
 
-**A következő szakasz eleje:** Pi`el Perfect1plural שִׁקַּ֫רְ נוּ Psa 44:18; Imperfect3masculine singular יְשַׁקֵּר 1Sam 15:29; 3masculine plural יְשַׁקֵּ֑רוּ Isa 63:8, etc; — deal falsely 1Sam 15:29; Isa 63:8, with ב person Lev 19:11…
+> **A következő szakasz eleje:** Pi`el Perfect1plural שִׁקַּ֫רְ נוּ Psa 44:18; Imperfect3masculine singular יְשַׁקֵּר 1Sam 15:29; 3masculine plural יְשַׁקֵּ֑רוּ Isa 63:8, etc; — deal falsely 1Sam 15:29; Isa 63:8, with ב person Lev 19:11…
 
 - A: `(לִי).`
 - B: `(׳לִ).`
@@ -879,11 +879,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td4f9cfd80ff8 (H7139 קָרַח)
 
-**Az előző szakasz vége:** …Perfect3plural consecutive קָרְחָה אֵלַיִח וְהִקְרִיחוּ Ezek 27:31 and they shall make a baldness (compare
+> **Az előző szakasz vége:** …Perfect3plural consecutive קָרְחָה אֵלַיִח וְהִקְרִיחוּ Ezek 27:31 and they shall make a baldness (compare
 
-**Szakasz:** ⟦HELY⟧ for thee.
+> **Szakasz:** ⟦HELY⟧ for thee.
 
-**A következő szakasz eleje:** Hoph`al Participle כָּל־ראִשׁ מֻקְרָח Ezek 29:18 every head made bald (by carrying load).…
+> **A következő szakasz eleje:** Hoph`al Participle כָּל־ראִשׁ מֻקְרָח Ezek 29:18 every head made bald (by carrying load).…
 
 - A: `Qal)`
 - B: `Qal>)`
@@ -896,11 +896,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9de57a4d7a78 (H8354 שָׁתָה)
 
-**Az előző szakasz vége:** …I. שָׁתָה verb drink (Late Hebrew id.; Assyrian šatû, Ethiopic ሰትየ Old Aramaic שתה, Aramaic אִשְׁתִּי שְׁתָא,, [], ; Sabean שתי DHM^ZMG xxxvii (1883), 403 Hom^Chr 124); —
+> **Az előző szakasz vége:** …I. שָׁתָה verb drink (Late Hebrew id.; Assyrian šatû, Ethiopic ሰትየ Old Aramaic שתה, Aramaic אִשְׁתִּי שְׁתָא,, [], ; Sabean שתי DHM^ZMG xxxvii (1883), 403 Hom^Chr 124); —
 
-**Szakasz:** Perfect3masculine singular שׁ׳ Exod 34:28 +, 1 singular שָׁתִ֫יתִי 1Sam 1:15 +, etc.; Imperfect3masculine singular יִשְׁתֶּה Gen 44:5 +, וַיִּשְׁתֶּה 1Kin 19:8, usually וַיֵּשְׁתְּ Gen 9:21+; jussive וְיֵשְׁתְּ 1Kin 13:18; 3feminine singular וַתֵּשְׁתְּ Num 20:11; 2masculine singular with apocope תֵּשְׁתְּ Judg 13:14 +, וַתֵּשְׁתְּ 1Kin 13:22; 1singular וָאֵשְׁתְּ Gen 24:46; 3masculine plural יִשְׁתָּי֑וּן Psa 78:44, etc.; Imperative masculine singular שְׁתֵה Gen 24:14 +, etc.; Infinitive absolute שָׁתֹה Isa 21:5; Jer 49:12 (in 1Sam 1:9 after preposition, anomalous, Ges^§ 113e, omitted by ᵐ5 Th We Dr and modern), שָׁתוֺ Jer 25:28 +, שָׁתוֺת Isa 22:13 (Ges^§ 75n); construct שְׁתוֺ Prov 31:4, שְׁתוֺת Jer 35:8, 14, ⟦HELY⟧ Gen 24:19 +, suffix שְׁתוֺתוֺ 1Kin 13:33, לִשְׁתּוֺתָהּ Isa 51:22 etc.; Participle active שֹׁתֶה 29:8 +, feminine שֹׁתָה Job 6:4, etc.; —
+> **Szakasz:** Perfect3masculine singular שׁ׳ Exod 34:28 +, 1 singular שָׁתִ֫יתִי 1Sam 1:15 +, etc.; Imperfect3masculine singular יִשְׁתֶּה Gen 44:5 +, וַיִּשְׁתֶּה 1Kin 19:8, usually וַיֵּשְׁתְּ Gen 9:21+; jussive וְיֵשְׁתְּ 1Kin 13:18; 3feminine singular וַתֵּשְׁתְּ Num 20:11; 2masculine singular with apocope תֵּשְׁתְּ Judg 13:14 +, וַתֵּשְׁתְּ 1Kin 13:22; 1singular וָאֵשְׁתְּ Gen 24:46; 3masculine plural יִשְׁתָּי֑וּן Psa 78:44, etc.; Imperative masculine singular שְׁתֵה Gen 24:14 +, etc.; Infinitive absolute שָׁתֹה Isa 21:5; Jer 49:12 (in 1Sam 1:9 after preposition, anomalous, Ges^§ 113e, omitted by ᵐ5 Th We Dr and modern), שָׁתוֺ Jer 25:28 +, שָׁתוֺת Isa 22:13 (Ges^§ 75n); construct שְׁתוֺ Prov 31:4, שְׁתוֺת Jer 35:8, 14, ⟦HELY⟧ Gen 24:19 +, suffix שְׁתוֺתוֺ 1Kin 13:33, לִשְׁתּוֺתָהּ Isa 51:22 etc.; Participle active שֹׁתֶה 29:8 +, feminine שֹׁתָה Job 6:4, etc.; —
 
-**A következő szakasz eleje:** 1. a. of man: drink, water, wine, etc., Exod 34:28 (JE), compare 15:24 (J), 1Sam 30:12; Amos 2:8; 4:8; 5:11; Isa 5:22; 62:8-9, Prov 31:4; Judg 13:4, 7, 14 + often (2 t. J E; 6 t. D); by measure (short…
+> **A következő szakasz eleje:** 1. a. of man: drink, water, wine, etc., Exod 34:28 (JE), compare 15:24 (J), 1Sam 30:12; Amos 2:8; 4:8; 5:11; Isa 5:22; 62:8-9, Prov 31:4; Judg 13:4, 7, 14 + often (2 t. J E; 6 t. D); by measure (short…
 
 - A: `לִשְׁתֹּת`
 - B: `לִשְׁתּתֹ`
@@ -918,11 +918,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7c87eea7d7a0 (H0834 אֲשֶׁר)
 
-**Az előző szakasz vége:** …h 27:8; מֵאֲשֶׁר Judg 16:30; 2Sam 18:18 than those whom; Lev 27:24 לַאֲשֶׁר קָנָהוּ מֵאִתּוֺ to him from whom he bought it, Num 5:7; Isa 24:2 כַּאֲשֶׁר נשֶׁא בוֺ like him against whom there is a creditor.
+> **Az előző szakasz vége:** …h 27:8; מֵאֲשֶׁר Judg 16:30; 2Sam 18:18 than those whom; Lev 27:24 לַאֲשֶׁר קָנָהוּ מֵאִתּוֺ to him from whom he bought it, Num 5:7; Isa 24:2 כַּאֲשֶׁר נשֶׁא בוֺ like him against whom there is a creditor.
 
-**Szakasz:** instances of אֲשֶׁר followed by a pronominal affix, or by מִשָּׁם שָֽׁמָּה, שָׁם,, are so common that the examples cited above will be sufficient. Very rarely there occurs the anomalous construction עִם אֲשֶׁר Gen 31:32 for אֲשֶׁר עִמּוֺ (see 44:9), בַּאֲשֶׁר Isa 47:12 for לַאֲשֶׁר בָּהֶם, אֲשֶׁר for אֲשֶׁרלָ֗֗֗הֶם Ezek 23:40: Psa 119:49 see under ⟦HELY⟧ It is followed by the pronoun in the nominative, in the following cases: — (a) immediately, mostly before an adjective or participle, Gen 9:3 all moving things אֲשֶׁר הוּא־חַי which are living, Lev 11:26; Num 9:13; 14:8, 27; 35:31; Deut 20:20; 1Sam 10:19 (see Dr) 2Kin 25:19 (|| Jer 52:25 היה) 27:9; Ezek 43:19; Hag 1:9; Ruth 4:15; Neh 2:18; Eccl 7:26; before a verb 2Kin 22:13 (omitted 2Chr 34:21). (b) in a negative sentence, at the end: Gen 7:2; 17:12; Num 17:5; Deut 17:15 אֲשֶׁר לֹא אָחִיךָ הוּא who is not thy brother, 20:15; Judg 19:12; 1Kin 8:41 || 9:20 ||. N.B. Psa 16:3 אֲשֶׁר בָּאָרֶץ הֵ֑מָּה is an unparalleled expression for 'who are in the land'; read אֲשֶׁר בָּאָ֑רֶץ הֵמָּה אַדִּירֵי וג׳ 'the saints that are in the land, they (המה) are the nobles, in whom,' etc.
+> **Szakasz:** instances of אֲשֶׁר followed by a pronominal affix, or by מִשָּׁם שָֽׁמָּה, שָׁם,, are so common that the examples cited above will be sufficient. Very rarely there occurs the anomalous construction עִם אֲשֶׁר Gen 31:32 for אֲשֶׁר עִמּוֺ (see 44:9), בַּאֲשֶׁר Isa 47:12 for לַאֲשֶׁר בָּהֶם, אֲשֶׁר for אֲשֶׁרלָ֗֗֗הֶם Ezek 23:40: Psa 119:49 see under ⟦HELY⟧ It is followed by the pronoun in the nominative, in the following cases: — (a) immediately, mostly before an adjective or participle, Gen 9:3 all moving things אֲשֶׁר הוּא־חַי which are living, Lev 11:26; Num 9:13; 14:8, 27; 35:31; Deut 20:20; 1Sam 10:19 (see Dr) 2Kin 25:19 (|| Jer 52:25 היה) 27:9; Ezek 43:19; Hag 1:9; Ruth 4:15; Neh 2:18; Eccl 7:26; before a verb 2Kin 22:13 (omitted 2Chr 34:21). (b) in a negative sentence, at the end: Gen 7:2; 17:12; Num 17:5; Deut 17:15 אֲשֶׁר לֹא אָחִיךָ הוּא who is not thy brother, 20:15; Judg 19:12; 1Kin 8:41 || 9:20 ||. N.B. Psa 16:3 אֲשֶׁר בָּאָרֶץ הֵ֑מָּה is an unparalleled expression for 'who are in the land'; read אֲשֶׁר בָּאָ֑רֶץ הֵמָּה אַדִּירֵי וג׳ 'the saints that are in the land, they (המה) are the nobles, in whom,' etc.
 
-**A következő szakasz eleje:** 3 sometimes (though rarely) the defining adjunct is a pronoun of 1 or 2 person as well as of 3 person. In such cases it is strictly to be rendered I who . . ., thou who, etc.; Hosea 14:4 אֲשֶׁר־בְּךָ י…
+> **A következő szakasz eleje:** 3 sometimes (though rarely) the defining adjunct is a pronoun of 1 or 2 person as well as of 3 person. In such cases it is strictly to be rendered I who . . ., thou who, etc.; Hosea 14:4 אֲשֶׁר־בְּךָ י…
 
 - A: `אשׁר על.`
 - B: `על אשׁר.`
@@ -938,11 +938,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td29a27617d43 (H4125 מוֹאָבִי)
 
-**Az előző szakasz vége:** …H4125. Moabi
+> **Az előző szakasz vége:** …H4125. Moabi
 
-**Szakasz:** or Moabiyyah מוֺאֲבִיָּה מ֥וֺאָבִי, adjective, of a people Moabitish; — מ׳ Deut 23:4 2t., מֹאָבִי Ezra 9:1; plural מֹאָבִים Deut 2:11; ׳מוֺאָב 2:29; feminine singular מוֺאֲבִיָּה Ruth 1:22 4t.; ׳מֹאֲב 4:10; ⟦HELY⟧ 24:26; feminine plural מוֺאֲבִיּוֺת 1Kin 11:1; Neh 13:23; מֹאֲב׳ Ruth 1:4: — masculine = a Moabite Deut 23:4; Neh 13:1; הַמ׳ = the Moabite 1Chr 11:46; collective = the Moabites Ezra 9:1, so plural Deut 2:11, 29; feminine plural as adjective נָשִׁים מ׳ Ruth 1:4; as substantive, 1Kin 11:1; Neh 13:23; feminine singular as adjective 2Chr 24:26; especially רוּת הַמ׳ Ruth 1:22; 2:2, 21; 4:5, 10; מ׳ as noun feminine singular 2:6.
+> **Szakasz:** or Moabiyyah מוֺאֲבִיָּה מ֥וֺאָבִי, adjective, of a people Moabitish; — מ׳ Deut 23:4 2t., מֹאָבִי Ezra 9:1; plural מֹאָבִים Deut 2:11; ׳מוֺאָב 2:29; feminine singular מוֺאֲבִיָּה Ruth 1:22 4t.; ׳מֹאֲב 4:10; ⟦HELY⟧ 24:26; feminine plural מוֺאֲבִיּוֺת 1Kin 11:1; Neh 13:23; מֹאֲב׳ Ruth 1:4: — masculine = a Moabite Deut 23:4; Neh 13:1; הַמ׳ = the Moabite 1Chr 11:46; collective = the Moabites Ezra 9:1, so plural Deut 2:11, 29; feminine plural as adjective נָשִׁים מ׳ Ruth 1:4; as substantive, 1Kin 11:1; Neh 13:23; feminine singular as adjective 2Chr 24:26; especially רוּת הַמ׳ Ruth 1:22; 2:2, 21; 4:5, 10; מ׳ as noun feminine singular 2:6.
 
-**A következő szakasz eleje:** מוֺאל see מול.…
+> **A következő szakasz eleje:** מוֺאל see מול.…
 
 - A: `מוֺאָבִית 2Chr`
 - B: `מוֺאָבִית2Chr`
@@ -960,11 +960,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tdadde3223e67 (H6203 עֹ֫רֶף)
 
-**Az előző szakasz vége:** …עֹ֫רֶף noun masculine^Deut 31:27 back of neck, neck; — ע׳ absolute Josh 7:12 +; construct Gen 49:8 +; suffix עָרְפִּי Job 16:12, עָרְפְּךָ Deut 31:27, etc.; —
+> **Az előző szakasz vége:** …עֹ֫רֶף noun masculine^Deut 31:27 back of neck, neck; — ע׳ absolute Josh 7:12 +; construct Gen 49:8 +; suffix עָרְפִּי Job 16:12, עָרְפְּךָ Deut 31:27, etc.; —
 
-**Szakasz:** back of neck of fleeing foe יָֽדְךָ בְּע׳ ⟦HELY⟧ Gen 49:8 (poem in J), compare וְאָחַז בְּעָרְפִּי Job 16:12 (figurative); Exod 23:27 (E), Psa 18:41 = 2Sam 22:41; turn (הָפַךְ, פָּנָה) one's back before (לִפְנֵי) a foe Josh 7:8, 12 (JE), absolute Jer 48:39; figurative of apostasy ע׳ פָּנָה אֶל 2:27; 32:33 (opposed to פָּנָה פָנִים) absolute וַיִּתְּנּוּ ע׳2Chr 29:6; of י׳s disfavour ע׳ וְלֹא פָנִים אֶרְאֵם Jer 18:17 with the back and not the face will I look at them.
+> **Szakasz:** back of neck of fleeing foe יָֽדְךָ בְּע׳ ⟦HELY⟧ Gen 49:8 (poem in J), compare וְאָחַז בְּעָרְפִּי Job 16:12 (figurative); Exod 23:27 (E), Psa 18:41 = 2Sam 22:41; turn (הָפַךְ, פָּנָה) one's back before (לִפְנֵי) a foe Josh 7:8, 12 (JE), absolute Jer 48:39; figurative of apostasy ע׳ פָּנָה אֶל 2:27; 32:33 (opposed to פָּנָה פָנִים) absolute וַיִּתְּנּוּ ע׳2Chr 29:6; of י׳s disfavour ע׳ וְלֹא פָנִים אֶרְאֵם Jer 18:17 with the back and not the face will I look at them.
 
-**A következő szakasz eleje:** 2 figurative in ׳קְשֵׁהעֿ stiff of neck, i.e. obstinate, of Israel Exod 32:8; 33:3, 5; 34:9 (all J E), Deut 9:6, 13; עָרְפְּךָ הַקָּשֶׁה 31:27; with verb הִקְשָׁה ע׳ i.e. be obstinate, intractable 10:16;…
+> **A következő szakasz eleje:** 2 figurative in ׳קְשֵׁהעֿ stiff of neck, i.e. obstinate, of Israel Exod 32:8; 33:3, 5; 34:9 (all J E), Deut 9:6, 13; עָרְפְּךָ הַקָּשֶׁה 31:27; with verb הִקְשָׁה ע׳ i.e. be obstinate, intractable 10:16;…
 
 - A: `וגו׳`
 - B: `׳וגו`
@@ -981,11 +981,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Te4de77c53a7e (H6186 עָרַךְ)
 
-**Az előző szakasz vége:** …able (i.e. dishes in order upon it), שֻׁלְחָן Isa 21:5; Prov 9:2 (figurative of wisdom), Ezek 23:41 (of Jerusalem in figure); Psa 23:5; 78:19 (figurative; subject God); in idolatrous worship Isa 65:11.
+> **Az előző szakasz vége:** …able (i.e. dishes in order upon it), שֻׁלְחָן Isa 21:5; Prov 9:2 (figurative of wisdom), Ezek 23:41 (of Jerusalem in figure); Psa 23:5; 78:19 (figurative; subject God); in idolatrous worship Isa 65:11.
 
-**Szakasz:** arrange a battle, i.e. draw up in battle order, מִלְחָמָה Judg 20:22; 1Sam 17:8; 2Sam 10:8> = 1Chr 19:9; 12:37 (van d. H. v.12:36), 2Chr 14:9, עֹרְכֵי מִלְחָמָה 1Chr 12:34; 12:36 (van d. H. v.12:33; v.12:35); עֱרוּךְ מ׳ Joel 2:5; + אֵת with, i.e. against Judg 20:20; Gen 14:8, ⟦HELY⟧ 13:3; + לִקְרַאת 1Sam 17:2; 1Chr 19:17 b; ע׳ לִקְרַאת מַעֲרָכָה 1Sam 17:21; עָרוּךְ כְּאִישׁ לַמִּלְחָמָה Jer 6:23; 50:42; object omitted Judg 20:22-23, + לִקְרַאת 1Sam 4:2; 2Sam 10:9-10, = 1Chr 19:10-11, 2Sam 10:17; + אֶל against Judg 20:30; Jer 50:14; 1Chr 19:17 a, לְ against Jer 50:9>; — Job 6:4 read יַעַכְרוּנִי Di Bu Du.
+> **Szakasz:** arrange a battle, i.e. draw up in battle order, מִלְחָמָה Judg 20:22; 1Sam 17:8; 2Sam 10:8> = 1Chr 19:9; 12:37 (van d. H. v.12:36), 2Chr 14:9, עֹרְכֵי מִלְחָמָה 1Chr 12:34; 12:36 (van d. H. v.12:33; v.12:35); עֱרוּךְ מ׳ Joel 2:5; + אֵת with, i.e. against Judg 20:20; Gen 14:8, ⟦HELY⟧ 13:3; + לִקְרַאת 1Sam 17:2; 1Chr 19:17 b; ע׳ לִקְרַאת מַעֲרָכָה 1Sam 17:21; עָרוּךְ כְּאִישׁ לַמִּלְחָמָה Jer 6:23; 50:42; object omitted Judg 20:22-23, + לִקְרַאת 1Sam 4:2; 2Sam 10:9-10, = 1Chr 19:10-11, 2Sam 10:17; + אֶל against Judg 20:30; Jer 50:14; 1Chr 19:17 a, לְ against Jer 50:9>; — Job 6:4 read יַעַכְרוּנִי Di Bu Du.
 
-**A következő szakasz eleje:** e. arrange weapons of army in order for battle Jer 46:3; 1Chr 12:9 (van d. H. v.12:8).…
+> **A következő szakasz eleje:** e. arrange weapons of army in order for battle Jer 46:3; 1Chr 12:9 (van d. H. v.12:8).…
 
 - A: `עִם 2Chr`
 - B: `עִם2Chr`
@@ -1003,11 +1003,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td7f6a7817e89 (H7626 שֵׁ֫בֶט)
 
-**Az előző szakasz vége:** …3, p. 641:b), especially
+> **Az előző szakasz vége:** …3, p. 641:b), especially
 
-**Szakasz:** of (12) tribes of Israel, Gen 49:16, 28 (poem in J), Deut 33:5 (poem), Exod 24:4 (E), + often [J E 13 t., D 28 t. (מַטֶּה J E D), P 9 t. (compare Gray^Num 4:18; מ׳ 150 t. + in P); Judges 15 t. (never ⟦HELY⟧ Samuel 14 t. (never ׳מ), Kings 13 t,. (מ׳ 2 t.), Chronicles 15 t. (מ׳ 23 t.), Psalms, 7 t. (never ׳מ), prophets 16 t. (מ׳ Hab 3:9, very dubious)]; Judg 20:12; 1Sam 9:21 read שֵׁבֶט (or שִׁבְטִי Ges^§ 90 I, We Sta^§ 343 e Dr, for שִׁבְטֵי), Vrss (GFM^Ju); שִׁבְטֵי־יָהּ Psa 122:4; שִׁבְטֵי נַחֲלָתֶ֑ךָ Isa 63:17.
+> **Szakasz:** of (12) tribes of Israel, Gen 49:16, 28 (poem in J), Deut 33:5 (poem), Exod 24:4 (E), + often [J E 13 t., D 28 t. (מַטֶּה J E D), P 9 t. (compare Gray^Num 4:18; מ׳ 150 t. + in P); Judges 15 t. (never ⟦HELY⟧ Samuel 14 t. (never ׳מ), Kings 13 t,. (מ׳ 2 t.), Chronicles 15 t. (מ׳ 23 t.), Psalms, 7 t. (never ׳מ), prophets 16 t. (מ׳ Hab 3:9, very dubious)]; Judg 20:12; 1Sam 9:21 read שֵׁבֶט (or שִׁבְטִי Ges^§ 90 I, We Sta^§ 343 e Dr, for שִׁבְטֵי), Vrss (GFM^Ju); שִׁבְטֵי־יָהּ Psa 122:4; שִׁבְטֵי נַחֲלָתֶ֑ךָ Isa 63:17.
 
-**A következő szakasz eleje:** b. singular of people (of Judah, late) Psa 74:2, but Jer 10:16 = 51:19 strike out שׁ׳ ׳נ Gf Gie Du.…
+> **A következő szakasz eleje:** b. singular of people (of Judah, late) Psa 74:2, but Jer 10:16 = 51:19 strike out שׁ׳ ׳נ Gf Gie Du.…
 
 - A: `׳מ),`
 - B: `מ׳),`
@@ -1021,9 +1021,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4dd5d560d2e5 (H6814 צֹ֫עַן)
 
-**Az előző szakasz vége:** …בצענים בְּצַעֲנַנִּים,, perhaps proper name, of a location in Naphtali: אֵלוֺן ב׳ Josh 19:33; Judg 4:11. compare צענים. בצץ (? compare Arabic […] be , i.e. one soft, tender, impossible in body, etc.)
+> **Az előző szakasz vége:** …בצענים בְּצַעֲנַנִּים,, perhaps proper name, of a location in Naphtali: אֵלוֺן ב׳ Josh 19:33; Judg 4:11. compare צענים. בצץ (? compare Arabic […] be , i.e. one soft, tender, impossible in body, etc.)
 
-**Szakasz:** צֹ֫עַן proper name, of a location Τανις: Tanis, in Egypt (Egyptian Da±n§(t) Steind^BAS 600, in Assyrian ‚i°inu, Sa°anu Ib^id.598 ff. Dl^Pa 315); it was built 7 years after Hebron according to Num 13:22; Isa 19:11, 13; 30:4; Ezek 30:14; Psa 78:12; 78:43 modern ⟦HELY⟧ in northwest part of Delta; see also Eb^GS 512 ff. Bd^Lower.Eg.3 (1895), 228 Petrie^Tanis{1885}.
+> **Szakasz:** צֹ֫עַן proper name, of a location Τανις: Tanis, in Egypt (Egyptian Da±n§(t) Steind^BAS 600, in Assyrian ‚i°inu, Sa°anu Ib^id.598 ff. Dl^Pa 315); it was built 7 years after Hebron according to Num 13:22; Isa 19:11, 13; 30:4; Ezek 30:14; Psa 78:12; 78:43 modern ⟦HELY⟧ in northwest part of Delta; see also Eb^GS 512 ff. Bd^Lower.Eg.3 (1895), 228 Petrie^Tanis{1885}.
 
 - A: `‚ân,`
 - B: `Ṣân,`
@@ -1041,11 +1041,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Teac9e0758c8e (H5647 עָבַד)
 
-**Az előző szakasz vége:** …Qal, with בְּ impersonal Deut 21:3 of a calf with which it has not been worked; hard service with which it was worked with captives Isa 14:3.
+> **Az előző szakasz vége:** …Qal, with בְּ impersonal Deut 21:3 of a calf with which it has not been worked; hard service with which it was worked with captives Isa 14:3.
 
-**Szakasz:** Perfect3masculine singular הֶעֱבִיד Ezek 29:18; 2masculine singular suffix הֶעֱבַדְתַּ֫נִי Isa 43:24, הֶעֱבַדְתִּיךָ 43:23, וְהַעֲבַדְתִּיךָ Jer 17:4; Imperfect3masculine singular ⟦HELY⟧ 34:33; 3 masculine plural יַעֲבִדוּ Exod 1:13;
+> **Szakasz:** Perfect3masculine singular הֶעֱבִיד Ezek 29:18; 2masculine singular suffix הֶעֱבַדְתַּ֫נִי Isa 43:24, הֶעֱבַדְתִּיךָ 43:23, וְהַעֲבַדְתִּיךָ Jer 17:4; Imperfect3masculine singular ⟦HELY⟧ 34:33; 3 masculine plural יַעֲבִדוּ Exod 1:13;
 
-**A következő szakasz eleje:** Infinitive construct הַעֲבִיד2Chr 2:17; Participle plural מַעֲבִדִים Exod 6:5; —…
+> **A következő szakasz eleje:** Infinitive construct הַעֲבִיד2Chr 2:17; Participle plural מַעֲבִדִים Exod 6:5; —…
 
 - A: `וַיַּעֲבֵד 2Chr`
 - B: `וַיַּעֲבֵד2Chr`
@@ -1062,11 +1062,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7a00bc05251e (H0235 אָזַל)
 
-**Az előző szakasz vége:** …אֲזַל verb go, go off (Biblical Hebrew: [rare]); —
+> **Az előző szakasz vége:** …אֲזַל verb go, go off (Biblical Hebrew: [rare]); —
 
-**Szakasz:** Perfect3masculine singular א׳ Dan 2:24 + (אֲזַל֑ 2:17; 6:20); 3plural אֲזַ֫לוּ Ezra 4:23; ⟦HELY⟧ plural אֲוַלְנָא 5:8; Imperative masculine singular (אֲֿחֵת) ֵאוֶל 5:15 (for אֱזַל K^§ § 15 e); 38, 1 c)); —
+> **Szakasz:** Perfect3masculine singular א׳ Dan 2:24 + (אֲזַל֑ 2:17; 6:20); 3plural אֲזַ֫לוּ Ezra 4:23; ⟦HELY⟧ plural אֲוַלְנָא 5:8; Imperative masculine singular (אֲֿחֵת) ֵאוֶל 5:15 (for אֱזַל K^§ § 15 e); 38, 1 c)); —
 
-**A következő szakasz eleje:** 1 go, go off, with ל location Dan 2:17; 6:19; 6:20; Ezra 4:23 (+ עַל person), 5:8; go and say Dan 2:24, go (and) put Ezra 5:15.…
+> **A következő szakasz eleje:** 1 go, go off, with ל location Dan 2:17; 6:19; 6:20; Ezra 4:23 (+ עַל person), 5:8; go and say Dan 2:24, go (and) put Ezra 5:15.…
 
 - A: `1`
 - B: `I`
@@ -1084,11 +1084,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc841ac80bc43 (H1961 הָיָה)
 
-**Az előző szakasz vége:** …הָיָה verb fall out, come to pass, become, be (SI^1; SI^6 היה, ib^3 הית; parallel form of הוה, Arabic […], Aramaic הֲוָא, […]; see הָוָה above) —
+> **Az előző szakasz vége:** …הָיָה verb fall out, come to pass, become, be (SI^1; SI^6 היה, ib^3 הית; parallel form of הוה, Arabic […], Aramaic הֲוָא, […]; see הָוָה above) —
 
-**Szakasz:** Perfect3masculine singular הָיָה Gen 3:1 +; וְהָיָה consecutive 4:14 +; 3 feminine singular הָֽיְתָה 1:2 +; הָיָ֑תָה Isa 14:24 3t.; וְהָֽיְתָה consecutive Gen 9:13 +; ⟦HELY⟧ 9:37 Kt (Qr וְהָֽיְתָה); 2 masculine singular הָיִיתָ Deut 5:15 +; 1 singular הָיִיתִי Gen 31:40; 3 plural הָיוּ 6:4 +; 2 masculine plural ם הֱיִיתֶ Exod 22:20 +; וִהְיִיתֶם consecutive Gen 3:5 +; 1 plural הָיִינוּ Isa 1:9 +; etc.; Imperfect3masculine singular יִהְיֶה Gen 1:29 +; jussive יְהִי1:3 +; יֶהִ֑י Ezek 16:15; וִיהִי Gen 1:6 +; וַיְהִי 1:3 +; וַיֶּ֑הִי Psa 33:9; Ezek 16:19; 3feminine singular תִּהְיֶה Gen 21:30 +; 1 singular אֶהְיֶה Exod 3:12 +; וָאֶהְיֶה2Sam 7:6 9t.; וָאֱהִי Judg 18:4 12t.; 3 masculine plural יִהְיוּ Gen 6:19 +; 3 feminine plural תִּהְיֶינָה Isa 16:2 19t.; תִּהְיֶין֣ Gen 41:36 11t.; וְתִהְיֶנָה Jer 18:21; 48:6; וַתִּהְיֶינָה 2Sam 20:3 6t.; וַתִּהְיֶיןָ Gen 26:35; 1Sam 25:43; וַתִּהְיֶנָה 1Chr 7:15; 2masculine plural תִהְיוּ Gen 34:15 +; תִהְיוּן Exod 22:20; 1plural נִהְיֶה Gen 38:23 +; וַנִּהְיֶה2Sam 11:23; Jer 44:17; וַנְּהִי Num 13:33; Isa 64:5, etc.; Imperative masculine singular הֱיֵה Exod 18:19 +; feminine singular הֲיִי Gen 24:60; masculine plural הֱיוּ Exod 19:15; Num 16:16, וִהְיוּ 1Sam 4:9 6t.; Infinitive absolute הָיוֺ Gen 18:18 3t.; הָיֹה 1Kin 13:32; Ezek 1:3; construct הֱיוֺת Gen 2:18 +, so read probably also for הֱיֵה Ezek 21:15 compare Sm Kö^i. p. 600 f. (Co em. היה־לה to הָהֵל shine, glitter); with prefix בִּהְיוֺת Exod 5:13 +, בִּהְיֹת 19:16 +; לִהְיוֺת Gen 10:8 +, לִהְיֹת Exod 23:1 +; suffix הֱיוֺתִי Jonah 4:2; הֱיוֺתְךָ Judg 18:19 (twice in verse); לִהְיֹתְךָ Deut 26:19, etc.; Participle feminine הוֺיָה Exod 9:3.
+> **Szakasz:** Perfect3masculine singular הָיָה Gen 3:1 +; וְהָיָה consecutive 4:14 +; 3 feminine singular הָֽיְתָה 1:2 +; הָיָ֑תָה Isa 14:24 3t.; וְהָֽיְתָה consecutive Gen 9:13 +; ⟦HELY⟧ 9:37 Kt (Qr וְהָֽיְתָה); 2 masculine singular הָיִיתָ Deut 5:15 +; 1 singular הָיִיתִי Gen 31:40; 3 plural הָיוּ 6:4 +; 2 masculine plural ם הֱיִיתֶ Exod 22:20 +; וִהְיִיתֶם consecutive Gen 3:5 +; 1 plural הָיִינוּ Isa 1:9 +; etc.; Imperfect3masculine singular יִהְיֶה Gen 1:29 +; jussive יְהִי1:3 +; יֶהִ֑י Ezek 16:15; וִיהִי Gen 1:6 +; וַיְהִי 1:3 +; וַיֶּ֑הִי Psa 33:9; Ezek 16:19; 3feminine singular תִּהְיֶה Gen 21:30 +; 1 singular אֶהְיֶה Exod 3:12 +; וָאֶהְיֶה2Sam 7:6 9t.; וָאֱהִי Judg 18:4 12t.; 3 masculine plural יִהְיוּ Gen 6:19 +; 3 feminine plural תִּהְיֶינָה Isa 16:2 19t.; תִּהְיֶין֣ Gen 41:36 11t.; וְתִהְיֶנָה Jer 18:21; 48:6; וַתִּהְיֶינָה 2Sam 20:3 6t.; וַתִּהְיֶיןָ Gen 26:35; 1Sam 25:43; וַתִּהְיֶנָה 1Chr 7:15; 2masculine plural תִהְיוּ Gen 34:15 +; תִהְיוּן Exod 22:20; 1plural נִהְיֶה Gen 38:23 +; וַנִּהְיֶה2Sam 11:23; Jer 44:17; וַנְּהִי Num 13:33; Isa 64:5, etc.; Imperative masculine singular הֱיֵה Exod 18:19 +; feminine singular הֲיִי Gen 24:60; masculine plural הֱיוּ Exod 19:15; Num 16:16, וִהְיוּ 1Sam 4:9 6t.; Infinitive absolute הָיוֺ Gen 18:18 3t.; הָיֹה 1Kin 13:32; Ezek 1:3; construct הֱיוֺת Gen 2:18 +, so read probably also for הֱיֵה Ezek 21:15 compare Sm Kö^i. p. 600 f. (Co em. היה־לה to הָהֵל shine, glitter); with prefix בִּהְיוֺת Exod 5:13 +, בִּהְיֹת 19:16 +; לִהְיוֺת Gen 10:8 +, לִהְיֹת Exod 23:1 +; suffix הֱיוֺתִי Jonah 4:2; הֱיוֺתְךָ Judg 18:19 (twice in verse); לִהְיֹתְךָ Deut 26:19, etc.; Participle feminine הוֺיָה Exod 9:3.
 
-**A következő szakasz eleje:** I. 1. a. Fall out, happen מֶה־הָיָה הַדָּבָר 1Sam 4:16 how has the matter fallen out, (gone, turned out) ? so 2Sam 1:4; מֶה־הָיָה לוֺ Exod 32:1, 23 (both J E) what has happened to him? compare 1Sam 10…
+> **A következő szakasz eleje:** I. 1. a. Fall out, happen מֶה־הָיָה הַדָּבָר 1Sam 4:16 how has the matter fallen out, (gone, turned out) ? so 2Sam 1:4; מֶה־הָיָה לוֺ Exod 32:1, 23 (both J E) what has happened to him? compare 1Sam 10…
 
 - A: `והית2Kin`
 - B: `והית 2Kin`
@@ -1106,9 +1106,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2d6c62e503d7 (H5085 נִדְנֵ֑ה)
 
-**Az előző szakasz vége:** …preposition on account of (so Galilean Aramaic, D^§ 47, 3), read perhaps in Dan 7:15: see נִדְגֵה.
+> **Az előző szakasz vége:** …preposition on account of (so Galilean Aramaic, D^§ 47, 3), read perhaps in Dan 7:15: see נִדְגֵה.
 
-**Szakasz:** נִדְנֵ֑ה (Masora Baer) noun [masculine] sheath (לְדָן נְדָן, ᵑ7; see Biblical Hebrew (late) נָדָן, Persian loan-word); — ׳בְּ֗֗֗נ Dan 7:15 my spirit in (its) sheath, i.e. my body; < נִדְנָה emphatic, or suffix נִדְנַהּ (K^§ 54, 3. β)); or (Nö^GGA. 1884, 1022 Bev) נְדָנַהּ; but expression at best strange; read probably ⟦HELY⟧ on account of this (בְּגִין as ᵑ7^J; D^§ 47. 3 (2nd ed. 47. 10)), M^72* compare Buhl Dr.
+> **Szakasz:** נִדְנֵ֑ה (Masora Baer) noun [masculine] sheath (לְדָן נְדָן, ᵑ7; see Biblical Hebrew (late) נָדָן, Persian loan-word); — ׳בְּ֗֗֗נ Dan 7:15 my spirit in (its) sheath, i.e. my body; < נִדְנָה emphatic, or suffix נִדְנַהּ (K^§ 54, 3. β)); or (Nö^GGA. 1884, 1022 Bev) נְדָנַהּ; but expression at best strange; read probably ⟦HELY⟧ on account of this (בְּגִין as ᵑ7^J; D^§ 47. 3 (2nd ed. 47. 10)), M^72* compare Buhl Dr.
 
 - A: `דְּנָה בְּגִין`
 - B: `בְּגִין דְּנָה`
@@ -1121,11 +1121,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T946378e90236 (H9005 ל)
 
-**Az előző szakasz vége:** …לְ
+> **Az előző szakasz vége:** …לְ
 
-**Szakasz:** preposition to, for, in regard to (Moabite, Phoenician ל, Aramaic לְ, Arabic […] Ethiopic […] Assyrian la in lapân = לִפְנֵי, Dl^HWB 530), before tone-syllables usually לָ (Kö^ii. 276 f.); with suffix לִי; לְכָה לְךָ, Gen 27:37; 2Sam 18:22; Isa 3:6, לָ֑ךְ; feminine ⟦HELY⟧ 2Kin 4:2; Song 2:13 Kt (probably North Palestinian dialect : compare Syriac […]); לוֺ (15 t., according to Masoretes, written incorrectly לֹא: see לֹא note); לָהּ; לָהֿ Num 32:42; Zech 5:11; Ruth 2:14; לָ֫נוּ; לָכֶ֫נָה לָכֶם Ezek 13:18 (לָכֶן does not occur); לָהֶם, in poetry לָ֫מוֺ (55 t., including a few cases where, according to many, it stands for לוֺ: compare Ges^§ 103. 2a, n. Di^Isa 44:15. 53, 8), [also לָהֵ֫מָּה Jer 14:16]; לָהֶן [ לָהֵן (q. v.) Ruth 1:13 (twice in verse), לָהֵ֫נָּה5t., see הֵמָּה].
+> **Szakasz:** preposition to, for, in regard to (Moabite, Phoenician ל, Aramaic לְ, Arabic […] Ethiopic […] Assyrian la in lapân = לִפְנֵי, Dl^HWB 530), before tone-syllables usually לָ (Kö^ii. 276 f.); with suffix לִי; לְכָה לְךָ, Gen 27:37; 2Sam 18:22; Isa 3:6, לָ֑ךְ; feminine ⟦HELY⟧ 2Kin 4:2; Song 2:13 Kt (probably North Palestinian dialect : compare Syriac […]); לוֺ (15 t., according to Masoretes, written incorrectly לֹא: see לֹא note); לָהּ; לָהֿ Num 32:42; Zech 5:11; Ruth 2:14; לָ֫נוּ; לָכֶ֫נָה לָכֶם Ezek 13:18 (לָכֶן does not occur); לָהֶם, in poetry לָ֫מוֺ (55 t., including a few cases where, according to many, it stands for לוֺ: compare Ges^§ 103. 2a, n. Di^Isa 44:15. 53, 8), [also לָהֵ֫מָּה Jer 14:16]; לָהֶן [ לָהֵן (q. v.) Ruth 1:13 (twice in verse), לָהֵ֫נָּה5t., see הֵמָּה].
 
-**A következő szakasz eleje:** Preposition denoting direction (not properly motion, as אֶל) towards, or reference to; and hence used in many varied applications, in some of which the idea of direction predominates, in others that o…
+> **A következő szakasz eleje:** Preposition denoting direction (not properly motion, as אֶל) towards, or reference to; and hence used in many varied applications, in some of which the idea of direction predominates, in others that o…
 
 - A: `לֵכִי לָךְ,`
 - B: `לָךְ, לֵכִי`
@@ -1142,11 +1142,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T81be36fcd79b (H8210 שָׁפַךְ)
 
-**Az előző szakasz vége:** …figurative:
+> **Az előző szakasz vége:** …figurative:
 
-**Szakasz:** י׳ subject, pour out anger, etc.: עֲלֵיהֶם אֶשׁ׳ כַּמַּיִם עֶבְרָתִי Hosea 5:10; שׁ׳ חֲמָתִי עַל Ezek 14:19 8t. Ezekiel; Jer 10:25; Isa 42:25; Psa 79:6 (אֶל and עַל); accusative ח׳ omitted Jer 6:11; with ב of location Lam 2:4; ⟦HELY⟧ Ezek 20:33-34, accusative חֲרוֺן אַפּוֺ Lam 4:11; accusative זַעַם (עַל person) Ezekiel 21:36 3t.; accusative בּוּז contempt, עַל person, Job 12:21 = Psa 107:40; pour their own wickedness עֲלֵיהֶם Jer 14:16 (i.e. requite it); pour out רוּחִי עַל Ezek 39:29, compare Zech 12:10; Joel 3:1; 3:2.
+> **Szakasz:** י׳ subject, pour out anger, etc.: עֲלֵיהֶם אֶשׁ׳ כַּמַּיִם עֶבְרָתִי Hosea 5:10; שׁ׳ חֲמָתִי עַל Ezek 14:19 8t. Ezekiel; Jer 10:25; Isa 42:25; Psa 79:6 (אֶל and עַל); accusative ח׳ omitted Jer 6:11; with ב of location Lam 2:4; ⟦HELY⟧ Ezek 20:33-34, accusative חֲרוֺן אַפּוֺ Lam 4:11; accusative זַעַם (עַל person) Ezekiel 21:36 3t.; accusative בּוּז contempt, עַל person, Job 12:21 = Psa 107:40; pour their own wickedness עֲלֵיהֶם Jer 14:16 (i.e. requite it); pour out רוּחִי עַל Ezek 39:29, compare Zech 12:10; Joel 3:1; 3:2.
 
-**A következő szakasz eleje:** b. hum. subject pour out one's heart, etc., לִבֵח כַּמַּיִם Lam 2:19, לְפָנָיו לְבַבְכֶם Psa 62:9 (i.e. before י׳), אֶת־נַפְשִׁי לִפְנֵי י׳ 1Sam 1:15, עָלַי (reflexive; see עַל 1d) Psa 42:5; אֶת־שִׂיחו…
+> **A következő szakasz eleje:** b. hum. subject pour out one's heart, etc., לִבֵח כַּמַּיִם Lam 2:19, לְפָנָיו לְבַבְכֶם Psa 62:9 (i.e. before י׳), אֶת־נַפְשִׁי לִפְנֵי י׳ 1Sam 1:15, עָלַי (reflexive; see עַל 1d) Psa 42:5; אֶת־שִׂיחו…
 
 - A: `ח׳ שְׁפוּכָה`
 - B: `׳ח שְׁפוּכָה`
@@ -1164,11 +1164,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3a776e63b6a1 (H4682 מַצָּה)
 
-**Az előző szakasz vége:** …[מְצֻקָה] see מצוּקָה below I. צוק
+> **Az előző szakasz vége:** …[מְצֻקָה] see מצוּקָה below I. צוק
 
-**Szakasz:** [מֻצֶ֫קֶת] see ⟦HELY⟧ below יצק. מֵצַר see I. צרר.
+> **Szakasz:** [מֻצֶ֫קֶת] see ⟦HELY⟧ below יצק. מֵצַר see I. צרר.
 
-**A következő szakasz eleje:** מצר (√ of following)…
+> **A következő szakasz eleje:** מצר (√ of following)…
 
 - A: `מוּצ׳`
 - B: `׳מוּצ`
@@ -1186,9 +1186,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3dcf2351fa69 (H0679 אַצִּיל)
 
-**Az előző szakasz vége:** …H679. atstsil
+> **Az előző szakasz vége:** …H679. atstsil
 
-**Szakasz:** [אַצִּיל noun [feminine] joining, joint (compare elbow) — plural construct אַצִּילֵי יד[י] Ezek 13:18 (on יד compare Sm Co); — joint of hand, i.e. elbow 13:18; אַצִּילוֺת יָדֶיךָ Jer 38:12 arm-joints. — ⟦HELY⟧ Ezek 41:8 obscure; perhaps א׳ is here a technical architectural term to the joining (compare Sm Ke).
+> **Szakasz:** [אַצִּיל noun [feminine] joining, joint (compare elbow) — plural construct אַצִּילֵי יד[י] Ezek 13:18 (on יד compare Sm Co); — joint of hand, i.e. elbow 13:18; אַצִּילוֺת יָדֶיךָ Jer 38:12 arm-joints. — ⟦HELY⟧ Ezek 41:8 obscure; perhaps א׳ is here a technical architectural term to the joining (compare Sm Ke).
 
 - A: `אִַצּילָה׃`
 - B: `אַצִּילָה׃`
@@ -1203,9 +1203,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Ta74a3f7e5b77 (H6885 צֹרְפִי)
 
-**Az előző szakasz vége:** …H6885. tsorephi
+> **Az előző szakasz vége:** …H6885. tsorephi
 
-**Szakasz:** צֹרְפִי noun [masculine] collective goldsmiths; — only ⟦HELY⟧ Neh 3:31 i.e. belonging to the goldsmiths, a member of their guild.
+> **Szakasz:** צֹרְפִי noun [masculine] collective goldsmiths; — only ⟦HELY⟧ Neh 3:31 i.e. belonging to the goldsmiths, a member of their guild.
 
 - A: `׳בֶּן־הַצּ`
 - B: `בֶּן־הַצּ׳`
@@ -1218,9 +1218,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T59cdd530e844 (H0137 אֲדֹנִי־בֶ֫זֶק)
 
-**Az előző szakasz vége:** …H137. Adoni
+> **Az előző szakasz vége:** …H137. Adoni
 
-**Szakasz:** -bezeq אֲדֹנִי־בֶ֫זֶק proper name, masculine (or title) king of Canaanite city Bezek Judg 1:7; without Maqqeph 1:5; 1:6. **Read probably ⟦HELY⟧ see GFM^1:5.
+> **Szakasz:** -bezeq אֲדֹנִי־בֶ֫זֶק proper name, masculine (or title) king of Canaanite city Bezek Judg 1:7; without Maqqeph 1:5; 1:6. **Read probably ⟦HELY⟧ see GFM^1:5.
 
 - A: `א׳־צֶ֫דֶק,`
 - B: `קּצֶ֫דֶק׳א,`
@@ -1235,11 +1235,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td35f9dd8b2e4 (H7911 שָׁכַח)
 
-**Az előző szakasz vége:** …H7911. shakach
+> **Az előző szakasz vége:** …H7911. shakach
 
-**Szakasz:** שָׁכַח verb forget (Late Hebrew id.; Ecclus 45:26c and (Pi`el) Ecclesiasticus 11:25 (twice in verse); Aramaic ⟦HELY⟧ is find); —
+> **Szakasz:** שָׁכַח verb forget (Late Hebrew id.; Ecclus 45:26c and (Pi`el) Ecclesiasticus 11:25 (twice in verse); Aramaic ⟦HELY⟧ is find); —
 
-**A következő szakasz eleje:** Qal Perfect3masculine singular שׁ׳ Psa 9:13 +, suffix שְׁכֵחָ֑נִי Isa 49:14; 2feminine singular שָׁכַחְתְּ Jer 13:25; 1plural suffix שְׁכַחֲנוּךָ Psa 44:18, etc.; Imperfect יִשְׁכַּח Deut 4:31 +, etc.; Imp…
+> **A következő szakasz eleje:** Qal Perfect3masculine singular שׁ׳ Psa 9:13 +, suffix שְׁכֵחָ֑נִי Isa 49:14; 2feminine singular שָׁכַחְתְּ Jer 13:25; 1plural suffix שְׁכַחֲנוּךָ Psa 44:18, etc.; Imperfect יִשְׁכַּח Deut 4:31 +, etc.; Imp…
 
 - A: `שְׁכַךְ`
 - B: `שְׁכַח`
@@ -1257,11 +1257,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4fe751b9994f (H1121 בֵּן)
 
-**Az előző szakasz vége:** …noun relative of age:
+> **Az előző szakasz vége:** …noun relative of age:
 
-**Szakasz:** of men, שָׁנָה מֵאוֺת בֶּן־הֲמֵשׁ נֹחַ וַיְהִי Gen 5:32; compare 7:6 71t. P; 50:26; Josh 14:7. 14:10; 24:29 (all E); Num 32:11 (J), Deut 31:2; also Judg 2:8; 1Sam 4:15; 2Sam 4:4; 19:33; 19:36; 1Chr 2:21; 23:3, 24, 27; 27:3; 2Chr 24:15; 25:5; 31:16-17, Ezra 3:8; Isa 65:20 (twice in verse); Jer 52:1; 41t. Samuel Kings Chronicles, of kings of accession; note especially (included in above) the phrase מִבֶּן עֶשְׂרִים שָׁנָה וָמָ֑עְלָה Exod 30:14; 38:26; Num 1:3 21t. Numbers 1-3 + 26:2, 4; 32:11; 1Chr 23:24, 27; 2Chr 25:5; Ezra 3:8; compare Lev 27:7; Num 8:24; 26:62; 1Chr 23:3 & without מעלה Num 8:25; 18:16; also מִבֶּן עשׂרים שׁנה וְעַד בֶּן־שִׁשִּׁים שָׁנָה Lev 27:3 compare 27:5; 27:6; מִבֶּן שׁלשׁים שׁנה ומעלה ועד בן־חמשׁים שׁנה Num 4:3 (twice in verse) + 12 t. Numbers 4; מבּן שׁלושׁ שׁנים ⟦HELY⟧ 31:16 compare 31:17; & לְמִבֶּן עשׂרים שׁנה וּלְמָ֑טָּה 1Chr 27:23.
+> **Szakasz:** of men, שָׁנָה מֵאוֺת בֶּן־הֲמֵשׁ נֹחַ וַיְהִי Gen 5:32; compare 7:6 71t. P; 50:26; Josh 14:7. 14:10; 24:29 (all E); Num 32:11 (J), Deut 31:2; also Judg 2:8; 1Sam 4:15; 2Sam 4:4; 19:33; 19:36; 1Chr 2:21; 23:3, 24, 27; 27:3; 2Chr 24:15; 25:5; 31:16-17, Ezra 3:8; Isa 65:20 (twice in verse); Jer 52:1; 41t. Samuel Kings Chronicles, of kings of accession; note especially (included in above) the phrase מִבֶּן עֶשְׂרִים שָׁנָה וָמָ֑עְלָה Exod 30:14; 38:26; Num 1:3 21t. Numbers 1-3 + 26:2, 4; 32:11; 1Chr 23:24, 27; 2Chr 25:5; Ezra 3:8; compare Lev 27:7; Num 8:24; 26:62; 1Chr 23:3 & without מעלה Num 8:25; 18:16; also מִבֶּן עשׂרים שׁנה וְעַד בֶּן־שִׁשִּׁים שָׁנָה Lev 27:3 compare 27:5; 27:6; מִבֶּן שׁלשׁים שׁנה ומעלה ועד בן־חמשׁים שׁנה Num 4:3 (twice in verse) + 12 t. Numbers 4; מבּן שׁלושׁ שׁנים ⟦HELY⟧ 31:16 compare 31:17; & לְמִבֶּן עשׂרים שׁנה וּלְמָ֑טָּה 1Chr 27:23.
 
-**A következő szakasz eleje:** b. of animals, (Hexateuch all P, including H) בֶּן־שָׁנָה Exod 12:5; 29:38; Lev 9:3; 23:18-19, Num 7:17 28t. Numbers 7, 28, 29; also Micah 6:6; בֶּן־שְׁנָתוֺ Lev 12:6; 23:12; Num 6:12, 14 12t. Numbers…
+> **A következő szakasz eleje:** b. of animals, (Hexateuch all P, including H) בֶּן־שָׁנָה Exod 12:5; 29:38; Lev 9:3; 23:18-19, Num 7:17 28t. Numbers 7, 28, 29; also Micah 6:6; בֶּן־שְׁנָתוֺ Lev 12:6; 23:12; Num 6:12, 14 12t. Numbers…
 
 - A: `וּלְמַ֫עְלָה 2Chr`
 - B: `וּלְמַ֫עְלָה2Chr`
@@ -1279,9 +1279,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T5cf877b649e3 (H6939 קִדְרוֹן)
 
-**Az előző szakasz vége:** …lace for refuse 15:13 2Chr 15:16; 2Kin 23:6 (twice in verse); 23:12; 2Chr 29:16; 30:14; Jer 31:40; so שַׁדְמוֺת ק׳ 2Kin 23:4; Κεδρων; compare Rob^Phys. Geogr, 87ff. Buhl^Geogr. 93 Bd^Pal. 3 (1898), 94.
+> **Az előző szakasz vége:** …lace for refuse 15:13 2Chr 15:16; 2Kin 23:6 (twice in verse); 23:12; 2Chr 29:16; 30:14; Jer 31:40; so שַׁדְמוֺת ק׳ 2Kin 23:4; Κεδρων; compare Rob^Phys. Geogr, 87ff. Buhl^Geogr. 93 Bd^Pal. 3 (1898), 94.
 
-**Szakasz:** קדשׁ (√ of following; possibly original idea of separation, withdrawal (Baud^Studien, ii Nö^LOB Mar. 22, 1879, 361 RS^Semitic i. 140; 2nd ed. 150); Late Hebrew = Biblical Hebrew; Phoenician קדש holy, מקדש sanctuary; Assyrian ‡adâšu II. I, cleanse (Meissn^Suppl. 84), also ‡adištu, hierodule consecrated to Ištar (compare AJerem^Izdubar 59f.); Arabic […] proper name, of a mountain (Nö^l.c. RS^Proph. ⟦HELY⟧ N. 9); in Arabic otherwise under influence of Hebrew, so Ethiopic; compare קדשׁ ᵑ7 in derived species and derivatives, Syriac […] consecrate, etc.; Palmyrene קדש id.; Aramaic קְדָשָׁא, (ear- or nose-) ring, (originally holy thing, Nö^l.c.); — on whole subject see Baud Nö RS (references above), also HPS^Presb. Rev. 1881, 588ff.; different from חרם see GFM^Ju. p. 36).
+> **Szakasz:** קדשׁ (√ of following; possibly original idea of separation, withdrawal (Baud^Studien, ii Nö^LOB Mar. 22, 1879, 361 RS^Semitic i. 140; 2nd ed. 150); Late Hebrew = Biblical Hebrew; Phoenician קדש holy, מקדש sanctuary; Assyrian ‡adâšu II. I, cleanse (Meissn^Suppl. 84), also ‡adištu, hierodule consecrated to Ištar (compare AJerem^Izdubar 59f.); Arabic […] proper name, of a mountain (Nö^l.c. RS^Proph. ⟦HELY⟧ N. 9); in Arabic otherwise under influence of Hebrew, so Ethiopic; compare קדשׁ ᵑ7 in derived species and derivatives, Syriac […] consecrate, etc.; Palmyrene קדש id.; Aramaic קְדָשָׁא, (ear- or nose-) ring, (originally holy thing, Nö^l.c.); — on whole subject see Baud Nö RS (references above), also HPS^Presb. Rev. 1881, 588ff.; different from חרם see GFM^Ju. p. 36).
 
 - A: `v,`
 - B: `see,`
@@ -1294,11 +1294,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T1684a33f4318 (H5162 נָחַם)
 
-**Az előző szakasz vége:** …Perfect נֻחָ֑מָה Isa 54:11; Imperfect תְּנֻחָ֑מוּ 66:13; be comforted, consoled.
+> **Az előző szakasz vége:** …Perfect נֻחָ֑מָה Isa 54:11; Imperfect תְּנֻחָ֑מוּ 66:13; be comforted, consoled.
 
-**Szakasz:** Hithpa. Perfect 1 singular וְהִנֶּחָ֑מְתּי (for ׳הִתְנ; but strike out Co) Ezek 5:13; Imperfect יִתְנֶחָ֑ם Deut 32:36 2t.; 1 singular ⟦HELY⟧ Psa 119:52; Infinitive הִתְנַחֵם Gen 37:35; Participle מִתְנַחֵם 27:42 —
+> **Szakasz:** Hithpa. Perfect 1 singular וְהִנֶּחָ֑מְתּי (for ׳הִתְנ; but strike out Co) Ezek 5:13; Imperfect יִתְנֶחָ֑ם Deut 32:36 2t.; 1 singular ⟦HELY⟧ Psa 119:52; Infinitive הִתְנַחֵם Gen 37:35; Participle מִתְנַחֵם 27:42 —
 
-**A következő szakasz eleje:** 1 be sorry, have compassion עַל־עֲבָדָיו upon his servants Deut 32:36 = Psa 135:14.…
+> **A következő szakasz eleje:** 1 be sorry, have compassion עַל־עֲבָדָיו upon his servants Deut 32:36 = Psa 135:14.…
 
 - A: `אֶתְנֶחָ֑ם`
 - B: `אֶתְנֶח֑ם`
@@ -1315,9 +1315,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T8bbbd777921c (H4628 מַעֲרָב)
 
-**Az előző szakasz vége:** …e) Dan 8:5; with ה locative מַעֲרָ֑בָה 1Chr 26:30 westward, followed by לְ = to the west of2Chr 32:30; 33:14, מִמּ׳ לַגִּבְעָה Judg 20:33 according to ᵐ5 (not B) ᵑ9 Be GFM and others (see [ מַעֲרֶה]).
+> **Az előző szakasz vége:** …e) Dan 8:5; with ה locative מַעֲרָ֑בָה 1Chr 26:30 westward, followed by לְ = to the west of2Chr 32:30; 33:14, מִמּ׳ לַגִּבְעָה Judg 20:33 according to ᵐ5 (not B) ᵑ9 Be GFM and others (see [ מַעֲרֶה]).
 
-**Szakasz:** VI. ערב (√ of following; compare Arabic […] be black, crow (raven, rook, etc.); Assyrian ârivu, êribu; Aramaic […], ⟦HELY⟧ all crow, raven).
+> **Szakasz:** VI. ערב (√ of following; compare Arabic […] be black, crow (raven, rook, etc.); Assyrian ârivu, êribu; Aramaic […], ⟦HELY⟧ all crow, raven).
 
 - A: `עוּרְבָּא,`
 - B: `עוְּרְבָּא,`
@@ -1335,11 +1335,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T6b386b222b1f (H2396 חִזְקִיָּהוּ)
 
-**Az előző szakasz vége:** …engthened, י׳ strengtheneth; = Assyrian –aza‡i(i)au, Schr^COT on 2Kin 18:1ff., Jäger^BAS i, 469; compare proper name יחזק on seal Gann^JAs 1883 Feb. — Mar., 134 No. 7; — on formative see Lag^BN 134) —
+> **Az előző szakasz vége:** …engthened, י׳ strengtheneth; = Assyrian –aza‡i(i)au, Schr^COT on 2Kin 18:1ff., Jäger^BAS i, 469; compare proper name יחזק on seal Gann^JAs 1883 Feb. — Mar., 134 No. 7; — on formative see Lag^BN 134) —
 
-**Szakasz:** ᵐ5 Εξεκιας, son of Ahaz, King of Judah, seldom חִזְקִיָּה 2Kin 18:1, 10, 14 (twice in verse); 18:15-16, (twice in verse), also אַנְשֵׁי ח׳ Prov 25:1 ; elsewhere in 2Kings (except 20:10) חִזְקִיָּהוּ: 2Kin 16:20; 18:9 34t., 2 Kings 18-21 || Isa 36:1 31t., Isaiah 36-39; also Jer 26:18-19, 1Chr 3:13; 2Chr 29:18, 27; 30:24; 32:15; in Chronicles ⟦HELY⟧ יְחִזְקִיָּהוּ 1Chr 4:41; 2Chr 28:27 35t. 2 Chron 29-33; also 2Kin 20:10; Jer 15:4, and in title Isa 1:1; יִחִזְקִיָה Hosea 1:1; Micah 1:1 (if י in these three be not text error for וְ).
+> **Szakasz:** ᵐ5 Εξεκιας, son of Ahaz, King of Judah, seldom חִזְקִיָּה 2Kin 18:1, 10, 14 (twice in verse); 18:15-16, (twice in verse), also אַנְשֵׁי ח׳ Prov 25:1 ; elsewhere in 2Kings (except 20:10) חִזְקִיָּהוּ: 2Kin 16:20; 18:9 34t., 2 Kings 18-21 || Isa 36:1 31t., Isaiah 36-39; also Jer 26:18-19, 1Chr 3:13; 2Chr 29:18, 27; 30:24; 32:15; in Chronicles ⟦HELY⟧ יְחִזְקִיָּהוּ 1Chr 4:41; 2Chr 28:27 35t. 2 Chron 29-33; also 2Kin 20:10; Jer 15:4, and in title Isa 1:1; יִחִזְקִיָה Hosea 1:1; Micah 1:1 (if י in these three be not text error for וְ).
 
-**A következő szakasz eleje:** 2 חִזְקִיָּה great-great-grandfather of prophet Zephaniah Zeph 1:1, ᵐ5 τοῦ Εξεκιου, perhaps =…
+> **A következő szakasz eleje:** 2 חִזְקִיָּה great-great-grandfather of prophet Zephaniah Zeph 1:1, ᵐ5 τοῦ Εξεκιου, perhaps =…
 
 - A: `use.`
 - B: `usually`
@@ -1357,11 +1357,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T14dd83dc22ba (H1058 בָּכָה)
 
-**Az előző szakasz vége:** … i. 145; of loud weeping נָשָׂא הַקּוֺל וַיִּב׳ Gen 21:16; 27:38; 29:11; Judg 2:4; 21:2; 1Sam 11:4; 24:17; 2Sam 3:32; 13:36; Job 2:12; Ruth 1:9, 14, compare בּ׳ בְּאָזְנֵי י׳ Num 11:18, also Job 30:31.
+> **Az előző szakasz vége:** … i. 145; of loud weeping נָשָׂא הַקּוֺל וַיִּב׳ Gen 21:16; 27:38; 29:11; Judg 2:4; 21:2; 1Sam 11:4; 24:17; 2Sam 3:32; 13:36; Job 2:12; Ruth 1:9, 14, compare בּ׳ בְּאָזְנֵי י׳ Num 11:18, also Job 30:31.
 
-**Szakasz:** with accusative of ⟦HELY⟧ meaning with verb בְּכִי Judg 21:2; 2Sam 13:36; 2Kin 20:3 = Isa 38:3, compare בִּבְכִי 16:9, מִבְּכִי Jer 48:32, & בּ׳ בֶּכֶה חַרְבֶּה Ezra 10:1; followed by קוֺל גָּדוֺל 2Sam 15:23, compare בּ׳ בקול גדול Ezra 3:12; weep bitterly מַר יִב׳ Isa 33:7; also with infinitive absolute weep intensely, grievously 1Sam 1:10; Jer 22:10; Lam 1:2, compare Isa 30:19 & Micah 1:10 (but on text see above)
+> **Szakasz:** with accusative of ⟦HELY⟧ meaning with verb בְּכִי Judg 21:2; 2Sam 13:36; 2Kin 20:3 = Isa 38:3, compare בִּבְכִי 16:9, מִבְּכִי Jer 48:32, & בּ׳ בֶּכֶה חַרְבֶּה Ezra 10:1; followed by קוֺל גָּדוֺל 2Sam 15:23, compare בּ׳ בקול גדול Ezra 3:12; weep bitterly מַר יִב׳ Isa 33:7; also with infinitive absolute weep intensely, grievously 1Sam 1:10; Jer 22:10; Lam 1:2, compare Isa 30:19 & Micah 1:10 (but on text see above)
 
-**A következő szakasz eleje:** 3 followed by עַל weep upon, i.e. embrace and weep, עַל־צואריו Gen 45:14; 46:29; compare 45:15; 50:1; also בּ׳ עַל־פָּנָיו 2Kin 13:14; see further Gen 33:4; 45:14 & וַיִּבְכּוּ אִישׁ אֶת־רֵעֵהוּ 1Sam 2…
+> **A következő szakasz eleje:** 3 followed by עַל weep upon, i.e. embrace and weep, עַל־צואריו Gen 45:14; 46:29; compare 45:15; 50:1; also בּ׳ עַל־פָּנָיו 2Kin 13:14; see further Gen 33:4; 45:14 & וַיִּבְכּוּ אִישׁ אֶת־רֵעֵהוּ 1Sam 2…
 
 - A: `congnate`
 - B: `cognate`
@@ -1379,11 +1379,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9756b1539294 (H3374 יִרְאָה)
 
-**Az előző szakasz vége:** …a terror = object of terror, || גֹּבַהּ Ezek 1:18 (strike out Co).
+> **Az előző szakasz vége:** …a terror = object of terror, || גֹּבַהּ Ezek 1:18 (strike out Co).
 
-**Szakasz:** fear of God, reverence, piety יִרְאַת אֱלֹהִים Gen 20:11 (E), 2Sam 23:3; Neh 5:15; יר׳ שַׁדַּי Job 6:14; יר׳ אֱלֹהֵינוּ Neh 5:9; יר׳ ⟦HELY⟧ 19:9; Isa 11:3; 33:6; Psa 34:12; Prov 10:27; 14:26-27, 15:16; 19:23; 22:4; 23:17; || the knowledge (of God) 1:29; 2:5; Isa 11:2; is the beginning of wisdom Psa 111:10; Prov 9:10, and knowledge 1:7; the instruction of wisdom 15:33, is to hate evil 8:13, and it involves departing from evil 16:6; י׳ אֲדֹנָי is wisdom Job 28:28; יִרְאָה is defined by context 15:4; with suffixes these are usually object, fear of him Exod 20:20 (E), of thee Psa 5:8; 90:11; 119:38; Isa 63:17, of me Jer 32:40, but subject, thy fear (i.e. thy religion) Job 4:6; 22:4.
+> **Szakasz:** fear of God, reverence, piety יִרְאַת אֱלֹהִים Gen 20:11 (E), 2Sam 23:3; Neh 5:15; יר׳ שַׁדַּי Job 6:14; יר׳ אֱלֹהֵינוּ Neh 5:9; יר׳ ⟦HELY⟧ 19:9; Isa 11:3; 33:6; Psa 34:12; Prov 10:27; 14:26-27, 15:16; 19:23; 22:4; 23:17; || the knowledge (of God) 1:29; 2:5; Isa 11:2; is the beginning of wisdom Psa 111:10; Prov 9:10, and knowledge 1:7; the instruction of wisdom 15:33, is to hate evil 8:13, and it involves departing from evil 16:6; י׳ אֲדֹנָי is wisdom Job 28:28; יִרְאָה is defined by context 15:4; with suffixes these are usually object, fear of him Exod 20:20 (E), of thee Psa 5:8; 90:11; 119:38; Isa 63:17, of me Jer 32:40, but subject, thy fear (i.e. thy religion) Job 4:6; 22:4.
 
-**A következő szakasz eleje:** 4 יִרְאַת יהוֺה Psa 19:10 the fear of י׳ = the law as revered.…
+> **A következő szakasz eleje:** 4 יִרְאַת יהוֺה Psa 19:10 the fear of י׳ = the law as revered.…
 
 - A: `יהוה 2Chr`
 - B: `יהוה2Chr`
@@ -1401,11 +1401,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tea692148209a (H7902 שְׁכָבָה)
 
-**Az előző szakasz vége:** …act of lying, as accusative of congnate meaning with verb with שׁכב
+> **Az előző szakasz vége:** …act of lying, as accusative of congnate meaning with verb with שׁכב
 
-**Szakasz:** 3: שִׁכְבַת־זָ֑רַע Lev 15:18 a man lies with her a lying of seed (in copulation), compare 19:20; Num 5:13; then ( = semen), תֵּצֵא שִׁכְבַת־זָ֑רַע Lev 15:16, 32; 22:4 (+ מִמֶּנּוּ), ⟦HELY⟧ alone 15:17.
+> **Szakasz:** 3: שִׁכְבַת־זָ֑רַע Lev 15:18 a man lies with her a lying of seed (in copulation), compare 19:20; Num 5:13; then ( = semen), תֵּצֵא שִׁכְבַת־זָ֑רַע Lev 15:16, 32; 22:4 (+ מִמֶּנּוּ), ⟦HELY⟧ alone 15:17.
 
-**A következő szakasz eleje:** 2 layer of dew, שִׁכְבַת הַטָּ֑ל Exod 16:13-14, (P).…
+> **A következő szakasz eleje:** 2 layer of dew, שִׁכְבַת הַטָּ֑ל Exod 16:13-14, (P).…
 
 - A: `שׁ׳ ז׳`
 - B: `שׁ׳ ׳ז`
@@ -1422,9 +1422,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T536586ecd26e (H4446 מְלֶ֫כֶת)
 
-**Az előző szakasz vége:** …H4446. meleketh
+> **Az előző szakasz vége:** …H4446. meleketh
 
-**Szakasz:** מְלֶ֫כֶת noun feminine queen (form difficult; compare Ol^§ 147 d Kö^ii, 169 n. Gie^Jer 7:18 Ba^NB 165, Anm. 2; ZMG ⟦HELY⟧ 1887, 606); — only construct מ׳ הַשָּׁמַיִם 7:18 4t. Jeremiah = queen of the heavens, a goddess; identification dubious; perhaps= Ištar, Venus, compare Schr^below and others; (> = מְלֶאכֶת (Manuscripts), construct of מְלָאכָה (see לאך), worship of the heavens (Cast^Lex. Syr.), or creative work of the heavens, collective = צְבָא הַשּׁ׳ host of heaven, Sta^below (compare ᵐ5); see Schr^COT 7:18; SBAk 1886, 477 ff., ZA iii. 1888, 353 ff., iv. 1889, 74 ff. Sta^ZAW 1886, 123 ff. 289 ff. Kue^Ges. Abh. 186 ff. We^Skizzen iii. 38 Nö^ZMG xli. 1889, 710 f. RS^Semitic i. 57, 172 (ed. 2, 57, 189) Grünb^ZMG xiii.1888, 45); — only as worshipped by people of Jerusalem לַעֲשׂוֺת כַּוָּנִים לִמְ׳ הַשּׁ׳ 7:18 (|| הַסֵּךְ נְסָכִים לֵאלֹהִים אֲחֵרִים); לְקַטֵּר לִמ׳ הַשּׁ׳ 44:17-18, 19, 25 (all || הַסֵּךְ לָהּ נְסָכִים).
+> **Szakasz:** מְלֶ֫כֶת noun feminine queen (form difficult; compare Ol^§ 147 d Kö^ii, 169 n. Gie^Jer 7:18 Ba^NB 165, Anm. 2; ZMG ⟦HELY⟧ 1887, 606); — only construct מ׳ הַשָּׁמַיִם 7:18 4t. Jeremiah = queen of the heavens, a goddess; identification dubious; perhaps= Ištar, Venus, compare Schr^below and others; (> = מְלֶאכֶת (Manuscripts), construct of מְלָאכָה (see לאך), worship of the heavens (Cast^Lex. Syr.), or creative work of the heavens, collective = צְבָא הַשּׁ׳ host of heaven, Sta^below (compare ᵐ5); see Schr^COT 7:18; SBAk 1886, 477 ff., ZA iii. 1888, 353 ff., iv. 1889, 74 ff. Sta^ZAW 1886, 123 ff. 289 ff. Kue^Ges. Abh. 186 ff. We^Skizzen iii. 38 Nö^ZMG xli. 1889, 710 f. RS^Semitic i. 57, 172 (ed. 2, 57, 189) Grünb^ZMG xiii.1888, 45); — only as worshipped by people of Jerusalem לַעֲשׂוֺת כַּוָּנִים לִמְ׳ הַשּׁ׳ 7:18 (|| הַסֵּךְ נְסָכִים לֵאלֹהִים אֲחֵרִים); לְקַטֵּר לִמ׳ הַשּׁ׳ 44:17-18, 19, 25 (all || הַסֵּךְ לָהּ נְסָכִים).
 
 - A: `xii.`
 - B: `xli.`
@@ -1437,11 +1437,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T0a943027ec37 (H5414 נָתַן)
 
-**Az előző szakasz vége:** …לוּא Jer 37:4 compare 37:15; put, place, absolute Exod 40:8 (P; || שִׂים, compare 26:32); set up, אֶבֶן מַשְׂכִּית בְּ Lev 26:1 (H; || הֵקִים); + לְ person, lay snare for me Psa 119:110 (in figurative).
+> **Az előző szakasz vége:** …לוּא Jer 37:4 compare 37:15; put, place, absolute Exod 40:8 (P; || שִׂים, compare 26:32); set up, אֶבֶן מַשְׂכִּית בְּ Lev 26:1 (H; || הֵקִים); + לְ person, lay snare for me Psa 119:110 (in figurative).
 
-**Szakasz:** figurative, in many ⟦HELY⟧ with עַל, put my spirit upon him Isa 42:1, reproach upon one Jer 23:40, blessing on Mt. Gerizim, etc., Deut 11:29, curses on enemies 30:7; impose tax upon Neh 10:33 compare 2Kin 23:33; נָתַן הוֺד עַל put majesty upon one 1Chr 29:25; Dan 11:21; Num 27:20 (P; מֵהוֺד; compare Psa 21:6); so also perhaps 8:2 hast set thy majesty upon (over) the heavens, compare ᵑ7 ᵑ9 ᵑ6 (read נָתַתָּה for תְּנָה, Hup De Pe Bae and others; other views see in Thes Ew Ol Now Che We Du); = above, וּנְתָ֑נְךָ עֶלְיוֺן עַל־כָּל־גּוֺיֵי הָאָרֶץ Deut 28:1; compare 26:19; put (something) over mouth Micah 3:5 (i.e. stop one's mouth, by a gift); = against נ׳ מָצוֺר עַל־ Ezek 4:2 (siege), compare 4:2 b; with וָאֶתְּנָה אֶת־פָּנַי אֶל־ לְבַקֵּשׁ ֗֗֗ אֲדֹנָי אֶלֿ, Dan 9:3; with בְּ, words into mouth Deut 18:18; Jer 1:9, compare 1Kin 22:23; wisdom into heart, or person, 10:24; Exod 31:6; 36:1-2,(all P), compare Psa 4:8; set peace in earth Lev 26:6 (H); (the idea of) perpetuity (עוֺלָם) in heart Eccl 3:11; a purpose, נ׳ וּלהוֺדוֺת בְּלִבּוֺ Exod 35:34 (P); וְנָתַתִּי אֶת־יָדִי בְּמִצְרַיִם 7:4 (P); אַל־תִּתֵּן דָּם נָקִי בְּקֶרֶב עַמְּךָ Deut 21:8; וַיִּתֵּן חִנּוֺ בְּעֵינֵי Gen 39:21 (J), and he put his favour in the eyes of the prison-keeper (made the keeper favourable to him), compare Exod 3:21; 11:3; 12:36 (all E; compare also 1b, 3 b); with בְּ person = against, in phrase set my face against, oppose Ezek 14:8; 15:7; Lev 17:10; 20:6 (both H); with בֵּין, = put, i.e. make a covenant between Gen 17:2 (P), compa…
+> **Szakasz:** figurative, in many ⟦HELY⟧ with עַל, put my spirit upon him Isa 42:1, reproach upon one Jer 23:40, blessing on Mt. Gerizim, etc., Deut 11:29, curses on enemies 30:7; impose tax upon Neh 10:33 compare 2Kin 23:33; נָתַן הוֺד עַל put majesty upon one 1Chr 29:25; Dan 11:21; Num 27:20 (P; מֵהוֺד; compare Psa 21:6); so also perhaps 8:2 hast set thy majesty upon (over) the heavens, compare ᵑ7 ᵑ9 ᵑ6 (read נָתַתָּה for תְּנָה, Hup De Pe Bae and others; other views see in Thes Ew Ol Now Che We Du); = above, וּנְתָ֑נְךָ עֶלְיוֺן עַל־כָּל־גּוֺיֵי הָאָרֶץ Deut 28:1; compare 26:19; put (something) over mouth Micah 3:5 (i.e. stop one's mouth, by a gift); = against נ׳ מָצוֺר עַל־ Ezek 4:2 (siege), compare 4:2 b; with וָאֶתְּנָה אֶת־פָּנַי אֶל־ לְבַקֵּשׁ ֗֗֗ אֲדֹנָי אֶלֿ, Dan 9:3; with בְּ, words into mouth Deut 18:18; Jer 1:9, compare 1Kin 22:23; wisdom into heart, or person, 10:24; Exod 31:6; 36:1-2,(all P), compare Psa 4:8; set peace in earth Lev 26:6 (H); (the idea of) perpetuity (עוֺלָם) in heart Eccl 3:11; a purpose, נ׳ וּלהוֺדוֺת בְּלִבּוֺ Exod 35:34 (P); וְנָתַתִּי אֶת־יָדִי בְּמִצְרַיִם 7:4 (P); אַל־תִּתֵּן דָּם נָקִי בְּקֶרֶב עַמְּךָ Deut 21:8; וַיִּתֵּן חִנּוֺ בְּעֵינֵי Gen 39:21 (J), and he put his favour in the eyes of the prison-keeper (made the keeper favourable to him), compare Exod 3:21; 11:3; 12:36 (all E; compare also 1b, 3 b); with בְּ person = against, in phrase set my face against, oppose Ezek 14:8; 15:7; Lev 17:10; 20:6 (both H); with בֵּין, = put, i.e. make a covenant between Gen 17:2 (P), compa…
 
-**A következő szakasz eleje:** c. set, appoint, with accusative + עַלֿ over, י׳ hath set a king over you 1Sam 12:13 compare Gen 41:41 (E); with עַלֿ on, נ׳ ישֵׁב עַל־כִּסְאִי 1Kin 1:48; with בְּ in = over, 1Chr 12:9; Neh 13:4; with …
+> **A következő szakasz eleje:** c. set, appoint, with accusative + עַלֿ over, י׳ hath set a king over you 1Sam 12:13 compare Gen 41:41 (E); with עַלֿ on, נ׳ ישֵׁב עַל־כִּסְאִי 1Kin 1:48; with בְּ in = over, 1Chr 12:9; Neh 13:4; with …
 
 - A: `phrases:`
 - B: `phrase:`
@@ -1456,11 +1456,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3a94e8ea2bb8 (H8264 שָׁקַק)
 
-**Az előző szakasz vége:** …[שָׁקַק] verb run, run about, rush (apparently akin to √ I. שׁוק, whence שׁוֺק); —
+> **Az előző szakasz vége:** …[שָׁקַק] verb run, run about, rush (apparently akin to √ I. שׁוק, whence שׁוֺק); —
 
-**Szakasz:** Imperfect3masculine plural בָּעִיר יָשֹׁקּוּ Joel 2:9, of locusts (|| יְרֻצוּן; > Gr proposes יִסְּקוּ from סלק); Participle שֹׁקֵק Isa 33:4, with ב of thing rush at, upon (like locusts); of roving, ranging bear Prov 28:15 (unless we read ⟦HELY⟧ Toy); figurative of נֶפֶשׁ longing for water Isa 29:8 (|| עָיֵף and, v^a, רֵקָה), Psa 107:9 (|| רְעֵבָה).
+> **Szakasz:** Imperfect3masculine plural בָּעִיר יָשֹׁקּוּ Joel 2:9, of locusts (|| יְרֻצוּן; > Gr proposes יִסְּקוּ from סלק); Participle שֹׁקֵק Isa 33:4, with ב of thing rush at, upon (like locusts); of roving, ranging bear Prov 28:15 (unless we read ⟦HELY⟧ Toy); figurative of נֶפֶשׁ longing for water Isa 29:8 (|| עָיֵף and, v^a, רֵקָה), Psa 107:9 (|| רְעֵבָה).
 
-**A következő szakasz eleje:** Hithpalpel Imperfect3masculine plural יִשְׁתַּקְשְׁקוּן Nahum 2:5, of chariots, they rush to and fro.…
+> **A következő szakasz eleje:** Hithpalpel Imperfect3masculine plural יִשְׁתַּקְשְׁקוּן Nahum 2:5, of chariots, they rush to and fro.…
 
 - A: `שַׁכּוּל,`
 - B: `שָׁקוּל,`
@@ -1476,11 +1476,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T03205eb8c89a (H3254 יָסַף)
 
-**Az előző szakasz vége:** …add (=
+> **Az előző szakasz vége:** …add (=
 
-**Szakasz:** Qal), followed by accusative+ עַל 2Kin 20:6; Lev 5:16; Leviticus 5:24; 27:31; Num 5:7; Job 34:37 (Elihu), Psa 61:7; Prov 16:23; Ezek 5:16 (see above), Neh 13:18 + Deut 32:23; followed by accusative+ לְ Gen 30:24; Prov 3:2 gn; followed by accusative+ אֶל 1Kin 10:7 (i.e. thou hast more wisdom and prosperity than is reported); followed by accusative + עִם Prov 10:22; compare וְהוֺסַפְתִּ֫י עַל־כָּל־תְּהִלָּֽתְךָ Psa 71:14 (i. e. increase); וְהוֺסַ֫פְתִּי חכמה על כל־אשׁר־היה לְפָנַי Eccl 1:16 (|| הִגְּדַּ֫לְתִּי) (i.e. gain more); compare 2:9 (|| וְגָדַ֫לְתִּי); ה׳ לכם תבואתו Lev 19:25 (i.e. yield more); וגו אֶתיֿהוהמִ֗֗֗כֹּל לְהַכְעִיס לַעֲשׂוֺת ׳אַחְאָב וַיּ֫וֺסֶף 1Kin 16:33 (did more to provoke); add to, increase (followed by על), no object expressed על־חטאתנו׳ה2Chr 28:13; ⟦HELY⟧ Ezra 10:10; עליו אֵין להוס֔יף Eccl 3:14 (opposed to לִגְרֹעַ), compare Deut 4:2; 13:1; 1Kin 12:11, 14; 1Chr 22:14; 2Chr 10:11, 14; Prov 30:6; Psa 115:14; followed by אֶל (no other object expressed) Ezek 23:14; = give in addition וְאֹסִפָה לך 2Sam 12:8; מַה־יֹּסִיף לָךְ) Psa 120:4 (|| מַה־יִּתֵּן לְךָ); especially in phrase ׳(י יוסיף וכה (לי) לך ) אלהים יעשׂה כה 1Sam 3:17 so may God do to thee and more also, 14:44; 20:13; 25:22; 2Sam 3:9 (וכה יוסיף לו), 3:35; 19:14; 1Kin 2:23; 2Kin 6:31; Ruth 1:17; subject heathen gods 1Kin 19:2; 20:10;
+> **Szakasz:** Qal), followed by accusative+ עַל 2Kin 20:6; Lev 5:16; Leviticus 5:24; 27:31; Num 5:7; Job 34:37 (Elihu), Psa 61:7; Prov 16:23; Ezek 5:16 (see above), Neh 13:18 + Deut 32:23; followed by accusative+ לְ Gen 30:24; Prov 3:2 gn; followed by accusative+ אֶל 1Kin 10:7 (i.e. thou hast more wisdom and prosperity than is reported); followed by accusative + עִם Prov 10:22; compare וְהוֺסַפְתִּ֫י עַל־כָּל־תְּהִלָּֽתְךָ Psa 71:14 (i. e. increase); וְהוֺסַ֫פְתִּי חכמה על כל־אשׁר־היה לְפָנַי Eccl 1:16 (|| הִגְּדַּ֫לְתִּי) (i.e. gain more); compare 2:9 (|| וְגָדַ֫לְתִּי); ה׳ לכם תבואתו Lev 19:25 (i.e. yield more); וגו אֶתיֿהוהמִ֗֗֗כֹּל לְהַכְעִיס לַעֲשׂוֺת ׳אַחְאָב וַיּ֫וֺסֶף 1Kin 16:33 (did more to provoke); add to, increase (followed by על), no object expressed על־חטאתנו׳ה2Chr 28:13; ⟦HELY⟧ Ezra 10:10; עליו אֵין להוס֔יף Eccl 3:14 (opposed to לִגְרֹעַ), compare Deut 4:2; 13:1; 1Kin 12:11, 14; 1Chr 22:14; 2Chr 10:11, 14; Prov 30:6; Psa 115:14; followed by אֶל (no other object expressed) Ezek 23:14; = give in addition וְאֹסִפָה לך 2Sam 12:8; מַה־יֹּסִיף לָךְ) Psa 120:4 (|| מַה־יִּתֵּן לְךָ); especially in phrase ׳(י יוסיף וכה (לי) לך ) אלהים יעשׂה כה 1Sam 3:17 so may God do to thee and more also, 14:44; 20:13; 25:22; 2Sam 3:9 (וכה יוסיף לו), 3:35; 19:14; 1Kin 2:23; 2Kin 6:31; Ruth 1:17; subject heathen gods 1Kin 19:2; 20:10;
 
-**A következő szakasz eleje:** c. accusative ה׳ אֹמֶץ add strength = grow stronger Job 17:9, compare Prov 1:5; 9:9; Eccl 1:18 (twice in verse), also Isa 1:5; Prov 16:21; also, where subject different from indirect object 10:27 (ירא…
+> **A következő szakasz eleje:** c. accusative ה׳ אֹמֶץ add strength = grow stronger Job 17:9, compare Prov 1:5; 9:9; Eccl 1:18 (twice in verse), also Isa 1:5; Prov 16:21; also, where subject different from indirect object 10:27 (ירא…
 
 - A: `ה׳ על־אשׁמת ישׂראל`
 - B: `ישׂראל עלאֿשׁמת׳ה`
@@ -1498,9 +1498,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Td8d1bca3deed (H6738 צֵל)
 
-**Az előző szakasz vége:** … 14:2; Psa 144:4 (כְּצֵל עוֺבֵר), Eccl 6:12; 8:13; כְּצֵל נָטוּי of an individual Life near its end Psa 102:12, So כְּצֵל כִּנְטוֺתוֺ 109:23; in simile of emaciated members, וִיצֻרַי כַּצֵּל Job 17:7.
+> **Az előző szakasz vége:** … 14:2; Psa 144:4 (כְּצֵל עוֺבֵר), Eccl 6:12; 8:13; כְּצֵל נָטוּי of an individual Life near its end Psa 102:12, So כְּצֵל כִּנְטוֺתוֺ 109:23; in simile of emaciated members, וִיצֻרַי כַּצֵּל Job 17:7.
 
-**Szakasz:** ⟦HELY⟧ see צֶל. above
+> **Szakasz:** ⟦HELY⟧ see צֶל. above
 
 - A: `צְלָלִים, צִלְלֵי, צִלְלוֺ,`
 - B: `צִלְלֵי צְלָלִים, צִלְלוֺ,`
@@ -1518,11 +1518,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T23bdf0d5c8ff (H7096 קָצָה)
 
-**Az előző szakasz vége:** …Infinitive קְצוֺת עַמִּים Hab 2:10 cutting off many peoples; Vrss קַצּוֺת (√ קצץ); Gr Now conjecture הֲצִיקוֺתָ.
+> **Az előző szakasz vége:** …Infinitive קְצוֺת עַמִּים Hab 2:10 cutting off many peoples; Vrss קַצּוֺת (√ קצץ); Gr Now conjecture הֲצִיקוֺתָ.
 
-**Szakasz:** Infinitive construct לִקַצּוֺת בְּ 2Kin 10:32 to cut off in Israel; read probably לִקְצוֺף to be angry with, ᵑ7 Hi Che^Crit. n. Isa 14:6 (in Commentaries) Kmp^Kau Kit Benz, ᵑ9; Gr לָקוּץ; Participle רַגְלַיִם ⟦HELY⟧ Prov 26:6 (figurative).
+> **Szakasz:** Infinitive construct לִקַצּוֺת בְּ 2Kin 10:32 to cut off in Israel; read probably לִקְצוֺף to be angry with, ᵑ7 Hi Che^Crit. n. Isa 14:6 (in Commentaries) Kmp^Kau Kit Benz, ᵑ9; Gr לָקוּץ; Participle רַגְלַיִם ⟦HELY⟧ Prov 26:6 (figurative).
 
-**A következő szakasz eleje:** Hiph`il Perfect3plural הִקְצוּ Lev 14:41, accusative dust; Infinitive construct הִקְצוֺת 14:43, accusative house, in both apparently = קָצַע scrape, scrape off (q. v., 14:41 a), and so probably read, …
+> **A következő szakasz eleje:** Hiph`il Perfect3plural הִקְצוּ Lev 14:41, accusative dust; Infinitive construct הִקְצוֺת 14:43, accusative house, in both apparently = קָצַע scrape, scrape off (q. v., 14:41 a), and so probably read, …
 
 - A: `מְקַצֶּה`
 - B: `מְקַצֶּח`
@@ -1536,11 +1536,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T166e90b04e8f (H0834 אֲשֶׁר)
 
-**Az előző szakasz vége:** …7:40; 21:8 אֲבִיר הָרֹעִים אֲשֶׁר לְשָׁאוּל the mightiest of Saul's herdmen, 24:5 אֶת־כְּנַף־הַמְּעִיל אֲשֶׁרלְֿשָׁאוּל, 2Sam 2:8 Saul's captain of the host, 1Kin 10:28; 15:20; 22:31; Jer 52:17; Ruth 4:3.
+> **Az előző szakasz vége:** …7:40; 21:8 אֲבִיר הָרֹעִים אֲשֶׁר לְשָׁאוּל the mightiest of Saul's herdmen, 24:5 אֶת־כְּנַף־הַמְּעִיל אֲשֶׁרלְֿשָׁאוּל, 2Sam 2:8 Saul's captain of the host, 1Kin 10:28; 15:20; 22:31; Jer 52:17; Ruth 4:3.
 
-**Szakasz:** with names of places (especially such as do not readily admit the stative construct) Judg 18:28; 19:14 לְבִנְיָמִין אֲשֶׁר הַגִּבְעָה Gibeah (the hill) of Benjamin, 20:4; 1Sam 17:1; 1Kin 15:27; 16:15; 17:9; 19:3; 2Kin 14:11. compare שֶׁל (q. v.) which in Rabb, like the Aramaic ⟦HELY⟧ […], is in habitual use as a mark of the Genitive. — N.B. In Aramaic also דּי, […], without ל, expresses the Genitive relation, as מִלְּתָא דִי־מַלְכָּא, literally the word, that of the king = the word of the king. The few apparent cases of a similar use of אשׁר are, however, too foreign to the General usage of the language to be regarded otherwise than as due to textual error: 1Sam 13:8 read אֲשֶׁר אָמַר (or שָׂם Exod 19:5) שְׁמוּאֵל (ᵐ5 εἶπε); 1Kin 11:25 supply עָשָׂה (ᵐ5 ἣν ἐποίησεν); 2Kin 25:10 supply אֵת with (as || Jer 52:14); 2Chr 34:22 read וַאֲשֶׁר אָמַר הַמֶּלֶךְ (compare ᵐ5) and those whom the king appointed (abbreviated from 2Kin 22:14); compare Ew^§ 292 a, b with note.
+> **Szakasz:** with names of places (especially such as do not readily admit the stative construct) Judg 18:28; 19:14 לְבִנְיָמִין אֲשֶׁר הַגִּבְעָה Gibeah (the hill) of Benjamin, 20:4; 1Sam 17:1; 1Kin 15:27; 16:15; 17:9; 19:3; 2Kin 14:11. compare שֶׁל (q. v.) which in Rabb, like the Aramaic ⟦HELY⟧ […], is in habitual use as a mark of the Genitive. — N.B. In Aramaic also דּי, […], without ל, expresses the Genitive relation, as מִלְּתָא דִי־מַלְכָּא, literally the word, that of the king = the word of the king. The few apparent cases of a similar use of אשׁר are, however, too foreign to the General usage of the language to be regarded otherwise than as due to textual error: 1Sam 13:8 read אֲשֶׁר אָמַר (or שָׂם Exod 19:5) שְׁמוּאֵל (ᵐ5 εἶπε); 1Kin 11:25 supply עָשָׂה (ᵐ5 ἣν ἐποίησεν); 2Kin 25:10 supply אֵת with (as || Jer 52:14); 2Chr 34:22 read וַאֲשֶׁר אָמַר הַמֶּלֶךְ (compare ᵐ5) and those whom the king appointed (abbreviated from 2Kin 22:14); compare Ew^§ 292 a, b with note.
 
-**A következő szakasz eleje:** 8 אֲשֶׁר becomes, like Aramaic דּי, […], a…
+> **A következő szakasz eleje:** 8 אֲשֶׁר becomes, like Aramaic דּי, […], a…
 
 - A: `דִּיל־,`
 - B: `-דִּיל,`
@@ -1558,11 +1558,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc2c70076f45f (H1961 הָיָה)
 
-**Az előző szakasz vége:** …e adjective וַיִּהְיוּ שְׁנֵיהֶם עֲרוּמִּים Gen 2:25, וְהַנָּחָשׁ הָיָה עָרוּם 3:1, בִּהְיוֺתָם כֹּאֲבִים 34:25, וַיְהִי יוֺסֵף יְפֵה־תֹאַר 39:6; Deut 23:15; Josh 19:9; Judg 11:1; Job 1:1, 3b 2Chr 7:21.
+> **Az előző szakasz vége:** …e adjective וַיִּהְיוּ שְׁנֵיהֶם עֲרוּמִּים Gen 2:25, וְהַנָּחָשׁ הָיָה עָרוּם 3:1, בִּהְיוֺתָם כֹּאֲבִים 34:25, וַיְהִי יוֺסֵף יְפֵה־תֹאַר 39:6; Deut 23:15; Josh 19:9; Judg 11:1; Job 1:1, 3b 2Chr 7:21.
 
-**Szakasz:** followed by predicate noun Gen 1:2; 9:18; 25:3; 36:14; 40:13; 1Sam 17:34, 42; 2Sam 8:10; 20:26; 1Kin 10:6; 2Kin 3:4; 5:1 (twice in verse); 1Chr 9:20; 11:20; 18:10; 26:10; 2Chr 13:7; כִּי לֹא־הָיָה מֶלֶךְ יִשְׂרָאֵל18:32 (|| 1Kin 22:33 כִּי־לֹא־מֶלֶךְ ישׂראל הוּא) +; often of age: וַיְהִי אַבְרָם ⟦HELY⟧ שָׁנָה וְתֵשַׁע שָׁנִים Gen 17:1 (P) 2Kin 8:17; 14:2; 15:2, 33; 18:2; 2Chr 21:20; 27:8 +; followed by predicate Infinitive absolute (very anomal.) וְהַמַּיִם הָיוּ הָלוֺךְ וְחָסוֺר Gen 8:5; = amount to, come to, in enumeration of days of life number of people, amounts of money, etc.: 5:4-5, 8, 11, 14; 9:29; 11:32; 23:1 +; Exod 38:24; Num 1:46, etc.
+> **Szakasz:** followed by predicate noun Gen 1:2; 9:18; 25:3; 36:14; 40:13; 1Sam 17:34, 42; 2Sam 8:10; 20:26; 1Kin 10:6; 2Kin 3:4; 5:1 (twice in verse); 1Chr 9:20; 11:20; 18:10; 26:10; 2Chr 13:7; כִּי לֹא־הָיָה מֶלֶךְ יִשְׂרָאֵל18:32 (|| 1Kin 22:33 כִּי־לֹא־מֶלֶךְ ישׂראל הוּא) +; often of age: וַיְהִי אַבְרָם ⟦HELY⟧ שָׁנָה וְתֵשַׁע שָׁנִים Gen 17:1 (P) 2Kin 8:17; 14:2; 15:2, 33; 18:2; 2Chr 21:20; 27:8 +; followed by predicate Infinitive absolute (very anomal.) וְהַמַּיִם הָיוּ הָלוֺךְ וְחָסוֺר Gen 8:5; = amount to, come to, in enumeration of days of life number of people, amounts of money, etc.: 5:4-5, 8, 11, 14; 9:29; 11:32; 23:1 +; Exod 38:24; Num 1:46, etc.
 
-**A következő szakasz eleje:** c. followed by adverb & adverbial phrase: לֹא־טוֺב הֱיוֺת הָאָדָם לְבַדּוֺ Gen 2:18 (J) it is not good that the man be alone; כַּנָּשִׁים אֹרַה לְשָׂרָה לִהְיוֺת חָדַל 18:11 (J).…
+> **A következő szakasz eleje:** c. followed by adverb & adverbial phrase: לֹא־טוֺב הֱיוֺת הָאָדָם לְבַדּוֺ Gen 2:18 (J) it is not good that the man be alone; כַּנָּשִׁים אֹרַה לְשָׂרָה לִהְיוֺת חָדַל 18:11 (J).…
 
 - A: `בֶּן־תִּשְׁעִים`
 - B: `בֶּןתִּֿשְׁעִים`
@@ -1580,11 +1580,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tde4c81f281d8 (H2530 חָמַד)
 
-**Az előző szakasz vége:** … that we should desire him (choose him, be drawn toward him); passive participle collective חֲמוּדוֺ Psa 39:12 his desired things, i. e. chosen, choice, desirable (see Niph`al); so probably Job 20:20.
+> **Az előző szakasz vége:** … that we should desire him (choose him, be drawn toward him); passive participle collective חֲמוּדוֺ Psa 39:12 his desired things, i. e. chosen, choice, desirable (see Niph`al); so probably Job 20:20.
 
-**Szakasz:** Participle נֶחְמָד Gen 2:9 2t.; הַנֶּחֱמָדִים Psa 19:11; — desirable: לְמַרְאֶה נ ׳עץ Gen 2:9, ⟦HELY⟧ 3:6, ׳הַנֶּח מִזָּהָב Psa 19:11 which are more desirable than gold; אוֺצָר נֶחְמָד Prov 21:20 desirable, i.e. costly treasure.
+> **Szakasz:** Participle נֶחְמָד Gen 2:9 2t.; הַנֶּחֱמָדִים Psa 19:11; — desirable: לְמַרְאֶה נ ׳עץ Gen 2:9, ⟦HELY⟧ 3:6, ׳הַנֶּח מִזָּהָב Psa 19:11 which are more desirable than gold; אוֺצָר נֶחְמָד Prov 21:20 desirable, i.e. costly treasure.
 
-**A következő szakasz eleje:** Pi`el Perfect1singular delight greatly בְּצִלּוֺ ח׳ וְיָשַׁ֫בְתִּי Song 2:3 in his shadow I greatly delighted and sate, i.e. sate with great delight.…
+> **A következő szakasz eleje:** Pi`el Perfect1singular delight greatly בְּצִלּוֺ ח׳ וְיָשַׁ֫בְתִּי Song 2:3 in his shadow I greatly delighted and sate, i.e. sate with great delight.…
 
 - A: `נ׳ לְהַשְׂכִּיל`
 - B: `׳נ לְהַשְׂכִּיל`
@@ -1600,11 +1600,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T885495e5641e (H4390 מָלֵא)
 
-**Az előző szakasz vége:** …H4390. male
+> **Az előző szakasz vége:** …H4390. male
 
-**Szakasz:** ⟦HELY⟧ verb be full, fill (Late Hebrew id. (Pi`el transitive); Zinjirli מלא (Pi`el transitive) DHM^Sendsch. 60; Assyrian malû (transitive and intransitive) Dl^HWB 409; Arabic […] (transitive) , (intransitive); Ethiopic […] (transitive and intransitive); Aramaic (transitive), מְלָא (intransitive and transitive), Palmyrene proper name מלא = plenitude, Vog^Palm 7, 2 and others; Sabean מלא Os^14 Levy-Os^ZMG xix.1863, 211 f. DHM^ZMG xxix.1875, 595); —
+> **Szakasz:** ⟦HELY⟧ verb be full, fill (Late Hebrew id. (Pi`el transitive); Zinjirli מלא (Pi`el transitive) DHM^Sendsch. 60; Assyrian malû (transitive and intransitive) Dl^HWB 409; Arabic […] (transitive) , (intransitive); Ethiopic […] (transitive and intransitive); Aramaic (transitive), מְלָא (intransitive and transitive), Palmyrene proper name מלא = plenitude, Vog^Palm 7, 2 and others; Sabean מלא Os^14 Levy-Os^ZMG xix.1863, 211 f. DHM^ZMG xxix.1875, 595); —
 
-**A következő szakasz eleje:** Qal Perfect מ׳ Exod 40:34 +; suffix מְלַאוֺ Est 7:5; מָלֵאתָ Job 36:17; מָלֵאתִי Micah 3:8; Jer 6:11; מָלֵ֫תִי Job 32:18; מָֽלְאוּ Gen 29:21 +; מָלוּ Ezek 28:16 (מָלֵאתָ) ᵑ6 ᵐ5 Co); מָלֵ֑אוּ Isa 1:15,…
+> **A következő szakasz eleje:** Qal Perfect מ׳ Exod 40:34 +; suffix מְלַאוֺ Est 7:5; מָלֵאתָ Job 36:17; מָלֵאתִי Micah 3:8; Jer 6:11; מָלֵ֫תִי Job 32:18; מָֽלְאוּ Gen 29:21 +; מָלוּ Ezek 28:16 (מָלֵאתָ) ᵑ6 ᵐ5 Co); מָלֵ֑אוּ Isa 1:15,…
 
 - A: `or mala מָלֵא`
 - B: `מָלֵא`
@@ -1617,11 +1617,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2595a892c9ad (H6951 קָהָל)
 
-**Az előző szakasz vége:** …company of returning exiles, Jer 31:8; Ezra 2:64 = Neh 7:66.
+> **Az előző szakasz vége:** …company of returning exiles, Jer 31:8; Ezra 2:64 = Neh 7:66.
 
-**Szakasz:** for religious purposes, to hear words of י׳ at Horeb Deut 5:19, ביום הק׳ 9:10; 10:4 (gloss, not in ᵐ5), 18:16; word of Jeremiah Jer 26:17; 44:15; for feasts, fasts and worship 2Chr 20:5; 30:25 (twice in verse); Neh 5:13; Joel 2:16; Psa 107:32; ק׳ רב 22:26 4t.; וַיֵּאָֽסְפוּ ֗֗֗ ק׳ לרב מְאֹד2Chr 30:13; ק׳ גדול 1Kin 8:65 2Chr 7:8; בתוך ⟦HELY⟧ Psa 22:23.
+> **Szakasz:** for religious purposes, to hear words of י׳ at Horeb Deut 5:19, ביום הק׳ 9:10; 10:4 (gloss, not in ᵐ5), 18:16; word of Jeremiah Jer 26:17; 44:15; for feasts, fasts and worship 2Chr 20:5; 30:25 (twice in verse); Neh 5:13; Joel 2:16; Psa 107:32; ק׳ רב 22:26 4t.; וַיֵּאָֽסְפוּ ֗֗֗ ק׳ לרב מְאֹד2Chr 30:13; ק׳ גדול 1Kin 8:65 2Chr 7:8; בתוך ⟦HELY⟧ Psa 22:23.
 
-**A következő szakasz eleje:** 2 congregation, as organized body:…
+> **A következő szakasz eleje:** 2 congregation, as organized body:…
 
 - A: `(ה)ק׳ 20:14;`
 - B: `(ה)ק׳20:14;`
@@ -1639,11 +1639,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2a0663ac5966 (H2374 חֹזֶה)
 
-**Az előző szakasz vége:** …H2374. chozeh
+> **Az előző szakasz vége:** …H2374. chozeh
 
-**Szakasz:** חֹזֶה noun masculine seer; — absolute ח׳ Amos 7:12 7t.; construct חֹזֵה 1Chr 21:9 3t.; חוֺזֵה2Chr 35:15; plural חֹזִים Isa 29:10 4t.; ⟦HELY⟧ 33:19 (so read with ᵐ5; ᵑ0 חוֺזָי֑ scribal error) —
+> **Szakasz:** חֹזֶה noun masculine seer; — absolute ח׳ Amos 7:12 7t.; construct חֹזֵה 1Chr 21:9 3t.; חוֺזֵה2Chr 35:15; plural חֹזִים Isa 29:10 4t.; ⟦HELY⟧ 33:19 (so read with ᵐ5; ᵑ0 חוֺזָי֑ scribal error) —
 
-**A következő szakasz eleje:** 1 seer:…
+> **A következő szakasz eleje:** 1 seer:…
 
 - A: `חוֺזִים 2Chr`
 - B: `חוֺזִים2Chr`
@@ -1660,11 +1660,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2b418fcbccfc (H5475 סוֹד)
 
-**Az előző szakasz vége:** …council, in familiar conversation; —
+> **Az előző szakasz vége:** …council, in familiar conversation; —
 
-**Szakasz:** divan or circle of familiar friends, ס׳ בַּחוּרִים Jer 6:11, ⟦HELY⟧ 15:17; מְתֵי סוֺדִ׳ Job 19:19 men of my intimate circle; עמד בסוד (י׳ׅ Jer 23:18, 22 in the intimate circle of י׳; בסוד אלוה Job 15:8; in bad sense, ס׳ מְרֵעִים Psa 64:3.
+> **Szakasz:** divan or circle of familiar friends, ס׳ בַּחוּרִים Jer 6:11, ⟦HELY⟧ 15:17; מְתֵי סוֺדִ׳ Job 19:19 men of my intimate circle; עמד בסוד (י׳ׅ Jer 23:18, 22 in the intimate circle of י׳; בסוד אלוה Job 15:8; in bad sense, ס׳ מְרֵעִים Psa 64:3.
 
-**A következő szakasz eleje:** b. assembly, company, ס׳ יְשָׁרִים Psa 111:1 (|| עֵדָה; סוֺד עמי Ezek 13:9; ס׳ קדשׁים Psa 89:8 (of angels); in bad sense, בסוד בא Gen 49:6 (|| קהל).…
+> **A következő szakasz eleje:** b. assembly, company, ס׳ יְשָׁרִים Psa 111:1 (|| עֵדָה; סוֺד עמי Ezek 13:9; ס׳ קדשׁים Psa 89:8 (of angels); in bad sense, בסוד בא Gen 49:6 (|| קהל).…
 
 - A: `׳מ משׂחקים`
 - B: `ס׳ משׂחקים`
@@ -1680,11 +1680,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T63f319d26e79 (H5125 נוּן)
 
-**Az előző szakasz vége:** …H5125. nun
+> **Az előző szakasz vége:** …H5125. nun
 
-**Szakasz:** ⟦HELY⟧ verb propagate, increase (si vera lectio) ( > denominative from נין Hup-Now SS; — Late Hebrew נוּן = fish, so Aramaic נוּנָא, […], Assyrian nunu; —
+> **Szakasz:** ⟦HELY⟧ verb propagate, increase (si vera lectio) ( > denominative from נין Hup-Now SS; — Late Hebrew נוּן = fish, so Aramaic נוּנָא, […], Assyrian nunu; —
 
-**A következő szakasz eleje:** Qal or…
+> **A következő szakasz eleje:** Qal or…
 
 - A: `[נוּן, נִין]`
 - B: `[נִין נוּן,]`
@@ -1697,11 +1697,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Ta9ae55a02b3c (H8104 שָׁמַר)
 
-**Az előző szakasz vége:** …keep, reserve, weeks of harvest Jer 5:24 (ל person).
+> **Az előző szakasz vége:** …keep, reserve, weeks of harvest Jer 5:24 (ל person).
 
-**Szakasz:** Perfect3masculine singular ⟦HELY⟧ 2Sam 20:10, etc.; Imperfect3feminine singular תִּשָּׁמֵר Judg 13:13; 2masculine plural תִּשָּׁמַ֑רוּ Exod 23:13; Imperative masculine singular הִשָּׁמֵר Isa 7:4 (לְךָׅ הִדָמשּׁ֫מֶר Gen 24:6 +; feminine singular הִשָּֽׁמְרִי Judg 13:4, etc.; —
+> **Szakasz:** Perfect3masculine singular ⟦HELY⟧ 2Sam 20:10, etc.; Imperfect3feminine singular תִּשָּׁמֵר Judg 13:13; 2masculine plural תִּשָּׁמַ֑רוּ Exod 23:13; Imperative masculine singular הִשָּׁמֵר Isa 7:4 (לְךָׅ הִדָמשּׁ֫מֶר Gen 24:6 +; feminine singular הִשָּֽׁמְרִי Judg 13:4, etc.; —
 
-**A következő szakasz eleje:** 1 be on one's guard, with בַּחֶרֶב 2Sam 20:10 by reason of the sword, i.e. against it; with ב temporal 1Sam 19:2, שָׁם 2Kin 6:10; take heed Exod 23:13 (E) Deut 2:4; with מִן person Exod 23:21 (E), Jer …
+> **A következő szakasz eleje:** 1 be on one's guard, with בַּחֶרֶב 2Sam 20:10 by reason of the sword, i.e. against it; with ב temporal 1Sam 19:2, שָׁם 2Kin 6:10; take heed Exod 23:13 (E) Deut 2:4; with מִן person Exod 23:21 (E), Jer …
 
 - A: `נִשְׁמַד`
 - B: `נִשְׁמַר`
@@ -1716,11 +1716,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7c1b4e1523cd (H2233 זֶ֫רַע)
 
-**Az előző szakasz vége:** …H2233. zera
+> **Az előző szakasz vége:** …H2233. zera
 
-**Szakasz:** זֶ֫רַע noun masculine^Deut 28:38 sowing, seed, offspring (Late Hebrew id., Aramaic זְרַע, […]; Phoenician זרע; Zinjirli id.; Arabic […] seed-produce, seed; Ethiopic ዘርእ Assyrian zêru, cultivated land, Belser^BAS ii. 130, compare Arabic […]) — absolute ז׳ Gen 47:23 ⟦HELY⟧ זָ֑רַע 1:29 +; construct זֶרַע Isa 5:10 +; זְרַע־ Num 11:7; suffix זַרְעִי 1Sam 20:42; 24:22; זַרְעֲךָ Deut 11:10 +; זַרְעֶ֑ךָ Eccl 11:6 +; etc.; plural suffix זַרְעֵיכֶם 1Sam 8:15; —
+> **Szakasz:** זֶ֫רַע noun masculine^Deut 28:38 sowing, seed, offspring (Late Hebrew id., Aramaic זְרַע, […]; Phoenician זרע; Zinjirli id.; Arabic […] seed-produce, seed; Ethiopic ዘርእ Assyrian zêru, cultivated land, Belser^BAS ii. 130, compare Arabic […]) — absolute ז׳ Gen 47:23 ⟦HELY⟧ זָ֑רַע 1:29 +; construct זֶרַע Isa 5:10 +; זְרַע־ Num 11:7; suffix זַרְעִי 1Sam 20:42; 24:22; זַרְעֲךָ Deut 11:10 +; זַרְעֶ֑ךָ Eccl 11:6 +; etc.; plural suffix זַרְעֵיכֶם 1Sam 8:15; —
 
-**A következő szakasz eleje:** 1 literal:…
+> **A következő szakasz eleje:** 1 literal:…
 
 - A: `+;`
 - B: `=;`
@@ -1738,11 +1738,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T389836a4d4be (H7394 רֵכָב)
 
-**Az előző szakasz vége:** …רֵכָב proper name, masculine (band of riders? compare Arabic رِكَابٌ camels used in journeying); —
+> **Az előző szakasz vége:** …רֵכָב proper name, masculine (band of riders? compare Arabic رِكَابٌ camels used in journeying); —
 
-**Szakasz:** ⟦HELY⟧
+> **Szakasz:** ⟦HELY⟧
 
-**A következő szakasz eleje:** a. in יְהוֺנָדָב בֶּן־ר׳ (Jehu's time, see יְהו׳) 2Kin 10:15, 13, whose descendants [or, the members of whose society, RS^K 15, yet see Nö^ZMG xi (1886). 171] were contemporary with Jeremiah, Jer 35:6…
+> **A következő szakasz eleje:** a. in יְהוֺנָדָב בֶּן־ר׳ (Jehu's time, see יְהו׳) 2Kin 10:15, 13, whose descendants [or, the members of whose society, RS^K 15, yet see Nö^ZMG xi (1886). 171] were contemporary with Jeremiah, Jer 35:6…
 
 - A: `Ρηχαβ:`
 - B: `Πηχαβ:`
@@ -1755,11 +1755,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T884e5750e6a1 (H9004 כ)
 
-**Az előző szakasz vége:** …repeated, כְּכְּ֗֗֗, to signify the completeness of the correspondency between two objects (peculiar to Hebrew):
+> **Az előző szakasz vége:** …repeated, כְּכְּ֗֗֗, to signify the completeness of the correspondency between two objects (peculiar to Hebrew):
 
-**Szakasz:** in a principal clause, Gen 18:25 בָּרָשָׁע כַצַּדִּיק וְהָיָה literally that the like of the righteous be the like of the wicked, i.e. that the righteous be as the wicked, 44:18 ⟦HELY⟧ the like of thee is the like of Pharaoh, i.e. thou art as Pharaoh, Lev 24:22 כַּגֵּר כָּאֶזְרָח יִהְיֶה, 1Kin 22:4 כְעַמְּךָ כְּעַמִּי כָמוֺךָ כָּמֹנִי (Van Dyck ), Hag 2:3 הֲלוֺא כָמֹהוּ כְּאַיִן בְּעֵינֵיכֶם is not the like of it the like of nothing in your eyes ? i.e. is it not like nothing in your eyes ? Psa 139:12 כַּחֲשֵׁיכָה כָּאוֺרָה i.e. the darkness (to thee) is as the light. Usually the first term is the subject and the second is the standard with which it is compared: but occas. the terms are inverted, as Lev 7:7; Num 15:15; Judg 8:18 כמוך כמוהם (Van Dyck ), Hosea 4:9; Isa 24:2, compare 59:18 Note, below)
+> **Szakasz:** in a principal clause, Gen 18:25 בָּרָשָׁע כַצַּדִּיק וְהָיָה literally that the like of the righteous be the like of the wicked, i.e. that the righteous be as the wicked, 44:18 ⟦HELY⟧ the like of thee is the like of Pharaoh, i.e. thou art as Pharaoh, Lev 24:22 כַּגֵּר כָּאֶזְרָח יִהְיֶה, 1Kin 22:4 כְעַמְּךָ כְּעַמִּי כָמוֺךָ כָּמֹנִי (Van Dyck ), Hag 2:3 הֲלוֺא כָמֹהוּ כְּאַיִן בְּעֵינֵיכֶם is not the like of it the like of nothing in your eyes ? i.e. is it not like nothing in your eyes ? Psa 139:12 כַּחֲשֵׁיכָה כָּאוֺרָה i.e. the darkness (to thee) is as the light. Usually the first term is the subject and the second is the standard with which it is compared: but occas. the terms are inverted, as Lev 7:7; Num 15:15; Judg 8:18 כמוך כמוהם (Van Dyck ), Hosea 4:9; Isa 24:2, compare 59:18 Note, below)
 
-**A következő szakasz eleje:** b. in a subordinate clause (to be regarded as subordinated in the accusative to the principal verb); (α) attached to the subject of the principal verb, Lev 24:16 כאזרחי֗֗֗ומת כגר he shall be put to de…
+> **A következő szakasz eleje:** b. in a subordinate clause (to be regarded as subordinated in the accusative to the principal verb); (α) attached to the subject of the principal verb, Lev 24:16 כאזרחי֗֗֗ומת כגר he shall be put to de…
 
 - A: `כפרעה כמיך`
 - B: `כמוך כפרעה`
@@ -1774,11 +1774,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc03c4ab3b8c4 (H2617 חֶ֫סֶד)
 
-**Az előző szakasz vége:** …1); — חֶסֶד נַנְשֵׁי men of piety Isa 57:1 (|| צַדִּיק); plural pious acts2Chr 32:32; 35:26; Neh 13:14.
+> **Az előző szakasz vége:** …1); — חֶסֶד נַנְשֵׁי men of piety Isa 57:1 (|| צַדִּיק); plural pious acts2Chr 32:32; 35:26; Neh 13:14.
 
-**Szakasz:** lovely appearance: כָּל־חַסְדּוֺ כְּצִיץ הַשָּׂדֶה Isa 40:6 all its loveliness as the flower of the field (so Thes Hi De Che Di and others; but δόξα ⟦HELY⟧ 1:24 & gloria ᵑ9 favour an original reading הוֺדוֺ Lo or כְּבֹדוֺ Ew, see Br^MP 375; Du הֲדָרוֺ).
+> **Szakasz:** lovely appearance: כָּל־חַסְדּוֺ כְּצִיץ הַשָּׂדֶה Isa 40:6 all its loveliness as the flower of the field (so Thes Hi De Che Di and others; but δόξα ⟦HELY⟧ 1:24 & gloria ᵑ9 favour an original reading הוֺדוֺ Lo or כְּבֹדוֺ Ew, see Br^MP 375; Du הֲדָרוֺ).
 
-**A következő szakasz eleje:** II. of God: kindness, lovingkindness in condescending to the needs of his creatures. He is חַסְדָּם their goodness favour Jonah 2:9; חַסְדִּי Psa 144:2; אֱלֹהֵי חַסְדִּי God of my kindness Psalm 59:18…
+> **A következő szakasz eleje:** II. of God: kindness, lovingkindness in condescending to the needs of his creatures. He is חַסְדָּם their goodness favour Jonah 2:9; חַסְדִּי Psa 144:2; אֱלֹהֵי חַסְדִּי God of my kindness Psalm 59:18…
 
 - A: `ᵐ51Pet`
 - B: `ᵐ5 1Pet`
@@ -1791,11 +1791,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T731cac7a78da (H0834 אֲשֶׁר)
 
-**Az előző szakasz vége:** …ָּנוּ who of those that are ours ? (but Klo Kmp^Kau Benz מְגַלֵּנוּ who betrays us ? compare ᵐ5); Eccl 5:4 than that (compare מֵאֲשֶׁר 3:22), + 2:24 (read מִשֶּׁיּאֹכַל with Ew De, etc.; compare 3:22).
+> **Az előző szakasz vége:** …ָּנוּ who of those that are ours ? (but Klo Kmp^Kau Benz מְגַלֵּנוּ who betrays us ? compare ᵐ5); Eccl 5:4 than that (compare מֵאֲשֶׁר 3:22), + 2:24 (read מִשֶּׁיּאֹכַל with Ew De, etc.; compare 3:22).
 
-**Szakasz:** שֶׁל, like אֲשֶׁרלְ (אֲשֶׁר 7b), a mark of the Genitive: thrice, adding slight emphasis to the suffix, Song 1:6 = 8:12 כַּרְמִי שֶׁלִּי my vineyard (literally my vineyard, which is mine), 3:7 מִטָּתוֺ שֶׁלִּשְׁלֹמֹה (so often in Late Hebrew, but without any special emphasis, as Aboth 1:12 שׁלאֿהרן מתלמידיווּ הֲוֵי be of Aaron's disciples, 2:1 שֶׁלמִֿצְוֺת שְׂכָרָן, 2:2; 3:2 שׁלמֿלכות בשׁלומהּ מתפלל הֲוֵי; compare in Syriac, as Luke 6:42 my words, Nö^§ 225). And with בְּשֶׁל בְּ, literally through that which belongs to or concerns, pleonastic for on account of (a late, unidiomatic translation of Aramaic בְּרִיל, from דִּי בְּ,, and לְ, as in Onk Gen 12:13 בדילי on my account, 30:27; 39:5 מָא בְּדִיל יוֺסֵף, בְּדִיל on account of what ? Judg 8:1; 2Sam 9:1; 1Kin 11:12, 39, etc.), Jonah 1:7 בְּשֶׁלְּמִי on account of whom ? (|| 1:8 בַּאֲשֶׁר לְמִי; probably a gloss), 1:12 בְּשֶׁלִּי ⟦HELY⟧ account of me (בְּדִילִי מַן, בְּדִיל ᵑ7); Eccl 8:17 בְּשֶׁל אֲשֶׁר יַעֲמֹל הָאָדָם לְבַקֵּשׁ on account of (the fact) that (= seeing that) man labours, etc. (unidiomatic translation of Aramaic בְּדִיל דְּ because that, as Gen 6:3 בִּסְרָא דְּאִינוּן בְּדִיל, 39:9 אִיתְּתֵיהּ דְּאַתְּ בְּרִיל [for Hebrew בַּאֲשֶׁר אַתְּ אִשְׁתּוֺ]; Palmyrene די בדיל Ldzb^233, — in Tariff 1:4 (Cooke^N. Semitic Inscr. 320) = ἐπειδή).
+> **Szakasz:** שֶׁל, like אֲשֶׁרלְ (אֲשֶׁר 7b), a mark of the Genitive: thrice, adding slight emphasis to the suffix, Song 1:6 = 8:12 כַּרְמִי שֶׁלִּי my vineyard (literally my vineyard, which is mine), 3:7 מִטָּתוֺ שֶׁלִּשְׁלֹמֹה (so often in Late Hebrew, but without any special emphasis, as Aboth 1:12 שׁלאֿהרן מתלמידיווּ הֲוֵי be of Aaron's disciples, 2:1 שֶׁלמִֿצְוֺת שְׂכָרָן, 2:2; 3:2 שׁלמֿלכות בשׁלומהּ מתפלל הֲוֵי; compare in Syriac, as Luke 6:42 my words, Nö^§ 225). And with בְּשֶׁל בְּ, literally through that which belongs to or concerns, pleonastic for on account of (a late, unidiomatic translation of Aramaic בְּרִיל, from דִּי בְּ,, and לְ, as in Onk Gen 12:13 בדילי on my account, 30:27; 39:5 מָא בְּדִיל יוֺסֵף, בְּדִיל on account of what ? Judg 8:1; 2Sam 9:1; 1Kin 11:12, 39, etc.), Jonah 1:7 בְּשֶׁלְּמִי on account of whom ? (|| 1:8 בַּאֲשֶׁר לְמִי; probably a gloss), 1:12 בְּשֶׁלִּי ⟦HELY⟧ account of me (בְּדִילִי מַן, בְּדִיל ᵑ7); Eccl 8:17 בְּשֶׁל אֲשֶׁר יַעֲמֹל הָאָדָם לְבַקֵּשׁ on account of (the fact) that (= seeing that) man labours, etc. (unidiomatic translation of Aramaic בְּדִיל דְּ because that, as Gen 6:3 בִּסְרָא דְּאִינוּן בְּדִיל, 39:9 אִיתְּתֵיהּ דְּאַתְּ בְּרִיל [for Hebrew בַּאֲשֶׁר אַתְּ אִשְׁתּוֺ]; Palmyrene די בדיל Ldzb^233, — in Tariff 1:4 (Cooke^N. Semitic Inscr. 320) = ἐπειδή).
 
-**A következő szakasz eleje:** [שֹׁא] see [ שׁוֺא].…
+> **A következő szakasz eleje:** [שֹׁא] see [ שׁוֺא].…
 
 - A: `an`
 - B: `on`
@@ -1812,11 +1812,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T0f9506d9465e (H8064 שָׁמַיִם)
 
-**Az előző szakasz vége:** …1c; rarely of angels, ׳צ
+> **Az előző szakasz vége:** …1c; rarely of angels, ׳צ
 
-**Szakasz:** 1b; before which fowl fly Gen 1:20 (P), compare Deut 4:17; Jer 8:7; Prov 30:19, עוֺף הַשּׁ׳ Gen 2:19 (J), 1:19 (P) + (עוֺף 1), צִפֹּר שׁ׳ Psa 8:9, נִשְׁרֵי שׁ׳ Lam 4:19; as רָקִיע (q. v.) Gen 1:8 (P), Psa 19:2, with waters beneath and above Gen 1:9 (P, compare 1:7), Psa 148:4, darkened with clouds 1Kin 18:45, cleared by wind Job 26:13; whence comes rain Gen 8:2 (J), Judg 5:4; Deut 11:11 +, and dew Gen 27:28 (J), 27:39 (E), Deut 33:28 (poem) +. compare בִּרְכֹת שׁ׳ Gen 49:25 (poem in J), שׁ׳ מֶגֶר Deut 33:13 (poem), but also (destructive) fire 2Kin 1:10 (twice in verse); Job 1:16 + (see also 2a below); ׳הֹבְרֵישׁ Isa 47:13, i.e. astrologers, compare ׳אוֺתוֺתהַשּׁ Jer 10:2; as high Gen 11:4 (J), Amos (:2(opposed to שְׁאוֺל), 11:6 (opposed to אֶרֶץ) +, עַד־לֵב הַשּׁ׳ Deut 4:11;as over all the earth, תַּחַת (כָּלֿ)הַשּׁ׳ Gen 6:17; 7:19 (both P), Deut 2:25; Eccl 1:13 וגו ׳מִתַּחַת (of extermination) Exod 17:14 (E), Deut 7:24; 9:14 +; specifically of Israel, שָׁמֶיךָ 28:23, שְׁמֵיכֶם Lev 26:19 (H); בֵּין הַשּׁ׳ וּבֵין הָאָרֶץ 2Sam 18:9 (hung from tree), 1Chr 21:16 (of angel), compare Ezek 8:3 (Ezekiel in vision), Zech 5:9 (flying ephah); הַשּׁ׳ הַשּׁ׳ מִקְּצֵה וְעַד־קְצֵה of limits of horizon Deut 4:32, compare 30:4; Neh 1:9; Psa 19:7 as made by God Jer 51:15 (opposed to תֵּבֵל), Psa 8:4 +? Deut 11:21; Job 14:12; Psa 89:30; ⟦HELY⟧ וְ(הָ)אָרֶץ = universe (compare in Sabean, SabDenkm^No.41.42, l.3) Deut 3:24 Gen 1:1 (P) + (especially Deuteronomy, Isa^2, Psalms), + הַיָם Exod 20:11; Hag 2:6, etc., + מַיִם מִתַּחַת לָאָרֶץ Exod 20:4= Deut 5:8,.compare Prov 30:4, etc.; opposed to תְּהוֺם 8:27 (+ אֶרֶץ 8:29) שׁ׳ חֲרָשָׁה וְהָאָרֶץ חֲרָשִׁים as part of future glory Isa 65:17; 66:22.
+> **Szakasz:** 1b; before which fowl fly Gen 1:20 (P), compare Deut 4:17; Jer 8:7; Prov 30:19, עוֺף הַשּׁ׳ Gen 2:19 (J), 1:19 (P) + (עוֺף 1), צִפֹּר שׁ׳ Psa 8:9, נִשְׁרֵי שׁ׳ Lam 4:19; as רָקִיע (q. v.) Gen 1:8 (P), Psa 19:2, with waters beneath and above Gen 1:9 (P, compare 1:7), Psa 148:4, darkened with clouds 1Kin 18:45, cleared by wind Job 26:13; whence comes rain Gen 8:2 (J), Judg 5:4; Deut 11:11 +, and dew Gen 27:28 (J), 27:39 (E), Deut 33:28 (poem) +. compare בִּרְכֹת שׁ׳ Gen 49:25 (poem in J), שׁ׳ מֶגֶר Deut 33:13 (poem), but also (destructive) fire 2Kin 1:10 (twice in verse); Job 1:16 + (see also 2a below); ׳הֹבְרֵישׁ Isa 47:13, i.e. astrologers, compare ׳אוֺתוֺתהַשּׁ Jer 10:2; as high Gen 11:4 (J), Amos (:2(opposed to שְׁאוֺל), 11:6 (opposed to אֶרֶץ) +, עַד־לֵב הַשּׁ׳ Deut 4:11;as over all the earth, תַּחַת (כָּלֿ)הַשּׁ׳ Gen 6:17; 7:19 (both P), Deut 2:25; Eccl 1:13 וגו ׳מִתַּחַת (of extermination) Exod 17:14 (E), Deut 7:24; 9:14 +; specifically of Israel, שָׁמֶיךָ 28:23, שְׁמֵיכֶם Lev 26:19 (H); בֵּין הַשּׁ׳ וּבֵין הָאָרֶץ 2Sam 18:9 (hung from tree), 1Chr 21:16 (of angel), compare Ezek 8:3 (Ezekiel in vision), Zech 5:9 (flying ephah); הַשּׁ׳ הַשּׁ׳ מִקְּצֵה וְעַד־קְצֵה of limits of horizon Deut 4:32, compare 30:4; Neh 1:9; Psa 19:7 as made by God Jer 51:15 (opposed to תֵּבֵל), Psa 8:4 +? Deut 11:21; Job 14:12; Psa 89:30; ⟦HELY⟧ וְ(הָ)אָרֶץ = universe (compare in Sabean, SabDenkm^No.41.42, l.3) Deut 3:24 Gen 1:1 (P) + (especially Deuteronomy, Isa^2, Psalms), + הַיָם Exod 20:11; Hag 2:6, etc., + מַיִם מִתַּחַת לָאָרֶץ Exod 20:4= Deut 5:8,.compare Prov 30:4, etc.; opposed to תְּהוֺם 8:27 (+ אֶרֶץ 8:29) שׁ׳ חֲרָשָׁה וְהָאָרֶץ חֲרָשִׁים as part of future glory Isa 65:17; 66:22.
 
-**A következő szakasz eleje:** b. phrases are: אֲרֻבּוֺת הַשּׁ׳ (letting rain through) Gen 7:11; 8:2 (P), Mal 3:10 (figurative), compare י׳ הֲיַעֲשֶׂה ׳א ׳בַּשּׁ 2Kin 7:2, 19, so דַּלְתֵי שׁ׳ Psa 78:23 (for manna), compare דְָּגַן שׁ׳…
+> **A következő szakasz eleje:** b. phrases are: אֲרֻבּוֺת הַשּׁ׳ (letting rain through) Gen 7:11; 8:2 (P), Mal 3:10 (figurative), compare י׳ הֲיַעֲשֶׂה ׳א ׳בַּשּׁ 2Kin 7:2, 19, so דַּלְתֵי שׁ׳ Psa 78:23 (for manna), compare דְָּגַן שׁ׳…
 
 - A: `especially׳(הַ)שּׁ`
 - B: `especially (הַ)שּׁ׳`
@@ -1834,11 +1834,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tcbe906a75bcc (H3083 יְהוֹנָתָן)
 
-**Az előző szakasz vége:** …ough-out, with occasional variant reading (י׳ hath given; compare נְתַנְאֵל נְתַנְיָהוּ, אֶלְנָתָן, & references, Temanite רמננתן Hal^RÉJ 1884, ix. 7 f. Nbr^Stud. Bib. i. 211; Sabean והבאום, Hal^10) —
+> **Az előző szakasz vége:** …ough-out, with occasional variant reading (י׳ hath given; compare נְתַנְאֵל נְתַנְיָהוּ, אֶלְנָתָן, & references, Temanite רמננתן Hal^RÉJ 1884, ix. 7 f. Nbr^Stud. Bib. i. 211; Sabean והבאום, Hal^10) —
 
-**Szakasz:** יְהוֺ׳ son of Saul 1Sam 14:6, 8; 18:1 (twice in verse) + 40 t. 1Samuel; 2Sam 1:4 18t. 2Samuel; 1Chr 8:33-34, 9:39-40, = יוֺ׳ 1Sam 13:2, ⟦HELY⟧ 1Samuel; 1Chr 10:2.
+> **Szakasz:** יְהוֺ׳ son of Saul 1Sam 14:6, 8; 18:1 (twice in verse) + 40 t. 1Samuel; 2Sam 1:4 18t. 2Samuel; 1Chr 8:33-34, 9:39-40, = יוֺ׳ 1Sam 13:2, ⟦HELY⟧ 1Samuel; 1Chr 10:2.
 
-**A következő szakasz eleje:** 2 יְהוֺ׳ son of Abiathar 2Sam 15:27, 36; 17:17, 20; = יוֺ׳ 1Kin 1:42-43,.…
+> **A következő szakasz eleje:** 2 יְהוֺ׳ son of Abiathar 2Sam 15:27, 36; 17:17, 20; = יוֺ׳ 1Kin 1:42-43,.…
 
 - A: `3 27t.`
 - B: `327t.`
@@ -1856,11 +1856,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7fbe5eb72f7b (H8267 שֶׁ֫קֶר)
 
-**Az előző szakasz vége:** …; דבּר שׁ׳ Micah 6:12 + (see [ דָּבַר], דָּבָר); אִמְרֵ י שׁ׳ Isa 32:7; שׂפת(י) שׁ׳ Psa 31:19; 120:2; Prov 10:18; 17:7; טפל שׁ׳ Job 13:4; Psa 119:69, compare 119:163; absolute false ! 2Kin 9:12; Jer 37:14.
+> **Az előző szakasz vége:** …; דבּר שׁ׳ Micah 6:12 + (see [ דָּבַר], דָּבָר); אִמְרֵ י שׁ׳ Isa 32:7; שׂפת(י) שׁ׳ Psa 31:19; 120:2; Prov 10:18; 17:7; טפל שׁ׳ Job 13:4; Psa 119:69, compare 119:163; absolute false ! 2Kin 9:12; Jer 37:14.
 
-**Szakasz:** falsity, of false or self-deceived prophets: שׁ׳ נכּא prophesy falsely Jer 14:14; 23:25-26, 29:21; + ל person 27:10; 27:14, 16; נ׳ לַשּׁ׳ 27:15; ⟦HELY⟧ 5:31; 20:6; 29:9; מוֺרֶה שׁ׳ Isa 9:14; Hab 2:18; חזה שׁ׳ Zech 10:2; חֲזוֺן שׁ׳ Jer 14:14, etc., (+ 12 t.); רוּח שׁ׳.
+> **Szakasz:** falsity, of false or self-deceived prophets: שׁ׳ נכּא prophesy falsely Jer 14:14; 23:25-26, 29:21; + ל person 27:10; 27:14, 16; נ׳ לַשּׁ׳ 27:15; ⟦HELY⟧ 5:31; 20:6; 29:9; מוֺרֶה שׁ׳ Isa 9:14; Hab 2:18; חזה שׁ׳ Zech 10:2; חֲזוֺן שׁ׳ Jer 14:14, etc., (+ 12 t.); רוּח שׁ׳.
 
-**A következő szakasz eleje:** 5 lie, falsehood, in General: דבר שׁ׳ Psa 101:7 (|| רְמִיָּה); דְּבַר שׁ׳ Prov 13:5; of מִלִּים Job 36:4; לְשׁוֺן שׁ׳ false tongue Prov 6:17; 12:19; 21:6; 26:28; Psa 109:2; of lips Prov 12:22; אִישׁ שׁ׳ 17:…
+> **A következő szakasz eleje:** 5 lie, falsehood, in General: דבר שׁ׳ Psa 101:7 (|| רְמִיָּה); דְּבַר שׁ׳ Prov 13:5; of מִלִּים Job 36:4; לְשׁוֺן שׁ׳ false tongue Prov 6:17; 12:19; 21:6; 26:28; Psa 109:2; of lips Prov 12:22; אִישׁ שׁ׳ 17:…
 
 - A: `׳נ ׳בשׁ`
 - B: `נ׳ בשׁ׳`
@@ -1878,11 +1878,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7237e3e399be (H6571 פָּרָשׁ)
 
-**Az előző szakasz vége:** …H6571. parash
+> **Az előző szakasz vége:** …H6571. parash
 
-**Szakasz:** II. [פָּרָשׁ] noun [masculine] horse, steed (less common synonym of סוּס ( > explained away by Schw^ZAW viii (1888). 191); Arabic فَرَسٌ horse, mare (often), so Ethiopic […]: compare Sabean פרס horse, Mordtm^Him. Inschr. 70); — Plural פָּרָשִׁים (erroneous for * פְּרָשִׁים Kö^ii. 1, 89) Ezek 27:14 +, suffix פָּרָשָׁיו Isa 28:28; 1Sam 8:11; — steeds Ezek 27:14 ( + סוּסִים, פְּרָדִים), from Togarmah; simile of swiftness Joel 2:4 (|| סוּסִים); probably also Isa 28:28; Jer 46:4 (|| סוּסִים, compare Gf Gie), and perhaps ⟦HELY⟧ 1Sam 8:11 (king subject).
+> **Szakasz:** II. [פָּרָשׁ] noun [masculine] horse, steed (less common synonym of סוּס ( > explained away by Schw^ZAW viii (1888). 191); Arabic فَرَسٌ horse, mare (often), so Ethiopic […]: compare Sabean פרס horse, Mordtm^Him. Inschr. 70); — Plural פָּרָשִׁים (erroneous for * פְּרָשִׁים Kö^ii. 1, 89) Ezek 27:14 +, suffix פָּרָשָׁיו Isa 28:28; 1Sam 8:11; — steeds Ezek 27:14 ( + סוּסִים, פְּרָדִים), from Togarmah; simile of swiftness Joel 2:4 (|| סוּסִים); probably also Isa 28:28; Jer 46:4 (|| סוּסִים, compare Gf Gie), and perhaps ⟦HELY⟧ 1Sam 8:11 (king subject).
 
-**A következő szakasz eleje:** II. פָּרָשׁ noun masculine^Nahum 3:3 horseman (i.e. * parrâš, compare Ges^§ 84 b.b; Arabic فَارِسٌ; Ethiopic […]: Aramaic פָּרָשׁ […]); — absolute פ׳ 3:3; Jer 4:29, also פָּרַשׁ Ezek 26:10 (as if constru…
+> **A következő szakasz eleje:** II. פָּרָשׁ noun masculine^Nahum 3:3 horseman (i.e. * parrâš, compare Ges^§ 84 b.b; Arabic فَارِسٌ; Ethiopic […]: Aramaic פָּרָשׁ […]); — absolute פ׳ 3:3; Jer 4:29, also פָּרַשׁ Ezek 26:10 (as if constru…
 
 - A: `וגו וְרָצוּ וּבָעָרָשָׁיו בְּמֶרְכַבְחוֺ לוֺ ׳וְשָׂם`
 - B: `וְשָׂם לוֺ בְּמֶרְכַּבְתּוֺ וּבְפָרָשָׁיו וְרָצוּ וגו׳`
@@ -1898,11 +1898,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T39383d2e1619 (H7114 קָצַר)
 
-**Az előző szakasz vége:** …id., Perfect3masculine singular הִקְצַרְתָּ יְמֵי וגו׳ Psa 89:46.
+> **Az előző szakasz vége:** …id., Perfect3masculine singular הִקְצַרְתָּ יְמֵי וגו׳ Psa 89:46.
 
-**Szakasz:** II. [קָצַר] verb reap, harvest (Late Hebrew id., also קָצִיר harvest; compare Assyrian ⟦HELY⟧ join together, collect; see Dl^Pr 166 f. Zehnpf^BAS i. 503 (not Syriac ܩܛܰܪ bind, Ethiopic […]: [] constringere, see Nö^ZMG xl (1886), 735)); —
+> **Szakasz:** II. [קָצַר] verb reap, harvest (Late Hebrew id., also קָצִיר harvest; compare Assyrian ⟦HELY⟧ join together, collect; see Dl^Pr 166 f. Zehnpf^BAS i. 503 (not Syriac ܩܛܰܪ bind, Ethiopic […]: [] constringere, see Nö^ZMG xl (1886), 735)); —
 
-**A következő szakasz eleje:** Qal Perfect3plural קָצָ֑רוּ Jer 12:13, etc.; Imperfect3masculine singular יִקְצוֺר Isa 17:5; Eccl 11:4 + Prov 22:8 Kt (Qr יִקְצָרֿ); 3 masculine plural יִקְצֹרוּן Ruth 2:9, etc.; Imperative masculine …
+> **A következő szakasz eleje:** Qal Perfect3plural קָצָ֑רוּ Jer 12:13, etc.; Imperfect3masculine singular יִקְצוֺר Isa 17:5; Eccl 11:4 + Prov 22:8 Kt (Qr יִקְצָרֿ); 3 masculine plural יִקְצֹרוּן Ruth 2:9, etc.; Imperative masculine …
 
 - A: `‡aƒâru`
 - B: `ḳaṣâru`
@@ -1915,11 +1915,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tf9998013e74b (H3695 כַּסְלֻחִים)
 
-**Az előző szakasz vége:** …H3695. Kasluchim
+> **Az előző szakasz vége:** …H3695. Kasluchim
 
-**Szakasz:** כַּסְלֻחִים proper name, of a people Gen 10:14 (ᵐ5 D Ξασμωνιειμ, ᵐ5^L ⟦HELY⟧ E Χαλοειμ) = 1Chr 1:12 (A Χασλωνιειμ, ᵐ5^L Χασλωειμ), among the sons of מִצְרַיִם not identified; conjectures in Thes Di.
+> **Szakasz:** כַּסְלֻחִים proper name, of a people Gen 10:14 (ᵐ5 D Ξασμωνιειμ, ᵐ5^L ⟦HELY⟧ E Χαλοειμ) = 1Chr 1:12 (A Χασλωνιειμ, ᵐ5^L Χασλωειμ), among the sons of מִצְרַיִם not identified; conjectures in Thes Di.
 
-**A következő szakasz eleje:** תָּבוֺר כִּסְלֹת see כְּסֻלּוֺת above…
+> **A következő szakasz eleje:** תָּבוֺר כִּסְלֹת see כְּסֻלּוֺת above…
 
 - A: `Ξασλωνιειμ`
 - B: `Χασλωνιειμ`
@@ -1933,11 +1933,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T6283c495da71 (H4676 מַצֵּבָה)
 
-**Az előző szakasz vége:** …H4676. matstsebah
+> **Az előző szakasz vége:** …H4676. matstsebah
 
-**Szakasz:** מַצֶּ֫בֶת מַצֵּבָה, noun feminine pillar, ⟦HELY⟧ stump; — absolute מַצֵּבָה Hosea 3:4 +,מַצֶּ֫בֶת 2Sam 18:18 a (read ᵐ5 הַמּ׳ Dr Bu Kit), 18:18 b Isa 6:13, construct מַצְּבַת 2Kin 3:2; 10:27, מַצֶּ֫בֶת Gen 35:14, 20; suffix מַצַּבְתָּהּ Isa 6:13; plural absolute מַצֵּבוֺת 1Kin 14:23, construct מַצְּבוֺת 2Kin 10:26, etc.; —
+> **Szakasz:** מַצֶּ֫בֶת מַצֵּבָה, noun feminine pillar, ⟦HELY⟧ stump; — absolute מַצֵּבָה Hosea 3:4 +,מַצֶּ֫בֶת 2Sam 18:18 a (read ᵐ5 הַמּ׳ Dr Bu Kit), 18:18 b Isa 6:13, construct מַצְּבַת 2Kin 3:2; 10:27, מַצֶּ֫בֶת Gen 35:14, 20; suffix מַצַּבְתָּהּ Isa 6:13; plural absolute מַצֵּבוֺת 1Kin 14:23, construct מַצְּבוֺת 2Kin 10:26, etc.; —
 
-**A következő szakasz eleje:** 1. a. pillar, as monument, personal memorial 2Sam 18:18 (twice in verse).…
+> **A következő szakasz eleje:** 1. a. pillar, as monument, personal memorial 2Sam 18:18 (twice in verse).…
 
 - A: `maṣṣēbā,`
 - B: `maƒƒ¢b¹,`
@@ -1952,11 +1952,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2be6adeeb54b (H2204 זָקֵן)
 
-**Az előző szakasz vége:** …זָקֵן verb be or become old (compare, according to Thes, Arabic […] a she-camel that lets her lower lip hang down, see Lane^968; decrepit man) —
+> **Az előző szakasz vége:** …זָקֵן verb be or become old (compare, according to Thes, Arabic […] a she-camel that lets her lower lip hang down, see Lane^968; decrepit man) —
 
-**Szakasz:** Perfect3masculine singular זָקֵן Gen 18:12 14t. (often hard to ⟦HELY⟧ from predicate adjective זָקֵן q. v.); 3feminine singular זָָֽקְנָה Prov 23:22; 2masculine singular זָקַנְתָּ 1Sam 8:5; זָקַ֫נְתָּה Josh 13:1; 1singular זָקַנְתִּי 23:2-3t.; זָקַנְ֑תִּי Gen 18:13; 27:2; Imperfect וַיִּזְקַן2Chr 24:15; — be (or become) old Gen 18:12-13, 19:31; 27:1-2,(all J), 1Sam 2:22; 4:18; 8:1; 8:5; 12:2; 1Sam 17:12; 2Sam 19:33; 1Kin 1:1, 15; 2Kin 4:14; also Gen 24:1 (|| בא בימים), so Josh 13:1 (twice in verse); 23:1-2,(|| here בָּאתִי בימים), 1Chr 23:1 (|| שָׂבַע ימים), 2Chr 24:15 (|| id.); Prov 23:22; Psa 37:25 (opposed to || היה נער); note especially זָקַנְתִּי מִהְיוֺת לאישׁ Ruth 1:12 I am too old to belong to a man (husband).
+> **Szakasz:** Perfect3masculine singular זָקֵן Gen 18:12 14t. (often hard to ⟦HELY⟧ from predicate adjective זָקֵן q. v.); 3feminine singular זָָֽקְנָה Prov 23:22; 2masculine singular זָקַנְתָּ 1Sam 8:5; זָקַ֫נְתָּה Josh 13:1; 1singular זָקַנְתִּי 23:2-3t.; זָקַנְ֑תִּי Gen 18:13; 27:2; Imperfect וַיִּזְקַן2Chr 24:15; — be (or become) old Gen 18:12-13, 19:31; 27:1-2,(all J), 1Sam 2:22; 4:18; 8:1; 8:5; 12:2; 1Sam 17:12; 2Sam 19:33; 1Kin 1:1, 15; 2Kin 4:14; also Gen 24:1 (|| בא בימים), so Josh 13:1 (twice in verse); 23:1-2,(|| here בָּאתִי בימים), 1Chr 23:1 (|| שָׂבַע ימים), 2Chr 24:15 (|| id.); Prov 23:22; Psa 37:25 (opposed to || היה נער); note especially זָקַנְתִּי מִהְיוֺת לאישׁ Ruth 1:12 I am too old to belong to a man (husband).
 
-**A következő szakasz eleje:** Hiph`il only Imperfect3masculine singular יַזְקִין inchoate shew age, grow old = senescere Ew^§ 122 c, compare Di; of youth Prov 22:6; of tree-root Job 14:8.…
+> **A következő szakasz eleje:** Hiph`il only Imperfect3masculine singular יַזְקִין inchoate shew age, grow old = senescere Ew^§ 122 c, compare Di; of youth Prov 22:6; of tree-root Job 14:8.…
 
 - A: `distinguished`
 - B: `distinguish`
@@ -1971,11 +1971,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T5444abab0238 (H8174 שַׁ֫עַף)
 
-**Az előző szakasz vége:** …H8174. Sha
+> **Az előző szakasz vége:** …H8174. Sha
 
-**Szakasz:** ⟦HELY⟧ proper name, masculine in clan of Caleb, Σαγαε, A Σαγαφ, ᵐ5^L Σααφ; —
+> **Szakasz:** ⟦HELY⟧ proper name, masculine in clan of Caleb, Σαγαε, A Σαγαφ, ᵐ5^L Σααφ; —
 
-**A következő szakasz eleje:** 1 שׁ׳ 1Chr 2:49.…
+> **A következő szakasz eleje:** 1 שׁ׳ 1Chr 2:49.…
 
 - A: `'aph שַׁ֫עַף`
 - B: `שַׁ֫עַף`
@@ -1988,11 +1988,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T38ac20f7b8e2 (H7565 רֶ֫שֶׁף)
 
-**Az előző szakasz vége:** …I. רֶ֫שֶׁף noun masculine^Hab 3:5 flame, fire-bolt; — absolute ר׳ Deut 32:24 +; plural רְשָׁפִים Psa 78:48, construct ׳רִשְׁפֵ 76:4, רִשְׁפֵּי Song 8:6; suffix רְשֶׁפֶיהָ 8:6; —
+> **Az előző szakasz vége:** …I. רֶ֫שֶׁף noun masculine^Hab 3:5 flame, fire-bolt; — absolute ר׳ Deut 32:24 +; plural רְשָׁפִים Psa 78:48, construct ׳רִשְׁפֵ 76:4, רִשְׁפֵּי Song 8:6; suffix רְשֶׁפֶיהָ 8:6; —
 
-**Szakasz:** flame: ר׳ ⟦HELY⟧ Song 8:6 its flames (that is of אַהֲבָה, קִנְאָה) are flames of fire; בְּנֵי ר׳ Job 5:7 = sparks; ר׳ = pointed flame of lightning Psa 78:48 (|| בָּרָד); ר׳ קָ֑שֶׁת 76:4 Sharp flames of the bow, figurative for arrows.
+> **Szakasz:** flame: ר׳ ⟦HELY⟧ Song 8:6 its flames (that is of אַהֲבָה, קִנְאָה) are flames of fire; בְּנֵי ר׳ Job 5:7 = sparks; ר׳ = pointed flame of lightning Psa 78:48 (|| בָּרָד); ר׳ קָ֑שֶׁת 76:4 Sharp flames of the bow, figurative for arrows.
 
-**A következő szakasz eleje:** 2 fire-bolt of יְ׳ bringing pestilence and death, Deut 32:24 (compare Dr; || קֶטֶב מְרִירִי), Hab 3:5 (|| דֶּבֶר).…
+> **A következő szakasz eleje:** 2 fire-bolt of יְ׳ bringing pestilence and death, Deut 32:24 (compare Dr; || קֶטֶב מְרִירִי), Hab 3:5 (|| דֶּבֶר).…
 
 - A: `ר׳ אֵשׁ`
 - B: `׳ר אֵשׁ`
@@ -2006,11 +2006,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T43bd379380ae (H2428 חַ֫יִל)
 
-**Az előző szakasz vége:** …חַיִל גִּבּוֺרֵי מלחמה), 14:7; 16:7; 23:14 +; so usually Jeremiah: Jer 32:2; 34:1 +; frequently Ezekiel: Ezek 17:17; 27:10 +; Dan 11:7, 13, 25 (twice in verse); 11:26; = a band 1Sam 10:26 (ᵑ0, but see
+> **Az előző szakasz vége:** …חַיִל גִּבּוֺרֵי מלחמה), 14:7; 16:7; 23:14 +; so usually Jeremiah: Jer 32:2; 34:1 +; frequently Ezekiel: Ezek 17:17; 27:10 +; Dan 11:7, 13, 25 (twice in verse); 11:26; = a band 1Sam 10:26 (ᵑ0, but see
 
-**Szakasz:** 2, adfin.); of train of Queen of Sheba ח׳ גדול 1Kin 10:2 2Chr 9:1; חֵיל כָּבֵד Isa 36:2 = 2Kin 18:17 a powerful army (on form compare Sta^§ 194 c); also (late) חֵיל הַצָּבָא 1Chr 20:1; 2Chr 26:13, חֵיל עָם Est 8:11; הֲמוֺן חֲיָלִים Dan 11:10; ⟦HELY⟧ 2Sam 24:2 = captain of the host, שָׂרֵי הח׳ 24:4; 24:4; שָׂרֵי הַחֲיָלִים captains of armies (bands, divisions) 1Kin 15:20 2Chr 16:4; 2Kin 25:23; Jer 40:7, 13; 41:11, 13, 16; 42:1, 8; 43:4-5,. פִּקּוּדֵי החִיל Num 31:14 (P). — חֵילוּ Ezek 32:31 omitted by B Hi Co: for חֵילֵךְ 27:11 read probably a proper name, of a location, compare Da; Co proposes חתלון (compare 47:15; 48:1), Hal^MÈl. Epigr. 1874, 69 חלך = Cilicia, see Lag^M i. 211.
+> **Szakasz:** 2, adfin.); of train of Queen of Sheba ח׳ גדול 1Kin 10:2 2Chr 9:1; חֵיל כָּבֵד Isa 36:2 = 2Kin 18:17 a powerful army (on form compare Sta^§ 194 c); also (late) חֵיל הַצָּבָא 1Chr 20:1; 2Chr 26:13, חֵיל עָם Est 8:11; הֲמוֺן חֲיָלִים Dan 11:10; ⟦HELY⟧ 2Sam 24:2 = captain of the host, שָׂרֵי הח׳ 24:4; 24:4; שָׂרֵי הַחֲיָלִים captains of armies (bands, divisions) 1Kin 15:20 2Chr 16:4; 2Kin 25:23; Jer 40:7, 13; 41:11, 13, 16; 42:1, 8; 43:4-5,. פִּקּוּדֵי החִיל Num 31:14 (P). — חֵילוּ Ezek 32:31 omitted by B Hi Co: for חֵילֵךְ 27:11 read probably a proper name, of a location, compare Da; Co proposes חתלון (compare 47:15; 48:1), Hal^MÈl. Epigr. 1874, 69 חלך = Cilicia, see Lag^M i. 211.
 
-**A következő szakasz eleje:** חַ֫יִל noun masculine power, strength, army (see Biblical Hebrew II. חיל חול,); —…
+> **A következő szakasz eleje:** חַ֫יִל noun masculine power, strength, army (see Biblical Hebrew II. חיל חול,); —…
 
 - A: `׳שַׂר־הח`
 - B: `שַׂר־הח׳`
@@ -2028,9 +2028,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T95a406968cb3 (H2362 חַוְרָן)
 
-**Az előző szakasz vége:** …H2362. Chavran
+> **Az előző szakasz vége:** …H2362. Chavran
 
-**Szakasz:** חַוְרָן proper name, of a territory (meaning unknown; conjectures are: — black-land (as basaltic region); supported by black, dialect of Yemen, Maltzan^ZMG 1874, 230, and tokens of immigration from Yemen into Haurân, Wetzst in De^Job 2:598; ZKW 1884, 120; land of caves, Thes Hi-Sm, Porter^Dict. Bib., and hollow, GASm^Geogr. 552, who compare Hebrew חור hole; but this probably from III. חרר, and Arabic […], hollow, different from […]) — district southeast from Mt. Hermon, extending between Jaulan and Lejah, toward Syrian desert; only גְּבוּל חַוְרָ֑ן Ezek 47:16 compare דַּמֶּשֶׂק וּמִבֵּין חַוְשָרן מִבֵּין ⟦HELY⟧ = Assyrian Ḫaurani Dl^Pa 294; ᵐ5 Αυρανιτις, and so Jos^Ant. xiv. 10, 1 etc., Arabic […]. On this district see Wetzst^Hauran, (1860) and in De^Job 2. 597ff. Bd^Pal 195 ff. Schumacher^Across the Jordan, 1889; ZPV xii. 1889, 225 ff. (with map) GASm^Geogr. 552 f. 609 ff.
+> **Szakasz:** חַוְרָן proper name, of a territory (meaning unknown; conjectures are: — black-land (as basaltic region); supported by black, dialect of Yemen, Maltzan^ZMG 1874, 230, and tokens of immigration from Yemen into Haurân, Wetzst in De^Job 2:598; ZKW 1884, 120; land of caves, Thes Hi-Sm, Porter^Dict. Bib., and hollow, GASm^Geogr. 552, who compare Hebrew חור hole; but this probably from III. חרר, and Arabic […], hollow, different from […]) — district southeast from Mt. Hermon, extending between Jaulan and Lejah, toward Syrian desert; only גְּבוּל חַוְרָ֑ן Ezek 47:16 compare דַּמֶּשֶׂק וּמִבֵּין חַוְשָרן מִבֵּין ⟦HELY⟧ = Assyrian Ḫaurani Dl^Pa 294; ᵐ5 Αυρανιτις, and so Jos^Ant. xiv. 10, 1 etc., Arabic […]. On this district see Wetzst^Hauran, (1860) and in De^Job 2. 597ff. Bd^Pal 195 ff. Schumacher^Across the Jordan, 1889; ZPV xii. 1889, 225 ff. (with map) GASm^Geogr. 552 f. 609 ff.
 
 - A: `47:18;`
 - B: `47:18; 47:18;`
@@ -2044,11 +2044,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T5b74ac7b4660 (H7971 שָׁלַח)
 
-**Az előző szakasz vége:** …bic سَرَحَ (r = l), send forth, drive cattle to pasture, send messenger, etc., but then different √ for I. שֶׁלַךְ, Arabic […], weapon; Assyrian probably šalû (send, hurl?), whence tešlitu, command); —
+> **Az előző szakasz vége:** …bic سَرَحَ (r = l), send forth, drive cattle to pasture, send messenger, etc., but then different √ for I. שֶׁלַךְ, Arabic […], weapon; Assyrian probably šalû (send, hurl?), whence tešlitu, command); —
 
-**Szakasz:** Perfect3masculine singular שׁ׳ Gen 42:4 2masculine singular suffix שְׁלַחְתָּ֑נִי Exod 5:22, etc.; Imperfect3masculine singular יִשְׁלַח Gen 3:22 +, 2 feminine plural תִּשְׁלַ֫חְנָה Ezek 23:40 (Judg 5:26 read תִּשְׁלָחֶנָּה? Ges § 47 k); Imperative masculine singular שְׁלַךְ 1Sam 20:31 +, masculine plural שְׁלָ֑חוּ 2Kin 2:17; Infinitive abs. שָׁל(וֺ)ךְַ Num 22:37 +; construct ⟦HELY⟧ 22:15 +, שְׁלַךְ Isa 58:9, suffix שָׁלְחֶ֑ךָ Gen 38:17 etc.; Participle act. שֹׁלֵךְַ Exod 9:14 +, etc.; שָׁלוּחַ 1Kin 14:6 +, etc., —
+> **Szakasz:** Perfect3masculine singular שׁ׳ Gen 42:4 2masculine singular suffix שְׁלַחְתָּ֑נִי Exod 5:22, etc.; Imperfect3masculine singular יִשְׁלַח Gen 3:22 +, 2 feminine plural תִּשְׁלַ֫חְנָה Ezek 23:40 (Judg 5:26 read תִּשְׁלָחֶנָּה? Ges § 47 k); Imperative masculine singular שְׁלַךְ 1Sam 20:31 +, masculine plural שְׁלָ֑חוּ 2Kin 2:17; Infinitive abs. שָׁל(וֺ)ךְַ Num 22:37 +; construct ⟦HELY⟧ 22:15 +, שְׁלַךְ Isa 58:9, suffix שָׁלְחֶ֑ךָ Gen 38:17 etc.; Participle act. שֹׁלֵךְַ Exod 9:14 +, etc.; שָׁלוּחַ 1Kin 14:6 +, etc., —
 
-**A következő szakasz eleje:** 1 send: human subject, especially…
+> **A következő szakasz eleje:** 1 send: human subject, especially…
 
 - A: `שְׁלֹחַ`
 - B: `שְׁלֹתַ`
@@ -2066,11 +2066,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T801586bb9dac (H2063 זֹאת)
 
-**Az előző szakasz vége:** …עִם זֶה in spite of this Neh 5:18. — On זֶה אֵי which ? אֵי מִזֶּה whence ? לָזֹאת אֵי how ? see below אַי
+> **Az előző szakasz vége:** …עִם זֶה in spite of this Neh 5:18. — On זֶה אֵי which ? אֵי מִזֶּה whence ? לָזֹאת אֵי how ? see below אַי
 
-**Szakasz:** 2; and on ⟦HELY⟧
+> **Szakasz:** 2; and on ⟦HELY⟧
 
-**A következő szakasz eleje:** Note. — זֶה in 1Sam 17:34 (in many editions) is a typographical error (not a Kt) of Jacob b. Chayim's Rabbinic Bible of 1525 for שׂה sheep, which has been perpetuated hence in other subsequent editions…
+> **A következő szakasz eleje:** Note. — זֶה in 1Sam 17:34 (in many editions) is a typographical error (not a Kt) of Jacob b. Chayim's Rabbinic Bible of 1525 for שׂה sheep, which has been perpetuated hence in other subsequent editions…
 
 - A: `הַלֵּזוּ הַלָּזֶה, הַלָּז,.`
 - B: `הַלָּז, הַלָּזֶה, הַלֵּזוּ.`
@@ -2088,9 +2088,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T776c0f3ed2cd (H7781 שׁוּפָמִי)
 
-**Az előző szakasz vége:** …H7781. Shuphami
+> **Az előző szakasz vége:** …H7781. Shuphami
 
-**Szakasz:** שׁוּפָּמִי ⟦HELY⟧ of a people of foregoing, with article as collective noun Num 26:39.
+> **Szakasz:** שׁוּפָּמִי ⟦HELY⟧ of a people of foregoing, with article as collective noun Num 26:39.
 
 - A: `adjective,`
 - B: `adjecive,`
@@ -2103,9 +2103,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T80ac6d84d0b6 (H7628 שְׁבִי)
 
-**Az előző szakasz vége:** …noun masculine whence] שְׁבִיָּה
+> **Az előző szakasz vége:** …noun masculine whence] שְׁבִיָּה
 
-**Szakasz:** noun feminine captive (compare Rahlfs^עני u. ענר in Psalm 63); — שׁ׳ בַּת־צִיּוֺן Isa 52:2b (Bev^JPhII. xcii (1888) p.127 ingeniously, ׳וגו הַבַּת, שְׁבִי compare || שְׁבִי, v^a and, on {abbrev}הַבּ, Lam 2:13; read also שׁ׳ יְרוּשָׁלָ֑םִ v^a (for שְׁבִי) Oort Bu Du ⟦HELY⟧ Marti.
+> **Szakasz:** noun feminine captive (compare Rahlfs^עני u. ענר in Psalm 63); — שׁ׳ בַּת־צִיּוֺן Isa 52:2b (Bev^JPhII. xcii (1888) p.127 ingeniously, ׳וגו הַבַּת, שְׁבִי compare || שְׁבִי, v^a and, on {abbrev}הַבּ, Lam 2:13; read also שׁ׳ יְרוּשָׁלָ֑םִ v^a (for שְׁבִי) Oort Bu Du ⟦HELY⟧ Marti.
 
 - A: `Che^HParticiple`
 - B: `Che^Hpt`
@@ -2118,9 +2118,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T3bdcf199e8d2 (H6829 צָפוֹן)
 
-**Az előző szakasz vége:** …H6829. Tsaphon
+> **Az előző szakasz vége:** …H6829. Tsaphon
 
-**Szakasz:** II. צָפוֺן proper name, of a location on east bank of Jordan, in tribe of Gad, צ׳ Josh 13:27 (Σαφαν[ων]), צָפ֫וֺנָה Judg 12:1 (βοῤρἇν, ᵐ5^L Σεφηνα); according to Talmud = modern Amateh, north of Jabbok, GFM Buhl^Geogr. 259 (who doubts); ⟦HELY⟧ appears Tel Amarna Wkl^No. 174.
+> **Szakasz:** II. צָפוֺן proper name, of a location on east bank of Jordan, in tribe of Gad, צ׳ Josh 13:27 (Σαφαν[ων]), צָפ֫וֺנָה Judg 12:1 (βοῤρἇν, ᵐ5^L Σεφηνα); according to Talmud = modern Amateh, north of Jabbok, GFM Buhl^Geogr. 259 (who doubts); ⟦HELY⟧ appears Tel Amarna Wkl^No. 174.
 
 - A: `‚apuna`
 - B: `Ṣapuna`
@@ -2133,11 +2133,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2ebca1802f40 (H6960 קָוָה)
 
-**Az előző szakasz vége:** …II. [קָוָה] verb collect (Late Hebrew Hiph`il collect); —
+> **Az előző szakasz vége:** …II. [קָוָה] verb collect (Late Hebrew Hiph`il collect); —
 
-**Szakasz:** be collected, Perfect3plural וְנִקְווּ consecutive Jer 3:17 (of nations); Imperfect3masculine plural יִקָּווּ Gen 1:9 (P; of waters; both with אֶל location); so probably of ships (with ל person) Isa 60:9 (for יְקַוּוּ ᵑ0), see I. ⟦HELY⟧
+> **Szakasz:** be collected, Perfect3plural וְנִקְווּ consecutive Jer 3:17 (of nations); Imperfect3masculine plural יִקָּווּ Gen 1:9 (P; of waters; both with אֶל location); so probably of ships (with ל person) Isa 60:9 (for יְקַוּוּ ᵑ0), see I. ⟦HELY⟧
 
-**A következő szakasz eleje:** Pi`el 1.…
+> **A következő szakasz eleje:** Pi`el 1.…
 
 - A: `קזה`
 - B: `קוה`
@@ -2151,9 +2151,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T8306052003ae (H8612 תֹּ֫פֶת)
 
-**Az előző szakasz vége:** …H8612. Topheth
+> **Az előző szakasz vége:** …H8612. Topheth
 
-**Szakasz:** II. תֹּ֫פֶת proper name, of a location in valley of ⟦HELY⟧ south of Jerusalem (etymology doubtful, see GFM^Ency. Bib. MOLECH; RS^Semitic i. 357, 2nd ed. 372, 377 and others think Aramaic, = fire-place, compare שׁפת); — with article הַתּ׳ 2Kin 23:10 5t., article omitted Jer 7:32; 19:11-12, — place of sacrificing children 7:31, compare 7:32a 19:6 (compare 19:5), 2Kin 23:10; to become burial-place Jer 7:32b 19:11; in simile of desecrated city 19:12; 19:13 (מְקוֺם הַתּ׳); scene of a prophecy of Jeremiah, 19:14; — Ταφες, Ταφεθ (compare Lag^BN 78), ᵐ5^L^2Kin 23:10 Θαφφεθ. — See GFM^l.c. Salmond^Hast.DB TOPHET.
+> **Szakasz:** II. תֹּ֫פֶת proper name, of a location in valley of ⟦HELY⟧ south of Jerusalem (etymology doubtful, see GFM^Ency. Bib. MOLECH; RS^Semitic i. 357, 2nd ed. 372, 377 and others think Aramaic, = fire-place, compare שׁפת); — with article הַתּ׳ 2Kin 23:10 5t., article omitted Jer 7:32; 19:11-12, — place of sacrificing children 7:31, compare 7:32a 19:6 (compare 19:5), 2Kin 23:10; to become burial-place Jer 7:32b 19:11; in simile of desecrated city 19:12; 19:13 (מְקוֺם הַתּ׳); scene of a prophecy of Jeremiah, 19:14; — Ταφες, Ταφεθ (compare Lag^BN 78), ᵐ5^L^2Kin 23:10 Θαφφεθ. — See GFM^l.c. Salmond^Hast.DB TOPHET.
 
 - A: `בֶּן־תִנֹּם,`
 - B: `בֶּן־הִנֹּם,`
@@ -2171,9 +2171,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4c405c4a5511 (H5404 נֶשֶׁר)
 
-**Az előző szakasz vége:** …H5404. nesher
+> **Az előző szakasz vége:** …H5404. nesher
 
-**Szakasz:** נֶשֶׁר noun masculine^Deut 32:11 griffon-vulture, eagle (Late Hebrew id.; Assyrian našru; נַשְׁרָא ᵑ7; Syriac ܢܶܫܪܳܐ Arabic نَسْرٌ vulture (Lane^2780), vulgar Ethiopic Di^641; Sabean נסר proper name, of deity, and ביתן נסר DHM^ZMG. xxix (1875), 600; xxxvii (1883), 356); — absolute נ׳ Hosea 8:1 +; נָָֽשֶׁר Deut 28:49 +; plural נְשָׁרִים 2Sam 1:23 +, construct נִשְׁרֵי Lam 4:19; — sometimes (perhaps not always) the griffon-vulture (Tristr^NHB 172 ff. Dr^Deut 14:12 Now^Archi i. 84 Lane^2780), Micah 1:16 (bald, in simile) flying swiftly to prey Hab 1:8; Job 9:26, compare Prov 30:17 (בְּנֵי־נ׳), unclean Lev 11:13; Deut 14:12; soaring Job 39:27, also in simile Prov 23:5; Isa 40:31; Obadiah 4, building nest high Jer 49:16 (compare also Job 39:27); as swift also 2Sam 1:23, especially of Babylonian and Assyr. invader Jer 4:13; Lam 4:19, compare Hosea 8:1; Deut 28:49; Jer 48:40; 49:22 (all in comparisons), הַנֶּשֶׁר הַגָּדוֺל Ezek 17:3 (figurative of Nebuch.), 17:7 (figurative of king of Egypt); leaving no trace of flight Prov 30:19; as renewing youth (by moulting) Psa 103:5; as training and supporting its young Exod 19:4 (E), Deut 32:11 (song); ⟦HELY⟧ נ׳ of cherubim in vision Ezek 1:10; 10:4. — Only Micah 1:16 seems to compel reference to vulture (on eating fresh carrion by eagles see references in Di^Lev 11:13), and נ׳ may be a more comprehensive word, including both vulture and eagle.
+> **Szakasz:** נֶשֶׁר noun masculine^Deut 32:11 griffon-vulture, eagle (Late Hebrew id.; Assyrian našru; נַשְׁרָא ᵑ7; Syriac ܢܶܫܪܳܐ Arabic نَسْرٌ vulture (Lane^2780), vulgar Ethiopic Di^641; Sabean נסר proper name, of deity, and ביתן נסר DHM^ZMG. xxix (1875), 600; xxxvii (1883), 356); — absolute נ׳ Hosea 8:1 +; נָָֽשֶׁר Deut 28:49 +; plural נְשָׁרִים 2Sam 1:23 +, construct נִשְׁרֵי Lam 4:19; — sometimes (perhaps not always) the griffon-vulture (Tristr^NHB 172 ff. Dr^Deut 14:12 Now^Archi i. 84 Lane^2780), Micah 1:16 (bald, in simile) flying swiftly to prey Hab 1:8; Job 9:26, compare Prov 30:17 (בְּנֵי־נ׳), unclean Lev 11:13; Deut 14:12; soaring Job 39:27, also in simile Prov 23:5; Isa 40:31; Obadiah 4, building nest high Jer 49:16 (compare also Job 39:27); as swift also 2Sam 1:23, especially of Babylonian and Assyr. invader Jer 4:13; Lam 4:19, compare Hosea 8:1; Deut 28:49; Jer 48:40; 49:22 (all in comparisons), הַנֶּשֶׁר הַגָּדוֺל Ezek 17:3 (figurative of Nebuch.), 17:7 (figurative of king of Egypt); leaving no trace of flight Prov 30:19; as renewing youth (by moulting) Psa 103:5; as training and supporting its young Exod 19:4 (E), Deut 32:11 (song); ⟦HELY⟧ נ׳ of cherubim in vision Ezek 1:10; 10:4. — Only Micah 1:16 seems to compel reference to vulture (on eating fresh carrion by eagles see references in Di^Lev 11:13), and נ׳ may be a more comprehensive word, including both vulture and eagle.
 
 - A: `פְּני`
 - B: `פְּנֵי`
@@ -2191,9 +2191,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T640d3ed9b336 (H2945 טַף)
 
-**Az előző szakasz vége:** …H2945. taph
+> **Az előző szakasz vége:** …H2945. taph
 
-**Szakasz:** טַף noun masculine collective children (as going with quick, tripping steps; Ethiopic […] Di^1251) — טַף Jer 41:16 11t.; טָ֑ף 40:7 5t.; suffix טַפֵּנוּ Gen 43:8 5t.; טַפְּכֶם 45:19 10t.; טַפָּם 34:29 6t.; never construct and never plural (in 47:24 omitted by ᵐ5, compare Di); — children, little ones, 34:29 (E) + 18 t. J E (Genesis Exodus Numbers), also Deut 1:39 8t. D (including Josh 1:14; 8:35); P only Num 31:9, 17, 18, where note זָכָר בַּטָּ֑ף 31:17 = young boys, and הַטַף בַּנָּשִׁים 31:18 = young girls; also Judg 18:21; 21:10; 2Sam 15:22; Jer 40:7; 41:16; 43:6; Ezek 9:6; 2Chr 20:13; 31:18; Ezra 8:21; Est 3:13; 8:11; the words מְתִים וְנָשִׁים וְהַטָ֑ף Deut 2:34; 3:6 including all inhabitants; so אֲנָשִׁים וְהַנָּשִׁים וְהַטָּף 31:12; Jer 40:7; 43:6; טַף distinguished from בָּחוּר וּבְּתוּלָה Ezek 9:6; also from ⟦HELY⟧ 20:13, and from בְנֵיהֶם וּבְנוֺתֵיהֶם31:18. **Note that the word includes (or implies) women as well as children, in following: Gen 47:12; Exod 12:37 (E), 10:10; 10:24 (J), Num 32:16; 32:17 (J E; compare Di on 32:26).
+> **Szakasz:** טַף noun masculine collective children (as going with quick, tripping steps; Ethiopic […] Di^1251) — טַף Jer 41:16 11t.; טָ֑ף 40:7 5t.; suffix טַפֵּנוּ Gen 43:8 5t.; טַפְּכֶם 45:19 10t.; טַפָּם 34:29 6t.; never construct and never plural (in 47:24 omitted by ᵐ5, compare Di); — children, little ones, 34:29 (E) + 18 t. J E (Genesis Exodus Numbers), also Deut 1:39 8t. D (including Josh 1:14; 8:35); P only Num 31:9, 17, 18, where note זָכָר בַּטָּ֑ף 31:17 = young boys, and הַטַף בַּנָּשִׁים 31:18 = young girls; also Judg 18:21; 21:10; 2Sam 15:22; Jer 40:7; 41:16; 43:6; Ezek 9:6; 2Chr 20:13; 31:18; Ezra 8:21; Est 3:13; 8:11; the words מְתִים וְנָשִׁים וְהַטָ֑ף Deut 2:34; 3:6 including all inhabitants; so אֲנָשִׁים וְהַנָּשִׁים וְהַטָּף 31:12; Jer 40:7; 43:6; טַף distinguished from בָּחוּר וּבְּתוּלָה Ezek 9:6; also from ⟦HELY⟧ 20:13, and from בְנֵיהֶם וּבְנוֺתֵיהֶם31:18. **Note that the word includes (or implies) women as well as children, in following: Gen 47:12; Exod 12:37 (E), 10:10; 10:24 (J), Num 32:16; 32:17 (J E; compare Di on 32:26).
 
 - A: `בְּנֵיהֶם2Chr`
 - B: `בְּנֵיהֶם 2Chr`
@@ -2211,9 +2211,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9bfe2814c693 (H4445 מִלכֹּם)
 
-**Az előző szakasz vége:** …מַלְכָּם proper name, masculine a Benjamite 1Chr 8:9. ᵐ5 B Μελχας, A Μελχαμ, ᵐ5^L Μελχομ. On Jer 49:1, 3; Zeph 1:5 see מִלְכֹּם.
+> **Az előző szakasz vége:** …מַלְכָּם proper name, masculine a Benjamite 1Chr 8:9. ᵐ5 B Μελχας, A Μελχαμ, ᵐ5^L Μελχομ. On Jer 49:1, 3; Zeph 1:5 see מִלְכֹּם.
 
-**Szakasz:** מִלְכֹּם proper name, of a divinity Milcom, god of Ammonites (compare RS^Semitic i. 67) — מ׳ שִׁקֻּץ עַמֹּנִים 1Kin 11:5 (|| עַשְׁתֹּרֶת); compare מ׳ אֱלֹהֵי בְנֵי עַמּוֺן 11:33 (|| ⟦HELY⟧ so read also (for מֹלֶךְ ᵑ0) 11:7 (|| כְּמוֺשׁ); מ׳ תּוֺעֲבַת בְּנֵי־עַמּוֺן 2Kin 23:13 (|| as 1Kin 11:33); read מִלְכֹּם also for מַלְכָּם Jer 49:1, 3(ᵐ5 Μελχολ, Μελχομ), compare Gie, and Zeph 1:5 (ᵑ9 ᵑ6, compare Now), probably 2Sam 12:30 = 1Chr 20:2 (see מֶלֶךְ 5d), and perhaps Amos 1:15 (whence Jer 49:3; compare Dr Now; — not We GASm).
+> **Szakasz:** מִלְכֹּם proper name, of a divinity Milcom, god of Ammonites (compare RS^Semitic i. 67) — מ׳ שִׁקֻּץ עַמֹּנִים 1Kin 11:5 (|| עַשְׁתֹּרֶת); compare מ׳ אֱלֹהֵי בְנֵי עַמּוֺן 11:33 (|| ⟦HELY⟧ so read also (for מֹלֶךְ ᵑ0) 11:7 (|| כְּמוֺשׁ); מ׳ תּוֺעֲבַת בְּנֵי־עַמּוֺן 2Kin 23:13 (|| as 1Kin 11:33); read מִלְכֹּם also for מַלְכָּם Jer 49:1, 3(ᵐ5 Μελχολ, Μελχομ), compare Gie, and Zeph 1:5 (ᵑ9 ᵑ6, compare Now), probably 2Sam 12:30 = 1Chr 20:2 (see מֶלֶךְ 5d), and perhaps Amos 1:15 (whence Jer 49:3; compare Dr Now; — not We GASm).
 
 - A: `׳ע + כְּמוֺשׁ),`
 - B: `ע׳ + כְּמוֺשׁ),`
@@ -2229,11 +2229,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T803adeebb82a (H2418 חֲיָא)
 
-**Az előző szakasz vége:** …H2418. chaya
+> **Az előző szakasz vége:** …H2418. chaya
 
-**Szakasz:** [חֲיָא] verb live (see Biblical Hebrew ⟦HELY⟧ —
+> **Szakasz:** [חֲיָא] verb live (see Biblical Hebrew ⟦HELY⟧ —
 
-**A következő szakasz eleje:** Pe`al Imperative לְעָֽלְמִין חֱיִי live for ever! Dan 2:4; 3:9; 5:10; 6:7, 22.…
+> **A következő szakasz eleje:** Pe`al Imperative לְעָֽלְמִין חֱיִי live for ever! Dan 2:4; 3:9; 5:10; 6:7, 22.…
 
 - A: `חָיָה);`
 - B: `תָיָה);`
@@ -2251,11 +2251,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T109008576eb6 (H3368 יָקָר)
 
-**Az előző szakasz vége:** …c); prized, of חסד י׳ Psa 36:8; = substantive בְּנוֺת מְלָכִים בְּיִקְּרותֶ֑יךָ 45:10 king's daughters are among thy precious ( = dear) ones.
+> **Az előző szakasz vége:** …c); prized, of חסד י׳ Psa 36:8; = substantive בְּנוֺת מְלָכִים בְּיִקְּרותֶ֑יךָ 45:10 king's daughters are among thy precious ( = dear) ones.
 
-**Szakasz:** אֶבֶן יְקָרָה collective precious stones, jewels 2Sam 12:30 = 1Chr 20:2; 1Kin 10:2, 10; 10:11 2Chr 9:1, 9, 10; 1Chr 29:3; 2Chr 3:6; 32:27; Ezek 27:22; 28:13 (list of precious stones follows), Dan 11:38; so also Lam 4:2, read אַבְנֵי צִיּוֺן הַיְקָרִים (for ⟦HELY⟧ ᵑ0), see VB; שֹׁהַם יָקָר Job 28:16 (see also Prov 3:15 below b).
+> **Szakasz:** אֶבֶן יְקָרָה collective precious stones, jewels 2Sam 12:30 = 1Chr 20:2; 1Kin 10:2, 10; 10:11 2Chr 9:1, 9, 10; 1Chr 29:3; 2Chr 3:6; 32:27; Ezek 27:22; 28:13 (list of precious stones follows), Dan 11:38; so also Lam 4:2, read אַבְנֵי צִיּוֺן הַיְקָרִים (for ⟦HELY⟧ ᵑ0), see VB; שֹׁהַם יָקָר Job 28:16 (see also Prov 3:15 below b).
 
-**A következő szakasz eleje:** 2 rare, 1Sam 3:1 (compare √ Hiph`il Isa 13:12).…
+> **A következő szakasz eleje:** 2 rare, 1Sam 3:1 (compare √ Hiph`il Isa 13:12).…
 
 - A: `וגו ׳בְּנֵי`
 - B: `בְּנֵי וגו׳`
@@ -2273,11 +2273,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T140ed36ce98e (H5971 עַם)
 
-**Az előző szakasz vége:** …בַּת־עַמִּי = people personified Isa 22:4; Jer 4:11 7t. Jeremiah + 6:14 (van d. H.; omit בַּת Baer Gi), Lam 2:11; 3:48; 4:3, 6, 10; בְּתוּלַת בַּת־עַמִּי Jer 14:17.
+> **Az előző szakasz vége:** …בַּת־עַמִּי = people personified Isa 22:4; Jer 4:11 7t. Jeremiah + 6:14 (van d. H.; omit בַּת Baer Gi), Lam 2:11; 3:48; 4:3, 6, 10; בְּתוּלַת בַּת־עַמִּי Jer 14:17.
 
-**Szakasz:** designations of Israel are: ⟦HELY⟧ Deut 7:6 3t., ע׳ קְדוֺשִׁים Dan 8:24, ע׳ (ה)קֹדֶשׁ Isa 62:12; 63:18; Dan 12:7; ע׳ סְגֻלָּה Deut 7:6; 14:2; 26:18.
+> **Szakasz:** designations of Israel are: ⟦HELY⟧ Deut 7:6 3t., ע׳ קְדוֺשִׁים Dan 8:24, ע׳ (ה)קֹדֶשׁ Isa 62:12; 63:18; Dan 12:7; ע׳ סְגֻלָּה Deut 7:6; 14:2; 26:18.
 
-**A következő szakasz eleje:** h. of foreign (non-Israel) peoples: ע׳ נָכְרִי Exod 21:8 (E), ע׳ אַחֵר Deut 28:32, and especially from language, ע׳ עִמְקֵי שָׂפָה Ezek 3:5 compare 3:6, כִּלְשׁוֺן עַם וָעָם Neh 13:24 compare Est 1:22 (…
+> **A következő szakasz eleje:** h. of foreign (non-Israel) peoples: ע׳ נָכְרִי Exod 21:8 (E), ע׳ אַחֵר Deut 28:32, and especially from language, ע׳ עִמְקֵי שָׂפָה Ezek 3:5 compare 3:6, כִּלְשׁוֺן עַם וָעָם Neh 13:24 compare Est 1:22 (…
 
 - A: `עַם־קָרוֺשׁ`
 - B: `עַם־קָדוֺשׁ`
@@ -2295,9 +2295,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2ff9420870d1 (H7903 שְׁכֹ֫בֶת)
 
-**Az előző szakasz vége:** …[שְׁכֹ֫בֶת Lag^BN 179 Ba^NB 144]
+> **Az előző szakasz vége:** …[שְׁכֹ֫בֶת Lag^BN 179 Ba^NB 144]
 
-**Szakasz:** noun feminine copulation; — suffix, all with ׃נָהַן אֶת־שְׁכָבְתּוֺ וַיִּתֵּן Num 5:20 (P; בְּ feminine); לֹא תִתֵּן שְׁכָבְתְּךָ לְזָ֑רַע Lev 18:20 (אֶל feminine), ⟦HELY⟧ Leviticus 18:23, compare 20:15 (all H).
+> **Szakasz:** noun feminine copulation; — suffix, all with ׃נָהַן אֶת־שְׁכָבְתּוֺ וַיִּתֵּן Num 5:20 (P; בְּ feminine); לֹא תִתֵּן שְׁכָבְתְּךָ לְזָ֑רַע Lev 18:20 (אֶל feminine), ⟦HELY⟧ Leviticus 18:23, compare 20:15 (all H).
 
 - A: `שׁ תִתֵּן לֹא ׳בְּכָלבְּֿהֵמָה`
 - B: `בְּכָל־בְּהֵמָה לֹא תִתֵּן שׁ׳`
@@ -2313,11 +2313,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7f9d61dcda31 (H3615 כָּלָה)
 
-**Az előző szakasz vége:** …ֹתַי בְּחֵקִי Job 19:27; so also 2Sam 13:39 where read וַתֵּכֶל רוּחַ הַמֶּלֶךְ (for הַמּ דָּוִד ׳וַתְּכַל ᵑ0) and the spirit of the king pined to go forth unto Absalom, compare ᵐ5^L We Klo Dr Kit Bu.
+> **Az előző szakasz vége:** …ֹתַי בְּחֵקִי Job 19:27; so also 2Sam 13:39 where read וַתֵּכֶל רוּחַ הַמֶּלֶךְ (for הַמּ דָּוִד ׳וַתְּכַל ᵑ0) and the spirit of the king pined to go forth unto Absalom, compare ᵐ5^L We Klo Dr Kit Bu.
 
-**Szakasz:** come to an end, vanish = perish, be destroyed, by י׳s judgment Isa 1:28 (|| שֶׁבֶר), 16:4 (|| תָּמַם אָפֵס,), 29:20 (|| נִכְרַת אָפֵס,), 31:3 (|| ⟦HELY⟧ וּבַחֶרֶב וּבָרָעָב יִכְלוּ Jer 16:4, compare 44:27 (|| תָּמַם), Ezek 5:12 (|| מוּת, נָפַל), 13:14; Mal 3:6; Psa 37:20 (twice in verse); (|| אבד), Job 4:9 (|| id.), Psa 71:13 (|| בּוֺשׁ); hyperbole, of severe discipline 39:11; 90:7 (|| נבהל); of prosperity of a people Isa 21:16; שֵׁבֶט עֶבְרָתוֺ יִכְלֶה Prov 22:8 the rod of his wrath perishes (> Ew and others is accomplished, of God's wrath). — Dan 12:7 read perhaps קֹדֶשׁ עַם נֹפֵץ יַד וְכִכְלוֺת and when the power of the shatterer of the holy people should come to an end, so Bev after ᵐ5 (for difficult יַד־עַם־קֹדֶשׁ נַפֵּץ וּכְכַלּוֺת ᵑ0) .
+> **Szakasz:** come to an end, vanish = perish, be destroyed, by י׳s judgment Isa 1:28 (|| שֶׁבֶר), 16:4 (|| תָּמַם אָפֵס,), 29:20 (|| נִכְרַת אָפֵס,), 31:3 (|| ⟦HELY⟧ וּבַחֶרֶב וּבָרָעָב יִכְלוּ Jer 16:4, compare 44:27 (|| תָּמַם), Ezek 5:12 (|| מוּת, נָפַל), 13:14; Mal 3:6; Psa 37:20 (twice in verse); (|| אבד), Job 4:9 (|| id.), Psa 71:13 (|| בּוֺשׁ); hyperbole, of severe discipline 39:11; 90:7 (|| נבהל); of prosperity of a people Isa 21:16; שֵׁבֶט עֶבְרָתוֺ יִכְלֶה Prov 22:8 the rod of his wrath perishes (> Ew and others is accomplished, of God's wrath). — Dan 12:7 read perhaps קֹדֶשׁ עַם נֹפֵץ יַד וְכִכְלוֺת and when the power of the shatterer of the holy people should come to an end, so Bev after ᵐ5 (for difficult יַד־עַם־קֹדֶשׁ נַפֵּץ וּכְכַלּוֺת ᵑ0) .
 
-**A következő szakasz eleje:** Pi`el Perfect כִּלָּה Gen 18:33 +, כִּלָּא Prov 16:30 Baer (van d. H כִּלָּה), suffix כִּלָּנוּ 2Sam 21:5, כִּלָּם Lam 2:22; 3feminine singular וְכִלְּתָה consecutive Hosea 11:6, suffix וְכִ֫לַּתּוּ c…
+> **A következő szakasz eleje:** Pi`el Perfect כִּלָּה Gen 18:33 +, כִּלָּא Prov 16:30 Baer (van d. H כִּלָּה), suffix כִּלָּנוּ 2Sam 21:5, כִּלָּם Lam 2:22; 3feminine singular וְכִלְּתָה consecutive Hosea 11:6, suffix וְכִ֫לַּתּוּ c…
 
 - A: `נפל כשׁל,),`
 - B: `כשׁל, נפל),`
@@ -2335,11 +2335,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T9f36ce669c36 (H5140 נָזַל)
 
-**Az előző szakasz vége:** …distil, of spices בְּשָׂמִים Song 4:16; figurative of words, like dew Deut 32:2 (|| ערף).
+> **Az előző szakasz vége:** …distil, of spices בְּשָׂמִים Song 4:16; figurative of words, like dew Deut 32:2 (|| ערף).
 
-**Szakasz:** Perfect ⟦HELY⟧ Isa 48:21 cause to flow, water from rock (|| זוב). — See also I. זלל.
+> **Szakasz:** Perfect ⟦HELY⟧ Isa 48:21 cause to flow, water from rock (|| זוב). — See also I. זלל.
 
-**A következő szakasz eleje:** נזם (√ of following; meaning unknown).…
+> **A következő szakasz eleje:** נזם (√ of following; meaning unknown).…
 
 - A: `lyZIhi`
 - B: `הִזִּיל`
@@ -2352,11 +2352,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T40afd5f0950e (H0406 אִכָּר)
 
-**Az előző szakasz vége:** …H406. ikkar
+> **Az előző szakasz vége:** …H406. ikkar
 
-**Szakasz:** אִכָּר noun masculine^Joel 1:11 ploughman, husband-man (Arabic […], Aramaic […], ⟦HELY⟧ compare Mishna) א׳ singular absolute Jer 51:23 (+ וְצִמְדּוֺ) Amos 5:16; plural אִכָּרִים Jer 14:4; 31:24 (|| וְנָָֽסְעוּ בָעֵדֶר) 2Chr 26:10 (|| כֹּרְמִים) Joel 1:11 (|| id.,), אִכָּרֵיכֶם Isa 61:5 (|| id.)
+> **Szakasz:** אִכָּר noun masculine^Joel 1:11 ploughman, husband-man (Arabic […], Aramaic […], ⟦HELY⟧ compare Mishna) א׳ singular absolute Jer 51:23 (+ וְצִמְדּוֺ) Amos 5:16; plural אִכָּרִים Jer 14:4; 31:24 (|| וְנָָֽסְעוּ בָעֵדֶר) 2Chr 26:10 (|| כֹּרְמִים) Joel 1:11 (|| id.,), אִכָּרֵיכֶם Isa 61:5 (|| id.)
 
-**A következő szakasz eleje:** אַכְשָׁף see כשׁף.…
+> **A következő szakasz eleje:** אַכְשָׁף see כשׁף.…
 
 - A: `אִיבָּרָא,`
 - B: `אִיכָּרָא,`
@@ -2373,9 +2373,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Ta3b7f5c7ba89 (H6029 עָנַד)
 
-**Az előző szakasz vége:** …[עָנַד] verb bind around, upon (compare Arabic […] turn aside from way; Syriac […] defecit, defuit; compare also עִמָּדִי (for עִמִּי)); —
+> **Az előző szakasz vége:** …[עָנַד] verb bind around, upon (compare Arabic […] turn aside from way; Syriac […] defecit, defuit; compare also עִמָּדִי (for עִמִּי)); —
 
-**Szakasz:** Imperfect1singular ⟦HELY⟧ לִי Job 31:36 (object garland, in figure); Imperative suffix עָנְדֵם Prov 6:21 (figurative; || קָשַׁר).
+> **Szakasz:** Imperfect1singular ⟦HELY⟧ לִי Job 31:36 (object garland, in figure); Imperative suffix עָנְדֵם Prov 6:21 (figurative; || קָשַׁר).
 
 - A: `אֶעֶנְרֶנּוּ`
 - B: `אֶעֶנְדֶנּוּ`
@@ -2389,11 +2389,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tcb0277ddaa6d (H7130 קֶ֫רֶב)
 
-**Az előző szakasz vége:** …|| בְּמֵעָיו), compare Isa 19:1 (of nation personified) into his body Psa 109:18 (simile); as seat of life (וַ)תָּשָׁב נֶפֶשׁהַֿיּלֶד עַל־קִרְבּוֺ 1Kin 17:21-22, compare (of idol) Hab 2:19 (see also 2).
+> **Az előző szakasz vége:** …|| בְּמֵעָיו), compare Isa 19:1 (of nation personified) into his body Psa 109:18 (simile); as seat of life (וַ)תָּשָׁב נֶפֶשׁהַֿיּלֶד עַל־קִרְבּוֺ 1Kin 17:21-22, compare (of idol) Hab 2:19 (see also 2).
 
-**Szakasz:** = belly, of kine ⟦HELY⟧ Gen 41:21; 14:21
+> **Szakasz:** = belly, of kine ⟦HELY⟧ Gen 41:21; 14:21
 
-**A következő szakasz eleje:** c. of city (בְּק׳ within it, מִקּ׳ etc.) Gen 18:24; Judg 18:7; Amos 3:9 + 18:t compare Isa 25:11 בְּק׳ חוּצוֺת 5:25.…
+> **A következő szakasz eleje:** c. of city (בְּק׳ within it, מִקּ׳ etc.) Gen 18:24; Judg 18:7; Amos 3:9 + 18:t compare Isa 25:11 בְּק׳ חוּצוֺת 5:25.…
 
 - A: `אֶל־ק׳`
 - B: `׳אֶלקֿ`
@@ -2407,11 +2407,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tddca236e5608 (H1323 בַּת)
 
-**Az előző szakasz vége:** …young women, women Gen 30:13 (J) Prov 31:29; Song 2:2; 6:9; בָּנוֺת בֹּטְחוֺת Isa 32:9; also בַּת הַנָּשִׁים Dan 11:17.
+> **Az előző szakasz vége:** …young women, women Gen 30:13 (J) Prov 31:29; Song 2:2; 6:9; בָּנוֺת בֹּטְחוֺת Isa 32:9; also בַּת הַנָּשִׁים Dan 11:17.
 
-**Szakasz:** with name of city, land, or people, poetic personification of that city or inhabitants, etc.: בַּת־צִיּוֺן Isa 1:8; 10:32; 16:1; 62:11; Micah 1:13; 4:8, 10, 13; Jer 4:31; 6:2, 23; Zeph 3:14; Zechariah 2:14; Zech 9:9; Psa 9:15; Lam 1:6; 2:1, 4; 4:22; even זִקְנֵי בת־ציון 2:10; חוֺמַת ב׳ צ׳ 2:8; 2:18; also בְּתוּלַת ב׳צֿ׳ 2Kin 19:21 = Isa 37:22; Lam 2:13; שְׁבִּיָּה ב׳צֿ׳ Isa 52:2; ב׳ יְרוּשָׁלַם 2Kin 19:21 = Isa 37:22; Micah 4:8; Zeph 3:14; Zech 9:9; Lam 2:13, 15; compare בַּת־פּוּצַי Zeph 3:10 daughter of my dispersed ones; בַּת־צֹר Psa 45:13; ב׳ בָּבֶל Jer 50:42; 51:33; Psa 137:8; בְּתוּלַת ב׳ בָּבֶל Isa 47:1; see further Zech 2:11; also of Tarshish Isa 23:10, Sidon 23:12 (+ בְּתוּלַת), Dibon Jer 48:18 (+ יוֺשֶׁבֶת), Gallim Isa 10:30; יְֿהוּדָה׳ב בְּתוּלַת Lam 1:15; compare מִבְצְרֵי בַּת יְהוּדָה 2:2; בַּת־עַמִּי daughter of my people Isa 22:4; Jer 4:11; 6:14, 26; 8:11, 19, 21, 22; Jeremiah 8:23; 9:6; Lam 3:48; 4:3, 6, 10, בְּתוּלַת ב׳ י׳ Jer 14:17; בַּת־מִצְרָ֑יִם 46:24; also 46:11 (+ בְּתוּלַת), 46:19 (+ יוֺשֶׁבֶת); ב׳ אֱדוֺם Lam 4:21-22, ב׳ כַּשְׂדִּים Isa 47:1, 5; note הַבַּת הַשּׁוֺבֵבָ֑ה Jer 31:22 (|| בְּתוּלַת יִשְׂרָאֵל 31:21) 49:4 (= Ammon); on ⟦HELY⟧ Ezek 27:6 see below אֲשֻׁרִים p. 81; less often in plural בְּנוֺת הַגּוֺיִם 32:16; ב׳ גּ׳ אַדִּרִם 32:18 (these perhaps below
+> **Szakasz:** with name of city, land, or people, poetic personification of that city or inhabitants, etc.: בַּת־צִיּוֺן Isa 1:8; 10:32; 16:1; 62:11; Micah 1:13; 4:8, 10, 13; Jer 4:31; 6:2, 23; Zeph 3:14; Zechariah 2:14; Zech 9:9; Psa 9:15; Lam 1:6; 2:1, 4; 4:22; even זִקְנֵי בת־ציון 2:10; חוֺמַת ב׳ צ׳ 2:8; 2:18; also בְּתוּלַת ב׳צֿ׳ 2Kin 19:21 = Isa 37:22; Lam 2:13; שְׁבִּיָּה ב׳צֿ׳ Isa 52:2; ב׳ יְרוּשָׁלַם 2Kin 19:21 = Isa 37:22; Micah 4:8; Zeph 3:14; Zech 9:9; Lam 2:13, 15; compare בַּת־פּוּצַי Zeph 3:10 daughter of my dispersed ones; בַּת־צֹר Psa 45:13; ב׳ בָּבֶל Jer 50:42; 51:33; Psa 137:8; בְּתוּלַת ב׳ בָּבֶל Isa 47:1; see further Zech 2:11; also of Tarshish Isa 23:10, Sidon 23:12 (+ בְּתוּלַת), Dibon Jer 48:18 (+ יוֺשֶׁבֶת), Gallim Isa 10:30; יְֿהוּדָה׳ב בְּתוּלַת Lam 1:15; compare מִבְצְרֵי בַּת יְהוּדָה 2:2; בַּת־עַמִּי daughter of my people Isa 22:4; Jer 4:11; 6:14, 26; 8:11, 19, 21, 22; Jeremiah 8:23; 9:6; Lam 3:48; 4:3, 6, 10, בְּתוּלַת ב׳ י׳ Jer 14:17; בַּת־מִצְרָ֑יִם 46:24; also 46:11 (+ בְּתוּלַת), 46:19 (+ יוֺשֶׁבֶת); ב׳ אֱדוֺם Lam 4:21-22, ב׳ כַּשְׂדִּים Isa 47:1, 5; note הַבַּת הַשּׁוֺבֵבָ֑ה Jer 31:22 (|| בְּתוּלַת יִשְׂרָאֵל 31:21) 49:4 (= Ammon); on ⟦HELY⟧ Ezek 27:6 see below אֲשֻׁרִים p. 81; less often in plural בְּנוֺת הַגּוֺיִם 32:16; ב׳ גּ׳ אַדִּרִם 32:18 (these perhaps below
 
-**A következő szakasz eleje:** 1i); בְּנוֺת פְּלִשְׁתִּים Ezek 16:27 (in allegory); compare also of Sodom, Samaria, Syria etc. V:44; V:45; V:46; V:46; V:53; V:55; V:55; V:57; V:57; 23:2.…
+> **A következő szakasz eleje:** 1i); בְּנוֺת פְּלִשְׁתִּים Ezek 16:27 (in allegory); compare also of Sodom, Samaria, Syria etc. V:44; V:45; V:46; V:46; V:53; V:55; V:55; V:57; V:57; 23:2.…
 
 - A: `בַּתאֲֿשֻׁרִים`
 - B: `בַּת־אֲשֻׁרִים`
@@ -2429,11 +2429,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T81c5f1270a2c (H5838 עֲזַרְיָ֫הוּ)
 
-**Az előző szakasz vége:** …יָהוּ- a temple captain 2Chr 23:1a (van d. H. יָה+?^margin), 23:1 b.
+> **Az előző szakasz vége:** …יָהוּ- a temple captain 2Chr 23:1a (van d. H. יָה+?^margin), 23:1 b.
 
-**Szakasz:** ⟦HELY⟧ Neh 3:23-24,.
+> **Szakasz:** ⟦HELY⟧ Neh 3:23-24,.
 
-**A következő szakasz eleje:** 9 יָה+? Zerubbabel Neh 7:7 (שְׂרָיָה || Ezra 2:2).…
+> **A következő szakasz eleje:** 9 יָה+? Zerubbabel Neh 7:7 (שְׂרָיָה || Ezra 2:2).…
 
 - A: `יָה+?`
 - B: `־יָה`
@@ -2446,11 +2446,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2560bce888bc (H0894 בָּבֶ֫ל, בָּבֶל)
 
-**Az előző szakasz vége:** …H894. Babel
+> **Az előző szakasz vége:** …H894. Babel
 
-**Szakasz:** בָּבֶ֫ל proper name, of a location Babel, Babylon (in Assyrian written Bab-ilu, gate of god Dl^Pa 212, compare on other hand Jen^Kosmol. 498) — with ָ ה locative בָּבֶ֫לָה Ezek 12:13 +, בָּבֶ֑לָה 2Kin 20:17 +?מִבָּבֶ֫לָה Jer 27:16; — the ancient capital of Babylonia, modern Hillah, situated on Euphrates, in long. approximately ⟦HELY⟧ east, and latitude approximately 320 50° north; Gen 10:10; 11:9 (where name connected with בלל confuse, confound), both J, not elsewhere in Hexateuch; 2Kin 17:24 31t. 2Kings; 18t. Chronicles; Est 2:6; late Psa 87:4; 137:1; 137:8; Isa^2; Isa^3, namely Isa 13:1, 19; 14:4, 22; 21:9; 39:1, 3, 6, 7; 43:14; 47:1; 48:14, 20; Micah 4:10 (but here probably not original, compare RS^Proph. vii. n. 5 & references) Zech 2:11; 6:10; Dan 1:1; Ezek 12:13 19t. Ezekiel; Jer 20:4 (twice in verse); 20:5-6, 165t. Jeremiah — note especially אֶרֶץ בּ׳ 50:28; also of land & people = realm, particular in מֶלֶךְ בּ׳ 2Kin 20:12 of Merodach Baladan; 20:18; 24:1, 7, 11, 12 (twice in verse) + often of Nebuchadrezzar; 25:27 = Jer 52:31 compare 52:34 of Evil-Merodach; Neh 13:6 of Artaxerxes; the city personified as בַּת בָּבֶל Isa 47:1; Jer 50:42. (See Dl^Pa 212 COT Gen 11:9 KG^95.)
+> **Szakasz:** בָּבֶ֫ל proper name, of a location Babel, Babylon (in Assyrian written Bab-ilu, gate of god Dl^Pa 212, compare on other hand Jen^Kosmol. 498) — with ָ ה locative בָּבֶ֫לָה Ezek 12:13 +, בָּבֶ֑לָה 2Kin 20:17 +?מִבָּבֶ֫לָה Jer 27:16; — the ancient capital of Babylonia, modern Hillah, situated on Euphrates, in long. approximately ⟦HELY⟧ east, and latitude approximately 320 50° north; Gen 10:10; 11:9 (where name connected with בלל confuse, confound), both J, not elsewhere in Hexateuch; 2Kin 17:24 31t. 2Kings; 18t. Chronicles; Est 2:6; late Psa 87:4; 137:1; 137:8; Isa^2; Isa^3, namely Isa 13:1, 19; 14:4, 22; 21:9; 39:1, 3, 6, 7; 43:14; 47:1; 48:14, 20; Micah 4:10 (but here probably not original, compare RS^Proph. vii. n. 5 & references) Zech 2:11; 6:10; Dan 1:1; Ezek 12:13 19t. Ezekiel; Jer 20:4 (twice in verse); 20:5-6, 165t. Jeremiah — note especially אֶרֶץ בּ׳ 50:28; also of land & people = realm, particular in מֶלֶךְ בּ׳ 2Kin 20:12 of Merodach Baladan; 20:18; 24:1, 7, 11, 12 (twice in verse) + often of Nebuchadrezzar; 25:27 = Jer 52:31 compare 52:34 of Evil-Merodach; Neh 13:6 of Artaxerxes; the city personified as בַּת בָּבֶל Isa 47:1; Jer 50:42. (See Dl^Pa 212 COT Gen 11:9 KG^95.)
 
-**A következő szakasz eleje:** בָּבֶל proper name, of a location Babylon (Biblical Hebrew id.); — Dan 2:12 15t. Daniel; 9t. Ezra.…
+> **A következő szakasz eleje:** בָּבֶל proper name, of a location Babylon (Biblical Hebrew id.); — Dan 2:12 15t. Daniel; 9t. Ezra.…
 
 - A: `440 30°`
 - B: `44° 30′`
@@ -2465,11 +2465,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc17783de3804 (H0241 אֹ֫זֶן)
 
-**Az előző szakasz vége:** …:5 כְּמוֺ פֶתֶן חֵרֵשׁ יַאְטֵם אָזְנוֺ; א׳ מֵסִיר מִןֿ Prov 28:9 so עֲרֵלָה א׳ their ear is uncircumcised Jer 6:10; הִכְבִּיד א׳ Zech 7:11 compare Isa 48:8; Jer 5:21; Ezek 12:2; compare also Isa 42:20.
+> **Az előző szakasz vége:** …:5 כְּמוֺ פֶתֶן חֵרֵשׁ יַאְטֵם אָזְנוֺ; א׳ מֵסִיר מִןֿ Prov 28:9 so עֲרֵלָה א׳ their ear is uncircumcised Jer 6:10; הִכְבִּיד א׳ Zech 7:11 compare Isa 48:8; Jer 5:21; Ezek 12:2; compare also Isa 42:20.
 
-**Szakasz:** of Yahweh, בְּא׳ י׳ after verb of utterance Num 11:18 (J) 14:28 (P) 1Sam 8:21; Ezek 8:18; after עָלָה 2Kin 19:28 = Isa 37:29; after בּוֺא Psa 18:7 compare 2Sam 22:7 where verb omitted; so also (after noun without verb) Num 11:1 (J) בְּא׳ י׳ 1Chr 28:8 nearly = in presence of; incline the ear הִטָּה א׳ 2Kin 19:16 = Isa 37:17; Dan 9:18; Psa 86:1; followed by לְ 17:6; 88:3; 116:2; followed by ⟦HELY⟧ 31:3; 71:2; 102:3; הִקְשִׁיב א׳ 10:17; א׳ קַשֻּׁבוֺת לְ2Chr 6:40; 7:15; compare Psa 130:2; id. followed by אֶל־ Neh 1:6, 11; verb omitted א׳ אֶל־ Psa 34:16; compare Isa 59:1 לֹא כָֽבְדָה א׳; Lam 3:56 אַל־תַּעְלֵם א׳ ל׳.
+> **Szakasz:** of Yahweh, בְּא׳ י׳ after verb of utterance Num 11:18 (J) 14:28 (P) 1Sam 8:21; Ezek 8:18; after עָלָה 2Kin 19:28 = Isa 37:29; after בּוֺא Psa 18:7 compare 2Sam 22:7 where verb omitted; so also (after noun without verb) Num 11:1 (J) בְּא׳ י׳ 1Chr 28:8 nearly = in presence of; incline the ear הִטָּה א׳ 2Kin 19:16 = Isa 37:17; Dan 9:18; Psa 86:1; followed by לְ 17:6; 88:3; 116:2; followed by ⟦HELY⟧ 31:3; 71:2; 102:3; הִקְשִׁיב א׳ 10:17; א׳ קַשֻּׁבוֺת לְ2Chr 6:40; 7:15; compare Psa 130:2; id. followed by אֶל־ Neh 1:6, 11; verb omitted א׳ אֶל־ Psa 34:16; compare Isa 59:1 לֹא כָֽבְדָה א׳; Lam 3:56 אַל־תַּעְלֵם א׳ ל׳.
 
-**A következő szakasz eleje:** 3 גָּלָה א׳ open ears of, reveal to, subject man 1Sam 20:2, 12, 13; 22:8 (twice in verse); 22:17; Ruth 4:4; subject י׳ 1Sam 9:15; 2Sam 7:27; 1Chr 17:25; ׳גּ ׳א לְמוּסָר Job 36:10, compare 36:15; כָּרָ…
+> **A következő szakasz eleje:** 3 גָּלָה א׳ open ears of, reveal to, subject man 1Sam 20:2, 12, 13; 22:8 (twice in verse); 22:17; Ruth 4:4; subject י׳ 1Sam 9:15; 2Sam 7:27; 1Chr 17:25; ׳גּ ׳א לְמוּסָר Job 36:10, compare 36:15; כָּרָ…
 
 - A: `אֶל־`
 - B: `אֶלֿ`
@@ -2487,9 +2487,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tdb8d973f1d18 (H7448 רֶ֫סֶן)
 
-**Az előző szakasz vége:** …absolute ר׳ Psa 32:9 restraining mouth of horse or ass (+מֶתֶג); figurative of עַמִּים׳ר עַל־לְחָיֵי י׳, שֵׁם Isa 30:28; ר׳ מִפָּנַי שִׁלֵּ֑חוּ Job 30:11, i.e. threw off restraint.
+> **Az előző szakasz vége:** …absolute ר׳ Psa 32:9 restraining mouth of horse or ass (+מֶתֶג); figurative of עַמִּים׳ר עַל־לְחָיֵי י׳, שֵׁם Isa 30:28; ר׳ מִפָּנַי שִׁלֵּ֑חוּ Job 30:11, i.e. threw off restraint.
 
-**Szakasz:** suffix כֶּפֶל רִסְנוֺ Job 41:5 the double of his jaw, his double jaws (of croc.), si vera l.; connection of meanings strange, || פְּנֵי לְבוּשׁוֺ, whence ⟦HELY⟧ Du conjecture סִיֹנוֺ.
+> **Szakasz:** suffix כֶּפֶל רִסְנוֺ Job 41:5 the double of his jaw, his double jaws (of croc.), si vera l.; connection of meanings strange, || פְּנֵי לְבוּשׁוֺ, whence ⟦HELY⟧ Du conjecture סִיֹנוֺ.
 
 - A: `GHBW right`
 - B: `GHBWright`
@@ -2502,11 +2502,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7d68fd6c179c (H3467 יָשַׁע)
 
-**Az előző szakasz vége:** …be saved in battle, victorious Zech 9:9; Psa 33:16 + 1Sam 14:47 see above; עַם נוֺשַׁע ביהוה Deut 33:29 a people victorious in י׳ (poem), compare Isa 45:17.
+> **Az előző szakasz vége:** …be saved in battle, victorious Zech 9:9; Psa 33:16 + 1Sam 14:47 see above; עַם נוֺשַׁע ביהוה Deut 33:29 a people victorious in י׳ (poem), compare Isa 45:17.
 
-**Szakasz:** Perfect3masculine singular ⟦HELY⟧ 1Sam 9:16; Psa 20:7; הוֺשִׁעַ Zech 12:7; suffix הוֺשִׁיעוֺ Psa 34:7; 1singular הוֺשַׁעְתִּי Isa 43:12 4t., + 14 t. Perfect; Imperfect יְהוֺשִׁיעַ 1Sam 17:47 (see Dr) Psa 116:6; יוֺשִׁיעַ Isa 45:20 6t.; וְישַׁע (jussive) Prov 20:22; וַיּוֺשַׁע Exod 14:30 7t.; וַיּשַׁע 1Sam 23:5 2t.; suffix יוֺשִׁיעֲךָ Hosea 13:10; יוֺשִׁיעֶנּוּ Isa 46:7; ישִׁעֵנוּ 1Sam 10:27; ישַׁעֲכֶם Isa 35:4 (jussive, Dr^§ 47. n. 4), etc.; Imperative הוֺשַׁע Jer 31:7; Psa 86:2; הוֺשִׁיעָה 2Kin 6:26 8t.; הוֺשִׁעָה 2Sam 14:4 19t. Imperative; Infinitive absolute הוֺשֵׁעַ 1Sam 25:26 2t.; construct הוֺשִׁיעַ 14:6 14t. + 2Sam 3:18 (where read אוֺשִׁיעַ Vrss. Ke We Klo Dr Bu and others), + 7 t. Infinitive; Participle מוֺשִׁיעַ Deut 22:27 21t.; suffix מוֺשִׁיעָם Psa 106:21 8t. suffix; plural מוֺשִׁיעִים Obadiah 21; Neh 9:27; —
+> **Szakasz:** Perfect3masculine singular ⟦HELY⟧ 1Sam 9:16; Psa 20:7; הוֺשִׁעַ Zech 12:7; suffix הוֺשִׁיעוֺ Psa 34:7; 1singular הוֺשַׁעְתִּי Isa 43:12 4t., + 14 t. Perfect; Imperfect יְהוֺשִׁיעַ 1Sam 17:47 (see Dr) Psa 116:6; יוֺשִׁיעַ Isa 45:20 6t.; וְישַׁע (jussive) Prov 20:22; וַיּוֺשַׁע Exod 14:30 7t.; וַיּשַׁע 1Sam 23:5 2t.; suffix יוֺשִׁיעֲךָ Hosea 13:10; יוֺשִׁיעֶנּוּ Isa 46:7; ישִׁעֵנוּ 1Sam 10:27; ישַׁעֲכֶם Isa 35:4 (jussive, Dr^§ 47. n. 4), etc.; Imperative הוֺשַׁע Jer 31:7; Psa 86:2; הוֺשִׁיעָה 2Kin 6:26 8t.; הוֺשִׁעָה 2Sam 14:4 19t. Imperative; Infinitive absolute הוֺשֵׁעַ 1Sam 25:26 2t.; construct הוֺשִׁיעַ 14:6 14t. + 2Sam 3:18 (where read אוֺשִׁיעַ Vrss. Ke We Klo Dr Bu and others), + 7 t. Infinitive; Participle מוֺשִׁיעַ Deut 22:27 21t.; suffix מוֺשִׁיעָם Psa 106:21 8t. suffix; plural מוֺשִׁיעִים Obadiah 21; Neh 9:27; —
 
-**A következő szakasz eleje:** 1 deliver, save (properly give width and breadth to, liberate), in peril, with accusative of person or location Exod 2:17 (E) Judg 6:31; 1Sam 23:2, 5; 2Sam 10:19 = 1Chr 19:19; 2Kin 6:27 (twice in vers…
+> **A következő szakasz eleje:** 1 deliver, save (properly give width and breadth to, liberate), in peril, with accusative of person or location Exod 2:17 (E) Judg 6:31; 1Sam 23:2, 5; 2Sam 10:19 = 1Chr 19:19; 2Kin 6:27 (twice in vers…
 
 - A: `הוֺשִׁעַ`
 - B: `הוֺשִׁיעַ`
@@ -2523,11 +2523,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T044a85489b09 (H1980 הָלַךְ)
 
-**Az előző szakasz vége:** …; (where apparently rel. clause, her voice like the serpent that moves, i.e. like the rustling sound of a gliding serpent, compare VB); locusts Joel 2:7 (אִישׁ בִּדְרָכָיו), 2:8 (גֶּבֶר בִּמְסִלָּתוֺ).
+> **Az előző szakasz vége:** …; (where apparently rel. clause, her voice like the serpent that moves, i.e. like the rustling sound of a gliding serpent, compare VB); locusts Joel 2:7 (אִישׁ בִּדְרָכָיו), 2:8 (גֶּבֶר בִּמְסִלָּתוֺ).
 
-**Szakasz:** … t. in verse); moon Job 31:26; wind Psa 78:39; Eccl 1:6 (twice in verse); of streams (הַנְחָלִים) = flow אֶל־הַיָּם 1:7; compare אֶל־מְקוֺם שֶׁהַנְחָלִים הֹלְכִים שָׁם הֵם שָׁבִים לָלֶכֶת 1:7 unto the place whither the streams flow, thither they flow again; also אֲפִיקִים, followed by מַיִם as accusative of that with which, Joel 4:18 || of hills flowing חָלָב, with milk; compare further figurative כָּל־בִּרְכַּיִם תֵּלַכְנָה מַיִם Ezek 7:17; 21:12 all knees shall flow down in water, i.e. be as weak as water; נְהָרוֺת 31:4 (followed by סָבִיב); וְהָלַךְ עַל־כָּל־גְּדוֺתָיו Isa 8:7 i.e. overflow (|| עָלָה עַל־כָּל־אֲפִיקָיו) compare Josh 4:18 (JE); so of water (as SI^4) Isa 8:6; 1Kin 18:35 (לַמִּזְבֵּ֑חַוַיֵּלְכוּ סָבִיב הַמַּיִם), Psa 105:41 (ָהלְכוּ בַּצִיּוֺת נָהָר, they flowed through dry regions as a river); (on Infinitive absolute used of waters of flood, Gen 8:3, 5, compare below 4c (4), (5)); of the sea הַיָּם הוֺלֵךְ וְסֹעֵר Jonah 1:11, 13 was going on and being stormy = was growing more and more stormy (compare below 4d); of wine (יַיִן) Cant 7:10 that goeth down, for my beloved, smoothly (simile); also of lightning go, dart (בָּרָק) Job 38:35, so אֵשׁ Exod 9:23 (E) וַתִּהֲלַךְ אֵשׁ אָ֑רְצָה and fire darted to earth (on form, here & Psa 73:9 below, as intensive, of rapid motion, compare Thes Ew^§ 138 b Kö^i. 415); אֵשׁ לְפָנָיו תֵּלֵךְ 97:3; of torches, in figure of violent breathing of crocodile מִפִּיו לַפִּידִים יַהֲלֹ֑כוּ Job 41:11; of sword אַחֲרַיִךְ תֵּ֫לֶךְ חָ֑רֶב ⟦HELY⟧ 48:2, of arrow בָּרָק Job 20:25 drawn from a wound; of pestilence דֶּבֶר (personified) Psa 91:6 (בָּאֹפֶל), Hab 3:5 (לְפָנָיו); of fame שָׁמְעוֺ הוֺלֵךְ בְּכָל־הַמְּדִינוֺת Est 9:4; of the tongue (bad sense) וּלְשׁוֺנָם תִּהֲלַךְ בָּאָרֶץ Psa 73:9 (compare Exod 9:23 above; || שַׁתּוּ בַשָׁמַיִם פִּיהֶם); of sound of trumpet 19:19 (Participle compare infra 4d); of letters אִגְּרוֺת Neh 6:17 (followed by עַל, unto); of dew (טַל, || עֲנַן־בֹּקֶר) simile of Israel's חֶסֶד Hosea 6:4; compare 13:3 like dew that passeth away; so of עָנָן Job 7:9 כָּלָה עָנָן וַיֵּלַ֑ךְ; of rain הַגֶּשֶׁם חָלַף הָלַךְ לוֺ Song 2:11 the rain is over, it hath taken itself away; of ark of אֲרוֺן י׳) י׳ 1Sam 6:8 depart (compare also 5d); of shadow on dial go forward 2Kin 20:9 (opposed to שׁוּב; || נָטָה 20:20 & יָרַד Isa 38:8); grow, of wicked under figure of tress, יֵלְכוּ גַּםעָֿשׂוּ פֶּ֑רִי Jer 12:2; compare יֵלְכוּ יוֺנְקוֺתָיו Hosea 14:7 his branches shall spread, said of Israel under figure of tree; of name (= fame) 2Chr 26:8 (followed by עַד־לְבֹא מִצְרַיִם); also of a thing that does not actually move; וְהָלַךְ הַגְּבוּל אֶל Josh 17:7 and the boundary went unto etc., compare 16:8 (followed by מִן & ָ ה locative); — in 2Kin 13:21 and it (the dead body) went i.e. was let down into the grave, read וַיֵּלְכוּ for ᵐ5 וַיֵּלֶךְ^L Th Klo, and they went away.
+> **Szakasz:** … t. in verse); moon Job 31:26; wind Psa 78:39; Eccl 1:6 (twice in verse); of streams (הַנְחָלִים) = flow אֶל־הַיָּם 1:7; compare אֶל־מְקוֺם שֶׁהַנְחָלִים הֹלְכִים שָׁם הֵם שָׁבִים לָלֶכֶת 1:7 unto the place whither the streams flow, thither they flow again; also אֲפִיקִים, followed by מַיִם as accusative of that with which, Joel 4:18 || of hills flowing חָלָב, with milk; compare further figurative כָּל־בִּרְכַּיִם תֵּלַכְנָה מַיִם Ezek 7:17; 21:12 all knees shall flow down in water, i.e. be as weak as water; נְהָרוֺת 31:4 (followed by סָבִיב); וְהָלַךְ עַל־כָּל־גְּדוֺתָיו Isa 8:7 i.e. overflow (|| עָלָה עַל־כָּל־אֲפִיקָיו) compare Josh 4:18 (JE); so of water (as SI^4) Isa 8:6; 1Kin 18:35 (לַמִּזְבֵּ֑חַוַיֵּלְכוּ סָבִיב הַמַּיִם), Psa 105:41 (ָהלְכוּ בַּצִיּוֺת נָהָר, they flowed through dry regions as a river); (on Infinitive absolute used of waters of flood, Gen 8:3, 5, compare below 4c (4), (5)); of the sea הַיָּם הוֺלֵךְ וְסֹעֵר Jonah 1:11, 13 was going on and being stormy = was growing more and more stormy (compare below 4d); of wine (יַיִן) Cant 7:10 that goeth down, for my beloved, smoothly (simile); also of lightning go, dart (בָּרָק) Job 38:35, so אֵשׁ Exod 9:23 (E) וַתִּהֲלַךְ אֵשׁ אָ֑רְצָה and fire darted to earth (on form, here & Psa 73:9 below, as intensive, of rapid motion, compare Thes Ew^§ 138 b Kö^i. 415); אֵשׁ לְפָנָיו תֵּלֵךְ 97:3; of torches, in figure of violent breathing of crocodile מִפִּיו לַפִּידִים יַהֲלֹ֑כוּ Job 41:11; of sword אַחֲרַיִךְ תֵּ֫לֶךְ חָ֑רֶב ⟦HELY⟧ 48:2, of arrow בָּרָק Job 20:25 drawn from a wound; of pestilence דֶּבֶר (personified) Psa 91:6 (בָּאֹפֶל), Hab 3:5 (לְפָנָיו); of fame שָׁמְעוֺ הוֺלֵךְ בְּכָל־הַמְּדִינוֺת Est 9:4; of the tongue (bad sense) וּלְשׁוֺנָם תִּהֲלַךְ בָּאָרֶץ Psa 73:9 (compare Exod 9:23 above; || שַׁתּוּ בַשָׁמַיִם פִּיהֶם); of sound of trumpet 19:19 (Participle compare infra 4d); of letters אִגְּרוֺת Neh 6:17 (followed by עַל, unto); of dew (טַל, || עֲנַן־בֹּקֶר) simile of Israel's חֶסֶד Hosea 6:4; compare 13:3 like dew that passeth away; so of עָנָן Job 7:9 כָּלָה עָנָן וַיֵּלַ֑ךְ; of rain הַגֶּשֶׁם חָלַף הָלַךְ לוֺ Song 2:11 the rain is over, it hath taken itself away; of ark of אֲרוֺן י׳) י׳ 1Sam 6:8 depart (compare also 5d); of shadow on dial go forward 2Kin 20:9 (opposed to שׁוּב; || נָטָה 20:20 & יָרַד Isa 38:8); grow, of wicked under figure of tress, יֵלְכוּ גַּםעָֿשׂוּ פֶּ֑רִי Jer 12:2; compare יֵלְכוּ יוֺנְקוֺתָיו Hosea 14:7 his branches shall spread, said of Israel under figure of tree; of name (= fame) 2Chr 26:8 (followed by עַד־לְבֹא מִצְרַיִם); also of a thing that does not actually move; וְהָלַךְ הַגְּבוּל אֶל Josh 17:7 and the boundary went unto etc., compare 16:8 (followed by מִן & ָ ה locative); — in 2Kin 13:21 and it (the dead body) went i.e. was let down into the grave, read וַיֵּלְכוּ for ᵐ5 וַיֵּלֶךְ^L Th Klo, and they went away.
 
-**A következő szakasz eleje:** 4 The Infinitive absolute is often used…
+> **A következő szakasz eleje:** 4 The Infinitive absolute is often used…
 
 - A: `Jer`
 - B: `% Jer`
@@ -2544,11 +2544,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T17e3021a8db4 (H3272 יָעֵט)
 
-**Az előző szakasz vége:** …H3272. y
+> **Az előző szakasz vége:** …H3272. y
 
-**Szakasz:** ⟦HELY⟧ verb advise (so Jewish-Aramaic; Biblical Hebrew יעץ); —
+> **Szakasz:** ⟦HELY⟧ verb advise (so Jewish-Aramaic; Biblical Hebrew יעץ); —
 
-**A következő szakasz eleje:** Ithpa`al Perfect3masculine plural אִתְיָעַ֫טוּ (K^§§ 23, 1. Anm.; 39, 5) Dan 6:8 reciprocal took counsel with each other, followed by infinitive…
+> **A következő szakasz eleje:** Ithpa`al Perfect3masculine plural אִתְיָעַ֫טוּ (K^§§ 23, 1. Anm.; 39, 5) Dan 6:8 reciprocal took counsel with each other, followed by infinitive…
 
 - A: `'at, [יְעַט]`
 - B: `[יְעַט]`
@@ -2561,11 +2561,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7bfffd3b8caa (H6726 צִיּוֹן)
 
-**Az előző szakasz vége:** …H6726. Tsiyyon
+> **Az előző szakasz vége:** …H6726. Tsiyyon
 
-**Szakasz:** …Zion (Syriac ܨܶܗܝܘܿܢ, older form, according to Lag^Bn 84, compare 198); — צ׳ 2Sam 5:7 +; צִיּוֺ֫נָה Jer 4:6; — stronghold (of Jebusites), מְצֻדַת צ׳ captured by David, and made his residence 2Sam 5:7 = 1Chr 11:5 (both + הִיא עִיר דָּוִד), on southern part of east hill of Jerusalem, distinct from site of temple 1Kin 8:1 2Chr 5:2 (both מֵעִיר ד׳ הִיא צ׳), not elsewhere in narrative, but often in poets and prophets: as name of Jerusalem, from political point of view (sometimes = inhabitants), Amos 6:7 (|| הַר־שֹׁמְרוֺן), || יְרוּשָׁלַםִ Micah 3:10, 12 = Jer 26:18; Isa 4:3; 30:19; 40:9; 41:27; 52:1; 62:1; 64:9; Zeph 3:16; Zech 1:14, 17; Psalm 51:20 and (בַּת־צ׳) Isa 52:2; Micah 4:8 (|| ׳בַּת־יְרוּשׁ ), Lam 2:13 (|| id.), also (יוֺשֶׁבֶת צ׳) Jer 51:35; = Jerusalem also Isa 14:32; 33:5+, so especially in phrase בְּנוֺת צ׳ 3:16-17, 4:4; Song 3:11, בְּנֵי צ׳ Lam 4:2; Joel 2:23; Psa 149:2 (|| יִשְׂרָזֵל ), cf . Zech 9:13, יָלְדָה צ׳ אֶת־בָּנֶיהָ Isa 66:8, and even הַר־צ׳ 2Kin 19:31 = Isa 37:32 (both || ׳יְרוּשׁ ), 29:8 (|| אֲרִיאֵל 29:7), Obadiah 17, 21; Psa 48:12 (|| בְּנוֺת יְהוֺדָה 125:1; so also הַר־בַּת צ׳ Isa 16:1; and 10:32 Qr (Kt בית ׃ || ׳נִּבְעַת־יְרוּשׁ); compare מְרוֺם־צ׳ Jer 31:12; in following הַר־צ׳ might refer to temple-hill Isa 10:12 (+׳יְרוּשׁ), 31:4 (+גִּבְעָתָהּ = ׳יְרוּשׁ 31:5), Lam 5:18; Joel 3:5 (+ ׳יְרוּשׁ ); specifically of Jerusalem as abode of י׳ and place of his worship Amos 1:2; Isa 31:9; Zech 8:3; Micah 4:2 = Isa 2:3, Joel 4:16; Psa 102:22; 135:21; 147:12 (all || ⟦HELY⟧ 76:3 (|| שָׁלֵם); particular of sanctuary 20:3 (|| קֹדֶשׁ), 14:7 = Psalm 53:7+; of Jerusalem ׳הַרצֿ 48:3 (|| קִרְיַת מֶלֶךְ רָב), 78:68 (|| שֵׁבֶט יְהוּדָה), Isa 24:23 (|| ׳יְרוּשׁ), etc.; הַרֲרֵי צ׳ in same sence Psa 133:3; particularly of sanctuary Isa 4:5 and (|| הַר־קָדְשִׁי) Joel 2:1; Joel 4:17; צ׳ קָדְשִׁי הַרֿ Psa 2:6 is seat of king. — See also צ׳ ישֶׁבֶת ׳הַהרצֿ, ׳בַּתצֿ,, below בַּת,יָשַׁב הַר, .
+> **Szakasz:** …Zion (Syriac ܨܶܗܝܘܿܢ, older form, according to Lag^Bn 84, compare 198); — צ׳ 2Sam 5:7 +; צִיּוֺ֫נָה Jer 4:6; — stronghold (of Jebusites), מְצֻדַת צ׳ captured by David, and made his residence 2Sam 5:7 = 1Chr 11:5 (both + הִיא עִיר דָּוִד), on southern part of east hill of Jerusalem, distinct from site of temple 1Kin 8:1 2Chr 5:2 (both מֵעִיר ד׳ הִיא צ׳), not elsewhere in narrative, but often in poets and prophets: as name of Jerusalem, from political point of view (sometimes = inhabitants), Amos 6:7 (|| הַר־שֹׁמְרוֺן), || יְרוּשָׁלַםִ Micah 3:10, 12 = Jer 26:18; Isa 4:3; 30:19; 40:9; 41:27; 52:1; 62:1; 64:9; Zeph 3:16; Zech 1:14, 17; Psalm 51:20 and (בַּת־צ׳) Isa 52:2; Micah 4:8 (|| ׳בַּת־יְרוּשׁ ), Lam 2:13 (|| id.), also (יוֺשֶׁבֶת צ׳) Jer 51:35; = Jerusalem also Isa 14:32; 33:5+, so especially in phrase בְּנוֺת צ׳ 3:16-17, 4:4; Song 3:11, בְּנֵי צ׳ Lam 4:2; Joel 2:23; Psa 149:2 (|| יִשְׂרָזֵל ), cf . Zech 9:13, יָלְדָה צ׳ אֶת־בָּנֶיהָ Isa 66:8, and even הַר־צ׳ 2Kin 19:31 = Isa 37:32 (both || ׳יְרוּשׁ ), 29:8 (|| אֲרִיאֵל 29:7), Obadiah 17, 21; Psa 48:12 (|| בְּנוֺת יְהוֺדָה 125:1; so also הַר־בַּת צ׳ Isa 16:1; and 10:32 Qr (Kt בית ׃ || ׳נִּבְעַת־יְרוּשׁ); compare מְרוֺם־צ׳ Jer 31:12; in following הַר־צ׳ might refer to temple-hill Isa 10:12 (+׳יְרוּשׁ), 31:4 (+גִּבְעָתָהּ = ׳יְרוּשׁ 31:5), Lam 5:18; Joel 3:5 (+ ׳יְרוּשׁ ); specifically of Jerusalem as abode of י׳ and place of his worship Amos 1:2; Isa 31:9; Zech 8:3; Micah 4:2 = Isa 2:3, Joel 4:16; Psa 102:22; 135:21; 147:12 (all || ⟦HELY⟧ 76:3 (|| שָׁלֵם); particular of sanctuary 20:3 (|| קֹדֶשׁ), 14:7 = Psalm 53:7+; of Jerusalem ׳הַרצֿ 48:3 (|| קִרְיַת מֶלֶךְ רָב), 78:68 (|| שֵׁבֶט יְהוּדָה), Isa 24:23 (|| ׳יְרוּשׁ), etc.; הַרֲרֵי צ׳ in same sence Psa 133:3; particularly of sanctuary Isa 4:5 and (|| הַר־קָדְשִׁי) Joel 2:1; Joel 4:17; צ׳ קָדְשִׁי הַרֿ Psa 2:6 is seat of king. — See also צ׳ ישֶׁבֶת ׳הַהרצֿ, ׳בַּתצֿ,, below בַּת,יָשַׁב הַר, .
 
-**A következő szakasz eleje:** צָיוֺן see ציה. צִיּוּן see צוה above.…
+> **A következő szakasz eleje:** צָיוֺן see ציה. צִיּוּן see צוה above.…
 
 - A: `יְרוּשׁ׳),`
 - B: `׳יְרוּשׁ),`
@@ -2583,11 +2583,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2842e0f16db7 (H9005 ל)
 
-**Az előző szakasz vége:** …burn into Amos 2:1; Deut 9:21 פעל לְעָפָר דַּק Psa 7:14 maketh into (or to be) flaming ones; ל היה to become, in many different connections, as Gen 2:7 ויהי האדם לנפשׁ חיה became a living soul (see היה
+> **Az előző szakasz vége:** …burn into Amos 2:1; Deut 9:21 פעל לְעָפָר דַּק Psa 7:14 maketh into (or to be) flaming ones; ל היה to become, in many different connections, as Gen 2:7 ויהי האדם לנפשׁ חיה became a living soul (see היה
 
-**Szakasz:** II. 2 e, p. 226 a); ׅ (לנגיד למלך משׁח to anoint so as to be king, as king (German 'zum Konig': compare Old English to, as Judg 17:13 and 'We have Abraham to our father'), 1Sam 9:16; 15:1 etc., צִוָּה לְ to appoint as 13:14; 25:30; לְ שׁת Psa 45:17; even more freely, as דִּבֶּר עָלַי לְמֶלֶךְ 1Kin 14:2, compare 2Sam 3:17; 1Chr 29:23; ל חשׁב to count for (or as) Gen 38:15 + often; Exod 21:7 when a man sells his daughter לְאָמָה for, as, a female slave, Deut 6:8 to bind לְאוֺת for, as, a sign, לְשָׂטָן (יָצָא) הִתְיַצֵּב so as to be an adversary Num 22:22, 32, לְאֹרֵב (הקים) קום 1Sam 22:8, 13, עמד לְ Isa 11:10; Dan 11:1, יצא לַחָפְשִׁי to go forth into the state of one free Exod 21:2 (compare 21:26; 21:27 after שׁלח), 2Kin 25:12; Isa 14:2; Jer 34:11; Psa 48:4 נודע לְ hath made himself known as, 87:4 ⟦HELY⟧ to mention as, Ezek 13:20; in poetry Job 39:16 הִקְשִׁיחַ בָּנֶיהָ לְלֹא־לָהּ treats her young ones hardly (turning them) into none of hers: without a verb (poetry, or late prose) Micah 1:14; Nahum 1:7; Hab 1:11 זוֺ כֹחוֺ לֵאלֹהוֺ, Zech 4:7; Lam 4:3; Job 13:12; Hag 1:9; 1Chr 21:12; 26:29; 28:18b 2Chr 23:4.
+> **Szakasz:** II. 2 e, p. 226 a); ׅ (לנגיד למלך משׁח to anoint so as to be king, as king (German 'zum Konig': compare Old English to, as Judg 17:13 and 'We have Abraham to our father'), 1Sam 9:16; 15:1 etc., צִוָּה לְ to appoint as 13:14; 25:30; לְ שׁת Psa 45:17; even more freely, as דִּבֶּר עָלַי לְמֶלֶךְ 1Kin 14:2, compare 2Sam 3:17; 1Chr 29:23; ל חשׁב to count for (or as) Gen 38:15 + often; Exod 21:7 when a man sells his daughter לְאָמָה for, as, a female slave, Deut 6:8 to bind לְאוֺת for, as, a sign, לְשָׂטָן (יָצָא) הִתְיַצֵּב so as to be an adversary Num 22:22, 32, לְאֹרֵב (הקים) קום 1Sam 22:8, 13, עמד לְ Isa 11:10; Dan 11:1, יצא לַחָפְשִׁי to go forth into the state of one free Exod 21:2 (compare 21:26; 21:27 after שׁלח), 2Kin 25:12; Isa 14:2; Jer 34:11; Psa 48:4 נודע לְ hath made himself known as, 87:4 ⟦HELY⟧ to mention as, Ezek 13:20; in poetry Job 39:16 הִקְשִׁיחַ בָּנֶיהָ לְלֹא־לָהּ treats her young ones hardly (turning them) into none of hers: without a verb (poetry, or late prose) Micah 1:14; Nahum 1:7; Hab 1:11 זוֺ כֹחוֺ לֵאלֹהוֺ, Zech 4:7; Lam 4:3; Job 13:12; Hag 1:9; 1Chr 21:12; 26:29; 28:18b 2Chr 23:4.
 
-**A következő szakasz eleje:** b. this usage is also combined idiomatically, with great frequency, with a 2nd לְ, of reference (…
+> **A következő szakasz eleje:** b. this usage is also combined idiomatically, with great frequency, with a 2nd לְ, of reference (…
 
 - A: `לְ הזכיר`
 - B: `הזכיר לְ`
@@ -2605,11 +2605,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tdddae3219495 (H8179 שַׁ֫עַר)
 
-**Az előző szakasz vége:** …of temple Jer 7:2 (twice in verse); 1Chr 9:23; 16:42 12t. Chronicles, including שַׁעֲרֵי מַחֲנוֺת י׳2Chr 31:2 (see מַחֲנֶה
+> **Az előző szakasz vége:** …of temple Jer 7:2 (twice in verse); 1Chr 9:23; 16:42 12t. Chronicles, including שַׁעֲרֵי מַחֲנוֺת י׳2Chr 31:2 (see מַחֲנֶה
 
-**Szakasz:** 1, p. 334), compare Psa 100:4; 118:20, שַׁעֲרֵי צֶדֶק Psalm 118:19; specifically שׁ׳ בִּנְיָמִין הָעֶלְיוֺן Jer 20:2, and (omit ⟦HELY⟧ 2Kin 15:35 2Chr 27:3; Ezek 9:2; 2Chr 23:20, שׁ׳ (בֵּית) י׳ הֶחָדָשׁ Jer 26:10; 36:10, שׁ׳ הַפְּנִימִית הַפּוֺנֶה צָפוֺנָה Ezek 8:3 compare 8:14, 8:5, שׁ׳ הַמִּזְבֵּחַ שַׁעַר בֵּית י׳ הַקַּדְמֹנִי 10:19; 11:1; ׳שׁ שַׁלֶּכֶת 1Chr 26:16; הַמֶּלֶח שַׁעַר 9:18.
+> **Szakasz:** 1, p. 334), compare Psa 100:4; 118:20, שַׁעֲרֵי צֶדֶק Psalm 118:19; specifically שׁ׳ בִּנְיָמִין הָעֶלְיוֺן Jer 20:2, and (omit ⟦HELY⟧ 2Kin 15:35 2Chr 27:3; Ezek 9:2; 2Chr 23:20, שׁ׳ (בֵּית) י׳ הֶחָדָשׁ Jer 26:10; 36:10, שׁ׳ הַפְּנִימִית הַפּוֺנֶה צָפוֺנָה Ezek 8:3 compare 8:14, 8:5, שׁ׳ הַמִּזְבֵּחַ שַׁעַר בֵּית י׳ הַקַּדְמֹנִי 10:19; 11:1; ׳שׁ שַׁלֶּכֶת 1Chr 26:16; הַמֶּלֶח שַׁעַר 9:18.
 
-**A következő szakasz eleje:** c. of Ezekiel's temple and courts Ezek 40:3, 6; 44:11, 17 67t. Ezekiel 40-47.…
+> **A következő szakasz eleje:** c. of Ezekiel's temple and courts Ezek 40:3, 6; 44:11, 17 67t. Ezekiel 40-47.…
 
 - A: `׳בִּנְי)`
 - B: `בִּנְי׳)`
@@ -2627,9 +2627,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc5b8bc588826 (H7152 קְרִיּוֹת)
 
-**Az előző szakasz vége:** …in Judah Josh 15:25 (αἱ πόλεις; whence, as supposed, Judas אִישׁ קְרִיּוֺת), perhaps Ḳaryatên, approximately 12 miles south of Hebron, Buhl^Geogr. 182.
+> **Az előző szakasz vége:** …in Judah Josh 15:25 (αἱ πόλεις; whence, as supposed, Judas אִישׁ קְרִיּוֺת), perhaps Ḳaryatên, approximately 12 miles south of Hebron, Buhl^Geogr. 182.
 
-**Szakasz:** in Moab, Καριωθ, αἱ πόλεις; MI^13 קרית: Jer 48:24, הַקּ׳ 48:41; Amos 2:2; perhaps = Ραββαθ Μωαβ = Μοαβ = Αρεοπολις (Euseb., see Lag^Onom. 277, 60 and others), ⟦HELY⟧ approximately 11 miles south of Arnon, compare Buhl^Geogr. 270.
+> **Szakasz:** in Moab, Καριωθ, αἱ πόλεις; MI^13 קרית: Jer 48:24, הַקּ׳ 48:41; Amos 2:2; perhaps = Ραββαθ Μωαβ = Μοαβ = Αρεοπολις (Euseb., see Lag^Onom. 277, 60 and others), ⟦HELY⟧ approximately 11 miles south of Arnon, compare Buhl^Geogr. 270.
 
 - A: `modernRabba,`
 - B: `modern Rabba,`
@@ -2644,11 +2644,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4e456349390c (H5920 עַל)
 
-**Az előző szakasz vége:** … lectio) טוֺבָתִי בַל עָלֶיךָ my welfare is not beyond thee, i.e. does not lie outside thee. — Of time, Lev 15:25 if she has an issue עַל נִדָּתָהּ beyond her time of impurity (compare Isa 32:10, 4b).
+> **Az előző szakasz vége:** … lectio) טוֺבָתִי בַל עָלֶיךָ my welfare is not beyond thee, i.e. does not lie outside thee. — Of time, Lev 15:25 if she has an issue עַל נִדָּתָהּ beyond her time of impurity (compare Isa 32:10, 4b).
 
-**Szakasz:** It denotes elevation or pre-eminence, as עליון על high (figurative) above, Deut 26:19 al., 28:43 יעלה עליך will go up above thee, compare Prov 31:29; Psa 57:6; Psalm 57:12 be thou exalted above the heavens, 89:8; 95:3; 96:4, etc., Neh 9:5; with words (q. v.) such as נשׂא חזק, גדל, גכר, (Ni. Pi`el Hithpa`el), עזז, and especially those denoting rule or superintendence, as מלך, הפקיד; so with נתן היה, שָׁת,, Gen 41:33, 40, 43 שׂם; 1Sam 18:5; with מֶלֶךְ שַׂר, פָּקִיד,, etc., Gen 41:34; Exod 1:11; 18:21, etc.; absolute 2Sam 8:16 Joab was על־הצבא over the host, 20:23 b. 20:24 1Kin 4:4-6; 1 Kings 5:30; Num 10:14ff.; 1Chr 9:23, 26ff. 27:25ff.; 2Chr 30:17; 31:12; אֲשֶׁר עַל בֵּיתוֺ of Joseph's steward Gen 43:16, 19; 44:1, 4; and in the official titles אֲשֶׁר עַל־הַבַּיִת = the Governor of the Palace Isa 22:15 and elsewhere (see ⟦HELY⟧ 6); עַל־הַמַּם אֲשֶׁר the overseer of the forced labour 1Kin 12:18; אשׁר על־העיר the governor of the city 2Kin 10:5, אשׁר על המלתחה 10:22.
+> **Szakasz:** It denotes elevation or pre-eminence, as עליון על high (figurative) above, Deut 26:19 al., 28:43 יעלה עליך will go up above thee, compare Prov 31:29; Psa 57:6; Psalm 57:12 be thou exalted above the heavens, 89:8; 95:3; 96:4, etc., Neh 9:5; with words (q. v.) such as נשׂא חזק, גדל, גכר, (Ni. Pi`el Hithpa`el), עזז, and especially those denoting rule or superintendence, as מלך, הפקיד; so with נתן היה, שָׁת,, Gen 41:33, 40, 43 שׂם; 1Sam 18:5; with מֶלֶךְ שַׂר, פָּקִיד,, etc., Gen 41:34; Exod 1:11; 18:21, etc.; absolute 2Sam 8:16 Joab was על־הצבא over the host, 20:23 b. 20:24 1Kin 4:4-6; 1 Kings 5:30; Num 10:14ff.; 1Chr 9:23, 26ff. 27:25ff.; 2Chr 30:17; 31:12; אֲשֶׁר עַל בֵּיתוֺ of Joseph's steward Gen 43:16, 19; 44:1, 4; and in the official titles אֲשֶׁר עַל־הַבַּיִת = the Governor of the Palace Isa 22:15 and elsewhere (see ⟦HELY⟧ 6); עַל־הַמַּם אֲשֶׁר the overseer of the forced labour 1Kin 12:18; אשׁר על־העיר the governor of the city 2Kin 10:5, אשׁר על המלתחה 10:22.
 
-**A következő szakasz eleje:** 4 It expresses addition (compare ἐπὶ in Greek, e.g.ἐπὶ τούτοις); namely…
+> **A következő szakasz eleje:** 4 It expresses addition (compare ἐπὶ in Greek, e.g.ἐπὶ τούτοις); namely…
 
 - A: `בַּיִת`
 - B: `כַּיִת`
@@ -2665,11 +2665,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tfbf2e8933711 (H4480 מִן־)
 
-**Az előző szakasz vége:** …:47, 52 (see Zerweck^Heb, Präp. Min, 1894): — 1. with verbs expressing (or implying) separation or removal, whether from a person or place, or in any direction, also from guilt, calamity, etc.: — thus
+> **Az előző szakasz vége:** …:47, 52 (see Zerweck^Heb, Präp. Min, 1894): — 1. with verbs expressing (or implying) separation or removal, whether from a person or place, or in any direction, also from guilt, calamity, etc.: — thus
 
-**Szakasz:** …:10-11, Psa 148:1 of asking or exacting as נָקַם דרשׁ, בקשׁ, שׁאל,,הִנָּקֵם, of delivering, as הציל הושׁיע,, etc., of hiding as העלים נעלם,, etc., of taking or withholding, as מנע חשׂך, לקח,, of keeping (from), as שׁמר נצר,, of being far, or desisting, as רחק Exod 23:7, חֲדַל מִמֶּנּוּ desist from us,14:12, so הֶרֶף Deut 9:14,הֵנִיחַ 12:10, השׁקיט > Psa 94:13, שׁבת Gen 2:2, compare 5:29; note especially the pregnant constructions, שׁפט to judge (and save) from Psa 43:1, followed by מִיַּד 1Sam 24:16 +, ענה to answer (and save) from Psa 22:22, חרשׁ and חשׁה to be silent (turning) from 28:1 (twice in verse), החרישׁו ממני Job 13:13; Jer 38:27; Psa 18:22 ולא רשׁעתי מאלהי not did wickedly (turning) from my God, 30:4 Kt., 73:27, כל־זוֺנֶה ממך, Jer 3:20 מִן בָּגַד (ᵐ5 εἰς = ב), 31:13 with שִׂמַּח (2Chr 20:27), Ezek 27:34; Prov 25:17; הֹקַר רַגְלְךָ מִבֵּית רֵעֶ֫ךָ, Isa 29:4; 63:17; Joel 1:12; Jer 51:5 מֵאֱלֹהָיו אַלְמָן widowed (and severed) from etc., Ezek 44:22; also Judg 7:17 מִמֶּנִּי תִרְאוּ וְכֵן תַּעֲשׂוּ ye shall see from me, i.e. learn what to do by observing me. Some of the verbs mentioned above are construed more precisely with מֵעַל מֵעִם, מֵאֵת,, q. v.: and others, especially מִּלֵּט מּדה, הצּיל, הושׁיע, דרשׁ, לקח,, idiomatic with מִיַּד. With infinitives, see below 7b. often also with adverbs, as מִשָּׁם thence, מֵאַיִן whence ? מִפֹּה מִוֶּה, hence. compare also מִן חָפְשִׁי free (safe) from Job 3:19, עֵזֶר מִצָּרָיו a help from his foes Deut 33:7; Nahum 3:11 מָעוֺז מֵאוֺיֵב, Psa 32:7 ⟦HELY⟧ Psalm 60:13 עֶזְרָת מִצָּ֑ר, Isa 4:6 צֵל מֵחֹרֶב a shadow from, the heat, 25:4. Here also belong 40:15 מַר מִדְּלִי a drop from (hanging from) a bucket; Song 4:1 goats שֶׁגָָּֽלְשׁוּ מהר גלעד that sit up (seeming to hang) from the hills of Gilead (compare Od. 21. 420 ἐκ διφροιο καθήμενος: also the Arabic idiom , literally to be near from a thing): probably also the difficult passage Dan 8:9, and from one of them there came forth אַחַת קֶרֶן מִצְּעִירָה a horn from (being) a little one, i.e. gradually increasing from small beginnings (but ? read צְעִירָה אַחֶרֶת Bev compare 7:8).
+> **Szakasz:** …:10-11, Psa 148:1 of asking or exacting as נָקַם דרשׁ, בקשׁ, שׁאל,,הִנָּקֵם, of delivering, as הציל הושׁיע,, etc., of hiding as העלים נעלם,, etc., of taking or withholding, as מנע חשׂך, לקח,, of keeping (from), as שׁמר נצר,, of being far, or desisting, as רחק Exod 23:7, חֲדַל מִמֶּנּוּ desist from us,14:12, so הֶרֶף Deut 9:14,הֵנִיחַ 12:10, השׁקיט > Psa 94:13, שׁבת Gen 2:2, compare 5:29; note especially the pregnant constructions, שׁפט to judge (and save) from Psa 43:1, followed by מִיַּד 1Sam 24:16 +, ענה to answer (and save) from Psa 22:22, חרשׁ and חשׁה to be silent (turning) from 28:1 (twice in verse), החרישׁו ממני Job 13:13; Jer 38:27; Psa 18:22 ולא רשׁעתי מאלהי not did wickedly (turning) from my God, 30:4 Kt., 73:27, כל־זוֺנֶה ממך, Jer 3:20 מִן בָּגַד (ᵐ5 εἰς = ב), 31:13 with שִׂמַּח (2Chr 20:27), Ezek 27:34; Prov 25:17; הֹקַר רַגְלְךָ מִבֵּית רֵעֶ֫ךָ, Isa 29:4; 63:17; Joel 1:12; Jer 51:5 מֵאֱלֹהָיו אַלְמָן widowed (and severed) from etc., Ezek 44:22; also Judg 7:17 מִמֶּנִּי תִרְאוּ וְכֵן תַּעֲשׂוּ ye shall see from me, i.e. learn what to do by observing me. Some of the verbs mentioned above are construed more precisely with מֵעַל מֵעִם, מֵאֵת,, q. v.: and others, especially מִּלֵּט מּדה, הצּיל, הושׁיע, דרשׁ, לקח,, idiomatic with מִיַּד. With infinitives, see below 7b. often also with adverbs, as מִשָּׁם thence, מֵאַיִן whence ? מִפֹּה מִוֶּה, hence. compare also מִן חָפְשִׁי free (safe) from Job 3:19, עֵזֶר מִצָּרָיו a help from his foes Deut 33:7; Nahum 3:11 מָעוֺז מֵאוֺיֵב, Psa 32:7 ⟦HELY⟧ Psalm 60:13 עֶזְרָת מִצָּ֑ר, Isa 4:6 צֵל מֵחֹרֶב a shadow from, the heat, 25:4. Here also belong 40:15 מַר מִדְּלִי a drop from (hanging from) a bucket; Song 4:1 goats שֶׁגָָּֽלְשׁוּ מהר גלעד that sit up (seeming to hang) from the hills of Gilead (compare Od. 21. 420 ἐκ διφροιο καθήμενος: also the Arabic idiom , literally to be near from a thing): probably also the difficult passage Dan 8:9, and from one of them there came forth אַחַת קֶרֶן מִצְּעִירָה a horn from (being) a little one, i.e. gradually increasing from small beginnings (but ? read צְעִירָה אַחֶרֶת Bev compare 7:8).
 
-**A következő szakasz eleje:** b. מן also, without a verb of similar significance, sometimes expresses the idea of separation, away from, far from (compare II. 2. 162 φίλης ἀπὸ πατρίδος αἴης): Prov 20:3 מֵרִיב שֶׁכֶת to sit away fro…
+> **A következő szakasz eleje:** b. מן also, without a verb of similar significance, sometimes expresses the idea of separation, away from, far from (compare II. 2. 162 φίλης ἀπὸ πατρίδος αἴης): Prov 20:3 מֵרִיב שֶׁכֶת to sit away fro…
 
 - A: `סֵתֶר מִצַּר,`
 - B: `מִצַּר סֵתֶר,`
@@ -2687,11 +2687,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T169fd6b31485 (H1875 דָּרַשׁ)
 
-**Az előző szakasz vége:** …t to, seek (compare Arabic دَرَسَ rub over, efface (a site), tread (wheat), figurative read repeatedly, study; beat (a path), discuss, Pa`el practise in; Late Hebrew search out (a meaning), expound) —
+> **Az előző szakasz vége:** …t to, seek (compare Arabic دَرَسَ rub over, efface (a site), tread (wheat), figurative read repeatedly, study; beat (a path), discuss, Pa`el practise in; Late Hebrew search out (a meaning), expound) —
 
-**Szakasz:** Perfect 1Chr 10:14; Imperfect יִדְרשׁ Psa 10:4 +, אֶדְרְשָׁה 1Sam 28:7, נִדְרְשָׁה 1Kin 22:7 +, יִדְרְשׁוּן Isa 55:2; Imperative ⟦HELY⟧ 1Kin 22:5 +; Infinitive absolute דָּרשׁ Lev 10:16; Deut 23:22; construct דְּרשׁ 22:2 + לִדְרָשֿׁ Ezek 14:7, לְדַרְיוֺשׁ (scribal error for לִדְרוֺשׁ Ew^§ 239a Ol^§ 245 g) Ezra 10:16; Participle דֹּרֵשׁ Deut 11:12 10t., דּוֺרֵשׁ 1Chr 28:9 3t.; passive דְּרוּשִׁים Psa 111:2, דְּרוּשָׁה Isa 62:12; synonym בקשׁ; —
+> **Szakasz:** Perfect 1Chr 10:14; Imperfect יִדְרשׁ Psa 10:4 +, אֶדְרְשָׁה 1Sam 28:7, נִדְרְשָׁה 1Kin 22:7 +, יִדְרְשׁוּן Isa 55:2; Imperative ⟦HELY⟧ 1Kin 22:5 +; Infinitive absolute דָּרשׁ Lev 10:16; Deut 23:22; construct דְּרשׁ 22:2 + לִדְרָשֿׁ Ezek 14:7, לְדַרְיוֺשׁ (scribal error for לִדְרוֺשׁ Ew^§ 239a Ol^§ 245 g) Ezra 10:16; Participle דֹּרֵשׁ Deut 11:12 10t., דּוֺרֵשׁ 1Chr 28:9 3t.; passive דְּרוּשִׁים Psa 111:2, דְּרוּשָׁה Isa 62:12; synonym בקשׁ; —
 
-**A következő szakasz eleje:** 1 (tread a place,) resort to, frequent, with religious object, with accusative of location Amos 5:5; 2Chr 1:5, לְ local Deut 12:5.…
+> **A következő szakasz eleje:** 1 (tread a place,) resort to, frequent, with religious object, with accusative of location Amos 5:5; 2Chr 1:5, לְ local Deut 12:5.…
 
 - A: `דְּרָשֿׁ`
 - B: `דְּרָשׁ־`
@@ -2709,9 +2709,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T48fd85de74e2 (H1791 דֵּךְ)
 
-**Az előző szakasz vége:** …H1791. dek
+> **Az előző szakasz vége:** …H1791. dek
 
-**Szakasz:** דֵּךְ demonstrative pronoun masculine this, feminine ⟦HELY⟧ only Ezra; Daniel uses דִּכֵּן (Egyptian and Cappadocian Aramaic זך (CIS^ii. 151 RŠS:361 B S-C^Pap. (feminine דכי דכא, ib.^F 6, 9), Lzb^Eph. i. 67); דֵּיכֵי ᵑ7, feminine דָּח; Arabic ذَاكَ; Ethiopic […] From דָּא זֶה, (feminine), with the affix ך (W^CG 110), thus literally = German dieser da. The plural is אִלֵּךְ, q. v.); — this (always after its substantive), Ezra 5:16 דֵח שֵׁשְׁבַּצַּר, 5:17 בֵּית־אֱלָהָא דֵךְ, 6:7-8, 12; feminine 4:13, 15, 16 (twice in verse); 4:19, 21 all קִרְיְתָא דָךְ, 5:8.
+> **Szakasz:** דֵּךְ demonstrative pronoun masculine this, feminine ⟦HELY⟧ only Ezra; Daniel uses דִּכֵּן (Egyptian and Cappadocian Aramaic זך (CIS^ii. 151 RŠS:361 B S-C^Pap. (feminine דכי דכא, ib.^F 6, 9), Lzb^Eph. i. 67); דֵּיכֵי ᵑ7, feminine דָּח; Arabic ذَاكَ; Ethiopic […] From דָּא זֶה, (feminine), with the affix ך (W^CG 110), thus literally = German dieser da. The plural is אִלֵּךְ, q. v.); — this (always after its substantive), Ezra 5:16 דֵח שֵׁשְׁבַּצַּר, 5:17 בֵּית־אֱלָהָא דֵךְ, 6:7-8, 12; feminine 4:13, 15, 16 (twice in verse); 4:19, 21 all קִרְיְתָא דָךְ, 5:8.
 
 - A: `דָּח;`
 - B: `דָּךְ;`
@@ -2729,11 +2729,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T89b8a70a44fc (H6108 עֹ֫צֶם)
 
-**Az előző szakasz vége:** …עֹ֫צֶם noun [masculine] might, bones; —
+> **Az előző szakasz vége:** …עֹ֫צֶם noun [masculine] might, bones; —
 
-**Szakasz:** might, construct ׳י יָדִי Deut 8:17, ׳י יָָֽדְךָ Job 30:21; suffixעָצְמָהֿ Nahum 3:9 (Ges^§ 93e); + ׳בְּי רוּחז Isa 11:15 (Thes and others; for ⟦HELY⟧ ᵑ0).
+> **Szakasz:** might, construct ׳י יָדִי Deut 8:17, ׳י יָָֽדְךָ Job 30:21; suffixעָצְמָהֿ Nahum 3:9 (Ges^§ 93e); + ׳בְּי רוּחז Isa 11:15 (Thes and others; for ⟦HELY⟧ ᵑ0).
 
-**A következő szakasz eleje:** 2 bones (collective): suffix עָצְמִי Psa 139:15 = my frame.…
+> **A következő szakasz eleje:** 2 bones (collective): suffix עָצְמִי Psa 139:15 = my frame.…
 
 - A: `ר ׳בַּעְיָם`
 - B: `בַּעְיָם ר׳`
@@ -2749,11 +2749,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T54aebaae5666 (H2645 חָפָה)
 
-**Az előző szakasz vége:** …Participle feminine נֶחְפָּה Psa 68:14 (כנפי יונה נ׳), with בְּ of material.
+> **Az előző szakasz vége:** …Participle feminine נֶחְפָּה Psa 68:14 (כנפי יונה נ׳), with בְּ of material.
 
-**Szakasz:** Perfect (late) ⟦HELY⟧ 2Chr 3:9; Imperfect וַיְחַף2Chr 3:7; suffix וַיְחַפֵּהוּ3:5, 8; overlay followed by 2 accusative (one of material) 3:5 (twice in verse); 3:7-8, 9.
+> **Szakasz:** Perfect (late) ⟦HELY⟧ 2Chr 3:9; Imperfect וַיְחַף2Chr 3:7; suffix וַיְחַפֵּהוּ3:5, 8; overlay followed by 2 accusative (one of material) 3:5 (twice in verse); 3:7-8, 9.
 
-**A következő szakasz eleje:** I. חֻפָּה II. חֻפָּה see below חפף. below…
+> **A következő szakasz eleje:** I. חֻפָּה II. חֻפָּה see below חפף. below…
 
 - A: `חִפָּה2Che 2Chr 3:8;`
 - B: `חִפָּה 2Chr 3:5;`
@@ -2769,11 +2769,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T4c4715856ad7 (H6726 צִיּוֹן)
 
-**Az előző szakasz vége:** …H6726. Tsiyyon
+> **Az előző szakasz vége:** …H6726. Tsiyyon
 
-**Szakasz:** צִיּוֺן proper name, of a location Σ(ε)ιων; ⟦HELY⟧ Zion (Syriac ܨܶܗܝܘܿܢ, older form, according to Lag^Bn 84, compare 198); — צ׳ 2Sam 5:7 +; צִיּוֺ֫נָה Jer 4:6; — stronghold (of Jebusites), מְצֻדַת צ׳ captured by David, and made his residence 2Sam 5:7 = 1Chr 11:5 (both + הִיא עִיר דָּוִד), on southern part of east hill of Jerusalem, distinct from site of temple 1Kin 8:1 2Chr 5:2 (both מֵעִיר ד׳ הִיא צ׳), not elsewhere in narrative, but often in poets and prophets: as name of Jerusalem, from political point of view (sometimes = inhabitants), Amos 6:7 (|| הַר־שֹׁמְרוֺן), || יְרוּשָׁלַםִ Micah 3:10, 12 = Jer 26:18; Isa 4:3; 30:19; 40:9; 41:27; 52:1; 62:1; 64:9; Zeph 3:16; Zech 1:14, 17; Psalm 51:20 and (בַּת־צ׳) Isa 52:2; Micah 4:8 (|| ׳בַּת־יְרוּשׁ ), Lam 2:13 (|| id.), also (יוֺשֶׁבֶת צ׳) Jer 51:35; = Jerusalem also Isa 14:32; 33:5+, so especially in phrase בְּנוֺת צ׳ 3:16-17, 4:4; Song 3:11, בְּנֵי צ׳ Lam 4:2; Joel 2:23; Psa 149:2 (|| יִשְׂרָזֵל ), cf . Zech 9:13, יָלְדָה צ׳ אֶת־בָּנֶיהָ Isa 66:8, and even הַר־צ׳ 2Kin 19:31 = Isa 37:32 (both || ׳יְרוּשׁ ), 29:8 (|| אֲרִיאֵל 29:7), Obadiah 17, 21; Psa 48:12 (|| בְּנוֺת יְהוֺדָה 125:1; so also הַר־בַּת צ׳ Isa 16:1; and 10:32 Qr (Kt בית ׃ || ׳נִּבְעַת־יְרוּשׁ); compare מְרוֺם־צ׳ Jer 31:12; in following הַר־צ׳ might refer to temple-hill Isa 10:12 (+׳יְרוּשׁ), 31:4 (+גִּבְעָתָהּ = ׳יְרוּשׁ 31:5), Lam 5:18; Joel 3:5 (+ ׳יְרוּשׁ ); specifically of Jerusalem as abode of י׳ and place of his worship Amos 1:2; Isa 31:9; Zech 8:3; Micah 4:2 = Isa 2:3, Joel 4:16; Psa 102:22; 135:21; 147:12 (all ||…
+> **Szakasz:** צִיּוֺן proper name, of a location Σ(ε)ιων; ⟦HELY⟧ Zion (Syriac ܨܶܗܝܘܿܢ, older form, according to Lag^Bn 84, compare 198); — צ׳ 2Sam 5:7 +; צִיּוֺ֫נָה Jer 4:6; — stronghold (of Jebusites), מְצֻדַת צ׳ captured by David, and made his residence 2Sam 5:7 = 1Chr 11:5 (both + הִיא עִיר דָּוִד), on southern part of east hill of Jerusalem, distinct from site of temple 1Kin 8:1 2Chr 5:2 (both מֵעִיר ד׳ הִיא צ׳), not elsewhere in narrative, but often in poets and prophets: as name of Jerusalem, from political point of view (sometimes = inhabitants), Amos 6:7 (|| הַר־שֹׁמְרוֺן), || יְרוּשָׁלַםִ Micah 3:10, 12 = Jer 26:18; Isa 4:3; 30:19; 40:9; 41:27; 52:1; 62:1; 64:9; Zeph 3:16; Zech 1:14, 17; Psalm 51:20 and (בַּת־צ׳) Isa 52:2; Micah 4:8 (|| ׳בַּת־יְרוּשׁ ), Lam 2:13 (|| id.), also (יוֺשֶׁבֶת צ׳) Jer 51:35; = Jerusalem also Isa 14:32; 33:5+, so especially in phrase בְּנוֺת צ׳ 3:16-17, 4:4; Song 3:11, בְּנֵי צ׳ Lam 4:2; Joel 2:23; Psa 149:2 (|| יִשְׂרָזֵל ), cf . Zech 9:13, יָלְדָה צ׳ אֶת־בָּנֶיהָ Isa 66:8, and even הַר־צ׳ 2Kin 19:31 = Isa 37:32 (both || ׳יְרוּשׁ ), 29:8 (|| אֲרִיאֵל 29:7), Obadiah 17, 21; Psa 48:12 (|| בְּנוֺת יְהוֺדָה 125:1; so also הַר־בַּת צ׳ Isa 16:1; and 10:32 Qr (Kt בית ׃ || ׳נִּבְעַת־יְרוּשׁ); compare מְרוֺם־צ׳ Jer 31:12; in following הַר־צ׳ might refer to temple-hill Isa 10:12 (+׳יְרוּשׁ), 31:4 (+גִּבְעָתָהּ = ׳יְרוּשׁ 31:5), Lam 5:18; Joel 3:5 (+ ׳יְרוּשׁ ); specifically of Jerusalem as abode of י׳ and place of his worship Amos 1:2; Isa 31:9; Zech 8:3; Micah 4:2 = Isa 2:3, Joel 4:16; Psa 102:22; 135:21; 147:12 (all ||…
 
-**A következő szakasz eleje:** צָיוֺן see ציה. צִיּוּן see צוה above.…
+> **A következő szakasz eleje:** צָיוֺן see ציה. צִיּוּן see צוה above.…
 
 - A: `Ṣîyyôn,`
 - B: `‚îyyôn,`
@@ -2787,9 +2787,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T24b8ef2e3163 (H4277 מָחַק)
 
-**Az előző szakasz vége:** …[מֶחְקָר] see חקר.
+> **Az előző szakasz vége:** …[מֶחְקָר] see חקר.
 
-**Szakasz:** מחר (√ of following; be in front of meet, compare Assyrian ⟦HELY⟧ Dl^HWB 400 come to meet, receive [compare קִכֵּל], and Id^Prol 93; Sabean מחֿר receive, etc., noun id., token of favour, || gift, נחלת; DHM^ZMG xxxvii. 1883, 408).
+> **Szakasz:** מחר (√ of following; be in front of meet, compare Assyrian ⟦HELY⟧ Dl^HWB 400 come to meet, receive [compare קִכֵּל], and Id^Prol 93; Sabean מחֿר receive, etc., noun id., token of favour, || gift, נחלת; DHM^ZMG xxxvii. 1883, 408).
 
 - A: `maḫâru,`
 - B: `ma—âru,`
@@ -2802,11 +2802,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T01ccf4166a3e (H3405 יְרִיחוֹ)
 
-**Az előző szakasz vége:** …H3405. Yericho
+> **Az előző szakasz vége:** …H3405. Yericho
 
-**Szakasz:** or Yerecho or Yerichoh ⟦HELY⟧
+> **Szakasz:** or Yerecho or Yerichoh ⟦HELY⟧
 
-**A következő szakasz eleje:** proper name, of a location Jericho (on form see Baer on Josh 2:1; Jer 39:5 Kö^Einl. 49; √ and meaning dubious; according to Thes and others from רָוַח, = regio fragrans, the district abounding in palm…
+> **A következő szakasz eleje:** proper name, of a location Jericho (on form see Baer on Josh 2:1; Jer 39:5 Kö^Einl. 49; √ and meaning dubious; according to Thes and others from רָוַח, = regio fragrans, the district abounding in palm…
 
 - A: `יְרִיחוֺ, יְרִיחֹה, יְרֵחוֺ`
 - B: `יְרֵחוֺ יְרִיחֹה, יְרִיחוֺ,`
@@ -2824,11 +2824,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T587e0df67d68 (H5480 סוּךְ)
 
-**Az előző szakasz vége:** …I. [סִיךְ סוּךְ, verb pour in anointing, anoint (Late Hebrew Aramaic סוּךְ anoint); —
+> **Az előző szakasz vége:** …I. [סִיךְ סוּךְ, verb pour in anointing, anoint (Late Hebrew Aramaic סוּךְ anoint); —
 
-**Szakasz:** Perfect2feminine singular וָסַכְתְּ consecutive Ruth 3:3; 1singular סָ֑כְתִּי Dan 10:3; Imperfect2masculine singular תָּסוּךְ Deut 28:40; Micah 6:15; 2feminine singular תָּסוּכִי 2Sam 14:2; 1singular suffix וָאֲסֻכֵֿךְ Ezek 16:9; 3masculine plural suffix ⟦HELY⟧ 28:15; also (probably) 3 masculine singular וַ֫יָּסֶךְ 2Sam 12:20 (Ges^§ 73f.); Infinitive absolute סוֺךְ Dan 10:3; apparently Imperfect passive is יִיסָ֔ךְ read יוסך Samaritan, compare Kö^i. 436 (and not
+> **Szakasz:** Perfect2feminine singular וָסַכְתְּ consecutive Ruth 3:3; 1singular סָ֑כְתִּי Dan 10:3; Imperfect2masculine singular תָּסוּךְ Deut 28:40; Micah 6:15; 2feminine singular תָּסוּכִי 2Sam 14:2; 1singular suffix וָאֲסֻכֵֿךְ Ezek 16:9; 3masculine plural suffix ⟦HELY⟧ 28:15; also (probably) 3 masculine singular וַ֫יָּסֶךְ 2Sam 12:20 (Ges^§ 73f.); Infinitive absolute סוֺךְ Dan 10:3; apparently Imperfect passive is יִיסָ֔ךְ read יוסך Samaritan, compare Kö^i. 436 (and not
 
-**A következő szakasz eleje:** Hoph`al, compare Ges^l.c.); — anoint, in the toilet, often after washing; usually…
+> **A következő szakasz eleje:** Hoph`al, compare Ges^l.c.); — anoint, in the toilet, often after washing; usually…
 
 - A: `וַיְסֻכוּם2Chr`
 - B: `וַיְסֻכוּם 2Chr`
@@ -2846,11 +2846,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T78748d5976a6 (H0259 אֶחָד)
 
-**Az előző szakasz vége:** … 33:14 it = in one way; Prov 28:18 read probably with ᵑ6 Lag Dy Bi בַּשָּׁ֑חַת; Judg 16:28 is rather 'vengeance for one of my two eyes' (see GFM). Jer 10:8 בְּאַחַת probably = in one, altogether. אחד.
+> **Az előző szakasz vége:** … 33:14 it = in one way; Prov 28:18 read probably with ᵑ6 Lag Dy Bi בַּשָּׁ֑חַת; Judg 16:28 is rather 'vengeance for one of my two eyes' (see GFM). Jer 10:8 בְּאַחַת probably = in one, altogether. אחד.
 
-**Szakasz:** one . . . another, the one . . . the other א׳ ⟦HELY⟧ Exod 17:12; 18:3-4, Amos 4:7; 2Sam 12:1; Jer 24:2; 2Chr 3:17; Neh 4:11 +; 2Sam 14:6 read הָאֶחָד אֶת־אָחִיו for ᵐ5 האחד את־האחד We Dr; one after another, one by one, לְאַחַד אֶחָד Isa 27:12 compare Eccl 7:27.
+> **Szakasz:** one . . . another, the one . . . the other א׳ ⟦HELY⟧ Exod 17:12; 18:3-4, Amos 4:7; 2Sam 12:1; Jer 24:2; 2Chr 3:17; Neh 4:11 +; 2Sam 14:6 read הָאֶחָד אֶת־אָחִיו for ᵐ5 האחד את־האחד We Dr; one after another, one by one, לְאַחַד אֶחָד Isa 27:12 compare Eccl 7:27.
 
-**A következő szakasz eleje:** 7 as ordinal, first (mostly P & late) Gen 1:5 (P) 2:11 (J) Exod 39:10 (P); absolute Job 42:14, Ezek 10:14 especially of first day of month Exod 40:2 (P) Ezra 3:6; 10:16-17, Neh 8:2; Hag 1:1; first yea…
+> **A következő szakasz eleje:** 7 as ordinal, first (mostly P & late) Gen 1:5 (P) 2:11 (J) Exod 39:10 (P); absolute Job 42:14, Ezek 10:14 especially of first day of month Exod 40:2 (P) Ezra 3:6; 10:16-17, Neh 8:2; Hag 1:1; first yea…
 
 - A: `֗֗֗ א׳`
 - B: `א ׳֗֗֗`
@@ -2868,11 +2868,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tb7894038001e (H7714 שַׁדְרַךְ)
 
-**Az előző szakasz vége:** …ing dubious; Dl (compare COT Dr) Šudur-Aku, command of Aku; Jen^ThLZ 1895, 328 thinks Persian [*Khšatraka]; Köhler^ZA iv (1889), 50 conjectures מרדך, so Wkl^Altor. Forsch. iii. 47. 57 Zim^KAT 3. 396).
+> **Az előző szakasz vége:** …ing dubious; Dl (compare COT Dr) Šudur-Aku, command of Aku; Jen^ThLZ 1895, 328 thinks Persian [*Khšatraka]; Köhler^ZA iv (1889), 50 conjectures מרדך, so Wkl^Altor. Forsch. iii. 47. 57 Zim^KAT 3. 396).
 
-**Szakasz:** שׁדשׁ (√of following; Sabean ⟦HELY⟧ six SabDenkm^90 Hom^Chrest. 47. 124; Arabic […] sixth (assimilation of last consonant), , six; Ethiopic […] six; Assyrian sudušu (s!) six-fold, seššu, sixth; compare also Aramaic שִׁתָּא שֵׁית,, , six, Nabataean שת, Palmyrene שתא Ldzb^383 SAC^118).
+> **Szakasz:** שׁדשׁ (√of following; Sabean ⟦HELY⟧ six SabDenkm^90 Hom^Chrest. 47. 124; Arabic […] sixth (assimilation of last consonant), , six; Ethiopic […] six; Assyrian sudušu (s!) six-fold, seššu, sixth; compare also Aramaic שִׁתָּא שֵׁית,, , six, Nabataean שת, Palmyrene שתא Ldzb^383 SAC^118).
 
-**A következő szakasz eleje:** שַׁדְרַךְ proper name, masculine (compare Biblical Hebrew id.); — Dan 2:49; 3:12 11t. 3.…
+> **A következő szakasz eleje:** שַׁדְרַךְ proper name, masculine (compare Biblical Hebrew id.); — Dan 2:49; 3:12 11t. 3.…
 
 - A: `סדתֿ, סתֿ,`
 - B: `סתֿ סדתֿ,,`
@@ -2885,9 +2885,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tdef64e9d3cd5 (H3612 כָּלֵב)
 
-**Az előző szakasz vége:** …H3612. Kaleb
+> **Az előző szakasz vége:** …H3612. Kaleb
 
-**Szakasz:** כָּלֵב proper name, masculine (Nabataean proper name כלבא Eut (Nö)^p. 55. כלבו Vog^Nab. 6; compare also We^Skizzen u. Vorarbeiten iii. 217; on כָּלֵב = dog-clan, see RS^K 17, 190 f., 219, 254); — son of יְפֻנֶּה (ᵐ5 ⟦HELY⟧ compare Lag^BN 78), called הַקְּנִזִּי (see קְנַז) in J E, Num 32:12; Josh 14:6, 14, compare 15:17 = Judg 1:13; 3:9 (where קְנַז is brother of כ׳), also 1Chr 4:15; treated as full Judahite only in P Num 13:6 (see GFM^Ju p. 30 f.) the one of the spies who (with Joshua) reported well of Canaan 14:6, 24, 30, 38; also 26:65; 34:19; Deut 1:36; Josh 14:13; 15:13-14, 16, 18; 21:12 (P = 1Chr 6:41) Judg 1:12, 14, 15, 20 (|| with Joshua 15); = clan of Caleb 1Sam 30:14 (distinguished from Judah). Caleb is called בֶּן־חֶצְרוֺן 1Chr 2:18, compare 2:19; 2:42; 2:46; 2:48; 2:49; 2:50 = כְּלוּבָ֑י 2:9; בְּכָלֵב אֶפְרָתָה 2:24, read perh בָּא כ׳, so ᵑ9 ᵐ5, compare Kau^AT (see אֶפְרָתָה above)
+> **Szakasz:** כָּלֵב proper name, masculine (Nabataean proper name כלבא Eut (Nö)^p. 55. כלבו Vog^Nab. 6; compare also We^Skizzen u. Vorarbeiten iii. 217; on כָּלֵב = dog-clan, see RS^K 17, 190 f., 219, 254); — son of יְפֻנֶּה (ᵐ5 ⟦HELY⟧ compare Lag^BN 78), called הַקְּנִזִּי (see קְנַז) in J E, Num 32:12; Josh 14:6, 14, compare 15:17 = Judg 1:13; 3:9 (where קְנַז is brother of כ׳), also 1Chr 4:15; treated as full Judahite only in P Num 13:6 (see GFM^Ju p. 30 f.) the one of the spies who (with Joshua) reported well of Canaan 14:6, 24, 30, 38; also 26:65; 34:19; Deut 1:36; Josh 14:13; 15:13-14, 16, 18; 21:12 (P = 1Chr 6:41) Judg 1:12, 14, 15, 20 (|| with Joshua 15); = clan of Caleb 1Sam 30:14 (distinguished from Judah). Caleb is called בֶּן־חֶצְרוֺן 1Chr 2:18, compare 2:19; 2:42; 2:46; 2:48; 2:49; 2:50 = כְּלוּבָ֑י 2:9; בְּכָלֵב אֶפְרָתָה 2:24, read perh בָּא כ׳, so ᵑ9 ᵐ5, compare Kau^AT (see אֶפְרָתָה above)
 
 - A: `Ξαλεβ;`
 - B: `Χαλεβ;`
@@ -2904,11 +2904,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T1562d46c3dc7 (H3426 יֵשׁ)
 
-**Az előző szakasz vége:** …rases: — (a) after אִם and a participle, where an abiding intention is to be emphasized, Gen 24:42 אם־ישׁך־נא מצליח דרכי if thou art (really), prospering my way, 24:49; 43:4; Judg 6:36 (compare II. אין
+> **Az előző szakasz vége:** …rases: — (a) after אִם and a participle, where an abiding intention is to be emphasized, Gen 24:42 אם־ישׁך־נא מצליח דרכי if thou art (really), prospering my way, 24:49; 43:4; Judg 6:36 (compare II. אין
 
-**Szakasz:** 2b). (b) יֵשׁ לְ = has (had), especially with pronouns לְךָ יֵשׁ לִי, יֵשׁ; etc., Gen 33:9 יֶשׁלִֿי רָב I have plenty, 33:11; 43:7 הישׁ לכם אח, 44:20 ישׁ לנו אב זקן, 1Sam 17:46 that they may know כי ישׁ אלהים לישׂראל that Israel has (emphatic) a god, 2Kin 4:2 מַהיֶּֿשׁלָֿכְי what hast thou ? Job 14:7 for a tree has (emphatic) hope (compare Ruth 1:12), Job 25:3; Job 28:1; Job 38:28 ׃הישׁ למטר אב Gen 39:5 (twice in verse); 39:8, ⟦HELY⟧ אשׁר יֶשׁלֿו all that had (39:4 without אשׁר, probably error). (c) with infinitive and לְ, is it possible to... ? 2Kin 4:13; הישׁ לדבר־לך can I speak for thee to the king? 2Chr 25:9; so לְ אִשׁ 2Sam 14:19 (compare אֵין לְ, below II. אַיִן
+> **Szakasz:** 2b). (b) יֵשׁ לְ = has (had), especially with pronouns לְךָ יֵשׁ לִי, יֵשׁ; etc., Gen 33:9 יֶשׁלִֿי רָב I have plenty, 33:11; 43:7 הישׁ לכם אח, 44:20 ישׁ לנו אב זקן, 1Sam 17:46 that they may know כי ישׁ אלהים לישׂראל that Israel has (emphatic) a god, 2Kin 4:2 מַהיֶּֿשׁלָֿכְי what hast thou ? Job 14:7 for a tree has (emphatic) hope (compare Ruth 1:12), Job 25:3; Job 28:1; Job 38:28 ׃הישׁ למטר אב Gen 39:5 (twice in verse); 39:8, ⟦HELY⟧ אשׁר יֶשׁלֿו all that had (39:4 without אשׁר, probably error). (c) with infinitive and לְ, is it possible to... ? 2Kin 4:13; הישׁ לדבר־לך can I speak for thee to the king? 2Chr 25:9; so לְ אִשׁ 2Sam 14:19 (compare אֵין לְ, below II. אַיִן
 
-**A következő szakasz eleje:** 5). (d)... יֵשׁ אֲשֶׁר (if) it was that... Num 9:20-21, there were some who... (with participle) Neh 5:2-3, 4 (compare Syriac […] for ὃ μὲν... ὃ δὲ ... Matt 13:8; PS^172). (e) יֶשׁלְֿאֵל יָדִי Gen 31:29 …
+> **A következő szakasz eleje:** 5). (d)... יֵשׁ אֲשֶׁר (if) it was that... Num 9:20-21, there were some who... (with participle) Neh 5:2-3, 4 (compare Syriac […] for ὃ μὲν... ὃ δὲ ... Matt 13:8; PS^172). (e) יֶשׁלְֿאֵל יָדִי Gen 31:29 …
 
 - A: `כל`
 - B: `* F f כל`
@@ -2926,11 +2926,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T2de778985f27 (H1870 דֶּ֫רֶךְ)
 
-**Az előző szakasz vége:** …habit of animals, ants Prov 6:6 (plural)
+> **Az előző szakasz vége:** …habit of animals, ants Prov 6:6 (plural)
 
-**Szakasz:** figurative of course of life, or action, undertakings, etc. לֹא תַצְלִיחַ אֶת־דְּרָכֶיךָ Deut 28:29 compare Josh 1:8 (D) 1Sam 18:14; 2Sam 22:33 = Psa 18:33; Job 3:23; 8:19; 17:9; 22:28; 24:23; 31:4; 34:21; Psa 10:5; 35:6; 37:5; 37:7; 37:23; 91:11; 102:24; 119:37; 128:1; 139:3; 146:9; Prov 2:8; 3:6, 23; 11:5; 20:24; 29:27; 31:3; Isa 40:27; 45:13; 48:15; 55:8-9, Jer 2:36; 10:23; 12:1; 23:12; Lam 3:9, 11; Hosea 2:8; 9:8; 10:13; Amos 2:7 (ד׳ עְנָוִים); thrice (Chronicles) in summary of a king's life, of Abijah וּדְרָכָיו ⟦HELY⟧ 13:22; of Jotham וְכָל־מִלְחֲמֹתָיו וּדְרָכָיו27:7; of Ahaz וְכָל־דְּרָכָיו הָרִאשֹׁנִים וְהָאַחֲרוֺנִים28:26; ד׳ אֹרְחֹתֶיךָ Isa 3:12 compare also 30:11; and 57:18; = gain 56:11, pleasure, etc. 58:13.
+> **Szakasz:** figurative of course of life, or action, undertakings, etc. לֹא תַצְלִיחַ אֶת־דְּרָכֶיךָ Deut 28:29 compare Josh 1:8 (D) 1Sam 18:14; 2Sam 22:33 = Psa 18:33; Job 3:23; 8:19; 17:9; 22:28; 24:23; 31:4; 34:21; Psa 10:5; 35:6; 37:5; 37:7; 37:23; 91:11; 102:24; 119:37; 128:1; 139:3; 146:9; Prov 2:8; 3:6, 23; 11:5; 20:24; 29:27; 31:3; Isa 40:27; 45:13; 48:15; 55:8-9, Jer 2:36; 10:23; 12:1; 23:12; Lam 3:9, 11; Hosea 2:8; 9:8; 10:13; Amos 2:7 (ד׳ עְנָוִים); thrice (Chronicles) in summary of a king's life, of Abijah וּדְרָכָיו ⟦HELY⟧ 13:22; of Jotham וְכָל־מִלְחֲמֹתָיו וּדְרָכָיו27:7; of Ahaz וְכָל־דְּרָכָיו הָרִאשֹׁנִים וְהָאַחֲרוֺנִים28:26; ד׳ אֹרְחֹתֶיךָ Isa 3:12 compare also 30:11; and 57:18; = gain 56:11, pleasure, etc. 58:13.
 
-**A következő szakasz eleje:** 6. a. of moral action and character הִשְׁחִית כָּלבָּֿשָׂר אֶת־דַּרְכּוֺ עַל־הָאָרֶץ Gen 6:12 (P); compare Jer 3:21; יִשְׁמְרוּ אֶת־דַּרְכָּם 1Kin 2:4; 8:25 2Chr 6:16; compare 6:39 6:30; הֵכִין דְּרָכָיו…
+> **A következő szakasz eleje:** 6. a. of moral action and character הִשְׁחִית כָּלבָּֿשָׂר אֶת־דַּרְכּוֺ עַל־הָאָרֶץ Gen 6:12 (P); compare Jer 3:21; יִשְׁמְרוּ אֶת־דַּרְכָּם 1Kin 2:4; 8:25 2Chr 6:16; compare 6:39 6:30; הֵכִין דְּרָכָיו…
 
 - A: `וּדְבָרָיו 2Chr`
 - B: `וּדְבָרָיו2Chr`
@@ -2948,11 +2948,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tbd2f7dd11a2f (H9004 כ)
 
-**Az előző szakasz vége:** …8:21 כָּאִישׁ גְּבוּרָתוֺ, Hab 2:5 וְהוּא כַמָּוֶת, Psa 17:14; 89:30 וכסאו כימי שׁמים (of time: so Psalm 17:37), 125:1, etc.; after a verb, כְּ היה to become the like of (like), Gen 3:5 + often (see היה
+> **Az előző szakasz vége:** …8:21 כָּאִישׁ גְּבוּרָתוֺ, Hab 2:5 וְהוּא כַמָּוֶת, Psa 17:14; 89:30 וכסאו כימי שׁמים (of time: so Psalm 17:37), 125:1, etc.; after a verb, כְּ היה to become the like of (like), Gen 3:5 + often (see היה
 
-**Szakasz:** II. 2 c), compare after שִׂים Gen 13:16 +, נתן 42:30 +, שִׁית Psa 83:12 +, שִׁוָּה 18:34, נֶחְשַׁב 44:23 +, נִמְשַׁל 49:13, הִרְבָּה Gen 22:17 +; add כָּאֵלֶּה כָּזֹאת, the like of this (these), i.e. tale, talia (whether nom. or accusative) Judg 13:23; 15:7; 20:30; Lev 10:19 + (see אֵלֶּה זֹאת,). Cases such as to give or reward a man ⟦HELY⟧ etc., the like of his doings, etc., 2Sam 3:39; 1Kin 8:32; Psa 18:25; 28:4, to speak הזה כדבר or כדברים האלה Gen 18:25; 24:28 +?
+> **Szakasz:** II. 2 c), compare after שִׂים Gen 13:16 +, נתן 42:30 +, שִׁית Psa 83:12 +, שִׁוָּה 18:34, נֶחְשַׁב 44:23 +, נִמְשַׁל 49:13, הִרְבָּה Gen 22:17 +; add כָּאֵלֶּה כָּזֹאת, the like of this (these), i.e. tale, talia (whether nom. or accusative) Judg 13:23; 15:7; 20:30; Lev 10:19 + (see אֵלֶּה זֹאת,). Cases such as to give or reward a man ⟦HELY⟧ etc., the like of his doings, etc., 2Sam 3:39; 1Kin 8:32; Psa 18:25; 28:4, to speak הזה כדבר or כדברים האלה Gen 18:25; 24:28 +?
 
-**A következő szakasz eleje:** c. as an accusative of mode or limitation, in or with the like of (= like, as according to, κατά); — (1) expressing conformity to a standard or rule: Gen 1:26 let us make man כדמותנו according to our …
+> **A következő szakasz eleje:** c. as an accusative of mode or limitation, in or with the like of (= like, as according to, κατά); — (1) expressing conformity to a standard or rule: Gen 1:26 let us make man כדמותנו according to our …
 
 - A: `כמעשׂהו, כרעתו,`
 - B: `כרעתו כמעשׂהו,,`
@@ -2970,11 +2970,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tfe481059ff3d (H0663 אֲפֵק)
 
-**Az előző szakasz vége:** …H663. Apheq
+> **Az előző szakasz vége:** …H663. Apheq
 
-**Szakasz:** אֲפִיק אֲפֵק (Judg 1:31) proper name, of a location Aphek (perhaps enclosure, or fortress). **now probable that 1 should include Josh 12:18; 1Sam 4:1; 29:1 and 2Kin 13:22: ᵐ5L; town not near Jezreel, but at north end of philistine plain; compare ᵐ5L^i. with ⟦HELY⟧ 254 Dr^1Sam 29:11 RS^OTJC 2.435 GASm^Geogr. 400 f. Buhl^Geogr. 212 (and N.) Bu^RS 235 f.; more doubtful are 1Kin 20:26; 20:30; 2Kin 13:17 (Kit 1Kin 20:26); these, with Josh 19:30; Judg 1:31, might denote an Aphek near Jezreel.
+> **Szakasz:** אֲפִיק אֲפֵק (Judg 1:31) proper name, of a location Aphek (perhaps enclosure, or fortress). **now probable that 1 should include Josh 12:18; 1Sam 4:1; 29:1 and 2Kin 13:22: ᵐ5L; town not near Jezreel, but at north end of philistine plain; compare ᵐ5L^i. with ⟦HELY⟧ 254 Dr^1Sam 29:11 RS^OTJC 2.435 GASm^Geogr. 400 f. Buhl^Geogr. 212 (and N.) Bu^RS 235 f.; more doubtful are 1Kin 20:26; 20:30; 2Kin 13:17 (Kit 1Kin 20:26); these, with Josh 19:30; Judg 1:31, might denote an Aphek near Jezreel.
 
-**A következő szakasz eleje:** 1 city near Jezreel (Assyrian Apḳu, compare Dl^Pa 287) Josh 12:18; 1Sam 29:1 (אֲפֵ֑קָה, so) 1Kin 20:26, 30 compare 2Kin 13:17…
+> **A következő szakasz eleje:** 1 city near Jezreel (Assyrian Apḳu, compare Dl^Pa 287) Josh 12:18; 1Sam 29:1 (אֲפֵ֑קָה, so) 1Kin 20:26, 30 compare 2Kin 13:17…
 
 - A: `We^Comp.`
 - B: `We^compare`
@@ -2992,11 +2992,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tc8826cf8a0fa (H7812 שָׁחָה)
 
-**Az előző szakasz vége:** …Imperfect3masculine singular suffix יַשְׁחֶ֑נָּה Prov 12:25, figurative, anxiety depresses it (that is לֵב; opposed to שִׂמֵּחַ).
+> **Az előző szakasz vége:** …Imperfect3masculine singular suffix יַשְׁחֶ֑נָּה Prov 12:25, figurative, anxiety depresses it (that is לֵב; opposed to שִׂמֵּחַ).
 
-**Szakasz:** (Ges^§ 75kk) Perfect3masculine singular הִשְׁתַּחֲוָה Ezek 46:2; 2masculine singular הִשְׁתַּחֲוִ֫יתָ Deut 4:19 3t.; 1 singular הִשְׁתַּחֲוֵ֫יתִי 1Sam 16:4 2t.; 3 masculine plural הִשְׁתַּחֲווּ Jer 8:2, etc.; Imperfect יִשְׁתַּחֲוֶה 2Sam 15:32 3t.; apocopatic יִשְׁתַּ֫חוּ Isa 44:17 +; 3 masculine plural יִשְׁתַּחֲווּ Gen 49:8 +; 2 feminine plural תִּשְׁתַּחֲוֶ֫יןָ 33:6; 37:7, etc.; Imperative feminine singular הִשְׁתַּחֲוִי Psa 45:12; masculine plural הִשְׁתַּחֲווּ 29:2 +; Infinitive construct ⟦HELY⟧ Gen 37:10 +; suffix מִשְׁתַּחֲוֶי 2Kin 5:18 (but ᵑ9 ᵐ5 and modern חֲוֺתוֺ-); Participle מִשְׁתַּחֲוֶה 19:37, etc.; מִשְׁתַּחֲוִיתֶּם Ezek 8:16, read וִים- all modern; —
+> **Szakasz:** (Ges^§ 75kk) Perfect3masculine singular הִשְׁתַּחֲוָה Ezek 46:2; 2masculine singular הִשְׁתַּחֲוִ֫יתָ Deut 4:19 3t.; 1 singular הִשְׁתַּחֲוֵ֫יתִי 1Sam 16:4 2t.; 3 masculine plural הִשְׁתַּחֲווּ Jer 8:2, etc.; Imperfect יִשְׁתַּחֲוֶה 2Sam 15:32 3t.; apocopatic יִשְׁתַּ֫חוּ Isa 44:17 +; 3 masculine plural יִשְׁתַּחֲווּ Gen 49:8 +; 2 feminine plural תִּשְׁתַּחֲוֶ֫יןָ 33:6; 37:7, etc.; Imperative feminine singular הִשְׁתַּחֲוִי Psa 45:12; masculine plural הִשְׁתַּחֲווּ 29:2 +; Infinitive construct ⟦HELY⟧ Gen 37:10 +; suffix מִשְׁתַּחֲוֶי 2Kin 5:18 (but ᵑ9 ᵐ5 and modern חֲוֺתוֺ-); Participle מִשְׁתַּחֲוֶה 19:37, etc.; מִשְׁתַּחֲוִיתֶּם Ezek 8:16, read וִים- all modern; —
 
-**A következő szakasz eleje:** 1 bow down, prostrate oneself, before a monarch or superior, in homage, etc.:…
+> **A következő szakasz eleje:** 1 bow down, prostrate oneself, before a monarch or superior, in homage, etc.:…
 
 - A: `הִשְׁתַּחֲוֺת`
 - B: `הִשְׁשַׁתַּחֲוֺת`
@@ -3014,9 +3014,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T1def62a88595 (H7031 קַל)
 
-**Az előző szakasz vége:** …H7031. qal
+> **Az előző szakasz vége:** …H7031. qal
 
-**Szakasz:** קַל adjective light, swift, fleet; — masculine singular ק׳ Amos 2:15 +, קָ֑ל ⟦HELY⟧ 2:14; feminine singular קַלָּה Jer 2:23; plural קַלִּים Isa 18:2+; — קַל בְּרַגְלָיו light with his feet Amos 2:15; 2Sam 2:18; ק׳, alone, swift, messengers Isa 18:2, pursuers Lam 4:19 (מִן compare), camel Jer 2:23, cloud Isa 19:1; of swift vanishing of wicked Job 24:18 (Bu קַלּוּ for קַל הוּא); as substantive Amos 2:14; Jer 46:6; Eccl 9:11, = swift (horse) Isa 30:16; קַל as adverb, swiftly (+ מְהֵרָה) 5:26; Joel 4:4.
+> **Szakasz:** קַל adjective light, swift, fleet; — masculine singular ק׳ Amos 2:15 +, קָ֑ל ⟦HELY⟧ 2:14; feminine singular קַלָּה Jer 2:23; plural קַלִּים Isa 18:2+; — קַל בְּרַגְלָיו light with his feet Amos 2:15; 2Sam 2:18; ק׳, alone, swift, messengers Isa 18:2, pursuers Lam 4:19 (מִן compare), camel Jer 2:23, cloud Isa 19:1; of swift vanishing of wicked Job 24:18 (Bu קַלּוּ for קַל הוּא); as substantive Amos 2:14; Jer 46:6; Eccl 9:11, = swift (horse) Isa 30:16; קַל as adverb, swiftly (+ מְהֵרָה) 5:26; Joel 4:4.
 
 - A: `Amos`
 - B: `vAmos`
@@ -3033,11 +3033,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T5e8e56ab7282 (H4938 מִשְׁעֶ֫נֶת)
 
-**Az előző szakasz vége:** …H4938. mish
+> **Az előző szakasz vége:** …H4938. mish
 
-**Szakasz:** ⟦HELY⟧ noun feminine id., see foregoing (masculine and feminine to exhaust the category = support of every kind).
+> **Szakasz:** ⟦HELY⟧ noun feminine id., see foregoing (masculine and feminine to exhaust the category = support of every kind).
 
-**A következő szakasz eleje:** מִשְׁעֶ֫נֶת noun feminine staff; — absolute Judg 6:21; 2Kin 4:31; construct 18:21 +; suffix מִשְׁעַנְתּוֺ Exod 21:19; Zech 8:4, etc.; plural suffix מִשְׁעֲנֹתָם Num 21:18; — staff, Exod 21:19 (E) Num 21:…
+> **A következő szakasz eleje:** מִשְׁעֶ֫נֶת noun feminine staff; — absolute Judg 6:21; 2Kin 4:31; construct 18:21 +; suffix מִשְׁעַנְתּוֺ Exod 21:19; Zech 8:4, etc.; plural suffix מִשְׁעֲנֹתָם Num 21:18; — staff, Exod 21:19 (E) Num 21:…
 
 - A: `מַשְׁעֵנָה`
 - B: `'enah מַשְׁעֵנָה`
@@ -3050,11 +3050,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T7b6e9a8c4ed8 (H7138 קָרֹב)
 
-**Az előző szakasz vége:** …+ אֶל person Gen 45:10; Deut 13:8; 22:2; Josh 9:16; 1 Chronicles 12:41 (van d. H. v40); הַקּ׳ אֶל Exod 12:4 the nearest to; with suffix קְרֹבוֺ 32:27, i.e. his neighbour.
+> **Az előző szakasz vége:** …+ אֶל person Gen 45:10; Deut 13:8; 22:2; Josh 9:16; 1 Chronicles 12:41 (van d. H. v40); הַקּ׳ אֶל Exod 12:4 the nearest to; with suffix קְרֹבוֺ 32:27, i.e. his neighbour.
 
-**Szakasz:** absolute (opposed to or + רחוק, oft,= near and far, i.e. all without distinction), Ezek 6:12; Isa 57:19; Prov 27:10; plural Isa 33:13; Jer 25:26; Dan 9:7; Est 9:20; Ezek 22:5; ק׳ of distress, personified, Psa 22:12.; — Ezek 23:5, 12 Co Berthol read קְרוּאִים famous; Toy רַבִּים (compare Jer 39:13); Hpt in Toy Krae conjectures קְרוֺדִים (Assyrian ⟦HELY⟧ warrior).
+> **Szakasz:** absolute (opposed to or + רחוק, oft,= near and far, i.e. all without distinction), Ezek 6:12; Isa 57:19; Prov 27:10; plural Isa 33:13; Jer 25:26; Dan 9:7; Est 9:20; Ezek 22:5; ק׳ of distress, personified, Psa 22:12.; — Ezek 23:5, 12 Co Berthol read קְרוּאִים famous; Toy רַבִּים (compare Jer 39:13); Hpt in Toy Krae conjectures קְרוֺדִים (Assyrian ⟦HELY⟧ warrior).
 
-**A következő szakasz eleje:** c. of near relationship, + אֶל person2 Sam 2Sam 19:43; Lev 21:2-3, 25:25 (all H), Num 27:11 (P); ל pers Neh 13:4; Ruth 2:20; + מִן compare 3:12; of intimacy, קְרֹבוֺ Psa 15:3 (|| רֵעֵהוּ), קְרוֺבַי Jo…
+> **A következő szakasz eleje:** c. of near relationship, + אֶל person2 Sam 2Sam 19:43; Lev 21:2-3, 25:25 (all H), Num 27:11 (P); ל pers Neh 13:4; Ruth 2:20; + מִן compare 3:12; of intimacy, קְרֹבוֺ Psa 15:3 (|| רֵעֵהוּ), קְרוֺבַי Jo…
 
 - A: `ḳurâdu,`
 - B: `‡urâ du,`
@@ -3068,11 +3068,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T8f2b050c4cb8 (H9005 ל)
 
-**Az előző szakasz vége:** …ith human subject Gen 49:28; Judg 14:7; 1Kin 2:19 and elsewhere (Gie^42f.: אל דבר is more common), יד נשׂא נדר, הגיד, הודה, זמּר, זבח, (in oath) Ezek 20:5-6, 23; Psa 106:26, שָׁר נשׁבע, הריע, קִטֵר, etc.
+> **Az előző szakasz vége:** …ith human subject Gen 49:28; Judg 14:7; 1Kin 2:19 and elsewhere (Gie^42f.: אל דבר is more common), יד נשׂא נדר, הגיד, הודה, זמּר, זבח, (in oath) Ezek 20:5-6, 23; Psa 106:26, שָׁר נשׁבע, הריע, קִטֵר, etc.
 
-**Szakasz:** with verbs of giving, leaving, bringing, offering etc., as הִפִּיל הביא, allot (Josh 13:6), עזב הסגיר, נתן, Psa 16:9 abandon to Sheol Isa 18:6, ⟦HELY⟧ Lev 17:4, שׁוב = to be returned Deut 28:31, השׁיב = bring back 22:1, = requite 2Sam 16:12, שִׁלַּח, etc.
+> **Szakasz:** with verbs of giving, leaving, bringing, offering etc., as הִפִּיל הביא, allot (Josh 13:6), עזב הסגיר, נתן, Psa 16:9 abandon to Sheol Isa 18:6, ⟦HELY⟧ Lev 17:4, שׁוב = to be returned Deut 28:31, השׁיב = bring back 22:1, = requite 2Sam 16:12, שִׁלַּח, etc.
 
-**A következő szakasz eleje:** d. with verbs of dealing, acting towards (whether with friendly or hostile intent), as ל עשׂה Gen 19:8 + often, ל גמל Isa 3:9; so with חָטָא הֵמַר, הֵרַע, הֵייטִב, to sin against (Gen 20:9 +), אָשָׁם to…
+> **A következő szakasz eleje:** d. with verbs of dealing, acting towards (whether with friendly or hostile intent), as ל עשׂה Gen 19:8 + often, ל גמל Isa 3:9; so with חָטָא הֵמַר, הֵרַע, הֵייטִב, to sin against (Gen 20:9 +), אָשָׁם to…
 
 - A: `הקריבּ`
 - B: `הקריב`
@@ -3090,11 +3090,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Ta853544d645c (H3470 יְשַׁעְיָ֫הוּ)
 
-**Az előző szakasz vége:** …'yah יְשַׁעְיָ֫הוּ proper name, masculine (salvation of Yah; compare אֱלִישָׁע above; ישעאל on scarab ClGann^JAs 1883, Fev.-Mars, 135, No. 8) —
+> **Az előző szakasz vége:** …'yah יְשַׁעְיָ֫הוּ proper name, masculine (salvation of Yah; compare אֱלִישָׁע above; ישעאל on scarab ClGann^JAs 1883, Fev.-Mars, 135, No. 8) —
 
-**Szakasz:** Isaiah, son of Amos, the prophet: Isa 1:1 15t. Isaiah; 2Kin 19:2 12t. Kings; 2Chr 26:22; 32:20, 32; ᵐ5 ⟦HELY⟧ ᵑ9 Isaias.
+> **Szakasz:** Isaiah, son of Amos, the prophet: Isa 1:1 15t. Isaiah; 2Kin 19:2 12t. Kings; 2Chr 26:22; 32:20, 32; ᵐ5 ⟦HELY⟧ ᵑ9 Isaias.
 
-**A következő szakasz eleje:** 2 one of the children of Jeduthun 1Chr 25:3, 15, ᵐ5 Ισαια, etc.…
+> **A következő szakasz eleje:** 2 one of the children of Jeduthun 1Chr 25:3, 15, ᵐ5 Ισαια, etc.…
 
 - A: `Ησαιας,`
 - B: `Ηξαιας,`
@@ -3110,9 +3110,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T81f97e830c7e (H6970 קוֹעַ)
 
-**Az előző szakasz vége:** …H6970. Qoa
+> **Az előző szakasz vége:** …H6970. Qoa
 
-**Szakasz:** קוֺעַ proper name, of a people named with Babylonian, Chaldean, Assyrian, (פְּקוֺד וְ)שׁוֺעַ וְק׳ Ezek 23:23 ⟦HELY⟧ identification by Dl^Pa 235 with Assyrian Sutû, Kutû (abbreviated Su (? see שׁוֺעַ) and [by inference] Ku), east of Tigris, on border of Elam and Media; compare COT^23:23 Dr^Hast. iii, KOA; but קוֺעַ = Kutû now doubted by Wkl^Altor, Forsch. ii. 2 (1899), 54.
+> **Szakasz:** קוֺעַ proper name, of a people named with Babylonian, Chaldean, Assyrian, (פְּקוֺד וְ)שׁוֺעַ וְק׳ Ezek 23:23 ⟦HELY⟧ identification by Dl^Pa 235 with Assyrian Sutû, Kutû (abbreviated Su (? see שׁוֺעַ) and [by inference] Ku), east of Tigris, on border of Elam and Media; compare COT^23:23 Dr^Hast. iii, KOA; but קוֺעַ = Kutû now doubted by Wkl^Altor, Forsch. ii. 2 (1899), 54.
 
 - A: `Šô±a and †ô±a;`
 - B: `Šôʿa and Ḳôʿa;`
@@ -3125,11 +3125,11 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## Tf16b6f1f073c (H5666 עָבָה)
 
-**Az előző szakasz vége:** …ve), Jer 14:4 **< read חַתּוּ הָאֲדָמָה וְעֹבְדֵי Duhm, compare ᵐ5. חַ֫תָּה ׳ב הָאֲדָמָה on account of the ground, (which) is dismayed, Job 20:2 וּבַעֲבוּר חוּשִׁי בִּי read ׳וב זֹאת, or וּבַעֲבוּרָהּ.
+> **Az előző szakasz vége:** …ve), Jer 14:4 **< read חַתּוּ הָאֲדָמָה וְעֹבְדֵי Duhm, compare ᵐ5. חַ֫תָּה ׳ב הָאֲדָמָה on account of the ground, (which) is dismayed, Job 20:2 וּבַעֲבוּר חוּשִׁי בִּי read ׳וב זֹאת, or וּבַעֲבוּרָהּ.
 
-**Szakasz:** followed by infinitive (compare לְמַעַן), in order to, Exod 9:16 ב׳ הַרְאֹתְךָ אֶת־כֹּחִי, 1Sam 1:6; 2Sam 10:3 ⟦HELY⟧ 18:18: so לְבַעֲבוּר Exod 20:20; 2Sam 14:20; 17:14; בעבור לְ 1Chr 19:3 (|| 2Sam 10:3, no לְ).
+> **Szakasz:** followed by infinitive (compare לְמַעַן), in order to, Exod 9:16 ב׳ הַרְאֹתְךָ אֶת־כֹּחִי, 1Sam 1:6; 2Sam 10:3 ⟦HELY⟧ 18:18: so לְבַעֲבוּר Exod 20:20; 2Sam 14:20; 17:14; בעבור לְ 1Chr 19:3 (|| 2Sam 10:3, no לְ).
 
-**A következő szakasz eleje:** 2 as…
+> **A következő szakasz eleje:** 2 as…
 
 - A: `את־העיר ׳ב הֲּקֹר,`
 - B: `ב׳ חֲקֹר את־העיר,`
@@ -3147,9 +3147,9 @@ Kimenet: `naplok/SZOTAR_ALAP/masodik/meres_ellenor_1.tsv`, tabbal tagolt UTF-8, 
 
 ## T0d1f1c7dd317 (H4672 מָצָא)
 
-**Az előző szakasz vége:** …מֹצָא see מוֺוצָא below יצא. p. 425f
+> **Az előző szakasz vége:** …מֹצָא see מוֺוצָא below יצא. p. 425f
 
-**Szakasz:** ⟦HELY⟧ see נצב.
+> **Szakasz:** ⟦HELY⟧ see נצב.
 
 - A: `מַצָּב, מֻצָּב, מַצָּבָה, מַצֵּבָה, מַצֶּ֫בֶת,`
 - B: `מַצֶּ֫בֶת מַצֵּבָה מַצָּבָה, נֻצָּב, מַצָּב,`

@@ -144,10 +144,10 @@ def kuld(T):
 def lap_tetel(x, a, b):
     ki = ['## %s (%s)' % (x['tid'], x['cimszo']), '']
     if x['elozo']:
-        ki += ['**Az előző szakasz vége:** …' + x['elozo'], '']
-    ki += ['**Szakasz:** ' + x['lap']['szakasz'], '']
+        ki += ['> **Az előző szakasz vége:** …' + x['elozo'], '']
+    ki += ['> **Szakasz:** ' + x['lap']['szakasz'], '']
     if x['koveto']:
-        ki += ['**A következő szakasz eleje:** ' + x['koveto'] + '…', '']
+        ki += ['> **A következő szakasz eleje:** ' + x['koveto'] + '…', '']
     ki += ['- A: `%s`' % a, '- B: `%s`' % b, '', '**Versek (TAHOT):**', ''] + (['- ' + v for v in x['lap']['versek']] or ['- nincs'])
     return '\n'.join(ki + ['', '**Sefaria (tévedhet):** ' + (x['sefaria'] or 'nincs'), ''])
 
