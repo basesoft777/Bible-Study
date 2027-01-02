@@ -139,6 +139,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_kontextus_figyelo.py',
     'eszkozok/teszt_kemeny_csere_or.py',
     'eszkozok/teszt_inditas_fugges_or.py',
+    'eszkozok/teszt_elozmeny_or.py',
     'eszkozok/teszt_negy_kapu.py',
     'eszkozok/teszt_varakozas_or.py',
     'eszkozok/teszt_szamkiosztas_ujjlenyomat.py',
