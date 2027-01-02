@@ -144,6 +144,7 @@ STATIKUS_TESZTEK = [
     'eszkozok/teszt_szamkiosztas_ujjlenyomat.py',
     'eszkozok/teszt_helyorzo_atiras.py',
     'eszkozok/teszt_pgrep_hurok_or.py',
+    'eszkozok/teszt_tudastar_jelzes.py',
     'eszkozok/teszt_lapgen_helyszam.py',
     'eszkozok/teszt_folt_kapu.py',
     'eszkozok/teszt_szamlalo_pontossag.py',
