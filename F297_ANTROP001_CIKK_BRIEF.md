@@ -13,7 +13,7 @@ szerkeszto_szava: „Akkor az ANTROP egy új TASK a tervező tervezze meg az el�
 merce_vakfolt: a zöld kapuk és az egyeztetett adat nem veszik észre, ha a próza gondolatmenete gyenge vagy unalmas, és az olvasó számára visszalépés; ezt csak a végső nézés ítélheti meg
 kovetelmeny: [KOV-F297-1]
 ad: az ANTROP-001 (szellem és lélek) új cikke, egy kézből írt prózával, a meglévő gyűjtésre és határra építve, a hatástörténet adataival, friss lappal, a szerkesztő végső nézéséig
-kovetkezo: "Te: a lépések a kiadás után, a 241 KU24.1 jelére indulnak (AN1 előkészítés); addig nincs teendő"
+kovetkezo: "Gazda: az AN1 előkészítés fut (a szerkesztő, 2027-01-02: „Igen, így menjen”). Te: az előkészítés után a nyolc hiányzó bemenetről és a hatástörténet költségéről döntesz (AS1)"
 olvas: [IRANY.md, MUNKAMENET.md, adat/SEMA.md, naplok/F297_TERV_2026-12-23.md, naplok/F241_IRANYITAS.md, sablonok/9_PaRDeS_motivum_forras_sablon.md, sablonok/10_PaRDeS_U3_proza_prompt_sablon.md, sablonok/6_PaRDeS_lexikon_oldal_sablon.md, sablonok/KESZ_LAP_KOVETELMENY.md, motivumok/ANTROP-001.md, archivum/ANTROP-001/, "tematikus_lezart/ANTROP-001*", "tematikus_lezart/naplok/ANTROP-001*", adat/jeloltek.tsv, adat/elofordulasok.tsv, adat/motivumok.tsv, adat/kapcsolatok.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, "naplok/F123_*ANTROP*", eszkozok/teljesseg_meres.py, eszkozok/proza_allitas.py, eszkozok/bizonyiteklap.py, eszkozok/visszhang/]
 ir: [motivumok/ANTROP-001.md, "motivumok/naplok/ANTROP-001*", lexikon/ANTROP-001_TUDOMANYOS.md, archivum/ANTROP-001/, adat/jeloltek.tsv, adat/elofordulasok.tsv, adat/kapcsolatok.tsv, adat/motivum_kapcsolatok.tsv, adat/visszhang_megfelelok.tsv, adat/visszhang_tanuk.tsv, adat/vitatott_forrasok.tsv, adat/kozel_keleti_hatar.tsv, adat/tematikus_sajat_szo.tsv, adat/olvasoi_indoklasok.tsv, adat/bemenet_teljesseg_kivetelek.tsv, adat/proza_forras.tsv, adat/lap_befagyasztas.tsv, adat/lap_atnezesek.tsv, adat/kiadasok.tsv, adat/lap_hibaszam.tsv, naplok/BIZONYITEK_ANTROP-001.md, naplok/ERVNAPLO_ANTROP-001.md, naplok/BIRALAT_ANTROP-001.md, naplok/VITALAP_ANTROP-001.tsv, "naplok/ALLITAS_ANTROP-001*", "naplok/KIADAS_ANTROP-001*", naplok/ANTROP_FOLYT/, naplok/KI16_meres/lapmeres/, naplok/F123_teljesseg_ANTROP-001.tsv, "naplok/F297_*"]
 fugg: []
@@ -27,6 +27,8 @@ nem_fugg: [123, 205, 239, 241, 243, 273, 274, 291, 292]
 ## 1. Cél
 
 Az ANTROP-001 (szellem és lélek) új cikke. A próza nulláról, egy kézből készül; a gyűjtés, a 33 jelölt és a motívum határa marad (F241-D75, amely a D35 „Igen, nulláról” szavát a prózára szűkíti). A cikk a meglévő cikkírási menet szerint megy (F241-D72). Az `F123_MIGRACIO2_BRIEF.md` ANTROP-001-részét ez a brief váltja ki.
+
+**Angolul is elkészül (2027-01-02, DT-F241cif):** a cikkhez a magyar próza után angol próza is készül ugyanabból az adatból, a KJV-vel (`naplok/TERV_CIKKIRAS_EGYSEGES_2026-12-28.md` 3. pont); a magyar cikk nem vár az angol generátorra.
 
 ## 2. Hatókör
 
