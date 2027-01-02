@@ -2,6 +2,8 @@
 
 **Állapot: v2 (F178, 2026-11-08): a HAMART-001 mint arany — a lezárás hét szabálya (4. pont).** Előző: v1 (a #123 DT585 tétele, 2026-11-03). A v1 a v0.5 és az ALVIL-001 új cikkének öt tanulsága mint sablonszabály (4. pont, „Az új cikk öt szabálya”); a menetszabályok a `MUNKAMENET.md` „A lezárás menete motívumonként” szakaszában állnak. A #12-höz igazítás kérdése tárgytalan (a #12 2026-11-02-án lezárult, a TEREMT-002 a #123-é). Az első motívum, amely a v1-re íródik: ANTROP-001.
 
+*v2.6 — 2027.01.02 (F205 M5, DT803; K5): a 4. pontban „Az értelmező szakaszok kötelező elemei” 5. pontja — a szótártól eltérő saját jelentésolvasat kimondása.*
+
 *v2.5 — 2026.11.16 (F224.6, a cikkírás új menete; a jóváhagyott terv 2026-11-15): a 4. pontban „Az érvnapló” — a vitatott pontok és a láncbeli állítások döntése egy helyen, a `naplok/ERVNAPLO_<ID>.md`-ben; a Vitatott pontok ennek olvasói nézete; a bírálatra adott válasz helye.*
 
 *v2.4 — 2026.11.15 (F218a, DT872, a kézi tételek; N190): a „Kivonat két kötelező határ-eleme” bevezetője és 2. pontja a v2.3 „Egy szabály, egy teljes hely” szabályához igazítva (a Kivonat nem prózai párja a kritériumnak, hanem példát, kivételt és a minimális jegy működését adja); az 1. pont „Jó” mintája a HAMART-001 javított Kivonatából; az átmeneti mondat megszűnt.*
@@ -185,6 +187,7 @@ Mindhárom háló találata a motívum `elofordulasok.tsv`- és `jeloltek.tsv`-s
 2. **A Vitatott pontok mindkét olvasatot adatból igazolt érvvel mondják** (J4), és kimondják: „a lap a kérdést nem dönti el”. Az egyik olvasat nem szalmabáb; ha az egyikhez nincs adat, a pont nem vitatott, hanem nyitott kérdés (11.).
 3. **A Módszertanban „A határ második ellenőrzése” bekezdés áll** (J2): mi került ki a független határkörben (`MUNKAMENET.md` C-h) és miért, olvasói nyelven, számokkal; ha semmi, ezt mondja ki. A vizsgálati rétegeket próza írja le, nem táblázat (B05).
 4. **Hang és címek:** harmadik személy, névszói alcímek (a 6-os sablon „Alcím és hang”, DT768). Alkalmazás-szakasz nincs (DT756).
+5. **A szótártól eltérő olvasat ki van mondva** (F205 K5, DT803). Ahol az `adat/jelentespont_olvasat.tsv` (SEMA 2.109) a motívum egy helyénél `elter=igen`, a hely prózája mindkét olvasatot és az okot megadja: „A BDB itt az X jelentéshez sorolja; mi Y-nak olvassuk, mert …”. A szótár besorolása nem íródik át, és a saját olvasat nem jelenhet meg a szótáréként. Ha az eltérés a hely értelmét vagy a láncbeli szerepét is érinti, a pont az érvnaplóba kerül, és annak döntése szerint a Vitatott pontok közé (lent, „Az érvnapló” 3.). `elter=nem` és `nem mérhető` esetén külön mondat nem kell.
 
 A szabályok gépi része a lexikonlap regressziós HIBA-kapuja (`sablonok/6_PaRDeS_lexikon_oldal_sablon.md`, „A HAMART-001 regressziós kapui”); ahol egy meglévő lap elbukik, a hiba a lap 2. kiadásának tétele, nem kivétel és nem kézi folt.
 

@@ -16,7 +16,8 @@ A kilenc tábla (és a modell-kimenetű `karoli_strong/` táblapár, 2.20, valam
 | `motivumok.tsv` | `id` | `betolt.py` / kézzel, validálva |
 | `elofordulasok.tsv` | `id` + `igehely` | `betolt.py`, jelöltből előléptetve |
 | `kapcsolatok.tsv` | `forras_igehely` + `cel_igehely` + `id` | `betolt.py` / kézzel |
-| `jeloltek.tsv` | `id` + `igehely` | `lekerdez.py` írja, ember minősíti |
+| `jeloltek.tsv` | `id` + `igehely` + `jelolt_tipus` + `cel_id` (a `kapcsolat`-nál `cel_igehely`, a tanulmány-jelöltnél `targy`; 2.4) | `lekerdez.py` írja, ember minősíti |
+| `jelentespont_olvasat.tsv` | `strong` + `igehely` | kézzel, `beépítve` `jelentespont` jelöltből előléptetve (2.109) |
 | `lexikon_hivatkozasok.tsv` | `strong` + `entry_id` + `jelentes_szam` | `betolt.py` |
 | `datasetek.tsv` | `study_tipus` + `dataset` | kézzel (policy-tábla) |
 | `grammatikai_strongok.tsv` | `strong` | **generált** — `eszkozok/grammatikai_strongok_general.py` |
@@ -333,7 +334,7 @@ Kulcs: `forras_igehely` + `cel_igehely` + `id`.
 
 ### 2.4 `jeloltek.tsv` — a kereszthivatkozás-napló gépi alakja
 
-Kulcs: `id` + `igehely` + `jelolt_tipus` + `cel_id` (DT277 (i), #127; előtte `id` + `igehely`); a `kapcsolat` jelöltnél `cel_id` helyett `cel_igehely` (F212, C6: egy forrás-helyről több cél).
+Kulcs: `id` + `igehely` + `jelolt_tipus` + `cel_id` (DT277 (i), #127; előtte `id` + `igehely`); a `kapcsolat` jelöltnél `cel_id` helyett `cel_igehely` (F212, C6: egy forrás-helyről több cél), a négy tanulmány-jelöltnél `targy` (DT803: egy versen belül több jelentéspont, vita vagy tanú).
 **Ez a tábla a rendszer legfontosabb szerkezeti javítása.**
 
 A tábla két jelöltfajtát hordoz, és ez az egyetlen kapu mindkettőhöz (2. szabály):
@@ -346,6 +347,18 @@ sorokat olvassa** (`general.elofordulas_jeloltek`; DT279 (1): `general.py`,
 `karoli_ellenorzes.py`, `ellenorzes/szabalyok.py`, `sqlite_epit.py`) — a motívumközi jelölt
 nem kizárt hely, nem a motívum vizsgált verse, és nem igazol előfordulást.
 
+**Tanulmány-jelölt** (DT803, F205 M5): `jelentespont`, `vita`, `visszhang`, `versszam`. Az igeszakasz-tanulmány
+igehelyenkénti blokkjából kinyert sor (3.10.5): amit a tanulmány egy versről a motívumcikknek átad. Az `id` a blokk
+motívuma. Nem hely-jelölt: nem számít előfordulásnak, kizárt helynek vagy nyitott előfordulás-jelöltnek, és a nyílt
+mag táblái nem viszik (`general.TANULMANY_JELOLT_TIPUSOK`).
+
+| `jelolt_tipus` | `targy` (kulcs) | `indoklas` | `dontes_ref` | `beépítve` után |
+|---|---|---|---|---|
+| `jelentespont` | a Strong-szám (`H7043`) | a saját olvasat, eltérésnél az okkal | a szótár pontja, proveniencia-sora, `elter` | a `jelentespont_olvasat.tsv` sora (2.109) |
+| `vita` | a vitatott pont rövid címe | a képviselő(k) és a vita egy mondatban | – | a motívumforrás Vitatott pontja; szakirodalmi forrással a 2.58 |
+| `visszhang` | `hagyomany:tanu` (`gorog` \| `latin` \| `szir` \| `rabbinikus`) | egy saját szavas mondat | a mű és a forrás | a `visszhang_tanuk.tsv` sora, a 2.57 ellenőrzésével |
+| `versszam` | üres | a versbeosztás eltérése | proveniencia-sor; az ÓSZ-ben a megfeleltető tábla értéke | a versszám-adat javítása; az ÓSZ-ben csak a tábla vitatásakor keletkezik |
+
 | Mező | Típus | Kötelező | Leírás |
 |---|---|---|---|
 | `id` | motívum-id | ✔ | |
@@ -357,11 +370,12 @@ nem kizárt hely, nem a motívum vizsgált verse, és nem igazol előfordulást.
 | `azonositas_modja` | `AZONOSITAS_MODJA` | | |
 | `megbizhatosag` | `MEGBIZHATOSAG` | | |
 | `datum` | `DATUM` | ✔ | |
-| `jelolt_tipus` | zárt | ✔ | `elofordulas` \| `motivumkozi` (DT277) \| `kapcsolat` (F212, C6, N151, DT759: a motívumon belüli igehely-pár jelöltje — az `igehely` a kapcsolat forrása, a `cel_igehely` a célja, a `cel_id` üres; a `beépítve` jelölt a `kapcsolatok.tsv` sora lesz (2.3), és az `ellenoriz.py` 2/b. szabálya szerint a kapcsolat-jelöltes motívum minden kapcsolat-sora mögött beépített kapcsolat-jelölt áll; a mérés bizonyítékai és a kapcsolat típusa a `dontes_ref`-ben; előfordulást nem igazol, a nyílt mag kizárásai nem viszik; az első 103 sor: a HAMART-001, `naplok/F212_kapcsolat_atkoltoztet.py`). A #127 előtti 627 sor `elofordulas`. |
+| `jelolt_tipus` | zárt | ✔ | `elofordulas` \| `motivumkozi` (DT277) \| `kapcsolat` (F212, C6, N151, DT759: a motívumon belüli igehely-pár jelöltje — az `igehely` a kapcsolat forrása, a `cel_igehely` a célja, a `cel_id` üres; a `beépítve` jelölt a `kapcsolatok.tsv` sora lesz (2.3), és az `ellenoriz.py` 2/b. szabálya szerint a kapcsolat-jelöltes motívum minden kapcsolat-sora mögött beépített kapcsolat-jelölt áll; a mérés bizonyítékai és a kapcsolat típusa a `dontes_ref`-ben; előfordulást nem igazol, a nyílt mag kizárásai nem viszik; az első 103 sor: a HAMART-001, `naplok/F212_kapcsolat_atkoltoztet.py`) \| `jelentespont` \| `vita` \| `visszhang` \| `versszam` (DT803; l. a fenti táblát; a `cel_*` mezők üresek). A #127 előtti 627 sor `elofordulas`. |
 | `cel_id` | motívum-id | `motivumkozi`-nál ✔, egyébként üres | A kapcsolat másik motívuma; létező, a sajáttól eltérő ID. A `kapcsolat` jelöltnél üres. |
 | `cel_igehely` | `IGEHELY`-lista (`; `-vel elválasztva) | `motivumkozi`-nál és `kapcsolat`-nál ✔, egyébként üres | A másik motívum oldali igehely(ek); nem kulcs (DT279). A `kapcsolat` jelöltnél pontosan egy igehely, a motívum saját helye, és kulcs. |
 | `cel_alpont` | szabad szöveg (a célalpont neve) | | DT277 (C): a kapcsolat célja a másik motívum egy ↳ alpontja. Amíg az alpontnak nincs adatbeli azonosítója, a jelölt `nyitva` marad (az `ellenoriz.py` 2/b. szabálya a `beépítve` + `cel_alpont` párt elutasítja), kapcsolat-sor nem keletkezik belőle. Nem kulcs (DT279). |
 | `dontes_ref` | szabad szöveg (elemei ` · `-tal elválasztva) | | A döntés gépi nyoma (F123.INDOKLAS, 2026-11-04): a döntés-azonosító(k) (`DT476 K2`, `N59`, `F110`), a hivatkozott fájl(ok) (`naplok/…`, `motivumok.tsv folerendelt_fogalom`), az indoklás proveniencia-sora(i) (`scope=… \| forras=… \| ts=…`), a kinyerés gerinc-eleme (`gerinc: H7121`, DT202 (d)). A nyílt adat kutatója ezen át éri el a döntés forrását (kódkönyv: `DONTESEK.md`, `NYITOTT_FELADATOK.md`); a lapon csak a lábjegyzetben jelenik meg. Üres, ha az indoklás nem hivatkozik semmire. A 2026-11-04-i szétválasztás régi → új alakja soronként: `naplok/INDOKLAS_szetvalasztas.md`. Nem kulcs. |
+| `targy` | típusonként zárt alak (l. a tanulmány-jelölt tábláját) | `jelentespont`, `vita`, `visszhang`: ✔; egyébként üres | A tanulmány-jelölt tárgya (DT803, 2027-01-02); a négy tanulmány-típusnál a kulcs része. A tábla utolsó oszlopa; a korábbi 1012 adatsor üres értéket kapott (`naplok/F205_targy_bovit.py`: a régi sor bájtjai és egy tabulátor). Kapu: `ellenoriz.py` 2/b. |
 
 #### 2.4.1 Miért itt van a `karoli_szo`, és nem máshol
 
@@ -3718,6 +3732,31 @@ változatlan. `indulhat <szál> <task> --keret <mai heti %> [--ut] [--szabad-gb]
 minden `alap_bukas` sor `ok`-a nem üres és nem `-`, a `tetel` nem ismétlődik, és minden sor `commit`-ja ugyanaz a 40 hexes, a
 repóban létező hash; különben 1, okonként egy sorral. **Teszt:** `eszkozok/teszt_terv_taskok.py`, `eszkozok/teszt_terv_futtat.py`.
 
+### 2.109 `jelentespont_olvasat.tsv` — a saját jelentésolvasat (F205 M5, DT803, 2027-01-02)
+
+Azt mondja meg, hogy egy versben egy szót **mi** melyik jelentésben olvasunk, és ez eltér-e a szótárétól. Kézi tábla;
+sora csak `beépítve` döntésű `jelentespont` jelöltből lesz (2.4; 2. szabály). A szótár adatát nem írja felül: a
+`bdb_vers_jelentes.tsv` (2.29) és a `thayer_vers_jelentes.tsv` (2.35) a szótár olvasata marad, a `bdb_jp_kezi.tsv`
+(2.29.2) csak a szótár félreolvasását javítja. Ma adatsora nincs: az első az első új tanulmány jelöltjéről szóló
+döntéssel jön. A lapgenerátor nem olvassa; a motívumcikkben az író mondja ki
+(`sablonok/9_PaRDeS_motivum_forras_sablon.md` 4. pont).
+
+| Oszlop | Kötelező | Tartalom |
+|---|---|---|
+| `strong` | ✔ | a szó Strong-száma (a jelölt `targy` mezője) |
+| `igehely` | ✔ | `IGEHELY`, Károli-alak |
+| `szotar` | | a szótár, amelyhez az olvasat mér (`BDB`, `Thayer`); üres, ha nincs szótári sor |
+| `szotar_pont` | | a szótár jelentéspontja; üres, ha a szótár a versnél pontot nem ad |
+| `olvasat` | ✔ | a mi olvasatunk, olvasói mondatban |
+| `elter` | ✔ | `igen` \| `nem` \| `nem mérhető` (a szótár a versnél pontot nem ad) |
+| `indoklas` | `igen`-nél ✔ | miért tér el |
+| `proveniencia` | ✔ | a jelölt `forras_kereses` sora (`scope=manual \| forras=<tanulmány>#<igehely> \| ts=…`) |
+| `modell` | ✔ | az olvasatot adó tényleges modell vagy személy |
+| `datum` | ✔ | `DATUM` |
+
+**Kulcs:** `strong` + `igehely` (motívumtól független: ha két motívum jelöltje ugyanarról a szóról szól, egy sor áll).
+**Kapu:** `ellenoriz.py` 2/b.: a fejléc, a kulcs, a kötelező mezők, és hogy minden sor mögött `beépítve` jelölt áll.
+
 ### 2.NN `thayer_versszam_atvaltas.tsv` — a Thayer versszám-átváltásai (241 KI23.4, 2026-12-24)
 
 **Generált** (`python naplok/BEOLVASZTAS/thayer/versszam_tabla.py`, `--ellenoriz`; kézzel nem szerkeszthető). A futásidejű
@@ -3868,10 +3907,23 @@ generátor a forrásba nem ír**. Más táblába a kinyerés közvetlenül nem �
 
 | Jelölő (forrássablon 6. pont) | Tábla | Kulcs | Mit ír | Proveniencia | Ütközés (a kulcs már létezik) |
 |---|---|---|---|---|---|
-| `<!-- JELÖLT: [igehely] \| gerinc: [gerinc_elem] \| [indoklás] -->` | `jeloltek.tsv` (2.4) | `id` + `igehely` | `dontes=nyitva`, `indoklas` = `gerinc: [gerinc_elem] — [a jelölő indoklása]` (DT202 (d): a gerinc séma-bővítés nélkül megmarad az előléptetéshez), `datum` = a kinyerés napja | a `forras_kereses` mezőben: `scope=manual \| forras=motivumok/[ID].md#[szakasz] \| ts=[DATUM]` (1.5); a `[szakasz]` a `##` címsor szövege | nem ír; a kinyerési jelentés jelzi, hogy a jelölt már minősítve van |
+| `<!-- JELÖLT: [igehely] \| gerinc: [gerinc_elem] \| [indoklás] -->` | `jeloltek.tsv` (2.4) | `id` + `igehely` | `dontes=nyitva`, `indoklas` = a jelölő indoklása, `dontes_ref` = `gerinc: [gerinc_elem]` (DT202 (d): a gerinc megmarad az előléptetéshez; F123.INDOKLAS óta a belső nyom mezőjében), `datum` = a kinyerés napja | a `forras_kereses` mezőben: `scope=manual \| forras=motivumok/[ID].md#[szakasz] \| ts=[DATUM]` (1.5); a `[szakasz]` a `##` címsor szövege | nem ír; a kinyerési jelentés jelzi, hogy a jelölt már minősítve van |
 | proveniencia-lábjegyzet (bármely `scope`) | — (hivatkozás) | — | semmit: a lábjegyzet a próza állításának forrás-hivatkozása; az audit-sort a 2.9 szerint a lekérdezést futtató fő szál rögzíti, nem a kinyerés | — | — |
 | `ADAT-HIV`, `ADAT-ÉRTÉK` | — (ellenőrző) | a jelölőben megadott: `ADAT-HIV` — `mező=érték; …` a tábla teljes kulcsával (a 2. szakasz „Kulcs:” sorai), pontosan egy egyező sor; `ADAT-ÉRTÉK` — zárt készlet: `count([szűrő])`, `count_distinct([mező]; [szűrő])`, a szűrő ugyanilyen `mező=érték; …` alakú, az érték egész szám, karakterre egyezik (DT202 (b), (c); forrássablon 6. pont) | semmit; hiány vagy eltérés a kinyerési jelentésbe, a futás megáll | — | — |
 | szerkezeti jelölők (`FORRÁSRÉTEG`, `SZINT-*`, `【NAPLO】`, `INAKTÍV`, `RÉS-*`, `ADAT-NÉZET`) | — | — | semmit | — | — |
+
+**A tanulmány mint forrás** (F205, DT803; `eszkozok/tanulmany_kinyer.py`, a blokk alakja: `sablonok/2_PaRDeS_bovitett_sablon.md`
+4/b.). Minden sor `dontes=nyitva`, a `forras_kereses` `scope=manual | forras=[tanulmány]#[igehely] | ts=[DATUM]`; létező
+kulcsnál nem ír, a jelentés jelzi. `új` vagy `—` motívumú blokkból és `üres` pontból sor nem lesz.
+
+| A blokk pontja | `jelolt_tipus` | `targy` |
+|---|---|---|
+| funkció + negatív próba (együtt egy sor) | `elofordulas`; a próba értéke és a gerinc-elem a `dontes_ref`-ben | üres |
+| jelentéspont | `jelentespont` | a Strong-szám |
+| vita | `vita` | a vita címe |
+| visszhang | `visszhang` | `hagyomany:tanu` |
+| versszámozás, ÚSZ | `versszam` | üres |
+| versszámozás, ÓSZ | sor csak akkor, ha a blokk a `Karoli_versmegfeleltetes.tsv`-től eltér (`versszam`); különben csak összevetés | üres |
 
 - **Előléptetés:** a jelölt-sorból az `elofordulasok.tsv` sora csak döntéssel
   (`dontes=beépítve`) lesz (3/2); a sor `proveniencia` mezője a jelölt `forras_kereses`
