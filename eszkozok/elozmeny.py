@@ -9,6 +9,10 @@ a kapura: „Igen, készüljön”). A kapu: `eszkozok/elozmeny_or.py`; a szabá
 Hol keres: `naplok/**/*.md`, a gyökér briefjei és tervei (`*BRIEF*.md`, `*TERV*.md`), a `DONTESEK.md` és a
 `dontesek/uj/*.md` sorai (soronként egy tétel), és a helyi tudástár (`PARDES_TUDASTAR`, alapból `C:/Users/bases/Bible-Study-tudastar`; a hiánya nem hiba) `.md` és `.tsv` fájljai. A tudástár
 `sajat/` és `beszelgetesek/nyers/` mappája kimarad, és a gépi másolatoké is (`kivonatok/`, `koztes/`, `tmp/`).
+Jegyzéktáblák a tudástárban (soronként egy tétel, a találat elöl áll, a kiírt fájl a sorban hivatkozott, létező irat, ennek híján a jegyzék):
+bármely .md „felmértük” vagy „kész felmérés” címsora alatti kétoszlopos tábla, és a `KEZDD_ITT.md` „Témák” táblája (a „Téma”, a „Mire ad választ”
+cella és az „Így is keresed” vesszős kifejezései külön-külön). Itt az összetett szó két fele külön szóban is megállhat („adatkínálat”: „az adat”,
+`vers_kinalat.md`).
 Mit néz: a fájlnevet, a címsorokat és az első sorokat, nem a teljes szöveget. Találat: a téma szavai EGY helyen együtt állnak (fájlnév + egy
 címsor, vagy fájlnév + első sorok); két szóig mind, három szótól a kétharmaduk. A vesszővel elválasztott megnevezések külön
 keresések („adatkínálat, hasznos blokk”): ugyanaz a téma más néven is álljon a hívásban. Kis- és nagybetű, ékezet nem számít; a szó elejének
@@ -23,6 +27,7 @@ import os
 import re
 import sys
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -38,6 +43,10 @@ ELSO_SOROK = 600     # karakter
 ALTALANOS = ('felmer', 'meres', 'leltar', 'kutat', 'terkep', 'feltar', 'gyujt', 'osszegyujt', 'kigyujt', 'vizsgal', 'elemzes', 'attekint',
              'nincs', 'minden', 'teljes', 'vagy', 'hogy', 'amit')
 DATUM = re.compile(r'20\d\d[-_.]\d\d[-_.]\d\d')
+JEGYZEK_CIM = ('felmertuk', 'kesz felmeres')
+CIMSOR = re.compile(r'\n#{1,4}\s+(.+)')   # a „\n#” betűpárra ugorva keres, jóval gyorsabb a soreleji (re.M) mintánál
+HIVATKOZAS = re.compile(r'\]\(([^)]+)\)|`([^`]+)`')
+SZALAK = 16   # egyidejű fájlolvasás (hideg lemeznél a megnyitás a drága)
 
 
 EKEZET = str.maketrans('áéíóöőúüű', 'aeiooouuu')
@@ -71,9 +80,24 @@ def tovek(szavak):
     return ki
 
 
-def csoportok(szavak):
+def _minta(t):
+    return re.compile(r'(?<![^\W_])' + re.escape(t))
+
+
+class _Osszetett:
+    """A tő egy szó elején áll, vagy két, legalább 4 betűs fele külön-külön (összetett szó a jegyzéksorokban)."""
+
+    def __init__(self, t):
+        self.egesz = _minta(t)
+        self.felek = [(_minta(t[:i]), _minta(t[i:])) for i in range(4, len(t) - 3)]
+
+    def search(self, szoveg):
+        return self.egesz.search(szoveg) or any(a.search(szoveg) and b.search(szoveg) for a, b in self.felek)
+
+
+def csoportok(szavak, minta=_minta):
     """A vesszővel elválasztott megnevezések külön keresések: [[(tő mintája), …], …]."""
-    return [[re.compile(r'(?<![^\W_])' + re.escape(t)) for t in tov] for tov in map(tovek, re.split(r'[,|/]', szavak)) if tov]
+    return [[minta(t) for t in tov] for tov in map(tovek, re.split(r'[,|/]', szavak)) if tov]
 
 
 def pont(csop, szoveg):
@@ -87,8 +111,11 @@ def pont(csop, szoveg):
 
 
 def _olvas(ut):
-    with open(ut, encoding='utf-8', errors='replace') as f:
-        return f.read(OLVAS_MAX)
+    try:
+        with open(ut, encoding='utf-8', errors='replace') as f:
+            return f.read(OLVAS_MAX)
+    except OSError:
+        return None
 
 
 def _fajlok(gyoker, tudastar):
@@ -97,12 +124,66 @@ def _fajlok(gyoker, tudastar):
         if nev.endswith('.md') and ('BRIEF' in nev or 'TERV' in nev):
             yield nev, os.path.join(gyoker, nev), True
     for alap, kiterj, repo in ((os.path.join(gyoker, 'naplok'), ('.md',), True), (tudastar, ('.md', '.tsv'), False)):
-        for mappa, _, nevek in os.walk(alap):
+        for mappa, almappak, nevek in os.walk(alap):
+            if not repo:   # a kihagyott mappákba be se lépjen
+                almappak[:] = [a for a in almappak if not any(k in os.path.join(mappa, a, '')[len(alap):].replace('\\', '/') for k in KIHAGY)]
             for nev in nevek:
                 ut = os.path.join(mappa, nev).replace('\\', '/')
                 if not nev.endswith(kiterj) or (not repo and any(k in ut[len(alap):] for k in KIHAGY)):
                     continue
                 yield (os.path.relpath(ut, gyoker).replace('\\', '/') if repo else ut), ut, repo
+
+
+def _tablak(szoveg):
+    """(a tábla fölötti utolsó címsor, fejléccellák, adatsorok celláinak listája) a markdown-szöveg minden táblájára."""
+    cim, tabla = '', []
+    for sor in szoveg.split('\n') + ['']:
+        s = sor.strip()
+        if s.startswith('|'):
+            tabla.append([c.strip() for c in re.split(r'(?<!\\)\|', s.strip('|'))])
+            continue
+        if len(tabla) > 2 and set(''.join(tabla[1])) <= set('-: '):
+            yield cim, tabla[0], tabla[2:]
+        tabla = []
+        m = re.match(r'#{1,4}\s+(.+)', s)
+        if m:
+            cim = m.group(1)
+
+
+def _hivatkozott(cella, mappak):
+    """A cellában hivatkozott (`…` vagy markdown-link) első létező fájl teljes útja, vagy None."""
+    for link, kod in HIVATKOZAS.findall(cella):
+        h = (link or kod).split('#')[0].strip()
+        for mappa in mappak:
+            ut = os.path.abspath(os.path.join(mappa, h))
+            if h and os.path.isfile(ut):
+                return ut.replace('\\', '/')
+    return None
+
+
+def _jegyzek(ut, szoveg, gyoker, tudastar):
+    """(fájl, tételcím, [külön keresett egységek], dátum) egy tudástárbeli .md jegyzéktábláinak soraira."""
+    kezdd = os.path.normcase(os.path.abspath(ut)) == os.path.normcase(os.path.abspath(os.path.join(tudastar, 'KEZDD_ITT.md')))
+    mappak = (os.path.dirname(ut), tudastar, gyoker)
+    for cim, fej, adatsorok in _tablak(szoveg):
+        cim = normal(cim)
+        temak = kezdd and cim.strip() == 'temak'
+        if not temak and not (len(fej) == 2 and any(j in cim for j in JEGYZEK_CIM)):
+            continue
+        for cellak in adatsorok:
+            if len(cellak) != len(fej):
+                continue
+            if temak:
+                o = {normal(n): c for n, c in zip(fej, cellak)}
+                targy, cel = o.get('tema', ''), o.get('elobb ezt olvasd', '')
+                egysegek = [targy, o.get('mire ad valaszt', '')] + o.get('igy is keresed', '').split(',')
+                targy = 'téma: ' + targy
+            else:
+                targy, cel = cellak
+                egysegek = [targy + ' ' + cel]
+                targy = 'felmértük: ' + targy
+            d = DATUM.search(' '.join(cellak)) or DATUM.search(szoveg[:1500])
+            yield (_hivatkozott(cel, mappak) or ut, targy, egysegek, re.sub(r'[_.]', '-', d.group(0)) if d else '')
 
 
 def _dontesek(gyoker):
@@ -127,18 +208,28 @@ def keres(szavak, gyoker=None, tudastar=None, kihagy=()):
     csop = csoportok(szavak)
     if not csop:
         return []
-    ki = []   # (pont, dátum, fájl, címsor)
+    ki, jegyzek = [], []   # (pont, dátum, fájl, címsor)
+    ossze = csoportok(szavak, _Osszetett)
     kihagyott = {os.path.normcase(os.path.abspath(k)) for k in kihagy}
-    for nev, ut, repo in _fajlok(gyoker, tudastar):
-        if os.path.normcase(os.path.abspath(ut)) in kihagyott:
+    fajlok = [x for x in _fajlok(gyoker, tudastar) if os.path.normcase(os.path.abspath(x[1])) not in kihagyott]
+    with ThreadPoolExecutor(SZALAK) as szalak:
+        szovegek = list(szalak.map(_olvas, [ut for _, ut, _ in fajlok]))
+    for (nev, ut, repo), szoveg in zip(fajlok, szovegek):
+        if szoveg is None:
             continue
-        try:
-            szoveg = _olvas(ut)
-        except OSError:
-            continue
+        md = nev.endswith('.md')
+        cimek = CIMSOR.findall('\n' + szoveg) if md else []
+        minden_cim = normal(' '.join(cimek))
+        if not repo and md and (any(j in minden_cim for j in JEGYZEK_CIM) or os.path.basename(nev) == 'KEZDD_ITT.md'):
+            for f, targy, egysegek, datum in _jegyzek(ut, szoveg, gyoker, tudastar):
+                n = max(pont(ossze, normal(e)) for e in egysegek)
+                if n and os.path.normcase(os.path.abspath(f)) not in kihagyott:
+                    jegyzek.append((n, datum, f, targy))
         alap = normal(os.path.basename(nev))
-        cimek = re.findall(r'^#{1,4}\s+(.+)$', szoveg, re.M) if nev.endswith('.md') else []
         elso = cimek[0] if cimek else szoveg.strip().split('\n')[0]
+        # gyors szűrő: ami az összes résszel együtt sem áll össze, az részenként sem
+        if not pont(csop, ' '.join((alap, minden_cim, normal(elso + ' ' + szoveg[:ELSO_SOROK])))):
+            continue
         legjobb = (0, '')
         for suly, resz, mutat in [(3, '', elso), (3, elso, elso), (1, szoveg[:ELSO_SOROK], elso)] + [(2, c, c) for c in cimek[1:]]:
             n = pont(csop, alap + ' ' + normal(resz))
@@ -152,14 +243,19 @@ def keres(szavak, gyoker=None, tudastar=None, kihagy=()):
         n = pont(csop, normal(targy + ' ' + eleje))
         if n:
             ki.append((n * 10 + (2 if pont(csop, normal(targy)) else 1), datum, nev, targy))
-    ki.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    for lista in (jegyzek, ki):
+        lista.sort(key=lambda x: (x[0], x[1]), reverse=True)
     egyedi, latott = [], set()
-    for _, d, f, c in ki:   # ugyanaz az irat a repóban és a tudástárban: egy találat
+    for _, d, f, c in jegyzek:   # a jegyzéktalálat elöl; soronként egy tétel
+        if (f, c) not in latott:
+            latott.update({(f, c), os.path.normcase(os.path.abspath(f))})
+            egyedi.append((f, c, d))
+    for _, d, f, c in ki:   # ugyanaz az irat a repóban és a tudástárban, vagy jegyzéktalálatként már elöl: egy találat
         kulcs = c if f.endswith('.md') and len(c) > 20 else f
-        if kulcs not in latott:
+        if kulcs not in latott and os.path.normcase(os.path.abspath(os.path.join(gyoker, f))) not in latott:
             latott.add(kulcs)
-            egyedi.append((f, re.sub(r'\s+', ' ', c)[:110], d or 'dátum nélkül'))
-    return egyedi[:LEGFELJEBB]
+            egyedi.append((f, c, d))
+    return [(f, re.sub(r'\s+', ' ', c)[:110], d or 'dátum nélkül') for f, c, d in egyedi[:LEGFELJEBB]]
 
 
 def sorok(talalatok):

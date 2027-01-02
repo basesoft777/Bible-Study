@@ -82,6 +82,54 @@ class Kereso(Alap):
         self.assertEqual(len(self.nevek('víziló')), 10)
 
 
+class Jegyzek(Alap):
+    """A tudástár jegyzéktáblái: „Ezt már felmértük” és a KEZDD_ITT témái."""
+
+    def setUp(self):
+        super().setUp()
+        self.szavak = self.ir('tar/olvaso/SZAVAK.md', '# A szerkesztő szavai\n\n## 9. Ezt már felmértük: új felmérés nem indul rá\n\n'
+                              '- „a zebracsíkot már felmértük”\n\n| Mit | Hol van kész |\n|---|---|\n'
+                              '| Milyen adatblokkjaink vannak, és melyik hasznos | `keszlet.tsv` (93 kártya) |\n'
+                              '| Mit ad az adat egy-egy versnek | `vers_kinalat.md` (mind) |\n'
+                              '| Mit kérdez az olvasó a zsiráftól | még sehol: `nincs_ilyen.md` |\n\n'
+                              '## Más\n\n| Mit | Hol van kész |\n|---|---|\n| A teve púpja | `vers_kinalat.md` |\n')
+        self.kinalat = self.ir('tar/olvaso/vers_kinalat.md', '# Versenként\n')
+        self.keszlet = self.ir('tar/olvaso/keszlet.tsv', 'a\tb\n')
+        self.ir('tar/olvaso/harom.md', '## Ezt már felmértük\n\n| Téma | Hol | Korlát |\n|---|---|---|\n| A hiéna nevetése | `vers_kinalat.md` | x |\n')
+        self.terkep = self.ir('tar/tud/terkep.md', '# Térkép\n')
+        self.kezdd = self.ir('tar/KEZDD_ITT.md', '# Kezdd itt\n\n## Témák\n| Téma | Így is keresed | Mire ad választ | Előbb ezt olvasd |\n|---|---|---|---|\n'
+                             '| Olvasó és adatvagyon | olvasóterv, mockup, munkaterület | mit próbáltunk már ki | [térkép](tud/terkep.md) |\n'
+                             '| Lámák ügye | láma | mi a lámák dolga | nincs még irat |\n\n'
+                             '## Tervek\n| Téma | Fájl |\n|---|---|\n| zsinat | x |\n')
+
+    def nevek(self, szavak, **k):
+        return [f for f, _, _ in elozmeny.keres(szavak, **k)]
+
+    def test_mai_eset(self):
+        u = self.hiv(KEREM + 'Előzmény: keresve: adatkínálat, hasznos blokk; kész: nincs; hiányzik: a teljes felmérés.', leiras='Adatkínálat felmérése')
+        self.assertIsNotNone(u)
+        self.assertIn(self.kinalat + ' | felmértük: Mit ad az adat egy-egy versnek', u)
+        self.assertEqual(self.nevek('adatkínálat')[0], self.kinalat)
+        self.assertIsNone(self.hiv(KEREM + 'Előzmény: keresve: adatkínálat; kész: %s; hiányzik: x.' % self.kinalat, leiras='Adatkínálat felmérése'))
+
+    def test_tablasorok(self):
+        self.assertEqual(self.nevek('adatblokk')[0], self.keszlet)
+        self.assertEqual(self.nevek('zsiráftól')[0], self.szavak)      # nincs önálló fájl: a jegyzék útja
+        self.assertNotIn(self.kinalat, self.nevek('zebracsík'))        # a tábla fölötti idézet nem tétel
+        self.assertNotIn(self.kinalat, self.nevek('teve púpja'))       # másik szakasz táblája
+        self.assertNotIn(self.kinalat, self.nevek('hiéna nevetése'))   # háromoszlopos tábla
+
+    def test_kezdd_itt(self):
+        self.assertEqual(self.nevek('mockup')[0], self.terkep)         # „Így is keresed”, fejlécnév szerint
+        self.assertEqual(self.nevek('adatvagyon')[0], self.terkep)
+        self.assertEqual(self.nevek('láma')[0], self.kezdd)            # nincs hivatkozott fájl
+        self.assertNotIn(self.terkep, self.nevek('olvasóterv mockup'))   # két külön kifejezés nem együttállás
+        self.assertNotIn(self.terkep, self.nevek('zsinat'))
+
+    def test_hianyzo_tudastar(self):
+        self.assertEqual(elozmeny.keres('adatkínálat', tudastar=os.path.join(self.g, 'nincs_ilyen')), [])
+
+
 class Kapu(Alap):
     def test_hianyzo_sor_bukik(self):
         u = self.hiv(KEREM)
