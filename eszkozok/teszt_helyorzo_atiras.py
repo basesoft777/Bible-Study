@@ -156,6 +156,21 @@ class AtiroTeszt(_Repo):
         for nev in cserel:
             self.assertEqual(_olvas(gy, nev), 'DT100\n', nev)
 
+    def test_ures_oszloppal_bovitett_regi_tsv_sor_nem_irodik_at(self):
+        """F205 TV1.1: az ures oszlop a regi sort nem teszi hozzaadotta; a tartalmaban valtozott sor igen."""
+        gy = self._repo()
+        _ir(gy, 'adat/t.tsv', 'id\tref\nA\tDT-F77a\nB\tregi\n', 'wb')
+        _git(gy, 'add', '-A')
+        _git(gy, 'commit', '-q', '-m', 'main-beli tabla')
+        _git(gy, 'branch', '-f', 'main', 'HEAD')
+        _ir(gy, 'adat/t.tsv', 'id\tref\ttargy\nA\tDT-F77a\t\nB\tuj DT-F77a\t\n', 'wb')
+        _git(gy, 'add', '-A')
+        _git(gy, 'commit', '-q', '-m', 'oszlop')
+        csere, _k, sorok = self._terv(gy)
+        self.assertEqual(sorok, {'adat/t.tsv': ['B\tuj DT-F77a\t']})
+        HA.atir(gy, csere, sorok, ir=True)
+        self.assertEqual(_olvas(gy, 'adat/t.tsv'), 'id\tref\ttargy\nA\tDT-F77a\t\nB\tuj DT100\t\n')
+
     def test_main_regi_sora_nem_valtozik(self):
         gy = self._repo()
         _ir(gy, 'naplok/regi.md', 'regi sor: DT-F77a\n', 'wb')

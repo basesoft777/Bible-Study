@@ -96,9 +96,11 @@ def definiciok(gyoker, ref):
 
 
 def hozzaadott_sorok(gyoker, alap, fej):
-    """{fajl: [sorszoveg, ...]} az alap..fej diff hozzaadott soraibol (.md/.tsv, a szamkiosztas kizartjai nelkul)."""
+    """{fajl: [sorszoveg, ...]} az alap..fej diff hozzaadott soraibol (.md/.tsv, a szamkiosztas kizartjai nelkul).
+    F205 TV1.1: az a TSV-sor, amely a torolt parjatol csak a sorvegi tabulatorokban ter el (oszlopbovites ures mezovel),
+    a main regi tartalma, nem hozzaadott sor."""
     kimenet = _git(gyoker, 'diff', '--unified=0', '%s..%s' % (alap, fej), '--', '*.md', '*.tsv') or ''
-    ki, fajl = {}, None
+    ki, torolt, fajl = {}, {}, None
     for sor in kimenet.splitlines():
         if sor.startswith('diff --git'):
             m = re.search(r' b/(\S+)$', sor)
@@ -106,12 +108,18 @@ def hozzaadott_sorok(gyoker, alap, fej):
             if fajl and (fajl in SK.KIZART or fajl.startswith(_KIZART_MAPPA) or SK.beolvasztas_adata(fajl)):
                 fajl = None
             continue
+        if fajl and fajl.endswith('.tsv') and sor.startswith('-') and not sor.startswith('---'):
+            torolt.setdefault(fajl, set()).add(sor[1:].rstrip('\t'))
+            continue
         if fajl is None or not sor.startswith('+') or sor.startswith('+++'):
             continue
         if SK.KIHAGY_JELOLES in sor:
             continue
         ki.setdefault(fajl, []).append(sor[1:])
-    return ki
+    for fajl, regi in torolt.items():
+        if fajl in ki:
+            ki[fajl] = [s for s in ki[fajl] if s.rstrip('\t') not in regi]
+    return {f: s for f, s in ki.items() if s}
 
 
 def terv(gyoker, alap, fej, tabla_ref=None):
