@@ -681,6 +681,18 @@ def ures_itelet(ut=None):
     return {(r['strong'], r['sorszam']): r['kezdet_idezet'] for r in tabla_sorok(ut)} if os.path.isfile(ut) else {}
 
 
+_LATIN_BETU_SZAM = re.compile('[0-9A-Za-zÀ-ÖØ-öø-ɏḀ-ỿ]')
+
+
+def szo_elejere(hu, p):
+    """Ha a határ latin betűre vagy számra esik, a szó vagy jel (`_193`, `X-ban`) elejére lép vissza: a sorok összefűzése
+    szóközt illesztene a közepébe. Írásjelre eső határ, héber betű és mellékjel nem mozdul."""
+    if p < len(hu) and _LATIN_BETU_SZAM.match(hu[p]):
+        while p and (hu[p - 1] in '_-' or _LATIN_BETU_SZAM.match(hu[p - 1])):
+            p -= 1
+    return p
+
+
 def ures_hatarok(strong, sorok, eredmeny, hu, itelet):
     """Az üres sorok kezdete helyben; vissza: ({sorindex: ok}, [(sorindex, ok)] nyitva). Más sor kezdete nem változik."""
     ures = [i for i in range(2, len(sorok)) if eredmeny[i][2] is None and sorok[i]['szoveg'].strip()]
@@ -695,6 +707,8 @@ def ures_hatarok(strong, sorok, eredmeny, hu, itelet):
         if p is None and res and idezet:
             hely = [m.start() for m in re.finditer(re.escape(idezet), hu) if res[1] <= m.start() <= res[3]]
             p, ok = (hely[0], 'soronkénti ítélet') if len(hely) == 1 else (None, 'az ítélet idézete %d helyen áll' % len(hely))
+        if p is not None:
+            p = szo_elejere(hu, p)
         elozo = max([e[2] for e in eredmeny[:i] if e[2] is not None], default=0)
         koveto = min([e[2] for e in eredmeny[i + 1:] if e[2] is not None], default=len(hu))
         if p is not None and not elozo < p < koveto:

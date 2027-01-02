@@ -420,6 +420,16 @@ class UresHatar(unittest.TestCase):
         self.assertIn(2, self._fut(en, hu, {k: 'három'})[2])                     # elavult idézet: nyitva marad
         self.assertIn(2, self._fut(['אב', 'father אב one', 'two דג'], 'apa אב egy kettő kettő דג', {k: 'kettő'})[2])
 
+    def test_hatar_nem_esik_szo_vagy_jel_kozepere(self):
+        for hu, elotte, utana in (('határozószóként', 'határozó', 'határozószóként'),       # szó közepe
+                                  ('יָכֹל,_193 ige', '193', '_193 ige'),
+                                  ('a Qal-ban áll', 'ban', 'Qal-ban áll'),
+                                  ('lásd. .Hithpo`lel', '.Hithpo', '.Hithpo`lel'),          # írásjel: nem mozdul
+                                  ('apa אבדג szó', 'דג', 'דג szó')):                       # héber betű: nem mozdul
+            self.assertEqual(hu[hi.szo_elejere(hu, hu.index(elotte)):], utana, hu)
+        k = ('H0001', '3')
+        self.assertEqual(self._fut(['אב', 'father אב one', 'two דג'], 'apa אב egy kettő דג', {k: 'ettő'})[0], ['apa אב egy', 'kettő דג'])
+
 
 class FolytatasMondat(unittest.TestCase):
     """F241: a „szövege az előző sorban” csak akkor áll, ha a logikai szakaszban van magyar szöveg."""
