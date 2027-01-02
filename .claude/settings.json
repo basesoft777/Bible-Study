@@ -53,6 +53,11 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/ellenor_modell_or.py\" || true",
             "timeout": 40
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/elozmeny_or.py\" || true",
+            "timeout": 40
           }
         ]
       },
@@ -117,6 +122,11 @@
           {
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/inditas_fugges_or.py\" || true",
+            "timeout": 40
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/eszkozok/elozmeny_or.py\" || true",
             "timeout": 40
           }
         ]

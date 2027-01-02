@@ -661,6 +661,8 @@ jobs:
         run: |
           python eszkozok/teszt_terv_futtat.py
           python eszkozok/teszt_inditas_fugges_or.py
+          # az előzmény-kapu (új felmérés előtt kötelező keresés) tesztje
+          python eszkozok/teszt_elozmeny_or.py
           python eszkozok/teszt_terv_taskok.py
           python eszkozok/tesztek/test_keret_meres.py
           # F241-KU14.1 (D54): a Workflow taskonkenti jovahagyasa (hook, szkript Node-ban, a vegrehajtas mezo)
