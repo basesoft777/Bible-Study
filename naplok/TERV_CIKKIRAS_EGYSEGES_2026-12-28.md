@@ -191,7 +191,7 @@ A te időd: a döntési lap ülése cikkenként kb. 10–20 perc (becslés a TER
 ## 9. Ami még a te szavad
 1. A határ-ellenőr indítás előtti engedélyezésének megszüntetése (1. pont).
 2. *(Eldőlt, 2027-01-02, DT-F241cif: az első kétnyelvű cikk az ANTROP-001; a többi cikk is kap angol változatot.)*
-3. Indulhat-e az A0 felmérés már a kiadás előtt (csak olvas, de a heti keretből fogyaszt); alapértelmezés: nem.
+3. *(Eldőlt, 2027-01-02: az A0 nem új mérés, hanem összevetés a kész felmérésekből; a szerkesztő: „a kjv leyert szerintem felmértük - ebből irtuk meg a tervet”.)*
 4. A CrossWire-levél a fizetős kiadás előtt (a te lépésed, nem sürgős).
 5. Kapjon-e a két kiadott cikk (HAMART-001, ISTENTISZT-001) utólag érvnaplót és egy bírálatot a vitás pontjaira. Élő bírálat egyiken sem futott, csak a 11-15-i próba visszajátszása (ISTENTISZT 5/6, HAMART 1Móz 8:21 5/5). Ajánlás: igen, a két cikk saját angol változatának E2 lépésében (időpont nincs), az ISTENTISZT-001-gyel kezdve; a határ és a régi döntések nem nyílnak újra. Becslés: cikkenként 2–3 session-óra.
 
