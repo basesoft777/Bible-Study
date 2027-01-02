@@ -12,7 +12,9 @@ A számok: a 2. adagban 7260 angol és 5759 magyar csere ment be; ezután 157 an
 
 *proveniencia: scope=adat/bdb_szakasz_hu.tsv, origin/main fba875282 és az ág feje, soronként | forras=soronkénti összevetés; adat/bdb_szakasz_hu.tsv H1980 31, 14; H0430 15 | ts=2027-01-02*
 
-## A szerkesztő döntése: a két kiadott lap változása (nem végrehajtva)
+## A szerkesztő döntése: a két kiadott lap változása
+
+A szerkesztő, 2027-01-02: „rendben” (mindkét sorra, új kiadás nélkül); naplózva az `adat/lap_javitasok.tsv`-ben. A lapokat a main Action generálja újra a merge után.
 
 Soronként, a lap mai szövegéhez képest. A dátumbélyegen kívül más nem változik.
 
@@ -41,8 +43,8 @@ A H5920 23. szakaszában a felsorolt héber igék sorrendje a magyarban ma is el
 
 ## Talált hibák a lezárás közben
 
-- **Javítva:** az üres sorok feltöltése 11 helyen szó vagy jel közepére tett határt, és az összefűzés szóközt illesztett bele (H6440 „hely határozószóként”; H3201, H3389, H6963 és társaik fejében a kiszűrt „_193” jel „_ 193” lett volna). Az ok a `hu_illeszt.py`-ban javítva, teszttel; az összefűzött szöveg szóköz nélkül változatlan.
-- **Nem hiba:** a pontcím-számláló 684-ről 709-re nőtt. Ez jelöltszám, soronként számol; a lap és az olvasó a pont sorait összefűzi. Összefűzve a main-hez képest öt cím eltűnt, mind rossz töredék volt („val összetéve”), és öt új van, köztük „csatornát hasít az esőnek” (H6385). A `hibaokok.tsv` `pontcim` sorának 90-es értéke már a main-en is elavult volt.
+- **Javítva:** az üres sorok feltöltése 11 helyen szó vagy jel közepére tett határt, és az összefűzés szóközt illesztett bele (H6440 „hely határozószóként”; H3201, H3389, H6963 és társaik fejében a kiszűrt „_193” jel „_ 193” lett volna). Az ok a `hu_illeszt.py`-ban javítva, teszttel; az összefűzött szöveg változatlan, egy szóköz kivételével (H7311). Az ellenőr lelete után a „_193” jel az előző sor végén marad, és a H0310 pontszáma a saját sorába került.
+- **Nem hiba:** a pontcím-számláló 684-ről 710-re nőtt. Ez jelöltszám, soronként számol; a lap és az olvasó a pont sorait összefűzi. Összefűzve a main-hez képest öt cím eltűnt, mind rossz töredék volt („val összetéve”), és öt új van, köztük „csatornát hasít az esőnek” (H6385). A `hibaokok.tsv` `pontcim` sorának 90-es értéke már a main-en is elavult volt.
 - **E49, folt: 9.** Kilenc régi kézi javítósor kulcsa (szakaszszám vagy hibás alak) eltolódott; új javítás nincs köztük, a meglévő okokhoz kötve.
 - **E41:** öt lapállítás forrássora változott (H0127: egy szóköz; H7121: a fenti hivatkozás), tételenként újraegyeztetve, mind igaz.
 - A vers–jelentés tábla 100 változott sorából 54 versváltozás, 46 egyéb (`okkod`, `utvonal`, `bizonyossag`, `szakasz_sorszam`).
@@ -107,3 +109,8 @@ A saját szkriptek a scratchpadban vannak (`v.py`, `c.py`, `c2.py`, `d.py`, `e.p
 | A1–A6 | A2 OK, a többi nem érintett | `nyitott/uj/f241-ku28-9-masodik.md` | Az N-F241uya valóban nyitott. A diff motívumot, tanulmányt nem hoz. |
 
 Az 1. és a 2. tétel érinti az olvasót; a többi helyreigazítás vagy egyszeri eszköz.
+
+### Válasz az 1. ellenőrzéshez (1. javítókör)
+
+- Javítva: 4. (a számláló az előző sor végén marad; szóközben eltérő szócikk 10 helyett 1), 5. (a számok), 6. (a két szöveg azonos, teszttel), 7. (H0310 pontszáma), 8. (H8034 provenienciája).
+- Nyitott tétel, nem javítva: 1. és 3. (N-F241uyc), 2. (N-F241uyb). Az 1. a main-en is hibás volt; a 2. új javítási kör volna, ezt a brief kizárja, a szerkesztő dönt róla. A jelentés „Nyitva” szakasza mindkettőt kimondja.
