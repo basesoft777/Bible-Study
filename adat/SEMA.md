@@ -352,6 +352,10 @@ igehelyenkénti blokkjából kinyert sor (3.10.5): amit a tanulmány egy versrő
 motívuma. Nem hely-jelölt: nem számít előfordulásnak, kizárt helynek vagy nyitott előfordulás-jelöltnek, és a nyílt
 mag táblái nem viszik (`general.TANULMANY_JELOLT_TIPUSOK`).
 
+A pontok `[scope=…]` proveniencia-jele a `dontes_ref`-be kerül (`kepviselo_forras:`, `olvasat_forras:`, `elter_forras:`,
+`mondat_forras:`, `versszámozás:`; több jel `; `-vel), az `indoklas` olvasói szöveg marad. Kapu: `ellenoriz.py` 2/b. (kulcs,
+`targy` alakja, érvényes igehely, kitöltött `indoklas`, `forras_kereses`, `datum`, üres `cel_*`) és a 29. szabály.
+
 | `jelolt_tipus` | `targy` (kulcs) | `indoklas` | `dontes_ref` | `beépítve` után |
 |---|---|---|---|---|
 | `jelentespont` | a Strong-szám (`H7043`) | a saját olvasat, eltérésnél az okkal | a szótár pontja, proveniencia-sora, `elter` | a `jelentespont_olvasat.tsv` sora (2.109) |

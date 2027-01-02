@@ -138,3 +138,91 @@ Ma egyetlen tanulmányban sincs kitöltött blokk, ezért a lefedettség minden 
 ### 4.6 Melyik eszköz számol
 
 **Folyamatosan számoló eszköz ma nincs.** Az `alapvonal.py` a felsorolt, lezárt naplókra készült, rögzített sorhatárokkal; új cikk naplóját nem olvassa. A `lektor_kerdesek.py` kérdéssort ír, sorra nem bont; a `lap_hibaszam.py` laponként számol. Az új eszköz külön feladat (N323). Ahhoz, hogy a mai „nincs mérés” helyek kitöltődjenek, a cikk menetének a jelentéspont-, fordítás-, vita-, visszhang- és versszám-pótlásnál az érintett igehelyet is naplóznia kell.
+
+## 5. M5 és M7 — a négy új jelölt-fajta (TV1.1, 2027-01-02)
+
+**Mért lelet:** 0 várakozó sor a próbatanulmányon; a régi táblával ugyanez a próba 2 sort várakoztatott.
+
+**Mit tud mostantól egy új igeszakasz-tanulmány.** Amit egy versről a szó jelentéséről, egy vitáról, egy ókori értelmezőről vagy a versszámozásról leír, az döntésre váró jelöltként bekerül a motívum anyagába; eddig csak a vers szerepe és határpróbája jutott át, a többi a tanulmányban maradt. Példa a 2. sablon mintájából (1Móz 8:21, HAMART-001): átkerül, hogy a versben nem az átok igéje (árar), hanem a qalal áll, ezért a mondat egy újabb ítéletet zár ki, nem a 3:17 átkát vonja vissza; és átkerül Szent Ambrus értelmezése, aki a föld megkímélését Isten irgalmának látja. A cikk írója mindkettőt készen kapja, és csak dönt róluk.
+
+*Modell: gazda claude-opus-5-6; kód: Claude Sonnet 5.6 alágens · ág: `claude/f205-tv1-blokkfajtak` · alap: `origin/main` @ `fba875282`.*
+
+### 5.1 Mi készült
+
+- **Tábla:** a `jeloltek.tsv` `targy` oszlopa. Mind az 1012 régi adatsor a régi bájtjai és egy tabulátor; a fejléc és az 1. megjegyzéssor bővült (`naplok/F205_targy_bovit.py`).
+- **Új tábla:** `adat/jelentespont_olvasat.tsv`, két sorral (megjegyzés és fejléc), adatsor nélkül. A DT803 írja elő; sora csak beépített jelentéspont-jelöltből lehet.
+- **Kapu:** az `ellenoriz.py` 1. és 2/b. szabálya ismeri a négy fajtát.
+- **Olvasók:** hat eszköz szűrője bővült, hogy a négy fajta ne számítson helynek (`nyilt_mag_export`, `muhely_allapot`, `proza_lefedettseg`, `szerep_karoli`, `proza_allitas`, `szamok`); a teljes besorolás: `naplok/F205_jeloltek_olvasok.tsv`.
+- **Leírás:** SEMA 2.4, 2.109, 3.10.5; a 9. sablon 4. pontjában a szótártól eltérő olvasat szabálya (K5), a 10.-ben hivatkozás.
+
+### 5.2 Lapmérés
+
+Mérce (DT-F205b): bájtra azonos a bemeneti hash-bélyeg (`ts=b:<12 hexa jegy>`) nélkül. A bélyeg a bemeneti fájlok hash-e, a tábla új oszlopától mindenképp változik; rejtett megjegyzésben áll, a látható szöveg azonos.
+
+| Lap | Nyersen eltérő sor | Bélyeg nélkül |
+|---|---|---|
+| ANTROP-001 | 15 | azonos |
+| HAMART-001 | 18 | azonos |
+| ISTENTISZT-001 | 18 | azonos |
+| TEREMT-001 | 15 | azonos |
+
+A négy kizárás-melléklet ugyanígy azonos. A lapszintű hibaszám egyetlen párnál sem változott. Alap `fba875282`, fej `e671c26d7`, VPS, Python 3.11. A kiadott lapok (`lexikon/`) nincsenek a diffben. Öt motívum lapját a generátor az alapon sem állítja elő.
+`scope=ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001 | forras=eszkozok/lap_hibaszam.py --generalj, --meres | ts=2027-01-02`
+
+### 5.3 Eltérés a tervtől
+
+- A terv hét lépése nem számolt a próza-frissesség kapujával (E41): az új oszlop 67 hash-t avulttá tett. Az alap táblájával mind a 67 friss volt, ezért az eszközzel újraszámolva.
+- A „próbatanulmány” a 2. sablon mintája és egy négytípusos teszt-tanulmány, mert ma egyetlen tanulmányban sincs kitöltött blokk.
+- Az olvasat-tábla kulcsa `strong` + `igehely`, motívum nélkül: a DT803 mezői közt nincs motívum-azonosító.
+- Az alapon is bukó tesztek, változatlanul: `teszt_nyilt_mag` 3, `teszt_general_ellenorzo` 1, `teszt_nem_vizsgalt` `teszt_lelet`.
+- Az `adat/terv_lepesek.tsv`-ben a 241 KI21 sora „nyitott”, holott a kiadás megtörtént (#1554); nem javítva, jelentve.
+
+## 6. Független ellenőrzés — 1. ellenőrzés
+
+ELTÉRÉS: 6 tétel
+
+Brief: `F205_IGESZAKASZ_ELOKESZITES_BRIEF.md` (M5; 205 TV1), a feladat briefje: `gazda_igeszakasz/BRIEF.md`. Tartomány: `fba875282..a4714bb56`. Szint: a bemenet nem adta meg, a teljes listát futtattam. Besorolás: 3 hiba, 3 kisebb, 4 megjegyzés.
+
+A próbák memóriában futottak (`python -B -`, a munkafa moduljait importálva); a munkafában semmi nem íródott (`git status --short` a végén üres). Lapgen és teljes kapu nem futott. A fejre nincs PR és nincs CI-futás (`gh run list --commit a4714bb56…`, `gh pr list --head …`: üres), ezért CI-eredményre nem támaszkodom.
+
+| pont | eredmény | fájl:sor | parancs / indok |
+|---|---|---|---|
+| 0. Modell | OK | `.claude/agents/fuggetlen-ellenor.md:5` | Kért: `opus`; tényleges: Claude Opus 5.6 (`claude-opus-5-6`). A diff `modell` mezőt nem tölt ki (a `jelentespont_olvasat.tsv` üres). A commitok `Co-Authored-By` sora (Opus 5.6, Sonnet 5.6) nem ellenőrizhető. |
+| **1. HIBA: az 1. szabály minden új típusú sorra SÉRTÉS** | ELTÉRÉS | `eszkozok/ellenoriz.py:155-157` | `szabaly1_hivatkozasi_epseg` csak az `elofordulas` és a `kapcsolat` sort menti fel a `cel_id` alól. A 2/b. a négy új típusnál éppen üres `cel_id`-t követel, tehát a két szabály együtt nem teljesíthető. Mérés: a valódi tábla + a `NegyTipus` próba 6 sora: 1. szabály `SÉRTÉS`, 5 sor (`jeloltek (cel_id): HAMART-001 / Róm 3:23 -> `); a 2. sablon 4/b. mintája: `SÉRTÉS`, 2 sor; a táblán ma (új sor nélkül): `RENDBEN`. Következmény: az első valódi `--ir` után az `ellenoriz.py` piros, és a `sqlite_epit.py:302` ugyanezt a függvényt hívja, sértésnél pedig „az építés nem ír fájlt” (1860–1864. sor). A tesztek csak a 2/b.-t hívják, ezért zöldek. |
+| **2. HIBA: a kinyerő olyan sort ír, amelyet a 29. szabály elbuktat** | ELTÉRÉS | `eszkozok/tanulmany_kinyer.py` (`olvasoi_szovegek`; a `vita` és a `versszámozás` ága a `kinyer`-ben) | A 2. sablon 4/b. minden képviselő mellé forrást vagy proveniencia-sort kér; a kinyerő a teljes képviselő-mezőt az `indoklas`-ba fűzi, a `dontes_ref` üres, és a mező nem megy át a szövegkapukon. Mérés: `Augustinus [scope=manual \| forras=visszhang_tanuk.tsv \| ts=…]` → a kinyerő 0 hibával írhatónak adja, a 2/b. `RENDBEN`, a 29. szabály mintái (`olvasoi_kapu.BELSO`) viszont két jelet találnak: `.tsv`, `manual`. Ugyanez a versszámozás szövegénél (`… TAGNT_kivonat.tsv szerint is 3:23`: `.tsv`). Ezek a sorok eddig várakoztak, a séma miatt most íródnak. |
+| **3. HIBA: az E41 (próza-frissesség) 67 hibát ad** | ELTÉRÉS | `adat/jeloltek.tsv:2`, `adat/proza_forras.tsv` | A hash a fejlécet és a talált sorokat is fedi, ezért az új oszlop minden `jeloltek.tsv`-re mutató hash-t elavulttá tett. `proza_allitas.frissesseg(tabla_ut=adat/proza_forras.tsv)`: a fejen 67 hiba / 861 mért sor, mind a 67 `jeloltek.tsv`-s; ugyanez a bázis `jeloltek.tsv`-jével: 0 hiba. A CI-ben a `proza_allitas.py --kapu` lépés ezen bukik (`.github/workflows/ellenorzes.yml:174-185`). A terv hét lépése ezt nem említi, és a hívó „nem a te dolgod” listáján sem szerepel. Javítás: a 67 sor újraszámolása `--frissesseg-ir`-rel; a tartalom igazoltan nem változott (l. a táblabővítés sorát). |
+| **4. KISEBB: a 2/b. új ága kötelező mezőket nem néz** | ELTÉRÉS | `eszkozok/ellenoriz.py` (2/b., a tanulmány-jelölt ága) | Próbasorral `RENDBEN`: üres `indoklas`, üres `forras_kereses`, üres `datum`, rossz igehely (`Gen.1.1`). A SEMA 2.4 a `datum`-ot kötelezőnek mondja. A `targy` szóközei sem számítanak: ` C ` és `latin: Ambrus` is átmegy, így ugyanaz a tárgy két kulcson állhat. A kinyerő maga ilyet nem ír (`strip`), a kézzel írt sor viszont átcsúszik. |
+| **5. KISEBB: az olvasólista egy állítása téves, és hiányos** | ELTÉRÉS | `naplok/F205_jeloltek_olvasok.tsv` (`ellenoriz.py` sora) | „a tobbi szabaly elofordulasra szur vagy tartalomra erzeketlen”: az 1. és a 29. szabályra nem igaz (1. és 2. tétel). Kimaradt a `kozlemeny/data_paper/szamok.py:259-260`, amely `P7.nyitva_minden_tipus` néven minden nyitott sort számol, tehát az új típusokat is; a neve ezt kimondja, a kéziratban szereplő szám azonban ettől nőni fog. Kimaradt a `t1_teremt002_munkalap.py:324` is (egyszeri, szűretlen). |
+| **6. KISEBB: az új olvasó-szűrőket teszt nem védi** | ELTÉRÉS | `nyilt_mag_export.py`, `muhely_allapot.py`, `proza_lefedettseg.py`, `szerep_karoli.py`, `proza_allitas.py` | `git grep` a tesztfájlokban: a négy új típust csak a `teszt_ellenoriz_33.py` és a `teszt_tanulmany_kinyer.py` nézi (a harmadik találat, a `test_tanulmany.py`, nem a diff része). Ha az öt szűrő egyikét valaki kiveszi, a megnevezett tesztek közül egy sem bukik. |
+| (1) Táblabővítés bájtra | OK | `adat/jeloltek.tsv` | `git show` a két végponton: 1014 sor → 1014 sor, 1012 adatsor; minden adatsor = régi bájtok + egy tabulátor (0 eltérés); minden sor 15 mezős; CR nincs; megjegyzéssor csak az első; a fejléc végén `targy`. |
+| (2) Jó sort elutasít-e a 2/b. | OK | `eszkozok/ellenoriz.py` | `RENDBEN`: vesszőt, kettőspontot, pontosvesszőt és `\|` jelet tartalmazó vitacím; több tanú egy `targy`-ban; ugyanaz a vers két motívumban; a sablonminta. Várakozó sor mindegyiknél 0. Ugyanaz a tanú két művel: a kinyerő hibával megáll (a DT803 kulcsából következik, nem néma). |
+| (3) Beszivárgás: lapgen | OK | `lapgen/bemenet/dontes.py:98`, `kereszthiv.py:519`, `vizsgalt.py:278`, `kapcsolat.py:156`, `lapgen/regresszio.py:663, 698` | Kódolvasás: mind `elofordulas`-ra, ill. `motivumkozi`-ra szűr. |
+| (3) Beszivárgás: olvasó-szerver, adatbázis | OK | `eszkozok/sqlite_epit.py:562, 1405` | A származtatott lekérdezések szűrnek. Az olvasó-szerverben a `jeloltek` táblát olvasó SQL-t nem találtam (`git grep` `from/join jeloltek`). Az építés maga az 1. tétel miatt áll meg. |
+| (3) Beszivárgás: a többi élő olvasó | OK | `general.py`, `nyilt_mag_export.py:1589`, `muhely_allapot.py:315`, `jelolt_eloszures.py:193`, `karoli_ellenorzes.py:77`, `teljesseg_meres.py:98`, `nem_vizsgalt.py:161`, `bizonyiteklap.py:181`, `lektor_kerdesek.py:322`, `lexikon_general.py:1101`, `ellenorzes/szabalyok.py:191` | Kódolvasás; a négy típusra futtatva: `jelolt_elofordulas_e` hamis, `nem_hely_jelolt_e` igaz, `blokkolo_jelolt` hamis, `elofordulas_jeloltek` üres. |
+| (4) SEMA 2.4 és a kód | OK | `adat/SEMA.md:335-378` | Kulcs, `targy`-alakok, `dontes_ref`-tartalom, üres `cel_*`: egyezik a kinyerővel és a 2/b.-vel (kivétel: a 4. tétel). |
+| (4) SEMA 2.109 és a kód | OK | `adat/SEMA.md:3735-3758` | Tíz oszlop, sorrend, kulcs, `elter` három értéke, `igen`-nél indoklás, `scope=manual`, mögötte beépített jelölt: egyezik. A `datum` alakját és a `szotar`/`szotar_pont` együttállását a kapu nem nézi, és a SEMA sem állítja, hogy nézi. |
+| (4) SEMA 3.10.5 és a kód | OK | `adat/SEMA.md` 3.10.5 | A hat pont leképezése egyezik a `kinyer` ágaival; a `JELÖLT`-sor javított leírása (`dontes_ref` = `gerinc: …`) egyezik a teszttel igazolt kimenettel. |
+| (5) 9. sablon 5. pont, 10. sablon | OK | `sablonok/9_…md:190`, `sablonok/10_…md:36` | A K5 három eleme megvan (külön olvasat, a mondat alakja, érdemi eltérésnél Vitatott pont). Az érvnapló közbeiktatása a 9. sablon meglévő szabályát követi („Az érvnapló” 3.). A 10. sablonban csak hivatkozás áll. |
+| (6) Bukni tudnak-e a tesztek | OK | `teszt_ellenoriz_33.py`, `teszt_tanulmany_kinyer.py`, `teszt_nem_vizsgalt.py` | Nyolc elrontás memóriában (`targy_hiba`, olvasat-ellenőrzés, Strong-minta, `elter`, `dontes`, `tanulmany_jelolt_e`, `JELOLT_TIPUSOK`, kézi fejléc): mindegyiknél bukik legalább egy teszt. Az 1., a 2. és a 6. tételt nem fedik. |
+| Tesztfutás | OK | – | `python -B -m unittest teszt_ellenoriz_33.Szabaly2bTanulmany …JeloltIrok15 …Szabaly33 teszt_tanulmany_kinyer`: 46 teszt, OK. A `teszt_nem_vizsgalt.py` bukik, l. a megjegyzéseket. |
+| code-review (medium) | OK (lefutott) | – | Négy lelet. Hármat saját méréssel igazoltam (1., 2., 3. tétel). A negyedik (E56, `lap_hibaszam.tsv` újramérése) a gazda külön tétele, itt nem számít eltérésnek. |
+| M5 „0 várakozó sor” | OK | – | A sablonminta és a négytípusos próba: 0 hiba, 0 várakozó. |
+| G1 | OK | – | `git diff --stat`: a `lexikon/`, a `motivumok/`, a tanulmánymappák, a `konkordancia/` és a `nyilt_mag/` változatlan. Az `ir`-en kívüli fájlok a TV1.1 szerződéséből, ill. az olvasók szűréséből jönnek. |
+| G5 | OK | – | A `bdb_vers_jelentes.tsv`, a `thayer_vers_jelentes.tsv` és a `bdb_jp_kezi.tsv` nincs a diffben. |
+| G7 | NEM ELLENŐRIZHETŐ (részben) | `adat/SEMA.md:3980` | A szabály egy helyen áll, a 10. sablon hivatkozik. A 3.11 frissességét (E37) nem futtattam; a 2/b. címe nem változott. |
+| K1, K3, K4, K6 | OK | – | A kinyerő csak a `jeloltek.tsv`-be ír, `nyitva` és `scope=manual` értékkel; az üres pontból nem lesz sor. |
+| K2 | OK | – | A 2. sablon és a `MUNKAMENET.md` nem változott. |
+| A1–A6 | OK / nem érintett | – | Új tartalmi állítás, motívumhatár, tanulmány nincs a diffben. A2: az M5 zárása a gazdáé. |
+| Lista 1. Kiszűrt vagy törölt sor | OK | – | 0 törölt, 0 új adatsor. |
+| Lista 2. Kulcstartomány | OK | – | Mind az 1012 régi sor megvan, azonos sorrendben. |
+| Lista 3. A „nulla-diff” hatóköre | – | – | A régi adatsorok tartalmára vonatkozik; a sorok bájtjaira és a fejlécre nem, ezért törik az E41 (3. tétel). |
+| Lista 4. Táblák sorszáma | OK | – | `jeloltek.tsv` Δ 0; `jelentespont_olvasat.tsv` új, 0 adatsor; más `adat/` vagy `konkordancia/` tábla nem változott. Bontási napló nem kell. |
+| Lista 5. ⛔ pontok | OK / NEM ELLENŐRIZHETŐ | – | A tábla csak az oszloppal bővült; új tartalmi szabály és motívumhatár nincs; új tanulmány és régi tanulmányba írt blokk nincs. A négy lap bájtazonosságát a gazda méri. |
+
+Az eltérések súly szerint: 1. tétel (az új séma első használata pirosra viszi a kaput, és megállítja az adatbázis építését), 3. (a PR CI-je így bukik), 2., majd 4., 5., 6.
+
+Megjegyzések (nem eltérés):
+- A `teszt_nem_vizsgalt.py` `teszt_lelet` esete bukik (110. sor, `Fil 1:27`), de a bázis kódjával is ugyanúgy bukik, tehát nem ez a változás okozza. A CI ezt a fájlt nem futtatja, így az új `teszt_fejlec` sem fut a CI-ben.
+- A SEMA 2.4 bevezetője még „két jelöltfajtát” mond, holott már hét típus van.
+- A vita címe kis- és nagybetűre érzékeny kulcs: `Cím` és `cím` két külön sor lesz.
+- A 2/b. docstringjének 4. pontja a kulcsot még a régi alakban írja; az új kulcs csak a 6. pontban áll.
