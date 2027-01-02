@@ -8,6 +8,8 @@ import unittest
 
 from kozos import MiniRepo, alap_minirepo, tsv
 from lapgen import regresszio as R
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import ideiglenes_hely as IH  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -46,7 +48,7 @@ class Regresszio(unittest.TestCase):
         self.repok = []
 
     def tearDown(self):
-        shutil.rmtree(self.uj, ignore_errors=True)
+        IH.torol_fa(self.uj)
         for repo in self.repok:
             repo.torol()
 
@@ -536,7 +538,7 @@ class HashOrKapu(unittest.TestCase):
             return kod, ki.getvalue()
         finally:
             repo.torol()
-            shutil.rmtree(d, ignore_errors=True)
+            IH.torol_fa(d)
 
     def test_uj_kiadas_kulcsok(self):
         from lapgen import hash_or_kapu as K
@@ -813,7 +815,7 @@ class Ujraalapozas(unittest.TestCase):
                     ('B51', 'DONTESEK.md', 'x'), ('B13', '-', ''))
 
     def tearDown(self):
-        shutil.rmtree(self.uj, ignore_errors=True)
+        IH.torol_fa(self.uj)
         self.repo.torol()
 
     def _naplo(self, *sorok):

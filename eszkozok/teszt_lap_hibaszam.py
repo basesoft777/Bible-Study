@@ -27,6 +27,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lap_hibaszam as LH  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 TS = '2026-12-21T00:00:00Z'
 NEGY = ('HAMART-001', 'ISTENTISZT-001', 'TEREMT-001', 'ANTROP-001')
@@ -114,7 +115,7 @@ class Repo:
     def lapok_ir(self, hibak=None, kimaradt=None):
         """A motívumlista lapjai a lapmappába; a `kimaradt` ({lap: ok}) lapok helyett `NEM_GENERALHATO.tsv` sor."""
         hibak, kimaradt = hibak or {}, kimaradt or {}
-        shutil.rmtree(os.path.join(self.lapok, 'lexikon'), ignore_errors=True)
+        IH.torol_fa(os.path.join(self.lapok, 'lexikon'))
         for l in LH.lapok(self.dir):
             if l not in kimaradt:
                 self.lap(l, hibak.get(l, ()))
@@ -148,8 +149,8 @@ class Repo:
         self.git('checkout', '-q', '-b', 'pr')
 
     def torol(self):
-        shutil.rmtree(self.dir, ignore_errors=True)
-        shutil.rmtree(self.lapok, ignore_errors=True)
+        IH.torol_fa(self.dir)
+        IH.torol_fa(self.lapok)
 
 
 def feltetelek(buk):
@@ -360,7 +361,7 @@ class T2Kezi(Alap):
         try:
             buk, _ = self.r.kapu(elonezet=self.r.lapok, mero_konyvtar=ures)
         finally:
-            shutil.rmtree(ures, ignore_errors=True)
+            IH.torol_fa(ures)
         self.assertIn('F2', feltetelek(buk))
 
     def test_zold_gep_irta(self):
@@ -1335,7 +1336,7 @@ class CodexBootstrapEsBekotes(unittest.TestCase):
             t = SZ.e56_lap_hibaszam(['motivumok/HAMART-001.md'], root=tmp)
             self.assertTrue(t and t[0].szint == 'HIBA', t)
         finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+            IH.torol_fa(tmp)
         r = Repo()
         try:
             r.ir('motivumok/HAMART-001.md', '# HAMART-001\nÚj.\n')
@@ -1436,7 +1437,7 @@ class SzabalyBekotes(unittest.TestCase):
         try:
             self.assertEqual(SZ.e56_lap_hibaszam(['adat/be.tsv'], root=tmp), [])
         finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+            IH.torol_fa(tmp)
         r = Repo()
         try:
             r.ir('eszkozok/lap_hibaszam.py', '# jelölő\n')
@@ -1642,7 +1643,7 @@ class T11Generalj(Alap):
         self.mappa = tempfile.mkdtemp(prefix='lap_hibaszam_gen_')
 
     def tearDown(self):
-        shutil.rmtree(self.mappa, ignore_errors=True)
+        IH.torol_fa(self.mappa)
         super().tearDown()
 
     def general(self, mappa=None):
@@ -1675,7 +1676,7 @@ class T11Generalj(Alap):
                     self.assertFalse(os.path.exists(os.path.join(mappa, 'FEJ')))
                     self.assertFalse(os.path.exists(os.path.join(mappa, LH.NEM_GENERALHATO)))
                 finally:
-                    shutil.rmtree(mappa, ignore_errors=True)
+                    IH.torol_fa(mappa)
 
     def test_nem_ures_mappa_megall(self):
         self.general()

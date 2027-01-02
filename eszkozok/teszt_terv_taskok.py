@@ -41,6 +41,7 @@ sys.path.insert(0, ITT)
 sys.path.insert(0, os.path.join(ITT, 'ellenorzes'))
 import terv_futtat as T  # noqa: E402
 import szabalyok as SZ  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 TASKTABLA = 'adat/terv_taskok.tsv'
 TASK_OSZLOPOK = ('szal', 'task', 'leiras', 'termek', 'allapot', 'hivatkozas', 'gazda', 'modell_effort', 'indok',
@@ -91,7 +92,7 @@ class Gyokeres(unittest.TestCase):
 
     def gyoker(self, terv=None, tasks=None, fejlec=TASK_FEJ):
         g = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, g, True)
+        self.addCleanup(IH.torol_fa, g)
         self.vaz_ir(g, terv, tasks, fejlec)
         return g
 
@@ -524,7 +525,7 @@ class KeszTeszt(Gyokeres):
     def repo(self):
         """Ideiglenes git-repó: a `main`-en a két tábla, az ell.py, a .gitignore (ell_mod.txt), az a.py, b.py, adat/hibaokok.tsv."""
         g = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, g, True)
+        self.addCleanup(IH.torol_fa, g)
         tasks = [task_sor('KI10.1', 'eszkozok/a.py,naplok/'), task_sor('KI10.2', 'eszkozok/b.py', fugg='KI10.1')]
         self.vaz_ir(g, tasks=tasks)
         self.ir(g, 'ell.py', ELL_PY)
@@ -655,7 +656,7 @@ class KeszPrTeszt(KeszTeszt):
 
     def setUp(self):
         self.fahely = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.fahely, True)
+        self.addCleanup(IH.torol_fa, self.fahely)
         regi = os.environ.get('TERV_KESZ_FA_HELY')
         os.environ['TERV_KESZ_FA_HELY'] = self.fahely
         if regi is None:

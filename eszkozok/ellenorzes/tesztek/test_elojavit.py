@@ -24,6 +24,8 @@ sys.path.insert(0, os.path.dirname(_ITT))
 import kozos as K  # noqa: E402
 import szabalyok as SZ  # noqa: E402
 import elojavit as EJ  # noqa: E402
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import ideiglenes_hely as IH  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -42,7 +44,7 @@ class _Gyoker(object):
 
     def __exit__(self, *exc):
         K.ROOT, K.ADAT, SZ.ROOT, SZ.ADAT = self._regi
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        IH.torol_fa(self.tmp)
         return False
 
 

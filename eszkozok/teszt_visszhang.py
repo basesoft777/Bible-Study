@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(HELY, 'visszhang'))
 import nyilt_mag_kapu as KAPU  # noqa: E402
 import bdb_rokon as B  # noqa: E402
 import kozos as KZ  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 KONK = os.path.join(GYOKER, 'konkordancia')
 
@@ -457,4 +458,5 @@ class MegfeleloKinyero(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    with IH.teszt_hely():
+        unittest.main(verbosity=2)

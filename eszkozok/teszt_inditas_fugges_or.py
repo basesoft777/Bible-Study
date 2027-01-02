@@ -14,6 +14,7 @@ sys.stderr.reconfigure(encoding='utf-8')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inditas_fugges_or as ff  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 ALAP = 'alap: a szerkesztő, 2026-12-19: „Igen, készüljön”\nSzerep: gazda, kért modell claude-opus-5-5.\n'
 JO = 'Függés: main-en kell: semmi; lapot generál: nem; ütközik: nem.\n'
@@ -259,4 +260,5 @@ class TervMenet(TervSorTabla):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    with IH.teszt_hely():
+        unittest.main()

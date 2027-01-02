@@ -69,13 +69,14 @@ def feldolgoz(nyers):
 def main(argv):
     if len(argv) >= 4 and argv[1] == '--proba':
         import tempfile
-        ut = os.path.join(tempfile.mkdtemp(), 'atirat.jsonl')
-        with open(ut, 'w', encoding='utf-8') as f:
-            f.write(json.dumps({'type': 'custom-title', 'customTitle': argv[2]}, ensure_ascii=False) + '\n')
-        nyers = json.dumps({'tool_name': 'Read', 'transcript_path': ut, 'tool_response': 'x' * int(argv[3])}).encode('utf-8')
+        with tempfile.TemporaryDirectory(prefix='kapitany_proba_') as mappa:
+            ut = os.path.join(mappa, 'atirat.jsonl')
+            with open(ut, 'w', encoding='utf-8') as f:
+                f.write(json.dumps({'type': 'custom-title', 'customTitle': argv[2]}, ensure_ascii=False) + '\n')
+            ki = feldolgoz(json.dumps({'tool_name': 'Read', 'transcript_path': ut,
+                                       'tool_response': 'x' * int(argv[3])}).encode('utf-8'))
     else:
-        nyers = sys.stdin.buffer.read()
-    ki = feldolgoz(nyers)
+        ki = feldolgoz(sys.stdin.buffer.read())
     if ki:
         sys.stdout.write(ki)
     return 0

@@ -24,6 +24,7 @@ ITT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ITT)
 
 import gepsor  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -47,7 +48,7 @@ class GepsorTeszt(unittest.TestCase):
                 os.environ[k] = v
             else:
                 os.environ.pop(k, None)
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        IH.torol_fa(self.tmp)
 
     def _jegy(self, nev, **adat):
         os.makedirs(self.kv, exist_ok=True)
@@ -836,7 +837,7 @@ class LeszedTeszt(unittest.TestCase):
         for k, v in self._env.items():
             if v is not None:
                 os.environ[k] = v
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        IH.torol_fa(self.tmp)
 
     def _jegy(self, nev, mk, pid=4242, **adat):
         alap = {'pid': pid, 'indulas': 1, 'gep': GEP, 'platform': PLAT, 'leiras': 'futás', 'ts': time.time(),

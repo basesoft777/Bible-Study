@@ -35,6 +35,7 @@ Használat:
 """
 
 import argparse
+import contextlib
 import json
 import os
 import shutil
@@ -306,15 +307,8 @@ def gep_indulasa():
     return time.time() - fv() / 1000.0
 
 
-def torol_sajat(ut):
-    """A jelölt saját könyvtár törlése; jelölő nélkül nem nyúl hozzá (ValueError). A csak olvasható fájlt (git-objektum) is törli; a
-    hivatkozás célja érintetlen. A nem törölhető (pl. nyitott) elem nem állítja meg a többit; a végén OSError sorolja fel, és a
-    jelölő ilyenkor megmarad, hogy a maradék később is felismerhető legyen."""
-    d = jelolo(ut)
-    if d is None:
-        raise ValueError('nincs érvényes saját jelölője: %s' % ut)
-    hibak = []
-
+def _ujraprobalo(hibak):
+    """Az `rmtree` hibakezelője: a csak olvasható elemet (Windowson a git-objektum) írhatóvá teszi és újra törli."""
     def ujra(fv, hibas, _=None):
         # csak az egy útvonalat váró törlések ismételhetők (Linuxon az `os.open` is ide jut, az TypeError-ral bukna)
         try:
@@ -326,12 +320,49 @@ def torol_sajat(ut):
         except OSError:
             pass
         hibak.append(hibas)
+    return ujra
+
+
+def _rmtree(ut, ujra):
+    shutil.rmtree(ut, onexc=ujra) if sys.version_info >= (3, 12) else shutil.rmtree(ut, onerror=ujra)
+
+
+def torol_fa(ut):
+    """A hívó saját, ideiglenes könyvtárfájának törlése (tesztek, gyorsítótár) a `shutil.rmtree(ut, ignore_errors=True)` helyett:
+    az Windowson a csak olvasható git-objektumokat csendben otthagyja. Nem dob hibát; a megmaradt utak listáját adja.
+    Ez nem takarítás: a 3. szabály (jelölő, újraindulás) a gazdátlan maradékra vonatkozik, nem erre."""
+    hibak = []
+    _rmtree(ut, _ujraprobalo(hibak))
+    return [h for h in hibak if os.path.lexists(h)]
+
+
+@contextlib.contextmanager
+def teszt_hely():
+    """Egy tesztfájl futásának saját ideiglenes mappája: a blokk alatti `mkdtemp`-mappák a blokk végén törlődnek."""
+    regi = tempfile.tempdir
+    with tempfile.TemporaryDirectory(prefix='pardes_teszt_', ignore_cleanup_errors=True) as d:
+        tempfile.tempdir = d
+        try:
+            yield d
+        finally:
+            tempfile.tempdir = regi
+
+
+def torol_sajat(ut):
+    """A jelölt saját könyvtár törlése; jelölő nélkül nem nyúl hozzá (ValueError). A csak olvasható fájlt (git-objektum) is törli; a
+    hivatkozás célja érintetlen. A nem törölhető (pl. nyitott) elem nem állítja meg a többit; a végén OSError sorolja fel, és a
+    jelölő ilyenkor megmarad, hogy a maradék később is felismerhető legyen."""
+    d = jelolo(ut)
+    if d is None:
+        raise ValueError('nincs érvényes saját jelölője: %s' % ut)
+    hibak = []
+    ujra = _ujraprobalo(hibak)
     for nev in os.listdir(ut):
         e = os.path.join(ut, nev)
         if nev == JELOLO:
             continue
         if os.path.isdir(e) and not hivatkozas(e):
-            shutil.rmtree(e, onexc=ujra) if sys.version_info >= (3, 12) else shutil.rmtree(e, onerror=ujra)
+            _rmtree(e, ujra)
         else:
             try:
                 os.remove(e)

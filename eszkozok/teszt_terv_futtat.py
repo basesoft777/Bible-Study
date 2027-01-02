@@ -27,6 +27,7 @@ import modell_szerep_or as MSZ  # noqa: E402
 import session_cim_or as CIM  # noqa: E402
 import terv_futtat as T  # noqa: E402
 import inditas_fugges_or as H  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 FEJ = '\t'.join(T.OSZLOPOK)
 
@@ -86,7 +87,7 @@ class Hamis:
 class Alap(unittest.TestCase):
     def gyoker(self, sorok):
         g = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, g, True)
+        self.addCleanup(IH.torol_fa, g)
         os.makedirs(os.path.join(g, 'adat'))
         os.makedirs(os.path.join(g, 'eszkozok'))
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modell_szerepek.json'), os.path.join(g, 'eszkozok', 'modell_szerepek.json'))
@@ -283,7 +284,7 @@ class AgInfoGitTeszt(unittest.TestCase):
 
     def test_friss_ag_nem_beolvadt_pr_merge_ag_igen(self):
         g = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, g, True)
+        self.addCleanup(IH.torol_fa, g)
         self.git(g, 'init', '-q', '-b', 'main')
         self.git(g, 'commit', '-q', '--allow-empty', '-m', 'c1')
         self.git(g, 'branch', 'claude/friss')            # commit nélküli ág c1-en
@@ -551,7 +552,7 @@ class CliTeszt(Alap):
 
     def test_hibas_tabla_2(self):
         g = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, g, True)
+        self.addCleanup(IH.torol_fa, g)
         os.makedirs(os.path.join(g, 'adat'))
         with open(os.path.join(g, 'adat', 'terv_lepesek.tsv'), 'w', encoding='utf-8') as f:
             f.write('szal\tlepes\n241\tA\n')
@@ -1362,7 +1363,7 @@ class AgListaGitTeszt(unittest.TestCase):
 
     def test_tavoli_es_helyi_ag_idovel(self):
         g = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, g, True)
+        self.addCleanup(IH.torol_fa, g)
         self.git(g, 'init', '-q', '-b', 'main')
         self.git(g, 'commit', '-q', '--allow-empty', '-m', 'c1')
         self.git(g, 'branch', 'claude/f241-k1-1-helyi')
@@ -1599,7 +1600,7 @@ class EredmenyTeszt(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.repo = tempfile.mkdtemp()
-        cls.addClassCleanup(shutil.rmtree, cls.repo, True)
+        cls.addClassCleanup(IH.torol_fa, cls.repo)
 
         def git(*a):
             return subprocess.check_output(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false']
@@ -1613,7 +1614,7 @@ class EredmenyTeszt(unittest.TestCase):
 
     def fut(self, sorok, fejlec=FEJ):
         m = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, m, True)
+        self.addCleanup(IH.torol_fa, m)
         if sorok is not None:
             with open(os.path.join(m, 'eredmeny.tsv'), 'w', encoding='utf-8', newline='\n') as f:
                 f.write(fejlec + '\n' + ''.join('\t'.join(s) + '\n' for s in sorok))

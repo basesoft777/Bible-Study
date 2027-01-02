@@ -18,6 +18,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bdb_api_koteg as B  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 STRONG = 'H8546'     # a 13. adag első sora
 
@@ -199,4 +200,5 @@ def futtat():
 
 
 if __name__ == '__main__':
-    sys.exit(futtat())
+    with IH.teszt_hely():
+        sys.exit(futtat())

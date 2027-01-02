@@ -39,6 +39,8 @@ import alaki_szabalyok as A  # noqa: E402
 import atemelt as M  # noqa: E402
 import atemelt_thayer as T  # noqa: E402
 import beolvaszt as B  # noqa: E402
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import ideiglenes_hely as IH  # noqa: E402
 
 GYOKER = B.GYOKER
 CLI = os.path.join(ITT, 'beolvaszt.py')
@@ -2320,7 +2322,7 @@ def test_x1_kulcsoszlop_egy_fajlban():
                 assert pillanat(g) == elotte
             # a --terv mód a teljes mappára, fájlhatáron át is
             mappa = os.path.join(os.path.dirname(g), 'terv')
-            shutil.rmtree(mappa, ignore_errors=True)
+            IH.torol_fa(mappa)
             os.makedirs(mappa)
             for n, r in enumerate(hash_sel):
                 csere_fajl(g, [dict(r, tanuk=CIMKE_TANU, dontes='csere', csoport='x')],

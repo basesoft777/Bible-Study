@@ -7,9 +7,11 @@ mappaméret, az óra és a folyamatlista injektált; a valódi lemezt nem tölti
 Futtatás: python eszkozok/teszt_ideiglenes_hely.py
 """
 
+import glob
 import inspect
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -27,6 +29,10 @@ if hasattr(sys.stderr, 'reconfigure'):
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ideiglenes_hely as IH  # noqa: E402
 import push_elott as PE  # noqa: E402
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'azonossag'))
+import allapot  # noqa: E402
+
+ESZKOZOK = os.path.dirname(os.path.abspath(__file__))
 
 REGEN = 13 * 3600
 
@@ -389,6 +395,132 @@ class PushElottTeszt(Alap):
     def test_nem_listazhato_mappa_nem_allitja_le_a_kaput(self):
         with mock.patch.object(IH, 'felmer_tarazva', side_effect=PermissionError(13, 'tiltva')):
             self.assertEqual(PE.nagy_ideiglenes(os.path.join(self.gy, 'x'), [self.mappa]), ([], []))
+
+
+def git_repo(mappa):
+    """Egy commitos repó a `mappa`-ban: a git-objektumok csak olvashatók (Windowson ezen akadt el az `ignore_errors`)."""
+    os.makedirs(mappa, exist_ok=True)
+    with open(os.path.join(mappa, 'a.txt'), 'w', encoding='utf-8') as f:
+        f.write('x')
+    for args in (['init', '-q'], ['add', 'a.txt'], ['-c', 'user.name=x', '-c', 'user.email=x@example.invalid', 'commit', '-q', '-m', 'a']):
+        subprocess.run(['git'] + args, cwd=mappa, check=True, capture_output=True)
+
+
+class TorolFaTeszt(Alap):
+    def test_git_repo_teljesen_torlodik(self):
+        r = os.path.join(self.gy, 'repo')
+        git_repo(r)
+        self.assertEqual(IH.torol_fa(r), [])
+        self.assertFalse(os.path.exists(r))
+
+    def test_teszt_hely_a_blokk_vegen_urul(self):
+        regi = tempfile.tempdir
+        with IH.teszt_hely() as hely:
+            git_repo(tempfile.mkdtemp())
+            self.assertEqual(os.path.dirname(tempfile.mkdtemp()), hely)
+        self.assertFalse(os.path.exists(hely))
+        self.assertEqual(tempfile.tempdir, regi)
+
+    def test_hianyzo_ut_nem_hiba(self):
+        self.assertEqual(IH.torol_fa(os.path.join(self.gy, 'nincs')), [])
+
+
+class GyorsitotarTeszt(Alap):
+    """Az `azonossag/allapot.py` `takarit`: a `<temp>/azonossag_<sha>` mappák nem gyűlhetnek."""
+
+    MOST = 2000000000.0
+
+    def tar(self, jel, kor, kesz=None):
+        sha = jel * 40
+        d = os.path.join(self.mappa, 'azonossag_%s' % sha)
+        os.makedirs(d)
+        if kesz is not False:
+            k = os.path.join(d, allapot.KESZ_JEL)
+            with open(k, 'w', encoding='utf-8') as f:
+                f.write((kesz or sha) + '\n')
+            os.utime(k, (self.MOST - kor, self.MOST - kor))
+        return d
+
+    def takarit(self, megtartando):
+        return allapot.takarit(megtartando, temp=self.mappa, most=self.MOST)
+
+    def test_csak_a_legutobbiak_maradnak(self):
+        uj = self.tar('a', 0)
+        elozo = self.tar('b', allapot.TURELMI_MP + 10)
+        regi = [self.tar(j, allapot.TURELMI_MP + 100 + i) for i, j in enumerate('cde')]
+        self.assertEqual(sorted(self.takarit(uj)), sorted(regi))
+        self.assertEqual(sorted(os.listdir(self.mappa)), sorted(os.path.basename(x) for x in (uj, elozo)))
+
+    def test_turelmi_idon_belul_nem_torol(self):
+        d = [self.tar(j, 60 + i) for i, j in enumerate('abcd')]
+        self.assertEqual(self.takarit(d[0]), [])
+
+    def test_a_kert_mappa_regen_is_marad(self):
+        regi = self.tar('a', 10 ** 7)
+        self.tar('b', 0)
+        self.tar('c', 1)
+        self.takarit(regi)
+        self.assertTrue(os.path.isdir(regi))
+
+    def test_idegen_es_kesz_jel_nelkuli_marad(self):
+        marad = [self.tar('a', 10 ** 7, kesz=False), self.tar('b', 10 ** 7, kesz='mas')]
+        for nev in ('azonossag_kezi', 'azonossag_bont_x', 'egyeb'):
+            d = os.path.join(self.mappa, nev)
+            os.makedirs(d)
+            marad.append(d)
+        self.assertEqual(self.takarit(self.tar('c', 0)), [])
+        self.assertTrue(all(os.path.isdir(d) for d in marad))
+
+    def test_felbemaradt_torles_folytatodik(self):
+        d = os.path.join(self.mappa, 'azonossag_torlendo_x')
+        git_repo(d)
+        self.takarit(self.tar('a', 0))
+        self.assertFalse(os.path.exists(d))
+
+
+class MaradekKapu(Alap):
+    """A tesztek és a próbaüzemek nem hagyhatnak mappát az ideiglenes helyen."""
+
+    def test_kapitany_proba_nem_hagy_mappat(self):
+        env = dict(os.environ, TMP=self.mappa, TEMP=self.mappa, TMPDIR=self.mappa)
+        subprocess.run([sys.executable, os.path.join(ESZKOZOK, 'kapitany_olvasas_figyelo.py'), '--proba',
+                        'Orkesztrátor · próba', '33000'], env=env, check=True, capture_output=True)
+        self.assertEqual(os.listdir(self.mappa), [])
+
+    def forras(self, ut):
+        with open(ut, encoding='utf-8') as f:
+            return f.read()
+
+    def test_git_repot_epito_teszt_nem_torol_ignore_errors_szal(self):
+        """A `shutil.rmtree(..., ignore_errors=True)` Windowson otthagyja a git-repót: `ideiglenes_hely.torol_fa` kell."""
+        rossz = re.compile(r'rmtree\b[^\n]*(ignore_errors=True|, True\))')
+        hibak = []
+        for ut in glob.glob(os.path.join(ESZKOZOK, '**', '*.py'), recursive=True):
+            if os.sep + 'olvaso_szerver' + os.sep in ut:   # a tesztjei WSL-ben (Linuxon) futnak: ott nincs ilyen maradék
+                continue
+            if not os.path.basename(ut).startswith(('teszt_', 'test_')) or os.path.abspath(ut) == os.path.abspath(__file__):
+                continue
+            s = self.forras(ut)
+            if re.search(r'''['"]init['"]|git init''', s):
+                hibak += ['%s:%d' % (os.path.relpath(ut, ESZKOZOK), i) for i, sor in enumerate(s.split('\n'), 1) if rossz.search(sor)]
+        self.assertEqual(hibak, [])
+
+    def test_mkdtemp_es_takaritas_nelkuli_teszt_nincs(self):
+        takarit = re.compile(r'rmtree|torol_fa|torol_sajat|TemporaryDirectory|teszt_hely')
+        hibak = []
+        for ut in glob.glob(os.path.join(ESZKOZOK, '**', '*.py'), recursive=True):
+            if os.path.basename(ut).startswith(('teszt_', 'test_')):
+                s = self.forras(ut)
+                if 'mkdtemp(' in s and not takarit.search(s):
+                    hibak.append(os.path.relpath(ut, ESZKOZOK))
+        self.assertEqual(hibak, [], 'takarítás nélküli mkdtemp: `with ideiglenes_hely.teszt_hely():` vagy TemporaryDirectory kell')
+
+    def test_olvaso_tesztek_nem_hasznalnak_mkdtempet_a_pilot_kimenethez(self):
+        for nev, elotag in (('olvaso_szerver/teszt_olvaso_szerver.py', 'pilot_d2_'),
+                            ('olvaso_pilot/teszt_olvaso_pilot.py', 'olvaso_pilot_teszt_')):
+            s = self.forras(os.path.join(ESZKOZOK, *nev.split('/')))
+            self.assertNotIn("mkdtemp(prefix='%s')" % elotag, s, nev)
+            self.assertIn("TemporaryDirectory(prefix='%s')" % elotag, s, nev)
 
 
 if __name__ == '__main__':

@@ -22,6 +22,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import general as G  # noqa: E402
 import lsj_forras_javit as L  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 TABLA_FEJ = '\t'.join(L.FEJLEC)
 
@@ -299,4 +300,5 @@ class Kulcsok(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    with IH.teszt_hely():
+        unittest.main(verbosity=2)

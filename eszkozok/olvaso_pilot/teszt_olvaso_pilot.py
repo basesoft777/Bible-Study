@@ -29,7 +29,8 @@ sys.path.insert(0, D)
 import szakasz as sz  # noqa: E402
 
 GY = sz.GY
-TMP = tempfile.mkdtemp(prefix='olvaso_pilot_teszt_')
+_TMP = tempfile.TemporaryDirectory(prefix='olvaso_pilot_teszt_')   # kilépéskor magától is ürül
+TMP = _TMP.name
 SZAKASZOK = {'gen': '1Móz 1:1-2:3', 'zsolt': 'Zsolt 22'}
 ADAT = {}
 
@@ -40,6 +41,10 @@ def futtat(szakasz, ki):
     if p.returncode:
         raise RuntimeError('adat.py hiba (%s): %s' % (szakasz, p.stderr[-800:]))
     return json.load(open(os.path.join(ki, 'olvaso_pilot.json'), encoding='utf-8'))
+
+
+def tearDownModule():
+    _TMP.cleanup()
 
 
 def setUpModule():

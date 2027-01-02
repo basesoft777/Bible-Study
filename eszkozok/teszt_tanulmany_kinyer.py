@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(GYOKER, 'eszkozok'))
 import general as G  # noqa: E402
 import tanulmany_kinyer as TK  # noqa: E402
 import tanulmany_regiszter as TR  # noqa: E402
+import ideiglenes_hely as IH  # noqa: E402
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -349,4 +350,5 @@ class Repo(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    with IH.teszt_hely():
+        unittest.main()
