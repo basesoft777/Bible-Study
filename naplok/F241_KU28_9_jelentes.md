@@ -14,7 +14,7 @@ A számok: a 2. adagban 7260 angol és 5759 magyar csere ment be; ezután 157 an
 
 ## A szerkesztő döntése: a két kiadott lap változása
 
-A szerkesztő, 2027-01-02: „rendben” (mindkét sorra, új kiadás nélkül); naplózva az `adat/lap_javitasok.tsv`-ben. A lapokat a main Action generálja újra a merge után.
+A szerkesztő, 2027-01-02: a HAMART-001 sorára „rendben”, az ISTENTISZT-001 helyesbített leírására „Maradhat így”, új kiadás nélkül (DT-F241dqb); naplózva az `adat/lap_javitasok.tsv`-ben. A lapokat a main Action generálja újra a merge után.
 
 Soronként, a lap mai szövegéhez képest. A dátumbélyegen kívül más nem változik.
 
@@ -56,6 +56,7 @@ A H5920 23. szakaszában a felsorolt héber igék sorrendje a magyarban ma is el
 - **1501 angol cserének nincs magyar párja.** A magyarban ott többnyire lefordított szó vagy már a jó alak áll. De legalább 32 helyen a magyar betűre ugyanazt a hibát őrzi, amelyet az angolban kijavítottunk (N-F241uyb; `naplok/SZOTAR_ALAP/masodik/magyarban_maradt.tsv`).
 - 188 igehely egyetlen tanúval javítatlan marad (N-F241uya).
 - A vers–jelentés tábla öt sora nem követi a javított szöveget (N-F241uyc).
+- A rövidített שׁ׳ kétféle belső kóddal áll a BDB-ben; a következő adagba való (N-F241uyd).
 - Tíz magyar sor üres, mert a határa nem dönthető el.
 
 
@@ -164,4 +165,4 @@ A 4–8. tétel javult, rontást nem találtam. Az egy eltérés alacsony súly�
 
 ### Válasz a 2. ellenőrzéshez (2. javítókör)
 
-- 1. tétel: igaz, a jelentés táblája javítva. A szerkesztőhöz küldött kérdés tévesen mondta egységesnek a betűkódot; a helyesbítés a kapitányon át a szerkesztő elé került. A napló sora a feltett kérdést szó szerint őrzi.
+- 1. tétel: igaz, a jelentés táblája javítva. A szerkesztőhöz küldött kérdés tévesen mondta egységesnek a betűkódot; a helyesbítés a kapitányon át a szerkesztő elé került, a válasza: „Maradhat így” (2027-01-02). A lapjavítási naplóban és a döntéstételben (DT-F241dqb) a helyesbített leírás áll; az egységesítés nyitott tétel (N-F241uyd).
