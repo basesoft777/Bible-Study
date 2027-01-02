@@ -1,6 +1,6 @@
 # F297 — ANTROP-001: jelentés
 
-**Mért lelet (AN1, 2027-01-02): a szópárra 0 új igehely; nyolc kötelező bemenet hiányzik, négyre pótlás, négyre kivétel a javaslat; a szerkesztő válaszára vár (AS1).**
+**Mért lelet (AN1, 2027-01-02): a szópárra 0 új igehely; nyolc kötelező bemenet hiányzik: hatra pótlás (ebből kettő a meglévő tanulmányokból), kettőre kivétel a javaslat; a szerkesztő válaszára vár (AS1).**
 
 *Modell: claude-opus-5-6 (gazda), a kód Sonnet-alágensben. Adattábla nem változott.*
 
@@ -16,6 +16,8 @@
 - **A közös besoroló** mind az 1088 verset elszámolta: motívumszó 845, rokon 228, lexéma nélkül 15. A 33 jelölt döntése és a határ nem változott.
 
 ## A nyolc hiányzó bemenet
+**Javítva (2027-01-02, a szerkesztő: „lehet az adat gyűjtés hiány”; „a cikkirás menete nem változott tartsd be”):** az első kérdéslap a motívumkapcsolatnál és a közel-keleti háttérnél nem nézte a tanulmányokat; az új alap: `naplok/ANTROP_FOLYT/AS1_FORRASOK.md`.
+
 `naplok/ANTROP_FOLYT/bemenet_javaslat.tsv`; a szerkesztőnek: `naplok/ANTROP_FOLYT/AS1_KERDESEK.md`. Az alap a 2026-12-17-i besorolás (`naplok/KULSO_CODEX_kivetel_2_besorolas_2026-12-17.tsv`), a mai adaton újranézve. A hatástörténet ára: kb. 21 modellsor két kézzel és hat verspár tanúkeresése; pénz 0, kb. 1–2 gépi óra a szakirodalommal (becslés, nem mért).
 
 ## Ami nyitva maradt
