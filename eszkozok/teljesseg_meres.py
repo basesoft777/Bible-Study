@@ -208,11 +208,11 @@ def halo_karoli(lemmak, karoli_1908, tabla):
 
 
 def karoli_egyezik(szo, lemmak, kis, tabla):
-    """A szó szótári alakja a lemmák egyike; ha a szótövező nem töveli (nincs sora, vagy a
+    """A szó szótári alakja a lemmák egyike (kis- és nagybetűtől függetlenül: „Lélek” = „lélek”); ha a szótövező nem töveli (nincs sora, vagy a
     szótári alak maga a szóalak), a szóalak egy lemmával kezdődik (pl. „koporsóba”, „Seolban”;
     a szótövező ismert korlátja, naplok/SZOTOVEZES_meres.md)."""
     sa = szotari_alak(szo, tabla)
-    if sa in lemmak:
+    if sa.lower() in kis:
         return True
     if sa == '' or sa.lower() == szo.lower():
         return any(szo.lower().startswith(lm) for lm in kis)

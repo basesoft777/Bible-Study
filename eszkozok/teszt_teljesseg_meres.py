@@ -54,6 +54,12 @@ class KaroliEgyezes(unittest.TestCase):
         self.assertTrue(self.egyezik('koporsóba'))
         self.assertTrue(self.egyezik('Seolban', ('Seol',)))
 
+    def test_nagybetus_szotari_alak(self):
+        # „Lélekkel” szótári alakja a táblában „Lélek”; a lelkiismeret más szótári alak
+        tabla = {'Lélekkel': 'Lélek', 'lelkiismeretben': 'lelkiismeret'}
+        self.assertTrue(T.karoli_egyezik('Lélekkel', {'lélek'}, {'lélek'}, tabla))
+        self.assertFalse(T.karoli_egyezik('lelkiismeretben', {'lélek'}, {'lélek'}, tabla))
+
     def test_tovezett_mas_szo_nem_egyezik(self):
         # a „sírás” szótári alakja önmaga, de nem a lemma: az előtag-szabály csak tövezetlen alakra áll
         self.assertTrue(self.egyezik('sírás'))  # tövezetlennek számít (szótári alak = szóalak)

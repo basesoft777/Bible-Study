@@ -1,0 +1,199 @@
+BEMENET-TELJESSÉG
+repó: D:\Claude\Bible-Study\f297-an1-elokeszites
+küszöbös motívumok (6): ALVIL-001, ANTROP-001, HAMART-001, ISTENTISZT-001, TEREMT-001, TEREMT-002
+jóváhagyott kivételek: 6
+
+Táblázat — küszöbös motívum × kötelező motívumonkénti bemenet:
+sorsz. | motívum | bemenet | sorok | állapot
+1 | ALVIL-001 | B03 (adat/elofordulasok.tsv) | 74 | rendben
+2 | ANTROP-001 | B03 (adat/elofordulasok.tsv) | 11 | rendben
+3 | HAMART-001 | B03 (adat/elofordulasok.tsv) | 49 | rendben
+4 | ISTENTISZT-001 | B03 (adat/elofordulasok.tsv) | 20 | rendben
+5 | TEREMT-001 | B03 (adat/elofordulasok.tsv) | 43 | rendben
+6 | TEREMT-002 | B03 (adat/elofordulasok.tsv) | 3 | rendben
+7 | ALVIL-001 | B59 (adat/lap_befagyasztas.tsv) | 1 | rendben
+8 | ANTROP-001 | B59 (adat/lap_befagyasztas.tsv) | 1 | rendben
+9 | HAMART-001 | B59 (adat/lap_befagyasztas.tsv) | 0 | HIBA
+10 | ISTENTISZT-001 | B59 (adat/lap_befagyasztas.tsv) | 0 | HIBA
+11 | TEREMT-001 | B59 (adat/lap_befagyasztas.tsv) | 1 | rendben
+12 | TEREMT-002 | B59 (adat/lap_befagyasztas.tsv) | 1 | rendben
+13 | ALVIL-001 | B67 (adat/tematikus_sajat_szo.tsv) | 0 | kivétel
+14 | ANTROP-001 | B67 (adat/tematikus_sajat_szo.tsv) | 0 | HIBA
+15 | HAMART-001 | B67 (adat/tematikus_sajat_szo.tsv) | 1 | rendben
+16 | ISTENTISZT-001 | B67 (adat/tematikus_sajat_szo.tsv) | 0 | kivétel
+17 | TEREMT-001 | B67 (adat/tematikus_sajat_szo.tsv) | 0 | HIBA
+18 | TEREMT-002 | B67 (adat/tematikus_sajat_szo.tsv) | 0 | HIBA
+19 | ALVIL-001 | B04 (adat/jeloltek.tsv) | 136 | rendben
+20 | ANTROP-001 | B04 (adat/jeloltek.tsv) | 33 | rendben
+21 | HAMART-001 | B04 (adat/jeloltek.tsv) | 463 | rendben
+22 | ISTENTISZT-001 | B04 (adat/jeloltek.tsv) | 144 | rendben
+23 | TEREMT-001 | B04 (adat/jeloltek.tsv) | 84 | rendben
+24 | TEREMT-002 | B04 (adat/jeloltek.tsv) | 66 | rendben
+25 | ALVIL-001 | B56 (adat/elutasitasi_okok.tsv) | 20 | rendben
+26 | ANTROP-001 | B56 (adat/elutasitasi_okok.tsv) | 20 | rendben
+27 | HAMART-001 | B56 (adat/elutasitasi_okok.tsv) | 56 | rendben
+28 | ISTENTISZT-001 | B56 (adat/elutasitasi_okok.tsv) | 24 | rendben
+29 | TEREMT-001 | B56 (adat/elutasitasi_okok.tsv) | 19 | rendben
+30 | TEREMT-002 | B56 (adat/elutasitasi_okok.tsv) | 16 | rendben
+31 | ALVIL-001 | B02 (adat/motivumok.tsv) | 1 | rendben
+32 | ANTROP-001 | B02 (adat/motivumok.tsv) | 1 | rendben
+33 | HAMART-001 | B02 (adat/motivumok.tsv) | 1 | rendben
+34 | ISTENTISZT-001 | B02 (adat/motivumok.tsv) | 1 | rendben
+35 | TEREMT-001 | B02 (adat/motivumok.tsv) | 1 | rendben
+36 | TEREMT-002 | B02 (adat/motivumok.tsv) | 1 | rendben
+37 | ALVIL-001 | B47 (adat/res_forras.tsv ; motivumok/<ID>.md) | 9 | rendben
+38 | ANTROP-001 | B47 (adat/res_forras.tsv ; motivumok/<ID>.md) | 9 | rendben
+39 | HAMART-001 | B47 (adat/res_forras.tsv ; motivumok/<ID>.md) | 7 | rendben
+40 | ISTENTISZT-001 | B47 (adat/res_forras.tsv ; motivumok/<ID>.md) | 7 | rendben
+41 | TEREMT-001 | B47 (adat/res_forras.tsv ; motivumok/<ID>.md) | 7 | rendben
+42 | TEREMT-002 | B47 (adat/res_forras.tsv ; motivumok/<ID>.md) | 8 | rendben
+43 | ALVIL-001 | B53 (adat/funkcio_kapcsolok.tsv) | 2 | rendben
+44 | ANTROP-001 | B53 (adat/funkcio_kapcsolok.tsv) | 1 | rendben
+45 | HAMART-001 | B53 (adat/funkcio_kapcsolok.tsv) | 2 | rendben
+46 | ISTENTISZT-001 | B53 (adat/funkcio_kapcsolok.tsv) | 2 | rendben
+47 | TEREMT-001 | B53 (adat/funkcio_kapcsolok.tsv) | 1 | rendben
+48 | TEREMT-002 | B53 (adat/funkcio_kapcsolok.tsv) | 2 | rendben
+49 | ALVIL-001 | B70 (adat/tematikus_temak.tsv) | 37 | rendben
+50 | ANTROP-001 | B70 (adat/tematikus_temak.tsv) | 12 | rendben
+51 | HAMART-001 | B70 (adat/tematikus_temak.tsv) | 35 | rendben
+52 | ISTENTISZT-001 | B70 (adat/tematikus_temak.tsv) | 22 | rendben
+53 | TEREMT-001 | B70 (adat/tematikus_temak.tsv) | 11 | rendben
+54 | TEREMT-002 | B70 (adat/tematikus_temak.tsv) | 0 | HIBA
+55 | ALVIL-001 | B38 (adat/visszhang_megfelelok.tsv) | 0 | HIBA
+56 | ANTROP-001 | B38 (adat/visszhang_megfelelok.tsv) | 0 | HIBA
+57 | HAMART-001 | B38 (adat/visszhang_megfelelok.tsv) | 134 | rendben
+58 | ISTENTISZT-001 | B38 (adat/visszhang_megfelelok.tsv) | 64 | rendben
+59 | TEREMT-001 | B38 (adat/visszhang_megfelelok.tsv) | 88 | rendben
+60 | TEREMT-002 | B38 (adat/visszhang_megfelelok.tsv) | 0 | HIBA
+61 | ALVIL-001 | B45 (adat/kapcsolatok.tsv) | 0 | HIBA
+62 | ANTROP-001 | B45 (adat/kapcsolatok.tsv) | 0 | HIBA
+63 | HAMART-001 | B45 (adat/kapcsolatok.tsv) | 56 | rendben
+64 | ISTENTISZT-001 | B45 (adat/kapcsolatok.tsv) | 16 | rendben
+65 | TEREMT-001 | B45 (adat/kapcsolatok.tsv) | 0 | HIBA
+66 | TEREMT-002 | B45 (adat/kapcsolatok.tsv) | 5 | rendben
+67 | ALVIL-001 | B46 (adat/motivum_kapcsolatok.tsv) | 3 | rendben
+68 | ANTROP-001 | B46 (adat/motivum_kapcsolatok.tsv) | 0 | HIBA
+69 | HAMART-001 | B46 (adat/motivum_kapcsolatok.tsv) | 1 | rendben
+70 | ISTENTISZT-001 | B46 (adat/motivum_kapcsolatok.tsv) | 3 | rendben
+71 | TEREMT-001 | B46 (adat/motivum_kapcsolatok.tsv) | 1 | rendben
+72 | TEREMT-002 | B46 (adat/motivum_kapcsolatok.tsv) | 0 | HIBA
+73 | ALVIL-001 | B39 (adat/visszhang_tanuk.tsv) | 0 | HIBA
+74 | ANTROP-001 | B39 (adat/visszhang_tanuk.tsv) | 0 | HIBA
+75 | HAMART-001 | B39 (adat/visszhang_tanuk.tsv) | 10 | rendben
+76 | ISTENTISZT-001 | B39 (adat/visszhang_tanuk.tsv) | 2 | rendben
+77 | TEREMT-001 | B39 (adat/visszhang_tanuk.tsv) | 16 | rendben
+78 | TEREMT-002 | B39 (adat/visszhang_tanuk.tsv) | 0 | HIBA
+79 | ALVIL-001 | B40 (adat/vitatott_forrasok.tsv) | 0 | kivétel
+80 | ANTROP-001 | B40 (adat/vitatott_forrasok.tsv) | 0 | HIBA
+81 | HAMART-001 | B40 (adat/vitatott_forrasok.tsv) | 3 | rendben
+82 | ISTENTISZT-001 | B40 (adat/vitatott_forrasok.tsv) | 2 | rendben
+83 | TEREMT-001 | B40 (adat/vitatott_forrasok.tsv) | 4 | rendben
+84 | TEREMT-002 | B40 (adat/vitatott_forrasok.tsv) | 0 | HIBA
+85 | ALVIL-001 | B48 (adat/kiadasok.tsv ; adat/lap_atnezesek.tsv ; adat/lap_javitasok.tsv) | 6 | rendben
+86 | ANTROP-001 | B48 (adat/kiadasok.tsv ; adat/lap_atnezesek.tsv ; adat/lap_javitasok.tsv) | 5 | rendben
+87 | HAMART-001 | B48 (adat/kiadasok.tsv ; adat/lap_atnezesek.tsv ; adat/lap_javitasok.tsv) | 120 | rendben
+88 | ISTENTISZT-001 | B48 (adat/kiadasok.tsv ; adat/lap_atnezesek.tsv ; adat/lap_javitasok.tsv) | 34 | rendben
+89 | TEREMT-001 | B48 (adat/kiadasok.tsv ; adat/lap_atnezesek.tsv ; adat/lap_javitasok.tsv) | 0 | HIBA
+90 | TEREMT-002 | B48 (adat/kiadasok.tsv ; adat/lap_atnezesek.tsv ; adat/lap_javitasok.tsv) | 0 | HIBA
+91 | ALVIL-001 | B50 (adat/kozel_keleti_hatar.tsv) | 1 | rendben
+92 | ANTROP-001 | B50 (adat/kozel_keleti_hatar.tsv) | 0 | HIBA
+93 | HAMART-001 | B50 (adat/kozel_keleti_hatar.tsv) | 0 | kivétel
+94 | ISTENTISZT-001 | B50 (adat/kozel_keleti_hatar.tsv) | 0 | kivétel
+95 | TEREMT-001 | B50 (adat/kozel_keleti_hatar.tsv) | 1 | rendben
+96 | TEREMT-002 | B50 (adat/kozel_keleti_hatar.tsv) | 0 | HIBA
+97 | ALVIL-001 | B76 (adat/olvasoi_indoklasok.tsv) | 2 | kivétel
+98 | ANTROP-001 | B76 (adat/olvasoi_indoklasok.tsv) | 0 | HIBA
+99 | HAMART-001 | B76 (adat/olvasoi_indoklasok.tsv) | 15 | rendben
+100 | ISTENTISZT-001 | B76 (adat/olvasoi_indoklasok.tsv) | 10 | rendben
+101 | TEREMT-001 | B76 (adat/olvasoi_indoklasok.tsv) | 2 | rendben
+102 | TEREMT-002 | B76 (adat/olvasoi_indoklasok.tsv) | 0 | HIBA
+
+HIBA-k (0 sor, kivétel nélkül) — 25:
+HIBA  HAMART-001  B59: 0 sor
+HIBA  ISTENTISZT-001  B59: 0 sor
+HIBA  ANTROP-001  B67: 0 sor
+HIBA  TEREMT-001  B67: 0 sor
+HIBA  TEREMT-002  B67: 0 sor
+HIBA  TEREMT-002  B70: 0 sor
+HIBA  ALVIL-001  B38: 0 sor
+HIBA  ANTROP-001  B38: 0 sor
+HIBA  TEREMT-002  B38: 0 sor
+HIBA  ALVIL-001  B45: 0 sor
+HIBA  ANTROP-001  B45: 0 sor
+HIBA  TEREMT-001  B45: 0 sor
+HIBA  ANTROP-001  B46: 0 sor
+HIBA  TEREMT-002  B46: 0 sor
+HIBA  ALVIL-001  B39: 0 sor
+HIBA  ANTROP-001  B39: 0 sor
+HIBA  TEREMT-002  B39: 0 sor
+HIBA  ANTROP-001  B40: 0 sor
+HIBA  TEREMT-002  B40: 0 sor
+HIBA  TEREMT-001  B48: 0 sor
+HIBA  TEREMT-002  B48: 0 sor
+HIBA  ANTROP-001  B50: 0 sor
+HIBA  TEREMT-002  B50: 0 sor
+HIBA  ANTROP-001  B76: 0 sor
+HIBA  TEREMT-002  B76: 0 sor
+
+FIGYELMEZTETÉS — elavult kivétel (1; a sor törölhető):
+  ALVIL-001  B76: 2 sora van
+
+nem_motivumonkenti (nem motívumonkénti) — 54:
+  B01  adat/licencek.tsv  (nincs motívumoszlop)
+  B07  konkordancia/Karoli_1908.tsv  (nincs motívumoszlop)
+  B51  DONTESEK.md ; dontesek/uj/*.md  (nem TSV: DONTESEK.md; a glob nem ad találatot: dontesek/uj/*.md)
+  B63  konkordancia/Konyv_normalizalo_tabla.tsv  (nincs motívumoszlop)
+  B65  adat/olvasoi_nevtabla.tsv  (nincs motívumoszlop)
+  B66  adat/lapgen_sablonok.tsv  (nincs motívumoszlop)
+  B08  konkordancia/TAHOT_kivonat.tsv  (nincs motívumoszlop)
+  B09  konkordancia/TAGNT_kivonat.tsv  (nincs motívumoszlop)
+  B12  adat/kiejtes_szabalyok.tsv ; adat/kiejtes_kivetelek.tsv  (nincs motívumoszlop)
+  B13  -  (fájl nélküli forrás)
+  B14  adat/forditasok.tsv  (nincs motívumoszlop)
+  B32  konkordancia/UBS_DNTG_referenciak.tsv ; konkordancia/UBS_DNTG_jelentesek.tsv  (nincs motívumoszlop)
+  B33  konkordancia/UBS_DBH_referenciak.tsv ; konkordancia/UBS_DBH_jelentesek.tsv  (nincs motívumoszlop)
+  B34  konkordancia/Karoli_versmegfeleltetes.tsv  (nincs motívumoszlop)
+  B16  adat/szotar_szakasz_cimke.tsv  (nincs motívumoszlop)
+  B17  adat/bdb_szakaszok.tsv  (nincs motívumoszlop)
+  B18  adat/bdb_szakasz_hu.tsv  (nincs motívumoszlop)
+  B19  adat/bdb_vers_jelentes.tsv  (nincs motívumoszlop)
+  B21  adat/thayer_vers_jelentes.tsv  (nincs motívumoszlop)
+  B22  konkordancia/BDB_teljes_unabridged.tsv  (nincs motívumoszlop)
+  B68  adat/lapgen_bemenetek.tsv  (nincs motívumoszlop)
+  B10  konkordancia/TBESG.txt ; konkordancia/TBESH.txt  (nem TSV: konkordancia/TBESG.txt; nem TSV: konkordancia/TBESH.txt)
+  B15  adat/glosszak_heber_hu.tsv  (nincs motívumoszlop)
+  B52  adat/szotar_szerepek.tsv  (nincs motívumoszlop)
+  B29  konkordancia/tW_szocikkek.tsv  (nincs motívumoszlop)
+  B30  konkordancia/OSHL_lexikalis_index.tsv  (nincs motívumoszlop)
+  B31  konkordancia/SDBH_domenek.tsv ; konkordancia/SDGNT_domenek.tsv ; konkordancia/SDBH_SDGNT_anomaliak.tsv  (nincs motívumoszlop)
+  B35  konkordancia/LXX_OS/*.tsv  (nincs motívumoszlop)
+  B36  konkordancia/LXX_versszintu_parok.tsv  (nincs motívumoszlop)
+  B28  konkordancia/SECE_G_teljes.tsv ; konkordancia/SECE_H_teljes.tsv  (nincs motívumoszlop)
+  B42  konkordancia/Strong_szotar.tsv  (nincs motívumoszlop)
+  B55  adat/szoto/karoli_szotari_alak.tsv  (nincs motívumoszlop)
+  B69  adat/grammatikai_strongok.tsv  (nincs motívumoszlop)
+  B57  konkordancia/Nave_basokant.tsv  (nincs motívumoszlop)
+  B71  adat/nave_tema_hu.tsv  (nincs motívumoszlop)
+  B25  adat/lexikon_hivatkozasok.tsv  (nincs motívumoszlop)
+  B26  konkordancia/LSJ_teljes.tsv  (nincs motívumoszlop)
+  B37  adat/lxx_dontesek.tsv  (nincs motívumoszlop)
+  B24  konkordancia/BDB_rokon_irasok.tsv  (nincs motívumoszlop)
+  B20  adat/thayer_szakaszok.tsv ; adat/thayer_forras_javitas.tsv  (nincs motívumoszlop)
+  B58  adat/tiltott_fordulatok.tsv  (nincs motívumoszlop)
+  B44  konkordancia/TSK_kereszthivatkozasok.tsv  (nincs motívumoszlop)
+  B43  konkordancia/Karoli_kereszthivatkozasok.tsv  (nincs motívumoszlop)
+  B72  konkordancia/Karoli_KH_javitott.tsv  (nincs motívumoszlop)
+  B41  konkordancia/TAGNT_valtozatok.tsv  (nincs motívumoszlop)
+  B74  konkordancia/SBLGNT_apparatus.tsv  (nincs motívumoszlop)
+  B77  adat/lsj_forras_javitas.tsv  (nincs motívumoszlop)
+  B78  adat/szotar_hu_javitas.tsv  (nincs motívumoszlop)
+  B79  konkordancia/Thayer_teljes.tsv  (nincs motívumoszlop)
+  B81  adat/sece_homonim_alsor.tsv  (nincs motívumoszlop)
+  B82  adat/sece_javitas.tsv  (nincs motívumoszlop)
+  B83  adat/hibaokok.tsv  (nincs motívumoszlop)
+  B84  eszkozok/olvaso_szerver/konfig/bdb_jelek.tsv  (nincs motívumoszlop)
+  B85  adat/thayer_versszam_atvaltas.tsv  (nincs motívumoszlop)
+
+nem_eldontheto — 0:
+
+EREDMÉNY: HIBA (25 hiányzó, 0 hibás kivételsor, 0 nem eldönthető bemenet, 6 kivétellel eltakart)

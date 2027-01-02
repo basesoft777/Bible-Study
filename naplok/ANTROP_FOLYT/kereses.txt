@@ -1,0 +1,308 @@
+## gerinc '1Thessz 5:23' 'Zsid 4:12'
+# gerinc-metszet — 2 szakasz
+#   1Thessz 5:23: 21 egyedi Strong
+#   Zsid 4:12: 24 egyedi Strong
+# metszet (szűretlen): 5
+# grammatikai szűrővel kiszűrve (2): G2532,G3588
+# gerinc-jelölt (marad): 3
+G2316
+G4151
+G5590
+proveniencia: scope=range:1Thessz 5:23+Zsid 4:12 | forras=TAGNT_kivonat.tsv | n=3 | ts=2027-01-02T16:32Z
+## gerinc 'Luk 1:46-47' '1Kor 15:45'
+# gerinc-metszet — 2 szakasz
+#   Luk 1:46-47: 13 egyedi Strong
+#   1Kor 15:45: 14 egyedi Strong
+# metszet (szűretlen): 4
+# grammatikai szűrővel kiszűrve (2): G2532,G3588
+# gerinc-jelölt (marad): 2
+G4151
+G5590
+proveniencia: scope=range:Luk 1:46-47+1Kor 15:45 | forras=TAGNT_kivonat.tsv | n=2 | ts=2027-01-02T16:32Z
+## gerinc '1Móz 2:7' '1Kor 15:45'
+# gerinc-metszet — 2 szakasz
+#   1Móz 2:7: 19 egyedi Strong
+#   1Kor 15:45: 14 egyedi Strong
+# metszet (szűretlen): 0
+# grammatikai szűrővel kiszűrve (0): (nincs)
+# gerinc-jelölt (marad): 0
+proveniencia: scope=range:1Móz 2:7+1Kor 15:45 | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | n=0 | ts=2027-01-02T16:33Z
+## kollokacio G4151 G5590
+# kollokáció G4151 + G5590 — 6 vers
+1Kor 15:45
+1Pét 1:22
+1Thessz 5:23
+Fil 1:27
+Mt 12:18
+Zsid 4:12
+proveniencia: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=G4151+G5590 | n=6 | ts=2027-01-02T16:33Z
+## kollokacio G4151 G5591
+# kollokáció G4151 + G5591 — 2 vers
+1Kor 2:14
+Júd 1:19
+proveniencia: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=G4151+G5591 | n=2 | ts=2027-01-02T16:33Z
+## kollokacio G4152 G5590
+# kollokáció G4152 + G5590 — 0 vers
+proveniencia: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=G4152+G5590 | n=0 | ts=2027-01-02T16:33Z
+## kollokacio G4152 G5591
+# kollokáció G4152 + G5591 — 2 vers
+1Kor 15:44
+1Kor 15:46
+proveniencia: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=G4152+G5591 | n=2 | ts=2027-01-02T16:33Z
+## kollokacio H5315 H2416
+# kollokáció H5315 + H2416 — 61 vers
+1Kir 1:29
+1Kir 20:32
+1Móz 1:20
+1Móz 1:21
+1Móz 1:24
+1Móz 1:30
+1Móz 2:7
+1Móz 2:19
+1Móz 9:5
+1Móz 9:10
+1Móz 9:12
+1Móz 9:15
+1Móz 9:16
+1Sám 1:26
+1Sám 17:55
+1Sám 20:3
+1Sám 25:26
+1Sám 25:29
+2Kir 2:2
+2Kir 2:4
+2Kir 2:6
+2Kir 4:30
+2Sám 4:9
+2Sám 11:11
+2Sám 14:19
+3Móz 5:2
+3Móz 11:10
+3Móz 11:46
+5Móz 4:9
+5Móz 30:6
+Bír 16:30
+Ez 14:20
+Ez 47:9
+Jer 38:16
+Jób 3:20
+Jób 9:21
+Jób 10:1
+Jób 12:10
+Jób 27:2
+Jób 33:18
+Jób 33:20
+Jób 33:22
+Jób 33:28
+Jób 33:30
+Jób 36:14
+Jón 4:3
+Jón 4:8
+Péld 3:22
+Péld 11:30
+Sir 3:58
+Zsolt 7:6
+Zsolt 26:9
+Zsolt 42:3
+Zsolt 49:19
+Zsolt 56:14
+Zsolt 66:9
+Zsolt 74:19
+Zsolt 78:50
+Zsolt 84:3
+Zsolt 88:4
+Zsolt 143:3
+proveniencia: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H5315+H2416 | n=61 | ts=2027-01-02T16:33Z
+## kollokacio H7307 H5315
+# kollokáció H7307 + H5315 — 8 vers
+1Sám 1:15
+Jer 2:24
+Jób 7:11
+Jób 12:10
+Jón 4:8
+Préd 6:9
+Ézs 26:9
+Ézs 42:1
+proveniencia: scope=TAHOT-teljes+TAGNT-teljes | forras=TAGNT_kivonat.tsv+TAHOT_kivonat.tsv | strong=H7307+H5315 | n=8 | ts=2027-01-02T16:33Z
+## igealak G5591
+# igealak-ellenőrzés G5591 — 6 szó-előfordulás
+# igehely	ragozott_alak	kiejtes	rovid_jelentes	angol_tukorforditas
+1Kor 2:14	ψυχικὸς	psuchikos	natural	[The] natural
+1Kor 15:44	ψυχικόν,	psuchikon	natural	natural,
+1Kor 15:44	ψυχικόν,	psuchikon	natural	natural,
+1Kor 15:46	ψυχικόν,	psuchikon	natural	natural,
+Jak 3:15	ψυχικὴ	psuchikē	natural	unspiritual
+Júd 1:19	ψυχικοί,	psuchikoi	natural	worldly-minded,
+# EMBERI DÖNTÉS: a fenti alakok binyan/igealak szerinti csoportosítása nem automatikus.
+proveniencia: scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G5591 | n=6 | ts=2027-01-02T16:33Z
+## igealak G4152
+# igealak-ellenőrzés G4152 — 26 szó-előfordulás
+# igehely	ragozott_alak	kiejtes	rovid_jelentes	angol_tukorforditas
+1Kor 2:13	πνευματικοῖς	pneumatikois	spiritual	by spiritual [means]
+1Kor 2:13	πνευματικὰ	pneumatika	spiritual	spiritual things
+1Kor 2:15	πνευματικὸς	pneumatikos	spiritual	spiritual
+1Kor 3:1	πνευματικοῖς	pneumatikois	spiritual	to spiritual
+1Kor 9:11	πνευματικὰ	pneumatika	spiritual	spiritual things
+1Kor 10:3	πνευματικὸν	pneumatikon	spiritual	spiritual
+1Kor 10:4	πνευματικὸν	pneumatikon	spiritual	spiritual
+1Kor 10:4	πνευματικῆς	pneumatikēs	spiritual	[the] spiritual
+1Kor 12:1	πνευματικῶν,	pneumatikōn	spiritual	spiritual [gifts],
+1Kor 14:1	πνευματικά,	pneumatika	spiritual	spiritual gifts,
+1Kor 14:37	πνευματικός,	pneumatikos	spiritual	spiritual,
+1Kor 15:44	πνευματικόν.	pneumatikon	spiritual	spiritual.
+1Kor 15:44	πνευματικόν.	pneumatikon	spiritual	spiritual.
+1Kor 15:46	πνευματικὸν	pneumatikon	spiritual	spiritual
+1Kor 15:46	πνευματικόν.¶	pneumatikon	spiritual	spiritual.
+1Pét 2:5	πνευματικὸς	pneumatikos	spiritual	spiritual
+1Pét 2:5	πνευματικὰς	pneumatikas	spiritual	spiritual
+Ef 1:3	πνευματικῇ	pneumatikēa	spiritual	spiritual
+Ef 5:19	πνευματικαῖς,	pneumatikais	spiritual	spiritual,
+Ef 6:12	πνευματικὰ	pneumatika	spiritual	spiritual [forces]
+Gal 6:1	πνευματικοὶ	pneumatikoi	spiritual	spiritual [ones]
+Kol 1:9	πνευματικῇ	pneumatikēa	spiritual	spiritual
+Kol 3:16	πνευματικαῖς	pneumatikais	spiritual	spiritual
+Róm 1:11	πνευματικὸν	pneumatikon	spiritual	spiritual
+Róm 7:14	πνευματικός	pneumatikos	spiritual	spiritual
+Róm 15:27	πνευματικοῖς	pneumatikois	spiritual	spiritual
+# EMBERI DÖNTÉS: a fenti alakok binyan/igealak szerinti csoportosítása nem automatikus.
+proveniencia: scope=TAGNT-teljes | forras=TAGNT_kivonat.tsv | strong=G4152 | n=26 | ts=2027-01-02T16:33Z
+## lxx-hid '1Móz 2:7'
+# LXX-híd 1Móz 2:7 — 25 görög szó-előfordulás
+# LXX-vers: Genesis 2:7 (karoli_ok=egyező)
+G2532	καὶ	conjunction
+G4111	ἔπλασεν	verb aor ind act 3rd sg
+G3588	ὁ	article masc nom sg
+G2316	θεὸς	noun masc nom sg
+G3588	τὸν	article masc acc sg
+G0444	ἄνθρωπον	noun masc acc sg
+	χοῦν	noun masc acc sg
+G0575	ἀπὸ	preposition
+G3588	τῆς	article fem gen sg
+G1093	γῆς	noun fem gen sg
+G2532	καὶ	conjunction
+G1720	ἐνεφύσησεν	verb aor ind act 3rd sg
+G1519	εἰς	preposition
+G3588	τὸ	article neut nom/voc/acc sg
+G4383	πρόσωπον	noun neut nom/voc/acc sg
+G0846	αὐτοῦ	pronoun 3rd gen sg
+G4157	πνοὴν	noun fem acc sg
+G2222	ζωῆς	noun fem gen sg
+G2532	καὶ	conjunction
+G1096	ἐγένετο	verb aor ind mid/pass 3rd sg
+G3588	ὁ	article masc nom sg
+G0444	ἄνθρωπος	noun masc nom sg
+G1519	εἰς	preposition
+G5590	ψυχὴν	noun fem acc sg
+G2198	ζῶσαν	participle pres ptc act fem acc sg
+# az LXX-Strongok ÚSZ-előfordulásai (híd-jelölt), max 10 versenként:
+  G0444: 503 ÚSZ-vers — 1Ján 5:9, 1Kor 1:25, 1Kor 2:5, 1Kor 2:9, 1Kor 2:11, 1Kor 2:14, 1Kor 3:3, 1Kor 3:4, 1Kor 3:21, 1Kor 4:1 ...
+  G0575: 623 ÚSZ-vers — 1Ján 1:1, 1Ján 1:5, 1Ján 1:7, 1Ján 1:9, 1Ján 2:7, 1Ján 2:13, 1Ján 2:14, 1Ján 2:20, 1Ján 2:24, 1Ján 2:27 ...
+  G0846: 3813 ÚSZ-vers — 1Ján 1:3, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:10, 1Ján 2:2, 1Ján 2:3, 1Ján 2:4, 1Ján 2:5, 1Ján 2:6 ...
+  G1093: 228 ÚSZ-vers — 1Ján 5:8, 1Kor 8:5, 1Kor 10:26, 1Kor 10:28, 1Kor 15:47, 2Pét 3:5, 2Pét 3:7, 2Pét 3:10, 2Pét 3:13, ApCsel 1:8 ...
+  G1096: 636 ÚSZ-vers — 1Ján 2:18, 1Kor 1:30, 1Kor 2:3, 1Kor 3:13, 1Kor 3:18, 1Kor 4:5, 1Kor 4:9, 1Kor 4:13, 1Kor 4:16, 1Kor 6:15 ...
+  G1519: 1529 ÚSZ-vers — 1Ján 2:17, 1Ján 3:8, 1Ján 3:14, 1Ján 4:1, 1Ján 4:9, 1Ján 5:8, 1Ján 5:10, 1Ján 5:13, 1Kor 1:9, 1Kor 1:13 ...
+  G1720: 1 ÚSZ-vers — Ján 20:22
+  G2198: 127 ÚSZ-vers — 1Ján 4:9, 1Kor 7:39, 1Kor 9:14, 1Kor 15:45, 1Pét 1:3, 1Pét 1:23, 1Pét 2:4, 1Pét 2:5, 1Pét 2:24, 1Pét 4:5 ...
+  G2222: 128 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 2:25, 1Ján 3:14, 1Ján 3:15, 1Ján 5:11, 1Ján 5:12, 1Ján 5:13, 1Ján 5:16, 1Ján 5:20 ...
+  G2316: 1173 ÚSZ-vers — 1Ján 1:5, 1Ján 2:5, 1Ján 2:14, 1Ján 2:17, 1Ján 3:1, 1Ján 3:2, 1Ján 3:8, 1Ján 3:9, 1Ján 3:10, 1Ján 3:17 ...
+  G2532: 5262 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 1:3, 1Ján 1:4, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:9, 1Ján 1:10 ...
+  G3588: 7072 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 1:3, 1Ján 1:4, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:9, 1Ján 1:10 ...
+  G4111: 2 ÚSZ-vers — 1Tim 2:13, Róm 9:20
+  G4157: 2 ÚSZ-vers — ApCsel 2:2, ApCsel 17:25
+  G4383: 73 ÚSZ-vers — 1Kor 13:12, 1Kor 14:25, 1Pét 3:12, 1Thessz 2:17, 1Thessz 3:10, 2Kor 1:11, 2Kor 2:10, 2Kor 3:7, 2Kor 3:13, 2Kor 3:18 ...
+  G5590: 96 ÚSZ-vers — 1Ján 3:16, 1Kor 15:45, 1Pét 1:9, 1Pét 1:22, 1Pét 2:11, 1Pét 2:25, 1Pét 3:20, 1Pét 4:19, 1Thessz 2:8, 1Thessz 5:23 ...
+proveniencia: scope=range:1Móz 2:7 | forras=LXX_OS/genesis.tsv+TAGNT_kivonat.tsv | n=25 | ts=2027-01-02T16:33Z
+## lxx-hid 'Jób 12:10'
+# LXX-híd Jób 12:10 — 13 görög szó-előfordulás
+# LXX-vers: Job (LXX) 12:10 (karoli_ok=egyező)
+G1487	εἰ	conjunction
+G3361	μὴ	particle
+G1722	ἐν	preposition
+G5495	χειρὶ	noun fem dat sg
+G0846	αὐτοῦ	pronoun 3rd gen sg
+G5590	ψυχὴ	noun fem nom sg
+G3956	πάντων	adjective masc/neut gen pl
+G3588	τῶν	article masc/fem/neut gen pl
+G2198	ζώντων	participle pres ptc act masc/neut gen pl
+G2532	καὶ	conjunction
+G4151	πνεῦμα	noun neut nom/voc/acc sg
+G3956	παντὸς	adjective masc gen sg
+G0444	ἀνθρώπου	noun masc gen sg
+# az LXX-Strongok ÚSZ-előfordulásai (híd-jelölt), max 10 versenként:
+  G0444: 503 ÚSZ-vers — 1Ján 5:9, 1Kor 1:25, 1Kor 2:5, 1Kor 2:9, 1Kor 2:11, 1Kor 2:14, 1Kor 3:3, 1Kor 3:4, 1Kor 3:21, 1Kor 4:1 ...
+  G0846: 3813 ÚSZ-vers — 1Ján 1:3, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:10, 1Ján 2:2, 1Ján 2:3, 1Ján 2:4, 1Ján 2:5, 1Ján 2:6 ...
+  G1487: 474 ÚSZ-vers — 1Ján 2:19, 1Ján 2:22, 1Ján 3:13, 1Ján 4:1, 1Ján 4:11, 1Ján 5:5, 1Ján 5:9, 1Kor 1:14, 1Kor 1:16, 1Kor 2:2 ...
+  G1722: 2156 ÚSZ-vers — 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:10, 1Ján 2:3, 1Ján 2:4, 1Ján 2:5, 1Ján 2:6, 1Ján 2:8 ...
+  G2198: 127 ÚSZ-vers — 1Ján 4:9, 1Kor 7:39, 1Kor 9:14, 1Kor 15:45, 1Pét 1:3, 1Pét 1:23, 1Pét 2:4, 1Pét 2:5, 1Pét 2:24, 1Pét 4:5 ...
+  G2532: 5262 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 1:3, 1Ján 1:4, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:9, 1Ján 1:10 ...
+  G3361: 935 ÚSZ-vers — 1Ján 2:1, 1Ján 2:4, 1Ján 2:15, 1Ján 2:22, 1Ján 2:28, 1Ján 3:10, 1Ján 3:13, 1Ján 3:14, 1Ján 3:18, 1Ján 3:21 ...
+  G3588: 7072 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 1:3, 1Ján 1:4, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:9, 1Ján 1:10 ...
+  G3956: 1100 ÚSZ-vers — 1Ján 1:7, 1Ján 1:9, 1Ján 2:16, 1Ján 2:19, 1Ján 2:20, 1Ján 2:21, 1Ján 2:23, 1Ján 2:27, 1Ján 2:29, 1Ján 3:3 ...
+  G4151: 351 ÚSZ-vers — 1Ján 3:24, 1Ján 4:1, 1Ján 4:2, 1Ján 4:3, 1Ján 4:6, 1Ján 4:13, 1Ján 5:6, 1Ján 5:7, 1Ján 5:8, 1Kor 2:4 ...
+  G5495: 171 ÚSZ-vers — 1Ján 1:1, 1Kor 4:12, 1Kor 12:15, 1Kor 12:21, 1Kor 16:21, 1Pét 5:6, 1Thessz 4:11, 1Tim 2:8, 1Tim 4:14, 1Tim 5:22 ...
+  G5590: 96 ÚSZ-vers — 1Ján 3:16, 1Kor 15:45, 1Pét 1:9, 1Pét 1:22, 1Pét 2:11, 1Pét 2:25, 1Pét 3:20, 1Pét 4:19, 1Thessz 2:8, 1Thessz 5:23 ...
+proveniencia: scope=range:Jób 12:10 | forras=LXX_OS/job-lxx.tsv+TAGNT_kivonat.tsv | n=13 | ts=2027-01-02T16:33Z
+## lxx-hid 'Jón 4:8'
+# LXX-híd Jón 4:8 — 37 görög szó-előfordulás
+# LXX-vers: Jonah 4:8 (karoli_ok=egyező)
+G2532	καὶ	conjunction
+G1096	ἐγένετο	verb aor ind mid/pass 3rd sg
+G0260	ἅμα	adverb
+G3588	τῷ	article masc/neut dat sg
+G0393	ἀνατεῖλαι	verb aor inf act
+G3588	τὸν	article masc acc sg
+G2246	ἥλιον	noun masc acc sg
+G2532	καὶ	conjunction
+G4367	προσέταξεν	verb aor ind act 3rd sg
+G3588	ὁ	article masc nom sg
+G2316	θεὸς	noun masc nom sg
+G4151	πνεύματι	noun neut dat sg
+G2742	καύσωνος	noun masc gen sg
+	συγκαίοντι	participle pres ptc act masc/neut dat sg
+G2532	καὶ	conjunction
+G3960	ἐπάταξεν	verb aor ind act 3rd sg
+G3588	ὁ	article masc nom sg
+G2246	ἥλιος	noun masc nom sg
+G1909	ἐπὶ	preposition
+G3588	τὴν	article fem acc sg
+G2776	κεφαλὴν	noun fem acc sg
+G2495	Ιωνα	proper noun masc gen sg
+G2532	καὶ	conjunction
+	ὠλιγοψύχησεν	verb aor ind act 3rd sg
+G2532	καὶ	conjunction
+	ἀπελέγετο	verb imperf ind mid/pass 3rd sg
+G3588	τὴν	article fem acc sg
+G5590	ψυχὴν	noun fem acc sg
+G0846	αὐτοῦ	pronoun 3rd gen sg
+G2532	καὶ	conjunction
+G3004	εἶπεν	verb aor ind act 3rd sg
+G2570	καλόν	adjective neut nom/voc/acc sg
+G1473	μοι	pronoun 1st dat sg
+G0599	ἀποθανεῖν	verb aor inf act
+G1473	με	pronoun 1st acc sg
+G2228	ἢ	conjunction
+G2198	ζῆν	verb pres inf act
+# az LXX-Strongok ÚSZ-előfordulásai (híd-jelölt), max 10 versenként:
+  G0260: 10 ÚSZ-vers — 1Thessz 4:17, 1Thessz 5:10, 1Tim 5:13, ApCsel 24:26, ApCsel 27:40, Filem 1:22, Kol 4:3, Mt 13:29, Mt 20:1, Róm 3:12
+  G0393: 9 ÚSZ-vers — 2Pét 1:19, Jak 1:11, Luk 12:54, Mk 4:6, Mk 16:2, Mt 4:16, Mt 5:45, Mt 13:6, Zsid 7:14
+  G0599: 101 ÚSZ-vers — 1Kor 8:11, 1Kor 9:15, 1Kor 15:3, 1Kor 15:22, 1Kor 15:31, 1Kor 15:32, 1Kor 15:36, 1Thessz 4:14, 1Thessz 5:10, 2Kor 5:14 ...
+  G0846: 3813 ÚSZ-vers — 1Ján 1:3, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:10, 1Ján 2:2, 1Ján 2:3, 1Ján 2:4, 1Ján 2:5, 1Ján 2:6 ...
+  G1096: 636 ÚSZ-vers — 1Ján 2:18, 1Kor 1:30, 1Kor 2:3, 1Kor 3:13, 1Kor 3:18, 1Kor 4:5, 1Kor 4:9, 1Kor 4:13, 1Kor 4:16, 1Kor 6:15 ...
+  G1473: 621 ÚSZ-vers — 1Ján 1:3, 1Ján 2:2, 1Kor 1:12, 1Kor 1:15, 1Kor 3:4, 1Kor 3:6, 1Kor 4:3, 1Kor 4:4, 1Kor 4:6, 1Kor 4:15 ...
+  G1909: 794 ÚSZ-vers — 1Ján 3:3, 1Kor 1:4, 1Kor 2:9, 1Kor 3:12, 1Kor 6:1, 1Kor 6:6, 1Kor 7:5, 1Kor 7:36, 1Kor 7:39, 1Kor 8:5 ...
+  G2198: 127 ÚSZ-vers — 1Ján 4:9, 1Kor 7:39, 1Kor 9:14, 1Kor 15:45, 1Pét 1:3, 1Pét 1:23, 1Pét 2:4, 1Pét 2:5, 1Pét 2:24, 1Pét 4:5 ...
+  G2228: 290 ÚSZ-vers — 1Ján 4:4, 1Kor 1:13, 1Kor 2:1, 1Kor 3:5, 1Kor 4:3, 1Kor 4:21, 1Kor 5:10, 1Kor 5:11, 1Kor 6:2, 1Kor 6:9 ...
+  G2246: 32 ÚSZ-vers — 1Kor 15:41, ApCsel 2:20, ApCsel 13:11, ApCsel 26:13, ApCsel 27:20, Ef 4:26, Jak 1:11, Jel 1:16, Jel 6:12, Jel 7:2 ...
+  G2316: 1173 ÚSZ-vers — 1Ján 1:5, 1Ján 2:5, 1Ján 2:14, 1Ján 2:17, 1Ján 3:1, 1Ján 3:2, 1Ján 3:8, 1Ján 3:9, 1Ján 3:10, 1Ján 3:17 ...
+  G2495: 7 ÚSZ-vers — Luk 11:29, Luk 11:30, Luk 11:32, Mt 12:39, Mt 12:40, Mt 12:41, Mt 16:4
+  G2532: 5262 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 1:3, 1Ján 1:4, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:9, 1Ján 1:10 ...
+  G2570: 91 ÚSZ-vers — 1Kor 5:6, 1Kor 7:1, 1Kor 7:8, 1Kor 7:26, 1Kor 9:15, 1Pét 2:12, 1Pét 4:10, 1Thessz 5:21, 1Tim 1:8, 1Tim 1:18 ...
+  G2742: 3 ÚSZ-vers — Jak 1:11, Luk 12:55, Mt 20:12
+  G2776: 68 ÚSZ-vers — 1Kor 11:3, 1Kor 11:4, 1Kor 11:5, 1Kor 11:7, 1Kor 11:10, 1Kor 12:21, 1Pét 2:7, ApCsel 4:11, ApCsel 18:6, ApCsel 18:18 ...
+  G3004: 1255 ÚSZ-vers — 1Ján 2:4, 1Ján 2:6, 1Ján 2:9, 1Ján 5:16, 1Kor 1:10, 1Kor 1:12, 1Kor 3:4, 1Kor 6:5, 1Kor 7:6, 1Kor 7:8 ...
+  G3588: 7072 ÚSZ-vers — 1Ján 1:1, 1Ján 1:2, 1Ján 1:3, 1Ján 1:4, 1Ján 1:5, 1Ján 1:6, 1Ján 1:7, 1Ján 1:8, 1Ján 1:9, 1Ján 1:10 ...
+  G3960: 10 ÚSZ-vers — ApCsel 7:24, ApCsel 12:7, ApCsel 12:23, Jel 11:6, Jel 19:15, Luk 22:49, Luk 22:50, Mk 14:27, Mt 26:31, Mt 26:51
+  G4151: 351 ÚSZ-vers — 1Ján 3:24, 1Ján 4:1, 1Ján 4:2, 1Ján 4:3, 1Ján 4:6, 1Ján 4:13, 1Ján 5:6, 1Ján 5:7, 1Ján 5:8, 1Kor 2:4 ...
+  G4367: 7 ÚSZ-vers — ApCsel 10:33, ApCsel 10:48, ApCsel 17:26, Luk 5:14, Mk 1:44, Mt 1:24, Mt 8:4
+  G5590: 96 ÚSZ-vers — 1Ján 3:16, 1Kor 15:45, 1Pét 1:9, 1Pét 1:22, 1Pét 2:11, 1Pét 2:25, 1Pét 3:20, 1Pét 4:19, 1Thessz 2:8, 1Thessz 5:23 ...
+proveniencia: scope=range:Jón 4:8 | forras=LXX_OS/jonah.tsv+TAGNT_kivonat.tsv | n=37 | ts=2027-01-02T16:34Z
