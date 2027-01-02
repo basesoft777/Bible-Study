@@ -152,7 +152,8 @@ def szabaly1_hivatkozasi_epseg(motivum_id_halmaz, elofordulasok, kapcsolatok, je
             hibas.append('jeloltek: %s / %s' % (sor['id'], sor['igehely']))
         # DT-F127b: a motívumközi jelölt célmotívuma is létező ID
         # F212 (C6): a kapcsolat-jelöltnek nincs célmotívuma (a pár a motívumon belül áll)
-        if not G.jelolt_elofordulas_e(sor) and not G.kapcsolat_jelolt_e(sor) \
+        # DT803: a tanulmány-jelöltnek sincs célmotívuma
+        if not G.jelolt_elofordulas_e(sor) and not G.kapcsolat_jelolt_e(sor) and not G.tanulmany_jelolt_e(sor) \
                 and (sor.get('cel_id') or '') not in motivum_id_halmaz:
             hibas.append('jeloltek (cel_id): %s / %s -> %s' % (sor['id'], sor['igehely'], sor.get('cel_id', '')))
     for sor in auditok:
@@ -207,6 +208,8 @@ def dontes_ref_szoveg(j):
 def targy_hiba(tipus, targy):
     """DT803: a tanulmány-jelölt `targy` mezőjének hibája típusonként, vagy None."""
     from visszhang.tanu_kinyer import HAGYOMANYOK
+    if targy != targy.strip():
+        return 'a targy elején vagy végén szóköz áll: %r' % targy
     if tipus == 'jelentespont':
         if not TARGY_STRONG_RE.match(targy):
             return 'jelentéspontnál a targy Strong-szám: %r' % targy
@@ -215,7 +218,7 @@ def targy_hiba(tipus, targy):
             return 'vitánál a targy a pont rövid címe, nem lehet üres'
     elif tipus == 'visszhang':
         hagy, jel, tanu = targy.partition(':')
-        if not jel or hagy not in HAGYOMANYOK or not tanu.strip():
+        if not jel or hagy not in HAGYOMANYOK or not tanu.strip() or tanu != tanu.strip():
             return 'visszhangnál a targy `hagyomany:tanu` (%s), tanúval: %r' % (' | '.join(HAGYOMANYOK), targy)
     elif tipus == 'versszam' and targy:
         return 'versszámozásnál a targy üres: %r' % targy
@@ -233,12 +236,16 @@ def jelentespont_olvasat_hibak(adat_dir, beepitett_jp):
         return ['jelentespont_olvasat.tsv: a fejléc eltér a sémától']
     hibas = []
     kulcsok = set()
+    konyv_sorrend = G.konyv_sorrend_betolt()
     for r in sorok:
         k = (r['strong'], r['igehely'])
         hely = 'jelentespont_olvasat: %s %s' % k
         if k in kulcsok:
             hibas.append('%s -- ismétlődő kulcs' % hely)
         kulcsok.add(k)
+        ih = G.igehely_ellenoriz(r['igehely'], konyv_sorrend)
+        if ih:
+            hibas.append('%s -- %s' % (hely, ih))
         if r['elter'] not in JELENTESPONT_ELTER_ERTEKEK:
             hibas.append('%s -- érvénytelen elter: %r' % (hely, r['elter']))
         if r['elter'] == 'igen' and not r['indoklas'].strip():
@@ -260,14 +267,18 @@ def szabaly2b_motivumkozi(motivum_id_halmaz, jeloltek, jeloltek_fejlec, adat_dir
     (3) motívumközi jelöltnek nincs létező, a sajátjától eltérő `cel_id`-je
     vagy `cel_igehely`-e, vagy alponthoz kötve `beépítve` (DT-F127b (C): az
     alpontnak még nincs adatbeli azonosítója, addig `nyitva`); (4) a kulcs
-    (id + igehely + jelolt_tipus + cel_id) ismétlődik; (5) a
+    ismétlődik (id + igehely + jelolt_tipus + cel_id; kapcsolat-jelöltnél
+    cel_id helyett cel_igehely, tanulmány-jelöltnél targy); (5) a
     `motivum_kapcsolatok.tsv` sora nem a séma szerinti, vagy nincs mögötte
     `beépítve` motívumközi jelölt, amelynek igehely-párja egyezik (2. szabály:
     nincs kapcsolat jelölt-döntés nélkül); (6) DT803: a tanulmány-jelölt
     (jelentespont, vita, visszhang, versszam) kulcsa id + igehely + tipus +
     targy, `cel_*` mezője üres, `dontes`-e a zárt értékek egyike, `targy`-a a
-    típus szerinti alakú; a többi típus `targy`-a üres; (7) a
-    `jelentespont_olvasat.tsv` sora nem a séma szerinti, vagy nincs mögötte
+    típus szerinti alakú (szélen és a `hagyomany:tanu` két fele körül szóköz
+    nélkül), `igehely`-e érvényes Károli-alak, `indoklas`, `forras_kereses` és
+    `datum` mezője nem üres; a többi típus `targy`-a üres; (7) a
+    `jelentespont_olvasat.tsv` sora nem a séma szerinti (az igehelye sem érvényes
+    Károli-alak), vagy nincs mögötte
     `beépítve` `jelentespont` jelölt ugyanazzal a Strong + igehely párral."""
     cim = '2/b. Motívumközi jelölt és kapcsolat (DT277)'
     hibas = []
@@ -281,6 +292,7 @@ def szabaly2b_motivumkozi(motivum_id_halmaz, jeloltek, jeloltek_fejlec, adat_dir
     beepitett_kapcs, kapcs_motivumok = set(), set()
     beepitett_jp = set()
     n_tanulmany = 0
+    konyv_sorrend = G.konyv_sorrend_betolt()
     for j in jeloltek:
         tipus = j.get('jelolt_tipus', '')
         hely = '%s / %s' % (j['id'], j['igehely'])
@@ -302,6 +314,12 @@ def szabaly2b_motivumkozi(motivum_id_halmaz, jeloltek, jeloltek_fejlec, adat_dir
                 hibas.append('jeloltek: %s -- tanulmány-jelöltnek nem lehet cel_* mezője' % hely)
             if j.get('dontes') not in DONTES_ERTEKEK:
                 hibas.append('jeloltek: %s -- érvénytelen dontes' % hely)
+            ih = G.igehely_ellenoriz(j['igehely'], konyv_sorrend)
+            if ih:
+                hibas.append('jeloltek: %s -- %s' % (hely, ih))
+            for mezo in ('indoklas', 'forras_kereses', 'datum'):
+                if not (j.get(mezo) or '').strip():
+                    hibas.append('jeloltek: %s -- üres %s' % (hely, mezo))
             th = targy_hiba(tipus, targy)
             if th:
                 hibas.append('jeloltek: %s -- %s' % (hely, th))

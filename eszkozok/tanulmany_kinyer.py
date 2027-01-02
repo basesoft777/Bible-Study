@@ -22,6 +22,9 @@ Pontonként (DT803 (a)):
   - **funkció + negatív próba** → egy `elofordulas` jelölt-sor; az `indoklas` a két olvasói mondat, a gerinc-elem és
     a próba értéke a `dontes_ref`-ben. A sor a `general.py` JELÖLT-szabályain megy át (`kinyeres_elemez`: igehely,
     gerinc-elem, indoklás, tabulátor, ütközés a meglévő kulccsal): importálva, nem másolva;
+  - a vita képviselője, a versszámozás, a jelentéspont olvasata és `eltér:`-e, valamint a visszhang mondata mellől
+    minden `[scope=…]` proveniencia-jel a `dontes_ref`-be kerül (`kepviselo_forras:`, `versszámozás:`,
+    `olvasat_forras:`, `elter_forras:`, `mondat_forras:`; több jel `; `-vel), az `indoklas`-ban nem marad;
   - **jelentéspont, vita, visszhang** → `jelentespont` / `vita` / `visszhang` jelölt-sor, `targy` kulcsmezővel
     (Strong; a vita címe; `hagyomany:tanu`);
   - **versszámozás** → az ÓSZ-ben gépi: a `Karoli_versmegfeleltetes.tsv` (+ `_javitas`) ellen csak összevetés; ha a
@@ -37,7 +40,8 @@ jelentésben áll, a táblába nem íródik, és az oszlop után az újrafuttat�
 Megállás (hiba, `--ir` mellett sem ír): párosítatlan vagy egymásba ágyazott jelölő, hibás fejléc, hiányzó, ismeretlen,
 rossz sorrendű vagy nem ismételhetőként ismételt pont, `üres` ok nélkül, hibás mezőszám, ismeretlen motívum-ID,
 hiányzó gerinc-elem az `elofordulas`-nál, a JELÖLT-szabályok hibája, és az olvasói szövegkapu BUKÁS-a a blokk
-olvasói szövegén (`olvasoi_kapu.py`: BELSO, MUNKASZO, NYERS_JEL, NEVELO, INDOKLAS; importálva). `új` vagy `—`
+olvasói szövegén (`olvasoi_kapu.py`: BELSO, MUNKASZO, NYERS_JEL, NEVELO, INDOKLAS; importálva), a vita képviselőjén és a
+sorrá váló (ÚSZ vagy ELTÉR) versszámozás-szövegen is. `új` vagy `—`
 motívumú blokkból sor nem készül, csak a jelentés nevezi meg.
 
 Jelentés-szintű jelzés (nem bukás): a tanulmány 4. pontjában („Kapcsolódó igehelyek”, a 🔗 és a „További igazolt
@@ -98,6 +102,12 @@ KH_SOR = re.compile(r'🔗|További igazolt kapcsolódások')
 # a blokkok elemzése
 # ---------------------------------------------------------------------------
 
+def _prov_le(szoveg):
+    """(jel nélküli szöveg, [proveniencia-jelek]) — minden `[scope=…]` jel (a PROV minta, globálisan). A jel helye a
+    `dontes_ref`, nem az olvasói `indoklas` (29. szabály)."""
+    return PROV.sub('', szoveg).strip(), PROV.findall(szoveg)
+
+
 def _pont_elemez(pont, ertek):
     """(adat, hiba) — egy pont értékének mezői; `üres` esetén {'ures': ok}."""
     if ertek == 'üres' or ertek.startswith('üres ') or ertek.startswith('üres—'):
@@ -128,28 +138,36 @@ def _pont_elemez(pont, ertek):
             return None, 'a jelentéspont mezőnevei: `szótár:`, `olvasat:`, `eltér:`'
         szotar, olvasat, elter = (szotar[len('szótár: '):].strip(), olvasat[len('olvasat: '):].strip(),
                                   elter[len('eltér: '):].strip())
+        olvasat, olvasat_prov = _prov_le(olvasat)
+        elter, elter_prov = _prov_le(elter)
         if not szotar or not olvasat:
             return None, 'a jelentéspont `szótár:` vagy `olvasat:` mezője üres'
         if not ELTER.match(elter):
             return None, 'az `eltér:` értéke: `igen — mert …` | `nem` | `nem mérhető — [ok]`'
-        return {'strong': strong, 'szotar': szotar, 'olvasat': olvasat, 'elter': elter}, None
+        return {'strong': strong, 'szotar': szotar, 'olvasat': olvasat, 'elter': elter,
+                'olvasat_prov': olvasat_prov, 'elter_prov': elter_prov}, None
     if pont == 'vita':
         if len(reszek) != 3 or not all(reszek):
             return None, 'a vita három mezője (` · `): cím · nevesített képviselő(k) · a vita egy mondatban'
-        return {'cim': reszek[0], 'kepviselo': reszek[1], 'mondat': reszek[2]}, None
+        kepviselo, kepviselo_prov = _prov_le(reszek[1])
+        if not kepviselo:
+            return None, 'a vita képviselő mezője a proveniencia-jelen kívül üres'
+        return {'cim': reszek[0], 'kepviselo': kepviselo, 'mondat': reszek[2], 'kepviselo_prov': kepviselo_prov}, None
     if pont == 'visszhang':
         if len(reszek) != 5 or not all(reszek):
             return None, 'a visszhang öt mezője (` · `): hagyomány · tanú · mű · egy saját szavas mondat · forrás'
         if reszek[0] not in HAGYOMANYOK:
             return None, 'ismeretlen hagyomány: %r (%s)' % (reszek[0], ' | '.join(HAGYOMANYOK))
-        return {'hagyomany': reszek[0], 'tanu': reszek[1], 'mu': reszek[2], 'mondat': reszek[3],
-                'forras': reszek[4]}, None
+        mondat, mondat_prov = _prov_le(reszek[3])
+        if not mondat:
+            return None, 'a visszhang mondata a proveniencia-jelen kívül üres'
+        return {'hagyomany': reszek[0], 'tanu': reszek[1], 'mu': reszek[2], 'mondat': mondat,
+                'forras': reszek[4], 'mondat_prov': mondat_prov}, None
     # versszámozás
-    prov = PROV.search(ertek)
-    szoveg = PROV.sub('', ertek).strip()
+    szoveg, prov = _prov_le(ertek)
     if not szoveg:
         return None, 'a versszámozás pontja üres szöveggel áll'
-    return {'szoveg': szoveg, 'prov': prov.group(1) if prov else '',
+    return {'szoveg': szoveg, 'prov': prov,
             'azonos': szoveg.startswith('azonos')}, None
 
 
@@ -264,10 +282,14 @@ def olvasoi_szovegek(b):
 
 
 def szovegkapuk(blokkok):
-    """(bukasok, figyelmeztetesek) — szövegenként külön bekezdésként, az új szerkezetű lap szigorával."""
-    szovegek = []   # [(blokk, pont, szöveg)]
-    for b in blokkok:
-        szovegek += [(b, p, t) for p, t in olvasoi_szovegek(b)]
+    """(bukasok, figyelmeztetesek) a blokkok olvasói szövegein."""
+    return kapuk_futtat([(b, p, t) for b in blokkok for p, t in olvasoi_szovegek(b)])
+
+
+def kapuk_futtat(szovegek):
+    """(bukasok, figyelmeztetesek) a `[(blokk, pont, szöveg)]` listán: szövegenként külön bekezdésként, az új
+    szerkezetű lap szigorával. A `kinyer` ezen küldi át azt is, ami csak a jelölt-sor `indoklas`-ában lesz olvasói
+    (a vita képviselője; a versszámozás ÚSZ- vagy ELTÉR-szövege — az egyező ÓSZ-pontból nem lesz sor)."""
     if not szovegek:
         return [], []
     sorok_szoveg = '\n\n'.join(t.replace('\n', ' ') for _, _, t in szovegek)
@@ -418,6 +440,11 @@ def _mondat(t):
     return t
 
 
+def _forras_jel(nev, jelek, elotag=''):
+    """A `dontes_ref` proveniencia-tagja: `<nev>: scope=…; scope=…`, jel nélkül üres."""
+    return '%s%s: %s' % (elotag, nev, '; '.join(jelek)) if jelek else ''
+
+
 def forras_nev(ut):
     teljes = os.path.abspath(ut)
     try:
@@ -452,6 +479,7 @@ def kinyer(szoveg, forras, jeloltek_fejlec, jeloltek, motivum_idk, datum, versme
                   for j in jeloltek if j.get('jelolt_tipus') in UJ_TIPUS.values()}
     latott_blokk, latott_uj = {}, set()
     jelolt_sorok = {}   # motívum -> [(blokk, JELÖLT-sor)]
+    sor_szovegek = []   # [(blokk, pont, szöveg)]: csak a jelölt-sorba kerülő olvasói szövegek (kapuk_futtat)
     for b in blokkok:
         hiba = G.igehely_ellenoriz(b['igehely'], konyv_sorrend)
         if hiba:
@@ -497,18 +525,24 @@ def kinyer(szoveg, forras, jeloltek_fejlec, jeloltek, motivum_idk, datum, versme
             if a['elter'].startswith('igen — '):
                 indok += ' A szótártól eltér: %s' % _mondat(a['elter'][len('igen — '):])
             uj.append((p, a['strong'], indok,
-                       'szotar: %s; elter: %s' % (a['szotar'], a['elter'].split(' — ')[0])))
+                       'szotar: %s; elter: %s' % (a['szotar'], a['elter'].split(' — ')[0])
+                       + _forras_jel('olvasat_forras', a['olvasat_prov'], '; ')
+                       + _forras_jel('elter_forras', a['elter_prov'], '; ')))
         for p in pontjai(b, 'vita'):
             a = p['adat']
-            uj.append((p, a['cim'], '%s: %s' % (a['kepviselo'], _mondat(a['mondat'])), ''))
+            sor_szovegek.append((b, p['pont'], a['kepviselo']))
+            uj.append((p, a['cim'], '%s: %s' % (a['kepviselo'], _mondat(a['mondat'])),
+                       _forras_jel('kepviselo_forras', a['kepviselo_prov'])))
         for p in pontjai(b, 'visszhang'):
             a = p['adat']
             uj.append((p, '%s:%s' % (a['hagyomany'], a['tanu']), _mondat(a['mondat']),
-                       'mu: %s; forras: %s' % (a['mu'], a['forras'])))
+                       'mu: %s; forras: %s' % (a['mu'], a['forras'])
+                       + _forras_jel('mondat_forras', a['mondat_prov'], '; ')))
         for p in pontjai(b, 'versszámozás'):
             a = p['adat']
-            ref = 'versszámozás: %s' % (a['prov'] or 'scope=manual')
+            ref = 'versszámozás: %s' % ('; '.join(a['prov']) or 'scope=manual')
             if G.konyv_teszamentum(G.konyv_token(b['igehely'])) == 'ÚSZ':
+                sor_szovegek.append((b, p['pont'], a['szoveg']))
                 uj.append((p, '', _mondat(a['szoveg']), ref))
                 continue
             if not a['prov']:
@@ -529,6 +563,7 @@ def kinyer(szoveg, forras, jeloltek_fejlec, jeloltek, motivum_idk, datum, versme
                                        'tabla': tabla_leiras(vm), 'allapot': 'ELTÉR'})
                 e['elteresek'].append('%d. sor (%s): a blokk szerint „%s”, a tábla szerint %s'
                                       % (p['sor'], b['igehely'], a['szoveg'], tabla_leiras(vm)))
+                sor_szovegek.append((b, p['pont'], a['szoveg']))
                 uj.append((p, '', _mondat(a['szoveg']), ref + '; tabla: ' + tabla_leiras(vm)))
         for p, targy, indok, dref in uj:
             tipus = UJ_TIPUS[p['pont']]
@@ -552,6 +587,9 @@ def kinyer(szoveg, forras, jeloltek_fejlec, jeloltek, motivum_idk, datum, versme
                 e['uj_sorok'].append(sor)
             else:
                 e['varakozo'].append(sor)
+    bukas, figy = kapuk_futtat(sor_szovegek)
+    e['hibak'].extend('szövegkapu BUKÁS: %s' % x for x in bukas)
+    e['figyelmeztetesek'].extend('szövegkapu: %s' % x for x in figy)
     # az elofordulas jelöltek: a general.py kinyerési szabályai, motívumonként
     elof = G.elofordulas_jeloltek(jeloltek)
     for m, lista in jelolt_sorok.items():
